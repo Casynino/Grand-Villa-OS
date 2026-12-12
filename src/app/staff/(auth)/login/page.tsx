@@ -75,7 +75,8 @@ export default async function LoginPage() {
         </LoginScene>
       </I18nProvider>
 
-      <footer className="pointer-events-none relative z-[1] flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/70 sm:justify-end sm:px-8 sm:pb-5 lg:px-12">
+      <footer className="pointer-events-none relative z-[1] flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/70 sm:justify-between sm:px-8 sm:pb-5 lg:px-12">
+        <p className="flex items-center gap-3 text-[13px] font-medium text-[#ffc979] max-sm:hidden"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
         {/* Who made the system — one quiet line to Nino's page and work (only here, on the sign-in page). */}
         <p className="flex items-center gap-x-1.5">
           <span>{t("Hotel Management System")}</span>
