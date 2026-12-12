@@ -89,7 +89,7 @@ export function RecordIncome({ parties, accounts, recent, canCharge, start, comp
   return (
     <>
       {compact
-        ? <button type="button" onClick={() => { const p = parties.find((x) => x.key === start); if (p) choose(p); setOpen(true); }} className="text-[11px] font-semibold text-(--staff-gold) hover:underline">{t("Receive payment →")}</button>
+        ? <button type="button" onClick={() => { const p = parties.find((x) => x.key === start); if (p) choose(p); setOpen(true); }} className="text-[12px] font-semibold text-(--staff-gold) hover:underline">{t("Receive payment →")}</button>
         : <Button onClick={() => setOpen(true)} className="gap-1.5"><Plus />{t("Record payment")}</Button>}
       <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
         <DialogContent className="max-h-[92svh] overflow-y-auto sm:max-w-3xl">
@@ -113,7 +113,7 @@ export function RecordIncome({ parties, accounts, recent, canCharge, start, comp
                     if (!count && c.key !== "owes") return null;
                     return (
                       <button key={c.key} type="button" onClick={() => setChip(c.key)} aria-pressed={chip === c.key}
-                        className={cn("rounded-full border px-3 py-1 text-xs font-medium transition", chip === c.key ? "border-sky-500 bg-sky-500 text-white" : "border-border hover:bg-muted")}>
+                        className={cn("rounded-md border px-3 py-1 text-xs font-medium transition", chip === c.key ? "border-sky-500 bg-sky-500 text-white" : "border-border hover:bg-muted")}>
                         {t(c.label)}<span className="ml-1 opacity-70">· {count}</span>
                       </button>
                     );
@@ -128,13 +128,13 @@ export function RecordIncome({ parties, accounts, recent, canCharge, start, comp
                       <div className="min-w-0 flex-1 leading-tight">
                         <p className="truncate font-medium">{p.name === "Company" ? t("Company") : p.name}</p>
                         <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                          <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", p.urgent ? "bg-rose-500/12 text-rose-700" : "bg-muted text-muted-foreground")}>{t(p.tag)}</span>
+                          <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold", p.urgent ? "bg-rose-500/12 text-rose-700" : "bg-muted text-muted-foreground")}>{t(p.tag)}</span>
                           <span className="truncate">{partyDetail(t, p.detail)}</span>
                         </p>
                       </div>
                       <div className="text-right leading-tight">
                         <p className={cn("font-semibold tabular-nums", p.owes > 0 ? "text-rose-700" : "text-emerald-700")}>{p.owes > 0 ? formatTZS(p.owes) : t("Paid up")}</p>
-                        <p className="text-[11px] text-muted-foreground tabular-nums">{t("bill {total} · paid {paid}", { total: formatTZS(p.total), paid: formatTZS(p.paid) })}</p>
+                        <p className="text-[12px] text-muted-foreground tabular-nums">{t("bill {total} · paid {paid}", { total: formatTZS(p.total), paid: formatTZS(p.paid) })}</p>
                       </div>
                       <div className="flex gap-1.5">
                         {p.room && canCharge && (p.kind === "STAY" || p.kind === "ARRIVAL") && (canType || (p.kind === "STAY" && !!menu)) && <button type="button" onClick={() => choose(p, "bill")} className="rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium hover:bg-muted">{t("Add to bill")}</button>}
@@ -184,9 +184,9 @@ export function RecordIncome({ parties, accounts, recent, canCharge, start, comp
                           <label htmlFor="inc-amount" className="text-xs font-medium text-muted-foreground">{t("Amount received (TZS)")}</label>
                           <input id="inc-amount" name="amount" type="number" inputMode="numeric" min={1} max={party.owes} value={amount} onChange={(ev) => setAmount(ev.target.value)} autoFocus
                             className="h-12 w-full rounded-2xl border border-border bg-background px-4 text-xl font-semibold tabular-nums outline-none focus:border-foreground/40 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-                          <div className="flex gap-1.5 text-[11px]">
-                            <button type="button" onClick={() => setAmount(String(party.owes))} className="rounded-full border border-border px-2 py-0.5 hover:bg-muted">{t("All {amount}", { amount: formatTZS(party.owes) })}</button>
-                            {party.owes >= 2000 && <button type="button" onClick={() => setAmount(String(Math.round(party.owes / 2 / 1000) * 1000))} className="rounded-full border border-border px-2 py-0.5 hover:bg-muted">{t("Half")}</button>}
+                          <div className="flex gap-1.5 text-[12px]">
+                            <button type="button" onClick={() => setAmount(String(party.owes))} className="rounded-md border border-border px-2 py-0.5 hover:bg-muted">{t("All {amount}", { amount: formatTZS(party.owes) })}</button>
+                            {party.owes >= 2000 && <button type="button" onClick={() => setAmount(String(Math.round(party.owes / 2 / 1000) * 1000))} className="rounded-md border border-border px-2 py-0.5 hover:bg-muted">{t("Half")}</button>}
                           </div>
                           <FieldError message={e?.amount} />
                         </div>
@@ -201,12 +201,12 @@ export function RecordIncome({ parties, accounts, recent, canCharge, start, comp
                           {accounts.map((a) => (
                             <button key={a.id} type="button" onClick={() => setAccountId(a.id)} aria-pressed={accountId === a.id}
                               className={cn("flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left leading-tight transition", accountId === a.id ? "border-emerald-500 bg-emerald-500/10" : "border-border hover:bg-muted")}>
-                              <span className="min-w-0"><span className="block truncate text-sm font-medium">{t(a.name)}</span><span className="font-mono text-[11px] text-muted-foreground">{a.number ?? "—"}</span></span>
+                              <span className="min-w-0"><span className="block truncate text-sm font-medium">{t(a.name)}</span><span className="font-mono text-[12px] text-muted-foreground">{a.number ?? "—"}</span></span>
                               {accountId === a.id && <Check className="size-4 shrink-0 text-emerald-700" />}
                             </button>
                           ))}
                         </div>
-                        <p className="text-[11px] text-muted-foreground">{accountDetail(accounts.find((a) => a.id === accountId))}</p>
+                        <p className="text-[12px] text-muted-foreground">{accountDetail(accounts.find((a) => a.id === accountId))}</p>
                         <FieldError message={e?.accountId} />
                       </div>
                       <div className="flex justify-end">

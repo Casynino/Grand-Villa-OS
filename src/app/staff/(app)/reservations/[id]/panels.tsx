@@ -143,7 +143,7 @@ export function ReservationActions(p: {
             <legend className="px-1 text-xs font-semibold">{t("The guest has paid {amount} TZS", { amount: (p.paid ?? 0).toLocaleString("en-US") })}</legend>
             <label className="flex items-center gap-2"><input type="radio" checked={keep} onChange={() => setKeep(true)} />{t("Keep the payment (non-refundable) — counted as income")}</label>
             <label className="flex items-center gap-2"><input type="radio" checked={!keep} onChange={() => setKeep(false)} />{t("Refund due — give it back as a separate refund")}</label>
-            <p className="text-[11px] text-muted-foreground">{t("The payment always stays on record.")}</p>
+            <p className="text-[12px] text-muted-foreground">{t("The payment always stays on record.")}</p>
           </fieldset>
         )}
       </ConfirmDialog>
@@ -265,15 +265,15 @@ function DatesDialog({ reservationId, room, methods, onClose }: { reservationId:
             {(preview.sameRoomFree || target) && (
               <div className="space-y-2 rounded-xl border border-border/70 p-3">
                 {/* Night by night: every night is priced by its own date's rules. */}
-                <div className="grid grid-cols-2 gap-3 text-[11px]">
+                <div className="grid grid-cols-2 gap-3 text-[12px]">
                   {([["Now", preview.currentNights], ["New dates", preview.newNights]] as const).map(([label, list]) => (
                     <div key={label}>
-                      <p className="mb-1 font-semibold uppercase tracking-wider text-muted-foreground">{label === "Now" ? t("Now") : t("New dates")}</p>
+                      <p className="mb-1 font-semibold text-muted-foreground">{label === "Now" ? t("Now") : t("New dates")}</p>
                       <ul className="space-y-0.5">
                         {list.map((n) => (
                           <li key={n.date} className="flex justify-between gap-2">
-                            <span>{fmt(n.date)}{n.note && <span className="block text-[10px] text-muted-foreground">{n.note.split(" · ").map((x) => t(x)).join(" · ")}</span>}</span>
-                            <span className="text-right tabular-nums">{n.discount ? <span className="block text-[10px] text-muted-foreground line-through">{n.base.toLocaleString("en-US")}</span> : null}{n.net.toLocaleString("en-US")}</span>
+                            <span>{fmt(n.date)}{n.note && <span className="block text-[11px] text-muted-foreground">{n.note.split(" · ").map((x) => t(x)).join(" · ")}</span>}</span>
+                            <span className="text-right tabular-nums">{n.discount ? <span className="block text-[11px] text-muted-foreground line-through">{n.base.toLocaleString("en-US")}</span> : null}{n.net.toLocaleString("en-US")}</span>
                           </li>
                         ))}
                       </ul>
@@ -291,7 +291,7 @@ function DatesDialog({ reservationId, room, methods, onClose }: { reservationId:
                     <div className="flex flex-wrap gap-1.5">
                       {methods.map((m) => (
                         <button key={m.id} type="button" onClick={() => setAccountId(m.id)} aria-pressed={accountId === m.id}
-                          className={cn("rounded-full border px-3 py-1 text-xs font-medium", accountId === m.id ? "border-emerald-600 bg-emerald-600 text-white" : "border-border bg-card hover:bg-muted")}>{t(m.name)}</button>
+                          className={cn("rounded-md border px-3 py-1 text-xs font-medium", accountId === m.id ? "border-emerald-600 bg-emerald-600 text-white" : "border-border bg-card hover:bg-muted")}>{t(m.name)}</button>
                       ))}
                     </div>
                     <Input value={payRef} onChange={(e) => setPayRef(e.target.value)} placeholder={t("Reference (optional)")} className="h-8 bg-card text-xs" />
@@ -570,7 +570,7 @@ export function CorrectPaymentButton({ reservationId, payment, methods, canRefer
             <div className="flex flex-wrap gap-1.5">
               {methods.map((m) => (
                 <button key={m.id} type="button" onClick={() => setAccountId(m.id)} aria-pressed={accountId === m.id}
-                  className={cn("rounded-full border px-3 py-1 text-xs font-medium", accountId === m.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(m.name)}</button>
+                  className={cn("rounded-md border px-3 py-1 text-xs font-medium", accountId === m.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(m.name)}</button>
               ))}
             </div>
             {canReference

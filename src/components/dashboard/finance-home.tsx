@@ -198,7 +198,7 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
           <Panel level={3} title={t("Where income comes from")} subtitle={periodLabel(p, t)}>
             {streams.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing was earned in this period.")}</p>
               : <Donut center={{ label: t("earned"), value: formatTZS(earned) }} data={streams} />}
-            {ov.earned.refunds > 0 && <p className="mt-2 text-[11px] text-muted-foreground">{t("Refunds of {amount} are taken off the total.", { amount: formatTZS(ov.earned.refunds) })}</p>}
+            {ov.earned.refunds > 0 && <p className="mt-2 text-[12px] text-muted-foreground">{t("Refunds of {amount} are taken off the total.", { amount: formatTZS(ov.earned.refunds) })}</p>}
           </Panel>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
@@ -206,12 +206,12 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
             {ov.received.byMethod.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing was received in this period.")}</p> : (
               <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <Donut center={{ label: t("received"), value: formatTZS(ov.received.total) }} data={ov.received.byMethod.filter((m) => m.amount > 0).map((m) => ({ name: t(m.method), value: m.amount }))} />
-                <HBars empty="" rows={ov.received.byAccount.filter((a) => a.received > 0).map((a) => ({ label: t(a.name), value: a.received, color: "#0ea5e9" }))} />
+                <HBars empty="" rows={ov.received.byAccount.filter((a) => a.received > 0).map((a) => ({ label: t(a.name), value: a.received, color: "#e2914a" }))} />
               </div>
             )}
           </Panel>
           <Panel level={3} title={t("Where the money went")} subtitle={`${t("Expenses by category")} · ${periodLabel(p, t)}`} action={link(["expenses.record", "expenses.view_all"], `/staff/expenses?from=${p.from}&to=${p.to}`, t("Expenses"))}>
-            <HBars empty={t("No expenses were recorded in this period.")} rows={spend.byCategory.filter((c) => c.amount > 0).slice(0, 7).map((c) => ({ label: t(c.name), value: c.amount, color: "#f43f5e" }))} />
+            <HBars empty={t("No expenses were recorded in this period.")} rows={spend.byCategory.filter((c) => c.amount > 0).slice(0, 7).map((c) => ({ label: t(c.name), value: c.amount, color: "#b5303f" }))} />
             {spend.pending.count > 0 && <p className="mt-3 rounded-xl bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-700">{t.plural(spend.pending.count, "{n} more expense waiting for approval · {amount}", "{n} more expenses waiting for approval · {amount}", { amount: formatTZS(spend.pending.amount) })}</p>}
           </Panel>
         </div>
@@ -229,10 +229,10 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel level={3} title={t("Who owes the hotel")} subtitle={t("Right now — whatever the period")} action={link(["finance.view"], "/staff/finance/receivables", t("Who owes us"))}>
             <HBars empty={t("Nobody owes the hotel anything.")} rows={[
-              { label: t("Guests"), value: ov.owed.guests.amount, sub: t.plural(ov.owed.guests.count, "{n} stay", "{n} stays"), color: "#f43f5e" },
-              { label: t("Companies"), value: ov.owed.companies.amount, sub: t.plural(ov.owed.companies.count, "{n} invoice", "{n} invoices"), color: "#8b5cf6" },
-              { label: t("Meeting room"), value: ov.owed.meetings.amount, color: "#f59e0b" },
-              { label: t("Restaurant"), value: ov.owed.restaurant.amount, sub: t.plural(ov.owed.restaurant.count, "{n} order", "{n} orders"), color: "#0ea5e9" },
+              { label: t("Guests"), value: ov.owed.guests.amount, sub: t.plural(ov.owed.guests.count, "{n} stay", "{n} stays"), color: "#b5303f" },
+              { label: t("Companies"), value: ov.owed.companies.amount, sub: t.plural(ov.owed.companies.count, "{n} invoice", "{n} invoices"), color: "#1f5596" },
+              { label: t("Meeting room"), value: ov.owed.meetings.amount, color: "#c9a45c" },
+              { label: t("Restaurant"), value: ov.owed.restaurant.amount, sub: t.plural(ov.owed.restaurant.count, "{n} order", "{n} orders"), color: "#e2914a" },
             ].filter((r) => r.value > 0)} />
             {owing && owing.total > 0 && (
               <>
@@ -260,8 +260,8 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
             ]} />
             <div className="mt-3">
               <HBars empty="" rows={[
-                { label: t("Front desk — rooms and bookings"), value: ov.cash.rooms, color: "#10b981" },
-                { label: t("Restaurant — the Counter"), value: ov.cash.restaurant, color: "#0ea5e9" },
+                { label: t("Front desk — rooms and bookings"), value: ov.cash.rooms, color: "#2f8a5f" },
+                { label: t("Restaurant — the Counter"), value: ov.cash.restaurant, color: "#e2914a" },
                 { label: t("Other sales"), value: ov.cash.other, color: "#94a3b8" },
               ].filter((r) => r.value > 0)} />
             </div>
@@ -271,11 +271,11 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
                 <DataTable label={t("Cash with staff")} empty="" head={[t("Person"), t("Since"), t("Amount")]} right={[2]}
                   rows={ov.holders.slice(0, 5).map((h) => [
                     <span key="n" className="font-medium">{h.name}</span>, <span key="s" className="text-muted-foreground">{t.dateTime(h.since)}</span>,
-                    <span key="a">{h.expected > 0 ? formatTZS(h.expected) : "—"}{h.waitingCount > 0 && <span className="block text-[11px] text-amber-700">{t("{amount} waiting for you", { amount: formatTZS(h.waitingAmount) })}</span>}</span>,
+                    <span key="a">{h.expected > 0 ? formatTZS(h.expected) : "—"}{h.waitingCount > 0 && <span className="block text-[12px] text-amber-700">{t("{amount} waiting for you", { amount: formatTZS(h.waitingAmount) })}</span>}</span>,
                   ])} />
               </div>
             )}
-            {handoverRights && <p className="mt-3 text-[11px] text-muted-foreground">{t("A handover only confirms who holds the cash. It is never new income.")}</p>}
+            {handoverRights && <p className="mt-3 text-[12px] text-muted-foreground">{t("A handover only confirms who holds the cash. It is never new income.")}</p>}
           </Panel>
         </div>
       </section>
@@ -289,10 +289,10 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
               <div className="grid gap-5 2xl:grid-cols-2">
                 <Pipeline steps={[
                   { label: t("Asked for"), amount: purchases.position.requested.amount, sub: t("estimates"), color: "#94a3b8" },
-                  { label: t("Approved"), amount: purchases.position.approved.amount, sub: t("budgets, not yet ordered"), color: "#0ea5e9" },
-                  { label: t("Ordered"), amount: purchases.position.ordered.amount, sub: t("committed to suppliers"), color: "#8b5cf6" },
-                  { label: t("Invoiced"), amount: purchases.position.invoiced.amount, sub: t.plural(purchases.position.invoiced.count, "{n} invoice", "{n} invoices"), color: "#f59e0b" },
-                  { label: t("Paid"), amount: purchases.position.paid.amount, sub: t("the expense, once paid"), color: "#10b981" },
+                  { label: t("Approved"), amount: purchases.position.approved.amount, sub: t("budgets, not yet ordered"), color: "#e2914a" },
+                  { label: t("Ordered"), amount: purchases.position.ordered.amount, sub: t("committed to suppliers"), color: "#1f5596" },
+                  { label: t("Invoiced"), amount: purchases.position.invoiced.amount, sub: t.plural(purchases.position.invoiced.count, "{n} invoice", "{n} invoices"), color: "#c9a45c" },
+                  { label: t("Paid"), amount: purchases.position.paid.amount, sub: t("the expense, once paid"), color: "#2f8a5f" },
                 ]} />
                 <div>
                   <FigureCards items={[
@@ -348,14 +348,14 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
             <DataTable label={t("Latest money in")} empty={t("Nothing was received in this period.")} head={[t("When"), t("For"), t("How"), t("Amount")]} right={[3]}
               rows={payments.map((x) => [
                 <span key="w" className="whitespace-nowrap text-muted-foreground">{t.dateTime(x.at)}</span>, x.for ?? <span key="f" className="text-muted-foreground">—</span>,
-                <span key="m">{t(x.method)}{x.account !== x.method && <span className="block text-[11px] text-muted-foreground">{t(x.account)}</span>}</span>, <span key="a" className="font-medium">{formatTZS(x.amount)}</span>,
+                <span key="m">{t(x.method)}{x.account !== x.method && <span className="block text-[12px] text-muted-foreground">{t(x.account)}</span>}</span>, <span key="a" className="font-medium">{formatTZS(x.amount)}</span>,
               ])} />
           </Panel>
           <Panel level={3} title={t("Latest expenses")} subtitle={periodLabel(p, t)} action={link(["expenses.record", "expenses.view_all"], `/staff/expenses?from=${p.from}&to=${p.to}`, t("Expenses"))}>
             <DataTable label={t("Latest expenses")} empty={t("No expenses were recorded in this period.")} head={[t("When"), t("What"), t("By"), t("Amount")]} right={[3]}
               rows={spend.recent.map((x) => [
                 <span key="w" className="whitespace-nowrap text-muted-foreground">{t.dateTime(x.spentAt.toISOString())}</span>,
-                <span key="d">{x.description}<span className="block text-[11px] text-muted-foreground">{t(x.category.name)}{x.status === "PENDING_APPROVAL" ? ` · ${t("waiting for approval")}` : ""}</span></span>,
+                <span key="d">{x.description}<span className="block text-[12px] text-muted-foreground">{t(x.category.name)}{x.status === "PENDING_APPROVAL" ? ` · ${t("waiting for approval")}` : ""}</span></span>,
                 x.createdBy.fullName, <span key="a" className="font-medium">{formatTZS(x.amount)}</span>,
               ])} />
           </Panel>
@@ -370,7 +370,7 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
         </Suspense>
       </section>
 
-      <p className="text-[11px] text-muted-foreground">{t("Earned is what the hotel earned; received is what really came in; still owed is what is unpaid right now; account balances are the hotel's own records. They are never added together.")}</p>
+      <p className="text-[12px] text-muted-foreground">{t("Earned is what the hotel earned; received is what really came in; still owed is what is unpaid right now; account balances are the hotel's own records. They are never added together.")}</p>
     </div>
   );
 }

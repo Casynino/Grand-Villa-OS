@@ -94,7 +94,7 @@ function Figure({ label, value, sub, tone }: { label: string; value: string; sub
     <div className="min-w-0">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className={`mt-1 text-xl font-semibold tabular-nums ${tone ?? ""}`}>{value}</p>
-      {sub && <p className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">{sub}</p>}
+      {sub && <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">{sub}</p>}
     </div>
   );
 }

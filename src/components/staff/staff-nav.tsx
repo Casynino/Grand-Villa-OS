@@ -96,7 +96,7 @@ export function StaffNav({ sections, home, onNavigate }: { sections: NavSection[
             <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={cn(row, active ? rowOn : rowOff)}>
               <Icon className={cn("size-[15px] shrink-0", active ? "text-(--staff-gold)" : "text-slate-400")} />
               <span className="flex-1 truncate">{t.ctx("nav", item.label)}</span>
-              {item.badge ? <span className="rounded-full bg-rose-500 px-1.5 text-[11px] font-semibold tabular-nums text-white" aria-label={t("{n} new", { n: item.badge })}>{item.badge}</span> : null}
+              {item.badge ? <span className="rounded-full bg-rose-500 px-1.5 text-[12px] font-semibold tabular-nums text-white" aria-label={t("{n} new", { n: item.badge })}>{item.badge}</span> : null}
             </Link>
           </li>
         );
@@ -138,7 +138,7 @@ export function StaffNav({ sections, home, onNavigate }: { sections: NavSection[
             <Link key={section.title} href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={cn(row, "font-medium", active ? rowOn : "text-slate-500 hover:bg-slate-100 hover:text-slate-900")}>
               <Icon className={cn("size-[15px] shrink-0", active ? "text-(--staff-gold)" : "text-slate-400")} />
               <span className="flex-1 truncate">{t.ctx("nav", item.label)}</span>
-              {item.badge ? <span className="rounded-full bg-rose-500 px-1.5 text-[11px] font-semibold tabular-nums text-white" aria-label={t("{n} new", { n: item.badge })}>{item.badge}</span> : null}
+              {item.badge ? <span className="rounded-full bg-rose-500 px-1.5 text-[12px] font-semibold tabular-nums text-white" aria-label={t("{n} new", { n: item.badge })}>{item.badge}</span> : null}
             </Link>
           );
         }
@@ -154,7 +154,7 @@ export function StaffNav({ sections, home, onNavigate }: { sections: NavSection[
                 here ? "text-slate-800" : "text-slate-500 hover:text-slate-900", "hover:bg-slate-100")}>
               <SIcon className={cn("size-[15px] shrink-0", here ? "text-(--staff-gold)" : "text-slate-400")} />
               <span className="flex-1 truncate">{t.ctx("nav", section.title)}</span>
-              {!open && waiting > 0 && <span className="rounded-full bg-rose-500 px-1.5 text-[11px] font-semibold normal-case tracking-normal tabular-nums text-white" aria-label={t("{n} new", { n: waiting })}>{waiting}</span>}
+              {!open && waiting > 0 && <span className="rounded-full bg-rose-500 px-1.5 text-[12px] font-semibold normal-case tracking-normal tabular-nums text-white" aria-label={t("{n} new", { n: waiting })}>{waiting}</span>}
               {!open && here && waiting === 0 && <span className="size-1.5 rounded-full bg-[oklch(0.72_0.12_80)]" aria-hidden />}
               <ChevronRight className={cn("size-3.5 shrink-0 text-slate-400", animate && "transition-transform duration-200 motion-reduce:transition-none", open && "rotate-90")} aria-hidden />
             </button>

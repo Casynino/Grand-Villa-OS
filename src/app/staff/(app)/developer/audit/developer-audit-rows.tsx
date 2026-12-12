@@ -67,7 +67,7 @@ function Badges({ row, t }: { row: AuditRow; t: T }) {
   return (
     <span className="col-start-2 row-start-2 flex flex-wrap items-center gap-1.5 md:col-start-3 md:row-start-1 md:flex-col md:items-end">
       {row.actorType === "DEVELOPER" && (
-        <span data-badge="developer" className="inline-flex h-5 items-center rounded-full bg-amber-500/15 px-2 text-xs font-semibold text-amber-800">{t("Developer")}</span>
+        <span data-badge="developer" className="inline-flex h-5 items-center rounded-md bg-amber-500/15 px-2 text-xs font-semibold text-amber-800">{t("Developer")}</span>
       )}
       {row.ok ? (
         <span data-result="ok" className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
@@ -78,7 +78,7 @@ function Badges({ row, t }: { row: AuditRow; t: T }) {
           <CircleX className="size-3.5" aria-hidden="true" />{t("Failed")}
         </span>
       )}
-      <span data-badge="module" className="inline-flex h-5 max-w-[12rem] items-center truncate rounded-full border border-border px-2 text-xs text-muted-foreground" title={row.entityType}>{row.entityType}</span>
+      <span data-badge="module" className="inline-flex h-5 max-w-[12rem] items-center truncate rounded-md border border-border px-2 text-xs text-muted-foreground" title={row.entityType}>{row.entityType}</span>
     </span>
   );
 }

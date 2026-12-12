@@ -6,7 +6,7 @@ import { msg } from "@/i18n/msg";
 
 export type MoneyPoint = { key: string; label: string; income: number; expenses: number; received: number };
 
-const INCOME = "#8b5cf6", EXPENSES = "#f43f5e", RECEIVED = "#0ea5e9";
+const INCOME = "#1f5596", EXPENSES = "#b5303f", RECEIVED = "#e2914a";
 const tzs = (v: number) => `TZS ${Math.round(v).toLocaleString("en-US")}`;
 const EARNED = msg("Earned"), SPENT = msg("Spent"), RECEIVED_LABEL = msg("Received");
 const whole = (v: number) => Math.round(v).toLocaleString("en-US");

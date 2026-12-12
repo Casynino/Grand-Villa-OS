@@ -56,7 +56,7 @@ export async function FinanceTabs({ active, limited, actions }: {
       ...(tab.href === "/staff/expenses" && purchases ? [{ href: "/staff/procurement", label: msg("Purchases") }] : []),
     ]);
   const bar = (
-    <nav aria-label={t("Finance")} className="-mx-1 min-w-0 flex-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+    <nav aria-label={t("Finance")} className="-mx-1 min-w-0 max-w-full overflow-x-auto xl:flex-1 px-1 pb-0.5 [scrollbar-width:none]">
       {/* As wide as the cards below; the tabs share the width (and scroll on a phone) */}
       <div className="flex w-full min-w-max items-center gap-0.5 rounded-2xl border border-border/70 bg-card p-1 shadow-[0_1px_2px_rgba(21,28,45,0.04)]">
         {tabs.map((tab) => (
@@ -70,7 +70,7 @@ export async function FinanceTabs({ active, limited, actions }: {
     </nav>
   );
   if (!actions) return bar;
-  return <div className="flex flex-wrap items-center gap-2">{bar}<div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div></div>;
+  return <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center">{bar}<div className="flex shrink-0 flex-wrap items-center gap-2 xl:justify-end">{actions}</div></div>;
 }
 
 export const PERIODS: { key: PeriodPreset | "custom"; label: string }[] = [

@@ -48,7 +48,7 @@ export async function ArrivalsSummary({ s, today, canCheckIn, show = 3 }: { s: S
   return (
     <section aria-label={t("Arrivals today")} className="space-y-4 rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("To check in · {n}", { n: toCome.length })}</p>
+        <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("To check in · {n}", { n: toCome.length })}</p>
         {toCome.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border px-4 py-5 text-center text-sm text-muted-foreground">
             {s.total ? t("Everyone due today is checked in.") : t("Nobody is due to arrive today.")}
@@ -69,7 +69,7 @@ export async function ArrivalsSummary({ s, today, canCheckIn, show = 3 }: { s: S
                         <div className="min-w-0">
                           <Link href={`/staff/reservations/${p.id}`} className="block truncate font-semibold after:absolute after:inset-0">{p.name}</Link>
                           <span className="block truncate text-xs text-muted-foreground">{p.phone ?? t("No phone")} · <span className="font-mono">{p.reference}</span> · {t(p.source)}{p.company ? ` · ${company(p.company)}` : ""}</span>
-                          <span className="flex min-w-0 items-center text-[11px] text-muted-foreground">
+                          <span className="flex min-w-0 items-center text-[12px] text-muted-foreground">
                             <span className="truncate">{t("Booked by {name}", { name: p.bookedBy ?? t("website") })}</span>
                             {bookedTag(p)}
                           </span>
@@ -85,8 +85,8 @@ export async function ArrivalsSummary({ s, today, canCheckIn, show = 3 }: { s: S
                         <span className="block truncate text-xs text-muted-foreground">{st.note}</span>
                       </div>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pl-12 lg:block lg:pl-0">
-                        <span className={cn("inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold", st.tone)}>{st.tag}</span>
-                        <span className="text-[11px] font-medium lg:mt-1 lg:block">
+                        <span className={cn("inline-flex whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-semibold", st.tone)}>{st.tag}</span>
+                        <span className="text-[12px] font-medium lg:mt-1 lg:block">
                           {p.notHeld ? <span className="text-orange-700">{t("Not paid · room not held")}</span>
                             : p.pending ? <span className="text-amber-700">{t("Unpaid")}{p.holdUntil ? ` · ${t("held till {time}", { time: t.dateTime(p.holdUntil) })}` : ""}</span>
                             : p.billTo === "GROUP" ? <span className="text-violet-700">{t("Group pays")}</span>
@@ -96,7 +96,7 @@ export async function ArrivalsSummary({ s, today, canCheckIn, show = 3 }: { s: S
                       </div>
                       <div className={cn("whitespace-nowrap pl-12 text-sm font-semibold tabular-nums lg:pl-0 lg:text-right", p.balance > 0 ? "text-rose-700" : p.balance < 0 ? "text-amber-700" : "text-emerald-700")}>
                         {p.balance > 0 ? <>{p.paidAmount > 0 ? t("Owes") : t("Unpaid")} {formatTZS(p.balance)}</> : p.balance < 0 ? t("Credit {amount}", { amount: formatTZS(-p.balance) }) : p.net > 0 ? t("Paid") : "—"}
-                        <span className="ml-1.5 text-[11px] font-normal text-muted-foreground lg:ml-0 lg:block">{t("of {amount}", { amount: formatTZS(p.net) })}</span>
+                        <span className="ml-1.5 text-[12px] font-normal text-muted-foreground lg:ml-0 lg:block">{t("of {amount}", { amount: formatTZS(p.net) })}</span>
                       </div>
                       <div className="relative z-10 flex items-center gap-1.5 pl-12 lg:justify-end lg:pl-0">
                         {p.phone && (

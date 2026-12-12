@@ -46,14 +46,14 @@ export function WaiterChips({ value, onChange }: { value: string; onChange: (id:
         const on = value === w.id;
         return (
           <button key={w.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(on ? "" : w.id)} title={w.number ? `${w.name} · ${w.number}` : w.name}
-            className={cn("inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-sm font-medium transition",
+            className={cn("inline-flex items-center gap-1.5 rounded-md border py-1 pl-1 pr-3 text-sm font-medium transition",
               on ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.16)] text-foreground" : "border-border/80 text-muted-foreground hover:bg-muted hover:text-foreground")}>
             <span className="relative">
-              <Initials name={w.name} className="size-6 text-[9px]" />
+              <Initials name={w.name} className="size-6 text-[10px]" />
               {w.onShiftSince && <span className="absolute -right-0.5 -bottom-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-card" aria-label={t("On shift")} />}
             </span>
             {first(w.name)}
-            {w.number && <span className="font-mono text-[10px] text-muted-foreground">{w.number}</span>}
+            {w.number && <span className="font-mono text-[11px] text-muted-foreground">{w.number}</span>}
           </button>
         );
       })}

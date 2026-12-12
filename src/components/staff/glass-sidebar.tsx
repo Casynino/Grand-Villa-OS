@@ -221,7 +221,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
   );
 
   const itemBadge = (item: NavItem) => item.badge ? (
-    <span className="rounded-full bg-rose-500 px-1.5 text-[10px] font-bold leading-4 tabular-nums text-white" aria-label={t("{n} new", { n: item.badge })}>{item.badge}</span>
+    <span className="rounded-full bg-rose-500 px-1.5 text-[11px] font-bold leading-4 tabular-nums text-white" aria-label={t("{n} new", { n: item.badge })}>{item.badge}</span>
   ) : null;
 
   const row = (item: NavItem, child = false, where: string | null = null) => {
@@ -230,11 +230,12 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
     return (
       <li key={`${item.href}:${item.label}`}>
         <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
-          className={cn("relative flex items-center gap-3 rounded-lg", FOCUS, child ? (phone ? "min-h-10 px-3 py-2 text-[14.5px]" : "px-3 py-1.5 text-[13px]") : (phone ? "min-h-11 px-3 py-2.5 text-[15.5px]" : "px-3 py-2 text-[13px]"),
+          className={cn("relative flex items-center gap-3 rounded-lg", FOCUS, child ? (phone ? "min-h-11 px-3 py-2 text-[15px]" : "px-3 py-[7px] text-[13.5px]") : (phone ? "min-h-12 px-3 py-2.5 text-[16px]" : "px-3 py-2 text-[14px]"),
             active ? "glass-active font-medium g-strong" : "glass-row g-text g-hover")}>
-          <Icon className={cn("shrink-0", phone ? (child ? "size-[18px]" : "size-[21px]") : (child ? "size-4" : "size-[18px]"), active && "g-gold")} />
+          {/* Inside a group the words carry it; only the first level has icons. */}
+          {!child && <Icon className={cn("shrink-0", phone ? "size-[21px]" : "size-[18px]", active && "g-gold")} />}
           <span className="min-w-0 flex-1 truncate">{nav(item.label)}</span>
-          {where ? <span className="shrink-0 text-[11px] g-soft">{where}</span> : null}
+          {where ? <span className="shrink-0 text-[12px] g-soft">{where}</span> : null}
           {itemBadge(item)}
         </Link>
       </li>
@@ -243,7 +244,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
 
   const shiftRow = shift ? (
     <Link href={shift.href} onClick={onNavigate} data-hint={shift.label}
-      className={cn("flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold", FOCUS,
+      className={cn("flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold", FOCUS,
         shift.on ? "bg-emerald-500/12 text-emerald-300 ring-1 ring-inset ring-emerald-500/30" : "bg-amber-500/12 text-amber-300 ring-1 ring-inset ring-amber-500/30")}>
       <span className={cn("size-1.5 shrink-0 rounded-full", shift.on ? "animate-pulse bg-emerald-400" : "bg-amber-400")} />
       <span className="min-w-0 truncate">{shift.label}</span>
@@ -279,7 +280,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
               <X className="size-3.5" /><span className="sr-only">{t("Clear search")}</span>
             </button>
           ) : (
-            <kbd className="glass-kbd g-soft hidden shrink-0 rounded-md px-1.5 py-0.5 font-sans text-[10px] font-semibold lg:block">{shortcut}</kbd>
+            <kbd className="glass-kbd g-soft hidden shrink-0 rounded-md px-1.5 py-0.5 font-sans text-[11px] font-semibold lg:block">{shortcut}</kbd>
           )}
         </label>
         {mode === "desktop" && bell ? <div className="-mr-1 shrink-0 text-[var(--glass-text)]">{bell}</div> : null}
@@ -311,10 +312,10 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
                   return (
                     <div key={g.title} className="mt-0.5">
                       <button type="button" onClick={() => folds.toggle(g.title)} aria-expanded={open}
-                        className={cn("glass-row g-hover flex w-full items-center gap-3 rounded-lg px-3 text-left font-medium", FOCUS, phone ? "min-h-11 py-2.5 text-[15.5px]" : "py-2 text-[13px]", here ? "g-strong" : "g-text")}>
+                        className={cn("glass-row g-hover flex w-full items-center gap-3 rounded-lg px-3 text-left font-medium", FOCUS, phone ? "min-h-12 py-2.5 text-[16px]" : "py-2 text-[14px]", here ? "g-strong" : "g-text")}>
                         <GroupIcon className={cn("shrink-0", phone ? "size-[21px]" : "size-[18px]", here ? "g-gold" : "g-icon")} />
                         <span className="min-w-0 flex-1 truncate">{nav(g.title)}</span>
-                        {!open && waiting > 0 && <span className="rounded-full bg-rose-500 px-1.5 text-[10px] font-bold leading-4 tabular-nums text-white" aria-label={t("{n} new", { n: waiting })}>{waiting}</span>}
+                        {!open && waiting > 0 && <span className="rounded-full bg-rose-500 px-1.5 text-[11px] font-bold leading-4 tabular-nums text-white" aria-label={t("{n} new", { n: waiting })}>{waiting}</span>}
                         {!open && here && waiting === 0 && <span className="size-1.5 rounded-full bg-[oklch(0.76_0.13_82)]" aria-hidden />}
                         <ChevronDown className={cn("g-icon shrink-0", phone ? "size-[17px]" : "size-[15px]", folds.animate && "transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")} />
                       </button>
@@ -342,7 +343,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
       <div className="pb-2 pt-4">{brand(true)}</div>
       {bell ? <div className="mb-0.5 text-[var(--glass-text)]">{bell}</div> : null}
       <button type="button" data-hint={t("Search pages")} onClick={() => { focusAfterOpen.current = true; onCollapsedChange?.(false); }}
-        className={cn("glass-row g-text g-hover mb-1 grid size-11 shrink-0 place-items-center rounded-full", FOCUS)}>
+        className={cn("glass-row g-text g-hover mb-1 grid size-11 shrink-0 place-items-center rounded-md", FOCUS)}>
         <Search className="size-[18px]" /><span className="sr-only">{t("Search pages")}</span>
       </button>
       {shift ? (
@@ -363,7 +364,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
               const active = item.href === activeHref;
               return (
                 <Link key={`${item.href}:${item.label}`} href={item.href} data-hint={nav(item.label)} aria-current={active ? "page" : undefined}
-                  className={cn("relative mb-0.5 grid size-10 shrink-0 place-items-center rounded-full", FOCUS, active ? "glass-active g-strong" : "glass-row g-soft g-hover")}>
+                  className={cn("relative mb-0.5 grid size-10 shrink-0 place-items-center rounded-md", FOCUS, active ? "glass-active g-strong" : "glass-row g-soft g-hover")}>
                   <Icon className={cn("size-[17px]", active && "g-gold")} />
                   {item.badge ? <span className="absolute right-0.5 top-0.5 size-2 rounded-full bg-rose-500" aria-hidden /> : null}
                   <span className="sr-only">{nav(item.label)}</span>
@@ -394,7 +395,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
   return (
     <aside aria-label={t("Staff navigation")}
       onPointerOver={(e) => showHint(e.target)} onPointerLeave={() => setHint(null)} onFocusCapture={(e) => showHint(e.target)} onBlurCapture={() => setHint(null)}
-      className={cn("fixed inset-y-0 left-0 z-30 hidden lg:block print:hidden", rail ? "w-[4.5rem]" : "w-60")}>
+      className={cn("fixed inset-y-0 left-0 z-30 hidden lg:block print:hidden", rail ? "w-[4.75rem]" : "w-64")}>
       <div className={"glass-panel flex h-full flex-col"}>{rail ? railView : full}</div>
 
       {/* Fold and unfold, on the panel's own edge. */}
@@ -405,7 +406,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
           <span className="sr-only">{collapsed ? t("Expand") : t("Collapse")}</span>
         </button>
         <span className="glass-chip pointer-events-none absolute left-9 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold opacity-0 shadow-lg transition group-hover:opacity-100">
-          {collapsed ? t("Expand") : t("Collapse")} <kbd className="ml-1 rounded bg-white/10 px-1 font-sans text-[10px] opacity-70">[</kbd>
+          {collapsed ? t("Expand") : t("Collapse")} <kbd className="ml-1 rounded bg-white/10 px-1 font-sans text-[11px] opacity-70">[</kbd>
         </span>
       </div>
 
@@ -446,21 +447,22 @@ function Footer({ mode, rail, user, languages, onNavigate }: {
     <div className={cn("shrink-0", rail ? "flex flex-col items-center pb-3" : "px-3 pb-3", mode === "sheet" && "pb-[max(0.75rem,env(safe-area-inset-bottom))]")}>
       <div aria-hidden className="glass-divider mb-2 w-full" />
       <DropdownMenu>
-        <DropdownMenuTrigger render={<button type="button" title={user.name} data-hint={user.name} className={cn("glass-row flex w-full items-center gap-3 rounded-full text-left", FOCUS, rail ? "justify-center p-1" : "px-2 py-2")} />}>
+        <DropdownMenuTrigger render={<button type="button" title={user.name} data-hint={user.name} className={cn("glass-row flex w-full items-center gap-3 rounded-md text-left", FOCUS, rail ? "justify-center p-1" : "px-2 py-2")} />}>
           <Initials name={user.name} className={cn("text-xs", mode === "sheet" ? "size-11" : "size-10", user.developer && "ring-2 ring-fuchsia-500")} />
           {rail ? <span className="sr-only">{user.name}</span> : (
             <span className="min-w-0 flex-1 leading-tight">
               <span className={cn("g-strong block truncate font-semibold", mode === "sheet" ? "text-base" : "text-sm")}>{firstName}</span>
-              <span className={cn("block truncate text-[11px]", user.developer ? "font-semibold text-fuchsia-300" : "g-soft")}>{user.developer && !user.workAs ? t("Developer") : t(user.role)}</span>
+              <span className={cn("block truncate text-[12px]", user.developer ? "font-semibold text-fuchsia-300" : "g-soft")}>{user.developer && !user.workAs ? t("Developer") : t(user.role)}</span>
             </span>
           )}
+          {rail ? null : <ChevronDown className="g-icon size-4 shrink-0 rotate-180" aria-hidden />}
         </DropdownMenuTrigger>
         <DropdownMenuContent side={rail ? "right" : "top"} align={rail ? "end" : "start"} sideOffset={rail ? 12 : 8} className="w-56 rounded-xl p-1 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.55)]">
           {/* Base UI: a menu label must sit inside a group, or the menu throws (error 31) the moment it opens. */}
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2.5 pb-1.5 pt-1 font-normal">
               <span className="block break-words text-[13px] font-semibold leading-snug text-foreground">{user.name}</span>
-              <span className={cn("block truncate text-[11px]", user.developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{user.developer && !user.workAs ? t("Developer") : t(user.role)}</span>
+              <span className={cn("block truncate text-[12px]", user.developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{user.developer && !user.workAs ? t("Developer") : t(user.role)}</span>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           {/* The account page of the person shown — the Developer's own, or (working as someone) that person's, as they see it. */}

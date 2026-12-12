@@ -90,7 +90,7 @@ export function PeopleTab({ t, data, person, right, inspection, when, timezone, 
                   <span className="block text-sm font-semibold">{t(r.name)}</span>
                   {r.description && <span className="block truncate text-xs text-muted-foreground" title={t(r.description)}>{t(r.description)}</span>}
                 </span>
-                <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", r.active > 0 ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}>{t("{n} active", { n: r.active })}</span>
+                <span className={cn("shrink-0 rounded-md px-2.5 py-0.5 text-xs font-medium", r.active > 0 ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}>{t("{n} active", { n: r.active })}</span>
                 <span className="w-7 shrink-0 text-right text-xl font-semibold tabular-nums">{r.total}</span>
               </li>
             );

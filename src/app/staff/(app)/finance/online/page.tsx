@@ -65,7 +65,7 @@ export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/s
             <div className="flex items-center gap-3">
               <span className={cn("grid size-11 place-items-center rounded-2xl", active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}><Smartphone className="size-5" /></span>
               <div className="leading-tight">
-                <h1 className="text-lg font-semibold">{t("Online payment · NTZS")}</h1>
+                <h1 className="staff-title">{t("Online payment · NTZS")}</h1>
                 <p className="text-sm text-muted-foreground">{!state.connected ? t("Not set up") : active ? (state.live ? t("Connected · active · live mode") : t("Connected · active · test mode")) : t("Connected · switched off")}</p>
               </div>
             </div>
@@ -146,12 +146,12 @@ export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/s
                   <td className="px-4 py-2.5">{r.customer ?? "—"}<span className="block text-xs tabular-nums text-muted-foreground">{r.phone}</span></td>
                   <td className="px-4 py-2.5 text-right font-semibold tabular-nums">{tzs(r.amount)}</td>
                   <td className="px-4 py-2.5">
-                    <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", STATUS[r.status]?.cls)}>{STATUS[r.status] ? t(STATUS[r.status].label) : r.status}</span>
+                    <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-semibold", STATUS[r.status]?.cls)}>{STATUS[r.status] ? t(STATUS[r.status].label) : r.status}</span>
                     {r.attention && <span className="mt-1 block max-w-56 text-xs text-amber-700">{r.attention}</span>}
                     {r.error && <span className="mt-1 block max-w-56 text-xs text-muted-foreground">{r.error}</span>}
                     {r.status !== "COMPLETED" && r.reference && <span className="block"><CheckPayment id={r.id} /></span>}
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-xs">{r.reference ?? "—"}{!r.live && <span className="ml-1 rounded bg-muted px-1 py-px font-sans text-[10px]">{t("test")}</span>}</td>
+                  <td className="px-4 py-2.5 font-mono text-xs">{r.reference ?? "—"}{!r.live && <span className="ml-1 rounded bg-muted px-1 py-px font-sans text-[11px]">{t("test")}</span>}</td>
                   <td className="px-4 py-2.5 text-xs">{r.by}</td>
                 </tr>
               ))}

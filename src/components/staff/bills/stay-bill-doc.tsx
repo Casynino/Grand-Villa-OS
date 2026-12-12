@@ -50,10 +50,10 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
       if (same) same.lines.push(c); else blocks.push({ key: c.id, order: c.order, lines: [c] });
     }
     return blocks.flatMap((b) => {
-      if (!b.order) return b.lines.map((c) => row(c.id, <>{c.description}<span className="block text-[11px] text-black/45">{date(c.date, false)}</span></>, "", "", money(c.amount)));
+      if (!b.order) return b.lines.map((c) => row(c.id, <>{c.description}<span className="block text-[12px] text-black/45">{date(c.date, false)}</span></>, "", "", money(c.amount)));
       const subtotal = b.lines.reduce((sum, c) => sum + c.amount, 0);
       return [
-        <tr key={`o-${b.key}`}><td colSpan={4} className="pb-0.5 pt-2.5 align-top"><span className="font-medium">{b.order.heading}</span><span className="text-[11px] text-black/45"> · {date(b.lines[0].date, false)}</span></td></tr>,
+        <tr key={`o-${b.key}`}><td colSpan={4} className="pb-0.5 pt-2.5 align-top"><span className="font-medium">{b.order.heading}</span><span className="text-[12px] text-black/45"> · {date(b.lines[0].date, false)}</span></td></tr>,
         ...b.lines.map((c) => row(c.id, <span className="block pl-3">{c.description}</span>, "", "", money(c.amount), b.lines.length > 1)),
         ...(b.lines.length > 1 ? [row(`s-${b.key}`, <span className="block pl-3 text-xs font-semibold text-black/55">{t("Order subtotal")}</span>, "", "", money(subtotal))] : []),
       ];
@@ -78,7 +78,7 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
           <tbody>
             {bill.rooms.length > 0 && group(meeting ? t("Meeting room") : t("Accommodation"))}
             {bill.rooms.flatMap((r) => [
-              row(r.id, <><span className="font-medium">{meeting ? t("Meeting room") : t("Room {room}", { room: r.number })}</span><span className="text-black/55"> · {t(r.type)}</span><span className="block text-[11px] text-black/45">{r.dayUse ? t("Short stay") : t("From {date}", { date: date(r.from, false) })}{r.dated ? ` · ${t("prices vary by date")}` : ""}</span></>,
+              row(r.id, <><span className="font-medium">{meeting ? t("Meeting room") : t("Room {room}", { room: r.number })}</span><span className="text-black/55"> · {t(r.type)}</span><span className="block text-[12px] text-black/45">{r.dayUse ? t("Short stay") : t("From {date}", { date: date(r.from, false) })}{r.dated ? ` · ${t("prices vary by date")}` : ""}</span></>,
                 String(r.nights || 1), money(r.rate), money(r.gross)),
               ...(r.discount > 0 ? [row(`${r.id}-d`, <span className="text-[#0f7a47]">{t("Discount · Room {room}", { room: r.number })}</span>, "", "", `− ${money(r.discount)}`, true)] : []),
             ])}
@@ -97,14 +97,14 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
           {tot.paid !== 0 && <div className="flex justify-between py-0.5 text-[#0f7a47]"><dt>{t("Paid")}</dt><dd className="tabular-nums">− {money(tot.paid)}</dd></div>}
           {toCompany && <div className="flex justify-between py-0.5 text-[#5b3fc4]"><dt>{t("Billed to {company}", { company })}</dt><dd className="tabular-nums">− {money(tot.company)}</dd></div>}
           <DueBar due={Math.max(0, tot.balance)} label={tot.balance > 0 ? t("Balance due") : t("Balance")} t={t} />
-          {tot.balance < 0 && <p className="mt-1 text-right text-[11px] text-black/55">{t("In credit: TZS {amount}", { amount: money(-tot.balance) })}</p>}
+          {tot.balance < 0 && <p className="mt-1 text-right text-[12px] text-black/55">{t("In credit: TZS {amount}", { amount: money(-tot.balance) })}</p>}
         </dl>
       </section>
 
       {bill.payments.length > 0 && (
         <section className="px-5 pt-6 sm:px-8">
           <p className="text-xs font-semibold text-[#885b24]">{t("Payments")}</p>
-          <table className="mt-1.5 w-full border-collapse text-[12px]">
+          <table className="mt-1.5 w-full border-collapse text-[13px]">
             <tbody>
               {bill.payments.map((p) => (
                 <tr key={p.id} className="border-b border-[#ebeae7]">

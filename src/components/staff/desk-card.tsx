@@ -21,9 +21,9 @@ export async function DeskCard({ desk, limit, meId, manage = false, timezone, no
       <ul className="mt-2 space-y-1.5">
         {Array.from({ length: limit }, (_, i) => desk[i] ?? null).map((o, i) => o ? (
           <li key={o.id} className="flex items-center gap-2">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-[10px] font-bold text-emerald-700">{initials(o.user.fullName)}</span>
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-[11px] font-bold text-emerald-700">{initials(o.user.fullName)}</span>
             {(() => {
-              const body = <><span className="block truncate text-sm font-semibold">{o.userId === meId ? t("You") : o.user.fullName}</span><span className="block text-[10.5px] tabular-nums text-muted-foreground">{t("since {time}", { time: clock(o.startedAt) })} · {dur(o.startedAt)}</span></>;
+              const body = <><span className="block truncate text-sm font-semibold">{o.userId === meId ? t("You") : o.user.fullName}</span><span className="block text-[11.5px] tabular-nums text-muted-foreground">{t("since {time}", { time: clock(o.startedAt) })} · {dur(o.startedAt)}</span></>;
               // A colleague's shift opens only for a manager (or their own).
               return manage || o.userId === meId ? <Link href={`/staff/shifts/${o.id}`} className="min-w-0 flex-1 leading-tight">{body}</Link> : <div className="min-w-0 flex-1 leading-tight">{body}</div>;
             })()}

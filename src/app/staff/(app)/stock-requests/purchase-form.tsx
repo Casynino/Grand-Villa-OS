@@ -145,7 +145,7 @@ export function PurchaseForm({ r, options, today, onDone, onCancel }: {
                 </div>
                 <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,0.9fr)_minmax(0,1fr)]">
                   <label className="col-span-2 space-y-1 sm:col-span-1">
-                    <span className="text-[11px] font-medium text-muted-foreground">{t("Stock item")}</span>
+                    <span className="text-[12px] font-medium text-muted-foreground">{t("Stock item")}</span>
                     <NativeSelect value={l.itemId} className="h-10" onChange={(e) => {
                       const next = e.target.value ? itemById.get(e.target.value) : null;
                       // A prefilled approved amount in another unit is not what goes into stock: ask again.
@@ -158,18 +158,18 @@ export function PurchaseForm({ r, options, today, onDone, onCancel }: {
                     </NativeSelect>
                   </label>
                   <label className="space-y-1">
-                    <span className="text-[11px] font-medium text-muted-foreground">{t("Bought ({unit})", { unit: t(unit) })}</span>
+                    <span className="text-[12px] font-medium text-muted-foreground">{t("Bought ({unit})", { unit: t(unit) })}</span>
                     <Input value={l.qty} onChange={(e) => set(l.id, { qty: decimal(e.target.value) })} inputMode="decimal" className="h-10 tabular-nums"
                       placeholder={it && !sameUnit(it.unit, l.unit) ? t("asked {qty} {unit}", { qty: num(l.approved), unit: t(l.unit) }) : "0"} />
-                    {it && !sameUnit(it.unit, l.unit) && <span className="block text-[10.5px] text-amber-700">{t("Asked in {unit} — enter how many {stockUnit}", { unit: t(l.unit), stockUnit: t(unitOf(it.unit).plural) })}</span>}
+                    {it && !sameUnit(it.unit, l.unit) && <span className="block text-[11.5px] text-amber-700">{t("Asked in {unit} — enter how many {stockUnit}", { unit: t(l.unit), stockUnit: t(unitOf(it.unit).plural) })}</span>}
                   </label>
                   <label className="space-y-1">
-                    <span className="text-[11px] font-medium text-muted-foreground">{it ? t("Price per {unit} (TZS)", { unit: t(unitOf(it.unit).label) }) : t("Price per unit (TZS)")}</span>
+                    <span className="text-[12px] font-medium text-muted-foreground">{it ? t("Price per {unit} (TZS)", { unit: t(unitOf(it.unit).label) }) : t("Price per unit (TZS)")}</span>
                     <Input value={l.price} onChange={(e) => set(l.id, { price: digits(e.target.value) })} inputMode="numeric" disabled={none}
                       placeholder={it?.costPerUnit ? t("last {price}", { price: it.costPerUnit.toLocaleString("en-US") }) : "0"} className="h-10 tabular-nums" />
                   </label>
                   <div className="col-span-2 space-y-1 sm:col-span-1">
-                    <span className="flex items-center justify-between gap-2 text-[11px] font-medium text-muted-foreground">
+                    <span className="flex items-center justify-between gap-2 text-[12px] font-medium text-muted-foreground">
                       <label htmlFor={`total-${l.id}`}>{t("Line total (TZS)")}</label>
                       {l.touched && lineTotal !== auto && !none && (
                         <button type="button" onClick={() => set(l.id, { touched: false, total: "" })} className="font-semibold text-amber-700 hover:underline">{t("= qty × price")}</button>
@@ -180,7 +180,7 @@ export function PurchaseForm({ r, options, today, onDone, onCancel }: {
                   </div>
                   {it?.tracksExpiry && !none && (
                     <label className="col-span-2 space-y-1 sm:col-span-4 sm:flex sm:items-center sm:gap-3 sm:space-y-0">
-                      <span className="text-[11px] font-medium text-muted-foreground">{t("Expiry date on the pack")}</span>
+                      <span className="text-[12px] font-medium text-muted-foreground">{t("Expiry date on the pack")}</span>
                       <Input type="date" value={l.expiresOn} min={on} onChange={(e) => set(l.id, { expiresOn: e.target.value })} className="h-10 sm:w-48" />
                     </label>
                   )}
@@ -194,7 +194,7 @@ export function PurchaseForm({ r, options, today, onDone, onCancel }: {
       {/* ── Where, the receipt, the day and the account ── */}
       <section className="grid gap-3 rounded-2xl border border-border/70 bg-background/40 p-3 sm:grid-cols-2">
         <label className="space-y-1">
-          <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"><Store className="size-3.5" />{t("Bought from")}</span>
+          <span className="flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground"><Store className="size-3.5" />{t("Bought from")}</span>
           <NativeSelect value={supplier} onChange={(e) => setSupplier(e.target.value)} className="h-10">
             <option value="">{t("Choose the supplier…")}</option>
             {options.suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -203,11 +203,11 @@ export function PurchaseForm({ r, options, today, onDone, onCancel }: {
           {supplier === OTHER && <Input value={supplierName} onChange={(e) => setSupplierName(e.target.value)} maxLength={120} placeholder={t("e.g. Mama Asha, Kariakoo market")} className="mt-1.5 h-10" autoFocus />}
         </label>
         <label className="space-y-1">
-          <span className="text-[11px] font-medium text-muted-foreground">{t("Receipt number")}</span>
+          <span className="text-[12px] font-medium text-muted-foreground">{t("Receipt number")}</span>
           <Input value={receiptNumber} onChange={(e) => setReceiptNumber(e.target.value)} maxLength={60} placeholder={t("As printed on the receipt")} className="h-10" />
         </label>
         <div className="space-y-1 sm:col-span-2">
-          <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"><Paperclip className="size-3.5" />{t("Receipt photo or PDF")}</span>
+          <span className="flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground"><Paperclip className="size-3.5" />{t("Receipt photo or PDF")}</span>
           <div className="flex flex-wrap items-center gap-2">
             <input ref={fileRef} type="file" accept={RECEIPT_TYPES.join(",")} className="hidden" onChange={(e) => pick(e.target.files?.[0] ?? null)} />
             <Button type="button" variant="outline" className="h-10" onClick={() => fileRef.current?.click()}><Paperclip />{file ? t("Change the file") : p?.receiptFileId ? t("Replace the receipt") : t("Add the receipt")}</Button>
@@ -235,18 +235,18 @@ export function PurchaseForm({ r, options, today, onDone, onCancel }: {
           )}
         </div>
         <label className="space-y-1">
-          <span className="text-[11px] font-medium text-muted-foreground">{t("Bought on")}</span>
+          <span className="text-[12px] font-medium text-muted-foreground">{t("Bought on")}</span>
           <Input type="date" value={on} max={today} onChange={(e) => setOn(e.target.value)} className="h-10" />
         </label>
         <label className="space-y-1">
-          <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"><Wallet className="size-3.5" />{t("Paid from")}</span>
+          <span className="flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground"><Wallet className="size-3.5" />{t("Paid from")}</span>
           <NativeSelect value={accountId} onChange={(e) => setAccountId(e.target.value)} className="h-10">
             <option value="">{t("Which company account paid?")}</option>
             {options.accounts.map((a) => <option key={a.id} value={a.id}>{t(a.name)}</option>)}
           </NativeSelect>
         </label>
         <label className="space-y-1 sm:col-span-2">
-          <span className="text-[11px] font-medium text-muted-foreground">{t("Notes (optional)")}</span>
+          <span className="text-[12px] font-medium text-muted-foreground">{t("Notes (optional)")}</span>
           <Input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder={t("e.g. Tomatoes were cheaper at the market")} className="h-10" />
         </label>
       </section>

@@ -50,7 +50,6 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
         actions={(canAdmin || canManage) ? <div className="flex gap-2">{canManage && <MovementButton accounts={books.filter((a) => shown.some((x) => x.id === a.id && x.isActive)).map((a) => ({ id: a.id, name: a.name, balance: a.balance }))} />}{canAdmin && <PaymentAccountButton />}</div> : undefined} />
 
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-6">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.75_0.13_80/0.14),transparent_60%)]" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-xs font-semibold text-muted-foreground">{t("Across every account · in the books")}</p>
@@ -76,7 +75,7 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
           const bal = held.get(a.id) ?? 0;
           return (
             <Link key={a.id} href={`/staff/finance/accounts/${a.id}?${q}`}
-              className={cn("group flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-linear-to-br to-card transition hover:border-foreground/25 hover:shadow-lg", look.card, !a.isActive && "opacity-60")}>
+              className={cn("group flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-card transition hover:border-foreground/25 hover:shadow-lg", look.card, !a.isActive && "opacity-60")}>
               <div className="flex-1 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -86,10 +85,10 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
                       <p className="truncate text-xs text-muted-foreground">{a.holderName ?? t(KIND_LABEL[a.kind])}{a.isActive ? "" : ` · ${t("inactive")}`}</p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full border border-border/80 bg-background/60 px-2 py-0.5 text-[11px] font-semibold">{a.currency}</span>
+                  <span className="shrink-0 rounded-md border border-border/80 bg-background/60 px-2 py-0.5 text-[12px] font-semibold">{a.currency}</span>
                 </div>
                 <p className={cn("mt-5 text-3xl font-semibold tabular-nums tracking-tight", bal < 0 && "text-rose-700")}>{formatTZS(bal)}</p>
-                <p className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">{t("In the books")}</p>
+                <p className="mt-1 text-[12px] text-muted-foreground">{t("In the books")}</p>
                 <p className="mt-4 font-mono text-sm tracking-[0.18em] text-muted-foreground">{a.accountNumber ? spacedNumber(a.accountNumber) : t(KIND_LABEL[a.kind])}</p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-background/30 px-5 py-3 text-xs">
@@ -113,12 +112,12 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-sm font-semibold">{t(c.account.name)} · <span className={cn(c.difference === 0 ? "text-emerald-700" : "text-rose-700")}>{c.difference === 0 ? t("matched") : c.difference > 0 ? t("over {amount}", { amount: formatTZS(Math.abs(c.difference)) }) : t("short {amount}", { amount: formatTZS(Math.abs(c.difference)) })}</span></p>
-                      <p className="text-[11px] text-muted-foreground">{t("Expected {expected} · counted {counted}", { expected: formatTZS(c.expected), counted: formatTZS(c.counted) })} · {c.countedBy.fullName}, {t.dateTime(c.countedAt)}</p>
+                      <p className="text-[12px] text-muted-foreground">{t("Expected {expected} · counted {counted}", { expected: formatTZS(c.expected), counted: formatTZS(c.counted) })} · {c.countedBy.fullName}, {t.dateTime(c.countedAt)}</p>
                       {c.note && <p className="mt-1 text-xs">“{c.note}”</p>}
-                      {c.status === "ACCEPTED" && c.difference !== 0 && <p className="mt-1 text-[11px] text-muted-foreground">{t("Accepted by {name}", { name: c.reviewedBy?.fullName ?? "—" })}</p>}
+                      {c.status === "ACCEPTED" && c.difference !== 0 && <p className="mt-1 text-[12px] text-muted-foreground">{t("Accepted by {name}", { name: c.reviewedBy?.fullName ?? "—" })}</p>}
                     </div>
                     {c.status === "OPEN" && canManage && <SettleCountButtons id={c.id} />}
-                    {c.status === "OPEN" && !canManage && <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-700">{t("Waiting for Admin")}</span>}
+                    {c.status === "OPEN" && !canManage && <span className="rounded-md bg-rose-500/15 px-2 py-0.5 text-[12px] font-semibold text-rose-700">{t("Waiting for Admin")}</span>}
                   </div>
                 </li>
               ))}
@@ -135,7 +134,7 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
                   <li key={m.id} className={cn("flex flex-wrap items-center justify-between gap-2 py-2.5", off && "opacity-60")}>
                     <div className="min-w-0">
                       <p className={cn("text-sm font-medium", off && "line-through")}>{m.description}</p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[12px] text-muted-foreground">
                         {m.number} · {t(MOVEMENT_LABELS[m.kind])} · {t(m.account.name)}{m.toAccount ? ` → ${t(m.toAccount.name)}` : ""} · {m.createdBy.fullName}, {t.date(m.businessDate.toISOString().slice(0, 10))}
                         {off && ` · ${t("reversed by {name}: {reason}", { name: m.reversedBy?.fullName ?? "—", reason: m.reversalReason ?? "" })}`}
                       </p>

@@ -19,7 +19,7 @@ function Tip({ active, payload, label, format }: { active?: boolean; payload?: {
   );
 }
 
-export function AreaTrend({ data, color = "#8b5cf6", unit = "money", height = 240 }: {
+export function AreaTrend({ data, color = "#1f5596", unit = "money", height = 240 }: {
   data: { date: string; value: number }[]; color?: string; unit?: "money" | "percent" | "count"; height?: number;
 }) {
   const t = useT();
@@ -50,7 +50,7 @@ export function AreaTrend({ data, color = "#8b5cf6", unit = "money", height = 24
   );
 }
 
-export const DONUT = ["#8b5cf6", "#0ea5e9", "#10b981", "oklch(0.705 0.11 74)", "#f43f5e", "#94a3b8"];
+export const DONUT = ["#1f5596", "#e2914a", "#2f8a5f", "oklch(0.705 0.11 74)", "#b5303f", "#94a3b8"];
 
 export function Donut({ data, center, format = "money", colors = DONUT }: { data: { name: string; value: number }[]; center: { label: string; value: string }; format?: "money" | "count"; colors?: string[] }) {
   const t = useT();
@@ -73,7 +73,7 @@ export function Donut({ data, center, format = "money", colors = DONUT }: { data
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 grid place-items-center text-center">
-          <div><p className="text-base font-bold text-foreground">{center.value}</p><p className="text-[10px] uppercase tracking-wider text-muted-foreground">{center.label}</p></div>
+          <div><p className="text-base font-bold text-foreground">{center.value}</p><p className="text-[11px] text-muted-foreground">{center.label}</p></div>
         </div>
       </div>
       <ul className="w-full min-w-0 space-y-2 text-sm">

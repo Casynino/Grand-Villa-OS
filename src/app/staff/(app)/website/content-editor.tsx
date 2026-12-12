@@ -43,7 +43,7 @@ export function ContentEditor({ sections, media }: { sections: Section[]; media:
           <button key={s.key} onClick={() => setActive(s.key)}
             className={cn("shrink-0 rounded-lg px-3 py-2 text-left text-sm", s.key === section.key ? "bg-primary text-primary-foreground" : "hover:bg-muted")}>
             {t(s.title)}{s.fields.some((f) => f.isCustom) && <span className="ml-1.5 inline-block size-1.5 rounded-full bg-[oklch(0.72_0.12_80)] align-middle" />}
-            {s.fields.some(showsEnglish) && <span className="ml-1 text-[10px] font-medium opacity-70" title={t("Some text shows in English to Chinese visitors")}>中</span>}
+            {s.fields.some(showsEnglish) && <span className="ml-1 text-[11px] font-medium opacity-70" title={t("Some text shows in English to Chinese visitors")}>中</span>}
           </button>
         ))}
       </nav>

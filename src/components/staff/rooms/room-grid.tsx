@@ -168,18 +168,18 @@ export function RoomGrid({ rooms, perms, today, methods = [], menu = null, recen
         <div role="group" aria-label={t("Filter rooms")} className="-mx-1 flex max-w-full gap-0.5 overflow-x-auto rounded-2xl border border-border/70 bg-muted/30 p-1 [scrollbar-width:none]">
           <button type="button" onClick={() => setFilter(null)} aria-pressed={!filter}
             className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors", !filter ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
-            {t("All")}<span className={cn("rounded-full px-1.5 text-[10px] tabular-nums", !filter ? "bg-background/20" : "bg-card")}>{rooms.length}</span>
+            {t("All")}<span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", !filter ? "bg-background/20" : "bg-card")}>{rooms.length}</span>
           </button>
           {FILTERS.filter((f) => counts[f.key] || filter === f.key).map((f) => (
             <button key={f.key} type="button" onClick={() => setFilter(filter === f.key ? null : f.key)} aria-pressed={filter === f.key}
               className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
                 filter === f.key ? "bg-card text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
-              <span className={cn("size-2 rounded-full", CARD_META[f.key].dot)} />{t(f.label)}<span className="rounded-full bg-card px-1.5 text-[10px] tabular-nums">{counts[f.key]}</span>
+              <span className={cn("size-2 rounded-full", CARD_META[f.key].dot)} />{t(f.label)}<span className="rounded-full bg-card px-1.5 text-[11px] tabular-nums">{counts[f.key]}</span>
             </button>
           ))}
         </div>
         {overdue > 0 && (
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700">
+          <span className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700">
             <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-rose-500 opacity-50" /><span className="relative inline-flex size-2 rounded-full bg-rose-500" /></span>
             {t.plural(overdue, "{n} overdue checkout", "{n} overdue checkouts")}
           </span>
@@ -343,7 +343,7 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
             <span aria-hidden className="text-lg leading-none">×</span>
           </DialogClose>
         )}
-        <span className={cn("absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-medium text-white backdrop-blur",
+        <span className={cn("absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-medium text-white backdrop-blur",
           overdue && "border-rose-400/60")}>
           <span className={cn("size-2 rounded-full", overdue ? "bg-rose-500" : meta.dot)} />{overdue ? t("Checkout overdue") : t(meta.label)}
         </span>
@@ -374,21 +374,21 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
                 {/* The same customer at a restaurant table right now, and their restaurant on this room's bill. */}
                 {stay && (stay.table || stay.restaurantOnRoom > 0) && (
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
-                    {stay.table && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-semibold text-amber-800"><UtensilsCrossed className="size-3" />{t("At {table} now", { table: stay.table })}</span>}
+                    {stay.table && <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/12 px-2 py-0.5 font-semibold text-amber-800"><UtensilsCrossed className="size-3" />{t("At {table} now", { table: stay.table })}</span>}
                     {stay.restaurantOnRoom > 0 && <span className="text-muted-foreground">{t("Food & drinks on the bill")} · <span className="tabular-nums">{formatTZS(stay.restaurantOnRoom)}</span></span>}
                   </p>
                 )}
               </div>
             </div>
             <dl className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-muted/70 px-2 py-2.5"><dt className="text-[11px] text-muted-foreground">{t("Check-in")}</dt><dd className="mt-0.5 text-sm font-semibold">{t.date(guest.arrivalDate)}<span className="block text-xs font-normal text-muted-foreground">{hhmm(guest.startAt)}</span></dd></div>
-              <div className={cn("rounded-xl px-2 py-2.5", overdue ? "bg-rose-500/10" : "bg-muted/70")}><dt className="text-[11px] text-muted-foreground">{t("Checkout")}</dt><dd className={cn("mt-0.5 text-sm font-semibold", overdue && "text-rose-700")}>{t.date(guest.departureDate)}<span className="block text-xs font-normal">{hhmm(guest.endAt)}</span></dd></div>
-              <div className={cn("rounded-xl px-2 py-2.5", guest.balance > 0 ? "bg-rose-500/10" : "bg-emerald-500/10")}><dt className="text-[11px] text-muted-foreground">{t("Balance")}</dt><dd className={cn("mt-0.5 text-sm font-semibold tabular-nums", guest.balance > 0 ? "text-rose-700" : "text-emerald-700")}>{guest.balance > 0 ? formatTZS(guest.balance).replace("TZS ", "") : t("Paid")}</dd></div>
+              <div className="rounded-xl bg-muted/70 px-2 py-2.5"><dt className="text-[12px] text-muted-foreground">{t("Check-in")}</dt><dd className="mt-0.5 text-sm font-semibold">{t.date(guest.arrivalDate)}<span className="block text-xs font-normal text-muted-foreground">{hhmm(guest.startAt)}</span></dd></div>
+              <div className={cn("rounded-xl px-2 py-2.5", overdue ? "bg-rose-500/10" : "bg-muted/70")}><dt className="text-[12px] text-muted-foreground">{t("Checkout")}</dt><dd className={cn("mt-0.5 text-sm font-semibold", overdue && "text-rose-700")}>{t.date(guest.departureDate)}<span className="block text-xs font-normal">{hhmm(guest.endAt)}</span></dd></div>
+              <div className={cn("rounded-xl px-2 py-2.5", guest.balance > 0 ? "bg-rose-500/10" : "bg-emerald-500/10")}><dt className="text-[12px] text-muted-foreground">{t("Balance")}</dt><dd className={cn("mt-0.5 text-sm font-semibold tabular-nums", guest.balance > 0 ? "text-rose-700" : "text-emerald-700")}>{guest.balance > 0 ? formatTZS(guest.balance).replace("TZS ", "") : t("Paid")}</dd></div>
             </dl>
             {progress != null && (
               <div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", overdue ? "bg-rose-500" : "bg-sky-500")} style={{ width: `${Math.round(progress * 100)}%` }} /></div>
-                <p className="mt-1 text-[11px] text-muted-foreground">{overdue ? t("Past checkout time — check out or add nights") : t("{pct}% of the stay done", { pct: Math.round(progress * 100) })}</p>
+                <p className="mt-1 text-[12px] text-muted-foreground">{overdue ? t("Past checkout time — check out or add nights") : t("{pct}% of the stay done", { pct: Math.round(progress * 100) })}</p>
               </div>
             )}
           </div>
@@ -446,7 +446,7 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
             <div className="flex flex-wrap gap-1.5">
               {REPAIRS.map((r) => (
                 <button key={r} type="button" aria-pressed={note === r} onClick={() => setNote(note === r ? "" : r)}
-                  className={cn("rounded-full border px-3 py-1 text-xs font-medium transition-colors", note === r ? "border-rose-600 bg-rose-600 text-white" : "border-border bg-card hover:bg-muted")}>{t(r)}</button>
+                  className={cn("rounded-md border px-3 py-1 text-xs font-medium transition-colors", note === r ? "border-rose-600 bg-rose-600 text-white" : "border-border bg-card hover:bg-muted")}>{t(r)}</button>
               ))}
             </div>
             <Input value={REPAIRS.includes(note) ? "" : note} onChange={(e) => setNote(e.target.value)} placeholder={t("Or write what is wrong…")} className="h-9 bg-card" />
@@ -456,7 +456,7 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
             <Button className="w-full bg-rose-600 text-white hover:bg-rose-500" disabled={pending || !note.trim()} onClick={() => { submit("MAINTENANCE"); setPanel(null); }}>
               {pending ? <Loader2 className="animate-spin" /> : <Wrench />}{t("Put under maintenance")}
             </Button>
-            <p className="text-center text-[11px] text-muted-foreground">{t("The room can't be reserved or checked into until you mark it fixed.")}</p>
+            <p className="text-center text-[12px] text-muted-foreground">{t("The room can't be reserved or checked into until you mark it fixed.")}</p>
           </div>
         )}
         {stay && panel === "pay" && !stay.isDayUse && perms.discount && (deskMax ?? 0) > 0 && (
@@ -479,7 +479,7 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
 
         {room.upcoming.length > 0 && (
           <div>
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><CalendarClock className="size-3.5" />{t("Coming up in this room")}</p>
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground"><CalendarClock className="size-3.5" />{t("Coming up in this room")}</p>
             <ul className="divide-y divide-border rounded-2xl border border-border/70">
               {room.upcoming.map((u) => {
                 const open = checkingIn === u.reservationRoomId;
@@ -488,18 +488,18 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
                     <button type="button" onClick={() => setCheckingIn(open ? null : u.reservationRoomId)} aria-expanded={open}
                       className={cn("flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted/60", open && "bg-muted/60")}>
                       <span className={cn("grid w-12 shrink-0 place-items-center rounded-lg py-1 text-center leading-tight", u.arrivalDate === today ? "bg-amber-500/15 text-amber-700" : "bg-muted")}>
-                        <span className="text-[10px] uppercase opacity-70">{u.arrivalDate === today ? t("Today") : new Date(`${u.arrivalDate}T00:00:00Z`).toLocaleDateString(t.intl, { month: "short", timeZone: "UTC" })}</span>
+                        <span className="text-[11px] uppercase opacity-70">{u.arrivalDate === today ? t("Today") : new Date(`${u.arrivalDate}T00:00:00Z`).toLocaleDateString(t.intl, { month: "short", timeZone: "UTC" })}</span>
                         <span className="text-base font-semibold tabular-nums">{Number(u.arrivalDate.slice(8))}</span>
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{u.guest.fullName}</span>
                         <span className="block truncate text-xs text-muted-foreground">{t.date(u.arrivalDate)} → {t.date(u.departureDate)} · {t.plural(u.nights, "{n} night", "{n} nights")}{u.eta ? ` · ~${u.eta}` : ""}</span>
                       </span>
-                      {perms.checkIn && <span className="shrink-0 rounded-lg border border-border px-2 py-1 text-[11px] font-medium">{open ? t("Close") : t("Check in")}</span>}
+                      {perms.checkIn && <span className="shrink-0 rounded-lg border border-border px-2 py-1 text-[12px] font-medium">{open ? t("Close") : t("Check in")}</span>}
                     </button>
                     {perms.decide && perms.move && (
                       <div className="flex justify-end px-3 pb-2">
-                        <button type="button" onClick={() => setMovingBooking(u)} className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted"><Repeat className="size-3" />{t("Move to another room")}</button>
+                        <button type="button" onClick={() => setMovingBooking(u)} className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-[12px] font-semibold hover:bg-muted"><Repeat className="size-3" />{t("Move to another room")}</button>
                       </div>
                     )}
                     {open && perms.checkIn && (
@@ -642,7 +642,7 @@ export function CheckOutHere({ stay, roomNumber, methods, canPay, canCharge, can
             {bill.discount > 0 && line(t("Discount"), -bill.discount, "text-emerald-700")}
             {bill.chargesByKind.restaurant !== 0 && line(t("Restaurant"), bill.chargesByKind.restaurant)}
             {/* Each table's order on the bill: "Restaurant — Outside 3 · #184". */}
-            {bill.orders.filter((o) => !o.roomService).map((o) => <Fragment key={o.id}>{line(o.label, o.amount, "pl-3 text-[11px]")}</Fragment>)}
+            {bill.orders.filter((o) => !o.roomService).map((o) => <Fragment key={o.id}>{line(o.label, o.amount, "pl-3 text-[12px]")}</Fragment>)}
             {bill.chargesByKind.roomService !== 0 && line(t("Room service"), bill.chargesByKind.roomService)}
             {bill.chargesByKind.bar !== 0 && line(t("Bar & minibar"), bill.chargesByKind.bar)}
             {bill.chargesByKind.transport !== 0 && line(t("Transport"), bill.chargesByKind.transport)}
@@ -662,7 +662,7 @@ export function CheckOutHere({ stay, roomNumber, methods, canPay, canCharge, can
             <DiscountEditor key={stay.discountPerNight} reservationId={stay.reservationId} canEdit max={discountMax}
               room={{ id: stay.reservationRoomId, number: roomNumber, ratePerNight: stay.ratePerNight, discountPerNight: stay.discountPerNight, nights: stay.nights }} />
           )}
-          {bill.overstayNights > 0 && <p className="text-[11px] text-muted-foreground">{t.rich("To waive the extra night, use the <link>full checkout screen</link> (manager).", { link: (c) => <Link href={`/staff/check-out?id=${stay.reservationId}#workspace`} className="underline">{c}</Link> })}</p>}
+          {bill.overstayNights > 0 && <p className="text-[12px] text-muted-foreground">{t.rich("To waive the extra night, use the <link>full checkout screen</link> (manager).", { link: (c) => <Link href={`/staff/check-out?id=${stay.reservationId}#workspace`} className="underline">{c}</Link> })}</p>}
 
           {bill.group ? (
             <p className={cn("rounded-xl border p-2.5 text-xs", bill.group.last ? "border-violet-500/40 bg-violet-500/[0.08]" : "border-border/70 bg-muted/40")}>
@@ -685,7 +685,7 @@ export function CheckOutHere({ stay, roomNumber, methods, canPay, canCharge, can
                 phone={phoneMax > 0 ? (
                   <div className="space-y-2">
                     <SendToPhone target={{ kind: "stay", reservationId: stay.reservationId }} amount={phoneMax} editableAmount phone={stay.guestPhone} who={stay.guestName} primary onPaid={() => setPaidByPhone((n) => n + 1)} />
-                    {bill.balance > phoneMax && <p className="text-[11px] text-muted-foreground">{t.plural(bill.overstayNights, "The mobile money request covers up to {amount} — the extra night ({extra}) are received at check-out.", "The mobile money request covers up to {amount} — the extra nights ({extra}) are received at check-out.", { amount: formatTZS(stay.balance), extra: formatTZS(bill.balance - stay.balance) })}</p>}
+                    {bill.balance > phoneMax && <p className="text-[12px] text-muted-foreground">{t.plural(bill.overstayNights, "The mobile money request covers up to {amount} — the extra night ({extra}) are received at check-out.", "The mobile money request covers up to {amount} — the extra nights ({extra}) are received at check-out.", { amount: formatTZS(stay.balance), extra: formatTZS(bill.balance - stay.balance) })}</p>}
                   </div>
                 ) : null}>
                 <div className="grid grid-cols-2 gap-2">
@@ -693,9 +693,9 @@ export function CheckOutHere({ stay, roomNumber, methods, canPay, canCharge, can
                   <Input aria-label={t("Reference")} value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("M-Pesa code, receipt…")} className="h-9" />
                 </div>
               </PayWays>
-              {approvedOwing && <p className="rounded-lg bg-emerald-500/10 px-2.5 py-1.5 text-[11px] text-emerald-800">{t("A manager allowed {name} to leave owing — {reason}. Receive what they can pay (or nothing); the rest stays on their account.", { name: first, reason: stay.leaveOwing!.reason })}</p>}
-              {viaPhone && !approvedOwing && <p className="text-[11px] text-muted-foreground">{t("Check-out opens when the payment arrives — or pick cash, LIPA or bank above.")}</p>}
-              {short && !viaPhone && !approvedOwing && <p className="text-[11px] text-amber-700">{t.rich("Receive the full {amount} to check out here. Company bills or leaving a balance: use the <link>full checkout screen</link>.", { link: (c) => <Link href={`/staff/check-out?id=${stay.reservationId}#workspace`} className="underline">{c}</Link> }, { amount: formatTZS(bill.balance) })}</p>}
+              {approvedOwing && <p className="rounded-lg bg-emerald-500/10 px-2.5 py-1.5 text-[12px] text-emerald-800">{t("A manager allowed {name} to leave owing — {reason}. Receive what they can pay (or nothing); the rest stays on their account.", { name: first, reason: stay.leaveOwing!.reason })}</p>}
+              {viaPhone && !approvedOwing && <p className="text-[12px] text-muted-foreground">{t("Check-out opens when the payment arrives — or pick cash, LIPA or bank above.")}</p>}
+              {short && !viaPhone && !approvedOwing && <p className="text-[12px] text-amber-700">{t.rich("Receive the full {amount} to check out here. Company bills or leaving a balance: use the <link>full checkout screen</link>.", { link: (c) => <Link href={`/staff/check-out?id=${stay.reservationId}#workspace`} className="underline">{c}</Link> }, { amount: formatTZS(bill.balance) })}</p>}
             </div>
           ) : <p className="text-xs text-amber-700">{t("The guest still owes {amount} — someone who can receive payments must settle it first.", { amount: formatTZS(bill.balance) })}</p>)}
 
@@ -703,7 +703,7 @@ export function CheckOutHere({ stay, roomNumber, methods, canPay, canCharge, can
             {pending ? <Loader2 className="animate-spin" /> : viaPhone ? <LogOut /> : owes ? <Wallet /> : bill.company?.billedNow ? <FileText /> : <LogOut />}
             {owes && approvedOwing ? t("Check out {name} · leaves owing {amount}", { name: first, amount: formatTZS(Math.max(0, bill.balance - (accountId && !viaPhone ? paying : 0))) }) : viaPhone ? t("Check out {name}", { name: first }) : owes ? t("Receive {amount} & check out {name}", { amount: formatTZS(bill.balance), name: first }) : bill.group ? (bill.group.last ? t("Final group check-out") : t("Check out {name} · bill to group", { name: first })) : bill.company?.billedNow ? ((invoiceMode ?? (bill.company.consolidate ? "OPEN" : "ISSUE")) === "ISSUE" ? t("Check out & issue invoice") : t("Check out & bill company")) : t("Check out {name}", { name: first })}
           </Button>
-          <p className="text-center text-[11px] text-muted-foreground">{nextGuest ? t("Room {room} goes to cleaning; then check in {name} here.", { room: roomNumber, name: nextGuest }) : t("Room {room} goes to cleaning.", { room: roomNumber })}</p>
+          <p className="text-center text-[12px] text-muted-foreground">{nextGuest ? t("Room {room} goes to cleaning; then check in {name} here.", { room: roomNumber, name: nextGuest }) : t("Room {room} goes to cleaning.", { room: roomNumber })}</p>
         </>
       )}
     </div>
@@ -723,7 +723,7 @@ function ActionTile({ href, onClick, icon, label, hint, tone = "plain", active, 
       <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-4", tone === "plain" ? "bg-muted text-foreground/80" : "bg-white/15")}>{icon}</span>
       <span className="min-w-0 leading-tight">
         <span className="block truncate text-[13px] font-medium">{label}</span>
-        {hint && <span className={cn("block truncate text-[11px]", tone === "plain" ? "text-muted-foreground" : "opacity-70")}>{hint}</span>}
+        {hint && <span className={cn("block truncate text-[12px]", tone === "plain" ? "text-muted-foreground" : "opacity-70")}>{hint}</span>}
       </span>
     </>
   );
@@ -796,11 +796,11 @@ function CheckInHere({ booking, room, today, occupiedBy, canEditDates, canClean,
         </p>
       )}
       <div className="grid grid-cols-2 gap-2">
-        <div className="col-span-2 space-y-1"><Label className="text-[11px]">{t("Full name *")}</Label><Input value={g.fullName} onChange={set("fullName")} className="h-9" /></div>
-        <div className="col-span-2 space-y-1"><Label className="text-[11px]">{t("Phone")}</Label><Input value={g.phone} onChange={set("phone")} className="h-9" /></div>
-        <div className="col-span-2 space-y-1"><Label className="text-[11px]">{t("ID *")}</Label>
+        <div className="col-span-2 space-y-1"><Label className="text-[12px]">{t("Full name *")}</Label><Input value={g.fullName} onChange={set("fullName")} className="h-9" /></div>
+        <div className="col-span-2 space-y-1"><Label className="text-[12px]">{t("Phone")}</Label><Input value={g.phone} onChange={set("phone")} className="h-9" /></div>
+        <div className="col-span-2 space-y-1"><Label className="text-[12px]">{t("ID *")}</Label>
           <IdPicker size="sm" type={g.idType} onType={(v) => setG((x) => ({ ...x, idType: v }))} /></div>
-        <div className="col-span-2 space-y-1"><Label className="text-[11px]">{t("Nationality")}</Label>
+        <div className="col-span-2 space-y-1"><Label className="text-[12px]">{t("Nationality")}</Label>
           <NationalityPicker size="sm" value={g.nationality} onChange={(v) => setG((x) => ({ ...x, nationality: v }))} /></div>
       </div>
       {sameAsk && (
@@ -811,7 +811,7 @@ function CheckInHere({ booking, room, today, occupiedBy, canEditDates, canClean,
         {pending ? <Loader2 className="animate-spin" /> : cleanAndIn ? <BrushCleaning /> : <LogIn />}
         {cleanAndIn ? (early ? t("Room is clean — check in early now") : t("Room is clean — check in now")) : early ? t("Check in early — now") : t("Check in now")}
       </Button>
-      {missing && !blocked && <p className="text-center text-[11px] text-amber-700">{t("Add the guest's name to check in.")}</p>}
+      {missing && !blocked && <p className="text-center text-[12px] text-amber-700">{t("Add the guest's name to check in.")}</p>}
     </div>
   );
 }
@@ -868,7 +868,7 @@ function MeetingRoomPanel({ room, perms, today, methods, menu, recent, qr, onPag
             <span aria-hidden className="text-lg leading-none">×</span>
           </DialogClose>
         )}
-        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
           <span className={cn("size-2 rounded-full", ROOM_STATUS_META[status].dot)} />{t(MEETING_ROOM_STATUS_LABEL[status])}
         </span>
         <div className="absolute inset-x-0 bottom-0 p-5 text-white">
@@ -879,7 +879,7 @@ function MeetingRoomPanel({ room, perms, today, methods, menu, recent, qr, onPag
       )}
       <div className="space-y-4 p-5">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Today")}</p>
+          <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Today")}</p>
           {stay || todays.length ? (
             <ul className="divide-y divide-border rounded-2xl border border-border/70">
               {stay && meetingRow({ id: stay.reservationRoomId, reservationId: stay.reservationId, who: stay.guestName, time: timeRange(stay.startAt, stay.endAt), st: "CHECKED_IN", balance: stay.balance })}
@@ -889,7 +889,7 @@ function MeetingRoomPanel({ room, perms, today, methods, menu, recent, qr, onPag
         </div>
         {later.length > 0 && (
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Coming up")}</p>
+            <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Coming up")}</p>
             <ul className="divide-y divide-border rounded-2xl border border-border/70 text-sm">
               {later.map((u) => (
                 <li key={u.reservationRoomId} className="flex items-center gap-3 px-3 py-2">

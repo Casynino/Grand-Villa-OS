@@ -81,7 +81,7 @@ export function QuickCompanyForm({ onSaved, onCancel, initialName = "", kind: in
         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("Kind of account")}>
           {GROUP_TYPES.map(({ v, label, icon: I }) => (
             <button key={v} type="button" role="radio" aria-checked={kind === v} onClick={() => setKind(v)}
-              className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors", kind === v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+              className={cn("inline-flex items-center gap-1 rounded-md border px-3 py-1 text-xs font-medium transition-colors", kind === v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
               <I className="size-3.5" />{t(label)}
             </button>
           ))}

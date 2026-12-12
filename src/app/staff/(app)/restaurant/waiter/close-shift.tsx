@@ -57,7 +57,7 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
   const toPay = left.orders.reduce((sum, o) => sum + (o.due ?? 0), 0);
   const transferBtn = (onClick: () => void, label: string) => (
     <button type="button" onClick={onClick} aria-label={label}
-      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border/80 px-2.5 text-xs font-semibold text-muted-foreground transition hover:border-[oklch(0.75_0.12_80)] hover:bg-[oklch(0.72_0.12_80/0.12)] hover:text-foreground active:scale-[0.97]">
+      className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-border/80 px-2.5 text-xs font-semibold text-muted-foreground transition hover:border-[oklch(0.75_0.12_80)] hover:bg-[oklch(0.72_0.12_80/0.12)] hover:text-foreground active:scale-[0.97]">
       <ArrowRightLeft className="size-3.5" /><span className="hidden sm:inline">{t("Transfer")}</span>
     </button>
   );
@@ -74,9 +74,9 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
           </DialogDescription>
           {blocking && (
             <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
-              {left.orders.length > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-semibold"><HandPlatter className="size-3.5 text-white/60" />{ordersWord}</span>}
-              {left.tables.length > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-semibold"><Armchair className="size-3.5 text-white/60" />{tablesWord}</span>}
-              {toPay > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-2.5 py-1 font-semibold tabular-nums text-rose-700">{t("{amount} to pay", { amount: tzs(toPay) })}</span>}
+              {left.orders.length > 0 && <span className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 font-semibold"><HandPlatter className="size-3.5 text-white/60" />{ordersWord}</span>}
+              {left.tables.length > 0 && <span className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 font-semibold"><Armchair className="size-3.5 text-white/60" />{tablesWord}</span>}
+              {toPay > 0 && <span className="inline-flex items-center gap-1.5 rounded-md bg-rose-500/20 px-2.5 py-1 font-semibold tabular-nums text-rose-700">{t("{amount} to pay", { amount: tzs(toPay) })}</span>}
             </div>
           )}
         </DialogHeader>
@@ -91,10 +91,10 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
                 <ul className="divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/70 bg-muted/20">
                   {left.tables.map((tb) => (
                     <li key={tb.locationId} className="flex items-center gap-3 px-3 py-2.5">
-                      <span className="grid h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-[oklch(0.72_0.12_80/0.16)] px-1 text-[11px] font-bold text-[oklch(0.5_0.12_75)]">{placeCode(tb.table) ?? <Armchair className="size-4" />}</span>
+                      <span className="grid h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-[oklch(0.72_0.12_80/0.16)] px-1 text-[12px] font-bold text-[oklch(0.5_0.12_75)]">{placeCode(tb.table) ?? <Armchair className="size-4" />}</span>
                       <span className="min-w-0 flex-1 leading-tight">
                         <span className="block truncate text-sm font-semibold">{t(tb.table)}</span>
-                        <span className="block truncate text-[11px] text-muted-foreground">{t("{name} is still at the table", { name: tb.customer })}</span>
+                        <span className="block truncate text-[12px] text-muted-foreground">{t("{name} is still at the table", { name: tb.customer })}</span>
                       </span>
                       {transferBtn(() => onTransfer({
                         title: t("Transfer {what}", { what: t(tb.table) }), what: t("{table} — {name} and their open orders", { table: t(tb.table), name: tb.customer }), back: true,
@@ -113,12 +113,12 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
                     const a = ACCENT[o.status] ?? ACCENT.PENDING;
                     return (
                       <li key={o.id} className="flex items-center gap-3 px-3 py-2.5">
-                        <span className={cn("grid h-9 min-w-9 shrink-0 place-items-center rounded-lg px-1 text-[11px] font-bold tabular-nums", a.tile)}>{placeCode(o.place) ?? <HandPlatter className="size-4" />}</span>
+                        <span className={cn("grid h-9 min-w-9 shrink-0 place-items-center rounded-lg px-1 text-[12px] font-bold tabular-nums", a.tile)}>{placeCode(o.place) ?? <HandPlatter className="size-4" />}</span>
                         <span className="min-w-0 flex-1 leading-tight">
-                          <span className="block truncate text-sm font-semibold"><span className="font-mono text-[11px] font-normal text-muted-foreground">{shortNo(o.number)}</span> {o.place}</span>
+                          <span className="block truncate text-sm font-semibold"><span className="font-mono text-[12px] font-normal text-muted-foreground">{shortNo(o.number)}</span> {o.place}</span>
                           <span className="mt-1 flex min-w-0 items-center gap-1.5">
-                            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", a.tile)}>{STATUS_WORD[o.status] ? t(STATUS_WORD[o.status]) : o.status}</span>
-                            {o.due > 0 && <span className="truncate text-[11px] font-semibold tabular-nums text-rose-700">{t("{amount} to pay", { amount: tzs(o.due) })}</span>}
+                            <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold", a.tile)}>{STATUS_WORD[o.status] ? t(STATUS_WORD[o.status]) : o.status}</span>
+                            {o.due > 0 && <span className="truncate text-[12px] font-semibold tabular-nums text-rose-700">{t("{amount} to pay", { amount: tzs(o.due) })}</span>}
                           </span>
                         </span>
                         {transferBtn(() => onTransfer({

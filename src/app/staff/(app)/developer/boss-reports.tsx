@@ -34,7 +34,7 @@ const BAR_TONE: Record<Pill["tone"], string> = { ok: "bg-emerald-500", bad: "bg-
 function StatePill({ t, state }: { t: T; state: ReportState }) {
   const p = PILL[state](t);
   const Icon = p.icon;
-  return <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold", PILL_TONE[p.tone])}><Icon className="size-3.5" aria-hidden />{p.text}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold", PILL_TONE[p.tone])}><Icon className="size-3.5" aria-hidden />{p.text}</span>;
 }
 
 /** When it went: the time in bold and how long ago, muted; a report that was made but not sent says when it was made. */
@@ -50,7 +50,7 @@ function DayRow({ t, row, k, yesterday, now, timezone }: { t: T; row: ReportDayR
     <li title={hover} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-border/60 px-5 py-3 sm:flex sm:px-6">
       <span className="min-w-0 text-sm font-medium sm:flex-1 sm:truncate">
         {t.dayMonth(row.date)}
-        {row.date === yesterday && <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">{t("Yesterday")}</span>}
+        {row.date === yesterday && <span className="ml-2 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">{t("Yesterday")}</span>}
       </span>
       <StatePill t={t} state={k.state} />
       <span className={cn("col-span-2 sm:w-[8.5rem] sm:text-right", !k.sentAt && !k.madeAt && "max-sm:hidden")}><WhenCell t={t} k={k} now={now} timezone={timezone} /></span>

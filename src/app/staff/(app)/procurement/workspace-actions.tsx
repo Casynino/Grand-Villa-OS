@@ -125,14 +125,14 @@ export function QuoteDialog({ id, items, suppliers }: { id: string; items: Quote
               </div>
               <div className="overflow-x-auto rounded-2xl border border-border/60">
                 <table className="w-full min-w-[30rem] text-sm">
-                  <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
                     <th className="px-3 py-2 font-medium">{t("Item")}</th><th className="px-2 py-2 font-medium">{t("Quantity")}</th><th className="px-2 py-2 font-medium">{t("Price each (TZS)")}</th><th className="px-3 py-2 text-right font-medium">{t("Line total")}</th>
                   </tr></thead>
                   <tbody className="divide-y divide-border/50">
                     {items.map((it, i) => (
                       <tr key={it.id}>
                         <td className="px-3 py-2"><label className="flex items-center gap-2"><input type="checkbox" checked={rows[i].on} onChange={(ev) => set(i, { on: ev.target.checked })} className="size-4 accent-[var(--primary)]" />{it.name}</label></td>
-                        <td className="px-2 py-2"><Input type="number" min={0} step="any" inputMode="decimal" value={rows[i].qty} onChange={(ev) => set(i, { qty: ev.target.value })} className="h-9 w-20 tabular-nums" aria-label={t("Quantity")} /><span className="ml-1 text-[11px] text-muted-foreground">{it.unit}</span></td>
+                        <td className="px-2 py-2"><Input type="number" min={0} step="any" inputMode="decimal" value={rows[i].qty} onChange={(ev) => set(i, { qty: ev.target.value })} className="h-9 w-20 tabular-nums" aria-label={t("Quantity")} /><span className="ml-1 text-[12px] text-muted-foreground">{it.unit}</span></td>
                         <td className="px-2 py-2"><Input type="number" min={0} step={1} inputMode="numeric" value={rows[i].price} onChange={(ev) => set(i, { price: ev.target.value })} className="h-9 w-28 tabular-nums" aria-label={t("Price each (TZS)")} disabled={!rows[i].on} /></td>
                         <td className="px-3 py-2 text-right tabular-nums">{rows[i].on && Number(rows[i].price) > 0 ? formatTZS(Math.round(Number(rows[i].qty) * Number(rows[i].price))) : "—"}</td>
                       </tr>
@@ -236,18 +236,18 @@ export function DeliveryDialog({ id, lines }: { id: string; lines: DeliveryLine[
                   <div key={l.itemId} className="rounded-2xl border border-border/60 p-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <p className="font-medium">{l.name}</p>
-                      <p className="text-[11px] text-muted-foreground">{t("still to come: {qty}", { qty: `${l.outstanding} ${l.unit}` })}{!l.stock && ` · ${t("not kept in stock")}`}</p>
+                      <p className="text-[12px] text-muted-foreground">{t("still to come: {qty}", { qty: `${l.outstanding} ${l.unit}` })}{!l.stock && ` · ${t("not kept in stock")}`}</p>
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      <div className="space-y-1"><Label className="text-[11px]" htmlFor={`d-q-${i}`}>{t("Quantity accepted")}</Label><Input id={`d-q-${i}`} type="number" min={0} step="any" inputMode="decimal" value={rows[i].qty} onChange={(ev) => set(i, { qty: ev.target.value })} className="h-9 tabular-nums" /></div>
-                      <div className="space-y-1"><Label className="text-[11px]" htmlFor={`d-r-${i}`}>{t("Not accepted")}</Label><Input id={`d-r-${i}`} type="number" min={0} step="any" inputMode="decimal" value={rows[i].rejected} onChange={(ev) => set(i, { rejected: ev.target.value })} className="h-9 tabular-nums" /></div>
+                      <div className="space-y-1"><Label className="text-[12px]" htmlFor={`d-q-${i}`}>{t("Quantity accepted")}</Label><Input id={`d-q-${i}`} type="number" min={0} step="any" inputMode="decimal" value={rows[i].qty} onChange={(ev) => set(i, { qty: ev.target.value })} className="h-9 tabular-nums" /></div>
+                      <div className="space-y-1"><Label className="text-[12px]" htmlFor={`d-r-${i}`}>{t("Not accepted")}</Label><Input id={`d-r-${i}`} type="number" min={0} step="any" inputMode="decimal" value={rows[i].rejected} onChange={(ev) => set(i, { rejected: ev.target.value })} className="h-9 tabular-nums" /></div>
                       {Number(rows[i].rejected) > 0 && (
-                        <div className="col-span-2 space-y-1"><Label className="text-[11px]" htmlFor={`d-p-${i}`}>{t("What is wrong")}</Label>
+                        <div className="col-span-2 space-y-1"><Label className="text-[12px]" htmlFor={`d-p-${i}`}>{t("What is wrong")}</Label>
                           <NativeSelect id={`d-p-${i}`} value={rows[i].problem} onChange={(ev) => set(i, { problem: ev.target.value })}>
                             <option value="DAMAGED">{t("Damaged")}</option><option value="WRONG">{t("Not what was ordered")}</option><option value="OTHER">{t("Other")}</option>
                           </NativeSelect></div>
                       )}
-                      {l.tracksExpiry && Number(rows[i].qty) > 0 && <div className="col-span-2 space-y-1"><Label className="text-[11px]" htmlFor={`d-e-${i}`}>{t("Expires on")}</Label><Input id={`d-e-${i}`} type="date" value={rows[i].expiresOn} onChange={(ev) => set(i, { expiresOn: ev.target.value })} className="h-9" /></div>}
+                      {l.tracksExpiry && Number(rows[i].qty) > 0 && <div className="col-span-2 space-y-1"><Label className="text-[12px]" htmlFor={`d-e-${i}`}>{t("Expires on")}</Label><Input id={`d-e-${i}`} type="date" value={rows[i].expiresOn} onChange={(ev) => set(i, { expiresOn: ev.target.value })} className="h-9" /></div>}
                     </div>
                     {Number(rows[i].rejected) > 0 && <Input className="mt-2 h-9" placeholder={t("Describe the problem")} aria-label={t("Describe the problem")} maxLength={200} value={rows[i].note} onChange={(ev) => set(i, { note: ev.target.value })} />}
                   </div>

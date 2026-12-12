@@ -45,8 +45,8 @@ export function StatusChip({ status, test }: { status: WithdrawalStatusCode; tes
   const s = WITHDRAWAL_STATUS[status];
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5">
-      <span className={cn("inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap", TONE[s.tone].chip)}>{t(s.label)}</span>
-      {test && <span className="text-[11px] whitespace-nowrap text-muted-foreground">{t("Test — no real money")}</span>}
+      <span className={cn("inline-flex rounded-md px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap", TONE[s.tone].chip)}>{t(s.label)}</span>
+      {test && <span className="text-[12px] whitespace-nowrap text-muted-foreground">{t("Test — no real money")}</span>}
     </span>
   );
 }
@@ -78,7 +78,7 @@ function PayCard({ name, confirmed, kind, destination, amount, amountLabel, t }:
   const Kind = KIND_ICON[kind];
   const d = destinationParts(destination, kind, t);
   return (
-    <div className="overflow-hidden rounded-3xl border border-amber-500/30 bg-linear-to-br from-amber-500/[0.10] via-card to-card">
+    <div className="overflow-hidden rounded-3xl border border-amber-500/30 bg-amber-500/[0.08]">
       <div className="flex items-start gap-4 px-5 pb-4 pt-5">
         <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber-500/15 text-amber-700 [&_svg]:size-6"><Kind /></span>
         <div className="min-w-0 flex-1">

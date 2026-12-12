@@ -200,18 +200,18 @@ export function QuickBook({ room, mode, today, from, methods, canPay, discountMa
       )}
       {mode === "reserve" && (
         <div className="grid grid-cols-2 gap-2">
-          <label className="space-y-1"><span className="text-[11px] text-muted-foreground">{t("Check-in")}</span>
+          <label className="space-y-1"><span className="text-[12px] text-muted-foreground">{t("Check-in")}</span>
             <Input type="date" min={today} value={dates.arrival} onChange={(e) => e.target.value && setDates((d) => ({ arrival: e.target.value, departure: d.departure > e.target.value ? d.departure : plusDays(e.target.value, 1) }))} className="h-9" /></label>
-          <label className="space-y-1"><span className="text-[11px] text-muted-foreground">{t("Check-out")}</span>
+          <label className="space-y-1"><span className="text-[12px] text-muted-foreground">{t("Check-out")}</span>
             <Input type="date" min={plusDays(dates.arrival, 1)} value={dates.departure} onChange={(e) => e.target.value && setDates((d) => ({ ...d, departure: e.target.value }))} className="h-9" /></label>
         </div>
       )}
       {mode === "meeting" && (
         <div className="space-y-2">
           <div className="grid grid-cols-3 gap-2">
-            <label className="space-y-1"><span className="text-[11px] text-muted-foreground">{t("Date")}</span><Input type="date" min={today} value={meet.date} onChange={(e) => e.target.value && setMeet({ ...meet, date: e.target.value })} className="h-9" /></label>
-            <label className="space-y-1"><span className="text-[11px] text-muted-foreground">{t("Starts")}</span><Input type="time" step={900} value={meet.start} onChange={(e) => setMeet({ ...meet, start: e.target.value })} className="h-9" /></label>
-            <label className="space-y-1"><span className="text-[11px] text-muted-foreground">{t("Ends")}</span><Input type="time" step={900} value={meet.end} onChange={(e) => setMeet({ ...meet, end: e.target.value })} className="h-9" /></label>
+            <label className="space-y-1"><span className="text-[12px] text-muted-foreground">{t("Date")}</span><Input type="date" min={today} value={meet.date} onChange={(e) => e.target.value && setMeet({ ...meet, date: e.target.value })} className="h-9" /></label>
+            <label className="space-y-1"><span className="text-[12px] text-muted-foreground">{t("Starts")}</span><Input type="time" step={900} value={meet.start} onChange={(e) => setMeet({ ...meet, start: e.target.value })} className="h-9" /></label>
+            <label className="space-y-1"><span className="text-[12px] text-muted-foreground">{t("Ends")}</span><Input type="time" step={900} value={meet.end} onChange={(e) => setMeet({ ...meet, end: e.target.value })} className="h-9" /></label>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {MEETING_TIMES.map(([l, a, b]) => (
@@ -252,10 +252,10 @@ export function QuickBook({ room, mode, today, from, methods, canPay, discountMa
         <Input ref={nameRef} value={guest.fullName} onChange={(e) => { setGuest({ ...guest, fullName: e.target.value }); setSameAsk(null); }} placeholder={mode === "meeting" ? t("Person booking *") : t("Guest's full name *")} aria-label={t("Name")} className="h-10" />
         {!someoneElse && (
           <KnownCustomerNote phone={guest.phone} lookup={lookup} className="min-w-0 sm:col-span-2"
-            action={known && <button type="button" onClick={() => { setSomeoneElse(true); setChosen(null); }} className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("Someone else")}</button>} />
+            action={known && <button type="button" onClick={() => { setSomeoneElse(true); setChosen(null); }} className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-medium text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("Someone else")}</button>} />
         )}
         {someoneElse && phoneDigits.length >= 9 && (
-          <p className="flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-1.5 text-[11px] text-muted-foreground sm:col-span-2">
+          <p className="flex items-center justify-between gap-2 rounded-xl bg-muted/60 px-3 py-1.5 text-[12px] text-muted-foreground sm:col-span-2">
             <span>{t("Saved as a new customer with this number.")}</span>
             <button type="button" className="font-medium text-foreground underline underline-offset-2" onClick={() => setSomeoneElse(false)}>{t("Undo")}</button>
           </p>
@@ -288,7 +288,7 @@ export function QuickBook({ room, mode, today, from, methods, canPay, discountMa
             <div className={cn("rounded-xl border p-2.5 transition", payWay === PROMPT ? "border-sky-500/60 bg-sky-500/[0.09]" : "border-border hover:bg-muted")}>
               <button type="button" aria-pressed={payWay === PROMPT} onClick={() => pick(PROMPT)} className="flex w-full items-center gap-2.5 text-left">
                 <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", payWay === PROMPT ? "bg-sky-600 text-white" : "bg-sky-500/12 text-sky-700")}><Smartphone className="size-4" /></span>
-                <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("Pay on the customer's phone")}</span><span className="mt-0.5 block text-[11px] text-muted-foreground">{t("They get a prompt and enter their PIN — recorded by itself.")}</span><NetworkMarks label={null} compact className="mt-1" /></span>
+                <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("Pay on the customer's phone")}</span><span className="mt-0.5 block text-[12px] text-muted-foreground">{t("They get a prompt and enter their PIN — recorded by itself.")}</span><NetworkMarks label={null} compact className="mt-1" /></span>
                 {payWay === PROMPT && <CheckCircle2 className="size-4 shrink-0 text-sky-700" />}
               </button>
               {payWay === PROMPT && (
@@ -307,9 +307,9 @@ export function QuickBook({ room, mode, today, from, methods, canPay, discountMa
             ))}
           </div>
           {payWay && payWay !== PROMPT && <Input value={ref} onChange={(e) => setRef(e.target.value)} placeholder={t("Reference (M-Pesa code, receipt…) — optional")} aria-label={t("Reference")} className="h-9" />}
-          {!payWay && <p className="text-[11px] text-muted-foreground">{mode === "walkIn" ? t("Checked in now — the bill is paid at check-out.") : t("Not paid: the room is held as a pending booking until it is paid.")}</p>}
-          {payWay === PROMPT && <p className="text-[11px] text-muted-foreground">{mode === "walkIn" ? t("Payment first: the guest confirms it on their phone with their PIN — then you check them in.") : t("The guest confirms it on their phone with their PIN — it is recorded automatically.")}</p>}
-          {payWay && payWay !== PROMPT && mode === "walkIn" && <p className="text-[11px] text-muted-foreground">{t("Payment first: record it — then you check the guest in.")}</p>}
+          {!payWay && <p className="text-[12px] text-muted-foreground">{mode === "walkIn" ? t("Checked in now — the bill is paid at check-out.") : t("Not paid: the room is held as a pending booking until it is paid.")}</p>}
+          {payWay === PROMPT && <p className="text-[12px] text-muted-foreground">{mode === "walkIn" ? t("Payment first: the guest confirms it on their phone with their PIN — then you check them in.") : t("The guest confirms it on their phone with their PIN — it is recorded automatically.")}</p>}
+          {payWay && payWay !== PROMPT && mode === "walkIn" && <p className="text-[12px] text-muted-foreground">{t("Payment first: record it — then you check the guest in.")}</p>}
         </div>
       )}
 
@@ -324,7 +324,7 @@ export function QuickBook({ room, mode, today, from, methods, canPay, discountMa
             ? (mode === "meeting" ? t("Book & request {amount}", { amount: formatTZS(total) }) : t("Reserve & request {amount}", { amount: formatTZS(total) }))
             : mode === "meeting" ? t("Book the meeting") : t("Reserve the room")}
       </Button>
-      <p className="text-center text-[11px] text-muted-foreground">
+      <p className="text-center text-[12px] text-muted-foreground">
         {t.rich("Need more (several rooms, company invoice, extras)? <link>Full booking form</link>", {
           link: (c) => <Link href={`/staff/reservations/new?${new URLSearchParams({ room: room.id, ...(mode === "walkIn" ? { mode: "walkin" } : mode === "meeting" ? { mode: "meeting" } : { from: dates.arrival }) })}`} className="underline underline-offset-2">{c}</Link>,
         })}
@@ -333,7 +333,7 @@ export function QuickBook({ room, mode, today, from, methods, canPay, discountMa
   );
 }
 
-const chip = (on: boolean) => cn("rounded-full border px-2.5 py-1 text-xs font-medium transition-colors", on ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted");
+const chip = (on: boolean) => cn("rounded-md border px-2.5 py-1 text-xs font-medium transition-colors", on ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted");
 
 function Step({ value, min, max, onChange, label }: { value: number; min: number; max: number; onChange: (v: number) => void; label: string }) {
   const t = useT();

@@ -45,14 +45,14 @@ export async function WaiterDetailView({ d, multiDay }: { d: WaiterDetail; multi
             <Fact label={t("On room bills")} value={formatTZS(f.settle.onRoom.value)} sub={t.plural(f.settle.onRoom.count, "{n} order", "{n} orders")} tone="text-violet-700" />
             <Fact label={t("Still to pay")} value={formatTZS(f.settle.unpaid.value)} sub={t.plural(f.settle.unpaid.count, "{n} order", "{n} orders")} tone="text-rose-700" />
           </div>
-          <p className="mt-3 text-[11px] text-muted-foreground">{t("Payments are recorded at the Restaurant Counter — the waiter serves; the money is not theirs to record.")}</p>
+          <p className="mt-3 text-[12px] text-muted-foreground">{t("Payments are recorded at the Restaurant Counter — the waiter serves; the money is not theirs to record.")}</p>
         </div>
         <div className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
           <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Tables & rooms served")}</p>
           {f.tables.length || f.rooms.length ? (
             <div className="flex flex-wrap gap-1.5">
-              {f.tables.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium"><Armchair className="size-3 text-sky-700" />{t(x)}</span>)}
-              {f.rooms.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium"><BedDouble className="size-3 text-violet-700" />{t("Room {room}", { room: x })}</span>)}
+              {f.tables.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background/60 px-2 py-0.5 text-[12px] font-medium"><Armchair className="size-3 text-sky-700" />{t(x)}</span>)}
+              {f.rooms.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-background/60 px-2 py-0.5 text-[12px] font-medium"><BedDouble className="size-3 text-violet-700" />{t("Room {room}", { room: x })}</span>)}
             </div>
           ) : <p className="text-sm text-muted-foreground">{t("No table or room orders in this period.")}</p>}
           <div className="mt-4 grid grid-cols-2 gap-3">
@@ -135,7 +135,7 @@ function Box({ label, value, sub, tone }: { label: string; value: string; sub?: 
     <div className="min-w-0 bg-card px-4 py-3.5">
       <p className="truncate text-xs font-semibold text-muted-foreground">{label}</p>
       <p className={cn("mt-1 truncate text-lg font-semibold tabular-nums", tone)}>{value}</p>
-      {sub && <p className="truncate text-[11px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="truncate text-[12px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }
@@ -152,12 +152,12 @@ function OrderRow({ o, t }: { o: WaiterOrder; t: T }) {
         <span className="w-12 shrink-0 text-xs tabular-nums text-muted-foreground">{t.time(o.createdAt)}</span>
         <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground"><Icon className="size-4" /></span>
         <div className="min-w-0 flex-1 basis-48 leading-tight">
-          <p className="truncate text-sm font-semibold">{t(o.place)} <span className="font-mono text-[11px] font-normal text-muted-foreground">{shortNo(o.number)}</span></p>
+          <p className="truncate text-sm font-semibold">{t(o.place)} <span className="font-mono text-[12px] font-normal text-muted-foreground">{shortNo(o.number)}</span></p>
           <p className="truncate text-xs text-muted-foreground">
             {o.customer ?? t("Walk-in")}{o.phone ? ` · ${o.phone}` : ""} · {t.plural(o.items, "{n} item", "{n} items")}
             {o.readyToServed != null ? ` · ${t("ready → served {time}", { time: mins(o.readyToServed, t) })}` : ""}
           </p>
-          {(money || o.reservation) && <p className="truncate text-[11px] text-muted-foreground">{o.reservation ? t("Booking {ref}", { ref: o.reservation }) : money}</p>}
+          {(money || o.reservation) && <p className="truncate text-[12px] text-muted-foreground">{o.reservation ? t("Booking {ref}", { ref: o.reservation }) : money}</p>}
         </div>
         <span className="flex shrink-0 flex-wrap items-center gap-1">
           <Pill tone={step.tone}>{step.label}</Pill>

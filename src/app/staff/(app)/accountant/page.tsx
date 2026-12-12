@@ -60,7 +60,7 @@ export default async function AccountantPage({ searchParams }: PageProps<"/staff
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-(--staff-gold)">{t("Finance")}</p>
-          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Finance desk")}</h1>
+          <h1 className="staff-title">{t("Finance desk")}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{periodLabel(p, t)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">{guideLabel(t, user.permissions) && <GuidePill label={guideLabel(t, user.permissions)!} />}<PeriodPicker current={p.key} from={p.from} to={p.to} keep={keep} /></div>
@@ -82,7 +82,7 @@ export default async function AccountantPage({ searchParams }: PageProps<"/staff
         </label>
         <button className="h-9 rounded-lg bg-foreground px-3 text-sm font-medium text-background">{t("Show")}</button>
         {filtered && <Link href={`?period=${p.key === "custom" ? "today" : p.key}`} className="h-9 content-center px-2 text-xs text-muted-foreground underline-offset-4 hover:underline">{t("Clear filters")}</Link>}
-        <p className="basis-full text-[11px] text-muted-foreground">{t("The account and staff filters narrow the money received, the cash and the accounts. What was earned and what is owed are for the whole hotel.")}</p>
+        <p className="basis-full text-[12px] text-muted-foreground">{t("The account and staff filters narrow the money received, the cash and the accounts. What was earned and what is owed are for the whole hotel.")}</p>
       </form>
 
       {/* What needs Finance now */}
@@ -124,7 +124,7 @@ export default async function AccountantPage({ searchParams }: PageProps<"/staff
             {CASH_HANDOVER_ON && <Row label={t("Received from staff in the period")} value={o.handovers.received} sub={t.plural(o.handovers.receivedCount, "{n} handover", "{n} handovers")} />}
             {CASH_HANDOVER_ON && o.handovers.withDifference > 0 && <Row label={t("Differences accepted")} value={-o.handovers.short + o.handovers.over} sub={t("{short} short · {over} over", { short: formatTZS(o.handovers.short), over: formatTZS(o.handovers.over) })} tone="text-amber-700" />}
           </dl>
-          {CASH_HANDOVER_ON && <p className="mt-2 text-[11px] text-muted-foreground">{t("A handover only confirms who holds the cash. It is never new income.")}</p>}
+          {CASH_HANDOVER_ON && <p className="mt-2 text-[12px] text-muted-foreground">{t("A handover only confirms who holds the cash. It is never new income.")}</p>}
         </Panel>
 
         {CASH_HANDOVER_ON && (
@@ -134,10 +134,10 @@ export default async function AccountantPage({ searchParams }: PageProps<"/staff
             <ul className="divide-y divide-border/60 text-sm">
               {o.holders.map((h) => (
                 <li key={h.userId} className="flex items-center justify-between gap-3 py-2">
-                  <span className="min-w-0"><span className="font-medium">{h.name}</span><span className="block truncate text-[11px] text-muted-foreground">{t(h.role)} · {t("since {time}", { time: t.dateTime(h.since) })}</span></span>
+                  <span className="min-w-0"><span className="font-medium">{h.name}</span><span className="block truncate text-[12px] text-muted-foreground">{t(h.role)} · {t("since {time}", { time: t.dateTime(h.since) })}</span></span>
                   <span className="shrink-0 text-right tabular-nums">
                     {h.expected > 0 && <span className="block font-medium">{formatTZS(h.expected)}</span>}
-                    {h.waitingCount > 0 && <span className="block text-[11px] text-amber-700">{t("{amount} waiting for you", { amount: formatTZS(h.waitingAmount) })}</span>}
+                    {h.waitingCount > 0 && <span className="block text-[12px] text-amber-700">{t("{amount} waiting for you", { amount: formatTZS(h.waitingAmount) })}</span>}
                   </span>
                 </li>
               ))}
@@ -167,7 +167,7 @@ export default async function AccountantPage({ searchParams }: PageProps<"/staff
               <Link href={`/staff/finance/accounts/${b.id}`} className="flex items-center justify-between gap-3 py-2 text-sm hover:bg-muted/40">
                 <span className="flex min-w-0 items-center gap-2"><Landmark className="size-4 shrink-0 text-muted-foreground" /><span className="truncate">{t(b.name)}</span></span>
                 <span className="shrink-0 text-right tabular-nums"><span className={cn("block font-semibold", b.balance < 0 && "text-rose-700")}>{formatTZS(b.balance)}</span>
-                  {(b.dayIn !== 0 || b.dayOut !== 0) && <span className="block text-[11px] text-muted-foreground">{t("today +{in} −{out}", { in: formatTZS(b.dayIn), out: formatTZS(b.dayOut) })}</span>}</span>
+                  {(b.dayIn !== 0 || b.dayOut !== 0) && <span className="block text-[12px] text-muted-foreground">{t("today +{in} −{out}", { in: formatTZS(b.dayIn), out: formatTZS(b.dayOut) })}</span>}</span>
               </Link>
             </li>
           ))}
@@ -189,14 +189,14 @@ function Figure({ label, hint, value, lines, href, tone, note }: { label: string
       <Link href={href} className="group block">
         <p className="text-xs font-semibold text-muted-foreground">{label}</p>
         <p className={cn("mt-1 text-2xl font-semibold tabular-nums tracking-tight", tone)}>{formatTZS(value)}</p>
-        <p className="text-[11px] text-muted-foreground">{hint}</p>
+        <p className="text-[12px] text-muted-foreground">{hint}</p>
       </Link>
       <dl className="mt-3 space-y-1 border-t border-border/50 pt-2 text-xs">
         {lines.map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-2"><dt className="truncate text-muted-foreground">{k}</dt><dd className="shrink-0 tabular-nums">{v < 0 ? "−" : ""}{formatTZS(Math.abs(v))}</dd></div>
         ))}
       </dl>
-      {note && <p className="mt-2 text-[11px] text-muted-foreground">{note}</p>}
+      {note && <p className="mt-2 text-[12px] text-muted-foreground">{note}</p>}
     </div>
   );
 }
@@ -204,7 +204,7 @@ function Figure({ label, hint, value, lines, href, tone, note }: { label: string
 function Row({ label, value, sub, strong, tone }: { label: string; value: number; sub?: string; strong?: boolean; tone?: string }) {
   return (
     <div className="flex items-center justify-between gap-3 py-2">
-      <dt className={cn("min-w-0", strong ? "font-medium" : "text-muted-foreground")}>{label}{sub && <span className="block text-[11px] font-normal text-muted-foreground">{sub}</span>}</dt>
+      <dt className={cn("min-w-0", strong ? "font-medium" : "text-muted-foreground")}>{label}{sub && <span className="block text-[12px] font-normal text-muted-foreground">{sub}</span>}</dt>
       <dd className={cn("shrink-0 tabular-nums", strong && "font-semibold", tone)}>{value < 0 ? "−" : ""}{formatTZS(Math.abs(value))}</dd>
     </div>
   );

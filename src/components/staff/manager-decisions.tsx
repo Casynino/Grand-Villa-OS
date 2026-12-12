@@ -21,7 +21,7 @@ function Shell({ title, sub, children }: { title: string; sub: string; children:
   return (
     <section className="rounded-2xl border border-[oklch(0.75_0.12_80/0.4)] bg-[oklch(0.75_0.12_80/0.06)] p-3.5">
       <p className="flex items-center gap-2 text-sm font-semibold">{title}</p>
-      <p className="mb-3 text-[11px] text-muted-foreground">{sub}</p>
+      <p className="mb-3 text-[12px] text-muted-foreground">{sub}</p>
       {children}
     </section>
   );
@@ -107,7 +107,7 @@ export function BillDiscount({ sessionId, orderIds, due }: { sessionId?: string 
           <input inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value.replace(/[^\d]/g, ""))} placeholder={byPct ? t("e.g. 10") : t("e.g. 5000")} className={field} />
           <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Why? e.g. late food, regular customer")} className={field} />
           <button type="button" disabled={pending || off <= 0 || off > due || reason.trim().length < 3} onClick={go}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] transition hover:brightness-105 disabled:opacity-50">
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#ffbe6b] text-sm font-semibold text-[oklch(0.2_0.03_60)] transition hover:brightness-105 disabled:opacity-50">
             {pending && <Loader2 className="size-4 animate-spin" />}{t("Give TZS {amount} off · leaves TZS {left}", { amount: n(off), left: n(Math.max(0, due - off)) })}
           </button>
         </div>
@@ -320,7 +320,7 @@ function WholeBillForm({ reservationId, toPay, onDone }: { reservationId: string
       <GoldConfirm pending={pending} disabled={off <= 0 || off > toPay || reason.trim().length < 3} onClick={go}>
         {off > toPay ? t("Only TZS {amount} is left to pay", { amount: n(toPay) }) : t("Give TZS {amount} off the whole bill · leaves TZS {left}", { amount: n(off), left: n(Math.max(0, toPay - off)) })}
       </GoldConfirm>
-      <p className="text-[11px] text-muted-foreground">{t("Split fairly over the room and each department, shown on the guest's bill, recorded with your name, role and reason.")}</p>
+      <p className="text-[12px] text-muted-foreground">{t("Split fairly over the room and each department, shown on the guest's bill, recorded with your name, role and reason.")}</p>
     </div>
   );
 }
@@ -362,7 +362,7 @@ function GoldConfirm({ pending, disabled, onClick, children, danger }: { pending
   return (
     <button type="button" disabled={pending || disabled} onClick={onClick}
       className={cn("inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition hover:brightness-105 disabled:opacity-50",
-        danger ? "bg-rose-600 text-white" : "bg-[#eab669] text-[oklch(0.2_0.03_60)]")}>
+        danger ? "bg-rose-600 text-white" : "bg-[#ffbe6b] text-[oklch(0.2_0.03_60)]")}>
       {pending && <Loader2 className="size-4 animate-spin" />}{children}
     </button>
   );
@@ -408,7 +408,7 @@ function CloseForm({ room, stay, upcoming, canBlock, canMove, today, onMove, onD
       <div className="flex flex-wrap gap-1.5">
         {FAULTS.map((f) => (
           <button key={f.label} type="button" aria-pressed={fault?.label === f.label} onClick={() => setFault(fault?.label === f.label ? null : f)}
-            className={cn("rounded-lg border px-2.5 py-1 text-[11px] font-medium", fault?.label === f.label ? "border-rose-600 bg-rose-600 text-white" : "border-border bg-card hover:bg-muted")}>{t(f.label)}</button>
+            className={cn("rounded-lg border px-2.5 py-1 text-[12px] font-medium", fault?.label === f.label ? "border-rose-600 bg-rose-600 text-white" : "border-border bg-card hover:bg-muted")}>{t(f.label)}</button>
         ))}
       </div>
       <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={fault ? t("Details (optional), e.g. technician coming Friday") : t("What is wrong? e.g. AC not cooling")} className={field} />
@@ -451,7 +451,7 @@ function CloseForm({ room, stay, upcoming, canBlock, canMove, today, onMove, onD
           <Lock className="size-4" />{when === "now" ? t("Close room {room} now", { room: room.number }) : from && to ? t("Close room {room} {from} → {to}", { room: room.number, from: t.shortDate(from), to: t.shortDate(to) }) : t("Close room {room}", { room: room.number })}
         </GoldConfirm>
       )}
-      <p className="text-center text-[11px] text-muted-foreground">{t("Nobody can book or check into the room while it is closed. Recorded with your name, the reason and the time.")}</p>
+      <p className="text-center text-[12px] text-muted-foreground">{t("Nobody can book or check into the room while it is closed. Recorded with your name, the reason and the time.")}</p>
     </div>
   );
 }

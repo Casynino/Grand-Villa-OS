@@ -96,7 +96,7 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><QrCode className="size-4" />{t("Menu & guest QR")}</p>
-          <h1 className="font-display text-3xl font-semibold">{t("Room QR codes")}</h1>
+          <h1 className="staff-title">{t("Room QR codes")}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Every room has its own permanent card. Anyone who scans it sees the room and the menu; the guest staying there types their 4-digit stay code to order to the room and see their bill. The public menu card is for the restaurant and anyone who is not staying.")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -148,9 +148,9 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
             <div className="space-y-1.5 rounded-2xl border border-border/70 bg-card px-3 py-2 print:hidden">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="min-w-0 truncate"><strong>{c.meeting ? t("Meeting room {room}", { room: c.number }) : t("Room {room}", { room: c.number })}</strong> · {c.type}</span>
-                <span className={cn("shrink-0 rounded-full px-2 py-0.5 font-semibold", c.active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{c.active ? t("Active") : t("Off")}</span>
+                <span className={cn("shrink-0 rounded-md px-2 py-0.5 font-semibold", c.active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{c.active ? t("Active") : t("Off")}</span>
               </div>
-              <p className="text-[11px] text-muted-foreground">{t("Now: {now}", { now: c.now })} · {t.plural(c.scans, "{n} scan", "{n} scans")}{c.lastScan ? ` · ${t("last {when}", { when: new Date(c.lastScan).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })}` : ""}</p>
+              <p className="text-[12px] text-muted-foreground">{t("Now: {now}", { now: c.now })} · {t.plural(c.scans, "{n} scan", "{n} scans")}{c.lastScan ? ` · ${t("last {when}", { when: new Date(c.lastScan).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })}` : ""}</p>
               <div className="flex flex-wrap gap-1">
                 <a href={`${c.url}?view=guest`} target="_blank" rel="noopener" className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs hover:bg-muted" title={t("See what a guest sees when they scan")}><Eye className="size-3.5" />{t("Guest view")}</a>
                 <Button size="sm" variant="ghost" className="h-8 px-2 text-xs" onClick={() => print([c.id])} disabled={!c.active}><Printer />{t("Print")}</Button>

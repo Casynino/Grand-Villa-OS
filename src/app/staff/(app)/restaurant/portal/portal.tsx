@@ -181,7 +181,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
         <header className="flex items-center gap-2 px-1.5 pb-2 pt-0.5" title={t(col.hint)}>
           <span className={cn("size-2 shrink-0 rounded-full", col.dot)} />
           <p className="min-w-0 flex-1 truncate text-[13px] font-semibold">{t(col.title)}</p>
-          <span className={cn("min-w-6 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums", list.length ? col.chip : "text-muted-foreground")}>{list.length}</span>
+          <span className={cn("min-w-6 rounded-full px-1.5 text-center text-[12px] font-semibold leading-5 tabular-nums", list.length ? col.chip : "text-muted-foreground")}>{list.length}</span>
         </header>
         <div className="-mx-1 min-h-0 flex-1 space-y-2.5 overflow-y-auto px-1 pb-1 [scrollbar-width:thin]">
           <AnimatePresence initial={false}>
@@ -232,7 +232,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
         <header className="flex items-center gap-2 px-1.5 pb-2 pt-0.5" title={t("Today · tap one for its history")}>
           <span className="size-2 shrink-0 rounded-full bg-slate-400" />
           <p className="min-w-0 flex-1 truncate text-[13px] font-semibold">{t(layout.side.title)}</p>
-          <span className="min-w-6 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums text-muted-foreground">{total}</span>
+          <span className="min-w-6 rounded-full px-1.5 text-center text-[12px] font-semibold leading-5 tabular-nums text-muted-foreground">{total}</span>
         </header>
         <div className="-mx-1 min-h-0 flex-1 space-y-3 overflow-y-auto px-1 pb-1 [scrollbar-width:thin]">
           {total === 0 && <div className="grid place-items-center gap-1.5 rounded-2xl border border-dashed border-border/70 px-3 py-10 text-center text-xs text-muted-foreground"><CheckCheck className="size-6 opacity-40" />{t("Nothing yet today")}</div>}
@@ -246,12 +246,12 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
                   return (
                     <li key={o.id} className="flex items-center gap-1.5">
                       <Link href={`/staff/restaurant/orders/${o.id}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-border/60 bg-card px-2 py-1.5 transition">
-                        <span className={cn("grid h-7 min-w-7 shrink-0 place-items-center rounded-md px-1 text-[10px] font-bold tabular-nums [&_svg]:size-3.5", a.tile)}>{tileText(o)}</span>
+                        <span className={cn("grid h-7 min-w-7 shrink-0 place-items-center rounded-md px-1 text-[11px] font-bold tabular-nums [&_svg]:size-3.5", a.tile)}>{tileText(o)}</span>
                         <span className="min-w-0 flex-1 leading-tight">
-                          <span className="block truncate text-xs font-semibold">{placeText(o, t)} <span className="font-mono text-[10px] font-normal text-muted-foreground">{shortNo(o.number)}</span></span>
-                          <span className="block truncate text-[10px] text-muted-foreground">{t.plural(items(o), "{n} item", "{n} items")} · {detail}</span>
+                          <span className="block truncate text-xs font-semibold">{placeText(o, t)} <span className="font-mono text-[11px] font-normal text-muted-foreground">{shortNo(o.number)}</span></span>
+                          <span className="block truncate text-[11px] text-muted-foreground">{t.plural(items(o), "{n} item", "{n} items")} · {detail}</span>
                         </span>
-                        <span suppressHydrationWarning className="shrink-0 text-[10px] tabular-nums text-muted-foreground">{clock(o.doneAt ?? o.createdAt, t.intl)}</span>
+                        <span suppressHydrationWarning className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{clock(o.doneAt ?? o.createdAt, t.intl)}</span>
                       </Link>
                       {role === "desk" && o.update && !o.told && <div className="w-24 shrink-0"><TextCustomer o={o} /></div>}
                       {o.status !== "CANCELLED" && (
@@ -298,14 +298,12 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
   const flowTotal = flow.reduce((n, f) => n + f.n, 0);
   const open = flowTotal - count("done");
   const header = (
-    <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-      <div className="relative grid items-center gap-x-6 gap-y-4 px-4 py-4 sm:px-5 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+    <section className="relative">
+      <div className="relative grid items-center gap-x-6 gap-y-4 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
         <div className="flex min-w-0 items-center gap-3.5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[#141c2f] [&_svg]:size-6"><ChefHat /></span>
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-(--staff-gold)">{t("Restaurant & Bar · {name}", { name })}</p>
-            <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{role === "desk" ? t("Hotel guests' orders") : t("Restaurant & bar overview")}</h1>
+            <h1 className="staff-title">{role === "desk" ? t("Hotel guests' orders") : t("Restaurant & bar overview")}</h1>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground" suppressHydrationWarning>
               <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>
               {t("Live · {time}", { time: clock(new Date(now).toISOString(), t.intl) })}
@@ -322,7 +320,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
           <div className="mt-2 flex h-2 gap-0.5 overflow-hidden rounded-full bg-muted">
             {flow.filter((f) => f.n > 0).map((f) => <span key={f.k} className={cn("h-full rounded-full", COLS[f.k].dot)} style={{ width: `${(f.n / flowTotal) * 100}%` }} title={`${t(COLS[f.k].title)}: ${f.n}`} />)}
           </div>
-          <ul className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-[11px] text-muted-foreground">
+          <ul className="mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-[12px] text-muted-foreground">
             {flow.map((f) => (
               <li key={f.k} className="inline-flex items-center gap-1.5"><span className={cn("size-1.5 rounded-full", COLS[f.k].dot)} />{f.k === "ready" ? t("Ready") : f.k === "done" ? t("Done") : t(COLS[f.k].title)}<strong className="font-semibold tabular-nums text-foreground">{f.n}</strong></li>
             ))}
@@ -341,7 +339,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
         // The main restaurant screen: "The Grand Villa Restaurant & Bar", small, between the dining room and the bar.
         <MainBanner ready={readyOnes.length} fresh={count("new")} serving={count("out")} time={clock(new Date(now).toISOString(), t.intl)}
           aside={restaurantQr || guide ? <span className="flex flex-wrap items-center gap-2">{restaurantQr && <RestaurantQrButton qr={restaurantQr} />}{guide && <GuidePill label={guide} />}</span> : undefined} />
-      ) : plain ? header : <HeroBanner image="/images/hotel/restaurant.webp"
+      ) : plain ? header : <HeroBanner image="/images/hotel/restaurant-tables.webp"
         // One portal for the whole restaurant and bar — everyone signs in with their own account and sees what their role does.
         eyebrow={<>{t("Restaurant & Bar")}</>}
         title={t("{greeting}, {name}", { greeting: t(greeting), name })}
@@ -392,10 +390,10 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
               ["confirm", msg("To confirm"), orders.filter(pendingConfirm).length],
             ] as const).filter(([k, , n]) => k !== "confirm" || n > 0 || payFilter === k).map(([k, label, n]) => (
               <button key={k} type="button" role="tab" aria-selected={payFilter === k} onClick={() => setPayFilter(k)}
-                className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
+                className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition",
                   payFilter === k ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>
                 {t(label)}
-                <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", k === "confirm" && n ? "bg-amber-400 text-[#141c2f]" : k === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
+                <span className={cn("min-w-5 rounded-full px-1.5 text-[11px] leading-4 tabular-nums", k === "confirm" && n ? "bg-amber-400 text-[#141c2f]" : k === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
               </button>
             ))}
           </div>
@@ -404,10 +402,10 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
         <div role="tablist" aria-label={t("Orders by step")} className="mb-3 flex flex-wrap gap-1.5 md:hidden">
           {[...layout.board.map((k) => ({ k: k as ColKey | "side", label: COLS[k].title, n: sorted(k).length, dot: COLS[k].dot })), { k: "side" as const, label: layout.side.title, n: sideTotal, dot: "bg-slate-400" }].map((c) => (
             <button key={c.k} type="button" role="tab" aria-selected={phoneStep === c.k} onClick={() => setPhoneStep(c.k)}
-              className={cn("inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
+              className={cn("inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition",
                 phoneStep === c.k ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border/70 text-muted-foreground")}>
               <span className={cn("size-1.5 rounded-full", c.dot)} />{t(c.label)}
-              <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", c.n ? "bg-foreground/10 text-foreground" : "bg-muted text-muted-foreground")}>{c.n}</span>
+              <span className={cn("min-w-5 rounded-full px-1.5 text-[11px] leading-4 tabular-nums", c.n ? "bg-foreground/10 text-foreground" : "bg-muted text-muted-foreground")}>{c.n}</span>
             </button>
           ))}
         </div>
@@ -485,7 +483,7 @@ function SoundSettings({ sound }: { sound: SoundConfig }) {
   };
   return (
     <>
-      <button type="button" onClick={() => { setV(sound); setOpen(true); }} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border/70 bg-card px-3 text-xs font-medium hover:bg-muted">
+      <button type="button" onClick={() => { setV(sound); setOpen(true); }} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border/70 bg-card px-3 text-xs font-medium hover:bg-muted">
         <Settings2 className="size-3.5" />{t("Portal settings")}
       </button>
       <Dialog open={open} onOpenChange={setOpen}>

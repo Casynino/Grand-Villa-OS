@@ -168,7 +168,7 @@ export default async function CheckInPage({ searchParams }: PageProps<"/staff/ch
                             <span className="block truncate text-sm font-semibold text-foreground">{r.guest.fullName}</span>
                             <span className="block truncate text-xs text-muted-foreground">{r.rooms.map((x) => `${t(x.roomTypeName)} · ${x.current.number}`).join(", ")}</span>
                           </span>
-                          <span className="shrink-0 text-right text-[11px] leading-tight">
+                          <span className="shrink-0 text-right text-[12px] leading-tight">
                             {r.eta && <span className="block text-muted-foreground">{r.eta}</span>}
                             {r.trips.length > 0 && <Plane className="ml-auto size-3 text-sky-700" aria-label={t("Airport pickup")} />}
                             <span className={cn("block font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-700" : "text-emerald-700")}>

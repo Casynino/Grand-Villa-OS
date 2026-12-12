@@ -110,10 +110,10 @@ export default async function ShiftsPage() {
                 <h2 className="flex items-center gap-2 text-base font-semibold"><Wallet className="size-4 text-rose-700" />{t("Money to collect")}</h2>
                 <p className="text-xs text-muted-foreground">{t("Guests staying who still owe — saved in the handover when a shift ends.")}</p>
               </div>
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
-                <span className="rounded-full bg-muted px-2.5 py-1">{t.rich("<b>{n}</b> staying · {rooms} rooms", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { n: sum.guestsCheckedIn, rooms: sum.occupiedRooms })}</span>
-                <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-emerald-700">{t.rich("<b>{n}</b> fully paid", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { n: sum.fullyPaid })}</span>
-                <span className="rounded-full bg-rose-500/12 px-2.5 py-1 text-rose-700">{t.rich("<b>{n}</b> owing", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { n: sum.owingCount })}</span>
+              <div className="flex flex-wrap gap-1.5 text-[12px]">
+                <span className="rounded-md bg-muted px-2.5 py-1">{t.rich("<b>{n}</b> staying · {rooms} rooms", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { n: sum.guestsCheckedIn, rooms: sum.occupiedRooms })}</span>
+                <span className="rounded-md bg-emerald-500/12 px-2.5 py-1 text-emerald-700">{t.rich("<b>{n}</b> fully paid", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { n: sum.fullyPaid })}</span>
+                <span className="rounded-md bg-rose-500/12 px-2.5 py-1 text-rose-700">{t.rich("<b>{n}</b> owing", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { n: sum.owingCount })}</span>
               </div>
             </div>
             {balances.owing.length === 0 ? (
@@ -137,7 +137,7 @@ export default async function ShiftsPage() {
                   <span className="text-sm font-semibold">{t("Total to collect")}</span>
                   <span className="text-right">
                     <span className="block text-lg font-semibold tabular-nums text-rose-700">{formatTZS(sum.totalOutstanding)}</span>
-                    <span className="block text-[11px] text-muted-foreground">{t("{amount} for the nights so far", { amount: formatTZS(sum.totalOwedSoFar) })}</span>
+                    <span className="block text-[12px] text-muted-foreground">{t("{amount} for the nights so far", { amount: formatTZS(sum.totalOwedSoFar) })}</span>
                   </span>
                 </div>
               </>
@@ -151,7 +151,7 @@ export default async function ShiftsPage() {
                 <h2 className="flex items-center gap-2 text-base font-semibold"><CalendarDays className="size-4 text-(--staff-gold)" />{t("Schedule")}</h2>
                 <p className="text-xs text-muted-foreground">{manage ? t("Pick who works each day — or generate a rotation.") : t("Who works the desk each hotel day.")}</p>
               </div>
-              <span className="flex flex-wrap gap-3 text-[11px] text-muted-foreground">
+              <span className="flex flex-wrap gap-3 text-[12px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-emerald-500" />{t("worked")}</span>
                 <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-amber-500" />{t("not as scheduled")}</span>
                 <span className="inline-flex items-center gap-1"><span className="size-2 rounded-full bg-rose-500" />{t("no shift")}</span>
@@ -169,7 +169,7 @@ export default async function ShiftsPage() {
                     <div className="mt-auto pt-2">
                       {manage ? <ScheduleSelect short date={d} value={sch?.scheduledUserId ?? ""} users={receptionists} current={sch?.scheduledUser ?? null} className="h-8 w-full pl-2 pr-6 text-xs" />
                         : sch ? <Person name={sch.scheduledUserId === user.id ? null : sch.scheduledUser.fullName} t={t} /> : <p className="text-xs text-muted-foreground">{t("Not scheduled")}</p>}
-                      {worked.length > 0 && <p className="mt-1.5 truncate text-[10.5px] font-medium text-emerald-700">{t("Worked: {names}", { names: [...new Set(worked.map((w) => firstName(w.user.fullName)))].join(" & ") })}</p>}
+                      {worked.length > 0 && <p className="mt-1.5 truncate text-[11.5px] font-medium text-emerald-700">{t("Worked: {names}", { names: [...new Set(worked.map((w) => firstName(w.user.fullName)))].join(" & ") })}</p>}
                     </div>
                   </li>
                 );
@@ -188,12 +188,12 @@ export default async function ShiftsPage() {
                   return (
                     <li key={d} className={cn("flex min-h-28 min-w-0 flex-col overflow-hidden rounded-2xl border p-2.5", state === "none" ? "border-rose-500/30 bg-rose-500/[0.04]" : state === "diff" ? "border-amber-500/40 bg-amber-500/[0.05]" : "border-border/70")}>
                       <DayHead d={d} t={t} />
-                      <p className="mt-1 truncate text-[10.5px] text-muted-foreground">{t("Scheduled: {name}", { name: sch ? firstName(sch.scheduledUser.fullName) : "—" })}</p>
+                      <p className="mt-1 truncate text-[11.5px] text-muted-foreground">{t("Scheduled: {name}", { name: sch ? firstName(sch.scheduledUser.fullName) : "—" })}</p>
                       <div className="mt-auto space-y-1 pt-2">
                         {worked.length === 0 ? <p className="flex items-center gap-1 text-xs font-medium text-rose-700"><AlertTriangle className="size-3.5" />{t("No shift")}</p> : worked.map((w) => (
                           (() => {
                             const body = <><span className={cn("flex items-center gap-1 truncate text-xs font-semibold", state === "diff" ? "text-amber-700" : "text-emerald-700")}><span className="size-1.5 shrink-0 rounded-full bg-current" />{firstName(w.user.fullName)}{w.isReplacement && ` · ${t("cover")}`}</span>
-                              <span className="block truncate text-[10.5px] tabular-nums text-muted-foreground">{clock(w.startedAt)} → {w.endedAt ? clock(w.endedAt) : t("open")}</span></>;
+                              <span className="block truncate text-[11.5px] tabular-nums text-muted-foreground">{clock(w.startedAt)} → {w.endedAt ? clock(w.endedAt) : t("open")}</span></>;
                             // A colleague's shift opens only for a manager (or their own).
                             return manage || w.userId === user.id
                               ? <Link key={w.id} href={`/staff/shifts/${w.id}`} className="block rounded-lg px-1 py-0.5 hover:bg-muted">{body}</Link>
@@ -248,8 +248,8 @@ function DayHead({ d, today = false, t }: { d: string; today?: boolean; t: T }) 
   const dt = new Date(`${d}T12:00:00Z`);
   return (
     <p className="flex items-baseline justify-between gap-1">
-      <span className={cn("text-[10.5px] font-semibold uppercase tracking-wider", today ? "text-(--staff-gold)" : "text-muted-foreground")}>{today ? t("Today") : dt.toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" })}</span>
-      <span className="text-lg font-semibold leading-none tabular-nums">{dt.getUTCDate()}<span className="ml-0.5 text-[10px] font-medium text-muted-foreground">{dt.toLocaleDateString(t.intl, { month: "short", timeZone: "UTC" })}</span></span>
+      <span className={cn("text-[11.5px] font-semibold", today ? "text-(--staff-gold)" : "text-muted-foreground")}>{today ? t("Today") : dt.toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" })}</span>
+      <span className="text-lg font-semibold leading-none tabular-nums">{dt.getUTCDate()}<span className="ml-0.5 text-[11px] font-medium text-muted-foreground">{dt.toLocaleDateString(t.intl, { month: "short", timeZone: "UTC" })}</span></span>
     </p>
   );
 }
@@ -258,7 +258,7 @@ function DayHead({ d, today = false, t }: { d: string; today?: boolean; t: T }) 
 function Person({ name, t }: { name: string | null; t: T }) {
   return (
     <p className="flex items-center gap-1.5">
-      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[oklch(0.75_0.12_80)]/18 text-[9px] font-bold text-[oklch(0.5_0.1_75)]">{name === null ? t("Me") : initials(name)}</span>
+      <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[oklch(0.75_0.12_80)]/18 text-[10px] font-bold text-[oklch(0.5_0.1_75)]">{name === null ? t("Me") : initials(name)}</span>
       <span className="truncate text-xs font-semibold">{name === null ? t("You") : firstName(name)}</span>
     </p>
   );
@@ -276,18 +276,18 @@ function OwingCard({ x, canPay, t }: { x: Awaited<ReturnType<typeof inHouseBalan
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5">
           <Link href={`/staff/reservations/${x.reservationId}`} className="truncate text-sm font-semibold hover:underline">{x.guest}</Link>
-          <span className={cn("shrink-0 rounded-full px-1.5 py-px text-[9.5px] font-semibold", meta.className)}>{t(meta.label)}</span>
+          <span className={cn("shrink-0 rounded-full px-1.5 py-px text-[10.5px] font-semibold", meta.className)}>{t(meta.label)}</span>
         </p>
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted" title={t("{pct}% paid", { pct: paidPct })}>
           <div className="h-full rounded-full bg-emerald-500" style={{ width: `${paidPct}%` }} />
         </div>
-        <p className="mt-1 truncate text-[11px] text-muted-foreground tabular-nums">{t("Paid {paid} of {total}", { paid: x.paid.toLocaleString("en-US"), total: x.total.toLocaleString("en-US") })}{x.rooms.length > 1 ? ` · ${t("rooms {list}", { list: x.rooms.join(", ") })}` : ""}</p>
+        <p className="mt-1 truncate text-[12px] text-muted-foreground tabular-nums">{t("Paid {paid} of {total}", { paid: x.paid.toLocaleString("en-US"), total: x.total.toLocaleString("en-US") })}{x.rooms.length > 1 ? ` · ${t("rooms {list}", { list: x.rooms.join(", ") })}` : ""}</p>
       </div>
       <div className="shrink-0 text-right">
         <p className="text-sm font-semibold tabular-nums text-rose-700">{x.outstanding.toLocaleString("en-US")}</p>
         {canPay
-          ? <Link href={`/staff/check-out?id=${x.reservationId}#workspace`} className="mt-1 inline-flex items-center gap-1 rounded-lg bg-foreground px-2 py-1 text-[11px] font-semibold text-background hover:opacity-90"><Wallet className="size-3" />{t("Collect")}</Link>
-          : <Link href={`/staff/reservations/${x.reservationId}`} className="mt-1 inline-flex rounded-lg border border-border px-2 py-0.5 text-[11px] font-medium hover:bg-muted">{t("View")}</Link>}
+          ? <Link href={`/staff/check-out?id=${x.reservationId}#workspace`} className="mt-1 inline-flex items-center gap-1 rounded-lg bg-foreground px-2 py-1 text-[12px] font-semibold text-background hover:opacity-90"><Wallet className="size-3" />{t("Collect")}</Link>
+          : <Link href={`/staff/reservations/${x.reservationId}`} className="mt-1 inline-flex rounded-lg border border-border px-2 py-0.5 text-[12px] font-medium hover:bg-muted">{t("View")}</Link>}
       </div>
     </li>
   );
@@ -302,24 +302,24 @@ function ShiftCard({ h, showWho, clock, t }: { h: ShiftHistoryRow; showWho: bool
         <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", h.open ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}><Clock className="size-5" /></span>
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate text-sm font-semibold">{showWho ? `${h.person.name} · ` : ""}{t(h.label)}</p>
-          <p className="mt-0.5 truncate text-[11.5px] text-muted-foreground">{t.date(h.businessDate)} · <span className="tabular-nums">{clock(h.startedAt)} → {h.endedAt ? clock(h.endedAt) : t("open")}</span>{mins !== null ? ` · ${dur(mins)}` : ""}</p>
+          <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">{t.date(h.businessDate)} · <span className="tabular-nums">{clock(h.startedAt)} → {h.endedAt ? clock(h.endedAt) : t("open")}</span>{mins !== null ? ` · ${dur(mins)}` : ""}</p>
         </div>
-        {h.open && <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">{t("On now")}</span>}
+        {h.open && <span className="shrink-0 rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">{t("On now")}</span>}
       </div>
       <div className="mt-3 flex items-end justify-between gap-2">
         <div>
-          <p className="text-[10.5px] uppercase tracking-wider text-muted-foreground">{t("Collected")}</p>
+          <p className="text-[11.5px] text-muted-foreground">{t("Collected")}</p>
           <p className="text-base font-semibold tabular-nums">{formatTZS(h.collected)}</p>
         </div>
         <span className="flex gap-1.5">
           <Link href={`/staff/shifts/${h.id}`} className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-muted">{t("Shift")}</Link>
-          {!h.open && <Link href={`/staff/shifts/${h.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#eab669] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>}
+          {!h.open && <Link href={`/staff/shifts/${h.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#ffbe6b] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>}
         </span>
       </div>
       {(h.closedBy || h.replacement) && (
-        <p className="mt-2.5 flex flex-wrap gap-1.5 text-[10.5px]">
-          {h.closedBy && <span className="rounded-full bg-amber-500/12 px-2 py-0.5 font-semibold text-amber-700">{h.closeReason ? t("Closed by {name} — {reason}", { name: firstName(h.closedBy), reason: h.closeReason }) : t("Closed by {name}", { name: firstName(h.closedBy) })}</span>}
-          {h.replacement && <span className="rounded-full bg-muted px-2 py-0.5 font-semibold">{t("Covering")}</span>}
+        <p className="mt-2.5 flex flex-wrap gap-1.5 text-[11.5px]">
+          {h.closedBy && <span className="rounded-md bg-amber-500/12 px-2 py-0.5 font-semibold text-amber-700">{h.closeReason ? t("Closed by {name} — {reason}", { name: firstName(h.closedBy), reason: h.closeReason }) : t("Closed by {name}", { name: firstName(h.closedBy) })}</span>}
+          {h.replacement && <span className="rounded-md bg-muted px-2 py-0.5 font-semibold">{t("Covering")}</span>}
         </p>
       )}
     </li>

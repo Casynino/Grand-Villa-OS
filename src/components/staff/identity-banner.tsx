@@ -92,7 +92,7 @@ export function IdentityChip({ identity, t, className }: { identity: Identity; t
   return (
     <span data-identity-chip title={t("{name} · {role} — your account", { name: identity.name, role })} className={cn("hidden min-w-0 max-w-[7rem] text-left leading-tight lg:block xl:max-w-[12rem]", className)}>
       <span className="block truncate text-[13px] font-semibold text-foreground">{identity.name}</span>
-      <span data-identity-role className={cn("hidden truncate text-[11px] xl:block", developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{role}</span>
+      <span data-identity-role className={cn("hidden truncate text-[12px] xl:block", developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{role}</span>
     </span>
   );
 }
@@ -112,7 +112,7 @@ export function IdentityCard({ identity, t, className, children }: { identity: I
       {children}
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-sm font-semibold text-foreground">{identity.name}</span>
-        <span className={cn("block truncate text-[11px]", developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{role}</span>
+        <span className={cn("block truncate text-[12px]", developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{role}</span>
       </span>
     </>
   );

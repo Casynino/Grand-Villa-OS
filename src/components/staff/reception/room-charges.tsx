@@ -177,7 +177,7 @@ export function ChargeComposer({ reservationId, roomLabel, recent, methods, canP
           const on = ct.code === type;
           return (
             <button key={ct.code} type="button" onClick={() => pickType(ct.code)} aria-pressed={on}
-              className={cn("flex flex-col items-center gap-1.5 rounded-2xl border px-1 py-2.5 text-[11px] font-semibold transition-all",
+              className={cn("flex flex-col items-center gap-1.5 rounded-2xl border px-1 py-2.5 text-[12px] font-semibold transition-all",
                 on ? "border-foreground/70 bg-card shadow-[0_8px_20px_-14px_rgba(21,28,45,0.6)]" : "border-border/70 bg-card/60 text-muted-foreground hover:bg-card")}>
               <span className={cn("grid size-9 place-items-center rounded-xl [&_svg]:size-[18px]", TONE[ct.code])}><I /></span>
               {t(ct.label)}
@@ -190,7 +190,7 @@ export function ChargeComposer({ reservationId, roomLabel, recent, methods, canP
         <div className="space-y-2">
           <MenuPicker key={type} menu={menu} drinksOnly={type === "BAR"} counts={counts}
             onAdd={(i) => add({ type, item: i.name, qty: 1, unitPrice: i.price, menuItemId: i.id, image: i.image })} />
-          <p className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
+          <p className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-muted-foreground">
             <span>{t("Menu prices")}{type === "ROOM_SERVICE" ? ` · ${t("delivery {amount} per order", { amount: formatTZS(menu.fee) })}` : ""} · {t("the kitchen & bar see the order.")}</span>
             {canType && <button type="button" onClick={() => setManual(true)} className="font-medium text-foreground underline-offset-2 hover:underline">{t("Not on the menu? Type it in")}</button>}
           </p>
@@ -206,7 +206,7 @@ export function ChargeComposer({ reservationId, roomLabel, recent, methods, canP
               <div className="flex flex-wrap gap-1.5">
                 {quick.map((q) => (
                   <button key={`${q.item}-${q.unitPrice}`} type="button" onClick={() => add({ type: q.type as ChargeTypeCode, item: q.item, qty: 1, unitPrice: q.unitPrice })}
-                    className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:border-foreground/40 hover:bg-muted">
+                    className="rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:border-foreground/40 hover:bg-muted">
                     {q.item} · <span className="tabular-nums text-muted-foreground">{q.unitPrice.toLocaleString("en-TZ")}</span>
                   </button>
                 ))}
@@ -229,7 +229,7 @@ export function ChargeComposer({ reservationId, roomLabel, recent, methods, canP
             <Button type="button" variant="outline" className="h-10" disabled={!draftLine} onClick={addDraft}><Plus />{t("Add")}</Button>
           </div>
           {menu && MENU_TYPES.includes(type) && (
-            <button type="button" onClick={() => { keepDraft(); setManual(false); }} className="text-[11px] font-medium underline-offset-2 hover:underline">{t("← Back to the menu")}</button>
+            <button type="button" onClick={() => { keepDraft(); setManual(false); }} className="text-[12px] font-medium underline-offset-2 hover:underline">{t("← Back to the menu")}</button>
           )}
         </>
       )}
@@ -277,7 +277,7 @@ export function ChargeComposer({ reservationId, roomLabel, recent, methods, canP
               <AccountSelect accounts={methods} value={pay.accountId} onChange={(v) => setPay({ ...pay, accountId: v })} />
               <Input value={pay.reference} onChange={(e) => setPay({ ...pay, reference: e.target.value })} placeholder={t("Reference (M-Pesa code, receipt…)")} className="h-10" />
             </div>
-            {hasMenuLines && !menuPayNow && <p className="text-[11px] text-amber-700">{t("Menu items still go on the bill — receiving restaurant payments needs the cashier.")}</p>}
+            {hasMenuLines && !menuPayNow && <p className="text-[12px] text-amber-700">{t("Menu items still go on the bill — receiving restaurant payments needs the cashier.")}</p>}
           </>
         )}
         <Button className="h-11 w-full text-base font-semibold" disabled={pending || total <= 0} onClick={() => void post()}>
@@ -330,7 +330,7 @@ export function GuestTab({ reservationId, charges, canVoid }: { reservationId: s
         const list = charges.filter((c) => c.day === d);
         return (
           <div key={d}>
-            <p className="mb-1.5 flex justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="mb-1.5 flex justify-between text-xs font-semibold text-muted-foreground">
               <span>{t.date(d)}</span><span className="tabular-nums">{formatTZS(list.reduce((s, c) => s + c.amount, 0))}</span>
             </p>
             <ul className="divide-y divide-border rounded-2xl border border-border/70">
@@ -347,7 +347,7 @@ export function GuestTab({ reservationId, charges, canVoid }: { reservationId: s
                       )}
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{c.description}</span>
-                        <span className="block text-[11px] text-muted-foreground">{c.order ? fromOrder(t, c.order) : t(CHARGE_LABELS[c.type] ?? "Other")} · {time(c.at)}{c.by ? ` · ${c.by}` : ""}</span>
+                        <span className="block text-[12px] text-muted-foreground">{c.order ? fromOrder(t, c.order) : t(CHARGE_LABELS[c.type] ?? "Other")} · {time(c.at)}{c.by ? ` · ${c.by}` : ""}</span>
                       </span>
                       <span className="font-semibold tabular-nums">{formatTZS(c.amount)}</span>
                       {canVoid && !c.order && c.type !== "BILL_DISCOUNT" && voiding !== c.id && <button type="button" aria-label={t("Remove charge")} onClick={() => setVoiding(c.id)} className="rounded p-1 text-muted-foreground hover:bg-rose-500/10 hover:text-rose-700"><X className="size-3.5" /></button>}

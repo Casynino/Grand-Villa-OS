@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useT } from "@/i18n/client";
 
@@ -16,6 +16,7 @@ export function LoginScene({ children, welcome }: { children: React.ReactNode; w
   const opener = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
+  const close = useCallback(() => { setOpen(false); window.setTimeout(() => opener.current?.focus(), 40); }, []);
   useEffect(() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     if (calm) return;
@@ -35,15 +36,14 @@ export function LoginScene({ children, welcome }: { children: React.ReactNode; w
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", onKey);
     return () => { window.clearTimeout(id); document.removeEventListener("keydown", onKey); };
-  }, [open]);
-  const close = () => { setOpen(false); window.setTimeout(() => opener.current?.focus(), 40); };
+  }, [open, close]);
 
   return (
     <>
       <div aria-hidden="true" className="film fixed inset-0 -z-10 overflow-hidden bg-[#0b1224]">
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcSet="/film/door-p.webp" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- art-directed first frame of the film, already sized and compressed */}
+          { }
           <img src="/film/door-l.webp" alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
         </picture>
         {film && <video key={film} src={`/film/door-${film}.mp4`} autoPlay muted loop playsInline disablePictureInPicture className="absolute inset-0 size-full object-cover" />}

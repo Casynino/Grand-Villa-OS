@@ -47,9 +47,9 @@ export default async function InvoicesPage({ searchParams }: PageProps<"/staff/i
         <StatCard label={t("Overdue")} value={formatTZS(overdue._sum.balanceAmount ?? 0)} sub={t("{n} past due", { n: overdue._count })} icon={<FileText />} tone="red" href="/staff/invoices?status=OVERDUE" />
       </div>
       <nav className="flex flex-wrap gap-1">
-        <Link href="?" className={cn("rounded-full border px-3 py-1 text-sm", !status ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted")}>{t("All")}</Link>
+        <Link href="?" className={cn("rounded-md border px-3 py-1 text-sm", !status ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted")}>{t("All")}</Link>
         {Object.entries(INVOICE_STATUS_META).map(([k, v]) => (
-          <Link key={k} href={`?status=${k}`} className={cn("rounded-full border px-3 py-1 text-sm", status === k ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted")}>{t(v.label)}</Link>
+          <Link key={k} href={`?status=${k}`} className={cn("rounded-md border px-3 py-1 text-sm", status === k ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted")}>{t(v.label)}</Link>
         ))}
       </nav>
       {rows.length === 0 ? (

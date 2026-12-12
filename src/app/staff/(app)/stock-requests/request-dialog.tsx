@@ -64,13 +64,13 @@ export function Timeline({ events, simple }: { events: StockEventView[]; simple?
               <p className="min-w-0 text-[13px] leading-snug">
                 <span className="font-semibold">{e.by ? person(e.by) : t("Someone")}</span>
                 {e.role && <span className="text-muted-foreground"> ({t(e.role)})</span>} {t(eventVerb(e))}
-                {e.from && e.to && e.from !== e.to && <span className="text-[11.5px] text-muted-foreground"> · {t(meta(e.from).label)} → {t(meta(e.to).label)}</span>}
+                {e.from && e.to && e.from !== e.to && <span className="text-[12.5px] text-muted-foreground"> · {t(meta(e.from).label)} → {t(meta(e.to).label)}</span>}
                 {e.doneBy ? <DoneByDeveloper text={e.doneBy} /> : null}
               </p>
-              <time className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{when(e.at, t)}</time>
+              <time className="shrink-0 text-[12px] tabular-nums text-muted-foreground">{when(e.at, t)}</time>
             </div>
             {e.reason && <p className="mt-0.5 text-xs italic text-foreground/80">“{e.reason}”</p>}
-            {e.detail.map((d, i) => <p key={i} className="text-[11.5px] text-muted-foreground">{d}</p>)}
+            {e.detail.map((d, i) => <p key={i} className="text-[12.5px] text-muted-foreground">{d}</p>)}
           </li>
         ))}
       </ol>
@@ -182,7 +182,7 @@ export function RequestDialog({ r, me, groups, pics, hotel, today, options, onCl
           {/* `dark`: on the dark band the status and urgent chips take their night-mode colours. */}
           <DialogTitle className="flex flex-wrap items-center gap-2">
             <span className="font-mono">{r.number}</span><StatusChip status={r.status} simple={!me.reviewer && !me.buyer} />
-            {(r.urgent || r.priority === "HIGH") && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700"><Flame className="size-3" />{r.urgent ? t("Urgent") : t("High")}</span>}
+            {(r.urgent || r.priority === "HIGH") && <span className="inline-flex items-center gap-0.5 rounded-md bg-rose-500/12 px-2 py-0.5 text-[12px] font-semibold text-rose-700"><Flame className="size-3" />{r.urgent ? t("Urgent") : t("High")}</span>}
           </DialogTitle>
           <DialogDescription className="flex flex-wrap items-center gap-x-1.5">
             <DeptIcon code={r.department} className="size-3.5" />{t(r.departmentName)} · {t("asked by {name}", { name: person(r.by) })}{r.byDoneBy ? <DoneByDeveloper text={r.byDoneBy} className="ml-0 text-violet-700" /> : null} · {when(r.at, t)}

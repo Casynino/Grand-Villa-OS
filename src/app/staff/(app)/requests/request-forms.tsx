@@ -64,7 +64,7 @@ export function NewRequestDialog({ guests, staff, reservationId, compact, hero }
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size={compact ? "sm" : "default"} variant={compact ? "outline" : "default"}
-        className={cn(hero && "h-11 rounded-xl bg-[#eab669] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105")} />}>
+        className={cn(hero && "h-11 rounded-xl bg-[#ffbe6b] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105")} />}>
         <Plus /> {hero ? t("Log a request") : t("Guest request")}
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
@@ -84,7 +84,7 @@ export function NewRequestDialog({ guests, staff, reservationId, compact, hero }
                     const K = KIND[k] ?? KIND.OTHER;
                     return (
                       <button key={k} type="button" onClick={() => setType(k)} aria-pressed={type === k}
-                        className={cn("flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center text-[11.5px] font-medium transition", type === k ? "border-sky-500/60 bg-sky-500/10 text-foreground" : "border-border/70 text-muted-foreground hover:border-border hover:text-foreground")}>
+                        className={cn("flex flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-center text-[12.5px] font-medium transition", type === k ? "border-sky-500/60 bg-sky-500/10 text-foreground" : "border-border/70 text-muted-foreground hover:border-border hover:text-foreground")}>
                         <span className={cn("grid size-7 place-items-center rounded-lg", K.tone)}><K.icon className="size-3.5" /></span>{t(v)}
                       </button>
                     );
@@ -159,13 +159,13 @@ export function RequestCard({ r, meId, now, staff, manage, boss }: { r: RequestV
         <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg opacity-80", K.tone)}><K.icon className="size-4" /></span>
         <div className="min-w-0 flex-1 leading-tight">
           <p className="flex items-center gap-1.5 text-sm"><span className="truncate font-medium">{t(REQUEST_TYPE_LABEL[r.type])}</span>{r.room && <span className="shrink-0 text-xs text-muted-foreground">· {t("Room {room}", { room: r.room })}</span>}</p>
-          <p className="mt-0.5 flex min-w-0 items-center text-[11.5px] text-muted-foreground">
+          <p className="mt-0.5 flex min-w-0 items-center text-[12.5px] text-muted-foreground">
             <span className="truncate">
               <CheckCheck className="mr-1 inline size-3 text-emerald-700" />{r.assignedTo ? (r.assignedTo.id === meId ? t("You") : first(r.assignedTo.fullName)) : t("Done")} · {clock(r.completedAt!, t)}{r.completedAt && ` · ${t("took {time}", { time: took(r.acceptedAt ?? r.createdAt, r.completedAt, t) })}`}
             </span>
             {r.finishedDoneBy ? <DoneByDeveloper text={r.finishedDoneBy} /> : null}
           </p>
-          {r.resolution && <p className="mt-1 text-[11.5px] text-emerald-700">{t("Resolved: {text}", { text: r.resolution })}</p>}
+          {r.resolution && <p className="mt-1 text-[12.5px] text-emerald-700">{t("Resolved: {text}", { text: r.resolution })}</p>}
         </div>
       </li>
     );
@@ -174,18 +174,18 @@ export function RequestCard({ r, meId, now, staff, manage, boss }: { r: RequestV
   return (
     <li className={cn("overflow-hidden rounded-2xl border bg-card transition",
       mine ? "border-violet-500/50 shadow-[0_0_0_1px_oklch(0.6_0.2_290/0.25)]" : r.priority === "URGENT" ? "border-rose-500/50" : "border-border/70")}>
-      {mine && waiting && <p className="flex items-center gap-1.5 bg-violet-500/15 px-3.5 py-1 text-[11px] font-semibold text-violet-700"><Hand className="size-3" />{t("Given to you — accept it when you start")}</p>}
+      {mine && waiting && <p className="flex items-center gap-1.5 bg-violet-500/15 px-3.5 py-1 text-[12px] font-semibold text-violet-700"><Hand className="size-3" />{t("Given to you — accept it when you start")}</p>}
       <div className="flex items-start gap-3 p-3.5">
         <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", K.tone)}><K.icon className="size-5" /></span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[15px] font-semibold leading-tight">{t(REQUEST_TYPE_LABEL[r.type])}</span>
-            {r.room && <span className="rounded-md bg-foreground/[0.07] px-1.5 py-0.5 text-[11px] font-bold tabular-nums">{t("Room {room}", { room: r.room })}</span>}
-            {pr && <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider", pr.tone)}>{t(pr.label)}</span>}
-            <span className={cn("ml-auto text-[11px] tabular-nums", waitedLong ? "font-semibold text-amber-700" : "text-muted-foreground")}>{ago(r.createdAt, now, t)}</span>
+            {r.room && <span className="rounded-md bg-foreground/[0.07] px-1.5 py-0.5 text-[12px] font-bold tabular-nums">{t("Room {room}", { room: r.room })}</span>}
+            {pr && <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-bold", pr.tone)}>{t(pr.label)}</span>}
+            <span className={cn("ml-auto text-[12px] tabular-nums", waitedLong ? "font-semibold text-amber-700" : "text-muted-foreground")}>{ago(r.createdAt, now, t)}</span>
           </div>
           <p className="mt-1 text-sm leading-snug text-foreground/90">{r.description}</p>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] text-muted-foreground">
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] text-muted-foreground">
             {r.guest && (r.reservationId
               ? <Link href={`/staff/reservations/${r.reservationId}`} className="inline-flex items-center gap-1 font-medium text-foreground/80 hover:underline"><UserRound className="size-3" />{r.guest}</Link>
               : <span className="inline-flex items-center gap-1"><UserRound className="size-3" />{r.guest}</span>)}
@@ -195,10 +195,10 @@ export function RequestCard({ r, meId, now, staff, manage, boss }: { r: RequestV
               : <span>{t("Logged by {name}", { name: r.createdBy ? first(r.createdBy) : t("staff") })}{r.loggedDoneBy ? <DoneByDeveloper text={r.loggedDoneBy} /> : null}</span>}
           </p>
           {r.status === "ASSIGNED" && r.assignedTo && !mine && (
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-violet-500/12 px-2 py-0.5 text-[11px] font-semibold text-violet-700"><Hand className="size-3" />{t("Given to {name} — not accepted yet", { name: first(r.assignedTo.fullName) })}</p>
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-violet-500/12 px-2 py-0.5 text-[12px] font-semibold text-violet-700"><Hand className="size-3" />{t("Given to {name} — not accepted yet", { name: first(r.assignedTo.fullName) })}</p>
           )}
           {r.status === "IN_PROGRESS" && (
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/12 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-amber-500/12 px-2 py-0.5 text-[12px] font-semibold text-amber-700">
               <span className="size-1.5 animate-pulse rounded-full bg-amber-500" />{mine ? t("You are on it") : t("{name} is on it", { name: r.assignedTo ? first(r.assignedTo.fullName) : t("Someone") })}{r.acceptedAt ? ` · ${t("since {time}", { time: clock(r.acceptedAt, t) })}` : ""}
             </p>
           )}

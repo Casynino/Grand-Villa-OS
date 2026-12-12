@@ -124,7 +124,7 @@ export async function TrendsSection({ c }: { c: HomeContext }) {
 function Mini({ label, value, tone }: { label: string; value: number; tone?: "warn" }) {
   return (
     <div className="flex flex-col-reverse rounded-2xl border border-border/60 bg-muted/20 px-2 py-2">
-      <dt className="text-[10.5px] leading-tight text-muted-foreground">{label}</dt>
+      <dt className="text-[11.5px] leading-tight text-muted-foreground">{label}</dt>
       <dd className={cn("text-lg font-semibold tabular-nums", tone === "warn" && "text-amber-700")}>{value}</dd>
     </div>
   );
@@ -150,14 +150,14 @@ export async function BookingsSection({ c, movement }: { c: HomeContext; movemen
             <Mini label={t("No-shows")} value={movement.noShows} tone={movement.noShows ? "warn" : undefined} />
             <Mini label={t("In house now")} value={movement.inHouse} />
           </dl>
-          <p className="mb-1 text-[11px] text-muted-foreground">{t("Bookings made each day")}{bookingsTrend && ` · ${t("the last two weeks, for context")}`}</p>
-          <AreaTrend data={(bookingsTrend ?? bookings).series} unit="count" color="#0ea5e9" height={190} />
+          <p className="mb-1 text-[12px] text-muted-foreground">{t("Bookings made each day")}{bookingsTrend && ` · ${t("the last two weeks, for context")}`}</p>
+          <AreaTrend data={(bookingsTrend ?? bookings).series} unit="count" color="#e2914a" height={190} />
         </div>
         <div className="overflow-x-auto" role="region" aria-label={t("Bookings by channel")} tabIndex={0}>
-          <p className="mb-1 text-[11px] text-muted-foreground">{t("By booking channel — what became of the bookings made")}</p>
+          <p className="mb-1 text-[12px] text-muted-foreground">{t("By booking channel — what became of the bookings made")}</p>
           {bookings.sources.length === 0 ? <p className="text-sm text-muted-foreground">{t("No bookings were made in this period.")}</p> : (
             <table className="w-full min-w-[22rem] text-sm">
-              <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+              <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
                 <th scope="col" className="py-1.5 pr-2 font-medium">{t("Channel")}</th><th scope="col" className="px-1 py-1.5 text-right font-medium">{t.ctx("booking", "Made")}</th><th scope="col" className="px-1 py-1.5 text-right font-medium">{t.ctx("booking", "Arrived")}</th>
                 <th className="px-1 py-1.5 text-right font-medium">{t("To come")}</th><th className="px-1 py-1.5 text-right font-medium">{t("Cancelled")}</th><th className="pl-1 py-1.5 text-right font-medium">{t("No-show")}</th>
               </tr></thead>
@@ -170,7 +170,7 @@ export async function BookingsSection({ c, movement }: { c: HomeContext; movemen
               </tbody>
             </table>
           )}
-          <p className="mt-2 text-[11px] text-muted-foreground">{t("Check-ins and check-outs count rooms; bookings count reservations. Cancelled and no-shows above are of the bookings made in this period; in the cards they are counted by arrival date.")}</p>
+          <p className="mt-2 text-[12px] text-muted-foreground">{t("Check-ins and check-outs count rooms; bookings count reservations. Cancelled and no-shows above are of the bookings made in this period; in the cards they are counted by arrival date.")}</p>
         </div>
       </div>
     </Panel>
@@ -205,7 +205,7 @@ export function insightFactsOf(a: {
   };
 }
 
-const RING = ["#8b5cf6", "#0ea5e9", "#10b981", "#f59e0b", "#f43f5e", "#94a3b8"];
+const RING = ["#1f5596", "#e2914a", "#2f8a5f", "#c9a45c", "#b5303f", "#94a3b8"];
 
 /** The accounts: a ring of what each holds (and the split by kind) beside one card per account — every amount in full. */
 export function AccountsPart({ t, ov, canOpen, canWithdraw }: { t: T; ov: AccountantOverview; canOpen: boolean; canWithdraw: boolean }) {

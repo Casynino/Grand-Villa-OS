@@ -70,7 +70,7 @@ export function CheckInWizard({ reservation: r, guest: initial }: { reservation:
       <Link href="/staff/check-in" className={buttonVariants({ variant: "ghost", size: "sm" })}><ArrowLeft /> {t("Find another booking")}</Link>
       <div>
         <p className="text-xs font-semibold text-(--staff-gold)">{t("Check in")} · {r.reference} · {t(r.source)}</p>
-        <h1 className="text-2xl font-semibold">{guest.fullName}</h1>
+        <h1 className="staff-title">{guest.fullName}</h1>
       </div>
 
       <ol className="grid grid-cols-3 gap-2" aria-label={t("Check-in steps")}>
@@ -129,7 +129,7 @@ export function CheckInWizard({ reservation: r, guest: initial }: { reservation:
                     <p className="text-xs text-muted-foreground">{t("Checkout {time}", { time: t.dateTime(x.endAt) })}</p>
                   </div>
                 </div>
-                <span className={cn("rounded-full px-2.5 py-1 text-xs font-medium", ROOM_STATUS_META[x.roomStatus as RoomStatus]?.className)}>
+                <span className={cn("rounded-md px-2.5 py-1 text-xs font-medium", ROOM_STATUS_META[x.roomStatus as RoomStatus]?.className)}>
                   <BedDouble className="mr-1 inline size-3.5" />{t(ROOM_STATUS_META[x.roomStatus as RoomStatus]?.label ?? x.roomStatus)}
                 </span>
               </div>

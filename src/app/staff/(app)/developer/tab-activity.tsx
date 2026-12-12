@@ -227,7 +227,7 @@ export function ActivityTab({ t, a, now, timezone }: { t: T; a: ActivityData; no
         <div className="space-y-4">
           <Panel
             level={3} title={titleOnline} subtitle={t("Used the system in the last {n} minutes.", { n: ONLINE_MINUTES })}
-            action={a.online ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{online.length}</span> : undefined}
+            action={a.online ? <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{online.length}</span> : undefined}
           >
             {a.online === null ? <PanelNote>{unread}</PanelNote> : online.length === 0 ? <PanelNote>{t("Nobody at the moment.")}</PanelNote> : (
               <ScrollList label={titleOnline} rows={online.length}>

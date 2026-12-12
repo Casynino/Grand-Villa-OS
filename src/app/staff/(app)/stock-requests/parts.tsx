@@ -42,7 +42,7 @@ export const DeptIcon = ({ code, className }: { code: string; className?: string
 export function StatusChip({ status, simple, className }: { status: string; /** The six simple words, for the people who ask (not for Finance and the managers). */ simple?: boolean; className?: string }) {
   const t = useT();
   const m = simple ? simpleStatusMeta(status) : statusMeta(status);
-  return <span className={cn("shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold", m.tone, className)}>{t(m.label)}</span>;
+  return <span className={cn("shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[12px] font-semibold", m.tone, className)}>{t(m.label)}</span>;
 }
 
 /** The item's picture: its photo (drinks from the menu) or a clear icon on a soft tile. */
@@ -50,7 +50,7 @@ export function Pic({ item, className }: { item: StockItem; className?: string }
   return item.image
     // eslint-disable-next-line @next/next/no-img-element
     ? <img src={item.image} alt="" loading="lazy" className={cn("object-cover", className)} />
-    : <span aria-hidden className={cn("grid place-items-center bg-linear-to-br from-foreground/[0.07] to-foreground/[0.02] leading-none", className)}>{item.emoji}</span>;
+    : <span aria-hidden className={cn("grid place-items-center bg-foreground/[0.05] leading-none", className)}>{item.emoji}</span>;
 }
 
 /** "From the stores": the department's stock items as tiles (their picture from the catalogue when the name matches). */

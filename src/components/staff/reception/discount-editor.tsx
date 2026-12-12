@@ -30,7 +30,7 @@ export function DiscountChips({ value, onChange, rate, max, current, usual, size
   const [other, setOther] = useState("");
   const choices = ([...DESK_DISCOUNT_CHOICES, ...(max == null ? MANAGER_DISCOUNT_CHOICES : [])] as number[]).filter((v) => v < rate && (max == null || v <= max));
   const onChip = (choices as number[]).includes(value);
-  const chip = cn("rounded-full border font-medium tabular-nums transition-colors", size === "xs" ? "px-2.5 py-0.5 text-[11px]" : "px-3 py-1 text-xs");
+  const chip = cn("rounded-full border font-medium tabular-nums transition-colors", size === "xs" ? "px-2.5 py-0.5 text-[12px]" : "px-3 py-1 text-xs");
   return (
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -47,7 +47,7 @@ export function DiscountChips({ value, onChange, rate, max, current, usual, size
             setOther(e.target.value);
             onChange(Math.max(0, Math.min(max ?? rate, rate, Math.round(Number(e.target.value) || 0))));
           }}
-          className={cn("w-24 rounded-full bg-card px-3", size === "xs" ? "h-6 text-[11px]" : "h-7 text-xs")} />
+          className={cn("w-24 rounded-md bg-card px-3", size === "xs" ? "h-6 text-[12px]" : "h-7 text-xs")} />
       </div>
     </div>
   );
@@ -95,7 +95,7 @@ export function DiscountEditor({ reservationId, room, canEdit, defaultOpen = fal
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="text-muted-foreground">{current}</span>
         {canEdit && (
-          <button type="button" onClick={() => { setValue(room.discountPerNight); setOpen(true); }} className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 px-3 py-1 font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/10">
+          <button type="button" onClick={() => { setValue(room.discountPerNight); setOpen(true); }} className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 px-3 py-1 font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/10">
             <BadgePercent className="size-3.5" />{room.discountPerNight > 0 ? t("Change discount") : t("Give discount")}
           </button>
         )}
@@ -120,9 +120,9 @@ export function DiscountEditor({ reservationId, room, canEdit, defaultOpen = fal
       {changed && (
         <div className="flex flex-wrap gap-1.5">
           {REASONS.map((r) => (
-            <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("rounded-full border px-2.5 py-0.5 text-[11px]", reason === r ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{t(r)}</button>
+            <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("rounded-md border px-2.5 py-0.5 text-[12px]", reason === r ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{t(r)}</button>
           ))}
-          <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Reason (optional)")} className="h-7 min-w-40 flex-1 rounded-full bg-card px-3 text-xs" />
+          <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Reason (optional)")} className="h-7 min-w-40 flex-1 rounded-md bg-card px-3 text-xs" />
         </div>
       )}
 

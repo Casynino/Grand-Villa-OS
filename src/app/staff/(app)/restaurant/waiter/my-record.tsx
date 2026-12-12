@@ -55,7 +55,7 @@ export function ShiftSummary({ s, onShift }: { s: WaiterActivity["summary"]; onS
     <section className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <Label>{onShift ? t("My shift so far") : t("Today so far")}</Label>
-        {how && <p className="text-[11px] text-muted-foreground">{how}</p>}
+        {how && <p className="text-[12px] text-muted-foreground">{how}</p>}
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {tiles.map((tile) => (
@@ -64,7 +64,7 @@ export function ShiftSummary({ s, onShift }: { s: WaiterActivity["summary"]; onS
             <span className="min-w-0 leading-tight">
               <span className="block text-xs font-semibold text-muted-foreground">{tile.label}</span>
               <span className="block text-lg font-semibold tabular-nums">{tile.value}</span>
-              <span className="block truncate text-[11px] text-muted-foreground">{tile.sub}</span>
+              <span className="block truncate text-[12px] text-muted-foreground">{tile.sub}</span>
             </span>
           </div>
         ))}
@@ -104,7 +104,7 @@ export function MyOrdersList({ rows, onShift }: { rows: WaiterOrderRow[]; onShif
             const n = x.key === "ALL" ? rows.length : rows.filter((r) => r.kind === x.key).length;
             return (
               <button key={x.key} type="button" onClick={() => setF(x.key)} aria-pressed={f === x.key}
-                className={cn("inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium transition",
+                className={cn("inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[12px] font-medium transition",
                   f === x.key ? "border-[oklch(0.75_0.12_80/0.6)] bg-[oklch(0.72_0.12_80/0.12)] text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted")}>
                 {t(x.label)}<span className="tabular-nums opacity-70">{n}</span>
               </button>
@@ -136,13 +136,13 @@ function OrderLine({ r }: { r: WaiterOrderRow }) {
             <span className="shrink-0 font-semibold">{r.no}</span>
             <span className="truncate">{t(r.place)}</span>
           </span>
-          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+          <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">
             {[r.customer, t(stepWord(r.status)), r.how.map((h) => t(h)).join(" · ")].filter(Boolean).join(" · ")}
           </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-1">
           <span className="text-sm font-semibold tabular-nums">{tzs(r.total)}</span>
-          <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", m.tone)}>{t(m.text)}</span>
+          <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", m.tone)}>{t(m.text)}</span>
         </span>
       </Link>
     </li>
@@ -207,10 +207,10 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
               <div key={w.key} className={cn("min-w-0 rounded-2xl bg-muted/30 p-3 ring-1 ring-inset ring-border/60", warn && "bg-rose-500/[0.06] ring-rose-500/25")}>
                 <div className="flex items-center gap-2">
                   <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-3.5", w.tile)}><Icon /></span>
-                  <p className="min-w-0 truncate text-[11px] font-medium text-muted-foreground">{t(w.label)}</p>
+                  <p className="min-w-0 truncate text-[12px] font-medium text-muted-foreground">{t(w.label)}</p>
                 </div>
                 <p className={cn("mt-2 text-base font-semibold tabular-nums [overflow-wrap:anywhere] sm:text-lg", warn && "text-rose-700")}>{tzs(amounts[w.key])}</p>
-                <p className="truncate text-[11px] text-muted-foreground">{subs[w.key]}</p>
+                <p className="truncate text-[12px] text-muted-foreground">{subs[w.key]}</p>
               </div>
             );
           })}
@@ -223,10 +223,10 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
           const n = live.filter((r) => f.match(r.money)).length;
           return (
             <button key={f.key} type="button" role="tab" aria-selected={filter === f.key} onClick={() => setFilter(f.key)}
-              className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition",
+              className={cn("inline-flex h-9 items-center gap-1.5 rounded-md border px-3.5 text-xs font-semibold transition",
                 filter === f.key ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>
               {t(f.label)}
-              <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", f.key === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
+              <span className={cn("min-w-5 rounded-full px-1.5 text-[11px] leading-4 tabular-nums", f.key === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
             </button>
           );
         })}
@@ -245,7 +245,7 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
               const KindIcon = KIND_ICON[r.kind];
               const badge = (
                 <span className="flex min-w-0 items-center gap-1.5">
-                  <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", m.tone)}>{t(m.text)}</span>
+                  <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11.5px] font-semibold", m.tone)}>{t(m.text)}</span>
                   {r.paidBy && r.money !== "PAID_ONLINE" && <span className="truncate text-xs text-muted-foreground">{r.paidBy}</span>}
                   {r.money === "PARTLY_PAID" && <span className="truncate text-xs text-rose-700">{t("{amount} left", { amount: tzs(r.due) })}</span>}
                 </span>
@@ -263,7 +263,7 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
                         </div>
                         <div className="flex items-center justify-between gap-2">
                           {badge}
-                          <span className="shrink-0 text-[11px] text-muted-foreground" suppressHydrationWarning>{t(stepWord(r.status))} · {t.time(r.createdAt)}</span>
+                          <span className="shrink-0 text-[12px] text-muted-foreground" suppressHydrationWarning>{t(stepWord(r.status))} · {t.time(r.createdAt)}</span>
                         </div>
                       </div>
                     </div>
@@ -271,13 +271,13 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
                     <div className="hidden grid-cols-[5.5rem_minmax(0,1.6fr)_minmax(0,0.8fr)_8rem_minmax(0,1.4fr)] items-center gap-4 text-sm md:grid">
                       <span className="leading-tight">
                         <span className="block font-semibold group-hover:underline">{r.no}</span>
-                        <span className="text-[11px] text-muted-foreground tabular-nums" suppressHydrationWarning>{t.time(r.createdAt)}</span>
+                        <span className="text-[12px] text-muted-foreground tabular-nums" suppressHydrationWarning>{t.time(r.createdAt)}</span>
                       </span>
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-3.5", KIND_TONE[r.kind])}><KindIcon /></span>
                         <span className="min-w-0 leading-tight">
                           <span className="block truncate font-medium">{t(r.place)}</span>
-                          <span className="block truncate text-[11px] text-muted-foreground">{t(r.kindLabel)}{r.customer ? ` · ${r.customer}` : ""}</span>
+                          <span className="block truncate text-[12px] text-muted-foreground">{t(r.kindLabel)}{r.customer ? ` · ${r.customer}` : ""}</span>
                         </span>
                       </span>
                       <span className="truncate text-xs text-muted-foreground">{t(stepWord(r.status))}</span>
@@ -352,9 +352,9 @@ export function MyHistory({ items, multiDay, more }: { items: WaiterHistoryItem[
           if (!n && f.key !== "all") return null;
           return (
             <button key={f.key} type="button" role="tab" aria-selected={filter === f.key} onClick={() => setFilter(f.key)}
-              className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition",
+              className={cn("inline-flex h-9 items-center gap-1.5 rounded-md border px-3.5 text-xs font-semibold transition",
                 filter === f.key ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>
-              {t(f.label)}<span className="min-w-5 rounded-full bg-muted px-1.5 text-[10px] leading-4 tabular-nums text-muted-foreground">{n}</span>
+              {t(f.label)}<span className="min-w-5 rounded-full bg-muted px-1.5 text-[11px] leading-4 tabular-nums text-muted-foreground">{n}</span>
             </button>
           );
         })}
@@ -375,9 +375,9 @@ export function MyHistory({ items, multiDay, more }: { items: WaiterHistoryItem[
                     <span className="w-11 shrink-0 text-xs tabular-nums text-muted-foreground" suppressHydrationWarning>{t.time(x.at)}</span>
                     <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl [&_svg]:size-3.5", l.tone)}><Icon /></span>
                     <span className="min-w-0 flex-1 text-sm leading-snug">
-                      {m ? <><span className="font-semibold">{actionWord(m[1], t)}</span><span className="font-mono text-[12px] text-muted-foreground">{m[2]}</span>{m[3]}</> : <span className="font-medium">{t(x.text)}</span>}
+                      {m ? <><span className="font-semibold">{actionWord(m[1], t)}</span><span className="font-mono text-[13px] text-muted-foreground">{m[2]}</span>{m[3]}</> : <span className="font-medium">{t(x.text)}</span>}
                     </span>
-                    <span className={cn("hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold md:inline", l.tone)}>{t(l.label)}</span>
+                    <span className={cn("hidden shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold md:inline", l.tone)}>{t(l.label)}</span>
                     {x.orderId && <ChevronRight className="size-4 shrink-0 text-muted-foreground/60 transition group-hover:translate-x-0.5 group-hover:text-foreground" />}
                   </>
                 );

@@ -124,7 +124,7 @@ export function OpenOrdersNote({ reservationId, room, orders, canCharge }: {
           {canCharge && <PutOnRoomButton orderId={o.id} reservationId={reservationId} room={room} />}
         </div>
       ))}
-      <p className="text-[11px] opacity-75">{canCharge ? t("Check-out is not blocked — put it on this room, or they pay it at the restaurant.") : t("Check-out is not blocked — they pay it at the restaurant.")}</p>
+      <p className="text-[12px] opacity-75">{canCharge ? t("Check-out is not blocked — put it on this room, or they pay it at the restaurant.") : t("Check-out is not blocked — they pay it at the restaurant.")}</p>
     </div>
   );
 }
@@ -201,7 +201,7 @@ export function ExtendStay({ reservationId, today, room, canDiscount = false, di
     });
   }
 
-  const chip = "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors";
+  const chip = "rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors";
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2 text-sm">
@@ -273,9 +273,9 @@ export function ExtendStay({ reservationId, today, room, canDiscount = false, di
                         <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-xs font-bold tabular-nums">{a.number}</span>
                         <span className="min-w-0 flex-1 leading-tight">
                           <span className="block truncate text-xs font-semibold">{t(a.type)}</span>
-                          <span className="block truncate text-[11px] text-muted-foreground">{a.perNight != null ? `${formatTZS(a.perNight)}${t("/night")}` : formatTZS(a.baseRate)}</span>
+                          <span className="block truncate text-[12px] text-muted-foreground">{a.perNight != null ? `${formatTZS(a.perNight)}${t("/night")}` : formatTZS(a.baseRate)}</span>
                         </span>
-                        <span className={cn("shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold", Math.abs(more) < 1 ? "bg-emerald-500/12 text-emerald-700" : more > 0 ? "bg-amber-500/14 text-amber-800" : "bg-sky-500/12 text-sky-700")}>
+                        <span className={cn("shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-semibold", Math.abs(more) < 1 ? "bg-emerald-500/12 text-emerald-700" : more > 0 ? "bg-amber-500/14 text-amber-800" : "bg-sky-500/12 text-sky-700")}>
                           {Math.abs(more) < 1 ? t("Same price") : more > 0 ? `+${formatTZS(Math.round(more)).replace("TZS ", "")}${t("/night")}` : `−${formatTZS(Math.round(-more)).replace("TZS ", "")}${t("/night")}`}
                         </span>
                       </button>
@@ -370,10 +370,10 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
   }
 
   const stateBadge = s.state === "OVERDUE"
-    ? <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-rose-700">{t("Checkout overdue")}</span>
+    ? <span className="rounded-md bg-rose-500/15 px-2.5 py-1 text-rose-700">{t("Checkout overdue")}</span>
     : s.state === "DUE_TODAY"
-      ? <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-800">{t("Leaving today · {time}", { time: time(t, s.checkoutAt) })}</span>
-      : <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-emerald-700">{t("In house")}</span>;
+      ? <span className="rounded-md bg-amber-500/15 px-2.5 py-1 text-amber-800">{t("Leaving today · {time}", { time: time(t, s.checkoutAt) })}</span>
+      : <span className="rounded-md bg-emerald-500/12 px-2.5 py-1 text-emerald-700">{t("In house")}</span>;
 
   return (
     <article id="workspace" className="scroll-mt-24 space-y-4">
@@ -381,7 +381,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
       <header className="overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#141c2f] text-center text-(--staff-gold)">
-            <span className="text-[9px] font-semibold uppercase leading-none opacity-70">{t("Room")}<span className="block text-base leading-tight">{roomsLabel}</span></span>
+            <span className="text-[10px] font-semibold uppercase leading-none opacity-70">{t("Room")}<span className="block text-base leading-tight">{roomsLabel}</span></span>
           </span>
           <Initials name={s.guest} className="size-10 text-xs" />
           <div className="min-w-0 flex-1">
@@ -462,7 +462,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
 
           {s.tab.length > 0 && (
             <div className="mt-4 border-t border-dashed border-border pt-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Extras on the room")}</p>
+              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Extras on the room")}</p>
               <GuestTab reservationId={s.id} charges={s.tab} canVoid={perms.void} />
             </div>
           )}
@@ -549,8 +549,8 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
 
             <div className={cn("flex flex-wrap items-end justify-between gap-4 rounded-2xl p-4", owes ? "bg-rose-500/10" : "bg-emerald-500/10")}>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider">{owes ? t("Payment required — pay balance to check out") : t("Ready to check out")}</p>
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">{preview.company ? t("Guest pays") : t("Outstanding")}</p>
+                <p className="text-xs font-semibold">{owes ? t("Payment required — pay balance to check out") : t("Ready to check out")}</p>
+                <p className="text-xs text-muted-foreground">{preview.company ? t("Guest pays") : t("Outstanding")}</p>
                 <p className={cn("text-3xl font-bold tabular-nums", owes ? "text-rose-700" : "text-emerald-700")}>{formatTZS(Math.max(0, finalBalance))}</p>
                 {preview.total !== s.total && <p className="text-xs text-muted-foreground">{t("Final total {total} (was {was})", { total: formatTZS(preview.total), was: formatTZS(s.total) })}</p>}
               </div>

@@ -178,11 +178,11 @@ export async function FrontDeskToday() {
             <ShiftControls variant="switch" myShiftOpen={!!myShift} since={myShift ? t.time(myShift.startedAt) : null} otherOpenBy={lockedBy}
               scheduledName={shift.scheduledToday?.scheduledUser.fullName ?? null} isScheduled={shift.scheduledToday?.scheduledUserId === user.id} />
             {/* Her shift so far: what she did and collected in it */}
-            {myShift && <Link href={`/staff/shifts/${myShift.id}`} className="inline-flex h-9 items-center gap-1 rounded-full border border-border px-3 text-sm font-medium hover:bg-muted">{t("My shift")}<ArrowRight className="size-3.5" /></Link>}
+            {myShift && <Link href={`/staff/shifts/${myShift.id}`} className="inline-flex h-9 items-center gap-1 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">{t("My shift")}<ArrowRight className="size-3.5" /></Link>}
           </span>
         ) : (
           // Managers and the MD supervise: who is on reception now, in one small pill.
-          <Link href="/staff/shifts" className={cn("inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors hover:bg-muted/50", shift.openAll.length ? "border-emerald-500/40" : "border-amber-500/40 text-amber-700")}>
+          <Link href="/staff/shifts" className={cn("inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors hover:bg-muted/50", shift.openAll.length ? "border-emerald-500/40" : "border-amber-500/40 text-amber-700")}>
             <span className={cn("size-2 shrink-0 rounded-full", shift.openAll.length ? "bg-emerald-500" : "bg-amber-500")} />
             {shift.openAll.length ? <><span className="hidden shrink-0 sm:inline">{t("On reception:")}</span> <strong className="min-w-0 truncate font-semibold">{shift.openAll.map((o) => `${o.user.fullName.split(" ")[0]} ${t.time(o.startedAt)}`).join(" · ")}</strong></> : t("Nobody on reception")}
           </Link>
@@ -246,7 +246,7 @@ export async function FrontDeskToday() {
         <div className="grid gap-4 lg:grid-cols-3">
           <Panel title={t("Rooms right now")} subtitle={t("What every room is doing")}>
             <Donut format="count" center={{ label: t("rooms"), value: String(roomBoard.length) }}
-              colors={["#10b981", "#0ea5e9", "#f59e0b", "#f97316", "#8b5cf6", "#f43f5e"]}
+              colors={["#2f8a5f", "#2f69ad", "#e59a3a", "#d9712c", "#7a4a76", "#b5303f"]}
               data={[
                 { name: t.ctx("room", "Available"), value: byState("AVAILABLE", "READY") }, { name: t("Occupied"), value: byState("OCCUPIED") },
                 { name: t("Arriving today"), value: byState("RESERVED") }, { name: t("Needs cleaning"), value: byState("DIRTY") },
@@ -254,7 +254,7 @@ export async function FrontDeskToday() {
               ]} />
           </Panel>
           <Panel title={t("Arrivals & departures")} subtitle={t("Rooms in and out, last 14 days")}>
-            <PairBars a={{ name: t("Arrivals"), color: "#0ea5e9" }} b={{ name: t("Departures"), color: "#f43f5e" }}
+            <PairBars a={{ name: t("Arrivals"), color: "#2f69ad" }} b={{ name: t("Departures"), color: "#b5303f" }}
               data={days14.map((d) => ({
                 label: d.slice(8), today: d === today,
                 a: ins.find((x) => x.arrivalDate.toISOString().slice(0, 10) === d)?._count ?? 0,
@@ -375,9 +375,9 @@ export async function FrontDeskToday() {
                       <Link href="/staff/requests" className="flex items-center gap-3 py-2.5 transition-colors hover:text-foreground">
                         <RoomTile number={q.room?.number ?? ""} tone={q.status === "NEW" ? "amber" : "sky"} />
                         <span className="min-w-0 flex-1 leading-tight">
-                          <span className="block truncate text-sm font-semibold">{REQUEST_TYPE_LABEL[q.type] ? t(REQUEST_TYPE_LABEL[q.type]) : t("Request")}{(q.priority === "HIGH" || q.priority === "URGENT") && <span className="ml-1.5 text-[11px] font-semibold text-rose-700">{q.priority === "URGENT" ? t("Urgent") : t("High")}</span>}</span>
+                          <span className="block truncate text-sm font-semibold">{REQUEST_TYPE_LABEL[q.type] ? t(REQUEST_TYPE_LABEL[q.type]) : t("Request")}{(q.priority === "HIGH" || q.priority === "URGENT") && <span className="ml-1.5 text-[12px] font-semibold text-rose-700">{q.priority === "URGENT" ? t("Urgent") : t("High")}</span>}</span>
                           <span className="block truncate text-xs text-muted-foreground">{q.description}</span>
-                          <span className="block truncate text-[11px] text-muted-foreground">{q.guest?.fullName ?? (q.source === "STAFF" ? t("Logged at the desk") : t("From the guest's phone"))} · {ago(q.createdAt, now, t)}</span>
+                          <span className="block truncate text-[12px] text-muted-foreground">{q.guest?.fullName ?? (q.source === "STAFF" ? t("Logged at the desk") : t("From the guest's phone"))} · {ago(q.createdAt, now, t)}</span>
                         </span>
                         <Pill kind={q.status === "NEW" ? "OWES" : q.status === "IN_PROGRESS" ? "PAID" : "CONFIRMED"}>{q.status === "NEW" ? t.ctx("request", "New") : q.status === "IN_PROGRESS" ? (who ? t("{name} on it", { name: who }) : t("Someone on it")) : who ? t("For {name}", { name: who }) : t("For someone")}</Pill>
                       </Link>
@@ -425,7 +425,7 @@ export async function FrontDeskToday() {
               <div key={label} className="rounded-2xl bg-muted/40 px-3 py-2.5 ring-1 ring-inset ring-border/60">
                 <p className="text-xs font-semibold text-muted-foreground">{t(label)}</p>
                 <p className={cn("text-xl font-semibold tabular-nums", tone)}>{value}</p>
-                <p className="truncate text-[11px] text-muted-foreground">{sub}</p>
+                <p className="truncate text-[12px] text-muted-foreground">{sub}</p>
               </div>
             ))}
           </div>

@@ -24,8 +24,8 @@ export function CompanyBillBox({ company, mode, onMode }: {
         {([["ISSUE", msg("Issue invoice now"), t("due in {n} days", { n: company.terms })], ["OPEN", msg("Add to open invoice"), t("send later, e.g. monthly")]] as const).map(([m, label, hint]) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => onMode(m)}
             className={cn("rounded-lg border px-2 py-1.5 text-left leading-tight", mode === m ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>
-            <span className="block text-[12px] font-semibold">{t(label)}</span>
-            <span className={cn("block text-[10px]", mode === m ? "opacity-70" : "text-muted-foreground")}>{m === "ISSUE" && company.terms === 0 ? t("due now") : hint}</span>
+            <span className="block text-[13px] font-semibold">{t(label)}</span>
+            <span className={cn("block text-[11px]", mode === m ? "opacity-70" : "text-muted-foreground")}>{m === "ISSUE" && company.terms === 0 ? t("due now") : hint}</span>
           </button>
         ))}
       </div>

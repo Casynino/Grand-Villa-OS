@@ -71,7 +71,7 @@ export function QrSwitches({ setup, canManage, canOpenFinance }: { setup: QrSetu
               </Link>
             )}
           </span>
-          <span className={cn("mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold", setup.payOnline ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>
+          <span className={cn("mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-0.5 text-[12px] font-semibold", setup.payOnline ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>
             <span className={cn("size-1.5 rounded-full", setup.payOnline ? "bg-emerald-500" : "bg-muted-foreground")} />{setup.payOnline ? t("On") : t("Off")}
           </span>
         </li>

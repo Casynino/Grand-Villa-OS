@@ -36,7 +36,7 @@ const StatusPill = ({ tone, children }: { tone: TagTone; children: ReactNode }) 
 );
 
 /** The count of a panel's list, small, on the right of its heading. */
-const CountBadge = ({ n }: { n: number }) => <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{n}</span>;
+const CountBadge = ({ n }: { n: number }) => <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{n}</span>;
 
 /** A long source name kept to one short line for a card. */
 const shorten = (text: string, max = 40) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
@@ -70,7 +70,7 @@ export function DeniedPanel({ t, rows, when }: { t: T; rows: DeniedEntry[]; when
               r.kind || r.path ? (
                 <span key="k" className="block min-w-0">
                   {r.kind ? (r.kind === "page" ? t("A page") : t("An action")) : null}
-                  {r.path && <span className="block break-all font-mono text-[11px] text-muted-foreground">{r.path}</span>}
+                  {r.path && <span className="block break-all font-mono text-[12px] text-muted-foreground">{r.path}</span>}
                 </span>
               ) : null,
               r.needs.length === 0 ? null : (
@@ -185,7 +185,7 @@ export function JobsPanel({ t, jobs, when, now }: { t: T; jobs: JobStatus[] | nu
           rows={jobs.map((j) => ({
             key: j.job,
             cells: [
-              <span key="j" className="block min-w-0"><span className="block font-medium">{t(j.label)}</span><span className="block break-all font-mono text-[11px] text-muted-foreground">{j.job}</span></span>,
+              <span key="j" className="block min-w-0"><span className="block font-medium">{t(j.label)}</span><span className="block break-all font-mono text-[12px] text-muted-foreground">{j.job}</span></span>,
               runsAt(t, j.schedule),
               j.lastRunAt
                 ? <span key="r" className="block"><span className="block whitespace-nowrap">{agoText(t, j.lastRunAt, now)}</span><span className="block whitespace-nowrap text-xs text-muted-foreground">{when(j.lastRunAt)}</span></span>
@@ -230,7 +230,7 @@ export function WebhooksPanel({ t, hooks, when }: { t: T; hooks: WebhookStatus[]
           rows={hooks.map((h) => ({
             key: h.source,
             cells: [
-              <span key="n" className="block min-w-0"><span className="block font-medium">{hookName(t, h.source)}</span><span className="block break-all font-mono text-[11px] text-muted-foreground">{h.source}</span></span>,
+              <span key="n" className="block min-w-0"><span className="block font-medium">{hookName(t, h.source)}</span><span className="block break-all font-mono text-[12px] text-muted-foreground">{h.source}</span></span>,
               h.lastOkAt ? <span key="o" className="whitespace-nowrap">{when(h.lastOkAt)}</span> : <span key="o" className="text-muted-foreground">{t("None yet")}</span>,
               h.lastFailedAt ? <span key="f" className="whitespace-nowrap">{when(h.lastFailedAt)}</span> : null,
               num(t, h.ok7d),
@@ -303,7 +303,7 @@ function AddressPanel({ t, c, when, now }: { t: T; c: CrashData; when: (x: Date)
     if (!list.includes(r.name)) list.push(r.name);
     namesAt.set(r.ip, list);
   }
-  const names = (list: string[]) => (list.length > 0 ? <span className="mt-0.5 block break-words text-[11px] text-muted-foreground">{list.join(", ")}</span> : null);
+  const names = (list: string[]) => (list.length > 0 ? <span className="mt-0.5 block break-words text-[12px] text-muted-foreground">{list.join(", ")}</span> : null);
   const rows: MiniRow[] = (c.byAddress ?? []).map((r) => ({
     key: r.ip,
     cells: [

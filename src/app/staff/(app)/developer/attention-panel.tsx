@@ -28,7 +28,7 @@ function Row({ icon: Icon, iconTone, title, summary, hover, status }: {
         <span className="block text-sm text-foreground">{title}</span>
         <span className="block text-xs text-muted-foreground">{summary}</span>
       </span>
-      <span className={cn("shrink-0 text-xs font-medium", status.pill ? "rounded-full bg-muted px-3 py-1 text-foreground/80" : status.tone)}>{status.text}</span>
+      <span className={cn("shrink-0 text-xs font-medium", status.pill ? "rounded-md bg-muted px-3 py-1 text-foreground/80" : status.tone)}>{status.text}</span>
     </li>
   );
 }

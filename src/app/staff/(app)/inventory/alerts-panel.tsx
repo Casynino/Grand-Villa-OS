@@ -42,14 +42,14 @@ export function AlertsPanel({ items, expiring, pendingWaste, wasteHref, perms, s
         {pendingWaste > 0 && (
           <li data-row><Link href={wasteHref} className="flex items-center gap-2.5 px-3.5 py-2.5 hover:bg-muted/40">
             <span className="grid size-7 place-items-center rounded-lg bg-amber-500/15 text-amber-700"><Trash2 className="size-3.5" /></span>
-            <span className="min-w-0 flex-1 text-[13px] font-semibold leading-tight">{t("Waste waiting for approval")}<span className="block text-[11px] font-normal text-muted-foreground">{t.plural(pendingWaste, "{n} report — the stock drops when approved", "{n} reports — the stock drops when approved")}</span></span>
+            <span className="min-w-0 flex-1 text-[13px] font-semibold leading-tight">{t("Waste waiting for approval")}<span className="block text-[12px] font-normal text-muted-foreground">{t.plural(pendingWaste, "{n} report — the stock drops when approved", "{n} reports — the stock drops when approved")}</span></span>
             <ChevronRight className="size-3.5 text-muted-foreground" />
           </Link></li>
         )}
         {groups.flatMap((g) => g.rows.map((i) => (
           <li key={i.id} data-row><button type="button" onClick={() => setOpen(i.id)} className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left hover:bg-muted/40">
             <span className={cn("size-2 shrink-0 rounded-full", LEVEL_META[g.level].dot)} />
-            <span className="min-w-0 flex-1 leading-tight"><span className="block truncate text-[13px] font-semibold">{i.name}</span><span className="block truncate text-[11px] text-muted-foreground">{t(LEVEL_META[g.level].label)} · {g.why(i)} · {t(i.department.name)}</span></span>
+            <span className="min-w-0 flex-1 leading-tight"><span className="block truncate text-[13px] font-semibold">{i.name}</span><span className="block truncate text-[12px] text-muted-foreground">{t(LEVEL_META[g.level].label)} · {g.why(i)} · {t(i.department.name)}</span></span>
             <span className={cn("shrink-0 text-[13px] font-semibold tabular-nums", g.level === "OUT" ? "text-rose-700" : g.level === "LOW" ? "text-amber-700" : "")}>{formatQty(i.quantity, i.unit, t)}</span>
           </button></li>
         )))}
@@ -58,10 +58,10 @@ export function AlertsPanel({ items, expiring, pendingWaste, wasteHref, perms, s
             <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg", e.expired ? "bg-rose-500/12 text-rose-700" : "bg-amber-500/15 text-amber-700")}><CalendarClock className="size-3.5" /></span>
             <button type="button" onClick={() => setOpen(e.item.id)} className="min-w-0 flex-1 text-left leading-tight">
               <span className="block truncate text-[13px] font-semibold">{e.item.name}</span>
-              <span className="block truncate text-[11px] text-muted-foreground">{e.expired ? t("Expired {date}", { date: t.shortDate(e.expiresOn) }) : t("Expires {date}", { date: t.shortDate(e.expiresOn) })} · {t("delivery of {qty}", { qty: formatQty(e.received, e.item.unit, t) })} · {t(e.item.department.name)}</span>
+              <span className="block truncate text-[12px] text-muted-foreground">{e.expired ? t("Expired {date}", { date: t.shortDate(e.expiresOn) }) : t("Expires {date}", { date: t.shortDate(e.expiresOn) })} · {t("delivery of {qty}", { qty: formatQty(e.received, e.item.unit, t) })} · {t(e.item.department.name)}</span>
             </button>
             {(perms.use || perms.approve) && (
-              <button type="button" disabled={pending} onClick={() => run(() => clearExpiryAction({ id: e.id }))} title={t("Used up or thrown away")} className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-border px-2 text-[11px] font-semibold hover:bg-muted"><Check className="size-3" />{t("Dealt with")}</button>
+              <button type="button" disabled={pending} onClick={() => run(() => clearExpiryAction({ id: e.id }))} title={t("Used up or thrown away")} className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-border px-2 text-[12px] font-semibold hover:bg-muted"><Check className="size-3" />{t("Dealt with")}</button>
             )}
           </li>
         ))}

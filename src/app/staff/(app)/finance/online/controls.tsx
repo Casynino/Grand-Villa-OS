@@ -83,7 +83,7 @@ export function CheckPayment({ id }: { id: string }) {
       if (!r.ok) { toast.error(r.error); return; }
       if (r.data.status === "COMPLETED") toast.success(t("nTZS has the money — the payment is recorded.")); else toast.info(t("nTZS says: {text}.", { text: r.data.text }));
       router.refresh();
-    })} className="mt-1 inline-flex h-7 items-center gap-1 rounded-lg border border-border px-2 text-[11px] font-medium hover:bg-muted disabled:opacity-60">
+    })} className="mt-1 inline-flex h-7 items-center gap-1 rounded-lg border border-border px-2 text-[12px] font-medium hover:bg-muted disabled:opacity-60">
       {pending ? <Loader2 className="size-3 animate-spin" /> : <RefreshCw className="size-3" />}{t("Check with nTZS")}
     </button>
   );

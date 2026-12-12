@@ -31,7 +31,7 @@ export function Occupants({ reservationId, occupants, canEdit }: { reservationId
 
   return (
     <div className="mt-4 space-y-2 border-t border-dashed border-border pt-4">
-      <p className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
         {t("Also in the room")}{occupants.length ? ` · ${occupants.length}` : ""}
         {canEdit && !open && <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1 normal-case tracking-normal text-foreground hover:underline"><UserPlus className="size-3.5" />{t("Add guest")}</button>}
       </p>

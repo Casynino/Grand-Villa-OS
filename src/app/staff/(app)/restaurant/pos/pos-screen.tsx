@@ -267,10 +267,10 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                 const on = cat === c.id;
                 return (
                   <button key={c.id} type="button" onClick={() => setCat(c.id)} aria-pressed={on}
-                    className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-full border pl-1.5 pr-3.5 text-sm font-medium transition",
-                      on ? "border-transparent bg-[#eab669] text-[oklch(0.2_0.03_60)]" : "border-border/70 bg-card text-foreground/85 hover:bg-muted/60")}>
+                    className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-md border pl-1.5 pr-3.5 text-sm font-medium transition",
+                      on ? "border-transparent bg-[#ffbe6b] text-[oklch(0.2_0.03_60)]" : "border-border/70 bg-card text-foreground/85 hover:bg-muted/60")}>
                     <span className={cn("grid size-7 place-items-center rounded-full", on ? "bg-black/10" : "bg-muted text-muted-foreground")}><Icon className="size-3.5" /></span>
-                    {t(c.name)}<span className={cn("text-[11px] tabular-nums", on ? "text-black/55" : "text-muted-foreground")}>{c.n}</span>
+                    {t(c.name)}<span className={cn("text-[12px] tabular-nums", on ? "text-black/55" : "text-muted-foreground")}>{c.n}</span>
                   </button>
                 );
               })}
@@ -289,11 +289,11 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={i.image} alt="" loading="lazy" decoding="async" className="size-full object-cover transition duration-500 group-hover:scale-[1.06]" />
                       ) : (
-                        <div className="grid size-full place-items-center bg-linear-to-br from-amber-100 via-orange-100 to-rose-100">
+                        <div className="grid size-full place-items-center bg-muted">
                           {i.type === "FOOD" ? <UtensilsCrossed className="size-7 text-amber-700/50" /> : <Wine className="size-7 text-rose-700/50" />}
                         </div>
                       )}
-                      {!i.isAvailable && <span className="absolute inset-x-0 bottom-0 bg-black/75 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-white">{t("Sold out")}</span>}
+                      {!i.isAvailable && <span className="absolute inset-x-0 bottom-0 bg-black/75 py-1 text-center text-[11px] font-semibold text-white">{t("Sold out")}</span>}
                       <AnimatePresence>
                         {qty > 0 && (
                           <motion.span key={qty} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ type: "spring", stiffness: 520, damping: 22 }}
@@ -303,14 +303,14 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     </div>
                     <div className="px-1 pt-2">
                       <p className="line-clamp-2 min-h-[2.4em] text-[13px] font-semibold leading-tight">{t(i.name)}</p>
-                      <p className="mt-0.5 truncate text-[10px] uppercase tracking-wider text-muted-foreground">{t(i.category)}</p>
+                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{t(i.category)}</p>
                     </div>
                   </button>
                   <div className="mt-auto flex items-center justify-between gap-1.5 px-1 pb-0.5 pt-2">
                     <span className="whitespace-nowrap text-[13px] font-bold tabular-nums">{formatTZS(i.price)}</span>
                     {!i.isAvailable ? null : qty ? <Stepper small qty={qty} onMinus={() => add(i.id, -1)} onPlus={() => add(i.id, 1)} /> : (
                       <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => add(i.id, 1)} aria-label={t("Add {dish}", { dish: t(i.name) })}
-                        className="grid size-8 place-items-center rounded-full bg-[#eab669] text-[oklch(0.2_0.03_60)] transition hover:brightness-105"><Plus className="size-4" /></motion.button>
+                        className="grid size-8 place-items-center rounded bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] transition hover:brightness-105"><Plus className="size-4" /></motion.button>
                     )}
                   </div>
                 </motion.article>
@@ -327,9 +327,9 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
             <div className="min-w-0 flex-1 leading-tight">
               <p className="text-xs font-semibold text-muted-foreground">{joining ? t("Adding to order {no}", { no: shortNo(joining.number) }) : t("New order")} · {waiter}</p>
               <p className="truncate text-base font-semibold">{who}</p>
-              <p className="text-[11px] text-muted-foreground">{joining ? `${t.plural(joining.items, "{n} item so far", "{n} items so far")}${joining.total != null ? ` · ${formatTZS(joining.total)}` : ""}` : t(TYPES.find((ty) => ty.v === type)?.label ?? "")}{count ? ` · +${t.plural(count, "{n} item", "{n} items")}` : ""}{!joining && openBill ? ` · ${t("adds to the open bill")}` : ""}</p>
+              <p className="text-[12px] text-muted-foreground">{joining ? `${t.plural(joining.items, "{n} item so far", "{n} items so far")}${joining.total != null ? ` · ${formatTZS(joining.total)}` : ""}` : t(TYPES.find((ty) => ty.v === type)?.label ?? "")}{count ? ` · +${t.plural(count, "{n} item", "{n} items")}` : ""}{!joining && openBill ? ` · ${t("adds to the open bill")}` : ""}</p>
             </div>
-            {count > 0 && <motion.span key={total} initial={{ scale: 0.85, opacity: 0.6 }} animate={{ scale: 1, opacity: 1 }} className="shrink-0 rounded-full bg-foreground px-2.5 py-1 text-xs font-bold tabular-nums text-background">{formatTZS(total)}</motion.span>}
+            {count > 0 && <motion.span key={total} initial={{ scale: 0.85, opacity: 0.6 }} animate={{ scale: 1, opacity: 1 }} className="shrink-0 rounded-md bg-foreground px-2.5 py-1 text-xs font-bold tabular-nums text-background">{formatTZS(total)}</motion.span>}
           </header>
 
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4">
@@ -341,7 +341,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     <span className="block text-sm font-semibold">{t("Order {no}", { no: shortNo(joining.number) })} · {joining.place}</span>
                     <span className="text-muted-foreground">{joining.customer ?? t("Customer")} · {joining.status === "DELIVERED" ? t("the new items join this order and go back to the kitchen; its bill updates by itself.") : t("the new items join this order; its bill updates by itself.")}</span>
                   </span>
-                  <button type="button" onClick={() => setJoinId(null)} className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("New order")}</button>
+                  <button type="button" onClick={() => setJoinId(null)} className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-semibold text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("New order")}</button>
                 </motion.div>
               </Block>
             ) : (
@@ -349,7 +349,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
               <div className={cn("grid gap-1 rounded-2xl bg-muted/70 p-1", types.length === 4 ? "grid-cols-4" : "grid-cols-3")}>
                 {types.map((ty) => (
                   <button key={ty.v} type="button" onClick={() => pickType(ty.v)} aria-pressed={type === ty.v}
-                    className={cn("flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-medium transition", type === ty.v ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
+                    className={cn("flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[12px] font-medium transition", type === ty.v ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
                     <ty.icon className="size-4" />{t(ty.label)}
                   </button>
                 ))}
@@ -383,7 +383,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                       <Store className="size-3.5" />{t(l.name)}{l.busy && <span className="size-1.5 rounded-full bg-emerald-400" />}
                     </button>
                   ))}
-                  <p className="px-1 text-[10px] text-muted-foreground">{location ? t("{place} — tap again to clear", { place: t(location.name) }) : t("Pick the table (a green dot = someone is there) — or leave it for the restaurant.")}</p>
+                  <p className="px-1 text-[11px] text-muted-foreground">{location ? t("{place} — tap again to clear", { place: t(location.name) }) : t("Pick the table (a green dot = someone is there) — or leave it for the restaurant.")}</p>
                 </div>
               )}
               {openHere && (
@@ -393,7 +393,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     <span className="block font-semibold">{t("Open order {no}", { no: shortNo(openHere.number) })}{openHere.customer ? ` · ${openHere.customer}` : ""}</span>
                     <span className="text-muted-foreground">{t.plural(openHere.items, "{n} item", "{n} items")}{openHere.total != null ? ` · ${formatTZS(openHere.total)}` : ""} — {t("the same customer? Add to it.")}</span>
                   </span>
-                  <button type="button" onClick={() => setJoinId(openHere.id)} className="shrink-0 rounded-lg bg-sky-500 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:brightness-110">{t("Add to it")}</button>
+                  <button type="button" onClick={() => setJoinId(openHere.id)} className="shrink-0 rounded-lg bg-sky-500 px-2.5 py-1.5 text-[12px] font-semibold text-white hover:brightness-110">{t("Add to it")}</button>
                 </motion.div>
               )}
               {openBill && (
@@ -403,7 +403,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     <span className="block font-semibold">{openBill.orders ? t("{place} has an open bill", { place: openBill.label }) : t("{who} is seated at {place}", { who: openBill.who ?? t("A customer"), place: openBill.label })}</span>
                     <span className="text-muted-foreground">{openBill.orders ? `${t.plural(openBill.orders, "{n} order", "{n} orders")}${openBill.total != null ? ` · ${t("{amount} so far", { amount: formatTZS(openBill.total) })}` : ""} — ${t("this order adds to it")}` : t("This order starts their table's bill")}</span>
                   </span>
-                  {openBill.total != null && openBill.orderId && <Link href={`/staff/restaurant-bill?order=${openBill.orderId}`} className="shrink-0 rounded-lg bg-background px-2 py-1 text-[11px] font-semibold ring-1 ring-border hover:bg-muted">{t("Bill")}</Link>}
+                  {openBill.total != null && openBill.orderId && <Link href={`/staff/restaurant-bill?order=${openBill.orderId}`} className="shrink-0 rounded-lg bg-background px-2 py-1 text-[12px] font-semibold ring-1 ring-border hover:bg-muted">{t("Bill")}</Link>}
                 </motion.div>
               )}
               {(hotelOnly || forStay) && !guest ? (
@@ -415,9 +415,9 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-emerald-500/12 text-emerald-700"><UserRound className="size-4" /></span>
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block truncate text-sm font-semibold">{tableCustomer.name ?? t("The table's customer")}</span>
-                    <span className="text-[11px] text-muted-foreground">{tableCustomer.phone} · {t("already at this table")}{tableStays.length ? ` · ${t("Room {room}", { room: tableStays.map((x) => x.rooms).join(", ") })}` : ""}</span>
+                    <span className="text-[12px] text-muted-foreground">{tableCustomer.phone} · {t("already at this table")}{tableStays.length ? ` · ${t("Room {room}", { room: tableStays.map((x) => x.rooms).join(", ") })}` : ""}</span>
                   </span>
-                  <button type="button" onClick={() => setOtherAt(location?.id ?? null)} className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("Different customer")}</button>
+                  <button type="button" onClick={() => setOtherAt(location?.id ?? null)} className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-semibold text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("Different customer")}</button>
                 </div>
               ) : guestHasPhone ? (
                 <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-emerald-500/[0.07] px-3 py-2 text-xs text-emerald-700"><Phone className="size-3.5" />{t("Updates go to {name} · the phone on their booking", { name: guest?.name.split(" ")[0] })}</p>
@@ -431,7 +431,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     {!guest && <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("Customer name")} className={field} />}
                   </div>
                   {!guest && <KnownCustomerNote phone={phone} lookup={known} className="mt-2" />}
-                  {tableCustomer && <button type="button" onClick={() => setOtherAt(null)} className="mt-1.5 text-[11px] font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{t("Same customer as the table ({who})", { who: tableCustomer.name ?? tableCustomer.phone })}</button>}
+                  {tableCustomer && <button type="button" onClick={() => setOtherAt(null)} className="mt-1.5 text-[12px] font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline">{t("Same customer as the table ({who})", { who: tableCustomer.name ?? tableCustomer.phone })}</button>}
                 </>
               )}
               {(needsGuest || (type === "DINE_IN" && verify)) && (
@@ -439,7 +439,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                   <StayingGuestPicker guests={guests} value={guestId || null} onChange={(id) => { setGuestId(id); if (forStay && id !== guestId) { setPhone(""); setName(""); setChosen(null); } }} ownIds={ownIds} required={needsGuest} />
                   {guest && otherGuestsRoom && (
                     <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.06] p-2.5">
-                      <p className="text-[11px] font-medium text-amber-700">{t("This is not the customer's own room — say why it goes on it.")}</p>
+                      <p className="text-[12px] font-medium text-amber-700">{t("This is not the customer's own room — say why it goes on it.")}</p>
                       <input value={roomReason} onChange={(e) => setRoomReason(e.target.value)} placeholder={t("Why? e.g. the guest in this room pays for their friend")} className="mt-1 h-9 w-full rounded-lg border border-border bg-transparent px-2 text-sm outline-none" />
                     </div>
                   )}
@@ -468,7 +468,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                       ) : <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted">{l.item.type === "FOOD" ? <UtensilsCrossed className="size-4 text-muted-foreground" /> : <Wine className="size-4 text-muted-foreground" />}</span>}
                       <span className="min-w-0 flex-1 leading-tight">
                         <span className="block truncate text-sm font-medium">{t(l.item.name)}</span>
-                        <span className="text-[11px] tabular-nums text-muted-foreground">{formatTZS(l.item.price * l.qty)}</span>
+                        <span className="text-[12px] tabular-nums text-muted-foreground">{formatTZS(l.item.price * l.qty)}</span>
                       </span>
                       <Stepper qty={l.qty} onMinus={() => add(l.item.id, -1)} onPlus={() => add(l.item.id, 1)} />
                       <button type="button" aria-label={t("Remove {dish}", { dish: t(l.item.name) })} onClick={() => add(l.item.id, -99)} className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-background hover:text-rose-700"><Trash2 className="size-3.5" /></button>
@@ -501,7 +501,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                         <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", on ? "bg-violet-500 text-white" : "bg-violet-500/12 text-violet-700")}><BedDouble className="size-4" /></span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{settlement === "ROOM" ? t("Charge to Room {room}", { room: x.rooms }) : t("Room service to Room {room}", { room: x.rooms })}</span>
-                          <span className="block truncate text-[11px] text-muted-foreground">{t("Customer: {name}", { name: x.guestName })} · {t("Room {room}", { room: x.rooms })}{x.foodPayer ? ` · ${x.foodPayer}` : ""}</span>
+                          <span className="block truncate text-[12px] text-muted-foreground">{t("Customer: {name}", { name: x.guestName })} · {t("Room {room}", { room: x.rooms })}{x.foodPayer ? ` · ${x.foodPayer}` : ""}</span>
                         </span>
                         {on && <Check className="size-3.5 shrink-0 text-violet-700" />}
                       </button>
@@ -515,7 +515,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     <div className={cn("rounded-2xl border p-3 transition", viaPhone ? "border-sky-500/60 bg-sky-500/[0.08]" : "border-border")}>
                       <button type="button" onClick={() => { pickedAccount.current = true; setAccountId(PROMPT); }} aria-pressed={viaPhone} className="flex w-full items-center gap-2.5 text-left">
                         <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", viaPhone ? "bg-sky-600 text-white" : "bg-sky-500/12 text-sky-700")}><Smartphone className="size-4" /></span>
-                        <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("Pay on the customer's phone")}</span><span className="mt-0.5 block text-[11px] text-muted-foreground">{t("They get a prompt and enter their PIN — recorded by itself.")}</span><NetworkMarks label={null} compact className="mt-1" /></span>
+                        <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("Pay on the customer's phone")}</span><span className="mt-0.5 block text-[12px] text-muted-foreground">{t("They get a prompt and enter their PIN — recorded by itself.")}</span><NetworkMarks label={null} compact className="mt-1" /></span>
                         {viaPhone && <Check className="size-4 shrink-0 text-sky-700" />}
                       </button>
                       {viaPhone && (
@@ -529,12 +529,12 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     {accounts.map((a) => (
                       <button key={a.id} type="button" onClick={() => { pickedAccount.current = true; setAccountId(a.id); }} aria-pressed={accountId === a.id}
                         className={cn("flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-left text-xs leading-tight", accountId === a.id ? "border-emerald-500 bg-emerald-500/10" : "border-border hover:bg-muted")}>
-                        <span className="min-w-0"><span className="block truncate font-medium">{t(a.name)}</span><span className="font-mono text-[10px] text-muted-foreground">{a.number ?? "—"}</span></span>
+                        <span className="min-w-0"><span className="block truncate font-medium">{t(a.name)}</span><span className="font-mono text-[11px] text-muted-foreground">{a.number ?? "—"}</span></span>
                         {accountId === a.id && <Check className="size-3.5 shrink-0 text-emerald-700" />}
                       </button>
                     ))}
                   </div>
-                  {accountDetail(accounts.find((a) => a.id === accountId)) && <p className="truncate text-[11px] text-muted-foreground">{accountDetail(accounts.find((a) => a.id === accountId))}</p>}
+                  {accountDetail(accounts.find((a) => a.id === accountId)) && <p className="truncate text-[12px] text-muted-foreground">{accountDetail(accounts.find((a) => a.id === accountId))}</p>}
                   {!viaPhone && <input value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("Reference (M-Pesa code / card slip) — optional")} className={cn(field, "h-9 font-mono text-xs")} />}
                 </div>
               )}
@@ -550,10 +550,10 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
             </dl>
             <motion.button type="button" whileTap={{ scale: 0.98 }} disabled={!ready || pending} onClick={() => void send()}
               className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold transition [&_svg]:size-4",
-                ready ? "bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105" : "bg-muted text-muted-foreground")}>
+                ready ? "bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105" : "bg-muted text-muted-foreground")}>
               {pending ? <Loader2 className="animate-spin" /> : joining ? <Plus /> : <ChefHat />}{lines.length ? joining ? t("Add to {order} · {total}", { order: shortNo(joining.number), total: formatTZS(total) }) : t("Send to kitchen · {total}", { total: formatTZS(total) }) : t("Add items to the order")}
             </motion.button>
-            {lines.length > 0 && !ready && <p className="text-center text-[11px] text-muted-foreground">{needsGuest && !guest ? (hotelOnly ? t("Pick the hotel guest's room first — reception orders are for guests staying here.") : t("Choose the guest's room first.")) : roomByStay && !stay ? (ownStays.length ? (settlement === "ROOM" ? t("Tap the customer's room to charge it.") : t("Tap the customer's room — the food goes there.")) : noRoom) : !phoneOk ? t("Add the customer's phone — every order needs one.") : viaPhone ? t("Enter the customer's phone number to send the payment request.") : t("Choose the account the money goes into.")}</p>}
+            {lines.length > 0 && !ready && <p className="text-center text-[12px] text-muted-foreground">{needsGuest && !guest ? (hotelOnly ? t("Pick the hotel guest's room first — reception orders are for guests staying here.") : t("Choose the guest's room first.")) : roomByStay && !stay ? (ownStays.length ? (settlement === "ROOM" ? t("Tap the customer's room to charge it.") : t("Tap the customer's room — the food goes there.")) : noRoom) : !phoneOk ? t("Add the customer's phone — every order needs one.") : viaPhone ? t("Enter the customer's phone number to send the payment request.") : t("Choose the account the money goes into.")}</p>}
           </footer>
         </aside>
       </div>
@@ -580,7 +580,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                 </>
               ) : <p className="text-center text-xs text-muted-foreground">{sent.added ? t("The kitchen has the new items — the bill shows everything.") : sent.settlement === "ROOM" ? t("On the room bill — paid at check-out.") : sent.settlement === "PAY_NOW" ? t("Paid.") : t("Not paid yet — print the bill for the customer when they are ready to pay.")}</p>}
               <div className="grid gap-2">
-                <Link href={`/staff/restaurant-bill?order=${sent.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Printer className="size-4" />{t("Print / download bill")}</Link>
+                <Link href={`/staff/restaurant-bill?order=${sent.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#ffbe6b] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Printer className="size-4" />{t("Print / download bill")}</Link>
                 {sent.again && <Button variant="outline" className="h-11" onClick={() => setSent(null)}><Plus />{t("Add more for {place}", { place: sent.place })}</Button>}
                 <Button variant="ghost" className="h-10" onClick={() => { reset(); setSent(null); }}>{t("New order")}</Button>
               </div>
@@ -604,7 +604,7 @@ function Block({ icon: Icon, title, action, children }: { icon: typeof UserRound
   return (
     <section>
       <div className="mb-2 flex items-center justify-between">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground"><Icon className="size-3.5" />{title}</p>
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><Icon className="size-3.5" />{title}</p>
         {action}
       </div>
       {children}
@@ -682,7 +682,7 @@ function OrderLine({ orders, perms, role, meId, accounts, rooms }: { orders: Por
     <section className="rounded-2xl border border-border/60 bg-muted/30 p-2.5">
       <header className="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-1.5 pb-2.5">
         <p className="text-[13px] font-semibold">{t("Open orders")} <span className="ml-1 font-normal text-muted-foreground">{orders.length}</span></p>
-        <div className="ml-auto flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+        <div className="ml-auto flex flex-wrap items-center gap-3 text-[12px] text-muted-foreground">
           {([[msg("New"), ["PENDING"], "bg-sky-500"], [msg("Preparing"), ["ACCEPTED", "PREPARING"], "bg-amber-500"], [msg("Ready"), ["READY"], "bg-emerald-500"], [msg("Serving"), ["OUT_FOR_DELIVERY", "DELIVERED"], "bg-violet-500"]] as const).map(([label, st, dot]) => (
             <span key={label} className="inline-flex items-center gap-1.5"><span className={cn("size-1.5 rounded-full", dot)} /><strong className="font-semibold tabular-nums text-foreground">{n([...st])}</strong>{t(label)}</span>
           ))}
@@ -708,7 +708,6 @@ function OrderLine({ orders, perms, role, meId, accounts, rooms }: { orders: Por
 /** Where the order is on its way: New → Preparing → Ready → Out (one segment each). */
 const STAGE: Record<string, number> = { PENDING: 0, ACCEPTED: 1, PREPARING: 1, READY: 2, OUT_FOR_DELIVERY: 3, DELIVERED: 3 };
 const STAGE_COLOR = ["bg-sky-500", "bg-amber-500", "bg-emerald-500", "bg-violet-500"];
-const STAGE_GLOW = ["bg-sky-500/20", "bg-amber-500/20", "bg-emerald-500/20", "bg-violet-500/20"];
 
 function LineCard({ o, index, perms, role, now, onOpen }: { o: PortalOrder; index: number; perms: PortalPerms; role: PortalRole; now: number; onOpen: () => void }) {
   const router = useRouter();
@@ -738,8 +737,6 @@ function LineCard({ o, index, perms, role, now, onOpen }: { o: PortalOrder; inde
       transition={{ type: "spring", stiffness: 360, damping: 30, delay: Math.min(index, 8) * 0.035 }}
       whileHover={{ y: -3 }}
       className="group relative flex w-72 shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border/60 bg-card p-3 shadow-[0_1px_2px_rgba(21,28,45,0.06)] transition-shadow">
-      {/* A soft glow in the status colour, top right */}
-      <span aria-hidden className={cn("pointer-events-none absolute -right-10 -top-12 size-28 rounded-full opacity-60 blur-2xl transition-opacity group-hover:opacity-90", STAGE_GLOW[stage])} />
 
       {/* Progress: New → Preparing → Ready → Out */}
       <div className="relative mb-3 flex gap-1" aria-label={t("Step {n} of 4: {label}", { n: stage + 1, label: t(pill.label) })}>
@@ -756,9 +753,9 @@ function LineCard({ o, index, perms, role, now, onOpen }: { o: PortalOrder; inde
         <span className="min-w-0 flex-1 leading-tight">
           <span className="flex items-baseline justify-between gap-2">
             <span className="truncate text-[15px] font-semibold tracking-tight">{o.place}</span>
-            <span suppressHydrationWarning className={cn("shrink-0 text-[11px] font-medium tabular-nums", !o.readyAt && waited >= 25 ? "text-rose-700" : !o.readyAt && waited >= 15 ? "text-amber-700" : "text-muted-foreground")}>{since(waited)}</span>
+            <span suppressHydrationWarning className={cn("shrink-0 text-[12px] font-medium tabular-nums", !o.readyAt && waited >= 25 ? "text-rose-700" : !o.readyAt && waited >= 15 ? "text-amber-700" : "text-muted-foreground")}>{since(waited)}</span>
           </span>
-          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{o.customer ?? t("Walk-in")} · {shortNo(o.number)}</span>
+          <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">{o.customer ?? t("Walk-in")} · {shortNo(o.number)}</span>
         </span>
       </button>
 
@@ -776,21 +773,21 @@ function LineCard({ o, index, perms, role, now, onOpen }: { o: PortalOrder; inde
         </span>
       </button>
 
-      <div className="relative mt-2.5 flex min-w-0 items-center gap-1.5 text-[10px] font-semibold">
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2 py-0.5">
+      <div className="relative mt-2.5 flex min-w-0 items-center gap-1.5 text-[11px] font-semibold">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-muted px-2 py-0.5">
           <span className="relative flex size-1.5">
             {o.status === "PENDING" && <span className={cn("absolute inline-flex size-full animate-ping rounded-full opacity-70", pill.dot)} />}
             <span className={cn("relative inline-flex size-1.5 rounded-full", pill.dot)} />
           </span>
           {o.status === "DELIVERED" && o.awaitsPayment ? t("Served · paid online") : t(pill.label)}{o.status === "PREPARING" ? ` · ${o.items.filter((i) => i.prepared).length}/${o.items.length}` : ""}
         </span>
-        {pay && <span className={cn("truncate rounded-full px-2 py-0.5 ring-1 ring-inset", pay.tone)}>{t(pay.text)}</span>}
+        {pay && <span className={cn("truncate rounded-md px-2 py-0.5 ring-1 ring-inset", pay.tone)}>{t(pay.text)}</span>}
       </div>
 
       <div className="relative mt-3 flex items-center gap-1.5">
         {step && step !== "open" ? (
           <motion.button type="button" disabled={pending} onClick={() => run(step.status)} whileTap={{ scale: 0.96 }}
-            className="relative flex h-8 flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-[#eab669] text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-60 [&_svg]:size-3.5">
+            className="relative flex h-8 flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-[#ffbe6b] text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-60 [&_svg]:size-3.5">
             {/* a light sweep across the gold on hover */}
             <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/35 opacity-0 transition-all duration-700 group-hover:left-full group-hover:opacity-100" />
             {pending ? <Loader2 className="animate-spin" /> : step.icon}{t(step.label)}

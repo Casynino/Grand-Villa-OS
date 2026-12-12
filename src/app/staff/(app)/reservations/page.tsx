@@ -221,16 +221,13 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
   }
 
   return (
-    <div className="w-full space-y-5">
+    <div className="flex w-full flex-col gap-5">
       {/* Slim header */}
-      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
+      <section className="relative">
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-violet-400 to-indigo-600 text-white shadow-[0_10px_24px_-12px_rgb(139_92_246)]"><CalendarRange className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-(--staff-gold)">{t("Reservations")} · {t(user.roleName)}</p>
-              <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Reservations")}</h1>
+              <h1 className="staff-title">{t("Reservations")}</h1>
               <p className="text-xs text-muted-foreground">{watching ? t("Everyone booked at the hotel — and what reception is doing with them today.") : t("Everyone booked — who arrives, who is here, who leaves and who is coming.")}</p>
             </div>
           </div>
@@ -243,9 +240,9 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
         </div>
       </section>
 
-      {/* Managers: what reception did today */}
+      {/* Managers: what reception did today. On a phone and a tablet the bookings come first and this follows them. */}
       {desk && (
-        <section className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <section className="grid gap-4 max-lg:order-last lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-3">
             {[
               { label: t("Bookings made today"), value: String(desk.made), icon: CalendarPlus, tint: "bg-violet-500/15 text-violet-700" },
@@ -255,10 +252,10 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
               { label: t("Still to arrive today"), value: String(counts[0]), icon: Clock, tint: "bg-amber-500/15 text-amber-700" },
               { label: t("Cancelled · no-shows today"), value: String(desk.cancels), icon: Ban, tint: "bg-muted text-muted-foreground" },
             ].map((c) => (
-              <div key={c.label} className="min-w-0 bg-card px-4 py-3.5">
-                <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
-                <p className={cn("mt-1 truncate text-lg font-semibold tabular-nums", c.tone)}>{c.value}</p>
-                {c.sub && <p className="truncate text-[11px] text-muted-foreground">{c.sub}</p>}
+              <div key={c.label} className="flex min-w-0 flex-col bg-card px-4 py-3.5 lg:py-4">
+                <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
+                <p className={cn("mt-1 truncate text-lg font-semibold tabular-nums lg:mt-auto lg:text-3xl lg:tracking-tight", c.tone)}>{c.value}</p>
+                {c.sub && <p className="truncate text-[12px] text-muted-foreground">{c.sub}</p>}
               </div>
             ))}
           </div>
@@ -297,7 +294,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
               <span className="min-w-0">
                 <span className="block text-2xl font-bold leading-none tabular-nums">{counts[i]}</span>
                 <span className="mt-1 block truncate text-xs font-semibold">{t(v.label)}</span>
-                <span className="block truncate text-[11px] text-muted-foreground">{t(v.hint)}</span>
+                <span className="block truncate text-[12px] text-muted-foreground">{t(v.hint)}</span>
               </span>
             </Link>
           );
@@ -336,7 +333,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
                   <span className="text-3xl font-semibold leading-none tracking-tight tabular-nums">{Number(g.date.slice(8))}</span>
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-semibold">{g.date === addDays(todayStr, 1) ? t("Tomorrow") : new Date(`${g.date}T12:00:00Z`).toLocaleDateString(t.intl, { weekday: "long", timeZone: "UTC" })}</span>
-                    <span className="block truncate text-[11px] text-muted-foreground">{new Date(`${g.date}T12:00:00Z`).toLocaleDateString(t.intl, { month: "long", year: "numeric", timeZone: "UTC" })} · {t("{n} arriving", { n: g.rows.length })}</span>
+                    <span className="block truncate text-[12px] text-muted-foreground">{new Date(`${g.date}T12:00:00Z`).toLocaleDateString(t.intl, { month: "long", year: "numeric", timeZone: "UTC" })} · {t("{n} arriving", { n: g.rows.length })}</span>
                   </span>
                 </li>
               ),
@@ -356,29 +353,29 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
                           : r.netAmount > 0 ? { text: t("Paid in full"), cls: "text-emerald-700" } : { text: t("Nothing to pay"), cls: "text-muted-foreground" };
                   const urgent = c.bar === "bg-rose-500";
                   return (
-                    <li key={r.id} className={cn("group/card relative flex flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
+                    <li key={r.id} className={cn("group/card relative flex flex-col overflow-hidden rounded-xl border bg-card  py-2.5 pl-3.5 pr-2.5 shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
                       urgent ? "border-rose-500/25 hover:border-rose-500/60" : "border-slate-200 hover:border-foreground/20", c.tint)}>
                       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", c.bar)} />
                       <div className="flex items-center justify-between gap-2">
                         <span className="flex min-w-0 items-baseline gap-1.5">
                           <span className="text-lg font-semibold leading-none tracking-tight tabular-nums">{first?.room.number ?? "—"}</span>
-                          <span className="truncate text-[10px] text-muted-foreground">{first ? (meeting ? t("Meeting room") : t(first.roomType.name)) : t("Room to assign")}{r.rooms.length > 1 && ` +${r.rooms.length - 1}`}</span>
+                          <span className="truncate text-[11px] text-muted-foreground">{first ? (meeting ? t("Meeting room") : t(first.roomType.name)) : t("Room to assign")}{r.rooms.length > 1 && ` +${r.rooms.length - 1}`}</span>
                         </span>
-                        <span className={cn("shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold", s.tone)}>{s.tag}</span>
+                        <span className={cn("shrink-0 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-semibold", s.tone)}>{s.tag}</span>
                       </div>
                       <Link href={`/staff/reservations/${r.id}`} className="mt-1.5 block truncate text-sm font-semibold leading-tight after:absolute after:inset-0">{who}</Link>
-                      {meeting && r.companyName && <p className="truncate text-[10px] text-muted-foreground">{r.guest.fullName}</p>}
+                      {meeting && r.companyName && <p className="truncate text-[11px] text-muted-foreground">{r.guest.fullName}</p>}
                       <p className="mt-1 flex min-w-0 items-center gap-1 text-xs tabular-nums">
                         <CalendarRange className="size-3 shrink-0 text-muted-foreground" />
                         <span className="truncate">{meeting ? `${t.shortDate(arrival)} · ${first ? timeRange(first.startAt, first.endAt) : ""}` : `${t.shortDate(arrival)} → ${t.shortDate(departure)}`}</span>
                         {r.trips.length > 0 && <Plane className="size-3 shrink-0 text-sky-700" aria-label={t("Airport pickup")} />}
                       </p>
-                      <p className={cn("truncate pl-4 text-[10px]", urgent ? "font-medium text-rose-700" : "text-muted-foreground")}>{s.note}</p>
+                      <p className={cn("truncate pl-4 text-[11px]", urgent ? "font-medium text-rose-700" : "text-muted-foreground")}>{s.note}</p>
                       <div className="min-h-2.5 flex-1" />
                       <div className="flex items-center justify-between gap-2 border-t border-dashed border-border/70 pt-2">
                         <div className="min-w-0">
                           <p className={cn("truncate text-xs font-semibold tabular-nums", money.cls)}>{money.text}</p>
-                          <p className="truncate text-[10px] text-muted-foreground">
+                          <p className="truncate text-[11px] text-muted-foreground">
                             {formatTZS(r.netAmount)} · <span className="font-mono">{r.reference}</span> · {r.source.code === "HOTEL_QR" && <QrCode className="-mt-px mr-0.5 inline size-2.5 text-(--staff-gold)" aria-hidden />}{t(r.source.name)}
                             {r.status === "RESERVED" && r.holdUntil ? ` · ${t("held till {time}", { time: t.dateTime(r.holdUntil) })}` : ""}
                           </p>

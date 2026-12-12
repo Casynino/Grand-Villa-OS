@@ -23,7 +23,7 @@ export function ExpenseTypeButton({ groups, initial, label }: { groups: { id: st
   const [pending, start] = useTransition();
   const router = useRouter();
   const set = <K extends keyof Data>(k: K, v: Data[K]) => setD((x) => ({ ...x, [k]: v }));
-  const chip = (on: boolean) => cn("rounded-full border px-3 py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
+  const chip = (on: boolean) => cn("rounded-md border px-3 py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
   function save() {
     start(async () => {
       const res = await saveExpenseItemAction({ ...d });
@@ -43,7 +43,7 @@ export function ExpenseTypeButton({ groups, initial, label }: { groups: { id: st
               <NativeSelect id="et-group" value={d.categoryId} onChange={(e) => set("categoryId", e.target.value)}>{groups.map((g) => <option key={g.id} value={g.id}>{t(g.name)}</option>)}</NativeSelect></div>
             <div className="space-y-1.5"><Label>{t("How often")}</Label>
               <div className="flex flex-wrap gap-1.5">{(["DAILY", "MONTHLY", "OCCASIONAL"] as const).map((f) => <button key={f} type="button" className={chip(d.frequency === f)} onClick={() => set("frequency", f)}>{t(FREQUENCY_LABEL[f])}</button>)}</div>
-              <p className="text-[11px] text-muted-foreground">{t("“Monthly bill” types show on the monthly bills checklist.")}</p></div>
+              <p className="text-[12px] text-muted-foreground">{t("“Monthly bill” types show on the monthly bills checklist.")}</p></div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5"><Label htmlFor="et-payee">{t("Usually paid to")}</Label><Input id="et-payee" value={d.defaultPayee} onChange={(e) => set("defaultPayee", e.target.value)} /></div>
               <div className="space-y-1.5"><Label htmlFor="et-amount">{t("Usual amount")}</Label><Input id="et-amount" type="number" min={0} step={1000} value={d.defaultAmount} onChange={(e) => set("defaultAmount", e.target.value === "" ? "" : Math.max(0, Math.round(Number(e.target.value))))} /></div>

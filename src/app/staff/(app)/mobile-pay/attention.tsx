@@ -59,7 +59,7 @@ function Row({ r }: { r: AttentionRow }) {
         <div className="min-w-0 flex-1 leading-tight">
           <p className="font-semibold">TZS {r.amount.toLocaleString("en-US")} · {whereLabel(t, r.where)}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">{r.note ?? t("Needs checking.")}</p>
-          <p className="mt-1 text-[11px] text-muted-foreground">{r.phone} · {t("sent by {name}", { name: r.by === "the customer (online)" ? t("the customer (online)") : r.by })} · {new Date(r.at).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}{r.reference ? ` · ${t("Ref {reference}", { reference: r.reference })}` : ""}{r.href && <> · <a href={r.href} className="font-medium underline underline-offset-2">{t("open")}</a></>}</p>
+          <p className="mt-1 text-[12px] text-muted-foreground">{r.phone} · {t("sent by {name}", { name: r.by === "the customer (online)" ? t("the customer (online)") : r.by })} · {new Date(r.at).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}{r.reference ? ` · ${t("Ref {reference}", { reference: r.reference })}` : ""}{r.href && <> · <a href={r.href} className="font-medium underline underline-offset-2">{t("open")}</a></>}</p>
         </div>
         {!open && <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 ring-border hover:bg-muted">{t("Dealt with")}</button>}
       </div>

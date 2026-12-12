@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
 
@@ -47,6 +47,25 @@ export function MobileBack({ home, roots, owner, label, children }: { home: stri
     write(owner, at >= 0 ? trail.slice(0, at + 1) : [...trail, pathname]);
   }, [pathname, isRoot, owner]);
 
+  // As in an app: once the page's own heading has scrolled away, the bar carries its name.
+  const [title, setTitle] = useState<string | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTitle(null);
+    if (isRoot) return;
+    let io: IntersectionObserver | undefined;
+    const find = () => {
+      const h1 = document.querySelector("#staff-root main h1");
+      if (!h1) return false;
+      io = new IntersectionObserver(([e]) => setTitle(e.isIntersecting && h1.clientHeight > 1 ? null : h1.textContent), { rootMargin: "-56px 0px 0px 0px" });
+      io.observe(h1);
+      return true;
+    };
+    const mo = new MutationObserver(() => { if (find()) mo.disconnect(); }); // the page may still be on its way
+    if (!find()) mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io?.disconnect(); mo.disconnect(); };
+  }, [pathname, isRoot]);
+
   if (isRoot) return <>{children}</>;
 
   const back = () => {
@@ -58,10 +77,10 @@ export function MobileBack({ home, roots, owner, label, children }: { home: stri
   };
 
   return (
-    <button type="button" onClick={back}
-      className="-ml-1 inline-flex h-10 min-w-0 items-center gap-1 rounded-full pl-1.5 pr-3 text-sm font-semibold text-foreground/90 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.72_0.12_80)]/60">
+    <button type="button" onClick={back} aria-label={label}
+      className="-ml-1 inline-flex h-11 min-w-0 max-w-full items-center gap-1 rounded-md pl-1 pr-3 text-[16px] font-semibold text-foreground/90 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.72_0.12_80)]/60">
       <ChevronLeft className="size-5 shrink-0" aria-hidden />
-      <span className="truncate">{label}</span>
+      <span className="truncate">{title ?? label}</span>
     </button>
   );
 }

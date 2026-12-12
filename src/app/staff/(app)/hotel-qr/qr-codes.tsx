@@ -124,7 +124,7 @@ export function QrCodes({ codes, hotel, phone, canManage, bookingOn }: {
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2">
                       <span className="flex min-w-0 items-center gap-1.5 text-lg font-semibold leading-tight"><MapPin className="size-4 shrink-0 text-(--staff-gold)" /><span className="truncate">{t(c.label)}</span></span>
-                      <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold", c.active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>
+                      <span className={cn("inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[12px] font-semibold", c.active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>
                         <span className={cn("size-1.5 rounded-full", c.active ? "bg-emerald-500" : "bg-muted-foreground")} />{c.active ? (bookingOn ? t("Working") : t("Working · booking off")) : t("Off")}
                       </span>
                     </p>
@@ -134,7 +134,7 @@ export function QrCodes({ codes, hotel, phone, canManage, bookingOn }: {
                     <div className="rounded-xl bg-muted/50 px-3 py-2"><dt className="text-muted-foreground">{t("Scans")}</dt><dd className="text-base font-semibold tabular-nums">{c.scans}</dd></div>
                     <div className="rounded-xl bg-muted/50 px-3 py-2"><dt className="text-muted-foreground">{t("Bookings")}</dt><dd className="text-base font-semibold tabular-nums">{c.bookings}</dd></div>
                   </dl>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-[12px] text-muted-foreground">
                     {c.lastScan ? t("Last scan {date}", { date: t.dateTime(c.lastScan) }) : t("Not scanned yet")}
                     {" · "}{c.regeneratedAt
                       ? (c.madeBy ? t("new code {date} by {name}", { date: t.dateTime(c.regeneratedAt), name: c.madeBy }) : t("new code {date}", { date: t.dateTime(c.regeneratedAt) }))
@@ -142,7 +142,7 @@ export function QrCodes({ codes, hotel, phone, canManage, bookingOn }: {
                     {c.madeBy && c.madeDoneBy ? <DoneByDeveloper text={c.madeDoneBy} /> : null}
                   </p>
                   {/* Where the code leads (the booking page) — no secrets in it, just this card's key. */}
-                  <p className="truncate rounded-lg border border-dashed border-border/80 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground" title={c.url}>{c.url}</p>
+                  <p className="truncate rounded-lg border border-dashed border-border/80 px-2.5 py-1.5 font-mono text-[12px] text-muted-foreground" title={c.url}>{c.url}</p>
 
                   <div className="grid grid-cols-2 gap-2 @[24rem]:grid-cols-3">
                     <Button disabled={!c.active} onClick={() => setGuest(c)} className="col-span-2 h-10 @[24rem]:col-span-3"><Maximize2 />{t("Show to guest")}</Button>
@@ -235,7 +235,7 @@ function PlaceDialog({ code, onClose }: { code: QrCodeView | null; onClose: () =
           <div className="flex flex-wrap gap-1.5">
             {PLACES.map((p) => (
               <button key={p} type="button" onClick={() => { setLabel(p); setError(null); }}
-                className={cn("rounded-full border px-2.5 py-1 text-xs transition-colors", label === p ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.75_0.12_80/0.15)] font-semibold" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>{t(p)}</button>
+                className={cn("rounded-md border px-2.5 py-1 text-xs transition-colors", label === p ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.75_0.12_80/0.15)] font-semibold" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>{t(p)}</button>
             ))}
           </div>
           <label className="block space-y-1.5">
@@ -260,7 +260,7 @@ export function ShowToGuestButton({ code, hotel }: { code: Pick<QrCodeView, "qr"
   return (
     <>
       <button type="button" onClick={() => setOpen(true)}
-        className="inline-flex h-11 items-center gap-2 rounded-xl bg-linear-to-r from-[#f4c57f] to-[#efa330] px-4 text-sm font-semibold text-[#141c2f] shadow-[0_10px_24px_-10px_#efa330] transition-transform">
+        className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#ffbe6b] px-4 text-sm font-semibold text-[#141c2f]">
         <Maximize2 className="size-4" />{t("Show to guest")}
       </button>
       {open && <GuestView code={code} hotel={hotel} onClose={() => setOpen(false)} />}
@@ -298,8 +298,7 @@ export function GuestView({ code, hotel, onClose }: { code: Pick<QrCodeView, "qr
   return createPortal(
     <div ref={ref} role="dialog" aria-modal="true" aria-label={t("Scan to book your stay")}
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center-safe overflow-y-auto bg-[#080b14] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,calc(env(safe-area-inset-top)+1rem))] text-center text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(230,175,92,0.2),transparent_50%),radial-gradient(circle_at_10%_95%,rgba(56,97,210,0.3),transparent_45%)]" />
-      <button type="button" onClick={close} className="absolute right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] inline-flex h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur hover:bg-white/15">
+      <button type="button" onClick={close} className="absolute right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] inline-flex h-10 items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur hover:bg-white/15">
         <X className="size-4" />{t("Close")}
       </button>
       <div className="relative flex items-center gap-2.5">

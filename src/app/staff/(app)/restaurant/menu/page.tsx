@@ -44,7 +44,7 @@ export default async function MenuAdminPage() {
 
       <nav className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {cats.map((c) => (
-          <a key={c.id} href={`#${c.slug}`} className={cn("shrink-0 rounded-full border border-border/70 bg-card px-3.5 py-1.5 text-xs font-medium hover:bg-muted", !c.isActive && "opacity-50")}>{t(c.name)} · {c.items.filter((i) => i.isActive).length}</a>
+          <a key={c.id} href={`#${c.slug}`} className={cn("shrink-0 rounded-md border border-border/70 bg-card px-3.5 py-1.5 text-xs font-medium hover:bg-muted", !c.isActive && "opacity-50")}>{t(c.name)} · {c.items.filter((i) => i.isActive).length}</a>
         ))}
       </nav>
 
@@ -72,11 +72,11 @@ export default async function MenuAdminPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={img} alt="" className="size-11 shrink-0 rounded-xl object-cover" loading="lazy" />
                     : <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-sm font-semibold text-muted-foreground">{i.name.slice(0, 1)}</span>}
-                  <div className="min-w-0 flex-1 leading-tight">
-                    <p className="truncate font-medium">{i.name}{zhName(itemZh[i.id]) && <span lang="zh-CN" className="ml-2 text-xs font-normal text-muted-foreground">{zhName(itemZh[i.id])}</span>}{i.isFeatured && <span className="ml-2 rounded-full bg-amber-500/15 px-1.5 py-px text-[10px] font-semibold text-amber-700">★ {t("Featured")}</span>}{!i.isActive && <span className="ml-2 text-xs font-normal">· {t("off the menu")}</span>}</p>
+                  <div className="min-w-0 flex-1 leading-tight max-sm:basis-[calc(100%-4rem)]">
+                    <p className="truncate font-medium">{i.name}{zhName(itemZh[i.id]) && <span lang="zh-CN" className="ml-2 text-xs font-normal text-muted-foreground">{zhName(itemZh[i.id])}</span>}{i.isFeatured && <span className="ml-2 rounded-full bg-amber-500/15 px-1.5 py-px text-[11px] font-semibold text-amber-700">★ {t("Featured")}</span>}{!i.isActive && <span className="ml-2 text-xs font-normal">· {t("off the menu")}</span>}</p>
                     <p className="truncate text-xs text-muted-foreground">{[i.subcategory, i.description].filter(Boolean).join(" · ") || t("No description")}</p>
                   </div>
-                  <span className="w-28 text-right font-semibold tabular-nums">{formatTZS(i.price)}</span>
+                  <span className="w-28 text-right font-semibold tabular-nums max-sm:mr-auto max-sm:w-auto max-sm:pl-14">{formatTZS(i.price)}</span>
                   <AvailableToggle id={i.id} isAvailable={i.isAvailable} />
                   <MenuItemButton categories={options} item={{ id: i.id, categoryId: i.categoryId, name: i.name, description: i.description, price: i.price, subcategory: i.subcategory, isAvailable: i.isAvailable, isActive: i.isActive, isFeatured: i.isFeatured, image: img }} zh={itemZh[i.id]} />
                 </li>

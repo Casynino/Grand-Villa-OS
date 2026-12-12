@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Ban, BedDouble, Coins, FileClock, HandCoins, LayoutDashboard, type LucideIcon, Receipt, Store, Trophy, UsersRound, UtensilsCrossed, Wallet, CalendarDays, Boxes,
+  Ban, BedDouble, Coins, HandCoins, LayoutDashboard, type LucideIcon, Receipt, Store, Trophy, UsersRound, UtensilsCrossed, Wallet, CalendarDays, Boxes,
 } from "lucide-react";
 import { can, requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
@@ -69,14 +69,11 @@ export default async function ReportsPage({ searchParams }: PageProps<"/staff/re
       <style>{"@media print { @page { size: A4; margin: 8mm; } html, body, #staff-root { background: #fff !important; } }"}</style>
 
       {/* Slim header */}
-      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card print:hidden">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
+      <section className="relative print:hidden">
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[#141c2f]"><FileClock className="size-6" /></span>
             <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-(--staff-gold)">{t("Reports")} · {t(user.roleName)}</p>
-              <h1 className="truncate text-lg font-semibold leading-tight tracking-tight sm:text-xl">{shown.title}</h1>
+              <h1 className="staff-title">{shown.title}</h1>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                 <span className="font-medium tabular-nums text-foreground/85">{t.locale === "en" ? formatDateRange(p.from, p.to) : t.dateRange(p.from, p.to)}</span>
                 <span className="hidden sm:inline">· {t("Print it, save it as a PDF, open it in Excel or share it")} ·</span>

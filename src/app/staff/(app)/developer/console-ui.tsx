@@ -63,7 +63,7 @@ const TAG: Record<TagTone, string> = {
   gold: "bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.45_0.1_75)] ring-[oklch(0.72_0.12_80/0.4)]",
 };
 export function Tag({ tone = "slate", children, className }: { tone?: TagTone; children: ReactNode; className?: string }) {
-  return <span className={cn("inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", TAG[tone], className)}>{children}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center whitespace-nowrap rounded-md px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset", TAG[tone], className)}>{children}</span>;
 }
 
 // ───────────────────────────────────────────── banner ─────────────────────────────────────────────
@@ -77,7 +77,7 @@ export function ConsoleBanner({ date, tag, title, subtitle }: { date: string; ta
       <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.1] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:28px_28px]" />
       <div className="flex flex-wrap items-center gap-2 text-sm text-white/90">
         <span>{date}</span>
-        <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold text-white">{tag}</span>
+        <span className="rounded-md bg-white/20 px-2.5 py-0.5 text-xs font-semibold text-white">{tag}</span>
       </div>
       <h1 className="mt-3 break-words text-3xl font-bold leading-tight tracking-tight sm:text-[2.6rem]">{title}</h1>
       <p className="mt-2 max-w-4xl text-sm leading-relaxed text-white/90 sm:text-base">{subtitle}</p>
@@ -92,7 +92,7 @@ export function SectionTitle({ title, hint, count, id }: { title: string; hint?:
     <div className="mb-3">
       <h2 id={id} className="flex items-center gap-2 text-base font-semibold text-foreground">
         {title}
-        {count !== undefined && <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{count}</span>}
+        {count !== undefined && <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{count}</span>}
       </h2>
       {hint && <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>}
     </div>
@@ -122,7 +122,7 @@ export function StatBlock({ label, value, caption, tag, tagTone = "slate", note,
   return (
     <div title={note} className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-3.5 shadow-[0_1px_2px_rgba(21,28,45,0.04)] sm:p-5">
       <div className="flex items-start justify-between gap-2 sm:gap-3">
-        <p className="text-xs font-semibold text-muted-foreground sm:text-[11px]">{label}</p>
+        <p className="text-xs font-semibold text-muted-foreground sm:text-[12px]">{label}</p>
         {Icon && <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl sm:size-10", ICON_BOX[tagTone])} aria-hidden><Icon className="size-4 sm:size-[18px]" /></span>}
       </div>
       <p className={cn("mt-2 break-words font-semibold leading-none tracking-tight tabular-nums", small ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl", warn && "text-amber-700")}>{value}</p>

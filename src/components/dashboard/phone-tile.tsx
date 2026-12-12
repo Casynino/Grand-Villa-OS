@@ -38,9 +38,9 @@ export function PhoneTileFace({ icon, label, tone = "gold", badge }: { icon: Rea
     <>
       <span className={cn("relative grid h-10 w-10 place-items-center [&_svg]:size-[27px] [&_svg]:stroke-[1.6]", GLYPH[tone])}>
         {icon}
-        {badge ? <span className="absolute -right-1.5 -top-0.5 min-w-[1.15rem] rounded-full bg-rose-500 px-1 text-center text-[10px] font-bold leading-[1.15rem] tabular-nums text-white ring-2 ring-background">{badge}</span> : null}
+        {badge ? <span className="absolute -right-1.5 -top-0.5 min-w-[1.15rem] rounded-full bg-rose-500 px-1 text-center text-[11px] font-bold leading-[1.15rem] tabular-nums text-white ring-2 ring-background">{badge}</span> : null}
       </span>
-      <span className="w-full truncate text-[11px] leading-tight tracking-tight text-foreground/75">{label}</span>
+      <span className="w-full truncate text-[12px] leading-tight tracking-tight text-foreground/75">{label}</span>
     </>
   );
 }

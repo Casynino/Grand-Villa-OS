@@ -56,12 +56,12 @@ export default async function ReceivablesPage() {
                   <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                     <div>
                       <Link href={`/staff/invoices/${i.id}`} className="font-medium hover:underline">{i.customer}</Link>
-                      <p className="text-[11px] text-muted-foreground">{i.number} · {t("of {amount}", { amount: formatTZS(i.total) })} · {i.dueDate ? t("due {date}", { date: t.date(i.dueDate) }) : t("no due date")}</p>
+                      <p className="text-[12px] text-muted-foreground">{i.number} · {t("of {amount}", { amount: formatTZS(i.total) })} · {i.dueDate ? t("due {date}", { date: t.date(i.dueDate) }) : t("no due date")}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-semibold tabular-nums">{formatTZS(i.balance)}</p>
                       {days !== null && (
-                        <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", days < 0 ? "bg-rose-500/15 text-rose-700" : days <= 7 ? "bg-amber-500/15 text-amber-700" : "bg-muted text-muted-foreground")}>
+                        <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", days < 0 ? "bg-rose-500/15 text-rose-700" : days <= 7 ? "bg-amber-500/15 text-amber-700" : "bg-muted text-muted-foreground")}>
                           {days < 0 ? t.plural(-days, "Overdue {n} day", "Overdue {n} days") : days === 0 ? t("Due today") : t.plural(days, "Due in {n} day", "Due in {n} days")}
                         </span>
                       )}
@@ -78,11 +78,11 @@ export default async function ReceivablesPage() {
               <li key={c} className="flex items-center justify-between gap-3 py-2">
                 <span className="min-w-0">
                   {v.id ? <Link href={`/staff/corporate/${v.id}`} className="font-medium hover:underline">{c}</Link> : <span className="font-medium">{c}</span>}
-                  {v.overdue > 0 && <span className="block text-[11px] font-medium text-rose-700">{t("{amount} overdue", { amount: formatTZS(v.overdue) })}</span>}
+                  {v.overdue > 0 && <span className="block text-[12px] font-medium text-rose-700">{t("{amount} overdue", { amount: formatTZS(v.overdue) })}</span>}
                 </span>
                 <span className="flex items-center gap-2">
                   <strong className="tabular-nums">{formatTZS(v.balance)}</strong>
-                  {v.id && <Link href={`/staff/corporate/${v.id}/statement`} className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium hover:bg-muted">{t("Statement")}</Link>}
+                  {v.id && <Link href={`/staff/corporate/${v.id}/statement`} className="rounded-md border border-border px-1.5 py-0.5 text-[11px] font-medium hover:bg-muted">{t("Statement")}</Link>}
                 </span>
               </li>
             ))}</ul>
@@ -97,9 +97,9 @@ export default async function ReceivablesPage() {
               <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                 <div>
                   <Link href={`/staff/reservations/${g.id}`} className="font-medium hover:underline">{g.name}</Link>
-                  <p className="text-[11px] text-muted-foreground">{g.reference} · {g.meeting ? t("Room {rooms} — Meeting room", { rooms: g.rooms.join(", ") }) : t("room {rooms}", { rooms: g.rooms.join(", ") || "—" })} · {g.status === "CHECKED_OUT" ? (g.meeting ? t("completed") : t.ctx("stay", "left")) : g.status === "CHECKED_IN" ? (g.meeting ? t("in use") : t("in the hotel")) : t("coming")}{g.company ? ` · ${g.company}` : ""}{g.phone ? ` · ${g.phone}` : ""}</p>
+                  <p className="text-[12px] text-muted-foreground">{g.reference} · {g.meeting ? t("Room {rooms} — Meeting room", { rooms: g.rooms.join(", ") }) : t("room {rooms}", { rooms: g.rooms.join(", ") || "—" })} · {g.status === "CHECKED_OUT" ? (g.meeting ? t("completed") : t.ctx("stay", "left")) : g.status === "CHECKED_IN" ? (g.meeting ? t("in use") : t("in the hotel")) : t("coming")}{g.company ? ` · ${g.company}` : ""}{g.phone ? ` · ${g.phone}` : ""}</p>
                 </div>
-                <div className="text-right"><p className="font-semibold tabular-nums text-rose-700">{formatTZS(g.balance)}</p><p className="text-[11px] text-muted-foreground">{t("paid {paid} of {total}", { paid: formatTZS(g.paid), total: formatTZS(g.total) })}</p></div>
+                <div className="text-right"><p className="font-semibold tabular-nums text-rose-700">{formatTZS(g.balance)}</p><p className="text-[12px] text-muted-foreground">{t("paid {paid} of {total}", { paid: formatTZS(g.paid), total: formatTZS(g.total) })}</p></div>
               </li>
             ))}
           </ul>
@@ -114,7 +114,7 @@ function Card({ label, value, note, tone, strong }: { label: string; value: numb
     <div className={cn("rounded-2xl border bg-card px-4 py-3", strong ? "border-foreground/20" : "border-border/70")}>
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className={cn("mt-0.5 text-xl font-semibold tabular-nums", tone === "rose" && value > 0 && "text-rose-700", tone === "amber" && value > 0 && "text-amber-700")}>{formatTZS(value)}</p>
-      {note && <p className="text-[11px] text-muted-foreground">{note}</p>}
+      {note && <p className="text-[12px] text-muted-foreground">{note}</p>}
     </div>
   );
 }

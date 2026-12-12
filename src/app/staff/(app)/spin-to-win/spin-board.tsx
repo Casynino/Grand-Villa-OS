@@ -49,10 +49,10 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><Gift className="size-4" />{t("Gifts for checked-in guests")}</p>
-          <h1 className="font-display text-3xl font-semibold">{t("Spin to Win")}</h1>
+          <h1 className="staff-title">{t("Spin to Win")}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Each room has its own Spin to Win card. A guest checked in to the room scans it and spins: up to two treats from the restaurant menu a stay — nothing to pay, never on the bill. When they have finished, all their gifts come to the restaurant as one order. When nobody is checked in, the card gives nothing.")}</p>
         </div>
-        <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", running ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{state}</span>
+        <span className={cn("rounded-md px-3 py-1 text-xs font-semibold", running ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{state}</span>
       </div>
 
       {/* What was given — its own numbers, never part of income */}
@@ -64,7 +64,7 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
 
       <Tabs defaultValue={firstTab} className="print:block">
         <TabsList className="print:hidden">
-          <TabsTrigger value="given">{t("Given")}{look > 0 && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 text-[11px] font-semibold text-amber-700">{look}</span>}</TabsTrigger>
+          <TabsTrigger value="given">{t("Given")}{look > 0 && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 text-[12px] font-semibold text-amber-700">{look}</span>}</TabsTrigger>
           <TabsTrigger value="setup">{t("Set-up")}</TabsTrigger>
           <TabsTrigger value="gifts">{t("Gifts")}</TabsTrigger>
           <TabsTrigger value="cards">{t("Room cards")}</TabsTrigger>
@@ -201,7 +201,7 @@ function Field({ title, hint, children }: { title: string; hint?: string; childr
     <label className="block space-y-1.5">
       <span className={label}>{title}</span>
       {children}
-      {hint && <span className="block text-[11px] text-muted-foreground">{hint}</span>}
+      {hint && <span className="block text-[12px] text-muted-foreground">{hint}</span>}
     </label>
   );
 }
@@ -276,7 +276,7 @@ function Gifts({ gifts, canManage, limit }: { gifts: GiftRow[]; canManage: boole
               <span className="block truncate text-xs text-muted-foreground">{g.category} · {formatTZS(g.price)}{g.gift && g.value !== g.price ? ` · ${t("worth {amount} as a gift", { amount: formatTZS(g.value) })}` : ""}</span>
             </span>
             <span className="flex shrink-0 items-center gap-2">
-              <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", g.gift ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{g.gift ? (g.choice === "ALWAYS" ? t("Gift · chosen") : t("Gift")) : why(g)}</span>
+              <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-semibold", g.gift ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{g.gift ? (g.choice === "ALWAYS" ? t("Gift · chosen") : t("Gift")) : why(g)}</span>
               {canManage && <Button size="sm" variant="ghost" className="h-8 px-2 text-xs" onClick={() => open(g)}>{t("Change")}</Button>}
             </span>
           </li>
@@ -381,9 +381,9 @@ function Cards({ cards, canManage, hotel }: { cards: Card[]; canManage: boolean;
             <div className="space-y-1.5 rounded-2xl border border-border/70 bg-card px-3 py-2 print:hidden">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="min-w-0 truncate"><strong>{t("Room {room}", { room: c.number })}</strong> · {c.type}</span>
-                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 font-semibold text-muted-foreground">{c.tier === "PREMIUM" ? t("Premium") : c.tier === "STANDARD" ? t("Standard") : t("No spins")}</span>
+                <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 font-semibold text-muted-foreground">{c.tier === "PREMIUM" ? t("Premium") : c.tier === "STANDARD" ? t("Standard") : t("No spins")}</span>
               </div>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-[12px] text-muted-foreground">
                 {c.guest ? (c.used === null ? t("In use · {name} · has not spun yet", { name: c.guest }) : `${t("In use · {name} · {used} of {total} spins used", { name: c.guest, used: c.used, total: c.allowed ?? 0 })} · ${t.plural(c.won ?? 0, "{n} gift", "{n} gifts")}${c.finished ? ` · ${t("finished")}` : ""}`) : t("Nobody checked in — the card gives nothing")}
                 {" · "}{t.plural(c.scans, "{n} scan", "{n} scans")}
               </p>

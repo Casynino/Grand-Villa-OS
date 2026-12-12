@@ -119,7 +119,7 @@ export function TableAvailability({ id, name }: { id: string; name: string }) {
         </div>
       ) : (
         <div className="space-y-2 rounded-xl border border-amber-500/30 bg-amber-500/[0.05] p-2.5">
-          <p className="text-[11px] font-semibold text-amber-700">{t("{state} — why?", { state: t(BLOCK_LABEL[as]) })}</p>
+          <p className="text-[12px] font-semibold text-amber-700">{t("{state} — why?", { state: t(BLOCK_LABEL[as]) })}</p>
           <Input autoFocus value={reason} onChange={(e) => setReason(e.target.value)} placeholder={as === "MAINTENANCE" ? t("e.g. broken leg, chair repair") : t("e.g. kept for a group at 8")} className="h-9" />
           <div className="grid grid-cols-2 gap-1.5">
             <Button size="sm" variant="ghost" onClick={() => setAs(null)}>{t("Back")}</Button>
@@ -198,7 +198,7 @@ export function TableWaiter({ locationId, waiter, free, onTransfer }: { location
               {waiter && <Button size="sm" variant="ghost" disabled={pending || needsReason} onClick={() => pick(null)}>{t("Any waiter")}</Button>}
               {waiters.length === 0 && <p className="text-xs text-muted-foreground">{t("No waiters set up.")}</p>}
             </div>
-            {waiter && needsReason && waiters.length > 0 && <p className="text-[11px] text-muted-foreground">{t("Say why first — it stays in the table's history.")}</p>}
+            {waiter && needsReason && waiters.length > 0 && <p className="text-[12px] text-muted-foreground">{t("Say why first — it stays in the table's history.")}</p>}
           </div>
         )
       )}

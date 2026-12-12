@@ -88,7 +88,7 @@ function EnvPanel({ t, env, d }: { t: T; env: EnvSetting[]; d: Diagnostics }) {
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium">{t(e.label)}</p>
-                <p className="break-all font-mono text-[11px] text-muted-foreground">{e.key}</p>
+                <p className="break-all font-mono text-[12px] text-muted-foreground">{e.key}</p>
               </div>
               <Tag tone={e.set ? "emerald" : e.required ? "rose" : "slate"}>{e.set ? t("Set") : e.required ? t("Missing") : t("Not set")}</Tag>
             </div>
@@ -139,7 +139,7 @@ function YouStrip({ t, id, when }: { t: T; id: SettingsData["identity"]; when: (
             {id.notHeld.map((r) => (
               <li key={r.code} className="min-w-0 leading-snug">
                 <span className="break-words">{t(r.description)}</span>
-                <span className="block font-mono text-[11px] text-muted-foreground">{r.code}</span>
+                <span className="block font-mono text-[12px] text-muted-foreground">{r.code}</span>
               </li>
             ))}
           </ul>

@@ -66,7 +66,7 @@ export function BroughtBySelect({ value, onChange, prefill, className }: {
         <option value="">{t("Nobody — the customer paid at the Counter")}</option>
         {waiters?.map((w) => <option key={w.id} value={w.id}>{w.name}{w.onShift ? "" : ` · ${t("off shift")}`}</option>)}
       </NativeSelect>
-      <p className="text-[11px] leading-snug text-muted-foreground">{t("Recorded by the Restaurant Counter — this only notes the waiter who brought the money.")}</p>
+      <p className="text-[12px] leading-snug text-muted-foreground">{t("Recorded by the Restaurant Counter — this only notes the waiter who brought the money.")}</p>
     </div>
   );
 }

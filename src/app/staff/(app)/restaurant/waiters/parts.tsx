@@ -34,7 +34,7 @@ export const TONE = {
 export const GOLD = "text-(--staff-gold)";
 
 export function Pill({ tone, children, className }: { tone: keyof typeof TONE; children: ReactNode; className?: string }) {
-  return <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap", TONE[tone], className)}>{children}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11.5px] font-semibold whitespace-nowrap", TONE[tone], className)}>{children}</span>;
 }
 
 /** On shift now (since when) — or not. */
@@ -51,7 +51,7 @@ export function Fact({ label, value, sub, tone }: { label: string; value: ReactN
     <div className="min-w-0">
       <p className="truncate text-xs font-semibold text-muted-foreground">{label}</p>
       <p className={cn("mt-0.5 truncate text-sm font-semibold tabular-nums", tone)}>{value}</p>
-      {sub && <p className="truncate text-[11px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="truncate text-[12px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }
@@ -68,13 +68,13 @@ const SETTLE_PARTS = [
 export async function SettleBar({ s, compact }: { s: Settle; compact?: boolean }) {
   const t = await getT();
   const n = s.paid.count + s.toConfirm.count + s.onRoom.count + s.unpaid.count;
-  if (!n) return <p className="text-[11px] text-muted-foreground">{t("No served orders to settle.")}</p>;
+  if (!n) return <p className="text-[12px] text-muted-foreground">{t("No served orders to settle.")}</p>;
   return (
     <div className="space-y-1.5">
       <div className="flex h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
         {SETTLE_PARTS.map((p) => s[p.key].count > 0 && <span key={p.key} className={p.bar} style={{ width: `${(s[p.key].count / n) * 100}%` }} />)}
       </div>
-      <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
+      <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
         {SETTLE_PARTS.filter((p) => s[p.key].count > 0).map((p) => (
           <span key={p.key} className="tabular-nums">
             <span className={cn("font-semibold", p.tone)}>{t(p.label)}</span> {s[p.key].count}{compact ? "" : ` · ${formatTZS(s[p.key].value)}`}

@@ -21,7 +21,7 @@ export function SummaryChips({ label, items, className }: { label: string; items
   return (
     <ul aria-label={label} className={cn("flex flex-wrap items-center gap-2", className)}>
       {items.map((i) => (
-        <li key={i.key} title={i.title} className={cn("inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tabular-nums ring-1 ring-inset", TONE[i.tone ?? "slate"])}>
+        <li key={i.key} title={i.title} className={cn("inline-flex items-center rounded-md px-3 py-1 text-xs font-medium tabular-nums ring-1 ring-inset", TONE[i.tone ?? "slate"])}>
           {i.text}
         </li>
       ))}

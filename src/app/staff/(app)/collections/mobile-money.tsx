@@ -83,7 +83,7 @@ export async function MobileMoneyList({ rows, filter, href, scope, timezone }: {
                 </span>
                 <span className="text-right">
                   <span className={cn("block text-sm font-semibold tabular-nums", st.group === "paid" ? "text-emerald-700" : st.group === "unpaid" ? "text-muted-foreground line-through decoration-1" : "")}>{formatTZS(r.amount)}</span>
-                  <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold", st.cls)}>{t(st.label)}</span>
+                  <span className={cn("mt-1 inline-block rounded-md px-2 py-0.5 text-[12px] font-semibold", st.cls)}>{t(st.label)}</span>
                 </span>
               </li>
             );

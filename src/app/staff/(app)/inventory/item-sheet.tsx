@@ -44,13 +44,13 @@ export function ItemSheet({ item, perms, setup, onClose, initial }: { item: Inve
             {/* `dark`: on the dark band the level chip takes its night-mode colours. */}
             <div className="mt-2 flex items-end justify-between gap-3">
               <p className="text-3xl font-semibold tabular-nums tracking-tight">{formatQty(item.quantity, item.unit, t)}</p>
-              <span className={cn("mb-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold", lv.chip)}><span className={cn("size-1.5 rounded-full", lv.dot)} />{t(lv.label)}</span>
+              <span className={cn("mb-1 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-semibold", lv.chip)}><span className={cn("size-1.5 rounded-full", lv.dot)} />{t(lv.label)}</span>
             </div>
             <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-white/12">
               <span className={cn("absolute inset-y-0 left-0 rounded-full", lv.bar)} style={{ width: `${Math.min(100, (Math.max(0, item.quantity) / cap) * 100)}%` }} />
               {item.minStock != null && <span className="absolute inset-y-0 w-0.5 bg-white/60" style={{ left: `${Math.min(100, (item.minStock / cap) * 100)}%` }} title={t("Minimum")} />}
             </div>
-            <p className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-white/60">
+            <p className="mt-2 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-white/60">
               {item.minStock != null && <span>{t("Minimum {qty}", { qty: formatQty(item.minStock, item.unit, t) })}</span>}
               {item.reorderLevel != null && <span>{t("Reorder at {qty}", { qty: formatQty(item.reorderLevel, item.unit, t) })}</span>}
               {item.maxStock != null && <span>{t("Maximum {qty}", { qty: formatQty(item.maxStock, item.unit, t) })}</span>}
@@ -94,7 +94,7 @@ function Preview({ before, change, unit, label }: { before: number; change: numb
   return (
     <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border/70 bg-border/60 text-center">
       {([[t.ctx("stock", "Now"), formatQty(before, unit, t), ""], [label, `${change >= 0 ? "+" : "−"}${formatQty(Math.abs(change), unit, t)}`, change >= 0 ? "text-emerald-700" : "text-rose-700"], [t("Becomes"), formatQty(after, unit, t), after < 0 ? "text-rose-700" : ""]] as const).map(([k, v, c]) => (
-        <div key={k} className="bg-card px-2 py-2"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">{k}</p><p className={cn("truncate text-sm font-semibold tabular-nums", c)}>{v}</p></div>
+        <div key={k} className="bg-card px-2 py-2"><p className="text-[11px] text-muted-foreground">{k}</p><p className={cn("truncate text-sm font-semibold tabular-nums", c)}>{v}</p></div>
       ))}
     </div>
   );
@@ -244,7 +244,7 @@ export function MovementList({ rows, compact }: { rows: MovementRow[]; compact?:
         const ref = bought ? (request ? t("request {ref}", { ref: request }) : null) : m.reference;
         return (
           <li key={m.id} className="flex items-start gap-3 py-2.5">
-            <span className={cn("mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl text-[11px] font-bold",
+            <span className={cn("mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl text-[12px] font-bold",
               m.status === "PENDING" ? "bg-amber-500/15 text-amber-700" : m.status === "REJECTED" ? "bg-muted text-muted-foreground" : plus ? "bg-emerald-500/12 text-emerald-700" : "bg-rose-500/10 text-rose-700")}>
               {plus ? "+" : "−"}
             </span>
@@ -261,7 +261,7 @@ export function MovementList({ rows, compact }: { rows: MovementRow[]; compact?:
                 {m.totalCost ? ` · ${tzs(m.totalCost)}` : ""}
               </p>
               {(m.note || m.supplier || ref) && <p className="truncate text-xs text-muted-foreground">{[m.supplier, ref, m.note].filter(Boolean).join(" · ")}</p>}
-              <p className="text-[11px] text-muted-foreground/80">
+              <p className="text-[12px] text-muted-foreground/80">
                 {t.dateTime(m.at)} · {m.by === "System" ? t("System") : m.by}{m.byRole ? ` (${t(m.byRole)})` : ""}
                 {m.doneBy ? <DoneByDeveloper text={m.doneBy} /> : null}
                 {m.status === "PENDING" && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px font-semibold text-amber-700">{t("waiting for approval")}</span>}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BadgePercent, BedDouble, CalendarClock, History, Percent, Tag, Tags } from "lucide-react";
+import { BadgePercent, BedDouble, CalendarClock, History, Percent, Tag } from "lucide-react";
 import { requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
 import { businessToday, getSettings } from "@/server/settings";
@@ -100,14 +100,12 @@ export default async function PricingPage() {
   return (
     <div className="w-full space-y-4">
       {/* Slim header */}
-      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
+      <section className="relative">
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[oklch(0.2_0.03_60)]"><Tags className="size-6" /></span>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-(--staff-gold)">{t("Pricing · tonight {date}", { date: t.shortDate(today) })}</p>
-              <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Room pricing")}</h1>
+              <h1 className="staff-title">{t("Room pricing")}</h1>
               <p className="text-xs text-muted-foreground">{t("Reception and the website use these prices automatically. A booking keeps the price it was made at.")}</p>
             </div>
           </div>
@@ -119,9 +117,9 @@ export default async function PricingPage() {
       <section className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-3 xl:grid-cols-5">
         {figures.map((c, i) => (
           <div key={c.label} className={cn("min-w-0 bg-card px-4 py-3.5", i === figures.length - 1 && "col-span-2 xl:col-span-1")}>
-            <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
+            <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
             <p className="mt-1 truncate text-lg font-semibold tabular-nums">{c.value}</p>
-            <p className="truncate text-[11px] text-muted-foreground">{c.sub}</p>
+            <p className="truncate text-[12px] text-muted-foreground">{c.sub}</p>
           </div>
         ))}
       </section>
@@ -130,7 +128,7 @@ export default async function PricingPage() {
       <section>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 px-1">
           <h2 className="text-xs font-semibold text-muted-foreground">{t("Room prices")}</h2>
-          <p className="text-[11px] text-muted-foreground">{t("A new price counts for new bookings and added nights — booked nights never change.")}</p>
+          <p className="text-[12px] text-muted-foreground">{t("A new price counts for new bookings and added nights — booked nights never change.")}</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
           {types.map((rt) => {
@@ -144,12 +142,12 @@ export default async function PricingPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-base font-semibold">{t(rt.name)}</p>
-                    <p className="text-[11px] text-muted-foreground">{t.plural(rt.rooms.length, "{n} room", "{n} rooms")}{meeting ? ` · ${t("booked by time")}` : ""}</p>
+                    <p className="text-[12px] text-muted-foreground">{t.plural(rt.rooms.length, "{n} room", "{n} rooms")}{meeting ? ` · ${t("booked by time")}` : ""}</p>
                   </div>
                   <PriceEditor type={rt} />
                 </div>
                 <p className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-[11px] font-medium text-muted-foreground">TZS</span>
+                  <span className="text-[12px] font-medium text-muted-foreground">TZS</span>
                   <span className="text-3xl font-semibold tracking-tight tabular-nums">{n(rt.baseRate)}</span>
                   <span className="text-xs text-muted-foreground">{meeting ? t("per booking") : t("a night")}</span>
                 </p>
@@ -159,16 +157,16 @@ export default async function PricingPage() {
                   <dl className="mt-3 divide-y divide-border/60 rounded-2xl border border-border/60 text-xs">
                     {([[msg("At the desk tonight"), desk, [desk.priceRule?.name, desk.promotion?.name].filter(Boolean).join(" + ")], [msg("On the website tonight"), web, web.promotion?.name ?? ""]] as const).map(([label, p, why]) => (
                       <div key={label} className="flex items-center justify-between gap-2 px-3 py-2">
-                        <dt className="min-w-0 text-muted-foreground">{t(label)}{why && <span className="mt-0.5 block truncate text-[10.5px] font-medium text-rose-700">{why}</span>}</dt>
+                        <dt className="min-w-0 text-muted-foreground">{t(label)}{why && <span className="mt-0.5 block truncate text-[11.5px] font-medium text-rose-700">{why}</span>}</dt>
                         <dd className="shrink-0 text-right">
                           <span className="font-semibold tabular-nums">{n(p.net)}</span>
-                          {off(p.net) > 0 && <span className="ml-1.5 rounded-full bg-rose-500/12 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">−{off(p.net)}%</span>}
+                          {off(p.net) > 0 && <span className="ml-1.5 rounded-full bg-rose-500/12 px-1.5 py-0.5 text-[11px] font-semibold text-rose-700">−{off(p.net)}%</span>}
                         </dd>
                       </div>
                     ))}
                   </dl>
                 )}
-                <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
                   {shown.map((r) => r.number).join(" · ")}{rt.rooms.length > shown.length && ` · ${t("+{n} more", { n: rt.rooms.length - shown.length })}`}
                 </p>
               </article>
@@ -200,7 +198,7 @@ export default async function PricingPage() {
                               <span className={cn("grid h-10 min-w-12 shrink-0 place-items-center rounded-xl px-2 text-sm font-bold tabular-nums", st === "ACTIVE" ? "bg-rose-500/15 text-rose-700" : "bg-muted text-muted-foreground")}>{promoLabel(p, t).replace(/ off$/i, "")}</span>
                               <div className="min-w-0 flex-1">
                                 <p className="truncate text-sm font-semibold">{p.name}</p>
-                                <p className="truncate text-[11px] text-muted-foreground">
+                                <p className="truncate text-[12px] text-muted-foreground">
                                   {appliesTo(p)} · {t(CHANNEL[p.channel])} · {p.startDate ? t.shortDate(fromDbDate(p.startDate)) : t("From now")} → {p.endDate ? t.shortDate(fromDbDate(p.endDate)) : t("until off")}{p.daysOfWeek.length ? ` · ${days(p.daysOfWeek)}` : ""}{st === "ENDED" ? ` · ${t("ended")}` : ""}
                                 </p>
                               </div>
@@ -228,7 +226,7 @@ export default async function PricingPage() {
                       <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", live ? "bg-violet-500/15 text-violet-700" : "bg-muted text-muted-foreground")}><CalendarClock className="size-4" /></span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">{r.name} <span className="font-normal text-muted-foreground">· {t("TZS {amount} a night", { amount: n(r.price) })}</span></p>
-                        <p className="truncate text-[11px] text-muted-foreground">
+                        <p className="truncate text-[12px] text-muted-foreground">
                           {appliesTo(r)}
                           {" · "}{t.shortDate(fromDbDate(r.startDate))} → {t.shortDate(fromDbDate(r.endDate))}{r.daysOfWeek.length ? ` · ${days(r.daysOfWeek)}` : ""}{ended ? ` · ${t("ended")}` : !r.isActive ? ` · ${t("off")}` : live ? ` · ${t("running")}` : ""}
                         </p>
@@ -281,7 +279,7 @@ export default async function PricingPage() {
                     <li key={h.id} className="relative">
                       <span aria-hidden className="absolute -left-[21px] top-1.5 size-2 rounded-full bg-[oklch(0.72_0.12_80)] ring-4 ring-card" />
                       <p className="font-medium leading-snug">{what}</p>
-                      <p className="text-[11px] text-muted-foreground">{h.actorLabel ?? t("System")} · {t.dateTime(h.createdAt)}</p>
+                      <p className="text-[12px] text-muted-foreground">{h.actorLabel ?? t("System")} · {t.dateTime(h.createdAt)}</p>
                     </li>
                   );
                 })}

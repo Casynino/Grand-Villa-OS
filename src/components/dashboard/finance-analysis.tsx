@@ -71,8 +71,8 @@ export interface OutlookProps {
   links: { receivables?: string; procurement?: string; accounts?: string; expenses?: string };
 }
 
-const AGE_COLOR = { current: "#94a3b8", week: "#f59e0b", month: "#f97316", older: "#e11d48" } as const;
-const DUE_COLOR = { overdue: "#e11d48", week: "#f59e0b", month: "#0ea5e9", later: "#94a3b8", none: "#cbd5e1" } as const;
+const AGE_COLOR = { current: "#94a3b8", week: "#c9a45c", month: "#7a4a76", older: "#b5303f" } as const;
+const DUE_COLOR = { overdue: "#b5303f", week: "#c9a45c", month: "#e2914a", later: "#94a3b8", none: "#cbd5e1" } as const;
 
 export function OutlookView({ t, money, aging, suppliers, pace, pending, booked, links }: OutlookProps) {
   const enough = pace != null && pace.days >= MIN_DAYS_FOR_PACE;
@@ -116,7 +116,7 @@ export function OutlookView({ t, money, aging, suppliers, pace, pending, booked,
                 <p className="mb-1 text-xs font-semibold text-muted-foreground">{t("Next to pay")}</p>
                 <DataTable label={t("Next to pay")} empty="" head={[t("Supplier"), t("Due"), t("Owed")]} right={[2]}
                   rows={suppliers.next.map((n) => [
-                    <span key="s" className="font-medium">{n.supplier}<span className="block text-[11px] font-normal text-muted-foreground">{n.number}{n.disputed ? ` · ${t("disputed")}` : ""}</span></span>,
+                    <span key="s" className="font-medium">{n.supplier}<span className="block text-[12px] font-normal text-muted-foreground">{n.number}{n.disputed ? ` · ${t("disputed")}` : ""}</span></span>,
                     <span key="d" className={cn("whitespace-nowrap", n.late ? "font-medium text-rose-700" : "text-muted-foreground")}>{shortDay(n.dueOn, t)}{n.late ? ` · ${t("late")}` : ""}</span>,
                     formatTZS(n.owed),
                   ])} />
@@ -138,7 +138,7 @@ export function OutlookView({ t, money, aging, suppliers, pace, pending, booked,
           ) : (
             <p className="text-sm text-muted-foreground">{pace ? t.plural(pace.days, "Only {n} closed day of records so far — a daily pace needs at least {min}.", "Only {n} closed days of records so far — a daily pace needs at least {min}.", { min: MIN_DAYS_FOR_PACE }) : t("No day has closed since the records began — a daily pace needs at least {min} days.", { min: MIN_DAYS_FOR_PACE })}</p>
           )}
-          <p className="mt-3 text-[11px] text-muted-foreground">{t("Only costs that were recorded count — a cost nobody recorded is not in this pace.")}</p>
+          <p className="mt-3 text-[12px] text-muted-foreground">{t("Only costs that were recorded count — a cost nobody recorded is not in this pace.")}</p>
         </Panel>
 
         {booked ? (
@@ -191,7 +191,7 @@ function MovementTable({ rows, label, costs, t }: { rows: Movement[]; label: str
           <span key="b" className="text-muted-foreground">{r.before > 0 ? formatTZS(r.before) : "—"}</span>,
           r.before === 0 && r.now > 0 ? <span key="c" className="text-muted-foreground">{t.ctx("money", "new")}</span>
             : diff === 0 ? <span key="c" className="text-muted-foreground">—</span>
-            : <span key="c" className={cn("whitespace-nowrap font-medium", worse ? "text-rose-700" : "text-emerald-700")}>{sign(diff)}{formatTZS(Math.abs(diff))}{r.before > 0 && <span className="ml-1 text-[11px] font-normal">({sign(diff)}{Math.round((Math.abs(diff) / r.before) * 100)}%)</span>}</span>,
+            : <span key="c" className={cn("whitespace-nowrap font-medium", worse ? "text-rose-700" : "text-emerald-700")}>{sign(diff)}{formatTZS(Math.abs(diff))}{r.before > 0 && <span className="ml-1 text-[12px] font-normal">({sign(diff)}{Math.round((Math.abs(diff) / r.before) * 100)}%)</span>}</span>,
           <span key="s" className="text-muted-foreground">{percent(r.now, total) ?? 0}%</span>,
         ];
       })} />
@@ -235,7 +235,7 @@ export function TrendsView({ t, kpis, months, occupancySeries, streams, categori
         <div className="grid content-start gap-4">
           {occupancySeries && occupancySeries.length > 1 && (
             <Panel level={3} title={t("Occupancy")} subtitle={t("Share of the guest rooms sold each night, over the period")}>
-              <AreaTrend data={occupancySeries} unit="percent" color="#8b5cf6" height={190} />
+              <AreaTrend data={occupancySeries} unit="percent" color="#1f5596" height={190} />
             </Panel>
           )}
           <Panel level={3} title={t("Which days earn most")} subtitle={weekdays ? t("The average earned on each day of the week — the last {n} weeks, closed days only", { n: weeks }) : t("The average earned on each day of the week")}>

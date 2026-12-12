@@ -62,12 +62,9 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
       {/* The top: one tidy card — the title, the counts (tap one to see just those), and the two parts of the page */}
       <header className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="relative flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[oklch(0.2_0.03_60)]">
-            <PackagePlus className="size-5" />
-          </span>
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold text-(--staff-gold)">{money ? t("Every department · purchasing") : t("Ask for what you need")}</p>
-            <h1 className="font-display text-[26px] font-semibold leading-tight">{t("Purchase requests")}</h1>
+            <h1 className="staff-title">{t("Purchase requests")}</h1>
           </div>
           <div role="group" aria-label={t("Requests at each step")} className="flex max-w-full items-stretch divide-x divide-border/70 overflow-x-auto rounded-2xl bg-background/40 ring-1 ring-border/60 [scrollbar-width:none]">
             {counters.map((c) => (
@@ -75,8 +72,8 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
                 <button type="button" onClick={() => { setFilter((f) => (f === c.key ? null : c.key)); showList(); }} aria-pressed={filter === c.key}
                   className={cn("h-full px-4 py-2 text-center transition sm:px-5", filter === c.key ? "bg-foreground/[0.06]" : "hover:bg-foreground/[0.03]")}>
                   <span className={cn("block text-[22px] font-semibold leading-none tabular-nums", c.value ? c.tone : "text-muted-foreground/70")}>{c.value}</span>
-                  <span className="mt-1 flex items-center justify-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", c.dot)} />{c.label}</span>
-                  {c.sub && <span className="mt-0.5 block whitespace-nowrap text-[10.5px] font-semibold tabular-nums text-muted-foreground">{c.sub}</span>}
+                  <span className="mt-1 flex items-center justify-center gap-1.5 whitespace-nowrap text-[12px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", c.dot)} />{c.label}</span>
+                  {c.sub && <span className="mt-0.5 block whitespace-nowrap text-[11.5px] font-semibold tabular-nums text-muted-foreground">{c.sub}</span>}
                 </button>
               </div>
             ))}
@@ -90,7 +87,7 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
                   className={cn("relative flex items-center gap-2 px-3 py-3 text-sm font-medium transition",
                     tab === v ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
                   <I className={cn("size-4", tab === v && "text-(--staff-gold)")} />{label}
-                  {v === "requests" && turn > 0 && <span className="rounded-full bg-amber-500/20 px-1.5 text-[11px] font-semibold tabular-nums text-amber-700">{turn}</span>}
+                  {v === "requests" && turn > 0 && <span className="rounded-full bg-amber-500/20 px-1.5 text-[12px] font-semibold tabular-nums text-amber-700">{turn}</span>}
                   {tab === v && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-[oklch(0.78_0.12_80)]" />}
                 </button>
               ))}
@@ -191,12 +188,12 @@ export function RequestRows({ list, me, onOpen }: { list: StockReqView[]; me: Vi
                 <span className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">
                   <span className="font-mono">{r.number}</span>
                   <span className="text-xs font-medium text-muted-foreground">{t(r.departmentName)}</span>
-                  {r.urgent && live && <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-rose-700"><Flame className="size-3" />{t("Urgent")}</span>}
-                  {live && yourTurn(r, me) && <span className="rounded-full bg-amber-500/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-700">{t("Your turn")}</span>}
+                  {r.urgent && live && <span className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-rose-700"><Flame className="size-3" />{t("Urgent")}</span>}
+                  {live && yourTurn(r, me) && <span className="rounded-full bg-amber-500/15 px-1.5 py-px text-[11.5px] font-semibold text-amber-700">{t("Your turn")}</span>}
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-muted-foreground">{summary}</span>
               </span>
-              <span className="hidden shrink-0 text-right text-[11px] leading-tight text-muted-foreground md:block">
+              <span className="hidden shrink-0 text-right text-[12px] leading-tight text-muted-foreground md:block">
                 {person(r.by)}<span className="block">{when(r.at, t)}</span>{r.byDoneBy ? <DoneByDeveloper text={r.byDoneBy} className="ml-0 mt-0.5" /> : null}
               </span>
               {amount != null && amount > 0 && <span className="hidden shrink-0 text-sm font-semibold tabular-nums sm:block">{formatTZS(amount)}</span>}
@@ -222,11 +219,11 @@ function Spending({ summary }: { summary: PurchasingSummaryView }) {
       {top.length > 0 && (
         <span className="flex flex-wrap gap-1.5">
           {top.map((d) => (
-            <span key={d.name} className="rounded-full bg-muted/60 px-2.5 py-1 text-[11.5px]">{t(d.name)} <span className="font-semibold tabular-nums">{formatTZS(d.amount)}</span></span>
+            <span key={d.name} className="rounded-md bg-muted/60 px-2.5 py-1 text-[12.5px]">{t(d.name)} <span className="font-semibold tabular-nums">{formatTZS(d.amount)}</span></span>
           ))}
         </span>
       )}
-      <span className="basis-full text-[11px] text-muted-foreground">{t("From the approved purchases' expenses — the same money the ledger shows, never added twice.")}</span>
+      <span className="basis-full text-[12px] text-muted-foreground">{t("From the approved purchases' expenses — the same money the ledger shows, never added twice.")}</span>
     </section>
   );
 }

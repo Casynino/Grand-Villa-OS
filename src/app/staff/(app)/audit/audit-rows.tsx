@@ -28,7 +28,7 @@ const COLUMNS = "md:grid-cols-[7.5rem_6.5rem_minmax(0,1.1fr)_minmax(0,1.6fr)_min
 
 export function ActorBadge({ type, t }: { type: ActorType; t: T }) {
   return (
-    <span data-actor-type={type} className={cn("inline-flex h-5 w-fit shrink-0 items-center gap-1 rounded-full px-2 text-xs font-semibold whitespace-nowrap", TYPE_STYLE[type])}>
+    <span data-actor-type={type} className={cn("inline-flex h-5 w-fit shrink-0 items-center gap-1 rounded-md px-2 text-xs font-semibold whitespace-nowrap", TYPE_STYLE[type])}>
       {t(TYPE_LABEL[type])}
     </span>
   );
@@ -107,7 +107,7 @@ function Entry({ row, t, timezone }: { row: AuditRow; t: T; timezone: string }) 
           </span>
           <span className="block min-w-0">
             <span className="block text-sm">{t(auditActionWords(row.action))}</span>
-            <span className="block truncate font-mono text-[11px] text-muted-foreground" title={row.action}>{row.action}</span>
+            <span className="block truncate font-mono text-[12px] text-muted-foreground" title={row.action}>{row.action}</span>
           </span>
           <span className="block min-w-0 truncate text-xs text-muted-foreground" title={record}>{record}</span>
           <span className="flex items-center justify-between gap-2 md:contents">

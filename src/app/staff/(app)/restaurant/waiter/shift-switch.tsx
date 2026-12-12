@@ -45,7 +45,7 @@ export function WaiterShiftSwitch({ me, shift, left }: {
     <>
       <button type="button" role="switch" aria-checked={on} disabled={pending} onClick={toggle}
         aria-label={on ? t("On shift since {time} — tap to end your shift", { time: shift.since }) : t("Start my shift")}
-        className={cn("group inline-flex h-8 shrink-0 items-center gap-2 rounded-full border bg-card pl-1 pr-3 text-xs font-medium transition-colors disabled:opacity-70 sm:h-9 sm:pl-1.5 sm:pr-3.5 sm:text-sm",
+        className={cn("group inline-flex h-8 shrink-0 items-center gap-2 rounded-md border bg-card pl-1 pr-3 text-xs font-medium transition-colors disabled:opacity-70 sm:h-9 sm:pl-1.5 sm:pr-3.5 sm:text-sm",
           on ? "border-emerald-500/40 hover:bg-emerald-500/[0.07]" : "border-[oklch(0.75_0.12_80)]/50 hover:bg-[oklch(0.75_0.12_80)]/10")}>
         {/* The switch itself */}
         <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", on ? "bg-emerald-500" : "bg-muted ring-1 ring-inset ring-border")}>

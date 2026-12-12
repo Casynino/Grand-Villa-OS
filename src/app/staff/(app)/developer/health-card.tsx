@@ -78,7 +78,7 @@ export function HealthCard({ t, h }: { t: T; h: HealthReport }) {
           <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">{verdict.line}</p>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs font-medium" aria-label={t("Summary")}>
             {([[h.counts.fix, t("{n} to fix now", { n: h.counts.fix }), "bg-rose-500"], [h.counts.look, t("{n} to look at", { n: h.counts.look }), "bg-amber-500"], [h.counts.info, t("{n} for information", { n: h.counts.info }), "bg-muted-foreground/50"]] as const).map(([n, text, dot]) => (
-              <li key={text} className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-3 py-1 text-foreground/80 ring-1 ring-inset ring-border">
+              <li key={text} className="inline-flex items-center gap-1.5 rounded-md bg-muted/60 px-3 py-1 text-foreground/80 ring-1 ring-inset ring-border">
                 <span className={cn("size-1.5 shrink-0 rounded-full", n > 0 ? dot : "bg-muted-foreground/40")} aria-hidden />{text}
               </li>
             ))}

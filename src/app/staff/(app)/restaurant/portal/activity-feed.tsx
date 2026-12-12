@@ -66,9 +66,9 @@ export async function ActivityFeed({ events }: { events: FeedEvent[] }) {
           <p className="text-xs text-muted-foreground">{t("Every step of every order today — who did it and when. You watch; the kitchen, bar and waiters work.")}</p>
         </div>
         <div className="flex gap-1.5 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1"><ChefHat className="size-3.5 text-amber-700" /><strong className="tabular-nums">{kitchen}</strong> {t("kitchen")}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1"><Wine className="size-3.5 text-violet-700" /><strong className="tabular-nums">{bar}</strong> {t("bar")}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1"><HandPlatter className="size-3.5 text-teal-700" /><strong className="tabular-nums">{service}</strong> {t("served")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1"><ChefHat className="size-3.5 text-amber-700" /><strong className="tabular-nums">{kitchen}</strong> {t("kitchen")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1"><Wine className="size-3.5 text-violet-700" /><strong className="tabular-nums">{bar}</strong> {t("bar")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1"><HandPlatter className="size-3.5 text-teal-700" /><strong className="tabular-nums">{service}</strong> {t("served")}</span>
         </div>
       </div>
       {events.length === 0 ? <p className="px-5 py-8 text-center text-sm text-muted-foreground">{t("Nothing yet today — steps appear here as the kitchen, bar and waiters work.")}</p> : (

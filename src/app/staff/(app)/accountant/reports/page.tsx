@@ -39,7 +39,7 @@ export default async function AccountantReportsPage({ searchParams }: PageProps<
       <FinanceTabs active="/staff/accountant/reports" />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{CASH_HANDOVER_ON ? t("Cash reports") : t("Refunds and corrections")}</h1>
+          <h1 className="staff-title">{CASH_HANDOVER_ON ? t("Cash reports") : t("Refunds and corrections")}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{periodLabel(p, t)}</p>
         </div>
         <PeriodPicker current={p.key} from={p.from} to={p.to} keep={keep} />
@@ -61,7 +61,7 @@ const Card = ({ title, note, children }: { title: string; note?: string; childre
   </section>
 );
 const Th = ({ children, right }: { children: React.ReactNode; right?: boolean }) => <th className={cn("px-3 py-2 font-medium first:pl-4 last:pr-4", right && "text-right")}>{children}</th>;
-const head = "border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground";
+const head = "border-b border-border/60 text-left text-[12px] text-muted-foreground";
 
 async function Staff({ from, to }: { from: string; to: string }) {
   const t = await getT();
@@ -76,7 +76,7 @@ async function Staff({ from, to }: { from: string; to: string }) {
             <tbody className="divide-y divide-border/50">
               {rows.map((r) => (
                 <tr key={r.userId}>
-                  <td className="px-3 py-2 pl-4"><span className="font-medium">{r.name}</span><span className="block text-[11px] text-muted-foreground">{t(r.role)} · {t.plural(r.handovers, "{n} handover", "{n} handovers")}</span></td>
+                  <td className="px-3 py-2 pl-4"><span className="font-medium">{r.name}</span><span className="block text-[12px] text-muted-foreground">{t(r.role)} · {t.plural(r.handovers, "{n} handover", "{n} handovers")}</span></td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatTZS(r.recorded)}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(r.declared)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{r.waiting ? formatTZS(r.waiting) : "—"}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(r.received)}</td>
                   <td className={cn("px-3 py-2 pr-4 text-right tabular-nums", r.difference && "text-amber-700")}>{r.difference ? `${r.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(r.difference))}` : "—"}</td>
@@ -87,7 +87,7 @@ async function Staff({ from, to }: { from: string; to: string }) {
           </table>
         </div>
       )}
-      <p className="border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">{t("Cash recorded is what the person took in the period; handed over and received are the handovers sent in the same period. A handover can cover cash from an earlier day, so the two need not match day by day.")}</p>
+      <p className="border-t border-border/60 px-4 py-2 text-[12px] text-muted-foreground">{t("Cash recorded is what the person took in the period; handed over and received are the handovers sent in the same period. A handover can cover cash from an earlier day, so the two need not match day by day.")}</p>
     </Card>
   );
 }
@@ -105,11 +105,11 @@ async function Handovers({ from, to, range }: { from: string; to: string; range:
             <tbody className="divide-y divide-border/50">
               {rows.map((h) => (
                 <tr key={h.id}>
-                  <td className="px-3 py-2 pl-4"><Link href={`/staff/accountant/handovers/${h.id}`} className="font-medium underline-offset-4 hover:underline">{h.number}</Link><span className="block text-[11px] text-muted-foreground">{t.dateTime(h.submittedAt)}</span></td>
-                  <td className="px-3 py-2">{h.submittedBy.fullName}<span className="block text-[11px] text-muted-foreground">{h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")}</span></td>
+                  <td className="px-3 py-2 pl-4"><Link href={`/staff/accountant/handovers/${h.id}`} className="font-medium underline-offset-4 hover:underline">{h.number}</Link><span className="block text-[12px] text-muted-foreground">{t.dateTime(h.submittedAt)}</span></td>
+                  <td className="px-3 py-2">{h.submittedBy.fullName}<span className="block text-[12px] text-muted-foreground">{h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")}</span></td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatTZS(h.expected)}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(h.declared)}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[11px] text-amber-700">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
-                  <td className="px-3 py-2 pr-4 text-right"><span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></td>
+                  <td className="px-3 py-2 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[12px] text-amber-700">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
+                  <td className="px-3 py-2 pr-4 text-right"><span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></td>
                 </tr>
               ))}
             </tbody>

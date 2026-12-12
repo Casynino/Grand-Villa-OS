@@ -55,12 +55,12 @@ function Bars({ rows, value, today, fmt, tone, label, empty, t }: { rows: Week["
             {/* Every bar area is the same height: the value floats above its own bar (always on the best day, on hover for the rest) */}
             <div className="relative flex w-full flex-1 items-end">
               <div className={cn("relative w-full rounded-t-[4px] transition-[filter] group-hover:brightness-110", v ? tone : "")} style={{ height: `${h}%` }}>
-                <span className={cn("pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums transition",
+                <span className={cn("pointer-events-none absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11.5px] font-semibold tabular-nums transition",
                   r === best && v > 0 ? "text-foreground" : "z-10 bg-foreground text-background opacity-0 group-hover:opacity-100")}>{fmt(v)}</span>
               </div>
             </div>
             <span className={cn("h-px w-full", "bg-border")} />
-            <span className={cn("text-[10.5px] font-medium", r.day === today ? "font-semibold text-(--staff-gold)" : "text-muted-foreground")}>{r.day === today ? t("Today") : wd(r.day, t)}</span>
+            <span className={cn("text-[11.5px] font-medium", r.day === today ? "font-semibold text-(--staff-gold)" : "text-muted-foreground")}>{r.day === today ? t("Today") : wd(r.day, t)}</span>
           </div>
         );
       })}
@@ -102,7 +102,7 @@ export async function MyWeek({ week }: { week: Week }) {
             <div className="min-w-0 leading-tight">
               <p className="text-xs font-semibold text-muted-foreground">{f.label}</p>
               <p className="mt-0.5 text-lg font-semibold tabular-nums [overflow-wrap:anywhere]">{f.value}</p>
-              <p className="truncate text-[11px] text-muted-foreground">{f.sub}</p>
+              <p className="truncate text-[12px] text-muted-foreground">{f.sub}</p>
             </div>
           </div>
         ))}
@@ -120,7 +120,7 @@ export async function MyWeek({ week }: { week: Week }) {
       {highlights.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-2">
           {highlights.map((h) => (
-            <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.75_0.12_80)]/12 px-3 py-1.5 text-xs font-medium text-[oklch(0.45_0.09_75)]"><Trophy className="size-3.5" />{h}</li>
+            <li key={h} className="inline-flex items-center gap-1.5 rounded-md bg-[oklch(0.75_0.12_80)]/12 px-3 py-1.5 text-xs font-medium text-[oklch(0.45_0.09_75)]"><Trophy className="size-3.5" />{h}</li>
           ))}
         </ul>
       )}

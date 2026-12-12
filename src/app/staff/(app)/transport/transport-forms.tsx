@@ -303,10 +303,10 @@ function TripCard({ trip, onClose, drivers, vehicles, accounts, staying, perms }
           <div className="flex items-start gap-3 pr-8">
             <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", tripTone(trip.type))}><TripIcon type={trip.type} className="size-5" /></span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-(--staff-gold)">{t(TRIP_TYPE_LABEL[trip.type as keyof typeof TRIP_TYPE_LABEL])} · <span className="font-mono tracking-wider">{trip.reference}</span></p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t(TRIP_TYPE_LABEL[trip.type as keyof typeof TRIP_TYPE_LABEL])} · <span className="font-mono ">{trip.reference}</span></p>
               <DialogTitle className="mt-1 truncate text-xl text-white">{trip.passengerName}</DialogTitle>
               <DialogDescription className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-white/55">
-                <span className={cn("rounded-full px-2.5 py-0.5 font-semibold", meta.className)}>{t(meta.label)}</span>
+                <span className={cn("rounded-md px-2.5 py-0.5 font-semibold", meta.className)}>{t(meta.label)}</span>
                 <TripSource trip={trip} />
               </DialogDescription>
             </div>
@@ -314,23 +314,23 @@ function TripCard({ trip, onClose, drivers, vehicles, accounts, staying, perms }
         </DialogHeader>
         <div className="relative mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
           <div className="min-w-0 leading-tight">
-            <p className="text-[10px] uppercase tracking-wider text-white/45">{t.ctx("trip", "From")}</p>
+            <p className="text-[11px] text-white/45">{t.ctx("trip", "From")}</p>
             <p className="mt-1 line-clamp-2 text-[15px] font-semibold">{trip.pickupLocation}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
-            <span className="whitespace-nowrap rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold tabular-nums ring-1 ring-white/15">{trip.time}</span>
+            <span className="whitespace-nowrap rounded-md bg-white/10 px-2.5 py-1 text-[13px] font-semibold tabular-nums ring-1 ring-white/15">{trip.time}</span>
             <span className="flex w-14 items-center gap-1 text-white/30"><span className="h-px flex-1 border-t border-dashed border-white/30" /><TripIcon type={trip.type} className="size-3.5" /></span>
           </div>
           <div className="min-w-0 text-right leading-tight">
-            <p className="text-[10px] uppercase tracking-wider text-white/45">{t.ctx("trip", "To")}</p>
+            <p className="text-[11px] text-white/45">{t.ctx("trip", "To")}</p>
             <p className="mt-1 line-clamp-2 text-[15px] font-semibold">{trip.destination}</p>
           </div>
         </div>
-        <div className="relative mt-4 flex flex-wrap gap-1.5 text-[11.5px] text-white/80">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><Clock className="size-3 text-(--staff-gold)" />{trip.date}</span>
-          {trip.flightNumber && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><PlaneLanding className="size-3 text-(--staff-gold)" />{t.rich("Flight <m>{number}</m>", { m: (c) => <span className="font-mono">{c}</span> }, { number: trip.flightNumber })}</span>}
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><Users className="size-3 text-(--staff-gold)" />{t.plural(trip.passengers, "{n} guest", "{n} guests")}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><Luggage className="size-3 text-(--staff-gold)" />{t.plural(trip.bags, "{n} bag", "{n} bags")}</span>
+        <div className="relative mt-4 flex flex-wrap gap-1.5 text-[12.5px] text-white/80">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><Clock className="size-3 text-(--staff-gold)" />{trip.date}</span>
+          {trip.flightNumber && <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><PlaneLanding className="size-3 text-(--staff-gold)" />{t.rich("Flight <m>{number}</m>", { m: (c) => <span className="font-mono">{c}</span> }, { number: trip.flightNumber })}</span>}
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><Users className="size-3 text-(--staff-gold)" />{t.plural(trip.passengers, "{n} guest", "{n} guests")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10"><Luggage className="size-3 text-(--staff-gold)" />{t.plural(trip.bags, "{n} bag", "{n} bags")}</span>
         </div>
       </div>
       {/* Tear line */}
@@ -349,7 +349,7 @@ function TripCard({ trip, onClose, drivers, vehicles, accounts, staying, perms }
             <div className="min-w-0 flex-1 leading-tight">
               <p className="text-xs font-semibold text-muted-foreground">{t("Guest")}</p>
               <p className="truncate text-[15px] font-semibold">{trip.passengerName}</p>
-              <p className="mt-0.5 truncate text-[11.5px] text-muted-foreground">
+              <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">
                 {trip.reservation ? <a href={`/staff/reservations/${trip.reservation.id}`} className="inline-flex items-center gap-1 font-medium text-foreground hover:underline"><BedDouble className="size-3" />{trip.roomNumber ? `${t("Room {number}", { number: trip.roomNumber })} · ` : ""}{trip.reservation.reference}</a>
                   : trip.reservationRef ? t.rich("Booking given: <m>{reference}</m> (not matched)", { m: (c) => <span className="font-mono">{c}</span> }, { reference: trip.reservationRef })
                     : t("Outside guest — no booking")}
@@ -377,7 +377,7 @@ function TripCard({ trip, onClose, drivers, vehicles, accounts, staying, perms }
               {hasDriver ? (
                 <>
                   <p className="truncate text-[15px] font-semibold">{trip.driverName}</p>
-                  <p className="mt-0.5 truncate text-[11.5px] text-muted-foreground">
+                  <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">
                     {[trip.driverPhone, [trip.vehicleName, trip.vehiclePlate].filter(Boolean).join(" ")].filter(Boolean).join(" · ") || t("No phone or vehicle yet")}
                   </p>
                 </>
@@ -400,9 +400,9 @@ function TripCard({ trip, onClose, drivers, vehicles, accounts, staying, perms }
             <p className="mt-1.5 text-right text-xs text-muted-foreground">{t("Standard {price}", { price: formatTZS(trip.standardPrice) })} · {trip.price < trip.standardPrice ? "−" : "+"}{formatTZS(Math.abs(trip.standardPrice - trip.price))}{trip.priceReason ? ` · ${trip.priceReason}` : ""}{trip.priceAdjustedBy ? ` · ${t("by {name}", { name: trip.priceAdjustedBy })}` : ""}</p>
           )}
           <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-dashed border-border pt-2.5 text-xs">
-            {trip.money === "ROOM" ? <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/12 px-2.5 py-1 font-semibold text-sky-700"><BedDouble className="size-3.5" />{t("On the room bill")}{trip.roomNumber ? ` · ${t("Room {number}", { number: trip.roomNumber })}` : ""}</span>
-              : trip.money === "PAID" ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-1 font-semibold text-emerald-700"><CheckCircle2 className="size-3.5" />{t("Paid")}{trip.paidInto ? ` · ${t(trip.paidInto)}` : ""}</span>
-                : trip.money === "TO_BILL" ? <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/12 px-2.5 py-1 font-semibold text-amber-700"><Wallet className="size-3.5" />{t("To bill — add to the room or receive payment")}</span>
+            {trip.money === "ROOM" ? <span className="inline-flex items-center gap-1.5 rounded-md bg-sky-500/12 px-2.5 py-1 font-semibold text-sky-700"><BedDouble className="size-3.5" />{t("On the room bill")}{trip.roomNumber ? ` · ${t("Room {number}", { number: trip.roomNumber })}` : ""}</span>
+              : trip.money === "PAID" ? <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/12 px-2.5 py-1 font-semibold text-emerald-700"><CheckCircle2 className="size-3.5" />{t("Paid")}{trip.paidInto ? ` · ${t(trip.paidInto)}` : ""}</span>
+                : trip.money === "TO_BILL" ? <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/12 px-2.5 py-1 font-semibold text-amber-700"><Wallet className="size-3.5" />{t("To bill — add to the room or receive payment")}</span>
                   : <span className="text-muted-foreground">{t("Billed after the trip is completed")}</span>}
             {perms.manage && !billed && !["CANCELLED", "NO_SHOW"].includes(trip.status) && (
               <button type="button" onClick={() => setPanel(panel === "price" ? null : "price")} className="shrink-0 font-semibold text-(--staff-gold) underline-offset-2 hover:underline"><Tag className="mr-1 inline size-3" />{t("Adjust")}</button>

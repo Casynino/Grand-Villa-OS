@@ -151,8 +151,8 @@ export function SendToPhone({ target, amount, phone = "", editableAmount = false
               {s === "PENDING" ? waiting.note ?? t("Payment request for {amount} sent to {phone}. They confirm it with their PIN — this updates automatically.", { amount: fmt(waiting.amount), phone: waiting.phone }) : waiting.note ?? `${fmt(waiting.amount)} · ${waiting.phone}`}
             </span>
           </span>
-          {s === "PENDING" && <button type="button" onClick={cancel} disabled={pending} className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("Cancel request")}</button>}
-          {s !== "PENDING" && <button type="button" onClick={() => { setWaiting(null); setOpen(false); setAsk(String(Math.max(0, Math.round(amount)))); }} className="shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold ring-1 ring-border hover:bg-muted">{s === "COMPLETED" ? t("New request") : t("Send again")}</button>}
+          {s === "PENDING" && <button type="button" onClick={cancel} disabled={pending} className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-semibold text-muted-foreground ring-1 ring-border hover:bg-muted hover:text-foreground">{t("Cancel request")}</button>}
+          {s !== "PENDING" && <button type="button" onClick={() => { setWaiting(null); setOpen(false); setAsk(String(Math.max(0, Math.round(amount)))); }} className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-semibold ring-1 ring-border hover:bg-muted">{s === "COMPLETED" ? t("New request") : t("Send again")}</button>}
         </div>
       </div>
     );
@@ -250,7 +250,7 @@ export function PayWays({ accounts, account, onAccount, byHand: handProp, onByHa
       {offered && <div className={onPhone ? undefined : "hidden"}>{phone}</div>}
       {!onPhone && (
         <>
-          {detail && <p className="truncate text-[11px] text-muted-foreground">{detail}</p>}
+          {detail && <p className="truncate text-[12px] text-muted-foreground">{detail}</p>}
           {typeof children === "function" ? children(accountId) : children}
         </>
       )}

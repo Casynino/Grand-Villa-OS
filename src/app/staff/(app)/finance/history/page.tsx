@@ -76,7 +76,7 @@ export default async function EditHistoryPage({ searchParams }: PageProps<"/staf
                   </p>
                   <p className="text-xs text-muted-foreground">{t.dateTime(i.at)}</p>
                 </div>
-                <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", TONE[i.group])}>{t(HISTORY_GROUPS[i.group])}</span>
+                <span className={cn("rounded-md px-2.5 py-0.5 text-[12px] font-semibold", TONE[i.group])}>{t(HISTORY_GROUPS[i.group])}</span>
               </div>
               {i.changes.length > 0 && (
                 <dl className="mt-3 grid gap-1.5 rounded-xl bg-muted/40 p-3 text-xs sm:grid-cols-2">

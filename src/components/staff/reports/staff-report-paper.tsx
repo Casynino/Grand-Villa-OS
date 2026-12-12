@@ -44,7 +44,7 @@ function iconFor(label: string): LucideIcon {
   if (/order|served/.test(l)) return UtensilsCrossed;
   return Receipt;
 }
-const TONES = ["bg-[#edebe7] text-[#8c591a]", "bg-[#e6f4ee] text-[#047857]", "bg-[#e8f1fb] text-[#0369a1]", "bg-[#f1ebfb] text-[#6d28d9]", "bg-[#f0eeea] text-[#b45309]", "bg-[#fbe9ee] text-[#be123c]"];
+const TONES = ["bg-[#edebe7] text-[#8c591a]", "bg-[#e6f4ee] text-[#1c5f40]", "bg-[#e8f1fb] text-[#194780]", "bg-[#f1ebfb] text-[#5c3559]", "bg-[#f0eeea] text-[#8a5212]", "bg-[#fbe9ee] text-[#8f222f]"];
 
 /** The paper itself: letterhead, the report, the sign-off. */
 export async function Paper({ hotel, eyebrow, title, period, number, preparedAt, signoff, children }: {
@@ -61,18 +61,18 @@ export async function Paper({ hotel, eyebrow, title, period, number, preparedAt,
             <div className="min-w-0 leading-tight">
               <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{hotel.name}</p>
               {hotel.tagline && <p className="mt-0.5 text-xs text-[#f3c278]/80">{hotel.tagline}</p>}
-              <p className="mt-1.5 max-w-sm text-[11px] leading-relaxed text-white/55">{hotel.address}<br />{hotel.contact}</p>
+              <p className="mt-1.5 max-w-sm text-[12px] leading-relaxed text-white/55">{hotel.address}<br />{hotel.contact}</p>
             </div>
           </div>
           <div className="text-left sm:text-right">
             <p className="text-xs font-semibold text-[#f3c278]">{eyebrow}</p>
             <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{title}</h2>
             <p className="mt-1 text-sm text-white/80">{period}</p>
-            <p className="mt-1 font-mono text-[10px] text-white/45">{number} · {t("prepared {at}", { at: preparedAt })}</p>
+            <p className="mt-1 font-mono text-[11px] text-white/45">{number} · {t("prepared {at}", { at: preparedAt })}</p>
           </div>
         </div>
       </header>
-      <div className="h-1 bg-linear-to-r from-[#8c591a] via-[#f3c278] to-[#8c591a]" />
+      <div className="h-1 bg-[#e59a3a]" />
       <div className="space-y-7 px-5 py-7 sm:px-9">{children}</div>
       <footer className="border-t border-[#e2e0da] bg-[#f0eeeb] px-5 py-6 sm:px-9" data-break>
         <div className="grid gap-6 sm:grid-cols-3">
@@ -84,7 +84,7 @@ export async function Paper({ hotel, eyebrow, title, period, number, preparedAt,
             </div>
           ))}
         </div>
-        <p className="mt-5 text-center text-[10px] text-[#6d7689]">{hotel.name} · {title} · {period} · {number} · {t("an activity record from the hotel system — facts, not a score")}</p>
+        <p className="mt-5 text-center text-[11px] text-[#6d7689]">{hotel.name} · {title} · {period} · {number} · {t("an activity record from the hotel system — facts, not a score")}</p>
       </footer>
     </article>
   );
@@ -94,7 +94,7 @@ function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-[#e2e0da] pb-2">
       <h3 className="font-display text-xl font-semibold tracking-tight">{title}</h3>
-      {sub && <p className="text-right text-[11px] text-[#6d7689]">{sub}</p>}
+      {sub && <p className="text-right text-[12px] text-[#6d7689]">{sub}</p>}
     </div>
   );
 }
@@ -103,12 +103,12 @@ function SectionTitle({ title, sub }: { title: string; sub?: string }) {
 function Who({ name, role, dept, lines, chips }: { name: string; role: string; dept: string; lines: [string, string][]; chips?: string[] }) {
   return (
     <section className="flex flex-wrap items-center gap-5 rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
-      <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[#f3c278] to-[#af742c] text-xl font-bold text-[#141c2f]">{initials(name)}</span>
+      <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#f3c278] text-xl font-bold text-[#141c2f]">{initials(name)}</span>
       <div className="min-w-[12rem] flex-1">
         <p className="text-xs font-semibold text-[#8c591a]">{dept}</p>
         <p className="font-display text-2xl font-semibold leading-tight">{name}</p>
         <p className="text-sm text-[#565d6c]">{role}</p>
-        {chips && chips.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{chips.map((c) => <span key={c} className="rounded-full bg-[#f0eeea] px-2.5 py-0.5 text-[11px] font-semibold text-[#b45309]">{c}</span>)}</p>}
+        {chips && chips.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{chips.map((c) => <span key={c} className="rounded-md bg-[#f0eeea] px-2.5 py-0.5 text-[12px] font-semibold text-[#8a5212]">{c}</span>)}</p>}
       </div>
       <dl className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
         {lines.map(([k, v]) => (
@@ -131,15 +131,15 @@ function Kpis({ facts, compare, t, tr }: { facts: (ShiftFact & { prev?: number }
           <div key={f.label} className="min-w-0 grow basis-[calc(50%_-_0.75rem)] rounded-2xl bg-white p-4 ring-1 ring-[#e2e0da] sm:basis-[calc(33.34%_-_0.75rem)] lg:basis-[calc(100%/var(--cols)_-_0.75rem)]">
             <div className="flex items-center justify-between">
               <span className={cn("grid size-9 place-items-center rounded-xl", TONES[i % TONES.length])}><Icon className="size-[18px]" /></span>
-              {delta !== null && <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums", delta > 0 ? "bg-[#e6f4ee] text-[#047857]" : "bg-[#eeedeb] text-[#565d6c]")}>{delta > 0 ? "+" : "−"}{f.money ? tzs(Math.abs(delta)) : num(Math.abs(Math.round(delta * 10) / 10))}</span>}
+              {delta !== null && <span className={cn("rounded-md px-2 py-0.5 text-[11.5px] font-semibold tabular-nums", delta > 0 ? "bg-[#e6f4ee] text-[#1c5f40]" : "bg-[#eeedeb] text-[#565d6c]")}>{delta > 0 ? "+" : "−"}{f.money ? tzs(Math.abs(delta)) : num(Math.abs(Math.round(delta * 10) / 10))}</span>}
             </div>
             <p className="mt-3 text-[26px] font-semibold leading-none tracking-tight tabular-nums [overflow-wrap:anywhere]">{f.money ? tzs(f.value) : num(f.value)}</p>
-            <p className="mt-1.5 text-[12px] leading-snug text-[#565d6c]">{tr(f.label)}</p>
-            {f.sub && <p className="text-[11px] text-[#6d7689]">{tr(f.sub)}</p>}
+            <p className="mt-1.5 text-[13px] leading-snug text-[#565d6c]">{tr(f.label)}</p>
+            {f.sub && <p className="text-[12px] text-[#6d7689]">{tr(f.sub)}</p>}
           </div>
         );
       })}
-      {compare && <p className="basis-full text-[11px] text-[#6d7689]">{compare}</p>}
+      {compare && <p className="basis-full text-[12px] text-[#6d7689]">{compare}</p>}
     </section>
   );
 }
@@ -157,11 +157,11 @@ function Bars({ title, sub, items, fmt = num, tone = "bg-[#cd933c]", t }: { titl
             <div key={`${x.label}-${i}`} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
               <div className="relative flex w-full flex-1 items-end">
                 <div className={cn("relative w-full rounded-t-[4px]", x.value ? tone : "")} style={{ height: `${x.value ? Math.max(4, Math.round((x.value / max) * 100)) : 0}%` }}>
-                  {x === best && x.value > 0 && <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-[10.5px] font-semibold tabular-nums">{fmt(x.value)}</span>}
+                  {x === best && x.value > 0 && <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-[11.5px] font-semibold tabular-nums">{fmt(x.value)}</span>}
                 </div>
               </div>
               <span className="h-px w-full bg-[#e2e0da]" />
-              <span className={cn("w-full truncate text-center text-[9.5px] tabular-nums", x.mark ? "font-semibold text-[#8c591a]" : "text-[#6d7689]")}>{x.label}</span>
+              <span className={cn("w-full truncate text-center text-[10.5px] tabular-nums", x.mark ? "font-semibold text-[#8c591a]" : "text-[#6d7689]")}>{x.label}</span>
             </div>
           ))}
         </div>
@@ -177,7 +177,7 @@ function HBars({ items, fmt }: { items: { label: string; value: number; sub?: st
     <ul className="space-y-2.5">
       {items.map((x, i) => (
         <li key={`${x.label}-${i}`}>
-          <p className="flex justify-between gap-3 text-sm"><span className="truncate">{x.label}{x.sub && <span className="ml-1 text-[11px] text-[#6d7689]">{x.sub}</span>}</span><span className="font-semibold tabular-nums">{fmt(x.value)}</span></p>
+          <p className="flex justify-between gap-3 text-sm"><span className="truncate">{x.label}{x.sub && <span className="ml-1 text-[12px] text-[#6d7689]">{x.sub}</span>}</span><span className="font-semibold tabular-nums">{fmt(x.value)}</span></p>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#eeedeb]"><div className="h-full rounded-full bg-[#cd933c]" style={{ width: `${Math.round((x.value / max) * 100)}%` }} /></div>
         </li>
       ))}
@@ -194,11 +194,11 @@ function Groups({ groups, t, tr }: { groups: ShiftReportData["groups"]; t: T; tr
         {groups.map((g) => (
           <div key={g.title} className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
             <p className="text-sm font-semibold">{tr(g.title)}</p>
-            {g.subtitle && <p className="text-[11px] text-[#6d7689]">{tr(g.subtitle)}</p>}
+            {g.subtitle && <p className="text-[12px] text-[#6d7689]">{tr(g.subtitle)}</p>}
             <ul className="mt-3 divide-y divide-[#eeedeb]">
               {g.facts.map((f) => (
                 <li key={f.label} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
-                  <span className="min-w-0">{tr(f.label)}{f.sub && <span className="block truncate text-[11px] text-[#6d7689]">{tr(f.sub)}</span>}</span>
+                  <span className="min-w-0">{tr(f.label)}{f.sub && <span className="block truncate text-[12px] text-[#6d7689]">{tr(f.sub)}</span>}</span>
                   <span className="shrink-0 font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</span>
                 </li>
               ))}
@@ -222,7 +222,7 @@ function Money({ money, t, tr }: { money: ShiftReportData["money"]; t: T; tr: Tr
           <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums">{main.money ? tzs(main.value) : num(main.value)}</p>
           <ul className="mt-4 space-y-1.5 text-sm">
             {money.facts.filter((f) => f !== main).map((f) => (
-              <li key={f.label} className="flex justify-between gap-3 border-t border-white/10 pt-1.5"><span className="text-white/70">{tr(f.label)}{f.sub && <span className="block text-[11px] text-white/45">{tr(f.sub)}</span>}</span><span className="font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</span></li>
+              <li key={f.label} className="flex justify-between gap-3 border-t border-white/10 pt-1.5"><span className="text-white/70">{tr(f.label)}{f.sub && <span className="block text-[12px] text-white/45">{tr(f.sub)}</span>}</span><span className="font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</span></li>
             ))}
           </ul>
         </div>
@@ -244,7 +244,7 @@ function Records({ tables, clock, day, t, tr }: { tables: ShiftRecordTable[]; cl
         <div key={tb.title} className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#e2e0da]" data-break>
           <div className="flex items-baseline justify-between gap-2 px-5 pt-4">
             <p className="text-sm font-semibold">{tr(tb.title)}</p>
-            <p className="text-[11px] text-[#6d7689]">{t.plural(tb.rows.length + (tb.more ?? 0), "{n} line", "{n} lines")}{tb.subtitle ? ` · ${tr(tb.subtitle)}` : ""}</p>
+            <p className="text-[12px] text-[#6d7689]">{t.plural(tb.rows.length + (tb.more ?? 0), "{n} line", "{n} lines")}{tb.subtitle ? ` · ${tr(tb.subtitle)}` : ""}</p>
           </div>
           <div className="report-scroll mt-2 overflow-x-auto">
             <table className="w-full min-w-[560px] text-sm">
@@ -266,7 +266,7 @@ function Records({ tables, clock, day, t, tr }: { tables: ShiftRecordTable[]; cl
               </tbody>
             </table>
           </div>
-          {!!tb.more && <p className="px-5 py-2 text-[11px] text-[#6d7689]">{tb.moreNote ? t("…and {n} more ({note}).", { n: num(tb.more), note: tr(tb.moreNote) }) : t("…and {n} more.", { n: num(tb.more) })}</p>}
+          {!!tb.more && <p className="px-5 py-2 text-[12px] text-[#6d7689]">{tb.moreNote ? t("…and {n} more ({note}).", { n: num(tb.more), note: tr(tb.moreNote) }) : t("…and {n} more.", { n: num(tb.more) })}</p>}
         </div>
       ))}
     </section>
@@ -274,8 +274,8 @@ function Records({ tables, clock, day, t, tr }: { tables: ShiftRecordTable[]; cl
 }
 
 const AREA_TONE: Record<string, string> = {
-  Shift: "bg-[#171c29] text-white", "Front desk": "bg-[#e6f4ee] text-[#047857]", Bookings: "bg-[#e8f1fb] text-[#0369a1]", Money: "bg-[#edebe7] text-[#8c591a]",
-  Restaurant: "bg-[#f0eeea] text-[#b45309]", Orders: "bg-[#f0eeea] text-[#b45309]", Requests: "bg-[#f1ebfb] text-[#6d28d9]", Transport: "bg-[#fbe9ee] text-[#be123c]",
+  Shift: "bg-[#171c29] text-white", "Front desk": "bg-[#e6f4ee] text-[#1c5f40]", Bookings: "bg-[#e8f1fb] text-[#194780]", Money: "bg-[#edebe7] text-[#8c591a]",
+  Restaurant: "bg-[#f0eeea] text-[#8a5212]", Orders: "bg-[#f0eeea] text-[#8a5212]", Requests: "bg-[#f1ebfb] text-[#5c3559]", Transport: "bg-[#fbe9ee] text-[#8f222f]",
 };
 function Timeline({ items, clock, more, t, tr }: { items: ShiftReportData["timeline"]; clock: (iso: string) => string; more?: number; t: T; tr: Tr }) {
   if (!items.length) return null;
@@ -289,10 +289,10 @@ function Timeline({ items, clock, more, t, tr }: { items: ShiftReportData["timel
             <span className="w-14 shrink-0 pt-0.5 text-right text-xs font-semibold tabular-nums text-[#565d6c]">{clock(x.at)}</span>
             <span className={cn("relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full ring-4 ring-white", x.area === "Shift" ? "bg-[#171c29]" : "bg-[#cd933c]")} />
             <span className="min-w-0 flex-1 text-sm leading-snug">{tr(x.text)}</span>
-            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", AREA_TONE[x.area] ?? "bg-[#eeedeb] text-[#565d6c]")}>{tr(x.area)}</span>
+            <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold", AREA_TONE[x.area] ?? "bg-[#eeedeb] text-[#565d6c]")}>{tr(x.area)}</span>
           </li>
         ))}
-        {!!more && <li className="pl-[6.5rem] pt-2 text-[11px] text-[#6d7689]">{t("…and {n} more (a very long shift — the first part is shown).", { n: num(more) })}</li>}
+        {!!more && <li className="pl-[6.5rem] pt-2 text-[12px] text-[#6d7689]">{t("…and {n} more (a very long shift — the first part is shown).", { n: num(more) })}</li>}
       </ol>
     </section>
   );
@@ -320,8 +320,8 @@ export async function ShiftReportPaper({ d, hotel, number, preparedAt, preparedB
       <Kpis facts={d.headline ?? []} t={t} tr={tr} />
       {(d.handover?.length ?? 0) > 0 && (
         <section className="rounded-3xl bg-[#f5f4f0] p-5 ring-1 ring-[#ebd6b6]" data-break>
-          <p className="flex items-center gap-2 text-xs font-semibold text-[#b45309]"><ShieldAlert className="size-4" />{t("At the end of the shift")}</p>
-          <ul className="mt-2 space-y-1.5 text-sm">{d.handover.map((h) => <li key={h} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#b45309]" />{tr(h)}</li>)}</ul>
+          <p className="flex items-center gap-2 text-xs font-semibold text-[#8a5212]"><ShieldAlert className="size-4" />{t("At the end of the shift")}</p>
+          <ul className="mt-2 space-y-1.5 text-sm">{d.handover.map((h) => <li key={h} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#8a5212]" />{tr(h)}</li>)}</ul>
         </section>
       )}
       {(d.hours?.length ?? 0) > 1 && <Bars title={t("How busy each hour was")} sub={t("actions in the system")} items={d.hours!.map((h) => ({ label: clock(h.at), value: h.count }))} t={t} />}
@@ -351,9 +351,9 @@ export async function PersonPeriodPaper({ d, hotel, number, preparedAt, timezone
         compare={d.kind === "WEEK" ? t("Small figures next to each number: the change against the week before.") : t("Small figures next to each number: the change against the month before.")} />
       <div className="grid gap-3 lg:grid-cols-2">
         <Bars title={t("Hours on shift")} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: Math.round(x.minutes / 6) / 10 }))} fmt={(n) => `${n}h`} t={t} />
-        <Bars title={tr(d.series.a)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.a }))} tone="bg-[#10b981]" t={t} />
-        <Bars title={tr(d.series.b)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.b }))} tone="bg-[#38bdf8]" t={t} />
-        <Bars title={t("Money they recorded")} sub={t("TZS per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.money }))} fmt={(n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : num(n))} tone="bg-[#a78bfa]" t={t} />
+        <Bars title={tr(d.series.a)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.a }))} tone="bg-[#2f8a5f]" t={t} />
+        <Bars title={tr(d.series.b)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.b }))} tone="bg-[#5b88c0]" t={t} />
+        <Bars title={t("Money they recorded")} sub={t("TZS per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.money }))} fmt={(n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : num(n))} tone="bg-[#a47fa0]" t={t} />
       </div>
       <Groups groups={d.groups} t={t} tr={tr} />
       <Money money={d.money} t={t} tr={tr} />
@@ -374,8 +374,8 @@ export async function PersonPeriodPaper({ d, hotel, number, preparedAt, timezone
                         <td className="whitespace-nowrap px-5 py-2 font-medium">{day(s.startedAt)}</td>
                         <td className="whitespace-nowrap px-3 py-2 tabular-nums text-[#565d6c]">{clock(s.startedAt)} → {s.endedAt ? clock(s.endedAt) : t("open")}</td>
                         <td className="px-3 py-2 text-right font-semibold tabular-nums">{dur(s.minutes)}</td>
-                        <td className="px-3 py-2 text-[12px] text-[#565d6c]">{s.headline.length ? s.headline.map((f) => (f.money ? tzs(f.value) : t.locale === "en" ? `${num(f.value)} ${f.label.toLowerCase()}` : factLine(f, t))).join(" · ") : "—"}</td>
-                        <td className="px-5 py-2 text-right">{href && <Link href={href} className="inline-flex items-center gap-1 rounded-lg bg-[#edebe7] px-2 py-1 text-[11px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</Link>}</td>
+                        <td className="px-3 py-2 text-[13px] text-[#565d6c]">{s.headline.length ? s.headline.map((f) => (f.money ? tzs(f.value) : t.locale === "en" ? `${num(f.value)} ${f.label.toLowerCase()}` : factLine(f, t))).join(" · ") : "—"}</td>
+                        <td className="px-5 py-2 text-right">{href && <Link href={href} className="inline-flex items-center gap-1 rounded-lg bg-[#edebe7] px-2 py-1 text-[12px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</Link>}</td>
                       </tr>
                     );
                   })}
@@ -426,8 +426,8 @@ function BusinessSection({ b, kind, live = false, t }: { b: BusinessPeriod; kind
           <div key={f.label} className={cn("rounded-2xl p-4", i === 0 ? "bg-[#141c2f] text-white" : "bg-white ring-1 ring-[#e2e0da]")}>
             <span className={cn("grid size-9 place-items-center rounded-xl", i === 0 ? "bg-[#cd933c]/20 text-[#f3c278]" : TONES[i % TONES.length])}><f.icon className="size-[18px]" /></span>
             <p className="mt-3 text-[22px] font-semibold leading-none tracking-tight tabular-nums [overflow-wrap:anywhere] sm:text-[26px]">{f.value}</p>
-            <p className={cn("mt-1.5 text-[12px]", i === 0 ? "text-white/70" : "text-[#565d6c]")}>{f.label}</p>
-            {f.note && <p className={cn("text-[11px] tabular-nums", i === 0 ? "text-[#f3c278]/80" : "text-[#6d7689]")}>{f.note}</p>}
+            <p className={cn("mt-1.5 text-[13px]", i === 0 ? "text-white/70" : "text-[#565d6c]")}>{f.label}</p>
+            {f.note && <p className={cn("text-[12px] tabular-nums", i === 0 ? "text-[#f3c278]/80" : "text-[#6d7689]")}>{f.note}</p>}
           </div>
         ))}
       </div>
@@ -436,31 +436,31 @@ function BusinessSection({ b, kind, live = false, t }: { b: BusinessPeriod; kind
         <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
           <p className="mb-3 text-sm font-semibold">{t("Income by department")}</p>
           {depts.length ? <HBars items={depts} fmt={tzs} /> : <p className="rounded-2xl bg-[#f0eeeb] px-4 py-8 text-center text-xs text-[#6d7689]">{t("No income recorded.")}</p>}
-          {(b.revenue.discounts > 0 || b.revenue.refunds > 0) && <p className="mt-3 text-[11px] text-[#6d7689]">{b.revenue.discounts > 0 && t("Room discounts given {amount}", { amount: tzs(b.revenue.discounts) })}{b.revenue.discounts > 0 && b.revenue.refunds > 0 && " · "}{b.revenue.refunds > 0 && t("refunds {amount}", { amount: tzs(b.revenue.refunds) })}</p>}
+          {(b.revenue.discounts > 0 || b.revenue.refunds > 0) && <p className="mt-3 text-[12px] text-[#6d7689]">{b.revenue.discounts > 0 && t("Room discounts given {amount}", { amount: tzs(b.revenue.discounts) })}{b.revenue.discounts > 0 && b.revenue.refunds > 0 && " · "}{b.revenue.refunds > 0 && t("refunds {amount}", { amount: tzs(b.revenue.refunds) })}</p>}
         </div>
-        <Bars title={t("Occupancy")} sub={t("% of rooms, per night")} items={b.days.map((x) => ({ label: label(x.date), value: x.occupancy }))} fmt={(n) => `${n}%`} tone="bg-[#38bdf8]" t={t} />
-        <Bars title={t("Money received")} sub={t("TZS per day")} items={b.days.map((x) => ({ label: label(x.date), value: x.received }))} fmt={k} tone="bg-[#10b981]" t={t} />
+        <Bars title={t("Occupancy")} sub={t("% of rooms, per night")} items={b.days.map((x) => ({ label: label(x.date), value: x.occupancy }))} fmt={(n) => `${n}%`} tone="bg-[#5b88c0]" t={t} />
+        <Bars title={t("Money received")} sub={t("TZS per day")} items={b.days.map((x) => ({ label: label(x.date), value: x.received }))} fmt={k} tone="bg-[#2f8a5f]" t={t} />
       </div>
       <div className="grid gap-3 lg:grid-cols-3">
         <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
           <p className="text-sm font-semibold">{t("Rooms & guests")}</p>
-          <p className="mt-1 text-[11px] text-[#6d7689]">{t("{n} room nights of {total}", { n: num(b.rooms.roomNights), total: num(b.rooms.sellable) })}{b.rooms.adr ? ` · ${t("average rate {amount}", { amount: tzs(b.rooms.adr) })}` : ""}</p>
+          <p className="mt-1 text-[12px] text-[#6d7689]">{t("{n} room nights of {total}", { n: num(b.rooms.roomNights), total: num(b.rooms.sellable) })}{b.rooms.adr ? ` · ${t("average rate {amount}", { amount: tzs(b.rooms.adr) })}` : ""}</p>
           <ul className="mt-3 divide-y divide-[#eeedeb]">
             {guests.map(([l, v]) => <li key={l} className="flex justify-between py-1.5 text-sm"><span>{l}</span><span className="font-semibold tabular-nums">{num(v)}</span></li>)}
           </ul>
         </div>
         <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
           <p className="text-sm font-semibold">{t("Restaurant & bar")}</p>
-          <p className="mt-1 text-[11px] text-[#6d7689]">{t("{n} orders", { n: num(b.restaurant.orders) })} · {tzs(b.restaurant.sales)}{b.restaurant.averageOrder ? ` · ${t("average {amount}", { amount: tzs(b.restaurant.averageOrder) })}` : ""}</p>
+          <p className="mt-1 text-[12px] text-[#6d7689]">{t("{n} orders", { n: num(b.restaurant.orders) })} · {tzs(b.restaurant.sales)}{b.restaurant.averageOrder ? ` · ${t("average {amount}", { amount: tzs(b.restaurant.averageOrder) })}` : ""}</p>
           {b.restaurant.best.length ? (
             <ol className="mt-3 space-y-1.5">
-              {b.restaurant.best.map((x, i) => <li key={x.name} className="flex items-baseline gap-2 text-sm"><span className="w-4 shrink-0 text-[11px] font-semibold text-[#6d7689]">{i + 1}</span><span className="min-w-0 flex-1 truncate">{t(x.name)} <span className="text-[11px] text-[#6d7689]">×{num(x.quantity)}</span></span><span className="font-semibold tabular-nums">{num(x.amount)}</span></li>)}
+              {b.restaurant.best.map((x, i) => <li key={x.name} className="flex items-baseline gap-2 text-sm"><span className="w-4 shrink-0 text-[12px] font-semibold text-[#6d7689]">{i + 1}</span><span className="min-w-0 flex-1 truncate">{t(x.name)} <span className="text-[12px] text-[#6d7689]">×{num(x.quantity)}</span></span><span className="font-semibold tabular-nums">{num(x.amount)}</span></li>)}
             </ol>
           ) : <p className="mt-3 rounded-2xl bg-[#f0eeeb] px-4 py-6 text-center text-xs text-[#6d7689]">{t("No orders.")}</p>}
         </div>
         <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
           <p className="text-sm font-semibold">{t("Expenses")}</p>
-          <p className="mt-1 text-[11px] text-[#6d7689]">{tzs(b.expenses)} · {t("owed to the hotel today {amount}", { amount: tzs(b.outstanding) })}</p>
+          <p className="mt-1 text-[12px] text-[#6d7689]">{tzs(b.expenses)} · {t("owed to the hotel today {amount}", { amount: tzs(b.outstanding) })}</p>
           <div className="mt-3">{b.expensesByCategory.length ? <HBars items={b.expensesByCategory.map((c) => ({ label: t(c.name), value: c.amount }))} fmt={(n) => num(n)} /> : <p className="rounded-2xl bg-[#f0eeeb] px-4 py-6 text-center text-xs text-[#6d7689]">{t("No expenses.")}</p>}</div>
         </div>
       </div>
@@ -487,7 +487,7 @@ export async function TeamPeriodPaper({ d, hotel, number, preparedAt, personHref
             <div key={label as string} className="rounded-2xl bg-white p-4 ring-1 ring-[#e2e0da]">
               <span className={cn("grid size-9 place-items-center rounded-xl", TONES[i])}><I className="size-[18px]" /></span>
               <p className="mt-3 text-[26px] font-semibold leading-none tabular-nums">{value as string}</p>
-              <p className="mt-1.5 text-[12px] text-[#565d6c]">{label as string}</p>
+              <p className="mt-1.5 text-[13px] text-[#565d6c]">{label as string}</p>
             </div>
           );
         })}
@@ -505,13 +505,13 @@ export async function TeamPeriodPaper({ d, hotel, number, preparedAt, personHref
             {dept(k).map((p) => (
               <Link key={p.userId} href={personHref(p)} className="block rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da] transition hover:ring-[#cd933c]" data-break>
                 <div className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#f3c278] to-[#af742c] text-sm font-bold text-[#141c2f]">{initials(p.name)}</span>
-                  <div className="min-w-0 flex-1 leading-tight"><p className="truncate font-semibold">{p.name}</p><p className="text-[11px] text-[#6d7689]">{tr(p.role)} · {t.plural(p.shifts, "{n} shift", "{n} shifts")} · {dur(p.minutes)}</p></div>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#edebe7] px-2 py-1 text-[11px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#f3c278] text-sm font-bold text-[#141c2f]">{initials(p.name)}</span>
+                  <div className="min-w-0 flex-1 leading-tight"><p className="truncate font-semibold">{p.name}</p><p className="text-[12px] text-[#6d7689]">{tr(p.role)} · {t.plural(p.shifts, "{n} shift", "{n} shifts")} · {dur(p.minutes)}</p></div>
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#edebe7] px-2 py-1 text-[12px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</span>
                 </div>
                 {p.headline.length > 0 && (
                   <ul className="mt-3 grid grid-cols-2 gap-2">
-                    {p.headline.map((f) => <li key={f.label} className="rounded-xl bg-[#f5f4f2] px-3 py-2"><p className="text-base font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</p><p className="text-[11px] leading-snug text-[#565d6c]">{tr(f.label)}</p></li>)}
+                    {p.headline.map((f) => <li key={f.label} className="rounded-xl bg-[#f5f4f2] px-3 py-2"><p className="text-base font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</p><p className="text-[12px] leading-snug text-[#565d6c]">{tr(f.label)}</p></li>)}
                   </ul>
                 )}
               </Link>

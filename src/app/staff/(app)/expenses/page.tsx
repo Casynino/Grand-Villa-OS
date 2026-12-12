@@ -129,7 +129,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
       <section className="rounded-3xl border border-border/70 bg-card p-4">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div><p className="font-semibold">{t("Monthly bills")}</p><p className="text-xs text-muted-foreground">{t("{month} · fixed costs paid every month", { month: monthName })}</p></div>
-          <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold tabular-nums">{t("{paid}/{total} paid", { paid: billsPaid, total: bills.length })}</span>
+          <span className="shrink-0 rounded-md bg-muted px-2.5 py-1 text-xs font-semibold tabular-nums">{t("{paid}/{total} paid", { paid: billsPaid, total: bills.length })}</span>
         </div>
         <span className="mb-3 block h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-emerald-500" style={{ width: `${bills.length ? (billsPaid / bills.length) * 100 : 0}%` }} /></span>
         {(() => {
@@ -199,7 +199,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <div className="relative overflow-hidden rounded-3xl border border-rose-500/30 bg-linear-to-br from-rose-500/[0.12] to-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
           <div>
             <p className="text-xs font-semibold text-muted-foreground">{t("Money spent")}</p>
             <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight">{formatTZS(totalSpent)}</p>
@@ -212,7 +212,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
           {spentBy.length > 0 && (
             <div className="flex max-w-2xl flex-wrap justify-end gap-1.5">
               {spentBy.map((a) => (
-                <Link key={a.id} href={link({ account: accountId === a.id ? "" : a.id })} className={cn("rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border/80 bg-background/50 hover:bg-muted")}>
+                <Link key={a.id} href={link({ account: accountId === a.id ? "" : a.id })} className={cn("rounded-md border px-2.5 py-1 text-[12px] font-medium tabular-nums transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border/80 bg-background/50 hover:bg-muted")}>
                   {t(a.name)} · {a.amount.toLocaleString("en-US")}
                 </Link>
               ))}
@@ -302,7 +302,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
                         <div className="mt-1.5 flex flex-col gap-1">
                           {chips.map((c) => (
                             <p key={c.label} className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                              <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", c.tone)}>{c.label}</span>
+                              <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold", c.tone)}>{c.label}</span>
                               <span className="truncate">{c.text}</span>
                               {historyHref && <Link href={historyHref} className="shrink-0 font-medium text-foreground/70 underline-offset-2 hover:underline">{t("history")}</Link>}
                             </p>
@@ -313,7 +313,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
                   </div>
                   <span className={cn("shrink-0 text-right text-[15px] font-semibold tabular-nums sm:order-last sm:min-w-28", off && "line-through")}>{formatTZS(e.amount)}</span>
                   <div className="flex w-full flex-wrap items-center gap-1.5 pl-[52px] empty:hidden sm:w-auto sm:pl-0">
-                    {e.status !== "RECORDED" && <span className={cn("rounded-full border px-2 py-0.5 text-[11px] font-medium", st.cls)}>{t(st.label)}</span>}
+                    {e.status !== "RECORDED" && <span className={cn("rounded-md border px-2 py-0.5 text-[12px] font-medium", st.cls)}>{t(st.label)}</span>}
                     {e.receiptUrl && (!purchase || seesPurchaseReceipt) && <a href={e.receiptUrl} target="_blank" rel="noreferrer" title={t("Receipt")} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"><Paperclip className="size-3.5" /></a>}
                     {purchase ? <PurchaseChip purchase={purchase} /> : <>
                       {e.status === "PENDING_APPROVAL" && can(user, "expenses.approve") && (e.createdById !== user.id || user.roleCode === "OWNER") && <ApproveButtons expenseId={e.id} />}

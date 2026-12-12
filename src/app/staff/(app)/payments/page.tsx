@@ -146,7 +146,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <div className="relative overflow-hidden rounded-3xl border border-[oklch(0.75_0.13_80)]/40 bg-linear-to-br from-[oklch(0.75_0.13_80)]/[0.14] to-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
+        <div className="relative overflow-hidden rounded-3xl border border-[oklch(0.75_0.13_80)]/40 bg-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
           <div>
             <p className="text-xs font-semibold text-muted-foreground">{t("Income received")}</p>
             <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight">{formatTZS(total)}</p>
@@ -155,7 +155,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
           {byAccount.length > 0 && (
             <div className="flex max-w-2xl flex-wrap justify-end gap-1.5">
               {byAccount.map((a) => (
-                <Link key={a.id} href={link({ account: accountId === a.id ? "" : a.id })} className={cn("rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border/80 bg-background/50 hover:bg-muted")}>
+                <Link key={a.id} href={link({ account: accountId === a.id ? "" : a.id })} className={cn("rounded-md border px-2.5 py-1 text-[12px] font-medium tabular-nums transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border/80 bg-background/50 hover:bg-muted")}>
                   {t(a.name)} · {n(a.amount)}
                 </Link>
               ))}
@@ -199,7 +199,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                       <div className="min-w-0 flex-1 leading-tight">
                         <p className={cn("truncate font-semibold", !r.counted && "line-through")}>
                           {(() => { const who = r.kind === "sale" && r.who === r.detail ? t(r.who) : r.who; return r.href ? <Link href={r.href} className="hover:underline">{who}</Link> : who; })()}
-                          <span className="ml-2 rounded-full bg-muted px-2 py-0.5 align-middle text-[10px] font-medium text-muted-foreground">{r.refund ? t("Refund") : t(SOURCE_LABEL[r.source])}</span>
+                          <span className="ml-2 rounded-md bg-muted px-2 py-0.5 align-middle text-[11px] font-medium text-muted-foreground">{r.refund ? t("Refund") : t(SOURCE_LABEL[r.source])}</span>
                         </p>
                         <p className="mt-0.5 truncate text-xs text-muted-foreground">
                           {[t.time(r.at), r.rooms && t("Room {number}", { number: r.rooms }), r.kind === "sale" && r.detail ? t(r.detail) : r.detail, r.reference, t("by {name}", { name: r.by }), noteText(t, r.note)].filter(Boolean).join(" · ")}
@@ -207,7 +207,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                       </div>
                       <div className="hidden w-44 shrink-0 leading-tight md:block">
                         <p className="truncate text-sm font-medium">{t(r.account.name)}</p>
-                        <p className="truncate font-mono text-[11px] text-muted-foreground">{r.account.number ?? t(r.method)}</p>
+                        <p className="truncate font-mono text-[12px] text-muted-foreground">{r.account.number ?? t(r.method)}</p>
                       </div>
                       <span className={cn("shrink-0 text-right text-[15px] font-semibold tabular-nums sm:order-last sm:min-w-28", !r.counted ? "line-through" : r.amount < 0 ? "text-rose-700" : "")}>{r.amount < 0 ? "−" : ""}{formatTZS(Math.abs(r.amount))}</span>
                       <div className="flex w-full flex-wrap items-center gap-1.5 pl-[52px] empty:hidden sm:w-auto sm:pl-0">{fix(r)}</div>
@@ -221,7 +221,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
 
         <aside className="space-y-4 2xl:sticky 2xl:top-24">
           <section className="overflow-hidden rounded-3xl border border-amber-500/30 bg-card">
-            <div className="bg-linear-to-br from-amber-500/[0.12] to-transparent p-4">
+            <div className=" p-4">
               <p className="flex items-center gap-2 font-semibold"><Wallet className="size-4 text-amber-700" />{t("To collect")}</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">{formatTZS(toCollect)}</p>
               <p className="text-xs text-muted-foreground">{t("Guests in the hotel who still owe, and arrivals not paid yet. It becomes income only when paid.")}</p>
@@ -242,7 +242,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-semibold tabular-nums">{formatTZS(g.outstanding)}</p>
-                        {recorder(`r-${g.reservationId}`) ?? <Link href={`/staff/check-out?id=${g.reservationId}`} className="text-[11px] font-semibold text-(--staff-gold) hover:underline">{t("Open →")}</Link>}
+                        {recorder(`r-${g.reservationId}`) ?? <Link href={`/staff/check-out?id=${g.reservationId}`} className="text-[12px] font-semibold text-(--staff-gold) hover:underline">{t("Open →")}</Link>}
                       </div>
                     </li>
                   );
@@ -255,7 +255,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                     </div>
                     <div className="shrink-0 text-right">
                       <p className="text-sm font-semibold tabular-nums">{formatTZS(r.balanceAmount)}</p>
-                      {recorder(`r-${r.id}`) ?? <Link href={`/staff/reservations/${r.id}`} className="text-[11px] font-semibold text-(--staff-gold) hover:underline">{t("Open booking →")}</Link>}
+                      {recorder(`r-${r.id}`) ?? <Link href={`/staff/reservations/${r.id}`} className="text-[12px] font-semibold text-(--staff-gold) hover:underline">{t("Open booking →")}</Link>}
                     </div>
                   </li>
                 ))}

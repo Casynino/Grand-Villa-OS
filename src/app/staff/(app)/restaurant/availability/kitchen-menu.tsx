@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { BookOpen, CircleSlash, Loader2, Search, UtensilsCrossed, Wine } from "lucide-react";
+import { CircleSlash, Loader2, Search, UtensilsCrossed, Wine } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { OrderMenuSection } from "@/components/ordering/menu-picker";
 import { setDishAvailableAction } from "../portal-actions";
@@ -25,29 +25,28 @@ export function KitchenMenu({ sections }: { sections: OrderMenuSection[] }) {
     .filter((s) => s.items.length);
   return (
     <div className="space-y-4">
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#131c31] via-[#121826] to-[#101625] p-5 text-white">
-        <p className="flex items-center gap-2 text-xs font-semibold text-amber-700"><BookOpen className="size-4" />{t("Kitchen & bar")}</p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">{t("Our menu")}</h1>
-        <p className="mt-1 text-sm text-white/70">{t.rich("Run out of something? Tap <b>Sold out</b> — customers and waiters can't order it until you tap <b>Available</b> again.", { b: (c) => <strong className="text-white">{c}</strong> })}</p>
+      <section>
+        <h1 className="staff-title">{t("Our menu")}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t.rich("Run out of something? Tap <b>Sold out</b> — customers and waiters can't order it until you tap <b>Available</b> again.", { b: (c) => <strong className="text-foreground">{c}</strong> })}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <label className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/50" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Find a dish or drink")} className="h-10 w-64 rounded-xl bg-white/10 pl-9 pr-3 text-sm text-white outline-none ring-1 ring-white/15 placeholder:text-white/40 focus:ring-amber-300/60" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Find a dish or drink")} className="h-11 w-64 rounded-md border border-input bg-card pl-9 pr-3 text-sm outline-none focus:border-ring" />
           </label>
-          <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", soldOut ? "bg-rose-500/20 text-rose-700" : "bg-emerald-500/15 text-emerald-700")}>{soldOut ? t("{n} sold out", { n: soldOut }) : t("Everything available")}</span>
+          <span className={cn("rounded-md px-3 py-1 text-xs font-semibold", soldOut ? "bg-rose-500/20 text-rose-700" : "bg-emerald-500/15 text-emerald-700")}>{soldOut ? t("{n} sold out", { n: soldOut }) : t("Everything available")}</span>
         </div>
       </section>
 
       <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {[{ id: "all", name: t("Everything") }, ...(soldOut ? [{ id: "out", name: t("Sold out") }] : []), ...sections.map((s) => ({ id: s.id, name: t(s.name) }))].map((s) => (
           <button key={s.id} type="button" onClick={() => setActive(s.id)}
-            className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors", active === s.id ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{s.name}</button>
+            className={cn("shrink-0 rounded-md border px-3.5 py-1.5 text-sm font-medium transition-colors", active === s.id ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{s.name}</button>
         ))}
       </div>
 
       {shown.map((s) => (
         <section key={s.id}>
-          <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{s.drink ? <Wine className="size-4" /> : <UtensilsCrossed className="size-4" />}{t(s.name)}</h2>
+          <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold text-muted-foreground">{s.drink ? <Wine className="size-4" /> : <UtensilsCrossed className="size-4" />}{t(s.name)}</h2>
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-3">
             {s.items.map((i) => <Dish key={i.id} item={i} drink={s.drink} />)}
           </ul>
@@ -73,7 +72,7 @@ function Dish({ item, drink }: { item: OrderMenuSection["items"][number]; drink:
           // eslint-disable-next-line @next/next/no-img-element
           <img src={item.image} alt="" loading="lazy" className={cn("size-full object-cover", !item.available && "grayscale")} />
         ) : <span className="grid size-full place-items-center">{drink ? <Wine className="size-7 text-muted-foreground" /> : <UtensilsCrossed className="size-7 text-muted-foreground" />}</span>}
-        {!item.available && <span className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 rounded-full bg-rose-600 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-white"><CircleSlash className="size-3.5" />{t("Sold out")}</span>}
+        {!item.available && <span className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 rounded-md bg-rose-600 px-2 py-1 text-[12px] font-bold text-white"><CircleSlash className="size-3.5" />{t("Sold out")}</span>}
       </div>
       <div className="space-y-2 p-3">
         <p className="font-semibold leading-tight">{t(item.name)}</p>

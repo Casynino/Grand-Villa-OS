@@ -67,7 +67,7 @@ export async function TodayNumbers({ d }: { d: TodayNumbersData }) {
               <p className="mt-3.5 text-xs font-semibold text-muted-foreground">{t("Came from")}</p>
               <ul className="mt-1.5 flex flex-wrap gap-1.5">
                 {d.sources.map((s) => (
-                  <li key={s.label} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-xs">
+                  <li key={s.label} className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1 text-xs">
                     {t(s.label)}<strong className="tabular-nums">{s.count}</strong>
                   </li>
                 ))}
@@ -83,10 +83,10 @@ export async function TodayNumbers({ d }: { d: TodayNumbersData }) {
             <ul className="mt-2 grid max-h-[8.5rem] gap-1.5 overflow-y-auto overscroll-contain [scrollbar-width:thin] @lg:grid-cols-2">
               {d.team.map((p) => (
                 <li key={p.name} className="flex items-center gap-2.5 rounded-xl bg-muted/40 px-2.5 py-1.5">
-                  <Initials name={p.name} className="size-7 text-[10px]" />
+                  <Initials name={p.name} className="size-7 text-[11px]" />
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block truncate text-sm font-medium">{p.name.replace(/\s*\(.*\)/, "")}</span>
-                    <span className="block truncate text-[11px] text-muted-foreground">{[p.accepted && t("{n} accepted", { n: p.accepted }), p.ready && t("{n} ready", { n: p.ready }), p.taken && t("{n} brought out", { n: p.taken }), p.delivered && t("{n} served", { n: p.delivered })].filter(Boolean).join(" · ")}</span>
+                    <span className="block truncate text-[12px] text-muted-foreground">{[p.accepted && t("{n} accepted", { n: p.accepted }), p.ready && t("{n} ready", { n: p.ready }), p.taken && t("{n} brought out", { n: p.taken }), p.delivered && t("{n} served", { n: p.delivered })].filter(Boolean).join(" · ")}</span>
                   </span>
                 </li>
               ))}
@@ -113,9 +113,9 @@ function Split({ icon, tone, label, value, sub }: { icon: React.ReactNode; tone:
 function Speed({ t, icon, tone, label, minutes, hint }: { t: T; icon: React.ReactNode; tone: string; label: string; minutes: number | null; hint: string }) {
   return (
     <div className="rounded-2xl bg-muted/50 px-3 py-2.5">
-      <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("[&_svg]:size-3.5", tone)}>{icon}</span>{label}</p>
+      <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className={cn("[&_svg]:size-3.5", tone)}>{icon}</span>{label}</p>
       <p className="mt-0.5 text-xl font-semibold tabular-nums">{minutes != null ? <>{minutes}<span className="ml-1 text-xs font-normal text-muted-foreground">{t("min")}</span></> : <span className="text-muted-foreground">—</span>}</p>
-      <p className="truncate text-[10px] text-muted-foreground">{minutes != null ? hint : t("none finished yet")}</p>
+      <p className="truncate text-[11px] text-muted-foreground">{minutes != null ? hint : t("none finished yet")}</p>
     </div>
   );
 }

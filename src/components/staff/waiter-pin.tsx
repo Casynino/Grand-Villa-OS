@@ -107,7 +107,7 @@ function WhoServes({ open, what, onDone }: { open: boolean; what: string; onDone
                     {w.onShiftSince && <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-popover bg-emerald-500" aria-label={t("On shift")} />}
                   </span>
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="flex min-w-0 items-baseline gap-2"><span className="truncate text-[15px] font-semibold">{first(w.name)}</span>{w.number && <span className="shrink-0 font-mono text-[11px] text-muted-foreground">{w.number}</span>}</span>
+                    <span className="flex min-w-0 items-baseline gap-2"><span className="truncate text-[15px] font-semibold">{first(w.name)}</span>{w.number && <span className="shrink-0 font-mono text-[12px] text-muted-foreground">{w.number}</span>}</span>
                     <span className="mt-0.5 block truncate text-xs text-muted-foreground">{w.onShiftSince ? t("On shift · since {time}", { time: t.time(w.onShiftSince) }) : t("Not on shift")}</span>
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-muted-foreground/60 transition group-hover:translate-x-0.5 group-hover:text-(--staff-gold)" />

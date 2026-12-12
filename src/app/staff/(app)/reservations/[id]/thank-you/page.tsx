@@ -80,7 +80,7 @@ export default async function ThankYouPage({ params, searchParams }: PageProps<"
             <div className="mx-auto flex max-w-[860px] flex-wrap items-center gap-2 rounded-2xl border border-border/70 bg-card px-4 py-2.5 text-xs print:hidden">
               <History className="size-4 text-muted-foreground" /><span className="text-muted-foreground">{t("Versions")}</span>
               {notes.map((x) => (
-                <Link key={x.id} href={`?v=${x.version}`} className={cn("rounded-full border px-2.5 py-0.5", x.id === note.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}
+                <Link key={x.id} href={`?v=${x.version}`} className={cn("rounded-md border px-2.5 py-0.5", x.id === note.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}
                   title={`${t.locale === DEFAULT_LOCALE ? formatDateTime(x.createdAt) : t.dateTime(x.createdAt)}${x.createdBy ? ` · ${x.createdBy.fullName}` : ""}${doneBy(x.createdAt) ? ` · ${doneBy(x.createdAt)}` : ""}${x.reason ? ` · ${x.reason}` : ""}`}>
                   v{x.version}{x === notes[0] ? ` · ${t("latest")}` : ""}
                 </Link>

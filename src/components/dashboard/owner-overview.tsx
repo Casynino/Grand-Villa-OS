@@ -243,18 +243,18 @@ export async function OwnerOverview({ searchParams, basePath }: {
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-[21rem_minmax(0,1fr)]">
           <div>
             <RoomsGlance t={t} href="/staff/rooms" total={rooms.total} center={{ value: `${Math.round(tonightPct)}%`, label: t("full tonight"), sub: t("{n} of {total}", { n: rooms.occupied, total: rooms.total }) }} parts={[
-              { label: t("Occupied"), value: rooms.occupied, color: "#34d399" },
-              { label: t("Booked · arriving"), value: rooms.reserved, color: "#fbbf24" },
-              { label: t.ctx("room", "Available"), value: rooms.ready, color: "#38bdf8" },
-              { label: t.ctx("room", "Cleaning"), value: rooms.cleaning, color: "#a78bfa" },
-              { label: t("Maintenance"), value: rooms.blocked, color: "#fb7185" },
-            ]} footer={<div className="space-y-1"><p>{t.rich("{arriving} arriving · {leaving} leaving · <o>{overdue} overdue</o> · {extended} extended (24h)", { o: (c) => <span className={overdueNow.length ? "font-semibold text-rose-700" : ""}>{c}</span> }, { arriving: snap.arrivals.length, leaving: snap.departures.length, overdue: overdueNow.length, extended: extensionsToday })}</p><p>{shift.openAll.length ? t.rich("On the front desk: <b>{names}</b>", { b: (c) => <strong className="text-white">{c}</strong> }, { names: shift.openAll.map((o) => o.user.fullName).join(" & ") }) : t("No reception shift started yet")}</p></div>} />
+              { label: t("Occupied"), value: rooms.occupied, color: "#2f8a5f" },
+              { label: t("Booked · arriving"), value: rooms.reserved, color: "#ffbe6b" },
+              { label: t.ctx("room", "Available"), value: rooms.ready, color: "#1f5596" },
+              { label: t.ctx("room", "Cleaning"), value: rooms.cleaning, color: "#d9712c" },
+              { label: t("Maintenance"), value: rooms.blocked, color: "#b5303f" },
+            ]} footer={<div className="space-y-1"><p>{t.rich("{arriving} arriving · {leaving} leaving · <o>{overdue} overdue</o> · {extended} extended (24h)", { o: (c) => <span className={overdueNow.length ? "font-semibold text-rose-700" : ""}>{c}</span> }, { arriving: snap.arrivals.length, leaving: snap.departures.length, overdue: overdueNow.length, extended: extensionsToday })}</p><p>{shift.openAll.length ? t.rich("On the front desk: <b>{names}</b>", { b: (c) => <strong className="font-semibold text-foreground">{c}</strong> }, { names: shift.openAll.map((o) => o.user.fullName).join(" & ") }) : t("No reception shift started yet")}</p></div>} />
           </div>
           <MoneyCard title={t("Money today")} href="/staff/reports" linkLabel={t("Today's report")}
             headline={{ value: formatTZS(receivedToday), label: t("Received today — money really in the hotel's accounts"), delta: change(receivedToday, receivedYesterday) }}
             split={[
-              { label: t("Received today"), value: receivedToday, color: "#10b981" },
-              { label: t("Not paid yet (guests owe)"), value: owedNow, color: "#f59e0b" },
+              { label: t("Received today"), value: receivedToday, color: "#2f8a5f" },
+              { label: t("Not paid yet (guests owe)"), value: owedNow, color: "#c9a45c" },
             ]}
             cells={[
               { label: t("Earned today"), icon: <Banknote />, tint: "bg-violet-500/15 text-violet-700", value: formatTZS(plToday.netRevenue), sub: t("room nights + food served — paid or not"), href: `/staff/payments?from=${today}&to=${today}` },
@@ -281,14 +281,14 @@ export async function OwnerOverview({ searchParams, basePath }: {
               { label: t.ctx("table", TABLE_META.PAID.label), value: tablesAt(["PAID"]), color: TABLE_META.PAID.hex },
               { label: t.ctx("table", TABLE_META.RESERVED.label), value: tablesAt(["RESERVED"]), color: TABLE_META.RESERVED.hex },
               { label: t.ctx("table", TABLE_META.FREE.label), value: tablesAt(["FREE"]), color: TABLE_META.FREE.hex },
-            ]} footer={<div className="space-y-1"><p>{t.plural(tables.summary.people, "{n} person at the tables", "{n} people at the tables")} · {t.plural(tables.summary.upcoming, "{n} reservation later", "{n} reservations later")}</p><p>{tables.summary.due ? t.rich("To pay at the tables: <b>{amount}</b>", { b: (c) => <strong className="text-white">{c}</strong> }, { amount: formatTZS(tables.summary.due) }) : t("Nothing waiting to be paid at the tables")}</p></div>} />
+            ]} footer={<div className="space-y-1"><p>{t.plural(tables.summary.people, "{n} person at the tables", "{n} people at the tables")} · {t.plural(tables.summary.upcoming, "{n} reservation later", "{n} reservations later")}</p><p>{tables.summary.due ? t.rich("To pay at the tables: <b>{amount}</b>", { b: (c) => <strong className="font-semibold text-foreground">{c}</strong> }, { amount: formatTZS(tables.summary.due) }) : t("Nothing waiting to be paid at the tables")}</p></div>} />
           </div>
           <MoneyCard title={t("Restaurant & bar today")} href="/staff/restaurant" linkLabel={t("Live orders")}
             headline={{ value: formatTZS(foodTotal), label: t.plural(foodToday._count, "{n} order today · every place", "{n} orders today · every place"), delta: change(foodTotal, foodYesterday._sum.total ?? 0) }}
             split={[
-              { label: t("Food"), value: foodToday._sum.foodSubtotal ?? 0, color: "#f59e0b" },
-              { label: t("Drinks"), value: foodToday._sum.drinksSubtotal ?? 0, color: "#0ea5e9" },
-              { label: t("Room service fees"), value: foodToday._sum.serviceFee ?? 0, color: "#f43f5e" },
+              { label: t("Food"), value: foodToday._sum.foodSubtotal ?? 0, color: "#e2914a" },
+              { label: t("Drinks"), value: foodToday._sum.drinksSubtotal ?? 0, color: "#1f5596" },
+              { label: t("Room service fees"), value: foodToday._sum.serviceFee ?? 0, color: "#b5303f" },
             ]}
             cells={[
               { label: t("At the tables"), icon: <Store />, tint: "bg-amber-500/15 text-amber-700", value: formatTZS(tables.summary.sales), sub: t.plural(tables.summary.orders, "{n} order", "{n} orders"), href: "/staff/restaurant/tables" },
@@ -315,7 +315,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
           <nav aria-label={t("Period")} className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] sm:rounded-full sm:border sm:border-border sm:bg-card sm:p-1">
             {PERIODS.map((p) => (
               <Link key={p.key} href={`${basePath}?period=${p.key}`} aria-current={periodKey === p.key ? "page" : undefined}
-                className={cn("shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors", periodKey === p.key ? "bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground sm:bg-transparent")}>
+                className={cn("shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors", periodKey === p.key ? "bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground sm:bg-transparent")}>
                 {t(p.label)}
               </Link>
             ))}
@@ -340,7 +340,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
       </div>
 
       <Panel title={t("Occupancy")} subtitle={days < 14 ? t("Last 14 hotel days") : periodLabel} action={<PanelLink href="/staff/reports">{t("Reports")}</PanelLink>}>
-        <AreaTrend data={occTrend.series.map((d) => ({ date: d.date, value: d.occupancy }))} unit="percent" color="#8b5cf6" height={230} />
+        <AreaTrend data={occTrend.series.map((d) => ({ date: d.date, value: d.occupancy }))} unit="percent" color="#1f5596" height={230} />
       </Panel>
 
       {/* ── The money, analysed: what stands out, where the money is, the cash outlook, how the hotel is doing (for those who may see the figures) ── */}
@@ -386,7 +386,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
           {/* The period in one quiet strip, like the other figures */}
           <div className="grid grid-cols-3 divide-x divide-border/70 rounded-2xl border border-border/70 text-center">
             {([[msg("Received"), reqs.total, "text-sky-700"], [msg("Booked"), reqs.converted, "text-emerald-700"], [msg("Waiting"), reqs.pending, reqs.pending ? "text-amber-700" : "text-foreground"]] as const).map(([k, v, c]) => (
-              <div key={k} className="px-2 py-2.5"><p className={cn("text-xl font-semibold tabular-nums", c)}>{v}</p><p className="text-[11px] text-muted-foreground">{t(k)}</p></div>
+              <div key={k} className="px-2 py-2.5"><p className={cn("text-xl font-semibold tabular-nums", c)}>{v}</p><p className="text-[12px] text-muted-foreground">{t(k)}</p></div>
             ))}
           </div>
           {reqs.conversionRate !== null && <p className="mt-2.5 text-xs text-muted-foreground">{reqs.bySource.length
@@ -414,7 +414,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
                         <span className="block truncate font-medium text-foreground">{q.companyName ?? q.fullName}</span>
                         <span className="block truncate text-xs text-muted-foreground">{q.meetingStartAt ? t("Meeting · {date}", { date: day }) : `${day} · ${t.plural(nights, "{n} night", "{n} nights")} · ${q.roomCount > 1 ? `${q.roomCount} × ` : ""}${t(q.roomType.name)}`} · {t(q.source.name)}</span>
                       </span>
-                      <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", st.tone)}>{t.ctx("request", st.label)}</span>
+                      <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[12px] font-semibold", st.tone)}>{t.ctx("request", st.label)}</span>
                     </Link>
                   </li>
                 );

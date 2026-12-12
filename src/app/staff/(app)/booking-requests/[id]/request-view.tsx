@@ -104,8 +104,8 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
         <div className="min-w-0">
           <p className="text-xs font-semibold text-(--staff-gold)">{t("{source} request · {ref}", { source: t(r.source.name), ref: r.reference })}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-tight">{r.companyName ?? r.fullName}</h1>
-            <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", meta.className)}>{t(meta.label)}</span>
+            <h1 className="staff-title">{r.companyName ?? r.fullName}</h1>
+            <span className={cn("rounded-md px-2.5 py-0.5 text-xs font-semibold", meta.className)}>{t(meta.label)}</span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{t("Sent {date}", { date: when(r.createdAt) })}{r.companyName ? ` · ${t("contact {name}", { name: r.fullName })}` : ""}</p>
         </div>

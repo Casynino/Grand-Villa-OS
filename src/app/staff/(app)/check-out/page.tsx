@@ -140,12 +140,12 @@ export default async function CheckOutPage({ searchParams }: PageProps<"/staff/c
                             </span>
                           </span>
                           <span className="shrink-0 text-right leading-tight">
-                            <span className={cn("block text-[11px] font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-700" : "text-emerald-700")}>
+                            <span className={cn("block text-[12px] font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-700" : "text-emerald-700")}>
                               {r.balanceAmount > 0 ? formatTZS(r.balanceAmount).replace("TZS ", "") : t("Paid")}
                             </span>
                             {/* Past checkout: those nights go on the bill at check-out too. */}
                             {r.state === "OVERDUE" && r.checkoutDate < today && (
-                              <span className="block text-[10px] font-semibold text-rose-700">+{t.plural(Math.round((Date.parse(today) - Date.parse(r.checkoutDate)) / 86_400_000), "{n} night", "{n} nights")}</span>
+                              <span className="block text-[11px] font-semibold text-rose-700">+{t.plural(Math.round((Date.parse(today) - Date.parse(r.checkoutDate)) / 86_400_000), "{n} night", "{n} nights")}</span>
                             )}
                           </span>
                         </Link>

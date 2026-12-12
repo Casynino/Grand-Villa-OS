@@ -10,7 +10,7 @@ function StopButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
     <button type="submit" data-work-as-stop disabled={pending}
-      className="inline-flex h-8 items-center rounded-full bg-white px-4 text-xs font-bold text-fuchsia-800 transition-colors hover:bg-fuchsia-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60">
+      className="inline-flex h-8 items-center rounded-md bg-white px-4 text-xs font-bold text-fuchsia-800 transition-colors hover:bg-fuchsia-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60">
       {label}
     </button>
   );

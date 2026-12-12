@@ -23,7 +23,7 @@ export function AccountSelect({ accounts, name, value, onChange, id, className }
         onChange={(e) => { setOwn(e.target.value); onChange?.(e.target.value); }}>
         {accounts.map((a) => <option key={a.id} value={a.id}>{accountLabel(a, t)}</option>)}
       </NativeSelect>
-      {detail && <p className="truncate text-[11px] text-muted-foreground">{detail}</p>}
+      {detail && <p className="truncate text-[12px] text-muted-foreground">{detail}</p>}
     </div>
   );
 }

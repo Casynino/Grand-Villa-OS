@@ -69,14 +69,13 @@ export default async function LiveStaffReportPage({ searchParams }: PageProps<"/
   return (
     <div className="w-full space-y-4">
       <style>{"@media print { @page { size: A4; margin: 8mm; } html, body, #staff-root { background: #fff !important; } }"}</style>
-      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card print:hidden">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <div className="relative flex flex-col gap-3 px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+      <section className="relative print:hidden">
+        <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-3">
             <Link href={asked && manager ? `/staff/reports/staff/live?kind=${kind}` : "/staff/reports/staff"} aria-label={t("Back")} className="grid size-10 shrink-0 place-items-center rounded-xl border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="size-4" /></Link>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-(--staff-gold)">{t("{period} so far · counted now", { period: what })}</p>
-              <h1 className="text-xl font-semibold leading-tight tracking-tight">{title}</h1>
+              <h1 className="staff-title">{title}</h1>
               <p className="mt-0.5 text-xs text-muted-foreground">{kind === "WEEK" ? t("The full report is made automatically when the week ends.") : t("The full report is made automatically when the month ends.")}</p>
             </div>
           </div>

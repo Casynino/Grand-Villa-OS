@@ -46,7 +46,7 @@ function Card({ icon: Icon, tone, title, count, href, cta, children, empty }: {
       <div className="flex items-center gap-2.5">
         <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", tone)}><Icon className="size-[18px]" /></span>
         <h3 className="min-w-0 flex-1 truncate text-sm font-semibold">{title}</h3>
-        <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums", count ? "bg-foreground text-background" : "bg-muted text-muted-foreground")}>{count}</span>
+        <span className={cn("rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums", count ? "bg-foreground text-background" : "bg-muted text-muted-foreground")}>{count}</span>
       </div>
       <div className="mt-3 flex-1">{count ? children : <p className="rounded-2xl bg-muted/40 px-3 py-4 text-center text-xs text-muted-foreground">{empty}</p>}</div>
       <Link href={href} className="mt-3 inline-flex items-center gap-1 self-start text-xs font-semibold text-(--staff-gold) hover:underline">{cta}<ArrowRight className="size-3.5" /></Link>
@@ -60,9 +60,9 @@ function Line({ lead, title, sub, tag, tagTone }: { lead?: string; title: string
       {lead && <span className="grid h-8 min-w-11 shrink-0 place-items-center rounded-lg bg-muted px-1.5 text-xs font-bold tabular-nums">{lead}</span>}
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-sm font-medium">{title}</span>
-        {sub && <span className="block truncate text-[11px] text-muted-foreground">{sub}</span>}
+        {sub && <span className="block truncate text-[12px] text-muted-foreground">{sub}</span>}
       </span>
-      {tag && <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", tagTone)}>{tag}</span>}
+      {tag && <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11.5px] font-semibold", tagTone)}>{tag}</span>}
     </li>
   );
 }
@@ -91,7 +91,7 @@ export async function WhatsOn({ on, timezone, now }: { on: On; timezone: string;
               const pickup = r.trips[0]?.pickupAt;
               return <Line key={r.id} lead={rooms(r) || "—"} title={r.guest.fullName} sub={pickup ? t("Airport pickup {time}", { time: clock(pickup) }) : r.kind === "MEETING" ? t("Meeting room") : t("Arrives today")} tag={late ? t("Late") : undefined} tagTone="bg-amber-500/15 text-amber-700" />;
             })}
-            {on.arrivals.length > 4 && <li className="text-[11px] text-muted-foreground">{t("+{n} more", { n: on.arrivals.length - 4 })}</li>}
+            {on.arrivals.length > 4 && <li className="text-[12px] text-muted-foreground">{t("+{n} more", { n: on.arrivals.length - 4 })}</li>}
           </ul>
         </Card>
         <Card icon={LogOut} tone="bg-amber-500/12 text-amber-700" title={t("Leaving")} count={on.departures.length} href="/staff/check-out" cta={t("Check-out")} empty={t("Nobody is due to check out.")}>
@@ -100,7 +100,7 @@ export async function WhatsOn({ on, timezone, now }: { on: On; timezone: string;
               const overdue = r.departureDate.getTime() < today;
               return <Line key={r.id} lead={rooms(r) || "—"} title={r.guest.fullName} sub={r.balanceAmount > 0 ? t("Owes {amount}", { amount: `TZS ${r.balanceAmount.toLocaleString("en-US")}` }) : t("Paid up")} tag={overdue ? t("Overdue") : undefined} tagTone="bg-rose-500/15 text-rose-700" />;
             })}
-            {on.departures.length > 4 && <li className="text-[11px] text-muted-foreground">{t("+{n} more", { n: on.departures.length - 4 })}{owing.length ? ` · ${t("{n} owe money", { n: owing.length })}` : ""}</li>}
+            {on.departures.length > 4 && <li className="text-[12px] text-muted-foreground">{t("+{n} more", { n: on.departures.length - 4 })}{owing.length ? ` · ${t("{n} owe money", { n: owing.length })}` : ""}</li>}
           </ul>
         </Card>
         <Card icon={ConciergeBell} tone="bg-violet-500/12 text-violet-700" title={t("Guest requests")} count={on.requests.length} href="/staff/requests" cta={t.ctx("request", "Requests")} empty={t("No guest is waiting for anything.")}>
@@ -110,7 +110,7 @@ export async function WhatsOn({ on, timezone, now }: { on: On; timezone: string;
                 tag={q.status === "IN_PROGRESS" ? t("{name} on it", { name: q.assignedTo ? first(q.assignedTo.fullName) : t("Someone") }) : q.status === "ASSIGNED" ? t("For {name}", { name: first(q.assignedTo?.fullName ?? "") }) : t("New")}
                 tagTone={q.status === "IN_PROGRESS" ? "bg-amber-500/15 text-amber-700" : "bg-sky-500/15 text-sky-700"} />
             ))}
-            {on.requests.length > 4 && <li className="text-[11px] text-muted-foreground">{t("+{n} more", { n: on.requests.length - 4 })}</li>}
+            {on.requests.length > 4 && <li className="text-[12px] text-muted-foreground">{t("+{n} more", { n: on.requests.length - 4 })}</li>}
           </ul>
         </Card>
         <Card icon={BedDouble} tone="bg-teal-500/12 text-teal-700" title={t("Rooms")} count={on.dirty.length + on.broken.length} href="/staff/rooms" cta={t("Rooms")} empty={t("Every room is clean and working.")}>

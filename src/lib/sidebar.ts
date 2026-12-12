@@ -7,4 +7,4 @@
 export const SIDEBAR_COOKIE = "gvh.sidebar";
 
 /** The room the page leaves for the side menu on a computer: open, and folded to the icon rail. */
-export const SIDEBAR_ROOM = { open: "15rem", rail: "4.5rem" } as const;
+export const SIDEBAR_ROOM = { open: "16rem", rail: "4.75rem" } as const;

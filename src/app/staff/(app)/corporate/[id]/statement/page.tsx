@@ -59,17 +59,17 @@ export default async function StatementPage({ params, searchParams }: PageProps<
               <Image src="/brand/logo-192.png" alt="" width={52} height={52} />
               <div>
                 <p className="font-display text-2xl font-semibold">{s.hotelName}</p>
-                <p className="text-[11px] text-white/55">{[s.phone, s.email].filter(Boolean).join("  ·  ")}</p>
+                <p className="text-[12px] text-white/55">{[s.phone, s.email].filter(Boolean).join("  ·  ")}</p>
               </div>
             </div>
             <div className="text-right">
               <p className="text-xs font-semibold text-[#f3c278]">{t("Statement of account")}</p>
               <p className="mt-1 text-xl font-semibold">{c.companyName}</p>
-              <p className="text-[11px] text-white/55">{periodLabel(p, t)}</p>
+              <p className="text-[12px] text-white/55">{periodLabel(p, t)}</p>
             </div>
           </div>
         </header>
-        <div className="h-1 bg-gradient-to-r from-[#8c591a] via-[#f3c278] to-[#8c591a]" />
+        <div className="h-1 bg-[#e59a3a]" />
 
         <div className="space-y-7 px-8 py-8 sm:px-10">
           <section data-break className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#e7dbc9] sm:grid-cols-4 group-data-[paper=true]/doc:grid-cols-4">
@@ -108,7 +108,7 @@ export default async function StatementPage({ params, searchParams }: PageProps<
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 group-data-[paper=true]/doc:grid-cols-4">
               {[[t("Not yet due"), age.current], [t("1–30 days late"), age.d30], [t("31–60 days late"), age.d60], [t("Over 60 days"), age.d90]].map(([k, v], i) => (
                 <div key={k as string} className={cn("rounded-xl border px-3 py-2.5", i > 0 && (v as number) > 0 ? "border-rose-200 bg-rose-50" : "border-[#e7dbc9]")}>
-                  <p className="text-[11px] text-[#6e778a]">{k}</p>
+                  <p className="text-[12px] text-[#6e778a]">{k}</p>
                   <p className={cn("font-semibold tabular-nums", i > 0 && (v as number) > 0 && "text-rose-700")}>{n(v as number)}</p>
                 </div>
               ))}

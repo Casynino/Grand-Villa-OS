@@ -18,7 +18,7 @@ import { FinanceTabs, PeriodPicker, periodLabel } from "@/components/staff/finan
 import { MoneyChart, type MoneyPoint } from "@/components/staff/finance/money-chart";
 
 /** One colour per income stream — the same in the ring, the bars and the legend. */
-const STREAM = ["#8b5cf6", "#0ea5e9", "#10b981", "#d6983b", "#f43f5e", "#94a3b8", "#f97316"];
+const STREAM = ["#1f5596", "#e2914a", "#2f8a5f", "#d6983b", "#b5303f", "#94a3b8", "#7a4a76"];
 const money = (v: number) => formatTZS(v).replace("TZS ", "");
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 /** "29 Sept" / "9月29日" — a day and month, in the reader's language. */
@@ -133,37 +133,35 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
         const came = pct(received.total, income);
         const R = 20, C = 2 * Math.PI * R;
         return (
-          <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
-            <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-            <div className="grid items-center gap-x-6 gap-y-4 px-5 py-4 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
-              <div className="min-w-0">
+          <section className="relative rounded-lg border border-border bg-card">
+            <div className="grid items-center gap-x-6 gap-y-4 px-5 py-5 lg:grid-cols-[minmax(0,1fr)_auto]">
+              <div className="min-w-0 lg:col-span-2">
                 <p className="text-xs font-semibold text-(--staff-gold)">{t("Finance")}</p>
-                <h1 className="text-lg font-semibold leading-tight tracking-tight">{periodLabel(range, t)}</h1>
-                <p className="text-[11px] text-muted-foreground">{t("vs {period}", { period: periodLabel(prev, t) })}</p>
+                <h1 className="staff-title">{periodLabel(range, t)}</h1>
+                <p className="text-[12px] text-muted-foreground">{t("vs {period}", { period: periodLabel(prev, t) })}</p>
               </div>
 
               {/* earned − spent = result */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:justify-center">
+              <div className="grid gap-x-5 gap-y-3 border-t border-border pt-4 sm:flex sm:flex-wrap sm:items-center">
                 <Sum t={t} label={t("Earned")} value={income} before={plPrev.netRevenue} dot="bg-violet-500" href={`/staff/finance/ledger?view=income&from=${p.from}&to=${p.to}`} />
-                <span aria-hidden className="text-lg font-light text-muted-foreground">−</span>
+                <span aria-hidden className="hidden text-2xl font-light text-muted-foreground sm:inline">−</span>
                 <Sum t={t} label={t.ctx("finance", "Spent")} value={pl.expenses} before={plPrev.expenses} dot="bg-rose-500" invert href={`/staff/finance/ledger?view=expense&from=${p.from}&to=${p.to}`} />
-                <span aria-hidden className="text-lg font-light text-muted-foreground">=</span>
+                <span aria-hidden className="hidden text-2xl font-light text-muted-foreground sm:inline">=</span>
                 <Sum t={t} label={net >= 0 ? `${t.ctx("finance", "Result")}${margin !== null ? ` · ${t("{pct}% kept", { pct: margin })}` : ""}` : t("Loss")} value={Math.abs(net)} before={netPrev > 0 ? netPrev : 0} dot={net >= 0 ? "bg-emerald-500" : "bg-rose-500"}
                   strong tone={net >= 0 ? "text-emerald-700" : "text-rose-700"} />
               </div>
 
               {/* how much of it came in */}
-              <Link href={`/staff/finance/ledger?view=money&from=${p.from}&to=${p.to}`} className="flex items-center gap-3 rounded-2xl px-1 transition-colors hover:bg-muted/40 lg:justify-end">
+              <Link href={`/staff/finance/ledger?view=money&from=${p.from}&to=${p.to}`} className="flex items-center gap-3 rounded-2xl border-t border-border pt-4 transition-colors hover:bg-muted/40 lg:justify-end">
                 <svg viewBox="0 0 48 48" className="size-12 shrink-0 -rotate-90" role="img" aria-label={t("{pct}% of what was earned came in", { pct: came })}>
                   <circle cx="24" cy="24" r={R} fill="none" stroke="var(--muted)" strokeWidth="5" />
-                  <circle cx="24" cy="24" r={R} fill="none" stroke="url(#came-in)" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${(Math.min(100, came) / 100) * C} ${C}`} />
-                  <defs><linearGradient id="came-in" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#0ea5e9" /><stop offset="100%" stopColor="#10b981" /></linearGradient></defs>
-                  <text x="24" y="24" transform="rotate(90 24 24)" textAnchor="middle" dominantBaseline="central" className="fill-foreground text-[11px] font-semibold">{came}%</text>
+                  <circle cx="24" cy="24" r={R} fill="none" stroke="#2f8a5f" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${(Math.min(100, came) / 100) * C} ${C}`} />
+                  <text x="24" y="24" transform="rotate(90 24 24)" textAnchor="middle" dominantBaseline="central" className="fill-foreground text-[12px] font-semibold">{came}%</text>
                 </svg>
                 <span className="leading-tight">
-                  <span className="block text-[11px] text-muted-foreground">{t("Came in")}</span>
+                  <span className="block text-[12px] text-muted-foreground">{t("Came in")}</span>
                   <span className="flex items-baseline gap-1.5 font-semibold tabular-nums">{formatTZS(received.total)}{receivedPrev.total > 0 && <Delta value={change(received.total, receivedPrev.total)} />}</span>
-                  <span className="block text-[11px] text-muted-foreground">{t("Owed")} <span className="font-semibold text-rose-700 tabular-nums">{money(owed.total + unpaidFoodTotal)}</span></span>
+                  <span className="block text-[12px] text-muted-foreground">{t("Owed")} <span className="font-semibold text-rose-700 tabular-nums">{money(owed.total + unpaidFoodTotal)}</span></span>
                 </span>
               </Link>
             </div>
@@ -260,7 +258,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
                   <span className="flex min-w-0 items-center gap-2.5">
                     <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground [&_svg]:size-3.5">{a.kind === "BANK" ? <Landmark /> : a.kind === "CASH" || a.kind === "PETTY_CASH" ? <Wallet /> : <Receipt />}</span>
                     <span className="min-w-0 leading-tight"><span className="block truncate">{t(a.name)}</span>
-                      <span className="text-[11px] text-muted-foreground">{t.plural(a.count, "{n} transaction", "{n} transactions")}{a.moneyOut ? ` · ${t("out {amount}", { amount: money(a.moneyOut) })}` : ""}</span></span>
+                      <span className="text-[12px] text-muted-foreground">{t.plural(a.count, "{n} transaction", "{n} transactions")}{a.moneyOut ? ` · ${t("out {amount}", { amount: money(a.moneyOut) })}` : ""}</span></span>
                   </span>
                   <span className={cn("shrink-0 font-semibold tabular-nums", a.moneyIn ? "text-emerald-700" : "text-muted-foreground")}>{money(a.moneyIn)}</span>
                 </Link>
@@ -280,7 +278,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
           action={<PanelLink href={`/staff/finance/rooms?from=${p.from}&to=${p.to}`}>{t("Room by room")}</PanelLink>} bodyClassName="-mx-4 sm:-mx-6">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+              <thead><tr className="text-left text-[12px] text-muted-foreground">
                 <th className="px-4 pb-2 font-medium sm:px-6">{t("Type")}</th><th className="pb-2 text-right font-medium">{t.ctx("rooms", "Sold")}</th><th className="hidden pb-2 text-right font-medium sm:table-cell">{t("Nights")}</th>
                 <th className="pb-2 text-right font-medium">{t("Average rate")}</th><th className="hidden pb-2 text-right font-medium sm:table-cell">{t("Discounts")}</th><th className="pb-2 pr-4 text-right font-medium sm:pr-6">{t("Income")}</th>
               </tr></thead>
@@ -344,10 +342,10 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
               const wd = new Date(`${d.date}T00:00:00Z`).toLocaleDateString(t.intl, { weekday: "narrow", timeZone: "UTC" });
               return (
                 <div key={d.date} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end" title={t("{date} — {rooms} of {total} rooms booked · {amount}", { date: short(d.date, t), rooms: d.rooms, total: ahead.activeRooms, amount: formatTZS(d.amount) })}>
-                  <span className="mb-1 text-[10px] tabular-nums text-muted-foreground">{d.rooms || ""}</span>
+                  <span className="mb-1 text-[11px] tabular-nums text-muted-foreground">{d.rooms || ""}</span>
                   <span className={cn("w-full max-w-5 rounded-t-md", i === 0 ? "bg-[oklch(0.72_0.12_80)]" : full >= 0.8 ? "bg-emerald-500" : full >= 0.4 ? "bg-sky-500" : "bg-violet-500/70")}
                     style={{ height: `${Math.max(4, full * 100)}%`, opacity: d.rooms ? 1 : 0.25 }} />
-                  <span className={cn("mt-1 text-[10px]", i === 0 ? "font-bold text-foreground" : "text-muted-foreground")}>{i === 0 ? t("T") : wd}</span>
+                  <span className={cn("mt-1 text-[11px]", i === 0 ? "font-bold text-foreground" : "text-muted-foreground")}>{i === 0 ? t("T") : wd}</span>
                 </div>
               );
             })}
@@ -380,7 +378,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
               <ol className="space-y-1.5 text-sm">
                 {food.best.map((b, i) => (
                   <li key={`${b.name}-${i}`} className="flex items-center gap-2.5">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-muted text-[11px] font-semibold tabular-nums text-muted-foreground">{i + 1}</span>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-muted text-[12px] font-semibold tabular-nums text-muted-foreground">{i + 1}</span>
                     <span className="min-w-0 flex-1 truncate">{t(b.name)} <span className="text-xs text-muted-foreground">× {b.quantity}</span></span>
                     <span className="shrink-0 tabular-nums">{money(b.amount)}</span>
                   </li>
@@ -404,7 +402,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
                   <Link href={`/staff/guests/${c.id}`} className="flex items-center gap-3 rounded-2xl px-1 py-0.5 transition-colors hover:bg-muted/50">
                     <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold tabular-nums", i === 0 ? "bg-[oklch(0.72_0.12_80)]/20 text-(--staff-gold)" : "bg-muted text-muted-foreground")}>{i + 1}</span>
                     <span className="min-w-0 flex-1 leading-tight">
-                      <span className="flex items-center gap-1.5 font-medium"><span className="truncate">{c.name}</span>{c.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}</span>
+                      <span className="flex items-center gap-1.5 font-medium"><span className="truncate">{c.name}</span>{c.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[10px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}</span>
                       <span className="block text-xs text-muted-foreground">{[c.rooms ? t("rooms {amount}", { amount: money(c.rooms) }) : null, c.food ? t("food & drinks {amount}", { amount: money(c.food) }) : null].filter(Boolean).join(" · ")}</span>
                     </span>
                     <span className="shrink-0 font-semibold tabular-nums">{money(c.total)}</span>
@@ -440,7 +438,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
         </section>
       )}
 
-      {full && <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><Percent className="size-3.5" />{t("Income is what the hotel earned; money received is what actually came in. A payment only settles what a guest owes — it is never counted as income twice. Figures come straight from bookings, orders, payments and expenses recorded by staff.")}</p>}
+      {full && <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><Percent className="size-3.5" />{t("Income is what the hotel earned; money received is what actually came in. A payment only settles what a guest owes — it is never counted as income twice. Figures come straight from bookings, orders, payments and expenses recorded by staff.")}</p>}
     </div>
   );
 }
@@ -455,7 +453,7 @@ function Tile({ label, value, tone }: { label: string; value: number; tone?: str
   return (
     <div className="rounded-2xl border border-border/70 px-2.5 py-2">
       <p className={cn("text-lg font-semibold tabular-nums", tone)}>{value}</p>
-      <p className="text-[11px] leading-tight text-muted-foreground">{label}</p>
+      <p className="text-[12px] leading-tight text-muted-foreground">{label}</p>
     </div>
   );
 }
@@ -466,10 +464,10 @@ function Sum({ label, value, before, dot, tone, invert, strong, href, t }: {
 }) {
   const body = (
     <>
-      <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", dot)} />{label}</span>
+      <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", dot)} />{label}</span>
       <span className="flex items-baseline gap-2">
         <span className={cn("font-semibold tabular-nums tracking-tight", strong ? "text-2xl" : "text-xl", tone)}>{money(value)}</span>
-        {before > 0 ? <Delta value={change(value, before)} invert={invert} /> : value > 0 ? <span className="text-[10px] text-muted-foreground">{t.ctx("finance", "new")}</span> : null}
+        {before > 0 ? <Delta value={change(value, before)} invert={invert} /> : value > 0 ? <span className="text-[11px] text-muted-foreground">{t.ctx("finance", "new")}</span> : null}
       </span>
     </>
   );
@@ -482,7 +480,7 @@ function Figure({ label, value, sub, delta, unit = "%" }: { label: string; value
     <div className="min-w-0">
       <p className="truncate text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 truncate text-xl font-semibold tabular-nums">{value}</p>
-      {sub && <p className="line-clamp-2 text-[11px] leading-snug text-muted-foreground">{sub}</p>}
+      {sub && <p className="line-clamp-2 text-[12px] leading-snug text-muted-foreground">{sub}</p>}
       {typeof delta === "number" && <div className="mt-1"><Delta value={delta} unit={unit} /></div>}
     </div>
   );
@@ -491,9 +489,9 @@ function Figure({ label, value, sub, delta, unit = "%" }: { label: string; value
 function Mini({ label, value, sub, center }: { label: string; value: string; sub?: string; center?: boolean }) {
   return (
     <div className={cn("min-w-0 px-2 py-2", center && "text-center")}>
-      <p className="text-[11px] leading-snug text-muted-foreground">{label}</p>
+      <p className="text-[12px] leading-snug text-muted-foreground">{label}</p>
       <p className="font-semibold tabular-nums">{value}</p>
-      {sub && <p className="text-[11px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="text-[12px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }

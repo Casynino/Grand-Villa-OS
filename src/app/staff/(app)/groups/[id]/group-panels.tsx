@@ -119,21 +119,21 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
                     <Link href={`/staff/reservations/${r.id}`} className="inline-flex items-center gap-2 font-semibold hover:underline">
                       <span className="grid size-9 place-items-center rounded-xl bg-[#141c2f] text-sm font-bold tabular-nums text-(--staff-gold)">{r.room?.number ?? "—"}</span>
                     </Link>
-                    <p className="mt-1 text-[11px] text-muted-foreground">{r.room?.type ? t(r.room.type) : null}</p>
+                    <p className="mt-1 text-[12px] text-muted-foreground">{r.room?.type ? t(r.room.type) : null}</p>
                   </td>
                   <td className="px-2 py-3">
                     <Link href={`/staff/reservations/${r.id}`} className="font-medium hover:underline">{r.guest.fullName}</Link>
                     {r.occupants.length > 0 && <p className="text-xs text-muted-foreground">+ {r.occupants.map((o) => o.fullName).join(", ")}</p>}
-                    <p className="text-[11px] text-muted-foreground"><span className="font-mono">{r.reference}</span> · {t.plural(r.adults + r.children, "{n} guest", "{n} guests")}</p>
+                    <p className="text-[12px] text-muted-foreground"><span className="font-mono">{r.reference}</span> · {t.plural(r.adults + r.children, "{n} guest", "{n} guests")}</p>
                   </td>
                   <td className="px-2 py-3 text-xs">
                     {t.date(r.arrival)} → {t.date(r.departure)}
                     <span className="block text-muted-foreground">{t.plural(r.nights, "{n} night", "{n} nights")} · {t("{price}/night", { price: formatTZS(r.rate - r.discount) })}</span>
                   </td>
                   <td className="px-2 py-3">
-                    <span className={cn("inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold", meta.className)}>{t(meta.label)}</span>
+                    <span className={cn("inline-flex whitespace-nowrap rounded-md border px-2 py-0.5 text-[12px] font-semibold", meta.className)}>{t(meta.label)}</span>
                     {(r.status === "RESERVED" || r.status === "CONFIRMED") && r.arrival <= today && (
-                      <span className={cn("mt-1 block text-[11px]", ready ? "text-emerald-700" : "text-orange-700")}>{ready ? t("Room ready") : t("Room not ready")}</span>
+                      <span className={cn("mt-1 block text-[12px]", ready ? "text-emerald-700" : "text-orange-700")}>{ready ? t("Room ready") : t("Room not ready")}</span>
                     )}
                   </td>
                   <td className="px-2 py-3 text-right tabular-nums">{formatTZS(r.roomCharge).replace("TZS ", "")}</td>
@@ -141,12 +141,12 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
                   <td className="px-2 py-3 text-right tabular-nums">{r.paid ? formatTZS(r.paid).replace("TZS ", "") : "—"}</td>
                   <td className={cn("px-2 py-3 text-right font-semibold tabular-nums", r.billTo !== "GROUP" && r.balance > 0 ? "text-rose-700" : "")}>
                     {r.balance > 0 ? formatTZS(r.balance).replace("TZS ", "") : "—"}
-                    {r.billTo === "GROUP" && r.balance > 0 && <span className="block text-[10px] font-normal text-muted-foreground">{t("to the group bill")}</span>}
+                    {r.billTo === "GROUP" && r.balance > 0 && <span className="block text-[11px] font-normal text-muted-foreground">{t("to the group bill")}</span>}
                   </td>
                   <td className="px-4 py-3 text-xs">
                     {r.billTo === "GROUP" ? <span className="font-medium text-violet-700">{t("Group pays")}</span> : <span className="font-medium text-amber-700">{t("Own bill")}</span>}
                     {r.invoices.map((i) => (
-                      <Link key={i.id} href={`/staff/invoices/${i.id}`} className="mt-0.5 block font-mono text-[11px] text-muted-foreground hover:underline">{i.number} · {t(INVOICE_STATUS_META[i.status].label).toLowerCase()}</Link>
+                      <Link key={i.id} href={`/staff/invoices/${i.id}`} className="mt-0.5 block font-mono text-[12px] text-muted-foreground hover:underline">{i.number} · {t(INVOICE_STATUS_META[i.status].label).toLowerCase()}</Link>
                     ))}
                   </td>
                 </tr>
@@ -339,7 +339,7 @@ export function EditGroup({ g, companies, canApproveCredit }: { g: GroupView; co
             <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("Kind of group")}>
               {GROUP_TYPES.map(({ v, label, icon: TI }) => (
                 <button key={v} type="button" role="radio" aria-checked={f.type === v} onClick={() => setF({ ...f, type: v })}
-                  className={cn("inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium", f.type === v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+                  className={cn("inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium", f.type === v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
                   <TI className="size-3.5" />{t(label)}
                 </button>
               ))}
@@ -391,7 +391,7 @@ export function EditGroup({ g, companies, canApproveCredit }: { g: GroupView; co
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">{t("Pay within")}</span>
-              {PAYMENT_TERMS.map((d) => <button key={d} type="button" onClick={() => setF({ ...f, terms: d })} className={cn("rounded-full border px-2.5 py-0.5 text-xs", f.terms === d ? "border-foreground bg-foreground text-background" : "border-border")}>{d === 0 ? t.ctx("terms", "Now") : termsLabel(d, t)}</button>)}
+              {PAYMENT_TERMS.map((d) => <button key={d} type="button" onClick={() => setF({ ...f, terms: d })} className={cn("rounded-md border px-2.5 py-0.5 text-xs", f.terms === d ? "border-foreground bg-foreground text-background" : "border-border")}>{d === 0 ? t.ctx("terms", "Now") : termsLabel(d, t)}</button>)}
             </div>
             <Textarea rows={3} value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} placeholder={t("Notes for staff")} aria-label={t("Notes")} />
           </div>
@@ -434,8 +434,8 @@ export function FinalizeGroup({ groupId, payer, review, autoOpen = false }: {
             </DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-2 text-center">
-            <div className="rounded-2xl bg-muted/60 p-2.5"><p className="text-2xl font-bold tabular-nums">{review.rooms.length}</p><p className="text-[11px] text-muted-foreground">{t("rooms")}</p></div>
-            <div className="rounded-2xl bg-muted/60 p-2.5"><p className="text-2xl font-bold tabular-nums">{review.guests}</p><p className="text-[11px] text-muted-foreground">{t("guests")}</p></div>
+            <div className="rounded-2xl bg-muted/60 p-2.5"><p className="text-2xl font-bold tabular-nums">{review.rooms.length}</p><p className="text-[12px] text-muted-foreground">{t("rooms")}</p></div>
+            <div className="rounded-2xl bg-muted/60 p-2.5"><p className="text-2xl font-bold tabular-nums">{review.guests}</p><p className="text-[12px] text-muted-foreground">{t("guests")}</p></div>
           </div>
           <ul className="max-h-48 divide-y divide-border/60 overflow-y-auto rounded-2xl border border-border/70 text-sm">
             {review.rooms.map((r) => (

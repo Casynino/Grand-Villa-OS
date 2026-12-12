@@ -90,11 +90,11 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
         {o.status !== "CANCELLED" && <Link href={`/staff/restaurant-bill?order=${o.id}`} className={buttonVariants({ size: "sm" })}><Printer />{["COMPLETED", "COLLECTED"].includes(o.status) ? t("Print / download receipt") : t("Print / download bill")}</Link>}
       </div>
 
-      <section className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#131c31] via-[#121826] to-[#101625] p-5 text-white sm:p-6">
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#141c2f] p-5 text-white sm:p-6">
         <p className="font-mono text-xs text-white/60">{t("ORDER #{no} · {number}", { no: o.number.replace(/^ORD-\d{4}-0*/, ""), number: o.number })}</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-3xl font-semibold sm:text-4xl">{deliveryPlace(o, t)}</h1>
+            <h1 className="staff-title">{deliveryPlace(o, t)}</h1>
             <p className="text-sm text-white/70">
               {o.guestId && can(user, "guests.view") ? <Link href={`/staff/guests/${o.guestId}`} className="font-medium text-white hover:underline">{customer}</Link> : customer} · {o.type === "ROOM_SERVICE" ? t("Room service") : `${t("Restaurant")} · ${t(TYPE_LABEL[o.type])}`} · {t("from {source}", { source: t(ORDER_SOURCE[o.source] ?? o.source) })}
             </p>
@@ -105,11 +105,11 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
               </p>
             )}
           </div>
-          <span className={cn("rounded-full px-3 py-1 text-sm font-bold", o.status === "CANCELLED" ? "bg-rose-500/25 text-rose-100" : ["COMPLETED", "COLLECTED"].includes(o.status) ? "bg-white/15" : "bg-amber-400 text-[#0d1220]")}>{t(STATUS_LABEL[o.status])}</span>
+          <span className={cn("rounded-md px-3 py-1 text-sm font-bold", o.status === "CANCELLED" ? "bg-rose-500/25 text-rose-100" : ["COMPLETED", "COLLECTED"].includes(o.status) ? "bg-white/15" : "bg-amber-400 text-[#0d1220]")}>{t(STATUS_LABEL[o.status])}</span>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           {[[t("Created"), `${time(t, o.createdAt)} · ${day(t, o.createdAt)}`], [t("Waited to accept"), gap(t, o.createdAt, o.acceptedAt)], [t("Preparation"), gap(t, o.acceptedAt, o.readyAt)], [t("Serving"), gap(t, o.readyAt, o.deliveredAt)]].map(([k, v]) => (
-            <div key={k} className="rounded-2xl bg-white/[0.07] px-3 py-2 ring-1 ring-white/10"><p className="text-[11px] text-white/55">{k}</p><p className="font-semibold">{v}</p></div>
+            <div key={k} className="rounded-2xl bg-white/[0.07] px-3 py-2 ring-1 ring-white/10"><p className="text-[12px] text-white/55">{k}</p><p className="font-semibold">{v}</p></div>
           ))}
         </div>
       </section>
@@ -117,14 +117,14 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="space-y-5">
           <section className="rounded-3xl border border-border/70 bg-card p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><UtensilsCrossed className="size-4" />{t("What was ordered")}</h2>
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><UtensilsCrossed className="size-4" />{t("What was ordered")}</h2>
             {[[t("Food"), food], [t("Drinks"), drinks]].filter(([, xs]) => (xs as typeof food).length).map(([title, xs]) => (
               <div key={title as string} className="mt-3">
                 <p className="text-xs font-semibold text-muted-foreground">{title as string}</p>
                 <ul className="mt-1 divide-y divide-border/60">
                   {(xs as typeof food).map((i) => (
                     <li key={i.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                      <span><span className="font-semibold tabular-nums">{i.quantity} ×</span> {orderItemName(i, t)}{i.preparedAt && <span className="ml-2 text-[11px] text-emerald-700">{t("done {time}", { time: time(t, i.preparedAt) })}</span>}</span>
+                      <span><span className="font-semibold tabular-nums">{i.quantity} ×</span> {orderItemName(i, t)}{i.preparedAt && <span className="ml-2 text-[12px] text-emerald-700">{t("done {time}", { time: time(t, i.preparedAt) })}</span>}</span>
                       {money && <span className="shrink-0 tabular-nums text-muted-foreground">{formatTZS(i.lineTotal)}</span>}
                     </li>
                   ))}
@@ -138,14 +138,14 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
                 {o.drinksSubtotal > 0 && <div className="flex justify-between text-muted-foreground"><dt>{t("Drinks")}</dt><dd className="tabular-nums">{formatTZS(o.drinksSubtotal)}</dd></div>}
                 {o.serviceFee > 0 && <div className="flex justify-between text-muted-foreground"><dt>{t("Room service")}</dt><dd className="tabular-nums">{formatTZS(o.serviceFee)}</dd></div>}
                 <div className="flex justify-between text-base font-semibold"><dt>{t("Total")}</dt><dd className="tabular-nums">{formatTZS(o.total)}</dd></div>
-                <p className="text-[11px] text-muted-foreground">{t("Prices as they were when the order was placed.")}</p>
+                <p className="text-[12px] text-muted-foreground">{t("Prices as they were when the order was placed.")}</p>
               </dl>
             )}
           </section>
 
           {money && (
             <section className="rounded-3xl border border-border/70 bg-card p-5">
-              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><Wallet className="size-4" />{t("Payment")}</h2>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><Wallet className="size-4" />{t("Payment")}</h2>
               <p className={cn("mt-3 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium",
                 o.settlement === "ROOM" ? "bg-violet-500/10 text-violet-800" : o.paymentStatus === "PAID" ? "bg-emerald-500/10 text-emerald-800" : o.paymentStatus === "PENDING_CONFIRMATION" ? "bg-amber-500/10 text-amber-800" : "bg-rose-500/10 text-rose-800")}>
                 {o.settlement === "ROOM" ? <BedDouble className="size-4" /> : <Wallet className="size-4" />}
@@ -194,10 +194,10 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
 
           <section className="rounded-3xl border border-border/70 bg-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><HandPlatter className="size-4" />{t("Waiters")}</h2>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><HandPlatter className="size-4" />{t("Waiters")}</h2>
               {!["COMPLETED", "COLLECTED", "CANCELLED"].includes(o.status) && (o.assignedTo
-                ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700"><UserRoundCheck className="size-3.5" />{t("Waiter · {name}", { name: first(o.assignedTo.fullName) })}</span>
-                : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700"><UserRoundSearch className="size-3.5" />{t("No waiter yet")}</span>)}
+                ? <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700"><UserRoundCheck className="size-3.5" />{t("Waiter · {name}", { name: first(o.assignedTo.fullName) })}</span>
+                : <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700"><UserRoundSearch className="size-3.5" />{t("No waiter yet")}</span>)}
             </div>
             {waiters.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">{o.assignedTo ? t("{name} is serving it.", { name: first(o.assignedTo.fullName) }) : t("No waiter on this order.")}</p> : (
               <ol className="mt-3 space-y-2.5">
@@ -224,7 +224,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
         </div>
 
         <section className="rounded-3xl border border-border/70 bg-card p-5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><Clock className="size-4" />{t("History")}</h2>
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><Clock className="size-4" />{t("History")}</h2>
           <ol className="relative mt-4 space-y-4 border-l border-border pl-6">
             {o.events.map((e) => {
               const same = e.from === e.to;

@@ -119,7 +119,7 @@ function TransferBody({ onOpenChange, title, what, exceptId, anyone = false, onT
                           {w.onShiftSince && <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-popover bg-emerald-500" aria-label={t("On shift")} />}
                         </span>
                         <span className="min-w-0 flex-1 leading-tight">
-                          <span className="flex min-w-0 items-baseline gap-2"><span className="truncate text-[15px] font-semibold">{first(w.name)}</span>{w.number && <span className="shrink-0 font-mono text-[11px] text-muted-foreground">{w.number}</span>}</span>
+                          <span className="flex min-w-0 items-baseline gap-2"><span className="truncate text-[15px] font-semibold">{first(w.name)}</span>{w.number && <span className="shrink-0 font-mono text-[12px] text-muted-foreground">{w.number}</span>}</span>
                           <span className="mt-0.5 block truncate text-xs text-muted-foreground">{w.onShiftSince ? t("On shift · since {time}", { time: t.time(w.onShiftSince) }) : t("Not on shift")}</span>
                         </span>
                         <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition",
@@ -139,17 +139,17 @@ function TransferBody({ onOpenChange, title, what, exceptId, anyone = false, onT
         <div className="flex flex-wrap gap-1.5">
           {REASONS.map((r) => (
             <button key={r} type="button" onClick={() => setReason(r)}
-              className={cn("rounded-full border px-3 py-1 text-xs font-medium transition",
+              className={cn("rounded-md border px-3 py-1 text-xs font-medium transition",
                 reason === r ? "border-[oklch(0.75_0.12_80/0.7)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border text-muted-foreground hover:bg-muted hover:text-foreground")}>{t(r)}</button>
           ))}
         </div>
         <Textarea id="transfer-reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Or say why…")} className="resize-none" />
         <button type="button" disabled={pending || !ready} onClick={submit}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100">
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#ffbe6b] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100">
           {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRightLeft className="size-4" />}
           {chosen ? t("Transfer to {name}", { name: first(chosen.name) }) : t("Pick who takes it")}
         </button>
-        <p className="text-center text-[11px] text-muted-foreground">{t("The new waiter sees it at once; the reason stays in the history.")}</p>
+        <p className="text-center text-[12px] text-muted-foreground">{t("The new waiter sees it at once; the reason stays in the history.")}</p>
       </div>
     </>
   );
@@ -164,7 +164,7 @@ function Who({ name, label, placeholder }: { name: string | null; label: string;
   return (
     <span className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-1.5 py-1">
       {name
-        ? <Initials name={name} className="size-8 text-[11px]" />
+        ? <Initials name={name} className="size-8 text-[12px]" />
         : <span className="size-8 shrink-0 rounded-full border-2 border-dashed border-white/30" />}
       <span className="min-w-0 leading-tight">
         <span className="block text-xs font-semibold text-white/60">{label}</span>

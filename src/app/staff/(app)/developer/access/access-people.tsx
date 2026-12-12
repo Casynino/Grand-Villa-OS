@@ -120,8 +120,8 @@ function PersonRow({ p, now, timezone, ask }: { p: AccessPersonView; now: Date; 
             <span className="font-semibold break-words">{p.fullName}</span>
             {p.isActive
               ? <span className="text-xs font-medium text-emerald-700">{t.ctx("account", "Active")}</span>
-              : <span className="rounded-full bg-rose-500/12 px-2 py-0.5 text-xs font-medium text-rose-700">{t.ctx("account", "Suspended")}</span>}
-            <span className="rounded-full bg-[oklch(0.72_0.12_80/0.14)] px-2 py-0.5 text-xs font-medium text-[oklch(0.45_0.1_75)]">{t(p.roleName)}</span>
+              : <span className="rounded-md bg-rose-500/12 px-2 py-0.5 text-xs font-medium text-rose-700">{t.ctx("account", "Suspended")}</span>}
+            <span className="rounded-md bg-[oklch(0.72_0.12_80/0.14)] px-2 py-0.5 text-xs font-medium text-[oklch(0.45_0.1_75)]">{t(p.roleName)}</span>
           </p>
           <p className="text-sm break-all text-muted-foreground">{p.email}</p>
           <p className="text-xs text-muted-foreground" title={last ? t.dateTime(last, timezone) : undefined}>

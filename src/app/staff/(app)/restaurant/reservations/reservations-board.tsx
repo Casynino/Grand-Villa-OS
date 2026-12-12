@@ -93,27 +93,26 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
   return (
     <div className="w-full space-y-5">
       {/* The day at a glance */}
-      <header className="relative overflow-hidden rounded-3xl bg-[#141c2f] text-white ring-1 ring-white/10">
-        <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-violet-500/25 text-violet-100 ring-1 ring-violet-300/30"><CalendarClock className="size-6" /></span>
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-[12rem] flex-1">
             <p className="text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}{hotelGuests ? ` · ${t("Hotel guests")}` : ""}</p>
-            <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Table reservations")}</h1>
-            <p className="mt-0.5 text-xs text-white/60">{q ? t("Found for “{q}”", { q }) : label} · {coming.length ? `${t("{n} coming", { n: coming.length })}, ${t("{n} people", { n: coming.reduce((sum, r) => sum + r.guests, 0) })}` : t("nobody coming yet")}</p>
+            <h1 className="staff-title">{t("Table reservations")}</h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">{q ? t("Found for “{q}”", { q }) : label} · {coming.length ? `${t("{n} coming", { n: coming.length })}, ${t("{n} people", { n: coming.reduce((sum, r) => sum + r.guests, 0) })}` : t("nobody coming yet")}</p>
           </div>
-          <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-[#eab669] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>
+          <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-[#ffbe6b] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>
         </div>
-        <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
           {[
             { label: t("Coming"), value: coming.length, sub: t("booked or confirmed"), tone: "text-violet-700" },
-            { label: t("People expected"), value: coming.reduce((sum, r) => sum + r.guests, 0), sub: t("at those tables"), tone: "text-white" },
+            { label: t("People expected"), value: coming.reduce((sum, r) => sum + r.guests, 0), sub: t("at those tables"), tone: "text-foreground" },
             { label: t("Seated"), value: seated, sub: t("already at their table"), tone: "text-emerald-700" },
-            { label: t("Cancelled · no-show"), value: gone, sub: t("kept on record"), tone: gone ? "text-rose-700" : "text-white/50" },
+            { label: t("Cancelled · no-show"), value: gone, sub: t("kept on record"), tone: gone ? "text-rose-700" : "text-muted-foreground" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#141c2f] px-5 py-3">
-              <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
+            <div key={x.label} className="bg-card px-5 py-3">
+              <dt className="text-xs font-semibold text-muted-foreground">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
-              <p className="text-[11px] text-white/40">{x.sub}</p>
+              <p className="text-[12px] text-muted-foreground">{x.sub}</p>
             </div>
           ))}
         </dl>
@@ -134,7 +133,7 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
                 return (
                   <button key={d} type="button" onClick={() => go({ day: d, view: null })} aria-pressed={on}
                     className={cn("flex min-w-[3.25rem] flex-1 shrink-0 flex-col items-center rounded-xl px-2 py-1.5 transition lg:flex-none lg:px-2.5", on ? "bg-violet-500/20 text-foreground ring-1 ring-violet-400/50" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider">{d === today ? t("Today") : d === addDay(today, 1) ? t("Tmrw") : dt.toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" })}</span>
+                    <span className="text-[11px] font-semibold">{d === today ? t("Today") : d === addDay(today, 1) ? t("Tmrw") : dt.toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" })}</span>
                     <span className="text-base font-semibold tabular-nums">{dt.getUTCDate()}</span>
                   </button>
                 );
@@ -223,8 +222,8 @@ function ReservationItem({ r, nowMin, room, onEdit, onMove, onCancel }: { r: Gro
         {/* The time */}
         <div className={cn("flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 border-r py-3 sm:w-20", open(r) ? "border-violet-500/20 bg-violet-500/[0.08]" : "border-border/40 bg-muted/30")}>
           <span className={cn("text-lg font-semibold leading-none tabular-nums sm:text-xl", open(r) ? "text-violet-700" : "text-muted-foreground")}>{r.clock.time}</span>
-          {late ? <span className="rounded-full bg-amber-500/20 px-1.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-700">{t("Late")}</span>
-            : <span className={cn("rounded-full px-1.5 text-[9.5px] font-semibold", st.tone)}>{t(st.label)}</span>}
+          {late ? <span className="rounded-full bg-amber-500/20 px-1.5 text-[10.5px] font-bold text-amber-700">{t("Late")}</span>
+            : <span className={cn("rounded-full px-1.5 text-[10.5px] font-semibold", st.tone)}>{t(st.label)}</span>}
         </div>
         {/* Who, how many, where */}
         <div className="flex min-w-0 flex-1 items-start gap-3 px-3 py-3 sm:px-3.5">
@@ -232,18 +231,18 @@ function ReservationItem({ r, nowMin, room, onEdit, onMove, onCancel }: { r: Gro
           <div className="min-w-0 flex-1 leading-tight">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="truncate text-[15px] font-semibold">{r.customer.name}</span>
-              {room && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-violet-700"><BedDouble className="size-3" />{t("Room {room}", { room })}</span>}
-              <span className="font-mono text-[10.5px] text-muted-foreground">{r.reference}</span>
+              {room && <span className="inline-flex items-center gap-1 rounded-md bg-violet-500/15 px-2 py-0.5 text-[11.5px] font-semibold text-violet-700"><BedDouble className="size-3" />{t("Room {room}", { room })}</span>}
+              <span className="font-mono text-[11.5px] text-muted-foreground">{r.reference}</span>
             </p>
             <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
               <span className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1"><Users className="size-3 text-muted-foreground" />{people(r.guests, t)}</span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1"><Store className="size-3 text-muted-foreground" />{tablesLabel(r.party, t)}{r.party.length > 1 && <span className="ml-0.5 rounded-full bg-violet-500/15 px-1.5 text-[10px] font-semibold text-violet-700">{t("{n} tables", { n: r.party.length })}</span>}</span>
+              <span className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1"><Store className="size-3 text-muted-foreground" />{tablesLabel(r.party, t)}{r.party.length > 1 && <span className="ml-0.5 rounded-full bg-violet-500/15 px-1.5 text-[11px] font-semibold text-violet-700">{t("{n} tables", { n: r.party.length })}</span>}</span>
               {r.customer.phone && <a href={`tel:${r.customer.phone}`} className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1 tabular-nums hover:text-foreground"><Phone className="size-3 text-muted-foreground" />{r.customer.phone}</a>}
             </p>
             {r.notes && <p className="mt-2 rounded-lg border-l-2 border-violet-400/50 bg-violet-500/[0.05] px-2.5 py-1 text-xs text-foreground/85">{r.notes}</p>}
             {r.status === "CANCELLED" && r.cancelReason && <p className="mt-1.5 text-xs text-muted-foreground">{t("Cancelled — {reason}", { reason: r.cancelReason })}</p>}
             {r.session && <Link href="/staff/restaurant/tables" className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline">{t("At the table · session #{no} →", { no: r.session.number.replace(/^TS-\d{4}-0*/, "") })}</Link>}
-            {r.moves.length > 0 && <p className="mt-1 text-[11px] text-muted-foreground">{r.moves.map((m) => m.by ? t("Moved {from} → {to} by {name}", { from: t(m.from.replace(/ — .*/, "")), to: t(m.to), name: m.by }) : t("Moved {from} → {to}", { from: t(m.from.replace(/ — .*/, "")), to: t(m.to) })).join(" · ")}</p>}
+            {r.moves.length > 0 && <p className="mt-1 text-[12px] text-muted-foreground">{r.moves.map((m) => m.by ? t("Moved {from} → {to} by {name}", { from: t(m.from.replace(/ — .*/, "")), to: t(m.to), name: m.by }) : t("Moved {from} → {to}", { from: t(m.from.replace(/ — .*/, "")), to: t(m.to) })).join(" · ")}</p>}
           </div>
         </div>
         {/* What to do */}
@@ -300,7 +299,7 @@ function MoveReservation({ r: g, tables, onClose }: { r: Group; tables: TableOpt
             <div className="flex flex-wrap gap-1.5">
               {g.party.map((x) => (
                 <button key={x.id} type="button" onClick={() => { setFromId(x.id); setTo(null); }} aria-pressed={x.id === fromId}
-                  className={cn("rounded-full border px-3 py-1 text-xs font-medium", x.id === fromId ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(x.table.name)}</button>
+                  className={cn("rounded-md border px-3 py-1 text-xs font-medium", x.id === fromId ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(x.table.name)}</button>
               ))}
             </div>
           </div>
@@ -344,7 +343,7 @@ function CancelReservation({ r, onClose }: { r: Row; onClose: () => void }) {
         </DialogHeader>
         <div className="flex flex-wrap gap-1.5">
           {[msg("They called to cancel"), msg("Booked by mistake"), msg("Changed to another day")].map((x) => (
-            <button key={x} type="button" onClick={() => setReason(x)} className={cn("rounded-full border px-3 py-1 text-xs font-medium", reason === x ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(x)}</button>
+            <button key={x} type="button" onClick={() => setReason(x)} className={cn("rounded-md border px-3 py-1 text-xs font-medium", reason === x ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(x)}</button>
           ))}
         </div>
         <Input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} placeholder={t("Or write the reason")} />

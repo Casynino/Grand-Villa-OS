@@ -68,18 +68,18 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-(--staff-gold)">{t("Company account")}</p>
-            <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{c.companyName}</h1>
+            <h1 className="mt-1 staff-title">{c.companyName}</h1>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/60">
               {c.contactPerson && <span className="inline-flex items-center gap-1.5"><Users className="size-3.5" />{c.contactPerson}</span>}
               {c.phone && <a href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5" />{c.phone}</a>}
               {c.email && <a href={`mailto:${c.email}`} className="inline-flex items-center gap-1.5 hover:text-white"><Mail className="size-3.5" />{c.email}</a>}
             </div>
-            <div className="mt-4 flex flex-wrap gap-1.5 text-[11px] font-medium">
-              <span className={cn("rounded-full px-2.5 py-1", c.status === "ACTIVE" ? "bg-emerald-500/20 text-emerald-700" : "bg-rose-500/20 text-rose-700")}>{c.status === "ACTIVE" ? t("Active") : c.status === "ON_HOLD" ? t("Suspended") : t("Inactive")}</span>
-              <span className="rounded-full bg-white/10 px-2.5 py-1">{billToLabel(c.defaultBillTo as BillTo, c.defaultCovers, t)}</span>
-              <span className="rounded-full bg-white/10 px-2.5 py-1">{termsLabel(c.paymentTermDays, t)}</span>
-              <span className="rounded-full bg-white/10 px-2.5 py-1">{c.consolidateInvoices ? t("One invoice for many stays") : t("One invoice per stay")}</span>
-              {c.taxId && <span className="rounded-full bg-white/10 px-2.5 py-1">{t("TIN {tin}", { tin: c.taxId })}</span>}
+            <div className="mt-4 flex flex-wrap gap-1.5 text-[12px] font-medium">
+              <span className={cn("rounded-md px-2.5 py-1", c.status === "ACTIVE" ? "bg-emerald-500/20 text-emerald-700" : "bg-rose-500/20 text-rose-700")}>{c.status === "ACTIVE" ? t("Active") : c.status === "ON_HOLD" ? t("Suspended") : t("Inactive")}</span>
+              <span className="rounded-md bg-white/10 px-2.5 py-1">{billToLabel(c.defaultBillTo as BillTo, c.defaultCovers, t)}</span>
+              <span className="rounded-md bg-white/10 px-2.5 py-1">{termsLabel(c.paymentTermDays, t)}</span>
+              <span className="rounded-md bg-white/10 px-2.5 py-1">{c.consolidateInvoices ? t("One invoice for many stays") : t("One invoice per stay")}</span>
+              {c.taxId && <span className="rounded-md bg-white/10 px-2.5 py-1">{t("TIN {tin}", { tin: c.taxId })}</span>}
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -107,7 +107,7 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
               <>
                 <p className={cn("mt-1 text-lg font-semibold tabular-nums", (acct.available ?? 0) < 0 && "text-rose-700")}>{formatTZS(acct.available ?? 0)} <span className="text-xs font-normal text-white/45">{t("left")}</span></p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className={cn("h-full rounded-full", limitUsed >= 90 ? "bg-rose-400" : limitUsed >= 70 ? "bg-amber-300" : "bg-[#f3c278]")} style={{ width: `${limitUsed}%` }} /></div>
-                <p className="mt-1 text-[11px] text-white/45">{t("of {amount} limit", { amount: formatTZS(c.creditLimit) })}</p>
+                <p className="mt-1 text-[12px] text-white/45">{t("of {amount} limit", { amount: formatTZS(c.creditLimit) })}</p>
               </>
             )}
           </div>
@@ -127,7 +127,7 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
                     <Link href={`/staff/invoices/${i.id}`} className="flex items-center justify-between gap-3 py-3 hover:bg-muted/40">
                       <span>
                         <span className="font-mono font-semibold">{i.number}</span>
-                        <span className="block text-[11px] text-muted-foreground">{t("of {amount}", { amount: formatTZS(i.netAmount) })}{i.paidAmount ? ` · ${t("{amount} paid", { amount: formatTZS(i.paidAmount) })}` : ""}{d ? ` · ${t("due {date}", { date: t.date(d) })}` : ""}</span>
+                        <span className="block text-[12px] text-muted-foreground">{t("of {amount}", { amount: formatTZS(i.netAmount) })}{i.paidAmount ? ` · ${t("{amount} paid", { amount: formatTZS(i.paidAmount) })}` : ""}{d ? ` · ${t("due {date}", { date: t.date(d) })}` : ""}</span>
                       </span>
                       <span className="text-right">
                         <span className="block font-semibold tabular-nums">{formatTZS(i.balanceAmount)}</span>
@@ -147,7 +147,7 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
               {c.invoices.map((i) => (
                 <li key={i.id}>
                   <Link href={`/staff/invoices/${i.id}`} className="flex items-center justify-between gap-2 py-2 hover:bg-muted/40">
-                    <span className="font-mono">{i.number}<span className="ml-2 font-sans text-[11px] text-muted-foreground">{i.issueDate ? t.date(fromDbDate(i.issueDate)) : t("draft")}</span></span>
+                    <span className="font-mono">{i.number}<span className="ml-2 font-sans text-[12px] text-muted-foreground">{i.issueDate ? t.date(fromDbDate(i.issueDate)) : t("draft")}</span></span>
                     <span className="flex items-center gap-2"><Badge variant="outline" className={INVOICE_STATUS_META[i.status].className}>{t(INVOICE_STATUS_META[i.status].label)}</Badge><span className="w-24 text-right tabular-nums">{formatTZS(i.netAmount)}</span></span>
                   </Link>
                 </li>
@@ -166,14 +166,14 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
         {c.reservations.length === 0 ? <p className="py-4 text-sm text-muted-foreground">{t("No stays yet. Use “Book for them”, or choose the company under “Who pays” when booking.")}</p> : (
           <div className="overflow-x-auto">
             <table data-stack className="w-full text-sm">
-              <thead><tr className="border-b border-border text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+              <thead><tr className="border-b border-border text-left text-[12px] text-muted-foreground">
                 <th className="py-2 font-medium">{t("Guest")}</th><th className="py-2 font-medium">{t("Room")}</th><th className="py-2 font-medium">{t("Stay")}</th><th className="hidden py-2 font-medium md:table-cell">{t("Who pays")}</th>
                 <th className="py-2 font-medium">{t("Status")}</th><th className="py-2 text-right font-medium">{t("Stay total")}</th><th className="py-2 text-right font-medium">{t("On invoice")}</th>
               </tr></thead>
               <tbody>
                 {c.reservations.map((r) => (
                   <tr key={r.id} className="border-b border-border/50 hover:bg-muted/40">
-                    <td className="py-2.5"><Link href={`/staff/reservations/${r.id}`} className="inline-flex items-center gap-1 font-medium hover:underline">{r.guest.fullName}<ArrowUpRight className="size-3 opacity-50" /></Link><span className="block font-mono text-[11px] text-muted-foreground">{r.reference}</span></td>
+                    <td className="py-2.5"><Link href={`/staff/reservations/${r.id}`} className="inline-flex items-center gap-1 font-medium hover:underline">{r.guest.fullName}<ArrowUpRight className="size-3 opacity-50" /></Link><span className="block font-mono text-[12px] text-muted-foreground">{r.reference}</span></td>
                     <td className="py-2.5 tabular-nums">{r.rooms.map((x) => x.room.number).join(", ") || "—"}</td>
                     <td className="py-2.5 text-xs">{t.date(fromDbDate(r.arrivalDate))} → {t.date(fromDbDate(r.departureDate))}</td>
                     <td className="hidden py-2.5 text-xs text-muted-foreground md:table-cell">{billToLabel(r.billTo as BillTo, r.companyCovers, t)}</td>
@@ -207,14 +207,14 @@ function Figure({ label, value, note, gold, warn }: { label: string; value: stri
     <div className={cn("bg-[#141c2f]/70 px-5 py-4", gold && "bg-[#cd933c]/15")}>
       <p className="text-xs text-white/45">{label}</p>
       <p className={cn("mt-1 text-lg font-semibold tabular-nums", gold && "text-2xl text-(--staff-gold)")}>{value}</p>
-      <p className={cn("mt-0.5 text-[11px]", warn ? "font-medium text-rose-700" : "text-white/45")}>{note}</p>
+      <p className={cn("mt-0.5 text-[12px]", warn ? "font-medium text-rose-700" : "text-white/45")}>{note}</p>
     </div>
   );
 }
 
 function DueChip({ days, t }: { days: number; t: T }) {
   return (
-    <span className={cn("mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold",
+    <span className={cn("mt-0.5 inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold",
       days < 0 ? "bg-rose-500/15 text-rose-700" : days <= 7 ? "bg-amber-500/15 text-amber-700" : "bg-muted text-muted-foreground")}>
       {days < 0 ? t.plural(-days, "Overdue {n} day", "Overdue {n} days") : days === 0 ? t("Due today") : t.plural(days, "Due in {n} day", "Due in {n} days")}
     </span>

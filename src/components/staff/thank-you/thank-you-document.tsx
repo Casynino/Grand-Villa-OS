@@ -67,7 +67,7 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
               {s.tagline && <p className="text-xs text-[#f3c278]/85">{t(s.tagline)}</p>}
             </div>
           </div>
-          <p className="rounded-full bg-white/[0.08] px-3 py-1 text-xs font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur-sm">{t("Guest departure")}</p>
+          <p className="rounded-md bg-white/[0.08] px-3 py-1 text-xs font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur-sm">{t("Guest departure")}</p>
         </div>
         <div className={cn("absolute inset-x-7 bottom-7 sm:inset-x-10", reveal)}>
           <p className="text-xs font-semibold text-[#f3c278]">{t("With our warmest thanks")}</p>
@@ -75,7 +75,7 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
           <p className="mt-2 max-w-xl text-sm text-white/75">{t("Thank you for choosing {hotel}. It was a pleasure to have you with us.", { hotel: s.hotelName })}</p>
         </div>
       </header>
-      <div className="h-1 bg-gradient-to-r from-[#8c591a] via-[#f3c278] to-[#8c591a]" />
+      <div className="h-1 bg-[#e59a3a]" />
 
       <div className="space-y-7 px-7 py-8 sm:px-10">
         {/* Message + the stay at a glance */}
@@ -153,7 +153,7 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
             {qr && (
               <div className="flex flex-col items-center justify-center gap-2 self-center rounded-2xl bg-[#f7f7f5] p-4 text-center text-[#171c29]">
                 <span className="block size-[108px] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
-                <span className="text-[11px] font-medium leading-tight text-[#605222]">{t.rich("Scan to book<l>your next stay</l>", { l: (c) => <><br />{c}</> })}</span>
+                <span className="text-[12px] font-medium leading-tight text-[#605222]">{t.rich("Scan to book<l>your next stay</l>", { l: (c) => <><br />{c}</> })}</span>
               </div>
             )}
           </div>
@@ -171,7 +171,7 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
           {s.facebookUrl && <span>Facebook · {s.facebookUrl.replace(/^https?:\/\/(www\.)?facebook\.com\//, "").replace(/\/$/, "")}</span>}
           {s.tiktokUrl && <span>TikTok · {s.tiktokUrl.replace(/^https?:\/\/(www\.)?tiktok\.com\//, "").replace(/[/?].*$/, "")}</span>}
         </div>
-        <p className="mt-2 text-[10px] text-[#6e778a]">{t("Prepared {date} · reservation {reference}. Thank you for staying with us.", { date: at(preparedAt.toISOString(), t), reference: note.reference })}</p>
+        <p className="mt-2 text-[11px] text-[#6e778a]">{t("Prepared {date} · reservation {reference}. Thank you for staying with us.", { date: at(preparedAt.toISOString(), t), reference: note.reference })}</p>
       </footer>
     </article>
   );

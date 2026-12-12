@@ -116,7 +116,7 @@ export function AddAccountForm({ roles, close }: { roles: RoleChoice[]; close: (
                 {roles.map((r) => (
                   <label key={r.id} className="cursor-pointer">
                     <input type="radio" name="roleId" value={r.id} checked={roleId === r.id} onChange={() => setRoleId(r.id)} className="peer sr-only" />
-                    <span className={cn("inline-flex h-10 items-center rounded-full sm:h-9 border border-border px-3.5 text-sm transition-colors", "hover:bg-muted peer-checked:border-transparent peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring")}>{t(r.name)}</span>
+                    <span className={cn("inline-flex h-10 items-center rounded-md sm:h-9 border border-border px-3.5 text-sm transition-colors", "hover:bg-muted peer-checked:border-transparent peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring")}>{t(r.name)}</span>
                   </label>
                 ))}
               </div>

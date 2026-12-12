@@ -87,7 +87,7 @@ export function FinalCheck({ r, options, me, onDone, extra }: { r: StockReqView;
         </p>
       )}
       <label className="block space-y-1">
-        <span className="text-[11px] font-medium text-muted-foreground">{t("Kind of expense")}</span>
+        <span className="text-[12px] font-medium text-muted-foreground">{t("Kind of expense")}</span>
         <NativeSelect value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="h-10" disabled={blocked}>
           {options.categories.map((c) => <option key={c.id} value={c.id}>{t(c.name)}</option>)}
         </NativeSelect>

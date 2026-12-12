@@ -93,7 +93,7 @@ function Form({ onClose, tables, today, edit, table, hotelGuests }: { onClose: (
           <div className="space-y-2">
             <StayingGuestPicker guests={hotelGuests!} value={chosen?.id ?? null} autoFocus
               onChange={(id) => { const g = hotelGuests!.find((x) => x.id === id); setChosen(g ? { id: g.id, name: g.name } : null); setName(g?.name ?? ""); setPhone(g?.phone ?? ""); }} />
-            <p className="text-[11px] text-muted-foreground">{t("Reception reserves tables for guests staying in the hotel — anyone else books with the restaurant.")}</p>
+            <p className="text-[12px] text-muted-foreground">{t("Reception reserves tables for guests staying in the hotel — anyone else books with the restaurant.")}</p>
             {hotelGuest && !hotelGuest.phone && (
               <label className="block text-sm font-medium">{t("Their phone")}<Input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" maxLength={30} placeholder="0712 345 678" className="mt-1 tabular-nums" /></label>
             )}

@@ -80,7 +80,7 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
             )}
           </div>
         )}
-        <div className="mt-12 grid grid-cols-2 gap-8 text-[11px]">
+        <div className="mt-12 grid grid-cols-2 gap-8 text-[12px]">
           <div className="border-t border-black/30 pt-1.5"><p className="font-semibold">{person(by)}</p><p className="text-black/50">{t("Requested by")}</p></div>
           <div className="relative border-t border-black/30 pt-1.5">
             {(approved || done) && (

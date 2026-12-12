@@ -23,12 +23,12 @@ export async function ShiftPicker({ shifts, current, href, timezone, className }
             <Link key={s.id} href={href(s.id)} aria-current={on ? "page" : undefined}
               className={cn("flex min-w-[8.5rem] flex-col rounded-2xl border px-3 py-2 text-left transition",
                 on ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.12)] ring-1 ring-[oklch(0.75_0.12_80/0.45)]" : "border-border/70 bg-card hover:bg-muted/40")}>
-              <span className={cn("flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider", on ? "text-(--staff-gold)" : "text-muted-foreground")}>
+              <span className={cn("flex items-center gap-1.5 text-[12px] font-semibold", on ? "text-(--staff-gold)" : "text-muted-foreground")}>
                 {open && <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />}
                 {open ? t("This shift") : i === 0 || (i === 1 && !shifts[0].endedAt) ? t("Last shift") : day(s.startedAt)}
               </span>
               <span className="mt-0.5 text-sm font-semibold tabular-nums">{clock(s.startedAt)} → {s.endedAt ? clock(s.endedAt) : t("now")}</span>
-              <span className="text-[10.5px] text-muted-foreground">{day(s.startedAt)}</span>
+              <span className="text-[11.5px] text-muted-foreground">{day(s.startedAt)}</span>
             </Link>
           );
         })}

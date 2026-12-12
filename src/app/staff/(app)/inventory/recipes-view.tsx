@@ -43,10 +43,10 @@ export function RecipesView({ menu, items }: { menu: Dish[]; items: Stock[] }) {
             return (
               <li key={d.id}>
                 <button type="button" onClick={() => setSel(d.id)} aria-pressed={sel === d.id} className={cn("flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors", sel === d.id ? "bg-[oklch(0.75_0.12_80/0.12)]" : "hover:bg-muted/40")}>
-                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{t(d.name)}</span><span className="block truncate text-[11px] text-muted-foreground">{t(d.category.name)} · {tzs(d.price)}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{t(d.name)}</span><span className="block truncate text-[12px] text-muted-foreground">{t(d.category.name)} · {tzs(d.price)}</span></span>
                   {d.recipe.length ? (
-                    <span className="shrink-0 text-right text-[11px]"><span className="block font-semibold">{t.plural(d.recipe.length, "{n} item", "{n} items")}</span>{cost > 0 && <span className="text-muted-foreground">{t("cost {pct}%", { pct: Math.round((cost / Math.max(1, d.price)) * 100) })}</span>}</span>
-                  ) : <span className="shrink-0 text-[11px] text-muted-foreground/70">{t("no recipe")}</span>}
+                    <span className="shrink-0 text-right text-[12px]"><span className="block font-semibold">{t.plural(d.recipe.length, "{n} item", "{n} items")}</span>{cost > 0 && <span className="text-muted-foreground">{t("cost {pct}%", { pct: Math.round((cost / Math.max(1, d.price)) * 100) })}</span>}</span>
+                  ) : <span className="shrink-0 text-[12px] text-muted-foreground/70">{t("no recipe")}</span>}
                 </button>
               </li>
             );
@@ -82,7 +82,7 @@ function RecipeEditor({ dish, items, stock }: { dish: Dish; items: Stock[]; stoc
           const inStock = s ? convertQty(q, l.unit, s.unit) : null;
           return (
             <li key={l.itemId} className="grid grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_auto] items-center gap-2">
-              <span className="min-w-0"><span className="block truncate text-sm font-medium">{s?.name ?? "?"}</span><span className="block truncate text-[11px] text-muted-foreground">{s ? `${t(s.department.name)}${inStock != null && q > 0 && l.unit !== s.unit ? ` · ${inStock} ${t(unitOf(s.unit).plural)}` : ""}` : t("switched off")}</span></span>
+              <span className="min-w-0"><span className="block truncate text-sm font-medium">{s?.name ?? "?"}</span><span className="block truncate text-[12px] text-muted-foreground">{s ? `${t(s.department.name)}${inStock != null && q > 0 && l.unit !== s.unit ? ` · ${inStock} ${t(unitOf(s.unit).plural)}` : ""}` : t("switched off")}</span></span>
               <input inputMode="decimal" value={l.qty} onChange={(e) => setLines((x) => x.map((y, i) => (i === idx ? { ...y, qty: e.target.value.replace(/[^\d.]/g, "") } : y)))} placeholder="0" aria-label={t("Amount of {item}", { item: s?.name })} className={cn(field, "h-9 tabular-nums")} />
               <select value={l.unit} onChange={(e) => setLines((x) => x.map((y, i) => (i === idx ? { ...y, unit: e.target.value } : y)))} className={cn(field, "h-9 px-2")} aria-label={t("Unit")}>
                 {(s ? compatibleUnits(s.unit) : [l.unit]).map((u) => <option key={u} value={u}>{t(unitOf(u).plural)}</option>)}
@@ -102,7 +102,7 @@ function RecipeEditor({ dish, items, stock }: { dish: Dish; items: Stock[]; stoc
       <GoldButton pending={pending} disabled={clean.some((l) => l.quantity <= 0)} onClick={() => run(() => saveRecipeAction({ menuItemId: dish.id, lines: clean }))} className="mt-4 w-full">
         {clean.length ? t("Save recipe") : t("Save — no stock for this dish")}
       </GoldButton>
-      <p className="mt-2 text-[11px] text-muted-foreground">{t("Taken off stock when the order is marked ready (or closes). Changes are recorded in the audit history.")}</p>
+      <p className="mt-2 text-[12px] text-muted-foreground">{t("Taken off stock when the order is marked ready (or closes). Changes are recorded in the audit history.")}</p>
     </section>
   );
 }

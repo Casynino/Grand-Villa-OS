@@ -8,7 +8,7 @@ export function AutoSelect({ name, value, options, label, className }: {
 }) {
   return (
     <select name={name} defaultValue={value} aria-label={label} onChange={(e) => e.currentTarget.form?.requestSubmit()}
-      className={cn("h-10 min-w-36 rounded-xl border border-border bg-background px-3 text-sm", className)}>
+      className={cn("h-10 min-w-36 rounded-xl border border-border bg-background px-3 text-sm max-sm:h-11 max-sm:min-w-[calc(50%-0.25rem)] max-sm:flex-1", className)}>
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );

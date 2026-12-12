@@ -110,9 +110,9 @@ export default async function RoomPage({ params }: PageProps<"/staff/rooms/[id]"
             <p className="text-sm text-white/70">{formatTZS(c.room.roomType.baseRate)} {c.meeting ? t("per booking") : t("per night")} · {t.plural(c.room.roomType.maxAdults, "up to {n} adult", "up to {n} adults")}{c.room.roomType.bedType ? ` · ${t(c.room.roomType.bedType)}` : ""}</p>
           </div>
           <div className="flex flex-col items-start gap-2 sm:items-end">
-            <span className={cn("inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-semibold ring-1", live.tone)}><span className={cn("size-2.5 rounded-full", live.dot, (c.live === "OVERDUE" || c.live === "ARRIVING") && "animate-pulse")} />{t(live.label)}</span>
-            {stay?.inHouse && bill && !bill.payer && bill.balance > 0 && <span className="rounded-full bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-700 ring-1 ring-rose-400/40">{t("Payment pending · {amount}", { amount: formatTZS(bill.balance) })}</span>}
-            {bill?.payer && <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/15">{t("Paid by {payer}", { payer: payerName(bill.payer, t) })}</span>}
+            <span className={cn("inline-flex items-center gap-2 rounded-md px-4 py-2 text-base font-semibold ring-1", live.tone)}><span className={cn("size-2.5 rounded-full", live.dot, (c.live === "OVERDUE" || c.live === "ARRIVING") && "animate-pulse")} />{t(live.label)}</span>
+            {stay?.inHouse && bill && !bill.payer && bill.balance > 0 && <span className="rounded-md bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-700 ring-1 ring-rose-400/40">{t("Payment pending · {amount}", { amount: formatTZS(bill.balance) })}</span>}
+            {bill?.payer && <span className="rounded-md bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/15">{t("Paid by {payer}", { payer: payerName(bill.payer, t) })}</span>}
             {c.room.statusNote && !stay && <span className="text-xs text-white/60">{t("Note: {note}", { note: t(c.room.statusNote) })}</span>}
           </div>
         </div>
@@ -215,7 +215,7 @@ function GuestCard({ c, when, t }: { c: RoomControl; when: When; t: T }) {
           <p className="text-xs font-semibold text-muted-foreground">{s.inHouse ? t("Current guest") : t("Arriving today")}</p>
           <p className="flex flex-wrap items-center gap-2 text-xl font-semibold">
             <Link href={`/staff/guests/${s.guest.id}`} className="hover:underline">{s.guest.fullName}</Link>
-            {s.guest.vip && <span className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[10px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-3" />VIP</span>}
+            {s.guest.vip && <span className="inline-flex items-center gap-1 rounded-md bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[11px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-3" />VIP</span>}
           </p>
           <p className="text-sm text-muted-foreground">
             <Link href={`/staff/reservations/${s.reservationId}`} className="font-mono hover:underline">{s.reference}</Link>
@@ -319,7 +319,7 @@ function OrdersCard({ c, when, t }: { c: RoomControl; when: When; t: T }) {
               <span className="text-xs text-muted-foreground"><span className="font-mono">{o.number}</span> · {when(o.createdAt)}{o.source === "ROOM_QR" ? ` · ${t("ordered from the room QR")}` : o.source === "GUEST_LINK" ? ` · ${t("ordered from the guest's link")}` : ""}</span>
             </span>
             <span className="flex items-center gap-2">
-              <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", o.status === "CANCELLED" ? "bg-muted text-muted-foreground" : ["DELIVERED", "COMPLETED", "COLLECTED"].includes(o.status) ? "bg-emerald-500/12 text-emerald-700" : "bg-amber-500/15 text-amber-800")}>{t(STATUS_LABEL[o.status])}</span>
+              <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", o.status === "CANCELLED" ? "bg-muted text-muted-foreground" : ["DELIVERED", "COMPLETED", "COLLECTED"].includes(o.status) ? "bg-emerald-500/12 text-emerald-700" : "bg-amber-500/15 text-amber-800")}>{t(STATUS_LABEL[o.status])}</span>
               <span className={cn("font-semibold tabular-nums", o.status === "CANCELLED" && "line-through")}>{formatTZS(o.total)}</span>
             </span>
           </li>
@@ -376,16 +376,16 @@ function Timeline({ events, when, t }: { events: RoomEvent[]; when: When; t: T }
 function Fact({ icon: Icon, label, value, sub, tag, tone }: { icon: typeof LogIn; label: string; value: string; sub?: string; tag?: string | null; tone?: "warn" }) {
   return (
     <div className={cn("rounded-2xl px-3 py-2.5", tone === "warn" ? "bg-rose-500/10" : "bg-muted/70")}>
-      <dt className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><Icon className="size-3.5" />{label}</dt>
+      <dt className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><Icon className="size-3.5" />{label}</dt>
       <dd className={cn("mt-0.5 text-sm font-semibold", tone === "warn" && "text-rose-700")}>{value}</dd>
-      {sub && <dd className="text-[11px] text-muted-foreground">{sub}{tag ? <DoneByDeveloper text={tag} /> : null}</dd>}
+      {sub && <dd className="text-[12px] text-muted-foreground">{sub}{tag ? <DoneByDeveloper text={tag} /> : null}</dd>}
     </div>
   );
 }
 function Money({ label, value, tone }: { label: string; value: string; tone?: "due" | "ok" }) {
   return (
     <div className="rounded-2xl border border-border/70 px-3 py-2">
-      <p className="text-[11px] text-muted-foreground">{label}</p>
+      <p className="text-[12px] text-muted-foreground">{label}</p>
       <p className={cn("font-semibold tabular-nums", tone === "due" && "text-rose-700", tone === "ok" && "text-emerald-700")}>{value}</p>
     </div>
   );
@@ -393,7 +393,7 @@ function Money({ label, value, tone }: { label: string; value: string; tone?: "d
 function Tile({ label, value, strong, tone }: { label: string; value: string; strong?: boolean; tone?: "due" | "ok" }) {
   return (
     <div className={cn("rounded-2xl px-3 py-3", strong ? "bg-foreground text-background" : tone === "due" ? "bg-rose-500/10" : tone === "ok" ? "bg-emerald-500/10" : "bg-muted/70")}>
-      <p className={cn("text-[11px]", strong ? "text-background/70" : "text-muted-foreground")}>{label}</p>
+      <p className={cn("text-[12px]", strong ? "text-background/70" : "text-muted-foreground")}>{label}</p>
       <p className={cn("mt-0.5 text-base font-bold tabular-nums", tone === "due" && "text-rose-700", tone === "ok" && "text-emerald-700")}>{value}</p>
     </div>
   );
@@ -401,7 +401,7 @@ function Tile({ label, value, strong, tone }: { label: string; value: string; st
 function Section({ icon: Icon, name, total, children }: { icon: typeof LogIn; name: string; total: number; children: React.ReactNode }) {
   return (
     <div>
-      <p className="flex items-center justify-between px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="flex items-center justify-between px-4 pb-1 pt-3 text-xs font-semibold text-muted-foreground">
         <span className="flex items-center gap-1.5"><Icon className="size-3.5" />{name}</span><span className="tabular-nums">{total < 0 ? "− " : ""}{formatTZS(Math.abs(total))}</span>
       </p>
       <div className="pb-2">{children}</div>
@@ -411,7 +411,7 @@ function Section({ icon: Icon, name, total, children }: { icon: typeof LogIn; na
 function Line({ text, sub, amount, muted }: { text: string; sub?: string; amount: number; muted?: boolean }) {
   return (
     <div className={cn("flex items-start justify-between gap-3 px-4 py-1.5 text-sm", muted && "opacity-50 line-through")}>
-      <span className="min-w-0 leading-tight"><span className="block">{text}</span>{sub && <span className="text-[11px] text-muted-foreground">{sub}</span>}</span>
+      <span className="min-w-0 leading-tight"><span className="block">{text}</span>{sub && <span className="text-[12px] text-muted-foreground">{sub}</span>}</span>
       <span className="shrink-0 tabular-nums">{amount < 0 ? "− " : ""}{formatTZS(Math.abs(amount))}</span>
     </div>
   );

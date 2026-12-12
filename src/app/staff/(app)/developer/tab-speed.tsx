@@ -75,7 +75,7 @@ export function SpeedTab({ t, s, dataChecks = [] }: { t: T; s: SpeedData; dataCh
 
         <Panel
           level={3} title={t("Database size")} subtitle={t("The biggest tables, and roughly how many rows each holds.")}
-          action={s.databaseBytes !== null ? <span className="shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{t("{size} total", { size: bytesText(t, s.databaseBytes) })}</span> : undefined}
+          action={s.databaseBytes !== null ? <span className="shrink-0 rounded-md bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{t("{size} total", { size: bytesText(t, s.databaseBytes) })}</span> : undefined}
         >
           {s.tables.every((x) => x.rows === null && x.bytes === null) ? <Empty>{t("This could not be read just now.")}</Empty> : (
             <ul className="space-y-3.5">

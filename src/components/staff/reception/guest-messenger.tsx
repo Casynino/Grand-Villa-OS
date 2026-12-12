@@ -163,7 +163,7 @@ export function GuestMessenger({ reservationId, guest, options, link, sent, auto
           {copied ? <Check className="size-3.5 text-emerald-700" /> : <Link2 className="size-3.5" />}
           <span className="truncate">{copied ? t("Guest link copied") : t("Copy the guest's stay link (booking + menu)")}</span>
         </button>
-        <p className="flex items-center gap-1.5 px-2 text-[11px] text-muted-foreground"><Languages className="size-3.5" />{langHint}</p>
+        <p className="flex items-center gap-1.5 px-2 text-[12px] text-muted-foreground"><Languages className="size-3.5" />{langHint}</p>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>

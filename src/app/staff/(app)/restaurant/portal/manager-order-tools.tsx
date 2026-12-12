@@ -92,7 +92,7 @@ export function ManagerOrderTools({ o, done, rooms }: {
                     {pending && <Loader2 className="size-3.5 animate-spin" />}{pick === null ? t("Free it for any waiter") : t("Give it to {name}", { name: chosen ? firstName(chosen.name) : t("them") })}
                   </button>
                 </div>
-                {from && <p className="text-[11px] text-muted-foreground">{t("It moves from {name} — say why; the reason stays in the order's history.", { name: from })}</p>}
+                {from && <p className="text-[12px] text-muted-foreground">{t("It moves from {name} — say why; the reason stays in the order's history.", { name: from })}</p>}
               </>
             )}
           </div>
@@ -105,7 +105,7 @@ export function ManagerOrderTools({ o, done, rooms }: {
             className="w-full rounded-xl border border-border/80 bg-background/60 px-3 py-2 text-sm outline-none focus:border-[oklch(0.78_0.12_80)]" />
           <div className="flex flex-wrap items-center gap-1.5">
             {(["NORMAL", "HIGH", "URGENT"] as const).map((p) => (
-              <button key={p} type="button" onClick={() => setPriority(p)} className={cn("rounded-lg border px-2.5 py-1 text-[11px] font-semibold", priority === p ? "border-rose-500 bg-rose-500/15" : "border-border hover:bg-muted")}>{p === "NORMAL" ? t("Normal") : p === "HIGH" ? t("High") : t("Urgent")}</button>
+              <button key={p} type="button" onClick={() => setPriority(p)} className={cn("rounded-lg border px-2.5 py-1 text-[12px] font-semibold", priority === p ? "border-rose-500 bg-rose-500/15" : "border-border hover:bg-muted")}>{p === "NORMAL" ? t("Normal") : p === "HIGH" ? t("High") : t("Urgent")}</button>
             ))}
             <button type="button" disabled={pending || text.trim().length < 5} onClick={complain}
               className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-xl bg-rose-600 px-3 text-xs font-semibold text-white hover:bg-rose-500 disabled:opacity-50">{pending && <Loader2 className="size-3.5 animate-spin" />}{t("Log complaint")}</button>
@@ -157,7 +157,7 @@ export function ChangeWhoPays({ o, rooms, onDone }: { o: PortalOrder; rooms: Roo
           </select>
         )}
       </div>
-      {to && to !== RESTAURANT && !own.some((s) => s.id === to) && <p className="text-[11px] text-amber-700">{t("Not this customer's room — say why it goes there.")}</p>}
+      {to && to !== RESTAURANT && !own.some((s) => s.id === to) && <p className="text-[12px] text-amber-700">{t("Not this customer's room — say why it goes there.")}</p>}
       <div className="flex flex-wrap items-center gap-1.5">
         <input value={why} onChange={(e) => setWhy(e.target.value)} placeholder={t("Why? e.g. the guest in 305 pays for their friend")}
           className="h-9 min-w-0 flex-1 rounded-xl border border-border/80 bg-background/60 px-3 text-sm outline-none focus:border-[oklch(0.78_0.12_80)]" />

@@ -109,24 +109,24 @@ function Tile({ table: p, best, onOpen }: { table: HomeTable; best: number; onOp
     : p.next ? t("reserved {time}", { time: p.next.at }) : p.doneToday ? t("{n} served today", { n: p.doneToday }) : null;
   return (
     <button type="button" onClick={onOpen} title={`${p.name} · ${label}`}
-      className={cn("group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card bg-linear-to-br to-transparent to-60% px-2.5 pb-2 pt-2 text-left transition-all duration-150",
+      className={cn("group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card  px-2.5 pb-2 pt-2 text-left transition-all duration-150",
         "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50", m.tint, m.hover)}>
       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", m.dot)} />
       <span className="flex items-center justify-between gap-1">
         <span className="flex min-w-0 items-baseline gap-1">
           {p.kind === "COUNTER" ? <Store className="size-3.5 shrink-0 self-center text-muted-foreground" /> : <span className="text-base font-semibold leading-none tabular-nums">{p.number}</span>}
-          <span className="truncate text-[10px] text-muted-foreground">{p.kind === "COUNTER" ? t("Counter") : t("Table")}</span>
+          <span className="truncate text-[11px] text-muted-foreground">{p.kind === "COUNTER" ? t("Counter") : t("Table")}</span>
         </span>
         <span className="flex shrink-0 items-center gap-1">
-          {!p.qrActive && <span title={t("QR switched off")} className="rounded bg-rose-500/15 px-1 text-[9px] font-semibold text-rose-700">{t("QR off")}</span>}
+          {!p.qrActive && <span title={t("QR switched off")} className="rounded bg-rose-500/15 px-1 text-[10px] font-semibold text-rose-700">{t("QR off")}</span>}
           <span aria-hidden className={cn("size-1.5 rounded-full", m.dot)} />
         </span>
       </span>
-      <span className={cn("mt-1 truncate text-[11px] leading-tight", who ? "font-medium" : "text-muted-foreground")}>{who ?? label}</span>
-      <span className="truncate text-[10px] leading-tight text-muted-foreground">
+      <span className={cn("mt-1 truncate text-[12px] leading-tight", who ? "font-medium" : "text-muted-foreground")}>{who ?? label}</span>
+      <span className="truncate text-[11px] leading-tight text-muted-foreground">
         {due > 0 ? <span className="font-semibold text-amber-700">{t("{amount} to pay", { amount: n(due) })}</span> : line ?? "\u00a0"}
       </span>
-      <span className="mt-1.5 flex items-baseline justify-between gap-1 text-[10px]">
+      <span className="mt-1.5 flex items-baseline justify-between gap-1 text-[11px]">
         <span className={cn("font-semibold tabular-nums", p.period.sales ? "text-emerald-700" : "text-muted-foreground/50")}>{p.period.sales ? n(p.period.sales) : "—"}</span>
         {p.period.customers > 0 && <span className="text-muted-foreground">{t("{n} cust.", { n: p.period.customers })}</span>}
       </span>
@@ -177,7 +177,7 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
           <Row icon={Users} label={t("People served")} value={t("{guests} · {n} finished today", { guests: p.period.guests, n: p.doneToday })} />
           <Row icon={QrCode} label={t("QR scans (all time)")} value={`${p.scans}${p.lastScan ? ` · ${t("last {when}", { when: new Date(p.lastScan).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Dar_es_Salaam" }) })}` : ""}`} />
           <Row icon={Trophy} label={t("Against the best table")} value={`${Math.round((p.period.sales / best) * 100)}%`} />
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-linear-to-r from-emerald-500 to-teal-400" style={{ width: `${(p.period.sales / best) * 100}%` }} /></div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${(p.period.sales / best) * 100}%` }} /></div>
         </div>
 
         {/* Right now */}
@@ -193,7 +193,7 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
             </Link>
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
               {([[msg("Bill"), p.now.total, ""], [msg("Paid"), p.now.paid + p.now.onRoom, "text-emerald-700"], [msg("To pay"), p.now.due, p.now.due ? "text-amber-700" : ""]] as const).map(([k, v, c]) => (
-                <div key={k} className="rounded-xl bg-card/70 px-2 py-1.5"><p className="text-[10px] text-muted-foreground">{t(k)}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
+                <div key={k} className="rounded-xl bg-card/70 px-2 py-1.5"><p className="text-[11px] text-muted-foreground">{t(k)}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
               ))}
             </div>
             {p.now.orders.length > 0 && <Orders orders={p.now.orders} />}
@@ -222,7 +222,7 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
             {p.week.map((w, i) => (
               <div key={w.d} className="flex h-full flex-col items-center justify-end gap-1" title={`${day(w.d, t)} · ${n(w.sales)}`}>
                 <span className={cn("w-full rounded-md", w.sales ? (i === p.week.length - 1 ? "bg-emerald-500" : "bg-emerald-500/45") : "bg-muted")} style={{ height: `${w.sales ? Math.max(8, (w.sales / weekMax) * 100) : 6}%` }} />
-                <span className={cn("text-[10px] text-muted-foreground", i === p.week.length - 1 && "font-semibold text-foreground")}>{weekday(w.d, t)}</span>
+                <span className={cn("text-[11px] text-muted-foreground", i === p.week.length - 1 && "font-semibold text-foreground")}>{weekday(w.d, t)}</span>
               </div>
             ))}
           </div>
@@ -237,7 +237,7 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
                 <li key={r.id}>
                   <Link href={`/staff/guests/${r.customerId}`} className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted/40">
                     <span className="min-w-0 flex-1 leading-tight">
-                      <span className="block truncate font-medium">{r.customer}{r.open && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[10px] font-semibold text-sky-700">{t.ctx("table", "now")}</span>}</span>
+                      <span className="block truncate font-medium">{r.customer}{r.open && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[11px] font-semibold text-sky-700">{t.ctx("table", "now")}</span>}</span>
                       <span className="block truncate text-xs text-muted-foreground">{day(r.date, t)} · {r.at} · {people(r.guests, t)}{r.minutes != null ? ` · ${mins(r.minutes, t)}` : ""}</span>
                     </span>
                     <span className="shrink-0 font-semibold tabular-nums">{n(r.total)}</span>
@@ -264,7 +264,7 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
             </button>
           ))}
         </div>
-        {canManage && <p className="-mt-2 text-[11px] text-muted-foreground">{t("With the QR off, a customer who scans is asked to call a waiter.")}</p>}
+        {canManage && <p className="-mt-2 text-[12px] text-muted-foreground">{t("With the QR off, a customer who scans is asked to call a waiter.")}</p>}
       </div>
     </>
   );
@@ -293,7 +293,7 @@ const STATUS: Record<string, string> = {
 function Mini({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="min-w-0 rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
-      <p className="truncate text-[10px] uppercase tracking-wider text-white/50">{label}</p>
+      <p className="truncate text-[11px] text-white/50">{label}</p>
       <p className={cn("truncate font-semibold tabular-nums", strong ? "text-lg text-emerald-700" : "text-base")}>{value}</p>
     </div>
   );

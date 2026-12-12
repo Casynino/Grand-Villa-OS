@@ -65,7 +65,7 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="mb-1 text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}</p>
-          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Order history")}</h1>
+          <h1 className="staff-title">{t("Order history")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t("Every finished, cancelled and declined order — for the record. Open one for its receipt and every step.")}</p>
         </div>
       </div>
@@ -74,7 +74,7 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex gap-1 rounded-2xl border border-border/60 bg-card p-1">
           {ranges.map(([k, label]) => (
-            <Link key={k} href={href({ range: k })} className={cn("rounded-xl px-3 py-1.5 text-sm font-medium transition", range === k ? "bg-[#eab669] text-[oklch(0.2_0.03_60)]" : "text-muted-foreground hover:text-foreground")}>{t(label)}</Link>
+            <Link key={k} href={href({ range: k })} className={cn("rounded-xl px-3 py-1.5 text-sm font-medium transition", range === k ? "bg-[#ffbe6b] text-[oklch(0.2_0.03_60)]" : "text-muted-foreground hover:text-foreground")}>{t(label)}</Link>
           ))}
         </div>
         <div className="inline-flex gap-1 rounded-2xl border border-border/60 bg-card p-1">
@@ -135,12 +135,12 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
                   <span className="w-12 shrink-0 text-sm tabular-nums text-muted-foreground">{time(t, o.cancelledAt ?? o.completedAt ?? o.deliveredAt ?? o.createdAt)}</span>
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground"><Icon className="size-4" /></span>
                   <div className="min-w-0 flex-1 basis-56 leading-tight">
-                    <p className="truncate text-sm font-semibold">{deliveryPlace(o, t)} <span className="font-mono text-[11px] font-normal text-muted-foreground">{short(o.number)}</span></p>
+                    <p className="truncate text-sm font-semibold">{deliveryPlace(o, t)} <span className="font-mono text-[12px] font-normal text-muted-foreground">{short(o.number)}</span></p>
                     <p className="truncate text-xs text-muted-foreground">{o.customerName ?? o.reservation?.guest.fullName ?? t("Walk-in")} · {t.plural(count, "{n} item", "{n} items")}: {o.items.map((i) => `${i.quantity > 1 ? `${i.quantity}× ` : ""}${orderItemName(i, t)}`).join(", ")}</p>
                     {o.status === "CANCELLED" && o.cancelReason && <p className="mt-0.5 truncate text-xs text-rose-700">{o.cancelReason.replace(`${DECLINED} — `, "")}</p>}
                     {doneBy && <p className="mt-0.5 flex min-w-0 items-center text-xs text-muted-foreground"><span className="truncate">{who?.replace(/\s*\(.*\)/, "")}</span><DoneByDeveloper text={doneBy} /></p>}
                   </div>
-                  <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold", statusBadge.tone)}><statusBadge.icon className="size-3.5" />{statusBadge.label}</span>
+                  <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-semibold", statusBadge.tone)}><statusBadge.icon className="size-3.5" />{statusBadge.label}</span>
                   {seesMoney && <span className={cn("w-28 shrink-0 text-right text-sm font-semibold tabular-nums", o.status === "CANCELLED" && "text-muted-foreground line-through")}>{formatTZS(o.total)}</span>}
                   <span className="hidden w-24 shrink-0 truncate text-xs text-muted-foreground xl:inline">{doneBy ? "" : who?.replace(/\s*\(.*\)/, "") ?? "—"}</span>
                   <span className="flex shrink-0 items-center gap-1">

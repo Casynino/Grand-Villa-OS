@@ -130,7 +130,7 @@ export function FilmHero({ places, labelledBy, children, footer }: {
       <div aria-hidden={away} inert={away} className="film-box absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcSet="/film/home-p.webp" width={810} height={1440} />
-          {/* eslint-disable-next-line @next/next/no-img-element -- art-directed first frame of the film, already sized and compressed */}
+          { }
           <img src="/film/home-l.webp" alt={t("The Grand Villa Hotel at dusk, its windows lit")} width={1920} height={1080} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
         </picture>
         {moving && shape && (

@@ -93,7 +93,7 @@ export function OrderCardActions({ id, number, total, next, nextLabel, unpaid, c
           {canCancel && <IconAction tip={t("Cancel {number}", { number })} onClick={() => setDialog("cancel")}
             className="bg-muted text-muted-foreground ring-1 ring-inset ring-border hover:bg-rose-500/12 hover:text-rose-700"><Ban /></IconAction>}
           {unpaid && pay && <IconAction tip={t("Take payment · {total}", { total })} onClick={() => setDialog("pay")}
-            className="bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Wallet /></IconAction>}
+            className="bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Wallet /></IconAction>}
           {next && <Button size="sm" className="h-8 rounded-lg text-xs" disabled={pending} onClick={go}>{pending && <Loader2 className="animate-spin" />}{nextLabel}</Button>}
         </div>
       ) : (
@@ -104,7 +104,7 @@ export function OrderCardActions({ id, number, total, next, nextLabel, unpaid, c
         {update && <Button size="sm" variant="outline" className="h-8 rounded-lg px-2.5 text-xs" onClick={whatsapp} title={t("Send the customer an update on WhatsApp ({phone})", { phone: update.to })}><MessageCircle className="size-3.5 text-[#128C7E]" />{labelled && t("Update customer")}</Button>}
         {canCancel && <Button size="sm" variant="outline" className="h-8 rounded-lg px-2.5 text-xs" onClick={() => setDialog("cancel")} aria-label={t("Cancel {number}", { number })}><Ban className="size-3.5" />{labelled && t("Cancel")}</Button>}
       </div>
-      {roomOk && <button type="button" onClick={() => setDialog("room")} className="flex items-center gap-1 text-[11px] font-medium text-violet-700 hover:underline"><BedDouble className="size-3" />{roomWord}</button>}
+      {roomOk && <button type="button" onClick={() => setDialog("room")} className="flex items-center gap-1 text-[12px] font-medium text-violet-700 hover:underline"><BedDouble className="size-3" />{roomWord}</button>}
       </>
       )}
 
@@ -192,7 +192,7 @@ export function BillTo({ id, total, stays, rooms, roomOnly, onDone, children }: 
       <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-4", !on ? "bg-muted text-muted-foreground" : room ? "bg-violet-500 text-white" : "bg-[oklch(0.78_0.12_80)] text-[oklch(0.2_0.03_60)]")}>{icon}</span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-[13px] font-semibold">{title}</span>
-        <span className="block truncate text-[10.5px] text-muted-foreground">{sub}</span>
+        <span className="block truncate text-[11.5px] text-muted-foreground">{sub}</span>
       </span>
     </button>
   );
@@ -228,7 +228,7 @@ export function BillTo({ id, total, stays, rooms, roomOnly, onDone, children }: 
           <Button className="w-full" disabled={pending || !target || (!!picked && why.length < 3)} onClick={charge}>
             {pending ? <Loader2 className="animate-spin" /> : <BedDouble />}{target ? t("Charge {total} to {place}", { total, place }) : t("Choose the room")}
           </Button>
-          {!roomOnly && <p className="text-[11px] text-muted-foreground">{t("Only after the customer has agreed — it goes on the stay and is paid at check-out.")}</p>}
+          {!roomOnly && <p className="text-[12px] text-muted-foreground">{t("Only after the customer has agreed — it goes on the stay and is paid at check-out.")}</p>}
         </div>
       )}
     </div>

@@ -18,14 +18,14 @@ import { PHONE_MAX, PHONE_TILE, PhoneTileFace, phoneColumns } from "./phone-tile
  */
 
 export type Tone = "gold" | "violet" | "emerald" | "sky" | "rose" | "amber" | "slate";
-const TONES: Record<Tone, { tile: string; chip: string; stroke: string; fill: string }> = {
-  gold: { tile: "from-[oklch(0.97_0.035_85)] border-[oklch(0.9_0.05_85)]", chip: "bg-[oklch(0.72_0.12_80)]", stroke: "oklch(0.645 0.11 74)", fill: "oklch(0.705 0.11 74 / 0.18)" },
-  violet: { tile: "from-violet-50 border-violet-100", chip: "bg-violet-500", stroke: "#8b5cf6", fill: "rgb(139 92 246 / 0.15)" },
-  emerald: { tile: "from-emerald-50 border-emerald-100", chip: "bg-emerald-500", stroke: "#10b981", fill: "rgb(16 185 129 / 0.15)" },
-  sky: { tile: "from-sky-50 border-sky-100", chip: "bg-sky-500", stroke: "#0ea5e9", fill: "rgb(14 165 233 / 0.15)" },
-  rose: { tile: "from-rose-50 border-rose-100", chip: "bg-rose-500", stroke: "#f43f5e", fill: "rgb(244 63 94 / 0.15)" },
-  amber: { tile: "from-amber-50 border-amber-100", chip: "bg-amber-500", stroke: "#f59e0b", fill: "rgb(208 171 17 / 0.15)" },
-  slate: { tile: "from-slate-50 border-border", chip: "bg-slate-600", stroke: "#64748b", fill: "rgb(100 116 139 / 0.15)" },
+const TONES: Record<Tone, { chip: string; stroke: string; fill: string }> = {
+  gold: { chip: "bg-[oklch(0.72_0.12_80)]", stroke: "oklch(0.645 0.11 74)", fill: "oklch(0.705 0.11 74 / 0.18)" },
+  violet: { chip: "bg-violet-500", stroke: "#7a4a76", fill: "rgb(122 74 118 / 0.15)" },
+  emerald: { chip: "bg-emerald-500", stroke: "#2f8a5f", fill: "rgb(47 138 95 / 0.15)" },
+  sky: { chip: "bg-sky-500", stroke: "#2f69ad", fill: "rgb(47 105 173 / 0.15)" },
+  rose: { chip: "bg-rose-500", stroke: "#b5303f", fill: "rgb(181 48 63 / 0.15)" },
+  amber: { chip: "bg-amber-500", stroke: "#e59a3a", fill: "rgb(229 154 58 / 0.15)" },
+  slate: { chip: "bg-slate-600", stroke: "#64748b", fill: "rgb(100 116 139 / 0.15)" },
 };
 
 export function Sparkline({ values, tone = "gold", className }: { values: number[]; tone?: Tone; className?: string }) {
@@ -56,13 +56,13 @@ export function Delta({ value, unit = "%", invert, label, t = englishT }: { valu
   );
 }
 
-/** Pastel stat tile: coloured icon squircle, big figure, change and a sparkline. */
+/** Stat tile: coloured icon, big figure, change and a sparkline. */
 export function StatTile({ label, value, icon, tone = "gold", delta, sub, spark, href }: {
   label: string; value: React.ReactNode; icon: React.ReactNode; tone?: Tone; delta?: React.ReactNode; sub?: React.ReactNode; spark?: number[]; href?: string;
 }) {
   const t = TONES[tone];
   const body = (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-linear-to-br to-card p-4 transition-all duration-300 sm:p-5", t.tile)}>
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card p-4 sm:p-5")}>
       <div className="flex items-start gap-3">
         <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl text-white sm:size-11 [&_svg]:size-5", t.chip)}>{icon}</span>
         <div className="min-w-0">
@@ -101,7 +101,7 @@ export function Panel({ title, subtitle, action, children, className, bodyClassN
 }
 
 export function PanelLink({ href, children, t = englishT }: { href: string; children?: React.ReactNode; t?: T }) {
-  return <Link href={href} className="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-border hover:bg-muted">{children ?? t("View all")}</Link>;
+  return <Link href={href} className="shrink-0 rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-border hover:bg-muted">{children ?? t("View all")}</Link>;
 }
 
 const PILL: Record<string, string> = {
@@ -110,13 +110,13 @@ const PILL: Record<string, string> = {
   LATE: "bg-amber-50 text-amber-700 ring-amber-200", NEW: "bg-[oklch(0.96_0.05_85)] text-[oklch(0.45_0.1_75)] ring-[oklch(0.88_0.07_85)]",
 };
 export function Pill({ kind, children }: { kind: keyof typeof PILL | string; children: React.ReactNode }) {
-  return <span className={cn("inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset", PILL[kind] ?? PILL.CHECKED_OUT)}>{children}</span>;
+  return <span className={cn("inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset", PILL[kind] ?? PILL.CHECKED_OUT)}>{children}</span>;
 }
 
 export function Initials({ name, className }: { name: string; className?: string }) {
   const palette = ["bg-violet-100 text-violet-700", "bg-sky-100 text-sky-700", "bg-emerald-100 text-emerald-700", "bg-amber-100 text-amber-800", "bg-rose-100 text-rose-700"];
   const i = [...name].reduce((s, c) => s + c.charCodeAt(0), 0) % palette.length;
-  return <span className={cn("grid size-8 shrink-0 place-items-center rounded-full text-[11px] font-semibold", palette[i], className)} aria-hidden="true">{name.replace(/\(.*\)/, "").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase()}</span>;
+  return <span className={cn("grid size-8 shrink-0 place-items-center rounded-full text-[12px] font-semibold", palette[i], className)} aria-hidden="true">{name.replace(/\(.*\)/, "").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase()}</span>;
 }
 
 /** Month calendar: arrivals (dot + count) per day, today highlighted. */
@@ -133,7 +133,7 @@ export function MonthCalendar({ month, today, arrivals, departures, href, t = en
   return (
     <div>
       <p className="mb-3 text-sm font-semibold text-foreground">{title}</p>
-      <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-muted-foreground">
+      <div className="grid grid-cols-7 gap-1 text-center text-[12px] text-muted-foreground">
         {[t("Mo"), t("Tu"), t("We"), t("Th"), t("Fr"), t("Sa"), t("Su")].map((d, i) => <span key={i} className="pb-1">{d}</span>)}
         {cells.map((d, i) => {
           if (!d) return <span key={i} />;
@@ -155,7 +155,7 @@ export function MonthCalendar({ month, today, arrivals, departures, href, t = en
           return href && !past ? <Link key={d} href={href(d)} title={tip}>{inner}</Link> : <span key={d} title={tip}>{inner}</span>;
         })}
       </div>
-      <div className="mt-3 flex gap-4 text-[11px] text-muted-foreground">
+      <div className="mt-3 flex gap-4 text-[12px] text-muted-foreground">
         <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-emerald-500" />{t("Arrivals")}</span>
         <span className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-rose-400" />{t("Departures")}</span>
       </div>
@@ -178,7 +178,7 @@ export function HeroBanner({ eyebrow, title, subtitle, chips, actions, extra, as
   image?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl bg-[#141c2f] text-white shadow-[0_24px_60px_-30px_rgba(16,23,40,0.75)]">
+    <section className="relative isolate overflow-hidden rounded-2xl bg-[#141c2f] text-white ">
       {/* photo: right half on desktop, soft full background on phones */}
       <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-full sm:w-[55%]">
         <Image src={image} alt="" fill sizes="(min-width: 640px) 55vw, 100vw" className="object-cover object-center opacity-45 sm:opacity-90" priority />
@@ -191,7 +191,7 @@ export function HeroBanner({ eyebrow, title, subtitle, chips, actions, extra, as
         {eyebrow && (
           <p className="mb-2 text-xs font-semibold text-(--staff-gold)">{eyebrow}</p>
         )}
-        <h1 className="text-[1.6rem] font-semibold leading-tight tracking-tight sm:text-3xl">{title}</h1>
+        <h1 className="staff-title">{title}</h1>
         <p className="mt-1.5 text-sm leading-relaxed text-white/75 sm:text-[15px]">{subtitle}</p>
         {chips && chips.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
@@ -207,7 +207,7 @@ export function HeroBanner({ eyebrow, title, subtitle, chips, actions, extra, as
           <div className="mt-5 flex flex-wrap gap-2.5">
             {actions.map((a) => (
               <Link key={a.href} href={a.href} className={cn("inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-transform [&_svg]:size-4",
-                a.primary ? "bg-linear-to-r from-[#f4c57f] to-[#f4c57f] text-[#141c2f]" : "border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/15")}>
+                a.primary ? "bg-[#ffbe6b] text-[#141c2f]" : "border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/15")}>
                 {a.icon}{a.label}
               </Link>
             ))}
@@ -254,7 +254,7 @@ export function QuickActions({ items, t = englishT }: { items: { href: string; l
     <nav aria-label={t("Quick actions")} className="hidden items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none] sm:flex md:flex-wrap md:overflow-visible">
       {[...(primary ? [primary] : []), ...rest].map((a) => {
         const look = cn(QA_PILL, QA_ICON[a.tone]);
-        const count = a.badge ? <span className="-mr-1.5 min-w-5 rounded-full bg-rose-500 px-1.5 text-center text-[11px] font-bold leading-5 tabular-nums text-white">{a.badge}</span> : null;
+        const count = a.badge ? <span className="-mr-1.5 min-w-5 rounded-full bg-rose-500 px-1.5 text-center text-[12px] font-bold leading-5 tabular-nums text-white">{a.badge}</span> : null;
         // The guide book: a button that opens its pop-up, in the same look as the other pills.
         return a.guide ? (
           <GuideBookTrigger key={a.label} className={look}>{a.icon}{a.label}</GuideBookTrigger>
@@ -272,7 +272,7 @@ export function SectionLabel({ title, href, linkLabel, count, t = englishT }: { 
   return (
     <div className="mb-3 flex items-center justify-between gap-3">
       <h2 className="flex items-center gap-2.5 text-xs font-semibold text-muted-foreground">{title}
-        {count !== undefined && <span className={cn("rounded-full px-2 py-0.5 text-[11px] tracking-normal", count > 0 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700")}>{count}</span>}
+        {count !== undefined && <span className={cn("rounded-md px-2 py-0.5 text-[12px] tracking-normal", count > 0 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700")}>{count}</span>}
       </h2>
       {href && <Link href={href} className="text-xs font-semibold text-(--staff-gold) hover:underline">{linkLabel ?? t("View all")} →</Link>}
     </div>
@@ -286,7 +286,7 @@ export function AttentionCards({ items, emptyTitle, emptyDetail, t = englishT }:
     return (
       <div className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card px-3.5 py-3">
         <CircleCheck className="size-4 shrink-0 text-emerald-700" aria-hidden />
-        <span className="min-w-0 text-[13px] leading-snug"><span className="font-semibold text-foreground">{emptyTitle ?? t("All good — nothing needs you")}</span> <span className="text-[11px] text-muted-foreground">{emptyDetail ?? t("No unpaid departures, no waiting requests, nothing blocked.")}</span></span>
+        <span className="min-w-0 text-[13px] leading-snug"><span className="font-semibold text-foreground">{emptyTitle ?? t("All good — nothing needs you")}</span> <span className="text-[12px] text-muted-foreground">{emptyDetail ?? t("No unpaid departures, no waiting requests, nothing blocked.")}</span></span>
       </div>
     );
   }
@@ -322,7 +322,7 @@ export function RoomsGlance({ total, parts, footer, href, title, unit, center, f
               <circle key={p.label} cx="55" cy="55" r={r} fill="none" stroke={p.color} strokeWidth="11" strokeDasharray={`${Math.max(0, lens[i] - 2)} ${c}`} strokeDashoffset={-offsets[i]} />
             ))}
           </svg>
-          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mt-1 text-xs font-medium leading-none text-muted-foreground">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[10px] leading-none tabular-nums text-muted-foreground">{center.sub}</p>}</div></div>
+          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mt-1 text-xs font-medium leading-none text-muted-foreground">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[11px] leading-none tabular-nums text-muted-foreground">{center.sub}</p>}</div></div>
         </div>
         <ul className={cn("min-w-0 space-y-2 text-sm", format ? "w-full" : "flex-1")}>
           {parts.map((p) => (
@@ -357,7 +357,7 @@ export function PairBars({ data, a, b }: { data: { label: string; a: number; b: 
               <span className="w-1/2 max-w-3 rounded-t-sm" style={{ height: `${Math.max(3, (d.a / max) * 100)}%`, background: a.color, opacity: d.a ? 1 : 0.25 }} />
               <span className="w-1/2 max-w-3 rounded-t-sm" style={{ height: `${Math.max(3, (d.b / max) * 100)}%`, background: b.color, opacity: d.b ? 1 : 0.25 }} />
             </div>
-            <span className={cn("mt-1.5 truncate text-center text-[10px] tabular-nums", d.today ? "font-bold text-foreground" : "text-muted-foreground")}>{d.label}</span>
+            <span className={cn("mt-1.5 truncate text-center text-[11px] tabular-nums", d.today ? "font-bold text-foreground" : "text-muted-foreground")}>{d.label}</span>
           </div>
         ))}
       </div>

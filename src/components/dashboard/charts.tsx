@@ -11,7 +11,7 @@ import { useT } from "@/i18n/client";
  * order; single-series charts use slot 1. Every chart ships a hover tooltip
  * and a screen-reader table.
  */
-export const SERIES = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181"] as const;
+export const SERIES = ["#1f5596", "#e2914a", "#2f8a5f", "#7a4a76", "#b5303f"] as const;
 const GRID = "#e6dac9";
 const AXIS = "#575e6d";
 
@@ -123,7 +123,7 @@ export function RevenueMix({ data }: { data: { name: string; value: number }[] }
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 grid place-items-center text-center">
-          <div><p className="text-[10px] uppercase tracking-widest text-muted-foreground">{t("Total")}</p><p className="text-sm font-semibold tabular-nums text-foreground">{compact(total)}</p></div>
+          <div><p className="text-[11px] text-muted-foreground">{t("Total")}</p><p className="text-sm font-semibold tabular-nums text-foreground">{compact(total)}</p></div>
         </div>
       </div>
       <ul className="w-full space-y-1.5 text-sm">

@@ -184,8 +184,8 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-tight">{shownName(t, g.fullName)}</h1>
-            {g.vip && <span className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[11px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-3" />VIP</span>}
+            <h1 className="staff-title">{shownName(t, g.fullName)}</h1>
+            {g.vip && <span className="inline-flex items-center gap-1 rounded-md bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[12px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-3" />VIP</span>}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             <span className="font-mono">{g.reference}</span> · {t("customer since {date}", { date: g.createdAt.toLocaleDateString(t.intl, { day: "numeric", month: "short", year: "numeric" }) })}
@@ -282,7 +282,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
           <Card title={t("Stays")} count={rs.length}>
             {rs.length === 0 ? <Empty>{t("No bookings yet.")}</Empty> : (
               <>
-                <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_auto_minmax(0,0.9fr)] gap-3 border-y border-border/70 bg-muted/30 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground md:grid">
+                <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_auto_minmax(0,0.9fr)] gap-3 border-y border-border/70 bg-muted/30 px-4 py-2 text-[12px] font-semibold text-muted-foreground md:grid">
                   <span>{t("Booking")}</span><span>{t("Dates")}</span><span>{t("Room")}</span><span>{t("Status")}</span><span className="text-right">{roomMoney ? t("Amount") : ""}</span>
                 </div>
                 <ul className="divide-y divide-border/60 border-t border-border/70 md:border-t-0">
@@ -301,7 +301,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                           <p className="text-xs text-muted-foreground">{[n ? t.plural(n, "{n} night", "{n} nights") : r.kind === "MEETING" ? t("Meeting") : t("Short stay"), fromDbDate(r.arrivalDate).slice(0, 4)].join(" · ")}</p>
                         </div>
                         <p className="min-w-0 truncate text-sm text-muted-foreground max-md:hidden">{r.rooms.map((x) => `${x.room.number} · ${t(x.roomType.name)}`).join(", ") || "—"}</p>
-                        <span className={cn("w-fit shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold max-md:row-start-1 max-md:col-start-2 max-md:justify-self-end", meta.className)}>{t(meta.label)}</span>
+                        <span className={cn("w-fit shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold max-md:row-start-1 max-md:col-start-2 max-md:justify-self-end", meta.className)}>{t(meta.label)}</span>
                         <div className="text-right leading-tight max-md:order-4 max-md:col-span-2 max-md:text-left">
                           {roomMoney && <p className={cn("text-sm font-medium tabular-nums", done && "text-muted-foreground line-through")}>{formatTZS(r.netAmount)}</p>}
                           {roomMoney && !done && (r.billTo !== "GUEST" ? <p className="text-xs text-muted-foreground">{r.billTo === "GROUP" ? t("Group pays") : t("Company pays")}</p>
@@ -331,7 +331,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                     </span>
                     <span className="text-right">
                       <span className="block font-semibold tabular-nums">{formatTZS(m.amount)}</span>
-                      <span className={cn("text-[11px] font-semibold", m.status === "COMPLETED" ? "text-emerald-700" : m.status === "PENDING" ? "text-sky-700" : "text-muted-foreground")}>
+                      <span className={cn("text-[12px] font-semibold", m.status === "COMPLETED" ? "text-emerald-700" : m.status === "PENDING" ? "text-sky-700" : "text-muted-foreground")}>
                         {m.status === "COMPLETED" ? t("Paid") : m.status === "PENDING" ? t("Waiting") : m.status === "FAILED" ? t("Failed") : m.status === "EXPIRED" ? t("Timed out") : t("Cancelled")}
                       </span>
                     </span>

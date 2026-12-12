@@ -131,7 +131,7 @@ export function OrdersBar({ orders }: { orders: PortalOrder[] }) {
         <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-700 [&_svg]:size-3.5"><ReceiptText /></span>
         <div className="leading-tight">
           <p className="text-xs font-semibold text-muted-foreground">{t("Orders")}</p>
-          <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{all}</span><span className="text-[11px] tabular-nums text-muted-foreground">TZS {value.toLocaleString("en-US")}</span></p>
+          <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{all}</span><span className="text-[12px] tabular-nums text-muted-foreground">TZS {value.toLocaleString("en-US")}</span></p>
         </div>
       </div>
       {sources.map((s, i) => {
@@ -143,8 +143,8 @@ export function OrdersBar({ orders }: { orders: PortalOrder[] }) {
             {/* Narrower screens (an iPad): no icon, a short name — the numbers keep their room. */}
             <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg sm:hidden xl:grid [&_svg]:size-3.5", p.tone)}>{p.icon}</span>
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[11px] text-muted-foreground">{p.short ? <><span className="xl:hidden">{t(p.short)}</span><span className="hidden xl:inline">{t(p.label)}</span></> : t(p.label)}</p>
-              <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{s.orders}</span><span className="truncate text-[11px] tabular-nums text-muted-foreground">TZS {s.value.toLocaleString("en-US")}</span></p>
+              <p className="truncate text-[12px] text-muted-foreground">{p.short ? <><span className="xl:hidden">{t(p.short)}</span><span className="hidden xl:inline">{t(p.label)}</span></> : t(p.label)}</p>
+              <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{s.orders}</span><span className="truncate text-[12px] tabular-nums text-muted-foreground">TZS {s.value.toLocaleString("en-US")}</span></p>
             </div>
             <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 sm:inset-x-3 xl:inset-x-4 overflow-hidden rounded-full bg-muted"><span className={cn("block h-full rounded-full", p.bar)} style={{ width: `${share}%` }} /></span>
           </div>

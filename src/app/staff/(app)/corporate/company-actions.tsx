@@ -70,7 +70,7 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
           <div className="flex flex-wrap gap-1.5">
             {methods.map((m) => (
               <button key={m.id} type="button" onClick={() => setAccountId(m.id)} aria-pressed={accountId === m.id}
-                className={cn("rounded-full border px-3 py-1 text-xs font-medium", accountId === m.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(m.name)}</button>
+                className={cn("rounded-md border px-3 py-1 text-xs font-medium", accountId === m.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(m.name)}</button>
             ))}
           </div>
           <div className="grid grid-cols-[1fr_auto] gap-2">
@@ -90,11 +90,11 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
                     <input type="checkbox" checked={on} onChange={() => setPicked(on ? picked.filter((x) => x !== i.id) : [...picked, i.id])} />
                     <span className="min-w-0 flex-1">
                       <span className="font-mono font-medium">{i.number}</span>
-                      <span className="block text-[11px] text-muted-foreground">{t("owes {amount}", { amount: formatTZS(i.balance) })}{i.due ? ` · ${t("due {date}", { date: t.date(i.due) })}` : ""}</span>
+                      <span className="block text-[12px] text-muted-foreground">{t("owes {amount}", { amount: formatTZS(i.balance) })}{i.due ? ` · ${t("due {date}", { date: t.date(i.due) })}` : ""}</span>
                     </span>
                     <span className={cn("text-right text-xs font-semibold tabular-nums", p?.part ? "text-emerald-700" : "text-muted-foreground")}>
                       {p?.part ? `+ ${formatTZS(p.part)}` : "—"}
-                      {p?.part === i.balance && <span className="block text-[10px] font-medium">{t("paid off")}</span>}
+                      {p?.part === i.balance && <span className="block text-[11px] font-medium">{t("paid off")}</span>}
                     </span>
                   </label>
                 </li>

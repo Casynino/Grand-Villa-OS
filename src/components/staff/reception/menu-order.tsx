@@ -43,7 +43,7 @@ export function MenuOrder({ menu, picks, onChange, extraLine }: {
               ) : <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted"><Plus className="size-4 text-muted-foreground" /></span>}
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate text-sm font-medium">{t(p.item.name)}</span>
-                <span className="block text-[11px] tabular-nums text-muted-foreground">{t("{amount} each", { amount: formatTZS(p.item.price) })}</span>
+                <span className="block text-[12px] tabular-nums text-muted-foreground">{t("{amount} each", { amount: formatTZS(p.item.price) })}</span>
               </span>
               <div className="flex h-7 items-center rounded-lg border border-border bg-card">
                 <button type="button" className="px-1.5" onClick={() => setQty(p.item.id, p.qty - 1)} aria-label={t("One less {item}", { item: t(p.item.name) })}>−</button>

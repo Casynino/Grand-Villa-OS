@@ -49,7 +49,7 @@ export const placeText = (o: PortalOrder, t: T) => deliveryPlace({ type: o.type 
 export function GiftStrip({ value, className }: { value: number | null; className?: string }) {
   const t = useT();
   return (
-    <p className={cn("flex items-start gap-1.5 rounded-lg bg-[oklch(0.87_0.09_84)]/15 px-2.5 py-1.5 text-[11px] font-semibold text-amber-900", className)}>
+    <p className={cn("flex items-start gap-1.5 rounded-lg bg-[oklch(0.87_0.09_84)]/15 px-2.5 py-1.5 text-[12px] font-semibold text-amber-900", className)}>
       <Gift className="mt-px size-3.5 shrink-0" />
       <span>{t("SPIN TO WIN — COMPLIMENTARY GIFT")}<span className="block font-normal opacity-80">{value != null ? t("Nothing to pay · worth {amount}", { amount: `TZS ${value.toLocaleString("en-US")}` }) : t("Nothing to pay")}</span></span>
     </p>
@@ -348,7 +348,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
       <TextCustomer o={o} icon />
       {unpaid && o.status !== "CANCELLED" && perms.pay
         ? <IconAction tip={online ? t("Confirm online payment · {amount}", { amount: tzs(due) }) : t("Take payment · {amount}", { amount: tzs(due) })} onClick={() => { setPayFocus(true); setSheet(true); }}
-            className="bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">{online ? <ShieldCheck /> : <Wallet />}</IconAction>
+            className="bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">{online ? <ShieldCheck /> : <Wallet />}</IconAction>
         : toConfirm.length > 0 && perms.confirm
           ? <IconAction tip={t("Confirm the waiter's payment")} onClick={() => { setPayFocus(true); setSheet(true); }}
               className="bg-amber-500/15 text-amber-700 ring-1 ring-inset ring-amber-400/45 hover:bg-amber-500/25"><ShieldCheck /></IconAction>
@@ -362,7 +362,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   ) : null;
   const declineButton = (
     <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={() => { if (checkPay) setWhy("Payment not received"); setDeclining(true); }}
-      className="flex h-9 shrink-0 items-center gap-2 rounded-full border border-rose-500/30 bg-rose-500/[0.06] pl-1 pr-3.5 text-[12.5px] font-semibold text-rose-700 transition hover:bg-rose-500/12">
+      className="flex h-9 shrink-0 items-center gap-2 rounded-md border border-rose-500/30 bg-rose-500/[0.06] pl-1 pr-3.5 text-[13.5px] font-semibold text-rose-700 transition hover:bg-rose-500/12">
       <span className="grid size-7 place-items-center rounded-full bg-rose-500/15 [&_svg]:size-3.5"><X strokeWidth={2.75} /></span>{t("Decline")}
     </motion.button>
   );
@@ -371,7 +371,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   else if (checkPay && perms.pay) action = (
     <div className="flex gap-2">
       <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={() => { setPayFocus(true); setSheet(true); }}
-        className="group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full bg-sky-600 pl-1 pr-3.5 text-[12.5px] font-semibold text-white shadow-[0_8px_18px_-12px_rgb(2_132_199)] transition hover:bg-sky-500">
+        className="group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md bg-sky-600 pl-1 pr-3.5 text-[13.5px] font-semibold text-white shadow-[0_8px_18px_-12px_rgb(2_132_199)] transition hover:bg-sky-500">
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-white/15 [&_svg]:size-3.5"><ShieldCheck /></span>
         <span className="flex-1 truncate text-left">{t("Check payment")}</span>
         <ArrowRight className="size-3.5 shrink-0 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -381,7 +381,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   );
   else if (checkPay) action = (
     <div className="flex gap-2">
-      <p className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-dashed border-sky-500/40 bg-sky-500/[0.06] pl-1 pr-3.5 text-[12.5px] font-medium text-sky-800">
+      <p className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-dashed border-sky-500/40 bg-sky-500/[0.06] pl-1 pr-3.5 text-[13.5px] font-medium text-sky-800">
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sky-500/15 [&_svg]:size-3.5"><ShieldCheck /></span><span className="truncate">{t("Paid online · the Counter checks it first")}</span>
       </p>
       {canPrep && declineButton}
@@ -390,7 +390,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   // Pay online (nTZS): the kitchen starts once the payment is confirmed — it shows Paid by itself.
   else if (o.status === "PENDING" && o.online) action = (
     <div className="flex gap-2">
-      <p className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-dashed border-sky-500/40 bg-sky-500/[0.06] pl-1 pr-3.5 text-[12.5px] font-medium text-sky-800">
+      <p className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md border border-dashed border-sky-500/40 bg-sky-500/[0.06] pl-1 pr-3.5 text-[13.5px] font-medium text-sky-800">
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-sky-500/15 [&_svg]:size-3.5">{o.online === "PAYING" ? <Loader2 className="animate-spin" /> : <Smartphone />}</span>
         <span className="truncate">{o.online === "PAYING" ? t("Paying online — accept once it is paid") : t("Take out · not paid online yet")}</span>
       </p>
@@ -398,14 +398,14 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
     </div>
   );
   else if (o.status === "PENDING" && !canPrep) action = (
-    <p className="flex h-9 items-center gap-2 rounded-full border border-dashed border-border/80 bg-muted/25 pl-1 pr-3.5 text-[12.5px] font-medium text-muted-foreground">
+    <p className="flex h-9 items-center gap-2 rounded-md border border-dashed border-border/80 bg-muted/25 pl-1 pr-3.5 text-[13.5px] font-medium text-muted-foreground">
       <span className="grid size-7 place-items-center rounded-full bg-muted [&_svg]:size-3.5"><UtensilsCrossed /></span>{t("Waiting for the Mpishi")}
     </p>
   );
   else if (o.status === "PENDING" && canPrep) action = (
     <div className="flex gap-2">
       <motion.button type="button" whileTap={{ scale: 0.97 }} disabled={pending} onClick={() => step("PREPARING")}
-        className="group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full pl-1 pr-3.5 text-[12.5px] font-semibold transition disabled:opacity-60 bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
+        className="group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-md pl-1 pr-3.5 text-[13.5px] font-semibold transition disabled:opacity-60 bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-black/10 [&_svg]:size-3.5">{pending ? <Loader2 className="animate-spin" /> : <Check strokeWidth={2.75} />}</span>
         <span className="flex-1 text-left">{t("Accept")}</span>
         <ArrowRight className="size-3.5 shrink-0 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -419,7 +419,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   );
   // Accepted food: with the kitchen — the Mpishi makes it and marks it ready; it stays this waiter's.
   else if ((o.status === "PREPARING" || o.status === "ACCEPTED") && waiterPhone) action = (
-    <p className="flex h-9 items-center gap-2 rounded-full border border-dashed border-amber-500/40 bg-amber-500/[0.06] pl-1 pr-3.5 text-[12.5px] font-medium text-amber-800">
+    <p className="flex h-9 items-center gap-2 rounded-md border border-dashed border-amber-500/40 bg-amber-500/[0.06] pl-1 pr-3.5 text-[13.5px] font-medium text-amber-800">
       <span className="grid size-7 place-items-center rounded-full bg-amber-500/15 [&_svg]:size-3.5"><UtensilsCrossed /></span>{left ? t("With the kitchen · {done} of {total} made", { done: o.items.length - left, total: o.items.length }) : t("With the kitchen · almost ready")}
     </p>
   );
@@ -429,7 +429,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   else if (o.status === "OUT_FOR_DELIVERY" && perms.serve) action = <Primary pending={pending} onClick={() => (unpaid && !online ? setDeliver(true) : step("DELIVERED"))} icon={<CircleCheck />}>{t("Served")}</Primary>;
   // Served, not paid yet: the waiter gives the bill and takes the customer's money to the Counter — the Counter records it.
   else if (o.status === "DELIVERED" && perms.serve && !perms.pay && !perms.watch && unpaid && !online) action = (
-    <p className="flex h-9 items-center gap-2 rounded-full border border-dashed border-[oklch(0.75_0.12_80/0.45)] bg-[oklch(0.72_0.12_80/0.06)] pl-1 pr-3.5 text-[12.5px] font-medium text-[oklch(0.5_0.1_75)]">
+    <p className="flex h-9 items-center gap-2 rounded-md border border-dashed border-[oklch(0.75_0.12_80/0.45)] bg-[oklch(0.72_0.12_80/0.06)] pl-1 pr-3.5 text-[13.5px] font-medium text-[oklch(0.5_0.1_75)]">
       <span className="grid size-7 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.16)] [&_svg]:size-3.5"><HandCoins /></span>{t("Bring the payment to the Counter")}
     </p>
   );
@@ -493,7 +493,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
       <BroughtBySelect value={broughtBy} onChange={setBroughtBy} prefill={o.assignedTo?.id} className="mt-3.5" />
       <div className="mt-3.5 flex items-center gap-3">
         <motion.button type="button" whileTap={{ scale: 0.98 }} disabled={pending || !account} onClick={() => record(payingNow)}
-          className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
+          className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 bg-[#ffbe6b] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
           {pending ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <Wallet className="size-4 shrink-0" />}<span className="truncate">{t("Mark as paid · {amount}", { amount: tzs(payingNow ? o.total ?? 0 : due) })}{picked ? ` · ${t(picked.name)}` : ""}</span>
         </motion.button>
         {payingNow && <button type="button" onClick={() => setPayingNow(false)} className="shrink-0 px-2 text-sm font-medium text-muted-foreground hover:text-foreground">{t("Leave it")}</button>}
@@ -529,9 +529,9 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
           <div className="min-w-0 flex-1 leading-tight">
             <div className="flex items-baseline justify-between gap-2">
               <p className="truncate text-sm font-semibold">{place}</p>
-              <span suppressHydrationWarning className={cn("shrink-0 text-[11px] font-medium tabular-nums", timerTone)}>{done ? (o.doneAt ? hhmm(o.doneAt) : "") : since(waited, t)}</span>
+              <span suppressHydrationWarning className={cn("shrink-0 text-[12px] font-medium tabular-nums", timerTone)}>{done ? (o.doneAt ? hhmm(o.doneAt) : "") : since(waited, t)}</span>
             </div>
-            <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{o.customer ? `${o.customer} · ` : ""}{sourceText(o, t)} · {shortNo(o.number)}</p>
+            <p className="mt-0.5 truncate text-[12px] text-muted-foreground">{o.customer ? `${o.customer} · ` : ""}{sourceText(o, t)} · {shortNo(o.number)}</p>
           </div>
         </header>
 
@@ -539,27 +539,27 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
           {o.round > 1 && current.length > 0 && group(t("More · added {time}", { time: hhmm(current[0].addedAt) }))}
           {o.round > 1 ? current.map(row) : food.length > 0 && drinks.length > 0 ? [group(t("Food")), ...food.map(row), group(t("Drinks")), ...drinks.map(row)] : o.items.map(row)}
           {earlier.length > 0 && (
-            <li key="earlier" className="truncate pt-1 text-[11px] text-muted-foreground"><CheckCheck className="mr-1 inline size-3 text-emerald-700" />{t("Served before: {items}", { items: earlier.map((i) => `${i.quantity}× ${dish(i)}`).join(" · ") })}</li>
+            <li key="earlier" className="truncate pt-1 text-[12px] text-muted-foreground"><CheckCheck className="mr-1 inline size-3 text-emerald-700" />{t("Served before: {items}", { items: earlier.map((i) => `${i.quantity}× ${dish(i)}`).join(" · ") })}</li>
           )}
         </ul>
 
         {o.proof && <ProofStrip proof={o.proof} onOpen={() => setViewProof(true)} />}
         {canNotReceived && (
           <button type="button" onClick={() => setNotIn(true)}
-            className="mt-1.5 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/[0.05] text-[11.5px] font-semibold text-rose-700 transition hover:bg-rose-500/12">
+            className="mt-1.5 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/[0.05] text-[12.5px] font-semibold text-rose-700 transition hover:bg-rose-500/12">
             <X className="size-3.5" />{t("Payment not received — decline")}
           </button>
         )}
-        {o.address && <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-sky-500/10 px-2.5 py-1.5 text-[11px] font-medium text-sky-900"><MapPin className="mt-px size-3 shrink-0" /><span><span className="font-semibold">{t("Deliver to:")}</span> {o.address}</span></p>}
+        {o.address && <p className="mt-2 flex items-start gap-1.5 rounded-lg bg-sky-500/10 px-2.5 py-1.5 text-[12px] font-medium text-sky-900"><MapPin className="mt-px size-3 shrink-0" /><span><span className="font-semibold">{t("Deliver to:")}</span> {o.address}</span></p>}
         {o.gift ? <GiftStrip value={o.giftValue} className="mt-2" /> : <OrderNote codes={o.noteCodes} notes={o.notes} t={t} className="mt-2" />}
-        {o.cancelReason && <p className="mt-2 rounded-lg bg-rose-500/10 px-2.5 py-1.5 text-[11px] text-rose-800">{t("Cancelled: {reason}", { reason: o.cancelReason })}</p>}
+        {o.cancelReason && <p className="mt-2 rounded-lg bg-rose-500/10 px-2.5 py-1.5 text-[12px] text-rose-800">{t("Cancelled: {reason}", { reason: o.cancelReason })}</p>}
 
         {(showPay || deskIcons || (showSecondary && !roomy)) && (
           <div className="mt-2 flex items-center gap-2">
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
-              {showPay && <span className={cn("inline-flex items-center rounded-full px-2 py-px text-[10px] font-semibold ring-1 ring-inset", pay.tone)}>{pay.text}</span>}
-              {showPay && o.status === "OUT_FOR_DELIVERY" && <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-px text-[10px] font-semibold"><Bike className="size-2.5" />{o.address ? t("Deliver to the address") : o.type === "ROOM_SERVICE" ? t("To {place}", { place }) : t("Serve at {place}", { place })}</span>}
-              {showPay && o.status === "DELIVERED" && <span className="rounded-full bg-muted px-2 py-px text-[10px] font-semibold">{online ? t("Served · paid online") : !unpaid ? t("Served") : perms.pay ? t("Served · waiting for payment") : t("Served · pay at the Counter")}</span>}
+              {showPay && <span className={cn("inline-flex items-center rounded-md px-2 py-px text-[11px] font-semibold ring-1 ring-inset", pay.tone)}>{pay.text}</span>}
+              {showPay && o.status === "OUT_FOR_DELIVERY" && <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-px text-[11px] font-semibold"><Bike className="size-2.5" />{o.address ? t("Deliver to the address") : o.type === "ROOM_SERVICE" ? t("To {place}", { place }) : t("Serve at {place}", { place })}</span>}
+              {showPay && o.status === "DELIVERED" && <span className="rounded-md bg-muted px-2 py-px text-[11px] font-semibold">{online ? t("Served · paid online") : !unpaid ? t("Served") : perms.pay ? t("Served · waiting for payment") : t("Served · pay at the Counter")}</span>}
             </div>
             {deskIcons}
             {counterIcon}
@@ -575,19 +575,19 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
           <div className="mt-2 flex items-center gap-1.5">
             <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
               {o.assignedTo
-                ? <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full bg-emerald-500/12 px-2 py-px text-[10px] font-semibold text-emerald-700"><UserRoundCheck className="size-2.5 shrink-0" />{t("Waiter · {name}", { name: waiterName ?? "—" })}</span>
-                : <span className="rounded-full bg-amber-500/12 px-2 py-px text-[10px] font-semibold text-amber-700">{t("No waiter yet")}</span>}
+                ? <span className="inline-flex max-w-full items-center gap-1 truncate rounded-md bg-emerald-500/12 px-2 py-px text-[11px] font-semibold text-emerald-700"><UserRoundCheck className="size-2.5 shrink-0" />{t("Waiter · {name}", { name: waiterName ?? "—" })}</span>
+                : <span className="rounded-md bg-amber-500/12 px-2 py-px text-[11px] font-semibold text-amber-700">{t("No waiter yet")}</span>}
               {!o.assignedTo && perms.device && !done && (
                 <button type="button" disabled={pending} onClick={assignWaiter}
-                  className="inline-flex h-6 items-center gap-1 rounded-full px-2 text-[10.5px] font-semibold text-(--staff-gold) ring-1 ring-inset ring-[oklch(0.75_0.12_80/0.45)] transition hover:bg-[oklch(0.72_0.12_80/0.12)] [&_svg]:size-3">
+                  className="inline-flex h-6 items-center gap-1 rounded-full px-2 text-[11.5px] font-semibold text-(--staff-gold) ring-1 ring-inset ring-[oklch(0.75_0.12_80/0.45)] transition hover:bg-[oklch(0.72_0.12_80/0.12)] [&_svg]:size-3">
                   <UserRoundCheck />{t("Assign waiter")}
                 </button>
               )}
-              {o.complaints.open > 0 && <span className="rounded-full bg-rose-500/15 px-2 py-px text-[10px] font-semibold text-rose-700">{t("Complaint open")}</span>}
+              {o.complaints.open > 0 && <span className="rounded-md bg-rose-500/15 px-2 py-px text-[11px] font-semibold text-rose-700">{t("Complaint open")}</span>}
             </div>
             {canTransfer && (
               <button type="button" onClick={openTransfer}
-                className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold text-muted-foreground ring-1 ring-inset ring-border transition hover:bg-muted hover:text-foreground [&_svg]:size-3.5">
+                className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold text-muted-foreground ring-1 ring-inset ring-border transition hover:bg-muted hover:text-foreground [&_svg]:size-3.5">
                 <ArrowRightLeft />{t("Transfer")}
               </button>
             )}
@@ -595,7 +595,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
         )}
         {footerDoneBy && <p className="mt-1.5"><DoneByDeveloper className="ml-0" text={footerDoneBy} /></p>}
         <footer className="mt-2 flex items-center gap-1.5">
-          <p suppressHydrationWarning className="min-w-0 flex-1 truncate text-[10px] text-muted-foreground" title={people.join(" · ")}>
+          <p suppressHydrationWarning className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground" title={people.join(" · ")}>
             {t("In {time}", { time: hhmm(o.createdAt) })}{people.length ? ` · ${people[people.length - 1]}` : ""}
           </p>
           <div className="flex shrink-0 items-center gap-1">
@@ -616,7 +616,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
           <DialogHeader ref={topRef} tabIndex={-1} icon={<span className="text-sm font-bold tabular-nums">{tileText(o)}</span>} eyebrow={t("Restaurant")} tone="gold" className="mx-0 mt-0 outline-none">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <DialogTitle className="font-semibold tracking-tight">{place}</DialogTitle>
-              <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-bold", STATUS_TONE[o.status] ?? "bg-muted")}>{o.status === "DELIVERED" ? (online ? t("Served · paid online") : unpaid ? t(STATUS_WORD.DELIVERED) : t("Served")) : o.status === "OUT_FOR_DELIVERY" && (o.type === "ROOM_SERVICE" || o.address) ? t("On the way") : t(STATUS_WORD[o.status] ?? o.status)}</span>
+              <span className={cn("rounded-md px-2.5 py-0.5 text-[12px] font-bold", STATUS_TONE[o.status] ?? "bg-muted")}>{o.status === "DELIVERED" ? (online ? t("Served · paid online") : unpaid ? t(STATUS_WORD.DELIVERED) : t("Served")) : o.status === "OUT_FOR_DELIVERY" && (o.type === "ROOM_SERVICE" || o.address) ? t("On the way") : t(STATUS_WORD[o.status] ?? o.status)}</span>
             </div>
             <DialogDescription>{t(kind.label)} · {t("Order {no}", { no: shortNo(o.number) })} · {done ? t("closed {time}", { time: o.doneAt ? hhmm(o.doneAt) : "" }) : waited < 1 ? `${since(waited, t)} ` : t("{time} ago", { time: since(waited, t) })}</DialogDescription>
           </DialogHeader>
@@ -648,19 +648,19 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
                 const on = o.status === "CANCELLED" ? !!s.at : i <= reached;
                 return (
                   <li key={s.label} className="relative min-w-0 text-center">
-                    <span className={cn("mx-auto grid size-7 place-items-center rounded-full text-[11px] font-bold ring-4 ring-popover",
+                    <span className={cn("mx-auto grid size-7 place-items-center rounded-full text-[12px] font-bold ring-4 ring-popover",
                       on ? "bg-emerald-500 text-white" : i === reached + 1 && o.status !== "CANCELLED" ? "border-2 border-amber-400 bg-popover text-amber-700" : "border-2 border-border bg-popover text-muted-foreground")}>
                       {on ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
                     </span>
-                    <p className={cn("mt-1.5 truncate text-[11px] font-semibold", on ? "text-foreground" : "text-muted-foreground")}>{t(s.label)}</p>
-                    <p suppressHydrationWarning className="truncate text-[10px] text-muted-foreground">{s.at ? `${hhmm(s.at)}${s.who ? ` · ${first(s.who)}` : ""}` : on ? "✓" : "—"}</p>
+                    <p className={cn("mt-1.5 truncate text-[12px] font-semibold", on ? "text-foreground" : "text-muted-foreground")}>{t(s.label)}</p>
+                    <p suppressHydrationWarning className="truncate text-[11px] text-muted-foreground">{s.at ? `${hhmm(s.at)}${s.who ? ` · ${first(s.who)}` : ""}` : on ? "✓" : "—"}</p>
                   </li>
                 );
               })}
             </ol>
             {developerSteps.length > 0 && (
               <ul className="mt-3 space-y-1">
-                {developerSteps.map((s) => <li key={s.label} className="flex flex-wrap items-center gap-x-1 text-[11px] text-muted-foreground">{t(s.label)}<DoneByDeveloper text={s.doneBy!} /></li>)}
+                {developerSteps.map((s) => <li key={s.label} className="flex flex-wrap items-center gap-x-1 text-[12px] text-muted-foreground">{t(s.label)}<DoneByDeveloper text={s.doneBy!} /></li>)}
               </ul>
             )}
             {o.cancelReason && <p className="mt-3 rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-700 ring-1 ring-inset ring-rose-500/20">{o.cancelReason}</p>}
@@ -918,7 +918,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
             {/* The reason is kept in English on the order (reception reads it in their own language) — only the chip is translated. */}
             {[...(checksMoney ? [msg("Payment not received")] : []), msg("Out of stock"), msg("Kitchen is closing"), msg("Too busy right now"), msg("Can't make it as asked")].map((r) => (
               <button key={r} type="button" onClick={() => setWhy(r)}
-                className={cn("rounded-full border px-3 py-1.5 text-xs font-medium transition", why === r ? "border-rose-500 bg-rose-500/10 text-rose-700" : "border-border hover:bg-muted")}>{t(r)}</button>
+                className={cn("rounded-md border px-3 py-1.5 text-xs font-medium transition", why === r ? "border-rose-500 bg-rose-500/10 text-rose-700" : "border-border hover:bg-muted")}>{t(r)}</button>
             ))}
           </div>
           <Input value={why} onChange={(e) => setWhy(e.target.value)} placeholder={t("Or say why…")} />
@@ -934,7 +934,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
                         className={cn("flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-1.5 text-left text-sm transition", on ? "border-rose-500/60 bg-rose-500/10" : "border-border hover:bg-muted")}>
                         <span className={cn("grid size-5 shrink-0 place-items-center rounded-md border-2", on ? "border-rose-500 bg-rose-500 text-white" : "border-border text-transparent")}><Check className="size-3" strokeWidth={3} /></span>
                         <span className="flex-1 truncate">{dish(i)}</span>
-                        {on && <span className="text-[11px] font-semibold text-rose-700">{t("Sold out")}</span>}
+                        {on && <span className="text-[12px] font-semibold text-rose-700">{t("Sold out")}</span>}
                       </button>
                     </li>
                   );
@@ -998,7 +998,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
                   <span className="truncate"><strong className="font-semibold">{i.quantity}×</strong> {dish(i)}</span>
                 </li>
               ))}
-              {o.items.length > 6 && <li className="rounded-full px-2 py-0.5 text-xs text-muted-foreground ring-1 ring-border">{t("+{n} more", { n: o.items.length - 6 })}</li>}
+              {o.items.length > 6 && <li className="rounded-md px-2 py-0.5 text-xs text-muted-foreground ring-1 ring-border">{t("+{n} more", { n: o.items.length - 6 })}</li>}
             </ul>
           </DialogHeader>
 
@@ -1034,7 +1034,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
           <div className="space-y-2 border-t border-border/60 bg-muted/25 px-5 py-4">
             {perms.pay && (
               <motion.button type="button" whileTap={{ scale: 0.98 }} disabled={pending || !account} onClick={() => step("DELIVERED", { accountId: account, reference: reference || undefined, handedOverById: broughtBy || null })}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#ffbe6b] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
                 {pending ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <CheckCheck className="size-4 shrink-0" />}
                 <span className="truncate">{o.total != null ? t("Paid {amount}", { amount: tzs(due) }) : t("Paid")}{picked ? ` · ${t(picked.name)}` : ""} — {t("served")}</span>
               </motion.button>
@@ -1046,7 +1046,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
                 <BedDouble className="size-4 shrink-0" />
                 <span className="min-w-0 leading-tight">
                   <span className="block truncate">{t("Charge to Room {room} — served", { room: s.rooms })}</span>
-                  <span className="block truncate text-[11px] font-normal opacity-75">{t("Customer: {name} · Room {room}", { name: s.guestName, room: s.rooms })}{s.foodPayer ? ` · ${s.foodPayer}` : ""}</span>
+                  <span className="block truncate text-[12px] font-normal opacity-75">{t("Customer: {name} · Room {room}", { name: s.guestName, room: s.rooms })}{s.foodPayer ? ` · ${s.foodPayer}` : ""}</span>
                 </span>
               </button>
             ))}
@@ -1054,7 +1054,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
               className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background/40 px-3 text-sm font-medium transition hover:bg-muted disabled:opacity-60">
               <HandPlatter className="size-4 shrink-0 text-muted-foreground" />{perms.pay ? t("Served — they pay later") : t("Served — they pay at the Counter")}
             </button>
-            <p className="pt-0.5 text-center text-[11px] leading-snug text-muted-foreground">
+            <p className="pt-0.5 text-center text-[12px] leading-snug text-muted-foreground">
               {perms.pay ? t("Paying later: it stays on the board as “Served · to pay” until the payment is recorded.") : t("The Restaurant Counter records the payment — bring the payment to the Counter.")}
             </p>
           </div>
@@ -1072,10 +1072,10 @@ function ProofStrip({ proof, onOpen }: { proof: NonNullable<PortalOrder["proof"]
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={proof.url} alt="" className="size-9 shrink-0 rounded-md bg-black/20 object-cover" />
       <span className="min-w-0 flex-1 leading-tight">
-        <span className="block text-[11px] font-semibold text-amber-800">{t("Paid online — payment screenshot")}</span>
-        <span className="block truncate text-[10.5px] text-muted-foreground">{[proof.account && t(proof.account), proof.reference].filter(Boolean).join(" · ") || t("Tap to check it")}</span>
+        <span className="block text-[12px] font-semibold text-amber-800">{t("Paid online — payment screenshot")}</span>
+        <span className="block truncate text-[11.5px] text-muted-foreground">{[proof.account && t(proof.account), proof.reference].filter(Boolean).join(" · ") || t("Tap to check it")}</span>
       </span>
-      <span className="shrink-0 text-[10.5px] font-semibold text-amber-800">{t("View")}</span>
+      <span className="shrink-0 text-[11.5px] font-semibold text-amber-800">{t("View")}</span>
     </button>
   );
 }
@@ -1119,7 +1119,7 @@ function ProofViewer({ proof, place, open, onOpenChange }: { proof: NonNullable<
           <img src={proof.url} alt={t("Payment screenshot")} className="mx-auto max-h-[70svh] w-full object-contain" />
         </div>
         <div className="flex gap-2 px-5 py-3.5">
-          <a href={`${proof.url}?download=1`} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)]"><Download className="size-4" />{t("Download")}</a>
+          <a href={`${proof.url}?download=1`} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#ffbe6b] text-sm font-semibold text-[oklch(0.2_0.03_60)]"><Download className="size-4" />{t("Download")}</a>
           <a href={proof.url} target="_blank" rel="noopener" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm font-medium hover:bg-muted"><Eye className="size-4" />{t("Full size")}</a>
         </div>
       </DialogContent>
@@ -1143,7 +1143,7 @@ export function AccountPicker({ accounts, value, onChange }: { accounts: PayAcco
             <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", on ? "bg-[oklch(0.78_0.12_80)] text-[oklch(0.2_0.03_60)]" : "bg-muted text-muted-foreground")}><Icon className="size-4" /></span>
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block truncate text-[13px] font-semibold">{t(a.name)}</span>
-              <span className="block truncate font-mono text-[10px] text-muted-foreground">{a.number ?? (/cash/i.test(a.name) ? t("In hand") : "—")}</span>
+              <span className="block truncate font-mono text-[11px] text-muted-foreground">{a.number ?? (/cash/i.test(a.name) ? t("In hand") : "—")}</span>
             </span>
             {on && <Check className="size-3.5 shrink-0 text-(--staff-gold)" strokeWidth={3} />}
           </button>
@@ -1160,7 +1160,7 @@ function MiniIcon({ tip, href, onClick, tone, children }: { tip: string; href?: 
   return (
     <span className="group/mi relative">
       {href ? <Link href={href} aria-label={tip} className={cls}>{children}</Link> : <button type="button" onClick={onClick} aria-label={tip} className={cls}>{children}</button>}
-      <span role="tooltip" className="pointer-events-none absolute bottom-full right-0 z-30 mb-1.5 translate-y-1 whitespace-nowrap rounded-lg bg-popover px-2 py-1 text-[11px] font-medium text-popover-foreground opacity-0 shadow-lg ring-1 ring-border transition group-hover/mi:translate-y-0 group-hover/mi:opacity-100">{tip}</span>
+      <span role="tooltip" className="pointer-events-none absolute bottom-full right-0 z-30 mb-1.5 translate-y-1 whitespace-nowrap rounded-lg bg-popover px-2 py-1 text-[12px] font-medium text-popover-foreground opacity-0 shadow-lg ring-1 ring-border transition group-hover/mi:translate-y-0 group-hover/mi:opacity-100">{tip}</span>
     </span>
   );
 }
@@ -1168,8 +1168,8 @@ function MiniIcon({ tip, href, onClick, tone, children }: { tip: string; href?: 
 function Primary({ pending, disabled, onClick, icon, children }: { pending: boolean; disabled?: boolean; onClick: () => void; icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <motion.button type="button" whileTap={disabled ? undefined : { scale: 0.97 }} disabled={pending || disabled} onClick={onClick}
-      className={cn("group flex h-9 w-full items-center gap-2 rounded-full pl-1 pr-3.5 text-[12.5px] font-semibold transition",
-        disabled ? "cursor-not-allowed border border-dashed border-border/80 bg-muted/25 text-muted-foreground" : "bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105")}>
+      className={cn("group flex h-9 w-full items-center gap-2 rounded-md pl-1 pr-3.5 text-[13.5px] font-semibold transition",
+        disabled ? "cursor-not-allowed border border-dashed border-border/80 bg-muted/25 text-muted-foreground" : "bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105")}>
       <span className={cn("grid size-7 shrink-0 place-items-center rounded-full [&_svg]:size-3.5", disabled ? "bg-muted" : "bg-black/10")}>{pending ? <Loader2 className="animate-spin" /> : icon}</span>
       <span className="min-w-0 flex-1 truncate text-left">{children}</span>
       {!disabled && <ArrowRight className="size-3.5 shrink-0 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" />}

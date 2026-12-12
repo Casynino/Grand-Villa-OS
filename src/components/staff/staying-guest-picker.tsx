@@ -19,12 +19,12 @@ function RoomTile({ rooms, on = false }: { rooms: string; on?: boolean }) {
   const more = moreRooms(rooms);
   return (
     <span className={cn("relative grid size-11 shrink-0 place-items-center rounded-xl text-center ring-1 ring-inset transition",
-      on ? "bg-linear-to-br from-violet-500 to-violet-700 text-white ring-white/15" : "bg-violet-500/12 text-violet-700 ring-violet-500/25")}>
+      on ? "bg-violet-600 text-white ring-white/15" : "bg-violet-500/12 text-violet-700 ring-violet-500/25")}>
       <span className="leading-none">
         <span className={cn("block text-[8px] font-semibold", on ? "text-white/70" : "text-violet-700")}>{t("Room")}</span>
         <span className="block text-[15px] font-bold tabular-nums">{firstRoom(rooms)}</span>
       </span>
-      {more > 0 && <span className="absolute -right-1.5 -top-1.5 rounded-full bg-[oklch(0.75_0.12_80)] px-1 text-[9px] font-bold text-[oklch(0.2_0.03_60)]">+{more}</span>}
+      {more > 0 && <span className="absolute -right-1.5 -top-1.5 rounded-full bg-[oklch(0.75_0.12_80)] px-1 text-[10px] font-bold text-[oklch(0.2_0.03_60)]">+{more}</span>}
     </span>
   );
 }
@@ -55,15 +55,15 @@ export function StayingGuestPicker({ guests, value, onChange, ownIds, required =
 
   if (picked) {
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-violet-500/40 bg-linear-to-r from-violet-500/[0.12] to-transparent p-2.5 pr-3">
+      <div className="flex items-center gap-3 rounded-2xl border border-violet-500/40 bg-violet-500/10 p-2.5 pr-3">
         <RoomTile rooms={picked.rooms} on />
         <span className="min-w-0 flex-1 leading-tight">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-violet-700"><Check className="size-3" />{t(label)} · {t("staying now")}</span>
           <span className="mt-0.5 block truncate text-[15px] font-semibold">{picked.name}</span>
-          <span className="block truncate text-[11px] text-muted-foreground">{t("Room {room}", { room: picked.rooms })}{picked.reference ? ` · ${picked.reference}` : ""}</span>
+          <span className="block truncate text-[12px] text-muted-foreground">{t("Room {room}", { room: picked.rooms })}{picked.reference ? ` · ${picked.reference}` : ""}</span>
         </span>
         <button type="button" onClick={() => { onChange(""); setQ(""); }}
-          className="shrink-0 rounded-full border border-border/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-violet-500/50 hover:text-foreground">{t("Change")}</button>
+          className="shrink-0 rounded-md border border-border/80 px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:border-violet-500/50 hover:text-foreground">{t("Change")}</button>
       </div>
     );
   }
@@ -79,7 +79,7 @@ export function StayingGuestPicker({ guests, value, onChange, ownIds, required =
         {q ? (
           <button type="button" aria-label={t("Clear")} onClick={() => setQ("")} className="grid size-7 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><X className="size-3.5" /></button>
         ) : (
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-violet-500/12 px-2 py-0.5 text-[10.5px] font-semibold text-violet-700"><BedDouble className="size-3" />{t("{n} staying", { n: guests.length })}</span>
+          <span className="flex shrink-0 items-center gap-1 rounded-md bg-violet-500/12 px-2 py-0.5 text-[11.5px] font-semibold text-violet-700"><BedDouble className="size-3" />{t("{n} staying", { n: guests.length })}</span>
         )}
       </label>
       {(required || needle) && (
@@ -93,10 +93,10 @@ export function StayingGuestPicker({ guests, value, onChange, ownIds, required =
                   <RoomTile rooms={g.rooms} />
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex items-center gap-2">
-                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-muted text-[9px] font-bold text-muted-foreground">{initials(g.name)}</span>
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-muted text-[10px] font-bold text-muted-foreground">{initials(g.name)}</span>
                       <span className="truncate text-sm font-semibold">{g.name}</span>
                     </span>
-                    <span className="mt-0.5 block truncate pl-7 text-[11px] text-muted-foreground">
+                    <span className="mt-0.5 block truncate pl-7 text-[12px] text-muted-foreground">
                       {own ? <span className="font-semibold text-violet-700">{t("Their room")} · </span> : null}{t("Room {room}", { room: g.rooms })}{g.reference ? ` · ${g.reference}` : ""}
                     </span>
                   </span>

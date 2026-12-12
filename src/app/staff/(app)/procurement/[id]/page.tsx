@@ -72,10 +72,10 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">{r.orderNumber ? `${r.orderNumber} · ` : ""}{r.number}</p>
-          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{r.title ?? r.number}</h1>
+          <h1 className="staff-title">{r.title ?? r.number}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{t(departmentName)} · {t("asked by {name}", { name: r.requestedBy.fullName })} · {t.dateTime(r.createdAt.toISOString())}</p>
         </div>
-        <span className={cn("rounded-full px-3 py-1 text-xs font-medium", meta.tone)}>{t(meta.label)}</span>
+        <span className={cn("rounded-md px-3 py-1 text-xs font-medium", meta.tone)}>{t(meta.label)}</span>
       </header>
 
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -97,7 +97,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
             const low = stock && stock.reorderLevel != null && stock.quantity <= stock.reorderLevel;
             return (
               <tr key={i.id}>
-                <td className="px-4 py-2">{i.name}{i.note && <span className="block text-[11px] text-muted-foreground">{i.note}</span>}</td>
+                <td className="px-4 py-2">{i.name}{i.note && <span className="block text-[12px] text-muted-foreground">{i.note}</span>}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{num(i.quantity)} {i.unit}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{num(i.approvedQty ?? i.quantity)} {i.unit}</td>
                 <td className={cn("px-2 py-2 text-right tabular-nums", low && "font-medium text-amber-700")}>{stock ? `${num(stock.quantity)} ${stock.unit.toLowerCase()}${low ? ` · ${t("low")}` : ""}` : <span className="text-muted-foreground">{t("not a stock item")}</span>}</td>
@@ -117,7 +117,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-border/60">
             <table className="w-full min-w-[34rem] text-sm">
-              <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+              <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
                 <th className="px-4 py-2 font-medium">{t("Item")}</th>
                 {r.quotes.map((q) => <th key={q.id} className="px-2 py-2 text-right font-medium normal-case tracking-normal"><span className="block text-xs text-foreground">{q.supplier?.name ?? q.supplierName}</span></th>)}
               </tr></thead>
@@ -125,14 +125,14 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                 {r.items.map((i) => (
                   <tr key={i.id}>
                     <td className="px-4 py-2">{i.name}</td>
-                    {r.quotes.map((q) => { const l = q.lines.find((x) => x.itemId === i.id); return <td key={q.id} className="px-2 py-2 text-right tabular-nums">{l ? <>{formatTZS(l.unitPrice)}<span className="block text-[11px] text-muted-foreground">× {num(l.quantity)}</span></> : <span className="text-muted-foreground">—</span>}</td>; })}
+                    {r.quotes.map((q) => { const l = q.lines.find((x) => x.itemId === i.id); return <td key={q.id} className="px-2 py-2 text-right tabular-nums">{l ? <>{formatTZS(l.unitPrice)}<span className="block text-[12px] text-muted-foreground">× {num(l.quantity)}</span></> : <span className="text-muted-foreground">—</span>}</td>; })}
                   </tr>
                 ))}
                 <tr className="bg-muted/30 font-medium">
                   <td className="px-4 py-2">{t("Total")}</td>
-                  {r.quotes.map((q) => <td key={q.id} className="px-2 py-2 text-right tabular-nums">{formatTZS(q.total)}{q.total === lowest && r.quotes.length > 1 && <span className="block text-[11px] font-normal text-emerald-700">{t("lowest")}</span>}</td>)}
+                  {r.quotes.map((q) => <td key={q.id} className="px-2 py-2 text-right tabular-nums">{formatTZS(q.total)}{q.total === lowest && r.quotes.length > 1 && <span className="block text-[12px] font-normal text-emerald-700">{t("lowest")}</span>}</td>)}
                 </tr>
-                <tr className="text-[11px] text-muted-foreground">
+                <tr className="text-[12px] text-muted-foreground">
                   <td className="px-4 py-2">{t("Quotation terms")}</td>
                   {r.quotes.map((q) => {
                     const expired = !!q.validUntil && day(q.validUntil)! < today;
@@ -149,10 +149,10 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                 </tr>
                 {buyer && quoteReady && (
                   <tr>
-                    <td className="px-4 py-2 text-[11px] text-muted-foreground">{budget != null ? t("Budget {amount}", { amount: formatTZS(budget) }) : t("No budget set")}</td>
+                    <td className="px-4 py-2 text-[12px] text-muted-foreground">{budget != null ? t("Budget {amount}", { amount: formatTZS(budget) }) : t("No budget set")}</td>
                     {r.quotes.map((q) => (
                       <td key={q.id} className="px-2 py-2 text-right">
-                        {q.validUntil && day(q.validUntil)! < today ? <span className="text-[11px] text-muted-foreground">—</span> : <div className="flex flex-col items-end gap-1"><ProposeButton id={r.id} quoteId={q.id} />{budget == null || q.total > budget ? <span className="text-[11px] text-amber-700">{t("Finance must authorize")}</span> : null}</div>}
+                        {q.validUntil && day(q.validUntil)! < today ? <span className="text-[12px] text-muted-foreground">—</span> : <div className="flex flex-col items-end gap-1"><ProposeButton id={r.id} quoteId={q.id} />{budget == null || q.total > budget ? <span className="text-[12px] text-amber-700">{t("Finance must authorize")}</span> : null}</div>}
                       </td>
                     ))}
                   </tr>
@@ -257,7 +257,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                         <p className="font-medium">{inv.number} · <span className="tabular-nums">{formatTZS(inv.amount)}</span></p>
                         <p className="text-xs text-muted-foreground">{t("dated {date}", { date: t.date(day(inv.invoiceDate)!) })}{inv.dueOn && ` · ${t("due {date}", { date: t.date(day(inv.dueOn)!) })}`} · {t("recorded by {name}", { name: inv.recordedBy.fullName })}{doc && <> · <a href={`/api/files/${doc.fileId}`} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">{t("document")}</a></>}</p>
                       </div>
-                      <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", st.tone)}>{t(st.label)}</span>
+                      <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium", st.tone)}>{t(st.label)}</span>
                     </div>
                     {inv.verifiedBy && <p className="mt-1 text-xs text-muted-foreground">{inv.status === "DISPUTED" ? t("Disputed by {name}", { name: inv.verifiedBy.fullName }) : t("Verified by {name}", { name: inv.verifiedBy.fullName })}{inv.verifyNote ? `: ${inv.verifyNote}` : ""}</p>}
                     {above && ["RECEIVED", "DISPUTED"].includes(inv.status) && <p className="mt-1 text-xs font-medium text-amber-700">{t("More than what was delivered ({amount}).", { amount: formatTZS(deliveredValue) })}</p>}
@@ -327,7 +327,7 @@ function Table({ head, right, children }: { head: string[]; right: number[]; chi
   return (
     <div className="overflow-x-auto rounded-2xl border border-border/60">
       <table className="w-full min-w-[36rem] text-sm">
-        <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+        <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
           {head.map((h, i) => <th key={h} className={cn("py-2 font-medium", i === 0 ? "px-4" : "px-2", right.includes(i) && "text-right", i === head.length - 1 && "pr-4")}>{h}</th>)}
         </tr></thead>
         <tbody className="divide-y divide-border/50">{children}</tbody>
@@ -343,9 +343,9 @@ function Row({ k, v }: { k: string; v: string }) {
 function Tile({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "warn" }) {
   return (
     <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5">
-      <dt className="text-[11px] text-muted-foreground">{label}</dt>
+      <dt className="text-[12px] text-muted-foreground">{label}</dt>
       <dd className={cn("text-sm font-semibold tabular-nums sm:text-base", tone === "warn" && "text-amber-700")}>{value}</dd>
-      {sub && <dd className="truncate text-[11px] text-muted-foreground">{sub}</dd>}
+      {sub && <dd className="truncate text-[12px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

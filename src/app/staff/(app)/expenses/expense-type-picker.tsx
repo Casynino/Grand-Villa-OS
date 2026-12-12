@@ -45,7 +45,7 @@ export function ExpenseTypePicker({ types, onPick }: { types: ExpenseTypes; onPi
     <button key={id} type="button" onClick={() => { setGroupId(id); setQ(""); }} aria-pressed={!needle && groupId === id}
       className={cn("flex w-full shrink-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] transition md:w-auto",
         !needle && groupId === id ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
-      {icon}<span className="flex-1 truncate font-medium">{label}</span><span className="text-[11px] opacity-60">{count}</span>
+      {icon}<span className="flex-1 truncate font-medium">{label}</span><span className="text-[12px] opacity-60">{count}</span>
     </button>
   );
 
@@ -82,9 +82,9 @@ export function ExpenseTypePicker({ types, onPick }: { types: ExpenseTypes; onPi
                     <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg", tone)}><Icon className="size-3.5" /></span>
                     <span className="min-w-0 flex-1 leading-tight">
                       <span className="block truncate text-sm font-medium">{t(i.name)}</span>
-                      {(needle || groupId === "recent" || i.payee) && <span className="text-[11px] text-muted-foreground">{[(needle || groupId === "recent") && t(i.group.name), i.payee && t("to {payee}", { payee: i.payee })].filter(Boolean).join(" · ")}</span>}
+                      {(needle || groupId === "recent" || i.payee) && <span className="text-[12px] text-muted-foreground">{[(needle || groupId === "recent") && t(i.group.name), i.payee && t("to {payee}", { payee: i.payee })].filter(Boolean).join(" · ")}</span>}
                     </span>
-                    {i.frequency === "MONTHLY" && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-700"><CalendarClock className="size-3" />{t("Monthly")}</span>}
+                    {i.frequency === "MONTHLY" && <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-sky-500/10 px-2 py-0.5 text-[11px] font-semibold text-sky-700"><CalendarClock className="size-3" />{t("Monthly")}</span>}
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground/40 transition group-hover:translate-x-0.5 group-hover:text-foreground" />
                   </button>
                 </li>

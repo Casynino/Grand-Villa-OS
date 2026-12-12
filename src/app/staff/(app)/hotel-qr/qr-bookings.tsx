@@ -71,7 +71,7 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
           <h2 id="qr-bookings-title" className="text-base font-semibold">{t("Bookings from the QR")}</h2>
           <p className="text-xs text-muted-foreground">{t("Real reservations — they are in Reservations too, with the source Hotel QR. Newest first.")}</p>
         </div>
-        <Link href="/staff/reservations?view=all&f=qr" className="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted">{t("In Reservations →")}</Link>
+        <Link href="/staff/reservations?view=all&f=qr" className="shrink-0 rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted">{t("In Reservations →")}</Link>
       </div>
 
       <nav aria-label={t("Filter QR bookings")} className="-mx-1 overflow-x-auto px-1 [scrollbar-width:none]">
@@ -117,9 +117,9 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
                       {isNew && <span className="size-1.5 shrink-0 rounded-full bg-[oklch(0.8_0.12_82)]" aria-label={t("New")} />}
                       <span className="truncate">{r.guestName}</span>
                     </Link>
-                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground"><span className="font-mono">{r.reference}</span> · {t.dateTime(r.createdAt)}{r.qr ? ` · ${t(r.qr.label)}` : ""}</p>
+                    <p className="mt-0.5 truncate text-[12px] text-muted-foreground"><span className="font-mono">{r.reference}</span> · {t.dateTime(r.createdAt)}{r.qr ? ` · ${t(r.qr.label)}` : ""}</p>
                   </div>
-                  <span className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold", chip.tone)}><span className={cn("size-1.5 rounded-full", chip.dot)} />{t(chip.text)}</span>
+                  <span className={cn("inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-[12px] font-semibold", chip.tone)}><span className={cn("size-1.5 rounded-full", chip.dot)} />{t(chip.text)}</span>
                 </div>
 
                 <div className="grid gap-1 text-xs sm:grid-cols-2">
@@ -132,7 +132,7 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
                 </div>
 
                 {(r.specialRequest || notes) && (
-                  <p className="flex min-w-0 items-start gap-1.5 text-[11px] text-muted-foreground"><MessageSquareText className="mt-0.5 size-3 shrink-0" /><span className="line-clamp-2">{[r.specialRequest, notes].filter(Boolean).join(" · ")}</span></p>
+                  <p className="flex min-w-0 items-start gap-1.5 text-[12px] text-muted-foreground"><MessageSquareText className="mt-0.5 size-3 shrink-0" /><span className="line-clamp-2">{[r.specialRequest, notes].filter(Boolean).join(" · ")}</span></p>
                 )}
 
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-2 border-t border-dashed border-border/70 pt-2">
@@ -140,13 +140,13 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
                     <p className="text-sm font-semibold tabular-nums">{formatTZS(r.amount)}
                       {r.paid > 0 && r.balance > 0 && <span className="ml-1.5 text-xs font-medium text-rose-700">{t("owes {amount}", { amount: formatTZS(r.balance) })}</span>}
                     </p>
-                    <p className="truncate text-[11px] text-muted-foreground">
+                    <p className="truncate text-[12px] text-muted-foreground">
                       {r.ntzsReference ? <>{t("NTZS ref")} <span className="font-mono text-foreground/80">{r.ntzsReference}</span></> : r.payWay === "ONLINE" ? t("Paying online (NTZS)") : r.roomHeld ? t("Pays at the hotel") : t("Pays later — whoever pays first gets the room")}
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-0.5 text-right">
-                    <span className={cn("rounded-full border px-2 py-0.5 text-[10px] font-semibold", status.className)}>{t(status.label)}</span>
-                    {r.holdUntil && <span className="flex items-center gap-1 text-[10px] text-amber-700"><Clock3 className="size-3" />{t("Held till {date}", { date: t.dateTime(r.holdUntil) })}</span>}
+                    <span className={cn("rounded-md border px-2 py-0.5 text-[11px] font-semibold", status.className)}>{t(status.label)}</span>
+                    {r.holdUntil && <span className="flex items-center gap-1 text-[11px] text-amber-700"><Clock3 className="size-3" />{t("Held till {date}", { date: t.dateTime(r.holdUntil) })}</span>}
                   </div>
                 </div>
 
@@ -156,9 +156,9 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
                     <Link href={`/staff/check-in?id=${r.id}#workspace`} className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs font-semibold transition-colors hover:bg-muted"><LogIn className="size-3.5" />{t("Check in")}</Link>
                   )}
                   {details && <SendDetailsButton reservationId={r.id} />}
-                  <Link href={`/staff/reservations/${r.id}`} className="ml-auto inline-flex items-center gap-0.5 text-[11px] font-medium text-muted-foreground hover:text-foreground">{t("Open booking")}<ChevronRight className="size-3.5" /></Link>
+                  <Link href={`/staff/reservations/${r.id}`} className="ml-auto inline-flex items-center gap-0.5 text-[12px] font-medium text-muted-foreground hover:text-foreground">{t("Open booking")}<ChevronRight className="size-3.5" /></Link>
                 </div>
-                {details && <p className="-mt-1 text-[11px] text-muted-foreground">{t("Booking details not sent to the guest yet.")}</p>}
+                {details && <p className="-mt-1 text-[12px] text-muted-foreground">{t("Booking details not sent to the guest yet.")}</p>}
               </li>
             );
           })}

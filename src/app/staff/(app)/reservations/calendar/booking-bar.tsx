@@ -55,13 +55,13 @@ export function BookingBar({ className, style, title, info, children }: { classN
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
               {([[t("Bill"), info.net, ""], [t("Paid"), info.paid, "text-emerald-700"], [t("To pay"), Math.max(0, info.balance), info.balance > 0 ? "text-rose-700" : ""]] as const).map(([k, v, c]) => (
-                <div key={k} className="rounded-xl bg-muted/50 px-2 py-2"><p className="text-[10px] text-muted-foreground">{k}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
+                <div key={k} className="rounded-xl bg-muted/50 px-2 py-2"><p className="text-[11px] text-muted-foreground">{k}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
               ))}
             </div>
             <div className="flex flex-wrap gap-2 border-t border-border/70 pt-4">
               {info.actions.map((a) => (
                 <Link key={a.label} href={a.href} className={cn("inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors",
-                  a.primary ? "bg-[#eab669] text-[oklch(0.2_0.03_60)] hover:brightness-105" : "border border-border hover:bg-muted")}>
+                  a.primary ? "bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] hover:brightness-105" : "border border-border hover:bg-muted")}>
                   {a.label}{!a.primary && <ArrowUpRight className="size-3.5" />}
                 </Link>
               ))}
@@ -76,7 +76,7 @@ export function BookingBar({ className, style, title, info, children }: { classN
 function Mini({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
     <div className="min-w-0 rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
-      <p className="truncate text-[10px] uppercase tracking-wider text-white/50">{label}</p>
+      <p className="truncate text-[11px] text-white/50">{label}</p>
       <p className={cn("truncate text-base font-semibold tabular-nums", tone)}>{value}</p>
     </div>
   );

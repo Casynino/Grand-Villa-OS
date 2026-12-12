@@ -113,12 +113,12 @@ export function CustomerFinder({ onPick, className, placeholder = msg("Find a cu
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex items-center gap-1.5 text-sm font-semibold">
                       <span className="truncate">{c.name}</span>
-                      {c.vip && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-2.5" />VIP</span>}
+                      {c.vip && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[10px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-2.5" />VIP</span>}
                     </span>
-                    <span className="block truncate text-[11px] tabular-nums text-muted-foreground">{c.phone ? prettyPhone(c.phone) : t("No phone saved")}</span>
+                    <span className="block truncate text-[12px] tabular-nums text-muted-foreground">{c.phone ? prettyPhone(c.phone) : t("No phone saved")}</span>
                   </span>
                   {(c.room || c.table) && (
-                    <span className="flex shrink-0 flex-col items-end gap-0.5 text-[10.5px] font-medium">
+                    <span className="flex shrink-0 flex-col items-end gap-0.5 text-[11.5px] font-medium">
                       {c.room && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/12 px-1.5 py-0.5 text-violet-700"><BedDouble className="size-3" />{t("Room {room}", { room: c.room })}</span>}
                       {c.table && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-emerald-700"><Armchair className="size-3" />{c.table}</span>}
                     </span>

@@ -56,7 +56,7 @@ export function RemoveItemDialog({ order, line, onClose }: { order: RemovableOrd
           <p className="text-sm font-medium">{t("Why?")}</p>
           <div className="flex flex-wrap gap-1.5">
             {REASONS.map((r) => (
-              <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-full border px-3 py-1 text-xs font-medium transition", reason === r ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(r)}</button>
+              <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-md border px-3 py-1 text-xs font-medium transition", reason === r ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(r)}</button>
             ))}
           </div>
           <Input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} placeholder={t("Or write the reason")} />

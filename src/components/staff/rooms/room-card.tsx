@@ -24,7 +24,7 @@ export const CARD_META: Record<CardState, { label: string; dot: string; tint: st
 
 
 /**
- * One room as a small tile with a clear status colour: a status-tinted body and border, a status
+ * One room as a small tile with a clear status colour: a plain card, a status-coloured edge, a status
  * dot and a readable status badge, the number, who is in it and one line about time. An overdue
  * checkout shows a red accent bar and red time line, but the card keeps its status colour so you
  * can still see at a glance that the room is occupied. Click it to open the room panel.
@@ -39,22 +39,22 @@ export function RoomTile({ number, type, state, guest, detail, overdue, pay, onC
   const Icon = overdue ? Clock : m.icon;
   return (
     <button type="button" onClick={onClick} title={`${t("Room {room}", { room: number })} · ${t(m.label)}${overdue ? ` · ${t("Checkout overdue")}` : ""}`}
-      className={cn("group relative flex h-full w-full flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-65% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
-        "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-        m.tint, m.border, m.hover)}>
-      <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", overdue ? "bg-red-500" : m.dot)} />
+      className={cn("group relative flex h-full w-full flex-col overflow-hidden rounded-xl border bg-card py-2.5 pl-3.5 pr-2.5 text-left transition-all duration-150",
+        "hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+        state === "AVAILABLE" || state === "READY" ? "border-border" : m.border, m.hover)}>
+      <span aria-hidden className={cn("absolute inset-y-0 left-0 w-1", overdue ? "bg-red-500" : m.dot)} />
       <span className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1">
-        <span className="shrink-0 text-lg font-semibold leading-none tracking-tight tabular-nums">{number}</span>
+        <span className="shrink-0 text-xl font-semibold leading-none tracking-tight tabular-nums">{number}</span>
         {/* The state word may be long ("Needs cleaning") in a narrow tile: it shortens with … instead of spilling out of the tile. */}
-        <span className={cn("inline-flex min-w-0 max-w-full items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none", m.badge)}>
+        <span className={cn("inline-flex min-w-0 max-w-full items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none", m.badge)}>
           <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", m.dot)} /><span className="truncate">{t(m.label)}</span>
         </span>
       </span>
-      <span className="mt-1 truncate text-[10px] text-muted-foreground">{type}</span>
+      <span className="mt-1 truncate text-[11px] text-muted-foreground">{type}</span>
       <span className={cn("mt-2 truncate text-xs", guest ? "font-medium" : "text-muted-foreground")}>
         {guest ?? t(m.label)}
       </span>
-      <span className={cn("flex min-w-0 items-center gap-1 text-[10px]", overdue ? "font-medium text-red-700" : "text-muted-foreground")}>
+      <span className={cn("flex min-w-0 items-center gap-1 text-[11px]", overdue ? "font-medium text-red-700" : "text-muted-foreground")}>
         <Icon className="size-3 shrink-0 opacity-70" /><span className="truncate">{detail ?? t(m.label)}</span>
       </span>
       {pay && <span className={cn("mt-2 text-[13px] font-bold leading-tight", pay.text)}>{pay.label}</span>}

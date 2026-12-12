@@ -171,9 +171,9 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:28px_28px]" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur"><look.icon className="size-3.5" />{t(KIND_LABEL[account.kind])}{account.isActive ? "" : ` · ${t("inactive")}`}</span>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t(account.name)} <span className="text-white/70">({account.currency})</span></h1>
-            {account.holderName && <p className="mt-1 text-sm font-medium uppercase tracking-wider text-white/85">{account.holderName}</p>}
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur"><look.icon className="size-3.5" />{t(KIND_LABEL[account.kind])}{account.isActive ? "" : ` · ${t("inactive")}`}</span>
+            <h1 className="mt-3 staff-title">{t(account.name)} <span className="text-white/70">({account.currency})</span></h1>
+            {account.holderName && <p className="mt-1 text-sm font-medium text-white/85">{account.holderName}</p>}
             <p className="mt-1 font-mono text-sm tracking-[0.15em] text-white/80">{account.accountNumber ? t("A/C {number}", { number: spacedNumber(account.accountNumber) }) : t("No account number")}</p>
           </div>
           <div className="text-right">
@@ -278,7 +278,7 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
         {shown.length === 0 ? <p className="p-10 text-center text-sm text-muted-foreground">{t("Nothing recorded through {account} for these filters.", { account: t(account.name) })}</p> : (
           <div className="overflow-x-auto">
             <table data-stack className="w-full min-w-[1100px] text-sm">
-              <thead className="text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+              <thead className="text-left text-[12px] text-muted-foreground">
                 <tr className="border-b border-border/70">
                   <th className="px-4 py-3 font-medium">{t("Date")}</th><th className="px-3 py-3 font-medium">{t("Description")}</th><th className="px-3 py-3 font-medium">{t("Type")}</th>
                   <th className="px-3 py-3 font-medium">{t("Recorded by")}</th><th className="px-3 py-3 text-right font-medium">{t("Amount")}</th><th className="px-3 py-3 font-medium">{t("Related")}</th><th className="px-3 py-3 text-center font-medium">{t("Proof")}</th><th className="px-4 py-3 text-right font-medium">{t("Fix")}</th>
@@ -287,16 +287,16 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
               <tbody className="divide-y divide-border/50">
                 {shown.map((r) => (
                   <tr key={r.id} className={cn("hover:bg-muted/25", !r.counted && "text-muted-foreground", r.type === "OWNER" && r.counted && "bg-amber-500/[0.07] shadow-[inset_4px_0_0_0_var(--color-amber-500)]")}>
-                    <td className="whitespace-nowrap px-4 py-3 text-xs">{t.date(r.businessDate)}<span className="block text-[10px] text-muted-foreground">{t.time(r.at)}</span></td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs">{t.date(r.businessDate)}<span className="block text-[11px] text-muted-foreground">{t.time(r.at)}</span></td>
                     <td className="max-w-[22rem] px-3 py-3">
                       {r.href ? <Link href={r.href} className={cn("font-medium hover:underline", !r.counted && "line-through")}>{r.description}</Link> : <span className={cn("font-medium", !r.counted && "line-through")}>{r.description}</span>}
-                      {r.tag && <span className="ml-1.5 whitespace-nowrap rounded-full bg-[oklch(0.75_0.12_80)]/15 px-2 py-px text-[10px] font-semibold text-(--staff-gold)">{r.tag}</span>}
-                      <p className="truncate text-[11px] text-muted-foreground">{[r.room && t("Room {room}", { room: r.room }), r.reference, r.note && t(r.note)].filter(Boolean).join(" · ")}</p>
+                      {r.tag && <span className="ml-1.5 whitespace-nowrap rounded-md bg-[oklch(0.75_0.12_80)]/15 px-2 py-px text-[11px] font-semibold text-(--staff-gold)">{r.tag}</span>}
+                      <p className="truncate text-[12px] text-muted-foreground">{[r.room && t("Room {room}", { room: r.room }), r.reference, r.note && t(r.note)].filter(Boolean).join(" · ")}</p>
                     </td>
-                    <td className="px-3 py-3">{r.type === "OWNER" ? <span className="inline-flex whitespace-nowrap rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-semibold text-black">{r.amount < 0 ? t("Owner withdrawal") : t("Owner money in")}</span> : <span className={cn("inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium", (MONEY_IN.includes(r.type) || (!MONEY_OUT.includes(r.type) && r.amount > 0)) ? "border-emerald-500/40 text-emerald-700" : "border-rose-500/40 text-rose-700")}>{t.ctx("money", ACTIVITY_LABEL[r.type])}</span>}</td>
+                    <td className="px-3 py-3">{r.type === "OWNER" ? <span className="inline-flex whitespace-nowrap rounded-md bg-amber-500 px-2.5 py-0.5 text-[12px] font-semibold text-black">{r.amount < 0 ? t("Owner withdrawal") : t("Owner money in")}</span> : <span className={cn("inline-flex whitespace-nowrap rounded-md border px-2.5 py-0.5 text-[12px] font-medium", (MONEY_IN.includes(r.type) || (!MONEY_OUT.includes(r.type) && r.amount > 0)) ? "border-emerald-500/40 text-emerald-700" : "border-rose-500/40 text-rose-700")}>{t.ctx("money", ACTIVITY_LABEL[r.type])}</span>}</td>
                     <td className="px-3 py-3 text-xs">{r.by}</td>
                     <td className={cn("whitespace-nowrap px-3 py-3 text-right font-mono text-[13px] font-semibold tabular-nums", !r.counted ? "line-through" : r.amount > 0 ? "text-emerald-700" : "text-rose-700")}>{r.amount > 0 ? "+" : "−"}{Math.abs(r.amount).toLocaleString("en-US")}</td>
-                    <td className="px-3 py-3 font-mono text-[11px] text-muted-foreground">{r.related ?? "—"}</td>
+                    <td className="px-3 py-3 font-mono text-[12px] text-muted-foreground">{r.related ?? "—"}</td>
                     <td className="px-3 py-3 text-center">{proofOf(r) ? <a href={proofOf(r)!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:underline"><Paperclip className="size-3" />{t("View")}</a> : <span className="text-muted-foreground">—</span>}</td>
                     <td className="px-4 py-3"><div className="flex justify-end gap-1.5">{fix(r)}</div></td>
                   </tr>

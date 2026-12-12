@@ -118,7 +118,7 @@ export default async function StartShiftPage({ searchParams }: { searchParams: P
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground"><Clock className="size-4" /></span>
                     <span className="min-w-0 flex-1 leading-tight">
                       <span className="block truncate text-sm font-semibold">{t.date(h.businessDate)} · {t(h.label)}</span>
-                      <span className="block truncate text-[11.5px] text-muted-foreground">{clock(h.startedAt)} → {h.endedAt ? clock(h.endedAt) : t("open")} · {t("collected {amount}", { amount: formatTZS(h.collected) })}</span>
+                      <span className="block truncate text-[12.5px] text-muted-foreground">{clock(h.startedAt)} → {h.endedAt ? clock(h.endedAt) : t("open")} · {t("collected {amount}", { amount: formatTZS(h.collected) })}</span>
                     </span>
                   </Link>
                   {h.endedAt && <Link href={`/staff/shifts/${h.id}/report`} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-border px-2.5 text-xs font-semibold hover:bg-muted"><FileText className="size-3.5" />{t("Report")}</Link>}
@@ -131,10 +131,10 @@ export default async function StartShiftPage({ searchParams }: { searchParams: P
       </div>
 
       <nav className="flex flex-wrap items-center justify-center gap-2 pb-2 text-sm">
-        <Link href="/staff/collections" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><Wallet className="size-3.5" />{t("My collections")}<ArrowRight className="size-3.5" /></Link>
-        <Link href="/staff/account#my-shift" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><UserRound className="size-3.5" />{t("My shifts")}</Link>
+        <Link href="/staff/collections" className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><Wallet className="size-3.5" />{t("My collections")}<ArrowRight className="size-3.5" /></Link>
+        <Link href="/staff/account#my-shift" className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><UserRound className="size-3.5" />{t("My shifts")}</Link>
         <form action={logoutAction}>
-          <button type="submit" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-700"><LogOut className="size-3.5" />{t("Sign out")}</button>
+          <button type="submit" className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-700"><LogOut className="size-3.5" />{t("Sign out")}</button>
         </form>
       </nav>
     </div>

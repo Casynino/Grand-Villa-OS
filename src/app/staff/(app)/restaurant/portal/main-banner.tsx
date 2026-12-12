@@ -21,7 +21,7 @@ export function MainBanner({ ready, fresh, serving, time, aside }: {
     <section aria-label={t("The Grand Villa Restaurant & Bar")} className="grid overflow-hidden rounded-lg bg-[#141c2f] text-[#f3f2ee] md:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 py-5 sm:px-7">
         <div className="min-w-0">
-          <h1 className="font-display text-2xl leading-tight sm:text-[1.75rem]">{t("The Grand Villa Restaurant & Bar")}</h1>
+          <h1 className="staff-title">{t("The Grand Villa Restaurant & Bar")}</h1>
           <p className="mt-2 text-sm text-white/80" suppressHydrationWarning>
             {t.rich("<b>{ready}</b> ready to serve<s>·</s><b>{fresh}</b> new<s>·</s><b>{serving}</b> serving", { b: bold, s: dot }, { ready, fresh, serving })}
           </p>

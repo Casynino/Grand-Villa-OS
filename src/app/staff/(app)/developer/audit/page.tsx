@@ -91,7 +91,7 @@ export default async function DeveloperAuditPage({ searchParams }: PageProps<"/s
             href={addressOf(c.view, f)}
             aria-current={c.view === view ? "page" : undefined}
             className={cn(
-              "inline-flex h-8 items-center rounded-full border px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+              "inline-flex h-8 items-center rounded-md border px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
               c.view === view ? "border-gold bg-gold/15 font-medium text-foreground" : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

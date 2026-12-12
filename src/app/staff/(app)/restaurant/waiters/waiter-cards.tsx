@@ -51,12 +51,12 @@ function WaiterCard({ w, href, t }: { w: WaiterRow; href: string; t: T }) {
         <div className="min-w-0">
           <p className="text-xs font-semibold text-muted-foreground">{t("Orders served")}</p>
           <p className="mt-0.5 text-2xl font-semibold tabular-nums">{w.served}</p>
-          <p className="truncate text-[11px] text-muted-foreground">{t.plural(w.customers, "{n} customer", "{n} customers")}</p>
+          <p className="truncate text-[12px] text-muted-foreground">{t.plural(w.customers, "{n} customer", "{n} customers")}</p>
         </div>
         <div className="min-w-0">
           <p className="text-xs font-semibold text-muted-foreground">{t("Value served")}</p>
           <p className={cn("mt-0.5 truncate text-lg font-semibold tabular-nums", GOLD)}>{formatTZS(w.servedValue)}</p>
-          <p className="truncate text-[11px] tabular-nums text-muted-foreground">{t("Food {food} · Drinks {drinks}", { food: w.food.toLocaleString("en-US"), drinks: w.drinks.toLocaleString("en-US") })}</p>
+          <p className="truncate text-[12px] tabular-nums text-muted-foreground">{t("Food {food} · Drinks {drinks}", { food: w.food.toLocaleString("en-US"), drinks: w.drinks.toLocaleString("en-US") })}</p>
         </div>
       </div>
 
@@ -66,14 +66,14 @@ function WaiterCard({ w, href, t }: { w: WaiterRow; href: string; t: T }) {
         {places.length ? (
           <div className="flex flex-wrap gap-1.5">
             {places.slice(0, CHIPS).map((p) => (
-              <span key={p.key} className="inline-flex max-w-full items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium">
+              <span key={p.key} className="inline-flex max-w-full items-center gap-1 rounded-md border border-border/70 bg-background/60 px-2 py-0.5 text-[12px] font-medium">
                 {p.room ? <BedDouble className="size-3 shrink-0 text-violet-700" /> : <Armchair className="size-3 shrink-0 text-sky-700" />}
                 <span className="truncate">{p.label}</span>
               </span>
             ))}
-            {places.length > CHIPS && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{t("+{n} more", { n: places.length - CHIPS })}</span>}
+            {places.length > CHIPS && <span className="rounded-md bg-muted px-2 py-0.5 text-[12px] font-medium text-muted-foreground">{t("+{n} more", { n: places.length - CHIPS })}</span>}
           </div>
-        ) : <p className="text-[11px] text-muted-foreground">{idle ? t("No orders in this period.") : t("Counter and take-out orders only.")}</p>}
+        ) : <p className="text-[12px] text-muted-foreground">{idle ? t("No orders in this period.") : t("Counter and take-out orders only.")}</p>}
       </div>
 
       {/* The other facts */}

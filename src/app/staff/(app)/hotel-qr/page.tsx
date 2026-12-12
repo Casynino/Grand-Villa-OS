@@ -123,7 +123,7 @@ export default async function HotelQrPage({ searchParams }: PageProps<"/staff/ho
           {t("Guests scan the card, see our rooms, book and pay — each booking lands here and in Reservations, ready for check-in.")}
           <span className="mt-2.5 flex flex-wrap gap-1.5">
             {status.map((x) => (
-              <span key={x.label} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-2.5 py-1 text-xs text-muted-foreground">
+              <span key={x.label} className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card px-2.5 py-1 text-xs text-muted-foreground">
                 <span className={cn("size-1.5 rounded-full", x.on ? "bg-emerald-500" : "bg-muted-foreground/50")} /><strong className="font-semibold text-foreground">{x.label}</strong>{x.on ? t("on") : t("off")}
               </span>
             ))}
@@ -165,7 +165,7 @@ export default async function HotelQrPage({ searchParams }: PageProps<"/staff/ho
         <div className="grid items-start gap-4 lg:grid-cols-2">
           {history.length > 0 && (
             <Panel title={t("What was changed")} subtitle={t("The latest changes to the codes and switches")}
-              action={can(user, "staff.activity.view") ? <Link href="/staff/activity?area=hotel_qr" className="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted">{t("All activity")}</Link> : undefined}>
+              action={can(user, "staff.activity.view") ? <Link href="/staff/activity?area=hotel_qr" className="shrink-0 rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted">{t("All activity")}</Link> : undefined}>
               <ul className="space-y-1">
                 {history.map((h) => {
                   const detail = historyDetail(h, t);
@@ -176,9 +176,9 @@ export default async function HotelQrPage({ searchParams }: PageProps<"/staff/ho
                       <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground"><History className="size-3" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block"><strong className="font-semibold">{h.by}</strong>{h.doneBy && <DoneByDeveloper text={h.doneBy} />} <span className="text-muted-foreground">{t(friendlyAction(h.action))}</span></span>
-                        {(detail || place) && <span className="block truncate text-[11px] text-muted-foreground">{detail || place}</span>}
+                        {(detail || place) && <span className="block truncate text-[12px] text-muted-foreground">{detail || place}</span>}
                       </span>
-                      <span className="shrink-0 tabular-nums text-[11px] text-muted-foreground">{t.dateTime(h.at)}</span>
+                      <span className="shrink-0 tabular-nums text-[12px] text-muted-foreground">{t.dateTime(h.at)}</span>
                     </li>
                   );
                 })}

@@ -153,7 +153,7 @@ export async function GuestsList({ sp }: { sp: Record<string, string | string[] 
             const on = filter === f.key;
             return (
               <Link key={f.key} href={href({ filter: f.key, page: 1 })} aria-current={on ? "page" : undefined}
-                className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
+                className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors",
                   on ? "border-foreground/15 bg-foreground text-background" : "border-border/70 bg-card text-muted-foreground hover:bg-muted hover:text-foreground")}>
                 {t(f.label)}<span className={cn("tabular-nums", on ? "opacity-70" : "text-muted-foreground/80")}>{counts[i]}</span>
               </Link>
@@ -196,7 +196,7 @@ export async function GuestsList({ sp }: { sp: Record<string, string | string[] 
                     <div className="min-w-0 leading-tight">
                       <Link href={`/staff/guests/${g.id}`} className="flex items-center gap-1.5 font-medium after:absolute after:inset-0 after:content-['']">
                         <span className="truncate">{shownName(t, g.fullName)}</span>
-                        {g.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}
+                        {g.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[10px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}
                       </Link>
                       <p className="mt-0.5 truncate text-xs text-muted-foreground">
                         <span className="font-mono">{g.reference}</span>

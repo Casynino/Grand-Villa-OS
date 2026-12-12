@@ -84,14 +84,14 @@ export function CloseWaiterShift({ shiftId, name, waiterId, left }: {
               ) : (
                 [{ label: t("On shift"), rows: choices.filter((w) => w.onShiftSince) }, { label: t("Not on shift"), rows: choices.filter((w) => !w.onShiftSince) }].filter((g) => g.rows.length).map((g) => (
                   <div key={g.label}>
-                    <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{g.label}</p>
+                    <p className="mb-1.5 text-[12px] font-semibold text-muted-foreground">{g.label}</p>
                     <div className="grid grid-cols-2 gap-2">
                       {g.rows.map((w) => (
                         <button key={w.id} type="button" onClick={() => setTo(w.id)} aria-pressed={to === w.id}
                           className={cn("flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-sm transition",
                             to === w.id ? "border-primary bg-primary/10 ring-1 ring-primary/40" : "border-border bg-card hover:bg-muted")}>
-                          <Initials name={w.name} className="size-7 text-[10px]" />
-                          <span className="min-w-0 flex-1 truncate font-medium">{first(w.name)}{w.number && <span className="ml-1.5 font-mono text-[10.5px] font-normal text-muted-foreground">{w.number}</span>}</span>
+                          <Initials name={w.name} className="size-7 text-[11px]" />
+                          <span className="min-w-0 flex-1 truncate font-medium">{first(w.name)}{w.number && <span className="ml-1.5 font-mono text-[11.5px] font-normal text-muted-foreground">{w.number}</span>}</span>
                           {w.onShiftSince && <span className="size-2 shrink-0 rounded-full bg-emerald-500" aria-label={t("On shift")} />}
                         </button>
                       ))}

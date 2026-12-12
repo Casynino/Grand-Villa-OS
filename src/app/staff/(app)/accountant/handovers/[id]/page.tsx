@@ -36,8 +36,8 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
       <Link href="/staff/accountant/handovers" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" />{t("Cash handovers")}</Link>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="flex flex-wrap items-center gap-2 text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{h.number}
-            <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></h1>
+          <h1 className="flex flex-wrap items-center gap-2 staff-title">{h.number}
+            <span className={cn("rounded-md px-2.5 py-0.5 text-xs font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             {h.submittedBy.fullName} · {h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")} · {t("sent {time}", { time: t.dateTime(h.submittedAt) })}
           </p>
@@ -87,7 +87,7 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
             </table>
           </div>
         )}
-        <p className="border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">{t("Struck-through lines were reversed or voided and are not counted.")}</p>
+        <p className="border-t border-border/60 px-4 py-2 text-[12px] text-muted-foreground">{t("Struck-through lines were reversed or voided and are not counted.")}</p>
       </section>
 
       <section className="rounded-3xl border border-border/70 bg-card p-4">
@@ -108,9 +108,9 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
 function Tile({ label, value, sub, strong, tone }: { label: string; value: string; sub?: string; strong?: boolean; tone?: string }) {
   return (
     <div className={cn("rounded-2xl border border-border/70 px-3 py-2.5", strong ? "bg-foreground/[0.04]" : "bg-card")}>
-      <dt className="text-[11px] text-muted-foreground">{label}</dt>
+      <dt className="text-[12px] text-muted-foreground">{label}</dt>
       <dd className={cn("text-base tabular-nums", strong ? "font-semibold" : "font-medium", tone)}>{value}</dd>
-      {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
+      {sub && <dd className="text-[12px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

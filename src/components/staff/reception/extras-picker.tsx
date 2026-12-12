@@ -36,16 +36,16 @@ export function ExtrasPicker({ menu, picks, onPicks, extras, onExtras }: {
     <div className="space-y-5">
       {menu && menu.categories.length > 0 && (
         <div className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Food & drinks from the menu")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{t("Food & drinks from the menu")}</p>
           <MenuOrder menu={menu} picks={picks} onChange={onPicks} />
         </div>
       )}
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{menu ? t("Not on the menu? Type it in") : t("Add an item")}</p>
+        <p className="text-xs font-semibold text-muted-foreground">{menu ? t("Not on the menu? Type it in") : t("Add an item")}</p>
         <div className="flex flex-wrap gap-1.5">
           {CHARGE_TYPES.map((c) => (
             <button key={c.code} type="button" onClick={() => onExtras([...extras, { key: nextKey++, type: c.code, item: c.label, qty: 1, unitPrice: "" }])}
-              className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[oklch(0.75_0.13_80)]/70 hover:bg-[oklch(0.75_0.13_80)]/10">
+              className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-[oklch(0.75_0.13_80)]/70 hover:bg-[oklch(0.75_0.13_80)]/10">
               <Plus className="size-3" />{t(c.label)}
             </button>
           ))}
@@ -55,11 +55,11 @@ export function ExtrasPicker({ menu, picks, onPicks, extras, onExtras }: {
             {extras.map((x) => (
               <li key={x.key} className="grid grid-cols-[1fr_auto_7.5rem_auto] items-end gap-2 rounded-xl bg-muted/40 p-2.5">
                 <div className="space-y-1">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{t(CHARGE_TYPES.find((c) => c.code === x.type)?.label ?? "")}</p>
+                  <p className="text-[11px] font-semibold text-muted-foreground">{t(CHARGE_TYPES.find((c) => c.code === x.type)?.label ?? "")}</p>
                   <Input value={x.item} onChange={(e) => set(x.key, { item: e.target.value })} placeholder={t("e.g. Dinner, 2 sodas")} className="h-9" aria-label={t("Item")} />
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] text-muted-foreground">{t("Qty")}</p>
+                  <p className="text-[11px] text-muted-foreground">{t("Qty")}</p>
                   <div className="flex h-9 items-center rounded-lg border border-border bg-card">
                     <button type="button" className="px-1.5 disabled:opacity-30" disabled={x.qty <= 1} onClick={() => set(x.key, { qty: x.qty - 1 })} aria-label={t("One less")}><Minus className="size-3" /></button>
                     <span className="w-5 text-center text-xs font-semibold tabular-nums">{x.qty}</span>
@@ -67,7 +67,7 @@ export function ExtrasPicker({ menu, picks, onPicks, extras, onExtras }: {
                   </div>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] text-muted-foreground">{t("Price each (TZS)")}</p>
+                  <p className="text-[11px] text-muted-foreground">{t("Price each (TZS)")}</p>
                   <Input type="number" min={0} step={500} value={x.unitPrice} onChange={(e) => set(x.key, { unitPrice: e.target.value })} className="h-9 tabular-nums" aria-label={t("Price each")} autoFocus={!x.unitPrice} />
                 </div>
                 <button type="button" aria-label={t("Remove item")} onClick={() => onExtras(extras.filter((y) => y.key !== x.key))} className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><Trash2 className="size-4" /></button>

@@ -70,7 +70,7 @@ export function HandoverCard({ data }: { data: CardData }) {
       {waiting.map((h) => (
         <p key={h.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2 text-sm">
           <span className="font-medium">{h.number} · {formatTZS(h.declared)}</span>
-          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", STATUS_TONE.SUBMITTED)}>{t(STATUS_TEXT.SUBMITTED)}</span>
+          <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium", STATUS_TONE.SUBMITTED)}>{t(STATUS_TEXT.SUBMITTED)}</span>
         </p>
       ))}
       {data.recent.length > 0 && (
@@ -78,7 +78,7 @@ export function HandoverCard({ data }: { data: CardData }) {
           {data.recent.map((h) => (
             <li key={h.id} className="flex flex-wrap items-center justify-between gap-2">
               <span>{h.number} · {t.dateTime(h.submittedAt)} · {formatTZS(h.status === "ACCEPTED" ? (h.received ?? h.declared) : h.declared)}{h.difference ? ` · ${h.difference < 0 ? t("short") : t("over")} ${formatTZS(Math.abs(h.difference))}` : ""}</span>
-              <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", STATUS_TONE[h.status])}>{t(STATUS_TEXT[h.status])}</span>
+              <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium", STATUS_TONE[h.status])}>{t(STATUS_TEXT[h.status])}</span>
             </li>
           ))}
         </ul>
@@ -90,9 +90,9 @@ export function HandoverCard({ data }: { data: CardData }) {
 function Stat({ label, value, sub, strong }: { label: string; value: string; sub?: string; strong?: boolean }) {
   return (
     <div className={cn("rounded-2xl border border-border/60 px-3 py-2", strong ? "bg-foreground/[0.04]" : "bg-muted/20")}>
-      <dt className="text-[11px] text-muted-foreground">{label}</dt>
+      <dt className="text-[12px] text-muted-foreground">{label}</dt>
       <dd className={cn("tabular-nums", strong ? "font-semibold" : "font-medium")}>{value}</dd>
-      {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
+      {sub && <dd className="text-[12px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

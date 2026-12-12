@@ -52,7 +52,7 @@ export function CheckInLast({ reservationId, reference, guestName, roomLabel, am
   }
 
   const step = (n: number, done: boolean, on: boolean) => (
-    <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold tabular-nums",
+    <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[12px] font-bold tabular-nums",
       done ? "bg-emerald-600 text-white" : on ? "bg-foreground text-background" : "bg-muted text-muted-foreground ring-1 ring-border")}>
       {done ? <CheckCircle2 className="size-3.5" /> : n}
     </span>
@@ -82,7 +82,7 @@ export function CheckInLast({ reservationId, reference, guestName, roomLabel, am
         <Button className="h-11 w-full" disabled={!paid || pending} onClick={() => checkIn()}>
           {pending && paid ? <Loader2 className="animate-spin" /> : <DoorOpen />}{t("Check in to room {room} now", { room: roomLabel })}
         </Button>
-        {!paid && <p className="text-center text-[11px] text-muted-foreground">{t("Check-in opens as soon as the payment is confirmed.")}</p>}
+        {!paid && <p className="text-center text-[12px] text-muted-foreground">{t("Check-in opens as soon as the payment is confirmed.")}</p>}
       </div>
 
       {!paid && (

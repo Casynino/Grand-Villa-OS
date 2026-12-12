@@ -18,7 +18,7 @@ import { msg } from "@/i18n/msg";
 type Options = { inHouse: boolean; room: string; type: string; options: { id: string; number: string; type: string; status: string; ready: boolean; nights: number; newPrice: number; difference: number; perNight: number }[] };
 
 const chip = (on: boolean, tone: "dark" | "amber" | "green" = "dark") => cn(
-  "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+  "rounded-md border px-3 py-1 text-xs font-medium transition-colors",
   on ? (tone === "amber" ? "border-amber-500 bg-amber-500 text-black" : tone === "green" ? "border-emerald-600 bg-emerald-600 text-white" : "border-foreground bg-foreground text-background") : "border-border hover:bg-muted",
 );
 
@@ -116,7 +116,7 @@ export function ChangeRoomDialog({ reservationId, reservationRoomId, guest, meth
 
             {/* Rooms */}
             <div>
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{data.inHouse ? t("Free rooms (ready now)") : t("Free rooms for these dates")}</p>
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{data.inHouse ? t("Free rooms (ready now)") : t("Free rooms for these dates")}</p>
               {data.options.length === 0 ? <p className="rounded-xl border border-dashed border-border p-3 text-muted-foreground">{data.inHouse ? t("No other room is free and ready for this stay.") : t("No other room is free for this stay.")}</p> : (
                 <div className="grid gap-1.5 sm:grid-cols-2">
                   {data.options.map((o) => (
@@ -125,11 +125,11 @@ export function ChangeRoomDialog({ reservationId, reservationRoomId, guest, meth
                       <span className="leading-tight">
                         <span className="block font-semibold">{t("Room {room}", { room: o.number })}</span>
                         {/* The room's own price, so staff see it before choosing. */}
-                        <span className="text-[11px] opacity-70">{t(o.type)} · {formatTZS(o.nights ? Math.round(o.newPrice / o.nights) : o.newPrice).replace("TZS ", "")}{data.inHouse || o.nights ? t("/night") : ""}</span>
+                        <span className="text-[12px] opacity-70">{t(o.type)} · {formatTZS(o.nights ? Math.round(o.newPrice / o.nights) : o.newPrice).replace("TZS ", "")}{data.inHouse || o.nights ? t("/night") : ""}</span>
                       </span>
                       <span className="text-right text-xs font-semibold tabular-nums leading-tight">
                         {hotel || o.difference <= 0 ? <span className="text-emerald-700">{hotel ? t("Free") : o.difference < 0 ? t("Keeps agreed price") : t("Same price")}</span> : `+${formatTZS(o.perNight).replace("TZS ", "")}${t("/night")}`}
-                        {!hotel && o.difference > 0 && <span className="block text-[10px] font-normal opacity-70">{t("+{amount} total", { amount: formatTZS(o.difference) })}</span>}
+                        {!hotel && o.difference > 0 && <span className="block text-[11px] font-normal opacity-70">{t("+{amount} total", { amount: formatTZS(o.difference) })}</span>}
                       </span>
                     </button>
                   ))}
@@ -148,7 +148,7 @@ export function ChangeRoomDialog({ reservationId, reservationRoomId, guest, meth
                     <dt>{hotel || down ? t("Guest pays extra") : up ? t("Additional payment") : t("Difference")}</dt>
                     <dd className="tabular-nums">{hotel || down ? "TZS 0" : formatTZS(Math.abs(pick.difference))}</dd>
                   </div>
-                  {hotel && pick.difference > 0 && <p className="text-[11px] text-muted-foreground">{t("Recorded as hotel compensation: {amount}. The manager is told.", { amount: formatTZS(pick.difference) })}</p>}
+                  {hotel && pick.difference > 0 && <p className="text-[12px] text-muted-foreground">{t("Recorded as hotel compensation: {amount}. The manager is told.", { amount: formatTZS(pick.difference) })}</p>}
                 </dl>
                 {up && (
                   <div className="space-y-2 border-t border-dashed border-border pt-2">

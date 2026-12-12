@@ -131,7 +131,7 @@ export async function StaffShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 border-b border-border bg-card pt-[env(safe-area-inset-top,0px)] lg:hidden print:hidden">
           <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
             <PhoneMenuButton label={t("Open menu")} />
-            <div className="min-w-0 max-md:flex-1 shrink">
+            <div className="min-w-0 max-md:flex-1 md:max-w-[45%] md:shrink-0">
               {/* A department's home shows the date; every other page shows "‹ Back" (a phone has no back button of its own in an app or a link). */}
               <MobileBack home={home} roots={[home, "/staff", "/staff/developer", "/staff/start-shift"]} owner={user.actorId} label={t("Back")}>
                 <p className="truncate text-sm font-semibold text-foreground"><span className="sm:hidden">{new Date(`${today}T12:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}</span><span className="hidden sm:inline">{t.date(today, true)}</span></p>
@@ -144,13 +144,13 @@ export async function StaffShell({ children }: { children: ReactNode }) {
             {/* On shift: one small pill to her shift (what she did and collected so far) */}
             {myShift && (
               <Link href={`/staff/shifts/${myShift.id}`} title={t("Your shift — what you did and collected so far")}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/20">
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/20">
                 <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /><span className="sm:hidden">{t("My shift")}</span><span className="hidden tabular-nums sm:inline">{t("On shift · since {time}", { time: t.time(myShift.startedAt, settings.timezone) })}</span>
               </Link>
             )}
             {noShift && (
               <Link href="/staff/start-shift" title={t("You have no active shift — start it to do reception work")}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/12 px-3 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20">
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/12 px-3 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20">
                 <Clock className="size-3.5" /><span className="sm:hidden">{t("Start shift")}</span><span className="hidden sm:inline">{t("No active shift · Start")}</span>
               </Link>
             )}

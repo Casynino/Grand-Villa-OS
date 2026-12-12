@@ -36,7 +36,7 @@ function OpenWork({ work, failed }: { work: Work | null; failed: boolean }) {
         {items.map((x) => (
           <li key={x.text} className="flex gap-2.5 text-sm">
             <x.icon className={cn("mt-0.5 size-4 shrink-0", x.tone)} />
-            <span className="leading-tight"><span className="font-medium">{x.text}</span><span className="mt-0.5 block text-[11.5px] text-muted-foreground">{x.sub}</span></span>
+            <span className="leading-tight"><span className="font-medium">{x.text}</span><span className="mt-0.5 block text-[12.5px] text-muted-foreground">{x.sub}</span></span>
           </li>
         ))}
       </ul>
@@ -55,7 +55,7 @@ function ShiftSwitch({ on, since, locked, pending, onClick }: { on: boolean; sin
     <button type="button" role="switch" aria-checked={on} disabled={pending || !!locked} onClick={onClick}
       title={locked ? t("Desk full — {names} on shift. Ask one of them to end their shift, or the Manager.", { names: locked }) : undefined}
       aria-label={on ? t("On shift since {time} — tap to end your shift", { time: String(since) }) : locked ? t("Desk full") : t("Off shift — tap to start your shift")}
-      className={cn("group inline-flex h-9 shrink-0 items-center gap-2 rounded-full border bg-card pl-1.5 pr-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed",
+      className={cn("group inline-flex h-9 shrink-0 items-center gap-2 rounded-md border bg-card pl-1.5 pr-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed",
         on ? "border-emerald-500/40 hover:bg-emerald-500/[0.07]" : locked ? "border-amber-500/40 text-amber-700" : "border-[oklch(0.75_0.12_80)]/50 hover:bg-[oklch(0.75_0.12_80)]/10")}>
       <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", on ? "bg-emerald-500" : "bg-muted ring-1 ring-inset ring-border")}>
         <span className={cn("absolute top-0.5 grid size-5 place-items-center rounded-full bg-white shadow-sm transition-all", on ? "left-[1.125rem]" : "left-0.5")}>
@@ -82,8 +82,8 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   /** The big gold Start button (the Start-shift page). */
   big?: boolean;
 }) {
-  const darkPrimary = "h-7 gap-1.5 rounded-lg border-0 bg-linear-to-r from-[#f4c57f] to-[#efa330] px-2.5 text-[11px] font-semibold text-[#141c2f] hover:opacity-95 [&_svg]:size-3.5";
-  const darkOutline = "h-7 gap-1.5 rounded-lg border border-white/25 bg-white/10 px-2.5 text-[11px] font-semibold text-white hover:bg-white/15 hover:text-white [&_svg]:size-3.5";
+  const darkPrimary = "h-7 gap-1.5 rounded-lg border-0 bg-[#ffbe6b] px-2.5 text-[12px] font-semibold text-[#141c2f] hover:opacity-95 [&_svg]:size-3.5";
+  const darkOutline = "h-7 gap-1.5 rounded-lg border border-white/25 bg-white/10 px-2.5 text-[12px] font-semibold text-white hover:bg-white/15 hover:text-white [&_svg]:size-3.5";
   const router = useRouter();
   const t = useT();
   const [pending, start] = useTransition();
@@ -140,7 +140,7 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   return (
     <>
       {toggle ?? (
-        <Button className={big ? "h-12 gap-2 rounded-2xl border-0 bg-[#eab669] px-7 text-base font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 [&_svg]:size-5" : onDark ? darkPrimary : undefined}
+        <Button className={big ? "h-12 gap-2 rounded-2xl border-0 bg-[#ffbe6b] px-7 text-base font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 [&_svg]:size-5" : onDark ? darkPrimary : undefined}
           onClick={startIt} disabled={pending}>
           {pending ? <Loader2 className="animate-spin" /> : <LogIn />} {t("Start my shift")}
         </Button>

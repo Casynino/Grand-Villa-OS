@@ -39,7 +39,7 @@ export function StaffBottomBar({ home, sidebar, requests, canBook, user, console
       { href: "/staff/search", label: t("Find"), icon: Search },
       ...(canBook ? [{ href: "/staff/reservations", label: t("Bookings"), icon: CalendarDays }, { href: "/staff/booking-requests", label: t.ctx("nav", "Online"), icon: Inbox, badge: requests }] : []),
     ];
-  const tab = "relative flex flex-1 flex-col items-center gap-1 pb-1 pt-2.5 text-[11px] font-medium";
+  const tab = "relative flex flex-1 flex-col items-center min-h-[3.75rem] justify-center gap-1 text-[12px] font-medium";
   return (
     <nav aria-label={t("Quick navigation")} className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-border bg-card pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:hidden">
       <div className="flex">
@@ -47,17 +47,17 @@ export function StaffBottomBar({ home, sidebar, requests, canBook, user, console
           const active = "exact" in tb ? pathname === tb.href : pathname.startsWith(tb.href);
           const I = tb.icon;
           return (
-            <Link key={tb.href} href={tb.href} aria-current={active ? "page" : undefined} className={cn(tab, active ? "text-(--staff-gold)" : "text-muted-foreground")}>
-              {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[oklch(0.72_0.12_80)]" />}
-              <I className="size-5" />
+            <Link key={tb.href} href={tb.href} aria-current={active ? "page" : undefined} className={cn(tab, active ? "font-semibold text-foreground" : "text-muted-foreground")}>
+              {active && <span className="absolute inset-x-5 top-0 h-[3px] bg-[#e59a3a]" />}
+              <I className="size-[22px]" strokeWidth={active ? 2.2 : 1.8} />
               {tb.label}
-              {"badge" in tb && tb.badge ? <span className="absolute left-1/2 top-1.5 ml-2 grid min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white">{tb.badge}</span> : null}
+              {"badge" in tb && tb.badge ? <span className="absolute left-1/2 top-1.5 ml-2 grid min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{tb.badge}</span> : null}
             </Link>
           );
         })}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger render={<button type="button" className={cn(tab, "text-muted-foreground")} />}>
-            <Menu className="size-5" />{t("Menu")}
+            <Menu className="size-[22px]" strokeWidth={1.8} />{t("Menu")}
           </SheetTrigger>
           {/* The drawer is only a frame — the green panel inside it is the side menu, with its own round close button. */}
           <SheetContent side="left" showCloseButton={false} initialFocus={false}

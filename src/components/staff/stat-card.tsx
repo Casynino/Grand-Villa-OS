@@ -19,7 +19,7 @@ export type StatTone = keyof typeof ACCENTS;
 
 /**
  * KPI card in the Grand Villa staff design system.
- *  - variant "feature": ink card with gold hairline for level-1 metrics (revenue, profit, occupancy…)
+ *  - variant "feature": solid ink card for level-1 metrics (revenue, profit, occupancy…)
  *  - variant "status":  light card with a status accent for level-2 metrics
  * Cards with `href` act as navigation into the underlying list. Values always come from the database.
  */
@@ -33,20 +33,13 @@ export function StatCard({ label, value, icon, tone = "slate", href, sub, varian
     <div className={cn(
       "group relative isolate h-full overflow-hidden rounded-xl p-4 transition-[transform,box-shadow,border-color] duration-300 motion-reduce:transition-none",
       feature
-        ? "bg-ink text-white shadow-[0_1px_0_0_oklch(1_0_0/6%)_inset,0_10px_30px_-12px_oklch(0.16_0.02_265/60%)]"
-        : "border border-border/80 bg-card shadow-[0_1px_2px_oklch(0_0_0/4%)]",
-      href && "hover:-translate-y-0.5 hover:shadow-lg motion-reduce:hover:translate-y-0",
+        ? "bg-ink text-white"
+        : "border border-border/80 bg-card",
+      href && "hover:border-foreground/30",
       href && !feature && "hover:border-foreground/15",
       className,
     )}>
-      {feature ? (
-        <>
-          <span aria-hidden className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-80" />
-          <span aria-hidden className="absolute -right-16 -top-16 -z-10 size-40 rounded-full bg-gold/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-60" />
-        </>
-      ) : (
-        <span aria-hidden className={cn("absolute left-0 top-4 h-6 w-[3px] rounded-r-full", accent.bar)} />
-      )}
+      {!feature && <span aria-hidden className={cn("absolute left-0 top-4 h-6 w-[3px] rounded-r-full", accent.bar)} />}
       <div className="flex items-start justify-between gap-3">
         <p className={cn("text-xs font-semibold", feature ? "text-white/60" : "text-muted-foreground")}>{label}</p>
         <span className={cn(

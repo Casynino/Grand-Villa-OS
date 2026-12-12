@@ -69,7 +69,7 @@ export default async function WithdrawFundsPage({ searchParams }: PageProps<"/st
           <div className="flex items-center gap-3">
             <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", TONES.emerald)}><BanknoteArrowUp className="size-5" /></span>
             <div className="leading-tight">
-              <h1 className="text-lg font-semibold">{t("Withdraw funds")}</h1>
+              <h1 className="staff-title">{t("Withdraw funds")}</h1>
               <p className="text-sm text-muted-foreground">{t("Take money out of the hotel's nTZS balance — to a phone, a Lipa number or a bank account.")}</p>
             </div>
           </div>

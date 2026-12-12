@@ -41,11 +41,11 @@ export function AccountCards({ accounts, canWithdraw, canOpen, t }: {
               <div className="flex items-center gap-3">
                 <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl [&_svg]:size-5", k.chip)}>{k.icon}</span>
                 <p className="min-w-0 flex-1 truncate text-sm font-medium">{t(a.name)}</p>
-                {share > 0 && <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">{share}%</span>}
+                {share > 0 && <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 text-[12px] font-medium tabular-nums text-muted-foreground">{share}%</span>}
               </div>
               <p className={cn("mt-3 text-2xl font-semibold tabular-nums tracking-tight", a.balance < 0 && "text-rose-700")}>{formatTZS(a.balance)}</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", k.bar)} style={{ width: `${share}%` }} /></div>
-              <p className="mt-2 text-[11px] tabular-nums text-muted-foreground">
+              <p className="mt-2 text-[12px] tabular-nums text-muted-foreground">
                 {a.dayIn !== 0 || a.dayOut !== 0 ? <>{t("today")} <span className="text-emerald-700">+{formatTZS(a.dayIn)}</span> · <span className="text-rose-700">−{formatTZS(a.dayOut)}</span></> : t("nothing moved today")}
               </p>
             </>
@@ -71,10 +71,10 @@ export function HBars({ rows, empty, t }: { rows: { label: string; value: number
       {rows.map((r) => (
         <li key={r.label}>
           <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
-            <span className="min-w-0 truncate">{t ? t(r.label) : r.label}{r.sub && <span className="ml-2 text-[11px] text-muted-foreground">{r.sub}</span>}</span>
+            <span className="min-w-0 truncate">{t ? t(r.label) : r.label}{r.sub && <span className="ml-2 text-[12px] text-muted-foreground">{r.sub}</span>}</span>
             <span className="shrink-0 font-semibold tabular-nums">{formatTZS(r.value)}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${Math.max(2, Math.round((r.value / max) * 100))}%`, background: r.color ?? "#8b5cf6" }} /></div>
+          <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${Math.max(2, Math.round((r.value / max) * 100))}%`, background: r.color ?? "#1f5596" }} /></div>
         </li>
       ))}
     </ul>
@@ -87,9 +87,9 @@ export function FigureCards({ items }: { items: { label: string; value: string; 
     <div className="@container"><dl className="grid grid-cols-1 gap-2.5 @[17rem]:grid-cols-2 @[26rem]:grid-cols-3">
       {items.map((i) => (
         <div key={i.label} className="min-w-0 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2.5">
-          <dt className="text-[11px] text-muted-foreground">{i.label}</dt>
+          <dt className="text-[12px] text-muted-foreground">{i.label}</dt>
           <dd className={cn("mt-0.5 text-base font-semibold tabular-nums", i.tone === "warn" && "text-amber-700", i.tone === "bad" && "text-rose-700", i.tone === "good" && "text-emerald-700")}>{i.value}</dd>
-          {i.sub && <dd className="text-[11px] text-muted-foreground">{i.sub}</dd>}
+          {i.sub && <dd className="text-[12px] text-muted-foreground">{i.sub}</dd>}
         </div>
       ))}
     </dl></div>
@@ -103,7 +103,7 @@ export function DataTable({ head, right = [], rows, empty, label }: { head: stri
     <div className="overflow-x-auto" role="region" aria-label={label} tabIndex={0}>
       <table className="w-full min-w-[26rem] text-sm">
         <thead>
-          <tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+          <tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
             {head.map((h, i) => <th key={h} scope="col" className={cn("px-2 py-2 font-medium first:pl-0 last:pr-0", right.includes(i) && "text-right")}>{h}</th>)}
           </tr>
         </thead>
@@ -126,9 +126,9 @@ export function Pipeline({ steps }: { steps: { label: string; amount: number; su
     <ol className="space-y-2.5">
       {steps.map((s, i) => (
         <li key={s.label} className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-x-2.5">
-          <span className="grid size-5 place-items-center rounded-full bg-muted text-[10px] font-semibold tabular-nums text-muted-foreground">{i + 1}</span>
+          <span className="grid size-5 place-items-center rounded-full bg-muted text-[11px] font-semibold tabular-nums text-muted-foreground">{i + 1}</span>
           <div>
-            <div className="flex items-baseline justify-between gap-3 text-sm"><span className="truncate">{s.label}{s.sub && <span className="ml-2 text-[11px] text-muted-foreground">{s.sub}</span>}</span><span className="shrink-0 font-semibold tabular-nums">{formatTZS(s.amount)}</span></div>
+            <div className="flex items-baseline justify-between gap-3 text-sm"><span className="truncate">{s.label}{s.sub && <span className="ml-2 text-[12px] text-muted-foreground">{s.sub}</span>}</span><span className="shrink-0 font-semibold tabular-nums">{formatTZS(s.amount)}</span></div>
             <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${s.amount > 0 ? Math.max(2, Math.round((s.amount / max) * 100)) : 0}%`, background: s.color }} /></div>
           </div>
         </li>
@@ -152,8 +152,8 @@ export function SplitBar({ rows, empty, total }: { rows: { label: string; amount
         {rows.map((r) => (
           <li key={r.label} className={cn("grid grid-cols-[0.75rem_minmax(0,1fr)_auto] items-baseline gap-x-2.5 text-sm", r.amount === 0 && "text-muted-foreground")}>
             <span className="size-2.5 translate-y-px rounded-sm" style={{ background: r.amount > 0 ? r.color : "var(--muted)" }} />
-            <span className="min-w-0 truncate">{r.label}{r.note && <span className="ml-2 text-[11px] text-muted-foreground">{r.note}</span>}</span>
-            <span className="text-right tabular-nums"><span className="font-semibold">{formatTZS(r.amount)}</span><span className="ml-2 inline-block w-9 text-[11px] text-muted-foreground">{Math.round((r.amount / total) * 100)}%</span></span>
+            <span className="min-w-0 truncate">{r.label}{r.note && <span className="ml-2 text-[12px] text-muted-foreground">{r.note}</span>}</span>
+            <span className="text-right tabular-nums"><span className="font-semibold">{formatTZS(r.amount)}</span><span className="ml-2 inline-block w-9 text-[12px] text-muted-foreground">{Math.round((r.amount / total) * 100)}%</span></span>
           </li>
         ))}
       </ul>
@@ -172,14 +172,14 @@ export function KpiCards({ items }: { items: { label: string; value: string; cha
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {items.map((i) => (
-        <div key={i.label} className="flex flex-col rounded-2xl border border-border/60 bg-linear-to-br from-muted/40 to-card px-4 py-3.5">
+        <div key={i.label} className="flex flex-col rounded-2xl border border-border/60 bg-card px-4 py-3.5">
           <div className="flex items-center gap-2.5">
             {i.icon && <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl [&_svg]:size-4", TINT[i.tone ?? "slate"])}>{i.icon}</span>}
             <dt className="min-w-0 text-xs font-medium leading-tight text-muted-foreground">{i.label}</dt>
           </div>
           <dd className="mt-2 text-2xl font-bold tabular-nums tracking-tight">{i.value}</dd>
           {i.change && <dd className="mt-1.5">{i.change}</dd>}
-          {i.sub && <dd className="mt-1 text-[11px] leading-snug text-muted-foreground">{i.sub}</dd>}
+          {i.sub && <dd className="mt-1 text-[12px] leading-snug text-muted-foreground">{i.sub}</dd>}
         </div>
       ))}
     </dl>
@@ -231,9 +231,9 @@ export function WeekColumns({ days, best, bestLabel }: { days: { label: string; 
           <li key={d.label} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-3 text-sm" title={d.sub}>
             <span className={cn("text-muted-foreground", top && "font-semibold text-foreground")}>{d.label}</span>
             <div className="h-3.5 overflow-hidden rounded-full bg-muted">
-              <div className="h-full rounded-full" style={{ width: `${Math.max(d.value ? 2 : 0, (d.value / max) * 100)}%`, background: top ? "linear-gradient(90deg,#10b981,#34d399)" : "linear-gradient(90deg,#8b5cf6,#a78bfa)" }} />
+              <div className="h-full rounded-full" style={{ width: `${Math.max(d.value ? 2 : 0, (d.value / max) * 100)}%`, background: top ? "linear-gradient(90deg,#2f8a5f,#34d399)" : "linear-gradient(90deg,#1f5596,#6f97c4)" }} />
             </div>
-            <span className="min-w-[7.5rem] text-right font-semibold tabular-nums">{formatTZS(d.value)}{top && <span className="ml-1.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">{bestLabel}</span>}</span>
+            <span className="min-w-[7.5rem] text-right font-semibold tabular-nums">{formatTZS(d.value)}{top && <span className="ml-1.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">{bestLabel}</span>}</span>
           </li>
         );
       })}

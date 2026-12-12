@@ -78,7 +78,7 @@ export function BarChart({ t, columns, series, caption, empty, format, axis, gro
       <figcaption className="sr-only">{caption}</figcaption>
       <div className="flex gap-2" role="img" aria-label={`${caption}: ${columns.map(spoken).join(", ")}`}>
         {/* the scale */}
-        <div aria-hidden className={cn("relative shrink-0 text-right text-[10px] tabular-nums text-muted-foreground", !scaleWidth && "w-7")} style={{ height: plotHeight, width: scaleWidth }}>
+        <div aria-hidden className={cn("relative shrink-0 text-right text-[11px] tabular-nums text-muted-foreground", !scaleWidth && "w-7")} style={{ height: plotHeight, width: scaleWidth }}>
           {ticks.map((v) => <span key={v} className="absolute right-0 -translate-y-1/2 leading-none" style={{ bottom: `${(v / top) * 100}%` }}>{axis || format ? axisFmt(v) : num(t, v)}</span>)}
         </div>
         <div className="min-w-0 flex-1">
@@ -110,7 +110,7 @@ export function BarChart({ t, columns, series, caption, empty, format, axis, gro
           <div aria-hidden className="mt-1.5 flex gap-[3px] sm:gap-1.5">
             {columns.map((c) => (
               <span key={c.key} className="relative h-3.5 min-w-0 flex-1">
-                {c.tick && <span className={cn("absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] leading-none tabular-nums", c.emphasise ? "font-bold text-foreground" : "text-muted-foreground")}>{c.tick}</span>}
+                {c.tick && <span className={cn("absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] leading-none tabular-nums", c.emphasise ? "font-bold text-foreground" : "text-muted-foreground")}>{c.tick}</span>}
               </span>
             ))}
           </div>

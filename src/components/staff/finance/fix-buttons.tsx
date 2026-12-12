@@ -65,7 +65,7 @@ export function ExpenseEditButton({ expense, categories, accounts, manager }: { 
                   <select id={`f-${expense.id}`} value={accountId} onChange={(ev) => setAccountId(ev.target.value)} className="h-10 w-full rounded-xl border border-border bg-background px-2 text-sm">
                     {accounts.map((a) => <option key={a.id} value={a.id}>{t(a.name)}</option>)}
                   </select>
-                  {manager && expense.status !== "PENDING_APPROVAL" && <p className="text-[11px] text-amber-700">{t("Changing a cost that has already been paid cancels the old line and posts a corrected one — both stay on the register.")}</p>}
+                  {manager && expense.status !== "PENDING_APPROVAL" && <p className="text-[12px] text-amber-700">{t("Changing a cost that has already been paid cancels the old line and posts a corrected one — both stay on the register.")}</p>}
                 </div>
                 <div className="space-y-1.5"><Label htmlFor={`n-${expense.id}`}>{t("Note")}</Label><Input id={`n-${expense.id}`} name="notes" defaultValue={expense.notes} className="h-10" /></div>
                 <div className="space-y-1.5"><Label>{t("Receipt")}</Label>
@@ -141,7 +141,7 @@ export function PaymentEditButton({ payment, accounts, canReference }: { payment
               {accounts.map((a) => (
                 <button key={a.id} type="button" onClick={() => setAccountId(a.id)} aria-pressed={accountId === a.id}
                   className={cn("rounded-xl border px-3 py-2 text-left leading-tight transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
-                  <span className="block text-sm font-medium">{t(a.name)}</span><span className="text-[11px] opacity-70">{a.number ?? "—"}</span>
+                  <span className="block text-sm font-medium">{t(a.name)}</span><span className="text-[12px] opacity-70">{a.number ?? "—"}</span>
                 </button>
               ))}
             </div>
@@ -198,7 +198,7 @@ export function SaleEditButton({ sale, accounts }: { sale: EditableSale; account
               {accounts.map((a) => (
                 <button key={a.id} type="button" onClick={() => setAccountId(a.id)} aria-pressed={accountId === a.id}
                   className={cn("rounded-xl border px-3 py-2 text-left leading-tight transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
-                  <span className="block text-sm font-medium">{t(a.name)}</span><span className="text-[11px] opacity-70">{a.number ?? "—"}</span>
+                  <span className="block text-sm font-medium">{t(a.name)}</span><span className="text-[12px] opacity-70">{a.number ?? "—"}</span>
                 </button>
               ))}
             </div>

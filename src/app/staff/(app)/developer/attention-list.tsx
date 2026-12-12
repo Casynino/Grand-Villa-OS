@@ -39,7 +39,7 @@ export function AttentionList({ rows, labels }: { rows: AttentionRow[]; labels: 
                   <Icon className={cn("size-4 shrink-0", r.severity === "fix" ? "text-rose-700" : "text-amber-700")} aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-foreground sm:line-clamp-1">{r.title}</span>
-                    <span className="block truncate text-[11px] leading-tight text-muted-foreground">{r.summary}</span>
+                    <span className="block truncate text-[12px] leading-tight text-muted-foreground">{r.summary}</span>
                   </span>
                   <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
                 </summary>

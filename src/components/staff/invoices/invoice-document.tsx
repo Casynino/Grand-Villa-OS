@@ -162,7 +162,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             <div className="leading-tight">
               <p className="font-display text-2xl font-semibold tracking-tight">{s.hotelName}</p>
               {s.tagline && <p className="mt-0.5 text-xs text-[#f3c278]/80">{t(s.tagline)}</p>}
-              <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-white/55">
+              <p className="mt-2 max-w-sm text-[12px] leading-relaxed text-white/55">
                 {[s.postalAddress, s.addressLine, s.city, s.country].filter(Boolean).join(", ")}
                 <br />{[s.phone, s.email, s.website].filter(Boolean).join("  ·  ")}
               </p>
@@ -171,7 +171,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
           <div className="text-right">
             <p className="text-xs font-semibold text-[#f3c278]">{proforma ? (title != null ? t(title) : t("Proforma invoice")) : inv.group ? (inv.group.final ? t("Final group invoice") : t("Group invoice")) : t("Invoice")}</p>
             <p className="mt-1 font-mono text-2xl font-semibold tracking-tight">{inv.number}</p>
-            <p className="mt-1 text-[11px] text-white/50">{proforma ? t("Prepared {date} · not a tax invoice", { date: day(inv.issueDate, t) }) : inv.issueDate ? t("Issued {date}", { date: day(inv.issueDate, t) }) : t("Not issued yet")}</p>
+            <p className="mt-1 text-[12px] text-white/50">{proforma ? t("Prepared {date} · not a tax invoice", { date: day(inv.issueDate, t) }) : inv.issueDate ? t("Issued {date}", { date: day(inv.issueDate, t) }) : t("Not issued yet")}</p>
             <span className={cn("mt-3 inline-block -rotate-6 rounded-lg border-[3px] px-3 py-0.5 font-mono text-base font-bold uppercase tracking-[0.22em]", stamp.cls)}>
               {stamp.label}
             </span>
@@ -190,7 +190,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
           ))}
         </div>
       </header>
-      <div className="h-1 bg-gradient-to-r from-[#8c591a] via-[#f3c278] to-[#8c591a]" />
+      <div className="h-1 bg-[#e59a3a]" />
 
       <div className="space-y-8 px-8 py-8 sm:px-10">
         {/* Who & what */}
@@ -478,7 +478,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
           {qr && (
             <div className="flex items-center gap-3 rounded-2xl border border-[#e7dbc9] p-3">
               <span className="block size-[84px] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
-              <span className="max-w-[7.5rem] text-[11px] leading-snug text-[#6e778a]">
+              <span className="max-w-[7.5rem] text-[12px] leading-snug text-[#6e778a]">
                 <ScanLine className="mb-1 size-4 text-[#9c6829]" />{t("Scan to check this invoice is genuine and see what is still owed.")}
               </span>
             </div>

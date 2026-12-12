@@ -265,38 +265,38 @@ export default async function ReservationPage({ params, searchParams }: PageProp
         <div className="flex flex-wrap items-center gap-4 px-4 py-5 sm:px-6">
           <Initials name={r.companyName ?? r.guest.fullName} className="size-14 text-base" />
           <div className="min-w-0 flex-1">
-            <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">
+            <h1 className="flex flex-wrap items-center gap-2 staff-title">
               {meeting && r.companyName ? r.companyName : r.guest.fullName}
               <Badge variant="outline" className={meta.className}>{t(meeting ? MEETING_STATUS_LABEL[r.status] : meta.label)}</Badge>
               {(() => { const ps = PAYMENT_STATUS_META[paymentStatus(r)]; return <Badge variant="outline" className={cn("border-transparent", ps.className)}>{t(ps.label)}</Badge>; })()}
               {overdue && <Badge variant="outline" className="border-rose-500/40 bg-rose-500/10 text-rose-700">{meeting ? t("Running over") : t("Checkout overdue")}</Badge>}
             </h1>
             {r.group && (
-              <Link href={`/staff/groups/${r.group.id}`} className="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-violet-500/12 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-500/20">
+              <Link href={`/staff/groups/${r.group.id}`} className="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-md bg-violet-500/12 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-500/20">
                 <Users className="size-3.5" />{t.plural(r.group._count.reservations, "Group booking · {name} · {reference} · {n} room →", "Group booking · {name} · {reference} · {n} rooms →", { name: r.group.name, reference: r.group.reference })}
               </Link>
             )}
             {(r.source.code === "HOTEL_QR" || ntzsPaid.length > 0 || payingOnline) && (
               <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 {r.source.code === "HOTEL_QR" && (
-                  <Link href="/staff/hotel-qr" className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.75_0.12_80/0.14)] px-3 py-1 text-xs font-semibold text-[oklch(0.5_0.1_75)] hover:bg-[oklch(0.75_0.12_80/0.22)]">
+                  <Link href="/staff/hotel-qr" className="inline-flex items-center gap-1.5 rounded-md bg-[oklch(0.75_0.12_80/0.14)] px-3 py-1 text-xs font-semibold text-[oklch(0.5_0.1_75)] hover:bg-[oklch(0.75_0.12_80/0.22)]">
                     <QrCode className="size-3.5" />{t("Booked from the Hotel QR")}{r.bookingQr ? ` · ${r.bookingQr.label}` : ""}
                   </Link>
                 )}
                 {ntzsPaid.length > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <BadgeCheck className="size-3.5" />{t("Paid online · NTZS · {amount}", { amount: formatTZS(ntzsPaid.reduce((sum, p) => sum + p.amount, 0)) })}{ntzsRef ? <span className="font-mono font-medium"> · {ntzsRef}</span> : null}
                   </span>
                 )}
                 {payingOnline && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700">
                     <Loader2 className="size-3.5 animate-spin" />{t("Guest is paying online (NTZS) · {amount}", { amount: formatTZS(r.mobilePayments[0].amount) })}
                   </span>
                 )}
               </span>
             )}
             {atTables.map((tb) => (
-              <a key={tb.id} href="#restaurant" className="mt-1.5 mr-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-amber-500/12 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/20">
+              <a key={tb.id} href="#restaurant" className="mt-1.5 mr-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-md bg-amber-500/12 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/20">
                 <UtensilsCrossed className="size-3.5" />{t.plural(tb.orders, "At {table} now · {n} order", "At {table} now · {n} orders", { table: t(tb.table) })}
                 {tb.due > 0 ? ` · ${t("{amount} to pay at the table", { amount: formatTZS(tb.due) })}` : ""}{tb.onThisRoom > 0 ? ` · ${t("{amount} on this room", { amount: formatTZS(tb.onThisRoom) })}` : ""}
               </a>
@@ -384,7 +384,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
         <nav aria-label={t("Sections")} className="flex gap-1.5 overflow-x-auto border-t border-border/70 px-4 py-2.5 text-xs font-medium [scrollbar-width:none] sm:px-6">
           {[["#stay", meeting ? t("Meeting") : t("Stay & rooms"), BedDouble], ["#money", t("Money"), Wallet], ["#extras", meeting ? t("Food & extras") : t("Room service"), Receipt], ["#guest", meeting ? t("Customer") : t("Guest"), UserRound], ["#more", t("Transport & requests"), ClipboardList], ["#history", t("History"), History]].map(([href, label, I]) => {
             const Icon = I as typeof BedDouble;
-            return <a key={href as string} href={href as string} className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground"><Icon className="size-3.5" />{label as string}</a>;
+            return <a key={href as string} href={href as string} className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-muted px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground"><Icon className="size-3.5" />{label as string}</a>;
           })}
         </nav>
       </section>
@@ -450,7 +450,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     {rr.nightsLedger.length > 0 && !meeting && (
                       <details className="group mt-3 rounded-xl border border-border/60" open={new Set(rr.nightsLedger.map((n) => n.netAmount)).size > 1}>
                         <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-medium">
-                          <span>{t("Price per night")}{rr.promotionName && <span className="ml-2 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700">{rr.promotionName}</span>}</span>
+                          <span>{t("Price per night")}{rr.promotionName && <span className="ml-2 rounded-md bg-rose-500/12 px-2 py-0.5 text-[12px] font-semibold text-rose-700">{rr.promotionName}</span>}</span>
                           <span className="text-muted-foreground group-open:hidden">{t("Show")}</span>
                         </summary>
                         <table className="w-full border-t border-border/60 text-xs">
@@ -469,7 +469,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                             ))}
                           </tbody>
                         </table>
-                        <p className="border-t border-border/60 px-3 py-1.5 text-[11px] text-muted-foreground">{t("Each night keeps the price it was booked at. Nights added later use the price on the day they were added.")}</p>
+                        <p className="border-t border-border/60 px-3 py-1.5 text-[12px] text-muted-foreground">{t("Each night keeps the price it was booked at. Nights added later use the price on the day they were added.")}</p>
                       </details>
                     )}
                     <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -481,13 +481,13 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     {perms.edit && !rr.isDayUse && (rr.status === "CHECKED_IN" || upcomingRoom) && (
                       <div className="mt-4 grid gap-4 border-t border-dashed border-border pt-4 lg:grid-cols-2">
                         <div>
-                          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{rr.status === "CHECKED_IN" ? t("Add nights") : t("Change dates")}</p>
+                          <p className="mb-2 text-xs font-semibold text-muted-foreground">{rr.status === "CHECKED_IN" ? t("Add nights") : t("Change dates")}</p>
                           {rr.status === "CHECKED_IN"
                             ? <ExtendStay reservationId={r.id} today={today} canDiscount={perms.discount} discountMax={roomDiscountLimit(perms.discountMax, rr.roomType.manualDiscountMax)} room={{ id: rr.id, number: rr.room.number, departure, endAt: rr.endAt.toISOString(), ratePerNight: rr.ratePerNight, discountPerNight: rr.discountPerNight, nights: rr.nights }} />
                             : <StayDates reservationId={r.id} today={today} canEdit room={{ id: rr.id, arrival, departure }} />}
                         </div>
                         <div>
-                          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Discount")}</p>
+                          <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Discount")}</p>
                           <DiscountEditor reservationId={r.id} canEdit={perms.discount} max={roomDiscountLimit(perms.discountMax, rr.roomType.manualDiscountMax)}
                             room={{ id: rr.id, number: rr.room.number, ratePerNight: rr.ratePerNight, discountPerNight: rr.discountPerNight, nights: rr.nights }} />
                         </div>
@@ -576,7 +576,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     <div key={a.id} className="rounded-xl border border-border/70 p-2.5">
                       <p className="flex flex-wrap items-center gap-2">
                         <strong>{a.fromRoom.number} → {a.toRoom.number}</strong>
-                        <span className={cn("rounded-full px-2 py-px text-[10px] font-semibold", a.source === "HOTEL" ? "bg-amber-500/15 text-amber-800" : a.source === "ARRIVAL" || a.source === "PAYMENT" ? "bg-muted text-muted-foreground" : "bg-sky-500/12 text-sky-700")}>
+                        <span className={cn("rounded-md px-2 py-px text-[11px] font-semibold", a.source === "HOTEL" ? "bg-amber-500/15 text-amber-800" : a.source === "ARRIVAL" || a.source === "PAYMENT" ? "bg-muted text-muted-foreground" : "bg-sky-500/12 text-sky-700")}>
                           {a.source === "HOTEL" ? t("Hotel-initiated") : a.source === "ARRIVAL" ? t("Assigned at arrival") : a.source === "PAYMENT" ? t("Room checked again at payment") : t("Customer requested")}
                         </span>
                         <span className="text-xs text-muted-foreground">{t.dateTime(a.changedAt)} · {a.changedBy?.fullName ?? "—"}{doneBy(markFor(resMarks, r.id, { actions: ["reservation.room_changed", "reservation.room_assigned"], near: a.changedAt, windowMs: SAME_CALL, who: a.changedBy?.fullName }))}</span>
@@ -648,7 +648,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
               )}
             </div>
             <div className="mt-4 space-y-2 border-t border-dashed border-border pt-3 text-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Payments")}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{t("Payments")}</p>
               {r.payments.length === 0 && <p className="text-muted-foreground">{t("No payments yet.")}</p>}
               {r.payments.map((p) => (
                 <div key={p.id} className={cn("flex items-start justify-between gap-2 rounded-xl border border-border/70 p-2.5", p.status === "REVERSED" && "opacity-60")}>
@@ -659,7 +659,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     <p className="text-xs text-muted-foreground">{t(p.method.name)} · {t.dateTime(p.receivedAt)} · {p.recordedBy.fullName}{p.reference && ` · ${p.reference}`}</p>
                     {p.status === "REVERSED" && <p className="text-xs text-destructive">{t("Reversed by {name}: {reason}", { name: p.reversedBy?.fullName ?? "", reason: p.reversalReason ?? "" })}</p>}
                     {p.corrections.map((c) => (
-                      <p key={c.id} className="text-[11px] text-violet-700">
+                      <p key={c.id} className="text-[12px] text-violet-700">
                         {t("Corrected {time}:", { time: t.dateTime(c.changedAt) })} {t(accountNames.get(c.fromAccountId ?? "") ?? "?")} → {t(accountNames.get(c.toAccountId ?? "") ?? "?")}{c.fromReference !== c.toReference ? ` · ${t("ref {from} → {to}", { from: c.fromReference ?? "—", to: c.toReference ?? "—" })}` : ""}{c.reason && ` · ${c.reason}`}
                       </p>
                     ))}
@@ -688,8 +688,8 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-mono text-xs font-semibold">{o.number} <span className="font-sans font-normal text-muted-foreground">· {t(TYPE_LABEL[o.type])}{place ? ` · ${place}` : ""} · {t.dateTime(o.createdAt)}{o.source === "GUEST" ? ` · ${t("ordered by the guest (phone)")}` : o.createdBy ? ` · ${o.createdBy.fullName}` : ""}</span>{o.source !== "GUEST" && o.createdBy ? doneBy(markFor(orderMarks, o.id)) : null}</p>
                         <span className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold">{t(STATUS_LABEL[o.status])}</span>
-                          <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", tone)}>{badge}</span>
+                          <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-semibold">{t(STATUS_LABEL[o.status])}</span>
+                          <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", tone)}>{badge}</span>
                         </span>
                       </div>
                       <p className="mt-1 text-muted-foreground">{o.items.map((i) => `${i.quantity} × ${orderItemName(i, t)}`).join(", ")}{o.serviceFee ? ` · ${t("room service {amount}", { amount: formatTZS(o.serviceFee) })}` : ""}</p>

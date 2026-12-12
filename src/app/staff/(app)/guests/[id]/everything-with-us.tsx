@@ -84,7 +84,7 @@ export async function EverythingWithUs({ h, roomMoney, canStays }: { h: Customer
                     sub={[`${dayMonth(s.arrival)} → ${day(s.departure)}`, s.reference, s.bookedBy ? t("sharing — booked by {name}", { name: shownName(t, s.bookedBy) }) : null].filter(Boolean).join(" · ")}
                     end={
                       <>
-                        <span className={cn("inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold", meta.className)}>{t(meta.label)}</span>
+                        <span className={cn("inline-block rounded-md border px-2 py-0.5 text-[11px] font-semibold", meta.className)}>{t(meta.label)}</span>
                         {roomMoney && !s.bookedBy && !done && (
                           <span className="mt-0.5 block text-xs tabular-nums text-muted-foreground">
                             {formatTZS(s.net)}
@@ -110,7 +110,7 @@ export async function EverythingWithUs({ h, roomMoney, canStays }: { h: Customer
                   <Group>{t("At our tables")}</Group>
                   <ul className="divide-y divide-border/60">
                     {h.tables.map((v) => (
-                      <Row key={v.id} title={<>{t(v.table)}{v.open && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px text-[10px] font-bold text-amber-700">{t("Now")}</span>}</>}
+                      <Row key={v.id} title={<>{t(v.table)}{v.open && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px text-[11px] font-bold text-amber-700">{t("Now")}</span>}</>}
                         sub={[t.dateTime(v.at), t("Session {no}", { no: v.visit }), t.plural(v.money.orders, "{n} order", "{n} orders"), v.withName ? t("with {name}", { name: shownName(t, v.withName) }) : null].filter(Boolean).join(" · ")}
                         end={
                           <>
@@ -254,7 +254,7 @@ function Row({ href, title, sub, end }: { href?: string; title: React.ReactNode;
 }
 
 const Group = ({ children }: { children: React.ReactNode }) => (
-  <p className="border-y border-border/70 bg-muted/30 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{children}</p>
+  <p className="border-y border-border/70 bg-muted/30 px-4 py-1.5 text-[12px] font-semibold text-muted-foreground">{children}</p>
 );
 const Count = ({ n }: { n: number }) => (n ? <span className="text-xs font-normal tabular-nums text-muted-foreground">{n}</span> : null);
 const Empty = ({ children }: { children: React.ReactNode }) => <p className="border-t border-border/70 px-4 py-8 text-center text-sm text-muted-foreground">{children}</p>;

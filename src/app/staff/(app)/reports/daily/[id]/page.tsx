@@ -84,18 +84,17 @@ export default async function DailyReportPage({ params }: PageProps<"/staff/repo
     <div className="w-full space-y-4">
       <style>{"@media print { @page { size: A4; margin: 8mm; } html, body, #staff-root { background: #fff !important; } }"}</style>
       {/* Slim header */}
-      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card print:hidden">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <div className="relative flex flex-col gap-3 px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+      <section className="relative print:hidden">
+        <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-3">
             <Link href="/staff/reports/daily" aria-label={t("All daily reports")} className="grid size-10 shrink-0 place-items-center rounded-xl border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="size-4" /></Link>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-(--staff-gold)">{t("Daily business report")} · {weekday}</p>
-              <h1 className="text-xl font-semibold leading-tight tracking-tight tabular-nums">{t.shortDate(date)}</h1>
+              <h1 className="staff-title">{t.shortDate(date)}</h1>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                 <span>{r.automatic ? t("Made automatically at {time}", { time: made }) : t("Made by {name} at {time}", { name: r.generatedBy, time: made })}</span>
-                {r.version > 1 && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold">{t("Version {n}", { n: r.version })}</span>}
-                <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold", DELIVERY[status].cls)}>
+                {r.version > 1 && <span className="rounded-md bg-muted px-2 py-0.5 text-[12px] font-semibold">{t("Version {n}", { n: r.version })}</span>}
+                <span className={cn("inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[12px] font-semibold", DELIVERY[status].cls)}>
                   {status === "SENT" ? <CheckCheck className="size-3" /> : status === "FAILED" ? <AlertTriangle className="size-3" /> : <CircleDashed className={cn("size-3", status === "SENDING" && "animate-spin")} />}
                   {status === "SENT" ? `${t("Sent to the Boss")}${sentNow[0]?.sentAt ? ` · ${when(sentNow[0].sentAt)}` : ""}` : status === "FAILED" ? t("Message failed") : status === "SENDING" ? t("Sending…") : t("Not sent yet")}
                 </span>
@@ -146,7 +145,7 @@ export default async function DailyReportPage({ params }: PageProps<"/staff/repo
           <div className="space-y-3">
             {shownLangs.map((l) => (
               <div key={l}>
-                {shownLangs.length > 1 && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{LOCALE_META[l].label}</p>}
+                {shownLangs.length > 1 && <p className="mb-1 text-[12px] font-semibold text-muted-foreground">{LOCALE_META[l].label}</p>}
                 <div className="max-w-md rounded-2xl rounded-tl-sm bg-[#e7ffdb] p-4 text-[13px] leading-relaxed text-zinc-900 shadow-sm">
                   {(texts.get(l) ?? r.summaryText).split("\n").map((line, i) => (
                     <p key={i} className={cn(line === "" && "h-3", "break-words")} dangerouslySetInnerHTML={{ __html: escapeBold(line) }} />
@@ -164,9 +163,9 @@ export default async function DailyReportPage({ params }: PageProps<"/staff/repo
                   const look = sendingNow(x) ? DELIVERY.SENDING : DELIVERY[x.status] ?? DELIVERY.PENDING;
                   return (
                     <li key={x.id} className="rounded-2xl bg-muted/40 px-3 py-2.5">
-                      <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-xs">{x.recipient}</span><span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", look.cls)}>{t(look.label)}</span></div>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">{x.channel === "WHATSAPP_CALLMEBOT" ? "WhatsApp (CallMeBot)" : x.channel.replace("_","").toLowerCase()} · {LOCALE_META[langOf.get(x.recipient) ?? "en"].label} · {t.plural(x.attempts, "{n} attempt", "{n} attempts")}{x.sentAt && ` · ${when(x.sentAt)}`}</p>
-                      {x.lastError && <p className="mt-0.5 text-[11px] text-rose-700">{x.lastError}</p>}
+                      <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-xs">{x.recipient}</span><span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[12px] font-semibold", look.cls)}>{t(look.label)}</span></div>
+                      <p className="mt-0.5 text-[12px] text-muted-foreground">{x.channel === "WHATSAPP_CALLMEBOT" ? "WhatsApp (CallMeBot)" : x.channel.replace("_","").toLowerCase()} · {LOCALE_META[langOf.get(x.recipient) ?? "en"].label} · {t.plural(x.attempts, "{n} attempt", "{n} attempts")}{x.sentAt && ` · ${when(x.sentAt)}`}</p>
+                      {x.lastError && <p className="mt-0.5 text-[12px] text-rose-700">{x.lastError}</p>}
                     </li>
                   );
                 })}
@@ -176,13 +175,13 @@ export default async function DailyReportPage({ params }: PageProps<"/staff/repo
           <Section icon={History} title={t("Versions")}>
             <ul className="space-y-2 text-sm">
               <li className="rounded-2xl bg-muted/40 px-3 py-2.5">
-                <p className="flex items-center justify-between gap-2"><span className="font-semibold">{t("Version {n} · current", { n: r.version })}</span><span className="text-[11px] text-muted-foreground">{when(r.generatedAt)}</span></p>
-                <p className="text-[11px] text-muted-foreground">{r.automatic ? t("Automatic (system)") : r.generatedBy}{r.reason ? ` — ${r.reason}` : ""}</p>
+                <p className="flex items-center justify-between gap-2"><span className="font-semibold">{t("Version {n} · current", { n: r.version })}</span><span className="text-[12px] text-muted-foreground">{when(r.generatedAt)}</span></p>
+                <p className="text-[12px] text-muted-foreground">{r.automatic ? t("Automatic (system)") : r.generatedBy}{r.reason ? ` — ${r.reason}` : ""}</p>
               </li>
               {r.versions.map((v) => (
                 <li key={v.id} className="rounded-2xl border border-dashed border-border px-3 py-2.5">
-                  <p className="flex items-center justify-between gap-2"><span className="font-medium">{t("Version {n}", { n: v.version })}</span><span className="text-[11px] text-muted-foreground">{when(v.generatedAt)}</span></p>
-                  <p className="text-[11px] text-muted-foreground">{v.automatic ? t("Automatic (system)") : v.generatedBy} · {t("replaced by {name} {when}", { name: v.replacedBy, when: when(v.replacedAt) })}</p>
+                  <p className="flex items-center justify-between gap-2"><span className="font-medium">{t("Version {n}", { n: v.version })}</span><span className="text-[12px] text-muted-foreground">{when(v.generatedAt)}</span></p>
+                  <p className="text-[12px] text-muted-foreground">{v.automatic ? t("Automatic (system)") : v.generatedBy} · {t("replaced by {name} {when}", { name: v.replacedBy, when: when(v.replacedAt) })}</p>
                 </li>
               ))}
             </ul>
@@ -229,9 +228,9 @@ function ReportView({ d, t }: { d: DailyReportData; t: T }) {
       <MoneyCard title={t("The day's money")} href={`/staff/reports?r=summary&from=${d.businessDate}&to=${d.businessDate}`} linkLabel={t("Full report")}
         headline={{ value: formatTZS(d.revenue.total), label: t("Income earned (net) — every department") }}
         split={[
-          { label: t("Rooms"), value: d.revenue.roomNet, color: "#8b5cf6" },
-          { label: t("Restaurant"), value: d.revenue.restaurant, color: "#f59e0b" },
-          { label: t("Bar"), value: d.revenue.bar, color: "#0ea5e9" },
+          { label: t("Rooms"), value: d.revenue.roomNet, color: "#7a4a76" },
+          { label: t("Restaurant"), value: d.revenue.restaurant, color: "#e59a3a" },
+          { label: t("Bar"), value: d.revenue.bar, color: "#2f69ad" },
           { label: t("Other"), value: other, color: "#cd933c" },
         ]}
         cells={[
@@ -253,7 +252,7 @@ function ReportView({ d, t }: { d: DailyReportData; t: T }) {
           {d.rooms && d.rooms.companyCredit > 0 && <Row label={t("Company credit · paid now")} value={`${amt(d.rooms.companyCredit)} · ${amt(d.rooms.direct)}`} />}
           {d.rateBreakdown && d.rateBreakdown.length > 0 && (
             <>
-              <p className="mb-0.5 mt-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("Room rates")}</p>
+              <p className="mb-0.5 mt-2 text-[12px] font-semibold text-muted-foreground">{t("Room rates")}</p>
               {d.rateBreakdown.map((rb) => (
                 <Row key={rb.rate} label={`${amt(rb.rate)} × ${String(rb.rooms)}`} value={amt(rb.net)} />
               ))}
@@ -317,7 +316,7 @@ function ReportView({ d, t }: { d: DailyReportData; t: T }) {
               {d.people.map((p) => (
                 <li key={p.name} className="py-2 first:pt-0 last:pb-0">
                   <p className="flex items-baseline justify-between gap-2 text-[13px]"><span className="truncate font-medium">{p.name}</span><span className="shrink-0 font-semibold tabular-nums">{amt(p.payments)}</span></p>
-                  <p className="mt-0.5 flex flex-wrap gap-x-3 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-muted-foreground">
                     <span className="inline-flex items-center gap-1"><Scale className="size-3" />{t("{in} in · {out} out", { in: p.checkIns, out: p.checkOuts })}</span>
                     <span className="inline-flex items-center gap-1"><FileText className="size-3" />{t.plural(p.bookings, "{n} booking", "{n} bookings")}</span>
                     {p.expenses > 0 && <span className="inline-flex items-center gap-1"><Hourglass className="size-3" />{t("expenses {amount}", { amount: amt(p.expenses) })}</span>}

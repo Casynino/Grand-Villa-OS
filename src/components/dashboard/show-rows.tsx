@@ -71,7 +71,7 @@ export function ShowRows({ show = 3, total, children, className, compact = false
       </div>
       <button type="button" onClick={step}
         className={cn("flex w-full items-center justify-center border-t border-border/60 bg-muted/30 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-          compact ? "gap-1 py-1.5 text-[11px]" : "gap-1.5 py-2 text-xs font-medium")}>
+          compact ? "gap-1 py-1.5 text-[12px]" : "gap-1.5 py-2 text-xs font-medium")}>
         {below ? <><ChevronDown className={compact ? "size-3" : "size-3.5"} />{t("Scroll for {n} more", { n: below })}</> : <><ChevronUp className={compact ? "size-3" : "size-3.5"} />{t("Back to the top")}</>}
       </button>
     </div>

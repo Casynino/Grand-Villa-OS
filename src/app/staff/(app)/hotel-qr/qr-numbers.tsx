@@ -39,7 +39,7 @@ export async function QrNumbers({ a }: { a: BookingQrAnalytics }) {
             <li key={s.label} className="grid grid-cols-[minmax(0,9.5rem)_minmax(0,1fr)_auto] items-center gap-3 text-sm">
               <span className="flex min-w-0 items-center gap-2">
                 <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground [&_svg]:size-3.5"><s.icon /></span>
-                <span className="min-w-0 leading-tight"><span className="block truncate font-medium">{s.label}</span><span className="block truncate text-[10px] text-muted-foreground">{s.hint}</span></span>
+                <span className="min-w-0 leading-tight"><span className="block truncate font-medium">{s.label}</span><span className="block truncate text-[11px] text-muted-foreground">{s.hint}</span></span>
               </span>
               <span className="h-2.5 overflow-hidden rounded-full bg-muted"><span className={cn("block h-full rounded-full", s.bar)} style={{ width: `${s.value ? Math.max(2, (s.value / max) * 100) : 0}%` }} /></span>
               <span className="w-12 text-right font-semibold tabular-nums">{s.value}</span>
@@ -50,9 +50,9 @@ export async function QrNumbers({ a }: { a: BookingQrAnalytics }) {
         <div className="grid grid-cols-1 gap-px self-start overflow-hidden rounded-2xl border border-border/70 bg-border/60 min-[420px]:grid-cols-2">
           {tiles.map((x) => (
             <div key={x.label} className="min-w-0 bg-card px-3.5 py-3">
-              <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", x.tint)}><x.icon /></span><span className="truncate">{x.label}</span></p>
+              <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", x.tint)}><x.icon /></span><span className="truncate">{x.label}</span></p>
               <p className={cn("mt-1 break-words text-base font-semibold leading-tight tabular-nums sm:text-lg", x.tone)}>{x.value}</p>
-              <p className="text-[11px] leading-snug text-muted-foreground">{x.sub}</p>
+              <p className="text-[12px] leading-snug text-muted-foreground">{x.sub}</p>
             </div>
           ))}
         </div>
@@ -69,7 +69,7 @@ export async function QrNumbers({ a }: { a: BookingQrAnalytics }) {
               {a.byQr.map((q) => (
                 <tr key={q.qrId}>
                   <td className="px-3 py-2">
-                    <span className="flex items-center gap-2"><span className={cn("size-1.5 shrink-0 rounded-full", q.active ? "bg-emerald-500" : "bg-muted-foreground")} /><span className="truncate font-medium">{t(q.label)}</span>{q.archived && <span className="text-[10px] text-muted-foreground">{t("archived")}</span>}</span>
+                    <span className="flex items-center gap-2"><span className={cn("size-1.5 shrink-0 rounded-full", q.active ? "bg-emerald-500" : "bg-muted-foreground")} /><span className="truncate font-medium">{t(q.label)}</span>{q.archived && <span className="text-[11px] text-muted-foreground">{t("archived")}</span>}</span>
                   </td>
                   <td data-label={t("Scans")} className="px-3 py-2 text-right tabular-nums">{q.scans}</td>
                   <td data-label={t("Bookings")} className="px-3 py-2 text-right tabular-nums">{q.bookings}</td>

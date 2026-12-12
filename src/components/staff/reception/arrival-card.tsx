@@ -107,19 +107,19 @@ function CheckInDates({ id, booked, value, onChange, today, canEdit }: {
         <div className="flex flex-wrap items-center gap-1.5">
           {arrival > today && (
             <button type="button" onClick={() => onChange({ arrival: today, departure: plusDays(today, Math.max(1, nights)) })}
-              className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.72_0.12_80)] px-3 py-1 text-xs font-semibold text-[oklch(0.2_0.03_60)] transition hover:brightness-105">
+              className="inline-flex items-center gap-1 rounded-md bg-[oklch(0.72_0.12_80)] px-3 py-1 text-xs font-semibold text-[oklch(0.2_0.03_60)] transition hover:brightness-105">
               <Zap className="size-3" />{t("Today")}
             </button>
           )}
           <span className="mx-1 text-xs text-muted-foreground">{t("Stay:")}</span>
           {[1, 2, 3, 5, 7].map((n) => (
             <button key={n} type="button" onClick={() => onChange({ arrival, departure: plusDays(arrival, n) })}
-              className={cn("rounded-full border px-3 py-1 text-xs font-medium transition-colors", nights === n ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+              className={cn("rounded-md border px-3 py-1 text-xs font-medium transition-colors", nights === n ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
               {nightsText(t, n)}
             </button>
           ))}
           <button type="button" onClick={() => onChange({ arrival, departure: plusDays(departure, 1) })}
-            className="rounded-full border border-dashed border-[oklch(0.72_0.12_80/0.7)] px-3 py-1 text-xs font-semibold text-(--staff-gold) transition-colors hover:bg-[oklch(0.72_0.12_80/0.12)]">
+            className="rounded-md border border-dashed border-[oklch(0.72_0.12_80/0.7)] px-3 py-1 text-xs font-semibold text-(--staff-gold) transition-colors hover:bg-[oklch(0.72_0.12_80/0.12)]">
             {t("+1 night")}
           </button>
         </div>
@@ -171,12 +171,12 @@ export function StayDates({ reservationId, room, today, canEdit }: { reservation
           <span className="mr-1 text-xs text-muted-foreground">{t("Stay:")}</span>
           {[1, 2, 3, 5, 7].map((n) => (
             <button key={n} type="button" disabled={pending} onClick={() => setDeparture(plus(arrival, n))}
-              className={cn("rounded-full border px-3 py-1 text-xs font-medium transition-colors", nights === n ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+              className={cn("rounded-md border px-3 py-1 text-xs font-medium transition-colors", nights === n ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
               {t.plural(n, "{n} night", "{n} nights")}
             </button>
           ))}
           <button type="button" disabled={pending} onClick={() => setDeparture(plus(departure, 1))}
-            className="rounded-full border border-dashed border-[oklch(0.72_0.12_80/0.7)] px-3 py-1 text-xs font-semibold text-(--staff-gold) transition-colors hover:bg-[oklch(0.72_0.12_80/0.12)]">
+            className="rounded-md border border-dashed border-[oklch(0.72_0.12_80/0.7)] px-3 py-1 text-xs font-semibold text-(--staff-gold) transition-colors hover:bg-[oklch(0.72_0.12_80/0.12)]">
             {t("+1 night")}
           </button>
         </div>
@@ -302,11 +302,11 @@ export function ArrivalCard({ a, today, canAssign, canOverride, canEditDates = f
         </div>
         <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
           {/* Booked online to pay later (or an enquiry): not paid, no room held — take a payment or give any free room. */}
-          {a.status === "INQUIRY" && <span className={cn("rounded-full border px-2.5 py-1", RESERVATION_STATUS_META.INQUIRY.className)}>{t(RESERVATION_STATUS_META.INQUIRY.label)}</span>}
-          {late && <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-800">{t("Late · was due {date}", { date: t.date(firstArrival) })}</span>}
-          {upcoming && <span className="rounded-full bg-sky-500/15 px-2.5 py-1 text-sky-700">{t("Arrives {date}", { date: t.date(firstArrival) })}</span>}
-          {a.guest.stays > 1 && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-1 text-emerald-700"><UserCheck className="size-3" />{t("Returning guest")}</span>}
-          {a.eta && <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1"><Clock className="size-3" />{t("Around {time}", { time: a.eta })}</span>}
+          {a.status === "INQUIRY" && <span className={cn("rounded-md border px-2.5 py-1", RESERVATION_STATUS_META.INQUIRY.className)}>{t(RESERVATION_STATUS_META.INQUIRY.label)}</span>}
+          {late && <span className="rounded-md bg-amber-500/15 px-2.5 py-1 text-amber-800">{t("Late · was due {date}", { date: t.date(firstArrival) })}</span>}
+          {upcoming && <span className="rounded-md bg-sky-500/15 px-2.5 py-1 text-sky-700">{t("Arrives {date}", { date: t.date(firstArrival) })}</span>}
+          {a.guest.stays > 1 && <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-2.5 py-1 text-emerald-700"><UserCheck className="size-3" />{t("Returning guest")}</span>}
+          {a.eta && <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2.5 py-1"><Clock className="size-3" />{t("Around {time}", { time: a.eta })}</span>}
         </div>
       </header>
 
@@ -320,7 +320,7 @@ export function ArrivalCard({ a, today, canAssign, canOverride, canEditDates = f
                 <div key={r.id} className="space-y-3 rounded-2xl bg-muted/60 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-semibold text-foreground">{t(r.roomTypeName)} <span className="font-normal text-muted-foreground">· {t.plural(r.nights, "{n} night", "{n} nights")} · {t.plural(r.adults + r.children, "{n} guest", "{n} guests")}</span></p>
-                    <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs", opt.ready ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700" : meta.className)}>
+                    <span className={cn("inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs", opt.ready ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700" : meta.className)}>
                       {opt.ready ? <CheckCircle2 className="size-3" /> : <AlertTriangle className="size-3" />}{t("Room {room}", { room: opt.number })} · {opt.ready ? t("Ready") : t(meta.label)}
                     </span>
                   </div>
@@ -341,7 +341,7 @@ export function ArrivalCard({ a, today, canAssign, canOverride, canEditDates = f
                       <div className="space-y-1.5">
                         <div className="flex items-baseline justify-between gap-2">
                           <Label id={`room-${r.id}`} className="text-xs text-muted-foreground">{t("Room for this guest")}</Label>
-                          <span className="text-[11px] text-muted-foreground">{t("{n} ready at this price", { n: readyCount })}</span>
+                          <span className="text-[12px] text-muted-foreground">{t("{n} ready at this price", { n: readyCount })}</span>
                         </div>
                         <div role="radiogroup" aria-labelledby={`room-${r.id}`} className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
                           {shown.map((o) => {
@@ -354,7 +354,7 @@ export function ArrivalCard({ a, today, canAssign, canOverride, canEditDates = f
                                 <span className="flex items-center gap-1.5 text-sm font-semibold tabular-nums">
                                   <span className={cn("size-1.5 shrink-0 rounded-full", o.ready ? "bg-emerald-500" : "bg-amber-500")} />{o.number}
                                 </span>
-                                <span className="block truncate text-[10.5px] text-muted-foreground">
+                                <span className="block truncate text-[11.5px] text-muted-foreground">
                                   {o.id === r.current.id ? `${t("Booked")} · ` : ""}{o.sameType === false ? t(o.type ?? "") : o.ready ? t("Ready") : t(ROOM_STATUS_META[o.status].label)}
                                 </span>
                               </button>

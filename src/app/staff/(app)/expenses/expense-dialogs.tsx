@@ -46,7 +46,7 @@ export function PurchaseChip({ purchase, className }: { purchase: string; classN
   const t = useT();
   return (
     <Link href="/staff/stock-requests" title={t("Made when purchase {purchase} was approved — it changes only from the purchase", { purchase })}
-      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[oklch(0.75_0.12_80)]/40 bg-[oklch(0.75_0.12_80)]/10 px-2 py-0.5 text-[11px] font-medium text-(--staff-gold) transition-colors hover:bg-[oklch(0.75_0.12_80)]/20", className)}>
+      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[oklch(0.75_0.12_80)]/40 bg-[oklch(0.75_0.12_80)]/10 px-2 py-0.5 text-[12px] font-medium text-(--staff-gold) transition-colors hover:bg-[oklch(0.75_0.12_80)]/20", className)}>
       <ClipboardList className="size-3" />{t("From purchase {purchase}", { purchase })}
     </Link>
   );
@@ -114,9 +114,9 @@ export function ExpenseDialog({ types, methods, accounts }: { types: ExpenseType
           <DialogDescription>{picked ? t("Large amounts go to a manager for approval automatically.") : t("Search, or pick from a group. Anything new is saved for next time.")}</DialogDescription>
           {/* The two steps, on the dark band under the title. */}
           <div className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-white/70">
-            <span className={cn("rounded-full px-2 py-0.5", !picked ? "bg-white text-[#141c2f]" : "bg-white/10")}>{t("1 What")}</span>
+            <span className={cn("rounded-md px-2 py-0.5", !picked ? "bg-white text-[#141c2f]" : "bg-white/10")}>{t("1 What")}</span>
             <span className="h-px w-4 bg-white/20" />
-            <span className={cn("rounded-full px-2 py-0.5", picked ? "bg-white text-[#141c2f]" : "bg-white/10")}>{t("2 How much")}</span>
+            <span className={cn("rounded-md px-2 py-0.5", picked ? "bg-white text-[#141c2f]" : "bg-white/10")}>{t("2 How much")}</span>
           </div>
         </DialogHeader>
         {!picked ? <ExpenseTypePicker types={types} onPick={choose} /> : (

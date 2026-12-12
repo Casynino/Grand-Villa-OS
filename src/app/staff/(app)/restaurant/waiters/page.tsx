@@ -164,7 +164,7 @@ export default async function WaitersPage({ searchParams }: { searchParams: Prom
 
       {places && <PlacesView places={places} href={waiterHref} multiDay={multiDay} />}
 
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-[12px] text-muted-foreground">
         {t("An order counts for the waiter serving it (after any hand-over), on its hotel day. Served = brought to the customer; value = the served orders' totals.")}{" "}
         {t("Ready → served runs from the kitchen marking it ready to the waiter marking it served. Payments are recorded at the Restaurant Counter.")}
       </p>
@@ -177,7 +177,7 @@ function Figure({ label, value, sub, tone }: { label: string; value: string; sub
     <div className="min-w-0 bg-card px-4 py-3.5">
       <p className="truncate text-xs font-semibold text-muted-foreground">{label}</p>
       <p className={cn("mt-1 truncate text-xl font-semibold tabular-nums", tone)}>{value}</p>
-      {sub && <p className="truncate text-[11px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="truncate text-[12px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }

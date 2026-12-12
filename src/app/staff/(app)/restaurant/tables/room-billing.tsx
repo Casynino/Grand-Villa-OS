@@ -176,7 +176,7 @@ export function ChangeWhoPays({ o, stays, onClose }: { o: SessionOrder; stays: T
     sel ? "border-violet-400/60 bg-violet-500/15 text-violet-100" : "border-border hover:bg-muted");
   return (
     <div className="space-y-2 border-t border-violet-500/25 bg-violet-500/[0.05] p-3">
-      <p className="text-[11px] font-semibold text-violet-700">{t("Who pays {no} · {amount} — now {bill}", { no: shortNo(o.number), amount: formatTZS(o.total), bill: o.onRoom ? roomBill(o.onRoom, t) : t("the restaurant bill") })}</p>
+      <p className="text-[12px] font-semibold text-violet-700">{t("Who pays {no} · {amount} — now {bill}", { no: shortNo(o.number), amount: formatTZS(o.total), bill: o.onRoom ? roomBill(o.onRoom, t) : t("the restaurant bill") })}</p>
       <div className="flex flex-wrap gap-1.5">
         {o.onRoom && <button type="button" onClick={() => { setOther(false); setTo(null); }} className={choice(!other && to === null)}><Utensils />{t("Back to the restaurant bill")}</button>}
         {own.map((x) => <button key={x.id} type="button" onClick={() => { setOther(false); setTo(x.id); }} className={choice(!other && to === x.id)}><BedDouble />{t("Put on Room {room}", { room: x.rooms })}</button>)}

@@ -11,7 +11,7 @@ export function IconAction({ tip, onClick, disabled, className, children }: { ti
         className={cn("relative grid size-9 place-items-center rounded-full transition disabled:opacity-60 [&>svg]:size-[17px]", className)}>
         {children}
       </motion.button>
-      <span role="tooltip" className="pointer-events-none absolute bottom-full right-0 z-30 mb-2 translate-y-1 whitespace-nowrap rounded-lg bg-popover px-2.5 py-1.5 text-[11px] font-medium text-popover-foreground opacity-0 shadow-lg ring-1 ring-border transition group-hover/ia:translate-y-0 group-hover/ia:opacity-100">
+      <span role="tooltip" className="pointer-events-none absolute bottom-full right-0 z-30 mb-2 translate-y-1 whitespace-nowrap rounded-lg bg-popover px-2.5 py-1.5 text-[12px] font-medium text-popover-foreground opacity-0 shadow-lg ring-1 ring-border transition group-hover/ia:translate-y-0 group-hover/ia:opacity-100">
         {tip}
       </span>
     </span>

@@ -28,7 +28,7 @@ import { saveListPdf } from "./list-pdf";
  */
 
 const btn = "inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-border/70 bg-card px-2.5 text-xs font-semibold transition-colors hover:bg-muted disabled:opacity-60 sm:flex-none";
-const gold = "border-transparent bg-[#eab669] text-[oklch(0.2_0.03_60)] hover:brightness-105";
+const gold = "border-transparent bg-[#ffbe6b] text-[oklch(0.2_0.03_60)] hover:brightness-105";
 /** Text that goes inside a CSS string of the print footer. */
 const plain = (s: string) => s.replace(/["\\<>\r\n]/g, "");
 

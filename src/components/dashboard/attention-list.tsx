@@ -36,7 +36,7 @@ export function AttentionList({ items, show = 3 }: { items: AttentionRow[]; show
   const rows = on ? items.filter((i) => (i.group ?? OTHER) === on) : items;
   const chip = (label: string, count: number, active: boolean, value: string | null) => (
     <button key={label} type="button" onClick={() => setPick(value)} aria-pressed={active}
-      className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors sm:shrink",
+      className={cn("shrink-0 rounded-md px-2.5 py-0.5 text-[12px] font-medium transition-colors sm:shrink",
         active ? "bg-foreground text-background" : "bg-muted text-muted-foreground hover:text-foreground")}>
       {t(label)} <span className="tabular-nums opacity-60">{count}</span>
     </button>
@@ -60,13 +60,13 @@ export function AttentionList({ items, show = 3 }: { items: AttentionRow[]; show
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-foreground sm:line-clamp-1">{a.title}</span>
                     {(a.detail || a.meta) && (
-                      <span className="block truncate text-[11px] leading-tight text-muted-foreground">
+                      <span className="block truncate text-[12px] leading-tight text-muted-foreground">
                         {a.meta && <span className="font-medium text-foreground/80 sm:hidden">{a.meta}{a.detail ?" · " : ""}</span>}
                         {a.detail}
                       </span>
                     )}
                   </span>
-                  {a.meta && <span className="hidden shrink-0 text-[11px] tabular-nums text-muted-foreground sm:block">{a.meta}</span>}
+                  {a.meta && <span className="hidden shrink-0 text-[12px] tabular-nums text-muted-foreground sm:block">{a.meta}</span>}
                   <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </li>

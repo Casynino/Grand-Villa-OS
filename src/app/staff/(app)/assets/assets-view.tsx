@@ -60,7 +60,7 @@ export function AssetsView({ assets, opts, perms }: { assets: AssetRow[]; opts: 
             <button key={k} type="button" onClick={() => setStatus(k)} aria-pressed={status === k} className={cn("h-9 shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors", status === k ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{l}</button>
           ))}
         </div>
-        {perms.manage && <button type="button" onClick={() => setAdding(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#eab669] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><Plus className="size-4" />{t("New asset")}</button>}
+        {perms.manage && <button type="button" onClick={() => setAdding(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#ffbe6b] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><Plus className="size-4" />{t("New asset")}</button>}
       </div>
       {groups.length === 0 ? <p className="px-4 py-12 text-center text-sm text-muted-foreground">{assets.length ? t("Nothing matches.") : t("No assets recorded yet — add the beds, TVs, air conditioners, kitchen equipment…")}</p> : groups.map(([cat, rows]) => (
         <div key={cat}>
@@ -73,14 +73,14 @@ export function AssetsView({ assets, opts, perms }: { assets: AssetRow[]; opts: 
               return (
                 <li key={a.id}>
                   <button type="button" onClick={() => setOpen(a.id)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-muted/40">
-                    <span className="w-20 shrink-0 font-mono text-[11px] text-muted-foreground">{a.code}</span>
+                    <span className="w-20 shrink-0 font-mono text-[12px] text-muted-foreground">{a.code}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium">{a.quantity > 1 && <span className="tabular-nums">{a.quantity} × </span>}{a.name}</span>
-                      <span className="flex items-center gap-1 truncate text-[11px] text-muted-foreground"><MapPin className="size-3 shrink-0" />{a.location ? placeName(a.location, t) : t("no place set")}{a.assignedTo ? ` · ${a.assignedTo}` : ""}</span>
+                      <span className="flex items-center gap-1 truncate text-[12px] text-muted-foreground"><MapPin className="size-3 shrink-0" />{a.location ? placeName(a.location, t) : t("no place set")}{a.assignedTo ? ` · ${a.assignedTo}` : ""}</span>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className={cn("inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold", st?.chip)}>{st ? t(st.label) : a.status}</span>
-                      <span className={cn("block text-[11px]", condTone(a.condition))}>{t(COND.get(a.condition) ?? a.condition)}</span>
+                      <span className={cn("inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold", st?.chip)}>{st ? t(st.label) : a.status}</span>
+                      <span className={cn("block text-[12px]", condTone(a.condition))}>{t(COND.get(a.condition) ?? a.condition)}</span>
                     </span>
                   </button>
                 </li>
@@ -128,7 +128,7 @@ function AssetSheet({ a, opts, perms, onClose }: { a: AssetRow; opts: Opts; perm
           <DialogTitle>{a.quantity > 1 ? `${a.quantity} × ` : ""}{a.name}</DialogTitle>
           {/* `dark`: on the dark band the status chip and condition take their night-mode colours. */}
           <DialogDescription className="mt-0.5 flex flex-wrap items-center gap-2">
-            <span className={cn("rounded-full px-2 py-0.5 font-semibold", st?.chip)}>{st ? t(st.label) : null}</span>
+            <span className={cn("rounded-md px-2 py-0.5 font-semibold", st?.chip)}>{st ? t(st.label) : null}</span>
             <span className={condTone(a.condition)}>{cond ? t(cond) : null}</span>
             <span className="inline-flex items-center gap-1 text-white/60"><MapPin className="size-3" />{a.location ? placeName(a.location, t) : t("no place set")}</span>
           </DialogDescription>
@@ -176,7 +176,7 @@ function MoveForm({ a, opts, onDone }: { a: AssetRow; opts: Opts; onDone: () => 
       <GoldButton pending={pending} disabled={!to.trim()} onClick={() => run(() => moveAssetAction({ assetId: a.id, to, quantity: n, note }), (d) => d.message, onDone)} className="w-full">
         {a.quantity > 1 ? t("Move {n} to {place}", { n, place: to || "…" }) : t.ctx("asset", "Move to {place}", { place: to || "…" })}
       </GoldButton>
-      <p className="text-[11px] text-muted-foreground">{t("Recorded with your name, from → to and the time.")}{a.quantity > 1 ? ` ${t("Moving part of the line makes its own record at the new place.")}` : ""}</p>
+      <p className="text-[12px] text-muted-foreground">{t("Recorded with your name, from → to and the time.")}{a.quantity > 1 ? ` ${t("Moving part of the line makes its own record at the new place.")}` : ""}</p>
     </div>
   );
 }
@@ -217,12 +217,12 @@ export function MoveList({ rows, withAsset }: { rows: { id: string; kind: string
       {rows.map((m) => (
         <li key={m.id} className="py-2.5 text-sm">
           <p className="flex flex-wrap items-center gap-x-1.5">
-            {withAsset && m.asset && <span className="font-medium">{m.asset.name} <span className="font-mono text-[11px] text-muted-foreground">{m.asset.code}</span> ·</span>}
+            {withAsset && m.asset && <span className="font-medium">{m.asset.name} <span className="font-mono text-[12px] text-muted-foreground">{m.asset.code}</span> ·</span>}
             <span className="text-muted-foreground">{KIND[m.kind] ? t(KIND[m.kind]) : m.kind}{m.quantity && m.kind === "MOVED" ? ` (${m.quantity})` : ""}:</span>
             <span>{label(m.kind, m.from, t)}</span><ArrowRight className="size-3.5 text-muted-foreground" /><span className="font-semibold">{label(m.kind, m.to, t)}</span>
           </p>
           {m.note && <p className="text-xs text-muted-foreground">{m.note}</p>}
-          <p className="text-[11px] text-muted-foreground/80">{t.dateTime(m.at)} · {m.by}{m.doneBy ? <DoneByDeveloper text={m.doneBy} /> : null}</p>
+          <p className="text-[12px] text-muted-foreground/80">{t.dateTime(m.at)} · {m.by}{m.doneBy ? <DoneByDeveloper text={m.doneBy} /> : null}</p>
         </li>
       ))}
     </ul>

@@ -61,7 +61,7 @@ export function StockView({ items, perms, setup, showDepartment }: { items: Inve
                       <span className={cn("size-2.5 shrink-0 rounded-full", lv.dot)} title={t(lv.label)} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium">{i.name}{!i.isActive && ` · ${t("off")}`}</span>
-                        <span className="block truncate text-[11px] text-muted-foreground">
+                        <span className="block truncate text-[12px] text-muted-foreground">
                           {[showDepartment ? t(i.department.name) : null, i.location ? t(i.location) : null, i.minStock != null ? t("min {qty}", { qty: formatQty(i.minStock, i.unit, t) }) : null, i.level !== "OK" ? t(lv.label) : null].filter(Boolean).join(" · ") || "—"}
                         </span>
                       </span>
@@ -73,7 +73,7 @@ export function StockView({ items, perms, setup, showDepartment }: { items: Inve
                       </span>
                       <span className="shrink-0 text-right">
                         <span className={cn("block text-sm font-semibold tabular-nums", i.level === "OUT" && "text-rose-700", i.level === "LOW" && "text-amber-700")}>{formatQty(i.quantity, i.unit, t)}</span>
-                        <span className="block text-[11px] tabular-nums text-muted-foreground">{tzs(i.value)}</span>
+                        <span className="block text-[12px] tabular-nums text-muted-foreground">{tzs(i.value)}</span>
                       </span>
                     </button>
                     {i.isActive && (perms.receive || perms.use || perms.approve) && (
@@ -119,7 +119,7 @@ export function ReceivePicker({ items, perms, setup }: { items: InventoryRow[]; 
   const item = picked ? items.find((i) => i.id === picked) : null;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#eab669] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ArrowDownToLine className="size-4" />{t("Receive stock")}</button>
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#ffbe6b] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ArrowDownToLine className="size-4" />{t("Receive stock")}</button>
       {open && !item && (
         <Dialog open onOpenChange={(o) => !o && setOpen(false)}>
           <DialogContent className="max-h-[calc(100svh-1.5rem)] overflow-y-auto sm:max-w-md">
@@ -131,7 +131,7 @@ export function ReceivePicker({ items, perms, setup }: { items: InventoryRow[]; 
             <ul className="max-h-80 divide-y divide-border/50 overflow-y-auto">
               {list.map((i) => (
                 <li key={i.id}><button type="button" onClick={() => setPicked(i.id)} className="flex w-full items-center justify-between gap-3 px-1 py-2 text-left text-sm hover:bg-muted/50">
-                  <span className="min-w-0"><span className="block truncate font-medium">{i.name}</span><span className="text-[11px] text-muted-foreground">{t(i.department.name)}</span></span>
+                  <span className="min-w-0"><span className="block truncate font-medium">{i.name}</span><span className="text-[12px] text-muted-foreground">{t(i.department.name)}</span></span>
                   <span className="shrink-0 tabular-nums text-muted-foreground">{formatQty(i.quantity, i.unit, t)}</span>
                 </button></li>
               ))}
