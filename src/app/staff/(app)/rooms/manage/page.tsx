@@ -94,7 +94,7 @@ export default async function ManageRoomsPage() {
       <Card>
         <CardHeader>
           <CardTitle>{t("Rooms")}</CardTitle>
-          <CardDescription>{t("Meeting Room 32 is managed separately and is not part of guest-room inventory.")}</CardDescription>
+          <CardDescription>{t("The meeting room is managed separately and is not part of guest-room inventory.")}</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           <Table data-stack>

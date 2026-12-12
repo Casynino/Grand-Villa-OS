@@ -224,7 +224,7 @@ const catalog: Catalog = {
   "Guests": "客人",
   "Shown": "显示",
   "Hidden": "隐藏",
-  "Meeting Room 32 is managed separately and is not part of guest-room inventory.": "32 号会议室单独管理，不计入客房房源。",
+  "The meeting room is managed separately and is not part of guest-room inventory.": "会议室单独管理，不计入客房数量。",
   "Room": "房间",
   "Status": "状态",
   "Removed": "已移除",

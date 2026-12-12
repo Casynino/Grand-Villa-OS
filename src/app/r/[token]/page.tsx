@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getSettings } from "@/server/settings";
 import { redirect } from "next/navigation";
 import { can, getCurrentUser } from "@/server/auth";
+import { canOpenStay } from "@/server/stay-access";
 import { roomForQr, scanRoomQr } from "@/server/services/room-qr";
 import { restaurantMenu } from "@/server/services/online-orders";
 import { onlinePayAvailable } from "@/server/services/online-pay";
@@ -29,7 +30,7 @@ export const dynamic = "force-dynamic";
  * the server (today one guest, tomorrow the next). A guest staying gets "Your room" — welcome, bill, what they can ask
  * for the room, and the menu ordering to their room bill. When nobody is checked in, the room itself (its photos, type,
  * tonight's price, Book a room like this) and the menu to eat at the restaurant or take out — nothing goes on a room bill
- * without a stay. An unknown or switched-off card: the restaurant app as it was.
+ * without a stay, and nothing about the guest is sent to a phone that has not given the stay code. An unknown or switched-off card: the restaurant app as it was.
  */
 export default async function RoomQrPage({ params, searchParams }: PageProps<"/r/[token]">) {
   await guestLocale();
@@ -43,8 +44,10 @@ export default async function RoomQrPage({ params, searchParams }: PageProps<"/r
   }
   const [scan, s] = await Promise.all([scanRoomQr(token), getSettings()]);
 
-  // Someone is staying in the room: their page — the stay on top, the menu to order to the room bill.
-  if (scan?.stay) return <StayPage stay={scan.stay} s={s} target={{ kind: "room", token }} via="room" />;
+  // Someone is staying in the room: with their stay code, their page — the stay on top, the menu to order to the room
+  // bill. Without it the card shows the room and the menu only, and asks for the code.
+  const locked = !!scan?.reservationId && !(await canOpenStay(scan.reservationId));
+  if (scan?.stay && !locked) return <StayPage stay={scan.stay} s={s} target={{ kind: "room", token }} via="room" />;
 
   const room = scan?.room?.active ? scan.room : null;
   const label = room ? (room.meeting ? `Meeting room ${room.number}` : `Room ${room.number}`) : null;
@@ -54,7 +57,7 @@ export default async function RoomQrPage({ params, searchParams }: PageProps<"/r
   const [menu, online] = await Promise.all([restaurantMenu(), onlinePayAvailable("restaurant", s)]);
   const app = {
     status, menu, canOrder: s.publicOrderingEnabled,
-    place: { kind: "public" as const, table: null, room: !!room, label, note: room ? msg("Eat at the restaurant or take out · room service once you are checked in") : null },
+    place: { kind: "public" as const, table: null, room: !!room, label, note: room ? (locked ? msg("Eat at the restaurant or take out · enter your stay code for room service") : msg("Eat at the restaurant or take out · room service once you are checked in")) : null },
     checkout: { kind: "public" as const, table: null, fromQr: true, online },
   };
   if (!room || !scan?.info) return <RestaurantApp brand={brand} {...app} />;
@@ -77,7 +80,8 @@ export default async function RoomQrPage({ params, searchParams }: PageProps<"/r
       // A room of this type (not this very room number) — booked on the website's page of the room type.
       : offer ? { label: t("Book a room like this"), href: offer.bookHref }
       : s.phone ? { label: t("Call to book"), href: telHref(s.phone) } : null,
-    menuNote: t("Eat at the restaurant or take out · room service once you are checked in."),
+    menuNote: locked ? t("Enter your stay code to order to your room · or eat at the restaurant and take out.") : t("Eat at the restaurant or take out · room service once you are checked in."),
+    lock: locked ? token : null,
   };
   return (
     <RestaurantApp brand={{ name: s.hotelName, hotel: s.hotelName, tagline: msg("Welcome"), languages: s.enabledLanguages }} {...app}

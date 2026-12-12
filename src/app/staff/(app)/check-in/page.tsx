@@ -1,3 +1,4 @@
+import { stayCode } from "@/server/stay-code";
 import type { Metadata } from "next";
 import { discountLimit } from "@/lib/discounts";
 import Link from "next/link";
@@ -232,6 +233,7 @@ function JustCheckedIn({ t, r, composer, orders }: {
           <h2 id="done-title" className="truncate text-xl font-semibold">{r.guest.fullName}</h2>
           <p className="truncate text-sm text-muted-foreground">{t("Room {room}", { room: rooms })}{types && ` · ${types}`}{out && ` · ${t("until {date}", { date: t.date(out.toISOString().slice(0, 10)) })}`}</p>
         </div>
+        <p className="shrink-0 text-right text-xs text-muted-foreground">{t("Stay code")}<strong className="block font-mono text-2xl font-semibold tracking-[0.12em] text-foreground">{stayCode(r.id)}</strong></p>
       </div>
 
       <div className="space-y-5 p-5 sm:p-6">

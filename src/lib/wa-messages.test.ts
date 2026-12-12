@@ -168,6 +168,14 @@ describe("guest messages in the guest's language", () => {
   });
 });
 
+describe("the stay code in the welcome message", () => {
+  it("stands in its own block while the guest is staying, and is absent otherwise", () => {
+    const base = { hotel, name: "Asha", stay, money, stayUrl: "https://villa.example/stay/tok" };
+    expect(welcomeMessage({ ...base, code: "0427" })).toContain("*YOUR STAY CODE*\n• 0427 — type it when you scan the QR card in your room");
+    expect(welcomeMessage(base)).not.toContain("STAY CODE");
+  });
+});
+
 describe("complimentary breakfast in the welcome message", () => {
   const meal = breakfastSchedule({ breakfastStartMinutes: 360, breakfastEndMinutes: 630, breakfastDays: [0, 1, 2, 3, 4, 5, 6], breakfastLocation: null, breakfastNote: null });
   const lines = (t: T) => t("Free Breakfast: {hours} daily", { hours: breakfastHours(meal, t.locale) });

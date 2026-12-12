@@ -9,6 +9,7 @@ import { rateLimit } from "@/server/rate-limit";
 import { parseInput } from "@/server/validation";
 import { rememberGuestLanguage } from "@/i18n/server";
 import { askFromRoomQr, placeRoomQrOrder } from "@/server/services/room-qr";
+import { assertRoomOpen, openStay } from "@/server/stay-access";
 
 const Order = z.object({
   token: z.string().regex(/^[A-Za-z0-9_-]{8,24}$/),
@@ -29,6 +30,7 @@ export async function placeRoomQrOrderAction(input: z.input<typeof Order>): Prom
     await rateLimit(`room-qr-order-ip:${ipAddress ?? "unknown"}`, 60, 600);
     const d = parseInput(Order, input);
     await rateLimit(`room-qr-order:${d.token}`, 10, 600);
+    await assertRoomOpen(d.token);
     if (d.payOnline) {
       if (!d.clientKey) throw new AppError("Please try again.", "VALIDATION");
       await assertCanPayOnline("roomService", d.payOnline.phone);
@@ -41,6 +43,18 @@ export async function placeRoomQrOrderAction(input: z.input<typeof Order>): Prom
 }
 
 const TOKEN = /^[A-Za-z0-9_-]{8,24}$/;
+const Code = z.object({ token: z.string().regex(TOKEN), code: z.string().trim().regex(/^\d{4}$/, msg("Enter the 4 digits of your stay code.")) });
+
+/** The guest types the stay code reception gave them: from then on this phone may order to the room and see the bill. */
+export async function openStayAction(input: z.input<typeof Code>): Promise<ActionResult<null>> {
+  return runAction(async () => {
+    const { ipAddress } = await requestMeta();
+    const d = parseInput(Code, input);
+    await openStay(d.token, d.code, ipAddress);
+    return null;
+  });
+}
+
 const Ask = z.object({
   token: z.string().regex(TOKEN),
   type: z.enum(["TOWELS", "CLEANING", "MAINTENANCE", "GENERAL"]),
@@ -56,6 +70,7 @@ export async function askFromRoomQrAction(input: z.input<typeof Ask>): Promise<A
     await rateLimit(`room-qr-ask-ip:${ipAddress ?? "unknown"}`, 60, 600);
     const d = parseInput(Ask, input);
     await rateLimit(`room-qr-ask:${d.token}`, 10, 600);
+    await assertRoomOpen(d.token);
     const r = await askFromRoomQr(d.token, { type: d.type, description: d.description, clientKey: d.clientKey });
     return { id: r.id };
   });
@@ -68,7 +83,9 @@ export async function payRoomBillOnlineAction(token: string, input: z.input<type
   return runAction(async () => {
     const { ipAddress } = await requestMeta();
     const d = parseInput(PayBill, input);
-    const r = await payStayBillOnline({ roomQrToken: z.string().regex(TOKEN).parse(token) }, { phone: d.phone, clientKey: d.clientKey, ip: ipAddress });
+    const card = z.string().regex(TOKEN).parse(token);
+    await assertRoomOpen(card);
+    const r = await payStayBillOnline({ roomQrToken: card }, { phone: d.phone, clientKey: d.clientKey, ip: ipAddress });
     return { pay: r.token };
   });
 }

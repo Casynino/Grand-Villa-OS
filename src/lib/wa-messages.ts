@@ -230,7 +230,7 @@ export function roomChangedMessage(v: { hotel: Hotel; name: string; ref: string;
  * line ("Free Breakfast: 6:00 AM – 10:30 AM daily") — only when this stay really comes with it. `wifi`: one fact a
  * line (the network, the password). The guest's link stands on a line of its own, easy to tap.
  */
-export function welcomeMessage(v: { hotel: Hotel; name: string; stay: StayFacts; money: Money; breakfast?: string | null; wifi?: string | null; stayUrl: string | null }, t: T = englishT) {
+export function welcomeMessage(v: { hotel: Hotel; name: string; stay: StayFacts; money: Money; breakfast?: string | null; wifi?: string | null; stayUrl: string | null; /** The 4 digits that open the room's QR card. */ code?: string | null }, t: T = englishT) {
   return compose([
     hello(v.name, t),
     t("Welcome to {hotel}! You’re checked in.", { hotel: v.hotel.name }),
@@ -239,6 +239,7 @@ export function welcomeMessage(v: { hotel: Hotel; name: string; stay: StayFacts;
     v.breakfast || null,
     v.wifi ? section(t("WI-FI"), v.wifi.split("\n")) : null,
     v.stayUrl ? block(t("EXPLORE THE HOTEL"), `${t("See our menu, order food & drinks to your room, ask for anything and see your bill:")}\n\n${v.stayUrl}`) : null,
+    v.code ? section(t("YOUR STAY CODE"), [t("{code} — type it when you scan the QR card in your room", { code: v.code })]) : null,
     v.hotel.phone ? block(t("NEED ANYTHING?"), `${t("Call or WhatsApp Reception:")}\n${v.hotel.phone}`) : null,
     t("Enjoy your stay at {hotel}!", { hotel: v.hotel.name }),
   ]);

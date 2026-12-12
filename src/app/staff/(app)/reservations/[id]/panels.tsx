@@ -95,6 +95,8 @@ export function ReservationActions(p: {
   canInvoice?: boolean; invoiceId?: string | null;
   /** A meeting room booking: Start / Complete meeting instead of check-in / check-out. */
   meeting?: boolean; canOverrideBalance?: boolean;
+  /** The 4 digits the guest types after scanning the QR card in the room (only while they are staying). */
+  stayCode?: string | null;
 }) {
   const t = useT();
   const { pending, run } = useRun();
@@ -106,6 +108,11 @@ export function ReservationActions(p: {
 
   return (
     <div className="flex flex-wrap gap-2">
+      {p.stayCode && (
+        <span className="inline-flex min-h-8 items-center gap-2 rounded-md border border-border bg-card px-3 text-sm" title={t("The guest types it after scanning the QR card in the room. It stops working at check-out.")}>
+          {t("Stay code")} <strong className="font-mono text-base tracking-[0.12em]">{p.stayCode}</strong>
+        </span>
+      )}
       {p.meeting ? (
         <MeetingButtons reservationId={p.reservationId} status={p.status} balance={p.balance} canStart={p.canCheckIn} canComplete={p.canCheckOut} canOverrideBalance={p.canOverrideBalance} />
       ) : (

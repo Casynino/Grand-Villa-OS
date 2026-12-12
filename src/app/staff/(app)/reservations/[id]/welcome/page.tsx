@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft, BedDouble, ConciergeBell, Coffee, KeyRound, LogIn, LogOut, MapPin, MessageCircle, Moon, Phone, Plane, Soup, Users,
-  UtensilsCrossed, Wifi, Wine,
-} from "lucide-react";
+import { ArrowLeft, Coffee } from "lucide-react";
 import QRCode from "qrcode";
 import { requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
@@ -18,6 +15,7 @@ import { ensureGuestToken, guestMessage } from "@/server/services/guest-comms";
 import { siteOrigin } from "@/server/site-origin";
 import { GuestMessenger } from "@/components/staff/reception/guest-messenger";
 import { messageDoneBy } from "@/server/services/guest-message-marks";
+import { stayCode } from "@/server/stay-code";
 import { WelcomeCardActions } from "./card-actions";
 import { getT, getTFor } from "@/i18n/server";
 import { msg } from "@/i18n/msg";
@@ -27,7 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("Welcome card") };
 }
 
-const GOLD = "#d4bc6e";
 const day = (d: string, o: Intl.DateTimeFormatOptions, intl: string) => new Intl.DateTimeFormat(intl, { ...o, timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
 
 /**
@@ -58,7 +55,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
   ]);
   // "Done by Developer": a message the Developer sent while working as someone says so, next to the sender (a failed lookup shows no tag).
   const sentDoneBy = await messageDoneBy(t, sent);
-  const qr = await QRCode.toString(`${link}#menu`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0a1b0e", light: "#00000000" } });
+  const qr = await QRCode.toString(`${link}#menu`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#1d2a21", light: "#00000000" } });
 
   const first = r.guest.fullName.trim().split(/\s+/)[0];
   const short = r.rooms.length > 0 && r.rooms.every((x) => x.isDayUse);
@@ -79,7 +76,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
       </div>
 
       {welcome && (
-        <section className="rounded-3xl border border-border/70 bg-card p-4 print:hidden">
+        <section className="rounded-lg border border-border/70 bg-card p-4 print:hidden">
           <p className="mb-2 text-sm font-semibold">{t("Send the welcome to {name}'s phone", { name: first })}</p>
           <GuestMessenger reservationId={r.id} guest={{ name: r.guest.fullName, phone: r.guest.phone, email: r.guest.email }} link={link} language={r.guest.preferredLanguage}
             options={[{ type: "WELCOME", label: msg("Welcome & menu"), text: welcome.text, subject: welcome.subject }]}
@@ -89,7 +86,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
 
       {/* What reception says at the desk — breakfast is part of the stay, never a charge. */}
       {breakfast && (
-        <section className="flex items-start gap-3 rounded-3xl border border-amber-500/30 bg-amber-500/[0.06] p-4 print:hidden">
+        <section className="flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/[0.06] p-4 print:hidden">
           <Coffee className="mt-0.5 size-5 shrink-0 text-amber-600" />
           <div className="min-w-0 text-sm">
             <p className="font-semibold">{t("Tell {name}: breakfast is included with the room", { name: first })}</p>
@@ -104,7 +101,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
 
       {/* ── The card (what is printed and downloaded) — in the guest's language ── */}
       <WelcomeCard t={gt} r={r} s={s} has={has} short={short} breakfast={breakfast} arrival={arrival} departure={departure} nights={nights}
-        roomNumbers={roomNumbers} first={first} phone={phone} whatsapp={whatsapp} qr={qr} />
+        roomNumbers={roomNumbers} first={first} phone={phone} whatsapp={whatsapp} qr={qr} code={r.status === "CHECKED_IN" ? stayCode(r.id) : null} />
     </div>
   );
 }
@@ -116,186 +113,114 @@ type CardReservation = {
 type CardSettings = Awaited<ReturnType<typeof getSettings>>;
 
 /** The card itself (what is printed and downloaded), written with `t` — the guest's language. */
-function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, nights, roomNumbers, first, phone, whatsapp, qr }: {
+function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, nights, roomNumbers, first, phone, whatsapp, qr, code }: {
   t: T; r: CardReservation; s: CardSettings; has: (code: string) => boolean; short: boolean;
   /** This stay comes with breakfast (a night stay in a guest room, and the hotel includes it). */
   breakfast: boolean; arrival: string; departure: string;
   nights: number; roomNumbers: string[]; first: string; phone: string; whatsapp: string; qr: string;
+  /** The stay code for the QR card in the room (only while they are staying). */
+  code: string | null;
 }) {
   const roomTypes = [...new Set(r.rooms.map((x) => x.roomType.name))].map((x) => t(x)).join(" · ");
 
   const serviceTiles = [
-    ...(breakfast ? [{ icon: Coffee, label: t("Breakfast"), value: t("Included · {hours}", { hours: breakfastHours(breakfastSchedule(s), t.locale) }) }] : []),
-    ...(has("RESTAURANT") ? [{ icon: UtensilsCrossed, label: t("Restaurant"), value: s.restaurantHours ?? t("Open daily") }] : []),
-    ...(has("BAR") ? [{ icon: Wine, label: t("Bar & lounge"), value: s.barHours ?? t("Open daily") }] : []),
-    { icon: Soup, label: t("Room service"), value: s.roomServiceFee ? t("Order by QR · TZS {fee} delivery", { fee: s.roomServiceFee.toLocaleString("en-US") }) : t("Order by QR") },
-    { icon: ConciergeBell, label: t("Reception"), value: s.receptionHours ?? t("24 hours") },
-    ...(has("AIRPORT_TRANSFER") ? [{ icon: Plane, label: t("Airport transfer"), value: t("Book at reception") }] : []),
+    ...(breakfast ? [{ label: t("Breakfast"), value: t("Included · {hours}", { hours: breakfastHours(breakfastSchedule(s), t.locale) }) }] : []),
+    ...(has("RESTAURANT") ? [{ label: t("Restaurant"), value: s.restaurantHours ?? t("Open daily") }] : []),
+    ...(has("BAR") ? [{ label: t("Bar & lounge"), value: s.barHours ?? t("Open daily") }] : []),
+    { label: t("Room service"), value: s.roomServiceFee ? t("Order by QR · TZS {fee} delivery", { fee: s.roomServiceFee.toLocaleString("en-US") }) : t("Order by QR") },
+    { label: t("Reception"), value: s.receptionHours ?? t("24 hours") },
+    ...(has("AIRPORT_TRANSFER") ? [{ label: t("Airport transfer"), value: t("Book at reception") }] : []),
   ];
+
+  const label = "text-[11px] font-semibold text-[#6b5c22]";
 
   return (
     <div className="overflow-x-auto pb-2 print:overflow-visible print:pb-0">
       <article id="welcome-card" lang={t.locale === "zh-CN" ? "zh-CN" : "en"}
-        className="relative mx-auto w-[640px] overflow-hidden rounded-2xl bg-[#0a1b0e] text-white shadow-[0_40px_80px_-40px_rgba(3,18,6,0.9)] [print-color-adjust:exact] print:shadow-none">
-        {/* Night-sky texture behind everything */}
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_85%_30%,rgba(212,188,110,0.16),transparent_45%),radial-gradient(circle_at_10%_75%,rgba(56,97,210,0.22),transparent_50%)]" />
-        <div aria-hidden className="absolute inset-0 opacity-[0.07] [background-image:repeating-linear-gradient(135deg,#d4bc6e_0_1px,transparent_1px_14px)]" />
-
-        {/* Hero: the hotel */}
-        <header className="relative h-[270px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/hotel/entrance.webp" alt="" className="absolute inset-0 size-full object-cover object-[70%_60%]"
-            style={{ maskImage: "linear-gradient(180deg,#000 40%,transparent 100%)", WebkitMaskImage: "linear-gradient(180deg,#000 40%,transparent 100%)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,27,14,0.65) 0%, rgba(10,27,14,0.1) 34%, rgba(10,27,14,0.45) 70%, rgba(10,27,14,0) 100%)" }} />
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between px-7 pt-6">
-            <div className="flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-full bg-[#0a1b0e]/80 ring-1 ring-[#d4bc6e]/60">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand/logo-192.png" alt="" className="size-10 rounded-full" />
-              </span>
-              <span className="text-xs font-semibold text-white/90">{s.hotelName}</span>
+        className="relative mx-auto w-[640px] bg-[#fbf8f0] text-[#1d2a21] ring-1 ring-[#1d2a21]/10 [print-color-adjust:exact] print:ring-0">
+        <header className="flex items-center justify-between px-9 pb-6 pt-8">
+          <div className="flex items-center gap-3.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/logo-192.png" alt="" className="size-14 rounded-full" />
+            <div className="leading-tight">
+              <p className="font-display text-[21px] font-semibold">{s.hotelName}</p>
+              <p className="text-[12px] text-[#1d2a21]/65">{[s.addressLine, s.city].filter(Boolean).join(", ")}</p>
             </div>
-            <span className="rounded-full bg-[#0a1b0e]/70 px-3 py-1 font-mono text-[11px] tracking-wider text-white/85 ring-1 ring-white/20">{r.reference}</span>
           </div>
-          <div className="absolute inset-x-0 bottom-0 px-7 pb-5">
-            <p className="text-xs font-semibold" style={{ color: GOLD }}>{t("Welcome to")}</p>
-            <h1 className="font-display text-[44px] font-semibold leading-none">{s.hotelName}</h1>
-          </div>
+          <p className="text-right text-[11px] leading-tight text-[#1d2a21]/65">{t("Booking")}<br /><span className="font-mono text-[13px] font-semibold text-[#1d2a21]">{r.reference}</span></p>
         </header>
 
-        <div className="relative space-y-5 px-7 pb-7 pt-4">
-          {/* Greeting */}
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="font-display text-[34px] leading-tight" style={{ color: GOLD }}>{t("Karibu, {name}", { name: first })}</p>
-              <p className="mt-1 max-w-[380px] text-[13px] leading-relaxed text-white/70">{t("We are delighted to have you with us. Everything you need for a wonderful stay is right here.")}</p>
-            </div>
-            <Ornament />
-          </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/hotel/entrance.webp" alt="" className="h-[190px] w-full object-cover object-[60%_60%]" />
 
-          {/* Room & dates */}
-          <div className="grid grid-cols-[150px_1fr_1fr] gap-3">
-            <div className="flex flex-col justify-between rounded-2xl p-4 text-[#0f2012] shadow-[0_18px_40px_-18px_rgba(212,188,110,0.8)]"
-              style={{ background: "linear-gradient(145deg,#f0dea2 0%,#d4bc6e 45%,#a58d38 100%)" }}>
-              <span className="flex items-center gap-1.5 text-xs font-bold"><KeyRound className="size-3.5" />{roomNumbers.length > 1 ? t("Rooms") : t("Your room")}</span>
-              <span className="font-display text-[46px] font-bold leading-none">{roomNumbers.join(" · ") || "—"}</span>
-              <span className="text-[12px] font-semibold leading-tight">{roomTypes}</span>
+        <div className="px-9 pb-8 pt-7">
+          <h1 className="font-display text-[38px] font-semibold leading-none">{t("Karibu, {name}", { name: first })}</h1>
+          <p className="mt-2 max-w-[440px] text-[13.5px] leading-relaxed text-[#1d2a21]/75">{t("We are delighted to have you with us. Everything you need for a wonderful stay is right here.")}</p>
+
+          {/* The stay: one ruled row, like the hotel's registration card */}
+          <div className="mt-6 grid grid-cols-[1.1fr_1fr_1fr] divide-x divide-[#1d2a21]/15 border-y border-[#1d2a21]/25 py-4">
+            <div className="pr-5">
+              <p className={label}>{roomNumbers.length > 1 ? t("Rooms") : t("Your room")}</p>
+              <p className={`mt-1 break-words font-display font-semibold leading-none lining-nums ${roomNumbers.join(" · ").length > 6 ? "text-[26px]" : "text-[42px]"}`}>{roomNumbers.join(" · ") || "—"}</p>
+              <p className="mt-1.5 text-[12px] text-[#1d2a21]/70">{roomTypes}</p>
             </div>
-            <DateTile t={t} icon={LogIn} label={short ? t("From") : t("Check-in")} date={arrival}
+            <DateCell t={t} label={short ? t("From") : t("Check-in")} date={arrival}
               time={short ? t.time(r.rooms[0].startAt) : t("from {time}", { time: formatMinutesLabel(s.standardCheckInMinutes) })} />
-            <DateTile t={t} icon={LogOut} label={short ? t("Until") : t("Check-out")} date={short ? arrival : departure}
+            <DateCell t={t} label={short ? t("Until") : t("Check-out")} date={short ? arrival : departure}
               time={short ? t.time(r.rooms[0].endAt) : t("by {time}", { time: formatMinutesLabel(s.checkoutMinutes) })} />
           </div>
-          <div className="flex flex-wrap gap-2 text-[12px]">
-            <Chip icon={Moon}>{short ? t("Short stay") : t.plural(nights, "{n} night", "{n} nights")}</Chip>
-            <Chip icon={Users}>{t.plural(r.adults, "{n} adult", "{n} adults")}{r.children ? ` · ${t.plural(r.children, "{n} child", "{n} children")}` : ""}</Chip>
-            <Chip icon={BedDouble}>{roomTypes}</Chip>
-            {breakfast && <Chip icon={Coffee}>{t("Breakfast included")}</Chip>}
-          </div>
+          <p className="mt-3 text-[12.5px] text-[#1d2a21]/75">
+            {[short ? t("Short stay") : t.plural(nights, "{n} night", "{n} nights"), t.plural(r.adults, "{n} adult", "{n} adults"),
+              r.children ? t.plural(r.children, "{n} child", "{n} children") : null, breakfast ? t("Breakfast included") : null].filter(Boolean).join(" · ")}
+          </p>
 
-          {/* Wi-Fi */}
-          {has("WIFI") && (
-            <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#d4bc6e]/15 ring-1 ring-[#d4bc6e]/40"><Wifi className="size-5" style={{ color: GOLD }} /></span>
-              {s.wifiNetwork ? (
-                <div className="grid flex-1 grid-cols-2 gap-4">
-                  <div><p className="text-xs font-semibold text-white/50">{t("Wi-Fi network")}</p><p className="mt-0.5 text-[15px] font-semibold">{s.wifiNetwork}</p></div>
-                  <div><p className="text-xs font-semibold text-white/50">{t("Password")}</p><p className="mt-0.5 font-mono text-[15px] font-semibold">{s.wifiPassword || t("No password")}</p></div>
-                </div>
-              ) : (
-                <div className="flex-1"><p className="text-xs font-semibold text-white/50">{t("Free Wi-Fi")}</p><p className="mt-0.5 text-[15px] font-semibold">{t("Ask reception for the network and password")}</p></div>
+          {/* Order from the room: the guest's own QR, and the code for the card in the room */}
+          <div className="mt-6 flex gap-6 bg-[#1d2a21] p-6 text-white">
+            <span className="block size-[124px] shrink-0 bg-white p-2.5 [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[24px] font-semibold leading-tight">{t("Menu & room service")}</p>
+              <p className="mt-1.5 text-[12.5px] leading-snug text-white/80">{t("See our dishes and drinks and order straight to Room {room} — it goes on your room bill. Your booking details are there too.", { room: roomNumbers.join(", ") })}</p>
+              {code && (
+                <p className="mt-3 flex items-center gap-3 border-t border-white/20 pt-3 text-[12.5px] leading-snug text-white/80">
+                  <span className="font-mono text-[24px] font-semibold tracking-[0.16em] text-[#e3d08a]">{code}</span>
+                  {t("Your stay code — type it when you scan the QR card in your room.")}
+                </p>
               )}
             </div>
+          </div>
+
+          {has("WIFI") && (
+            <p className="mt-6 flex items-baseline justify-between gap-4 border-b border-[#1d2a21]/15 pb-3 text-[13px]">
+              <span className={label}>{t("Wi-Fi")}</span>
+              {s.wifiNetwork
+                ? <span><strong className="font-semibold">{s.wifiNetwork}</strong> · <span className="font-mono">{s.wifiPassword || t("No password")}</span></span>
+                : <span>{t("Ask reception for the network and password")}</span>}
+            </p>
           )}
 
-          {/* Services */}
-          <div>
-            <SectionTitle>{t("At your service")}</SectionTitle>
-            <div className="mt-3 grid grid-cols-3 gap-2.5">
-              {serviceTiles.map((tile) => (
-                <div key={tile.label} className="rounded-2xl border border-white/10 bg-linear-to-b from-white/[0.08] to-white/[0.02] p-3.5">
-                  <tile.icon className="size-5" style={{ color: GOLD }} />
-                  <p className="mt-2 text-[13px] font-semibold">{tile.label}</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-white/60">{tile.value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <dl className="mt-5 grid grid-cols-2 gap-x-8">
+            {serviceTiles.map((tile) => (
+              <div key={tile.label} className="flex items-baseline justify-between gap-3 border-b border-[#1d2a21]/15 py-2.5 text-[13px]">
+                <dt className="font-semibold">{tile.label}</dt><dd className="text-right text-[12px] text-[#1d2a21]/70">{tile.value}</dd>
+              </div>
+            ))}
+          </dl>
 
-          {/* Menu QR */}
-          <div className="relative flex items-center gap-5 overflow-hidden rounded-2xl p-4 text-[#0a1b0e]"
-            style={{ background: "linear-gradient(120deg,#f6f5e2 0%,#efe3bc 100%)" }}>
-            <div aria-hidden className="absolute -right-10 -top-12 size-40 rounded-full bg-[#d4bc6e]/35" />
-            <span className="relative block size-[112px] shrink-0 rounded-xl bg-white p-2.5 shadow-sm [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
-            <div className="relative">
-              <p className="text-xs font-bold text-[#7a661e]">{t("Scan with your phone")}</p>
-              <p className="font-display text-[26px] font-semibold leading-tight">{t("Menu & room service")}</p>
-              <p className="mt-1 text-[12.5px] leading-snug text-[#0a1b0e]/75">{t("See our dishes and drinks and order straight to Room {room} — it goes on your room bill. Your booking details are there too.", { room: roomNumbers.join(", ") })}</p>
-            </div>
-          </div>
-
-          {/* Contacts */}
-          <div className="grid grid-cols-3 gap-2.5 border-t border-white/10 pt-5 text-[12px]">
-            <Contact icon={Phone} label={t("Reception")} value={phone || t("Dial 0 from your room")} />
-            <Contact icon={MessageCircle} label="WhatsApp" value={whatsapp || phone || "—"} />
-            <Contact icon={MapPin} label={t("Find us")} value={[s.addressLine, s.city].filter(Boolean).join(", ") || s.country || "Dar es Salaam"} />
-          </div>
-          <p className="text-center font-display text-[15px] italic" style={{ color: GOLD }}>{s.tagline ? t(s.tagline) : t("Enjoy your stay — karibu sana!")}</p>
+          <p className="mt-6 text-[12.5px] text-[#1d2a21]/80">
+            {phone ? `${t("Reception")}: ${phone}` : t("Need anything? Ask at reception.")}{whatsapp && whatsapp !== phone ? ` · WhatsApp: ${whatsapp}` : ""}
+          </p>
         </div>
       </article>
     </div>
   );
 }
 
-function DateTile({ t, icon: Icon, label, date, time }: { t: T; icon: typeof LogIn; label: string; date: string; time: string }) {
+function DateCell({ t, label, date, time }: { t: T; label: string; date: string; time: string }) {
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] p-4">
-      <span className="flex items-center gap-1.5 text-xs font-semibold text-white/55"><Icon className="size-3.5" />{label}</span>
-      <div className="flex items-center gap-3">
-        <span className="grid size-[52px] shrink-0 place-items-center rounded-xl bg-white text-center leading-none text-[#0a1b0e]">
-          <span>
-            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#907926]">{day(date, { month: "short" }, t.intl)}</span>
-            <span className="block text-[22px] font-bold">{day(date, { day: "numeric" }, t.intl)}</span>
-          </span>
-        </span>
-        <span className="leading-tight">
-          <span className="block text-[15px] font-semibold">{day(date, { weekday: "long" }, t.intl)}</span>
-          <span className="block text-[12px] text-white/60">{day(date, { year: "numeric" }, t.intl)}</span>
-        </span>
-      </div>
-      <span className="text-[13px] font-semibold" style={{ color: GOLD }}>{time}</span>
+    <div className="px-5">
+      <p className="text-[11px] font-semibold text-[#6b5c22]">{label}</p>
+      <p className="mt-1 font-display text-[22px] font-semibold leading-tight lining-nums">{day(date, { day: "numeric", month: "short" }, t.intl)}</p>
+      <p className="text-[12px] text-[#1d2a21]/70">{day(date, { weekday: "long" }, t.intl)}<br />{time}</p>
     </div>
-  );
-}
-
-function Chip({ icon: Icon, children }: { icon: typeof LogIn; children: React.ReactNode }) {
-  return <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-white/85"><Icon className="size-3.5" style={{ color: GOLD }} />{children}</span>;
-}
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex items-center gap-3 text-xs font-semibold" style={{ color: GOLD }}>
-      {children}<span className="h-px flex-1 bg-linear-to-r from-[#d4bc6e]/60 to-transparent" />
-    </p>
-  );
-}
-
-function Contact({ icon: Icon, label, value }: { icon: typeof LogIn; label: string; value: string }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/[0.07] ring-1 ring-white/12"><Icon className="size-3.5" style={{ color: GOLD }} /></span>
-      <span className="min-w-0 leading-tight"><span className="block text-xs text-white/50">{label}</span><span className="mt-0.5 block font-medium">{value}</span></span>
-    </div>
-  );
-}
-
-/** A small gold crest ornament beside the greeting. */
-function Ornament() {
-  return (
-    <svg width="74" height="40" viewBox="0 0 74 40" aria-hidden className="shrink-0">
-      <path d="M2 20h24M48 20h24" stroke="#d4bc6e" strokeOpacity=".6" strokeWidth="1" />
-      <path d="M37 6l9 14-9 14-9-14z" fill="none" stroke="#d4bc6e" strokeWidth="1.2" />
-      <path d="M37 13l4.5 7-4.5 7-4.5-7z" fill="#d4bc6e" />
-    </svg>
   );
 }

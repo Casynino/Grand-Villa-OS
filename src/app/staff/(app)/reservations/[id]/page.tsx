@@ -1,3 +1,4 @@
+import { stayCode } from "@/server/stay-code";
 import type { Metadata } from "next";
 import { discountLimit, roomDiscountLimit } from "@/lib/discounts";
 import Link from "next/link";
@@ -312,6 +313,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
           )}
           <ReservationActions
             reservationId={r.id}
+            stayCode={r.status === "CHECKED_IN" ? stayCode(r.id) : null}
             status={r.status}
             canConfirm={perms.edit && (r.status === "RESERVED" || (r.status === "INQUIRY" && (!payLater || can(user, "reservations.confirm_unpaid"))))}
             canCheckIn={perms.checkIn && waiting.length + notHeld.length > 0}

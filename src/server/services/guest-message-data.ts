@@ -1,4 +1,5 @@
 import "server-only";
+import { stayCode } from "../stay-code";
 import { db } from "../db";
 import { getSettings } from "../settings";
 import { formatMinutes, fromDbDate } from "@/lib/time/business-date";
@@ -158,7 +159,7 @@ export async function reservationMessage(reservationId: string, type: Reservatio
       subject = t("Your booking {ref} — {hotel}", { ref, hotel: hotel.name });
       break;
     case "WELCOME":
-      text = welcomeMessage({ hotel, name, stay, money, breakfast: f.breakfast, wifi: f.wifi, stayUrl: links.stay }, t);
+      text = welcomeMessage({ hotel, name, stay, money, breakfast: f.breakfast, wifi: f.wifi, stayUrl: links.stay, code: r.status === "CHECKED_IN" ? stayCode(r.id) : null }, t);
       subject = t("Welcome to {hotel}", { hotel: hotel.name });
       break;
     case "CHECKOUT":

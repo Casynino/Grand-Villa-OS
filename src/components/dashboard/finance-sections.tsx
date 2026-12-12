@@ -228,14 +228,14 @@ export function AccountsPart({ t, ov, canOpen, canWithdraw }: { t: T; ov: Accoun
           center={{ value: formatNumber(ringTotal), label: t("TZS held") }}
           footer={(
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-white/50">{t("By kind of account")}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{t("By kind of account")}</p>
               <ul className="space-y-1.5">
                 {below.length > 0 && <li className="flex items-center justify-between gap-3 text-rose-700"><span>{t("Below zero")}</span><span className="tabular-nums"><strong>{formatTZS(below.reduce((n, b) => n + b.balance, 0))}</strong></span></li>}
                 {byKind.map((x) => (
-                  <li key={x.k} className="flex items-center justify-between gap-3"><span>{kindName[x.k]}</span><span className="tabular-nums text-white"><strong>{formatTZS(x.amount)}</strong><span className="ml-2 text-white/50">{Math.round((x.amount / ringTotal) * 100)}%</span></span></li>
+                  <li key={x.k} className="flex items-center justify-between gap-3"><span>{kindName[x.k]}</span><span className="tabular-nums text-foreground"><strong>{formatTZS(x.amount)}</strong><span className="ml-2 text-muted-foreground">{Math.round((x.amount / ringTotal) * 100)}%</span></span></li>
                 ))}
               </ul>
-              <p className="border-t border-white/10 pt-2 text-white/60">{t("The hotel's own records — check them against the bank.")}</p>
+              <p className="border-t border-border pt-2 text-muted-foreground">{t("The hotel's own records — check them against the bank.")}</p>
             </div>
           )} />
       )}

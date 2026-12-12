@@ -95,7 +95,7 @@ export async function activeStayInRoom(roomId: string) {
 export async function scanRoomQr(token: string, now = new Date()) {
   const room = await roomForQr(token);
   if (!room) return null;
-  if (!room.active) return { room, stay: null, info: null };
+  if (!room.active) return { room, stay: null, reservationId: null, info: null };
   await db.roomQrCode.update({ where: { token }, data: { scanCount: { increment: 1 }, lastScannedAt: now } });
   const reservationId = await activeStayInRoom(room.roomId);
   const stay = reservationId ? await stayView({ id: reservationId }) : null;
@@ -114,7 +114,7 @@ export async function scanRoomQr(token: string, now = new Date()) {
   const t = r.roomType;
   const imgs = Array.isArray(t.images) ? (t.images as unknown[]).filter((x): x is string => typeof x === "string") : [];
   return {
-    room, stay,
+    room, stay, reservationId,
     info: {
       type: t.name, slug: t.slug, price: t.baseRate, adults: t.maxAdults, children: t.maxChildren, bed: t.bedType, size: t.sizeSqm, blurb: t.shortDescription,
       photo: imgs[0] ?? (t.media[0] ? mediaUrl(t.media[0]) : null), amenities: t.amenities.map((a) => a.amenity.name),

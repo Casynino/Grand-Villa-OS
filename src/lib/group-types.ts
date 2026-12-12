@@ -15,14 +15,14 @@ export const GROUP_TYPE = Object.fromEntries(GROUP_TYPES.map((t) => [t.v, t])) a
 
 /** The group's status for reception and finance: its stay, then its final bill. */
 export const GROUP_STATUS: Record<string, { label: string; cls: string }> = {
-  UPCOMING: { label: msg("Upcoming"), cls: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  ACTIVE: { label: msg("Active"), cls: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  PARTIALLY_CHECKED_OUT: { label: msg("Partially checked out"), cls: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  READY_FOR_FINAL_INVOICE: { label: msg("Ready for final invoice"), cls: "bg-violet-500/15 text-violet-700 dark:text-violet-300" },
-  FINAL_INVOICE_GENERATED: { label: msg("Final invoice generated"), cls: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300" },
-  PARTIALLY_PAID: { label: msg("Partially paid"), cls: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  OUTSTANDING: { label: msg("Outstanding"), cls: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
-  CLOSED: { label: msg("Paid · closed"), cls: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
+  UPCOMING: { label: msg("Upcoming"), cls: "bg-sky-500/12 text-sky-700" },
+  ACTIVE: { label: msg("Active"), cls: "bg-emerald-500/12 text-emerald-700" },
+  PARTIALLY_CHECKED_OUT: { label: msg("Partially checked out"), cls: "bg-amber-500/15 text-amber-800" },
+  READY_FOR_FINAL_INVOICE: { label: msg("Ready for final invoice"), cls: "bg-violet-500/15 text-violet-700" },
+  FINAL_INVOICE_GENERATED: { label: msg("Final invoice generated"), cls: "bg-indigo-500/12 text-indigo-700" },
+  PARTIALLY_PAID: { label: msg("Partially paid"), cls: "bg-amber-500/15 text-amber-800" },
+  OUTSTANDING: { label: msg("Outstanding"), cls: "bg-rose-500/12 text-rose-700" },
+  CLOSED: { label: msg("Paid · closed"), cls: "bg-emerald-500/12 text-emerald-700" },
   CANCELLED: { label: msg("Cancelled"), cls: "bg-muted text-muted-foreground" },
 };
 

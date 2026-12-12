@@ -117,7 +117,7 @@ const catalog: Catalog = {
   "For corporate extras such as meeting-room use or services not on a room booking. Room stays are invoiced from the reservation.": "用于企业客户的额外项目，如会议室使用或不在客房预订中的服务。客房住宿从预订中开票。",
   "Add a corporate account first": "请先添加企业客户账户",
   "Stand-alone invoices are issued to corporate accounts.": "独立发票开给企业客户账户。",
-  "e.g. Meeting Room 32 — full day, 12 Oct": "例如：32 号会议室——全天，10月12日",
+  "e.g. Meeting room — full day, 12 Oct": "例如：会议室——全天，10月12日",
   "Unit (TZS)": "单价（TZS）",
   "Remove line": "删除此行",
   "Add line": "添加一行",

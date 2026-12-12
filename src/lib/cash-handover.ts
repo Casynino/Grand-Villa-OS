@@ -17,8 +17,8 @@ export const HANDOVER_STATUS_TEXT = {
 } as const;
 
 export const HANDOVER_STATUS_TONE = {
-  SUBMITTED: "bg-amber-500/15 text-amber-700 dark:text-amber-300", RETURNED: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
-  ACCEPTED: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", REJECTED: "bg-muted text-muted-foreground",
+  SUBMITTED: "bg-amber-500/15 text-amber-700", RETURNED: "bg-rose-500/15 text-rose-700",
+  ACCEPTED: "bg-emerald-500/15 text-emerald-700", REJECTED: "bg-muted text-muted-foreground",
 } as const;
 
 export const HANDOVER_EVENT_TEXT: Record<string, string> = {

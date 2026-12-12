@@ -820,7 +820,7 @@ html[data-staff] { scroll-padding-top: env(safe-area-inset-top, 0px); }
 html[data-staff] body { background: var(--canvas); }
 .staff-ui, html[data-staff] { --staff-gold: #7d6a29; }
 /* A dark green band (pop-up heads, record heads): the same coloured words turn pale so they read on it. */
-.text-white:is([class*="bg-[#1d2a21]"], [class*="bg-[#0"], [class*="from-[#1"], [class*="from-[#0"]) {
+[class*="bg-[#1d2a21]"], .text-white:is([class*="bg-[#0"], [class*="from-[#1"], [class*="from-[#0"]) {
   --staff-gold: #e3cd88;
   --color-emerald-700: var(--color-emerald-300);
   --color-sky-700: var(--color-sky-300);

@@ -12,17 +12,17 @@ export type StockStatus = "SUBMITTED" | "SENT_BACK" | "APPROVED" | "PURCHASING" 
 
 /** Each step, in plain words, with its colour. */
 export const STATUS_META: Record<string, { label: string; tone: string }> = {
-  SUBMITTED: { label: msg("Waiting for review"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  SENT_BACK: { label: msg("Sent back to change"), tone: "bg-orange-500/15 text-orange-700 dark:text-orange-300" },
-  APPROVED: { label: msg("Approved — to buy"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  PURCHASING: { label: msg("Being bought"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  PENDING_APPROVAL: { label: msg("Bought — waiting for approval"), tone: "bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300" },
-  AWAITING_AUTHORIZATION: { label: msg("Waiting for Finance to authorize the price"), tone: "bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300" },
-  ORDERED: { label: msg("Ordered — waiting for delivery"), tone: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300" },
-  PART_DELIVERED: { label: msg("Partly delivered"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  DELIVERED: { label: msg("Delivered — invoice and payment to finish"), tone: "bg-teal-500/12 text-teal-700 dark:text-teal-300" },
-  COMPLETED: { label: msg("Done"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
+  SUBMITTED: { label: msg("Waiting for review"), tone: "bg-sky-500/12 text-sky-700" },
+  SENT_BACK: { label: msg("Sent back to change"), tone: "bg-orange-500/15 text-orange-700" },
+  APPROVED: { label: msg("Approved — to buy"), tone: "bg-amber-500/15 text-amber-800" },
+  PURCHASING: { label: msg("Being bought"), tone: "bg-violet-500/12 text-violet-700" },
+  PENDING_APPROVAL: { label: msg("Bought — waiting for approval"), tone: "bg-fuchsia-500/12 text-fuchsia-700" },
+  AWAITING_AUTHORIZATION: { label: msg("Waiting for Finance to authorize the price"), tone: "bg-fuchsia-500/12 text-fuchsia-700" },
+  ORDERED: { label: msg("Ordered — waiting for delivery"), tone: "bg-indigo-500/12 text-indigo-700" },
+  PART_DELIVERED: { label: msg("Partly delivered"), tone: "bg-violet-500/12 text-violet-700" },
+  DELIVERED: { label: msg("Delivered — invoice and payment to finish"), tone: "bg-teal-500/12 text-teal-700" },
+  COMPLETED: { label: msg("Done"), tone: "bg-emerald-500/12 text-emerald-700" },
+  REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/12 text-rose-700" },
   CANCELLED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" },
 };
 /**
@@ -31,17 +31,17 @@ export const STATUS_META: Record<string, { label: string; tone: string }> = {
  * ordered or bought it; the money steps after that (invoice, payment) are Finance's, not theirs.
  */
 export const SIMPLE_STATUS: Record<string, { label: string; tone: string }> = {
-  SUBMITTED: { label: msg("Submitted"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  SENT_BACK: { label: msg("More information needed"), tone: "bg-orange-500/15 text-orange-700 dark:text-orange-300" },
-  APPROVED: { label: msg("Approved"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  AWAITING_AUTHORIZATION: { label: msg("Approved"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  PURCHASING: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  PENDING_APPROVAL: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  ORDERED: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  PART_DELIVERED: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  DELIVERED: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  COMPLETED: { label: msg("Completed"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
+  SUBMITTED: { label: msg("Submitted"), tone: "bg-sky-500/12 text-sky-700" },
+  SENT_BACK: { label: msg("More information needed"), tone: "bg-orange-500/15 text-orange-700" },
+  APPROVED: { label: msg("Approved"), tone: "bg-amber-500/15 text-amber-800" },
+  AWAITING_AUTHORIZATION: { label: msg("Approved"), tone: "bg-amber-500/15 text-amber-800" },
+  PURCHASING: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700" },
+  PENDING_APPROVAL: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700" },
+  ORDERED: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700" },
+  PART_DELIVERED: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700" },
+  DELIVERED: { label: msg("Purchased"), tone: "bg-violet-500/12 text-violet-700" },
+  COMPLETED: { label: msg("Completed"), tone: "bg-emerald-500/12 text-emerald-700" },
+  REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/12 text-rose-700" },
   CANCELLED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" },
 };
 export const simpleStatusMeta = (s: string) => SIMPLE_STATUS[s] ?? statusMeta(s);
@@ -55,8 +55,8 @@ export const statusMeta = (s: string) => STATUS_META[s] ?? { label: s.toLowerCas
 export function procurementStatus(status: string, ready: boolean) {
   if (status !== "APPROVED") return statusMeta(status);
   return ready
-    ? { label: msg("Price authorized — ready to order"), tone: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300" }
-    : { label: msg("Approved — awaiting supplier quotation"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" };
+    ? { label: msg("Price authorized — ready to order"), tone: "bg-indigo-500/12 text-indigo-700" }
+    : { label: msg("Approved — awaiting supplier quotation"), tone: "bg-amber-500/15 text-amber-800" };
 }
 
 /** Still moving: not done, rejected or cancelled. */

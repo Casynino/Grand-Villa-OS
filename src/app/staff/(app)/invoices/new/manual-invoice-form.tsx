@@ -31,7 +31,7 @@ export function ManualInvoiceForm({ companies, defaultCompanyId }: { companies: 
       <div className="space-y-2">
         {lines.map((l) => (
           <div key={l.key} className="grid items-end gap-2 sm:grid-cols-[1fr_70px_130px_110px_auto]">
-            <div className="space-y-1"><Label className="text-xs">{t("Description")}</Label><Input value={l.description} onChange={(e) => set(l.key, { description: e.target.value })} placeholder={t("e.g. Meeting Room 32 — full day, 12 Oct")} /></div>
+            <div className="space-y-1"><Label className="text-xs">{t("Description")}</Label><Input value={l.description} onChange={(e) => set(l.key, { description: e.target.value })} placeholder={t("e.g. Meeting room — full day, 12 Oct")} /></div>
             <div className="space-y-1"><Label className="text-xs">{t("Qty")}</Label><Input type="number" min={1} value={l.quantity} onChange={(e) => set(l.key, { quantity: Math.max(1, Number(e.target.value) || 1) })} /></div>
             <div className="space-y-1"><Label className="text-xs">{t("Unit (TZS)")}</Label><Input type="number" min={0} step={1000} value={l.unitAmount} onChange={(e) => set(l.key, { unitAmount: Math.max(0, Number(e.target.value) || 0) })} /></div>
             <div className="space-y-1"><Label className="text-xs">{t("Discount")}</Label><Input type="number" min={0} step={1000} value={l.discountAmount} onChange={(e) => set(l.key, { discountAmount: Math.max(0, Number(e.target.value) || 0) })} /></div>

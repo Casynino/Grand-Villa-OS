@@ -154,7 +154,7 @@ function StaffBell({ sound, soundOff }: { sound: AlertSound; soundOff: boolean }
   return (
     <div className="relative shrink-0">
       <button type="button" onClick={toggle} aria-pressed={on} aria-label={status} title={status}
-        className={cn("relative grid size-10 place-items-center rounded-full border transition-colors hover:bg-muted", on ? "border-emerald-500/35 text-foreground" : "border-border text-muted-foreground")}>
+        className={cn("relative grid size-10 place-items-center rounded-full border transition-colors hover:bg-muted in-[.glass-panel]:border-white/25 in-[.glass-panel]:text-white in-[.glass-panel]:hover:bg-white/10", on ? "border-emerald-500/35 text-foreground" : "border-border text-muted-foreground")}>
         {on ? <Bell className="size-4" /> : <BellOff className="size-4" />}
         <StatusDot tone={tone} />
       </button>

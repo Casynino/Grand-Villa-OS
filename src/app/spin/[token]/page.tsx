@@ -5,6 +5,8 @@ import { getT, guestLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/server/auth";
 import { getSettings } from "@/server/settings";
 import { spinView } from "@/server/services/spin";
+import { roomAccess } from "@/server/stay-access";
+import { StayCodeForm } from "@/components/room-qr/stay-code-form";
 import { prettyPhone } from "@/lib/guest-messages";
 import { telHref } from "@/components/hotel-qr/lib";
 import { SpinApp } from "@/components/spin/spin-app";
@@ -32,7 +34,8 @@ export default async function SpinPage({ params }: { params: Promise<{ token: st
   // A scan is the page being opened — not the page asking again after a spin.
   const opened = !(await headers()).has("rsc");
   const [view, s, user] = await Promise.all([spinView(token, new Date(), { count: opened }), getSettings(), getCurrentUser()]);
-  if (view.open) return <SpinApp token={token} view={view} hotel={s.hotelName} languages={s.enabledLanguages} staff={!!user} />;
+  const locked = view.open && (await roomAccess(token)).locked;
+  if (view.open && !locked) return <SpinApp token={token} view={view} hotel={s.hotelName} languages={s.enabledLanguages} staff={!!user} />;
 
   const phone = s.phone ? prettyPhone(s.phone) : null;
   return (
@@ -46,10 +49,12 @@ export default async function SpinPage({ params }: { params: Promise<{ token: st
           <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full" />
         </span>
         <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/55">{s.hotelName}</p>
-        <h1 className="mt-3 font-display text-[30px] font-semibold leading-[1.08] text-balance">{t("Spin to Win is for our checked-in guests")}</h1>
-        <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-white/70">
-          {t("Once you have checked in to this room, scan this code again to spin for complimentary treats from our restaurant.")}
-        </p>
+        <h1 className="mt-3 font-display text-[30px] font-semibold leading-[1.08] text-balance">{locked ? t("Enter your stay code to spin") : t("Spin to Win is for our checked-in guests")}</h1>
+        {locked ? <div className="mx-auto mt-6 w-fit max-w-full"><StayCodeForm token={token} /></div> : (
+          <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-white/70">
+            {t("Once you have checked in to this room, scan this code again to spin for complimentary treats from our restaurant.")}
+          </p>
+        )}
         {phone && (
           <a href={telHref(phone)} className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white/[0.07] px-5 text-[13px] font-semibold ring-1 ring-white/20 transition hover:bg-white/[0.13]">
             <Phone className="size-3.5 text-(--vr-gold)" />{t("Call reception · {phone}", { phone })}

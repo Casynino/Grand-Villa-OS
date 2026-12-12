@@ -37,7 +37,7 @@ export function AttentionList({ items, show = 3 }: { items: AttentionRow[]; show
   const chip = (label: string, count: number, active: boolean, value: string | null) => (
     <button key={label} type="button" onClick={() => setPick(value)} aria-pressed={active}
       className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors sm:shrink",
-        active ? "bg-sky-500 text-white" : "bg-muted text-muted-foreground hover:text-foreground")}>
+        active ? "bg-foreground text-background" : "bg-muted text-muted-foreground hover:text-foreground")}>
       {t(label)} <span className="tabular-nums opacity-60">{count}</span>
     </button>
   );

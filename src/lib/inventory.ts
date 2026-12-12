@@ -126,11 +126,11 @@ export function stockLevel(i: { quantity: number; minStock: number | null; reord
   return "OK";
 }
 export const LEVEL_META: Record<StockLevel, { label: string; dot: string; chip: string; bar: string }> = {
-  OUT: { label: msg("Out of stock"), dot: "bg-rose-500", chip: "bg-rose-500/12 text-rose-700 dark:text-rose-300", bar: "bg-rose-500" },
-  LOW: { label: msg("Low stock"), dot: "bg-amber-500", chip: "bg-amber-500/15 text-amber-800 dark:text-amber-300", bar: "bg-amber-500" },
-  REORDER: { label: msg("Time to reorder"), dot: "bg-sky-500", chip: "bg-sky-500/12 text-sky-700 dark:text-sky-300", bar: "bg-sky-500" },
-  OVER: { label: msg("Overstock"), dot: "bg-violet-500", chip: "bg-violet-500/12 text-violet-700 dark:text-violet-300", bar: "bg-violet-500" },
-  OK: { label: msg("In stock"), dot: "bg-emerald-500", chip: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", bar: "bg-emerald-500" },
+  OUT: { label: msg("Out of stock"), dot: "bg-rose-500", chip: "bg-rose-500/12 text-rose-700", bar: "bg-rose-500" },
+  LOW: { label: msg("Low stock"), dot: "bg-amber-500", chip: "bg-amber-500/15 text-amber-800", bar: "bg-amber-500" },
+  REORDER: { label: msg("Time to reorder"), dot: "bg-sky-500", chip: "bg-sky-500/12 text-sky-700", bar: "bg-sky-500" },
+  OVER: { label: msg("Overstock"), dot: "bg-violet-500", chip: "bg-violet-500/12 text-violet-700", bar: "bg-violet-500" },
+  OK: { label: msg("In stock"), dot: "bg-emerald-500", chip: "bg-emerald-500/12 text-emerald-700", bar: "bg-emerald-500" },
 };
 
 /** Days before an expiry date when a delivery shows as "expiring". */
@@ -142,10 +142,10 @@ export const ASSET_CONDITIONS = [
   { code: "NEW", label: msg("New") }, { code: "GOOD", label: msg("Good") }, { code: "FAIR", label: msg("Fair") }, { code: "POOR", label: msg("Poor") }, { code: "DAMAGED", label: msg("Damaged") },
 ] as const;
 export const ASSET_STATUSES = [
-  { code: "IN_USE", label: msg("In use"), chip: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  { code: "IN_STORE", label: msg("In store"), chip: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  { code: "UNDER_REPAIR", label: msg("Under repair"), chip: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  { code: "OUT_OF_ORDER", label: msg("Out of order"), chip: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
+  { code: "IN_USE", label: msg("In use"), chip: "bg-emerald-500/12 text-emerald-700" },
+  { code: "IN_STORE", label: msg("In store"), chip: "bg-sky-500/12 text-sky-700" },
+  { code: "UNDER_REPAIR", label: msg("Under repair"), chip: "bg-amber-500/15 text-amber-800" },
+  { code: "OUT_OF_ORDER", label: msg("Out of order"), chip: "bg-rose-500/12 text-rose-700" },
   { code: "DISPOSED", label: msg("Disposed"), chip: "bg-muted text-muted-foreground" },
   { code: "LOST", label: msg("Lost / missing"), chip: "bg-muted text-muted-foreground" },
 ] as const;

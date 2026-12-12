@@ -397,22 +397,22 @@ async function world() {
   };
   const I = (id: string, quantity = 1) => ({ menuItemId: id, quantity });
   // Today, at every step of the kitchen board.
-  if (ahmed) await order({ type: "ROOM_SERVICE", reservationId: ahmed.id, settlement: "ROOM", items: [I("mi_main_courses_chicken_biryani"), I("mi_beers_safari", 2)] }, "PREPARING");
-  if (mary) await order({ type: "ROOM_SERVICE", reservationId: mary.id, settlement: "ROOM", items: [I("mi_main_courses_beef_burger"), I("mi_main_courses_french_fries"), I("mi_sides_drinks_soda_cold_soft_drink")] }, "PENDING");
-  if (brian) await order({ type: "ROOM_SERVICE", reservationId: brian.id, settlement: "ROOM", items: [I("mi_main_courses_beef_steak_veg_pepper_sauce"), I("mi_wines_robertson_red")] }, "OUT_FOR_DELIVERY");
-  if (halima) await order({ type: "DINE_IN", reservationId: halima.id, tableLabel: "Table 6", settlement: "ROOM", items: [I("mi_breakfast_english_breakfast", 2), I("mi_sides_drinks_fresh_assorted_juices", 2)] }, "COMPLETED");
-  await order({ type: "DINE_IN", tableLabel: "Table 4", customerName: "Walk-in family (test)", settlement: "PAY_NOW", accountId: cash, items: [I("mi_local_favorites_nyama_choma_beef", 2), I("mi_beers_kilimanjaro", 3), I("mi_sides_drinks_mineral_water", 2)] }, "READY");
-  await order({ type: "DINE_IN", tableLabel: "Table 2", customerName: "Lunch guests (test)", settlement: "PAY_NOW", accountId: mpesa, reference: "TEST-QK81", items: [I("mi_main_courses_fish_chips"), I("mi_beers_heineken")] }, "ACCEPTED");
-  await order({ type: "TAKEAWAY", customerName: "Musa takeaway (test)", settlement: "PAY_NOW", accountId: lipa, reference: "TEST-LP22", items: [I("mi_main_courses_chicken_pilau_beef_pilau", 3)] }, "PENDING");
-  await order({ type: "DINE_IN", tableLabel: "Bar counter", customerName: "Bar guest (test)", settlement: "PAY_NOW", accountId: cash, items: [I("mi_whiskies_jameson_250ml"), I("mi_sides_drinks_soda_cold_soft_drink", 2)] }, "PENDING");
+  if (ahmed) await order({ type: "ROOM_SERVICE", reservationId: ahmed.id, settlement: "ROOM", items: [I("mi_indian_chicken_pilau"), I("mi_local_beers_safari_big", 2)] }, "PREPARING");
+  if (mary) await order({ type: "ROOM_SERVICE", reservationId: mary.id, settlement: "ROOM", items: [I("mi_burgers_chicken_burger"), I("mi_swahili_kitchen_chips_mayai"), I("mi_soft_energy_drinks_sparkling_water")] }, "PENDING");
+  if (brian) await order({ type: "ROOM_SERVICE", reservationId: brian.id, settlement: "ROOM", items: [I("mi_bbq_grilled_local_chicken"), I("mi_soft_energy_drinks_ceres_juice")] }, "OUT_FOR_DELIVERY");
+  if (halima) await order({ type: "DINE_IN", reservationId: halima.id, tableLabel: "Table 6", settlement: "ROOM", items: [I("mi_breakfast_continental_breakfast", 2), I("mi_soft_energy_drinks_azam_juice", 2)] }, "COMPLETED");
+  await order({ type: "DINE_IN", tableLabel: "Table 4", customerName: "Walk-in family (test)", settlement: "PAY_NOW", accountId: cash, items: [I("mi_bbq_grilled_broiler_chicken", 2), I("mi_local_beers_kilimanjaro_big", 3), I("mi_local_beers_safari_big", 2)] }, "READY");
+  await order({ type: "DINE_IN", tableLabel: "Table 2", customerName: "Lunch guests (test)", settlement: "PAY_NOW", accountId: mpesa, reference: "TEST-QK81", items: [I("mi_from_the_fish_market_crunchy_fish_chips"), I("mi_local_beers_safari_big")] }, "ACCEPTED");
+  await order({ type: "TAKEAWAY", customerName: "Musa takeaway (test)", settlement: "PAY_NOW", accountId: lipa, reference: "TEST-LP22", items: [I("mi_indian_chicken_pilau", 3)] }, "PENDING");
+  await order({ type: "DINE_IN", tableLabel: "Bar counter", customerName: "Bar guest (test)", settlement: "PAY_NOW", accountId: cash, items: [I("mi_local_beers_safari_big"), I("mi_soft_energy_drinks_sparkling_water", 2)] }, "PENDING");
   // The last week, all served and paid (fills the restaurant & bar reports).
   const past: [number, number, string, string, { menuItemId: string; quantity: number }[]][] = [
-    [6, 20, "Table 1", mpesa, [I("mi_local_favorites_samaki_choma_grilled_fish", 2), I("mi_beers_serengeti_lite", 4)]],
-    [5, 13, "Table 3", cash, [I("mi_local_favorites_wali_chicken_curry", 3), I("mi_sides_drinks_fresh_assorted_juices", 3)]],
-    [4, 21, "Bar counter", cash, [I("mi_beers_castle_lager", 6), I("mi_starters_soups_bbq_or_spicy_chicken_wings", 2)]],
-    [3, 19, "Table 5", lipa, [I("mi_main_courses_spaghetti_bolognese", 2), I("mi_wines_drostdyhof_red_750ml")]],
-    [2, 12, "Table 2", mpesa, [I("mi_main_courses_chicken_rice_bowl", 2), I("mi_sides_drinks_fresh_fruit_smoothies", 2)]],
-    [1, 22, "Bar counter", cash, [I("mi_spirits_konyagi_250ml", 2), I("mi_beers_safari", 4)]],
+    [6, 20, "Table 1", mpesa, [I("mi_chicken_chicken_masala", 2), I("mi_local_beers_safari_big", 4)]],
+    [5, 13, "Table 3", cash, [I("mi_chicken_chicken_masala", 3), I("mi_soft_energy_drinks_azam_juice", 3)]],
+    [4, 21, "Bar counter", cash, [I("mi_local_beers_safari_big", 6), I("mi_chicken_chicken_masala", 2)]],
+    [3, 19, "Table 5", lipa, [I("mi_chicken_chicken_masala", 2), I("mi_local_beers_safari_big")]],
+    [2, 12, "Table 2", mpesa, [I("mi_chicken_chicken_masala", 2), I("mi_soft_energy_drinks_azam_juice", 2)]],
+    [1, 22, "Bar counter", cash, [I("mi_local_beers_safari_big", 2), I("mi_local_beers_safari_big", 4)]],
   ];
   for (const [daysAgo, hour, table, accountId, items] of past) {
     await order({ type: "DINE_IN", tableLabel: table, customerName: `${table} (test)`, settlement: "PAY_NOW", accountId, items }, "COMPLETED", zonedInstant(addDays(today, -daysAgo), hour * 60, TZ));
@@ -445,7 +445,7 @@ async function world() {
 
 /** Everything at once: the desk today, check-outs, a week of money and the rest. */
 /**
- * Meeting Room 102 practice bookings: one in use now (paid in part, lunch on the bill),
+ * Meeting room practice bookings: one in use now (paid in part, lunch on the bill),
  * one later today, one tomorrow for a company, one next week. Added once.
  */
 async function meetings() {
@@ -479,7 +479,7 @@ async function meetings() {
   if (hour + 4 <= 19) await book({ n: 71, name: "Joseph Temba", company: "Tanzanite Traders", date: today, from: hour + 4, to: hour + 6, people: 6 }).catch(() => null);
   await book({ n: 72, name: "Rehema Ally", company: "ABC Company", date: addDays(today, 1), from: 9, to: 13, people: 10, needs: "U-shape seating" });
   await book({ n: 73, name: "David Mushi", company: "Kilimanjaro Consulting", date: addDays(today, 6), from: 14, to: 17, people: 10 });
-  console.log(`\nMeeting Room 102 practice bookings:\n  ${made.join("\n  ")}`);
+  console.log(`\nMeeting room practice bookings:\n  ${made.join("\n  ")}`);
 }
 
 /**

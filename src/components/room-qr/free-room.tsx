@@ -6,6 +6,7 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import { tzs } from "@/components/hotel-qr/lib";
 import { goldButton, goldDot, PhotoViewer, RoomCard, sectionTitle } from "./parts";
 import { useT } from "@/i18n/client";
+import { StayCodeForm } from "./stay-code-form";
 
 /** A room nobody is checked in to, as its card shows it — prepared on the server in the guest's language (the website's own price and photos). */
 export type FreeRoom = {
@@ -21,6 +22,8 @@ export type FreeRoom = {
   book: { label: string; href: string } | null;
   /** The menu below: who can order and how. */
   menuNote: string;
+  /** A guest is staying here and this phone has not given the stay code: the card's token, to ask for it. */
+  lock?: string | null;
 };
 
 /**
@@ -40,16 +43,16 @@ export function FreeRoomTop({ room }: { room: FreeRoom }) {
         <h1 className="mt-2.5 font-display text-[23px] leading-[1.08] lining-nums sm:text-[30px]">
           {room.title}<br /><span className="text-(--vr-gold)">{room.type}</span>
         </h1>
-        {room.from !== null && (
+        {!room.lock && room.from !== null && (
           <p className="mt-1.5 text-[12.5px] text-white/80 sm:text-[13.5px]">
             {room.base !== null && room.base > room.from
               ? t.rich("from <s>{base}</s><b>{price}</b> / night", { s: (c) => <s className="mr-1 text-white/45 tabular-nums">{c}</s>, b: (c) => <strong className="font-semibold tabular-nums text-(--vr-gold)">{c}</strong> }, { base: tzs(room.base), price: tzs(room.from) })
               : t.rich("from <b>{price}</b> / night", { b: (c) => <strong className="font-semibold tabular-nums text-(--vr-gold)">{c}</strong> }, { price: tzs(room.from) })}
           </p>
         )}
-        {(room.promo || room.facts) && <p className="mt-0.5 text-[11px] leading-snug text-white/55 sm:text-[12px]">{[room.from !== null && room.promo, room.facts].filter(Boolean).join(" · ")}</p>}
+        {!room.lock && (room.promo || room.facts) && <p className="mt-0.5 text-[11px] leading-snug text-white/55 sm:text-[12px]">{[room.from !== null && room.promo, room.facts].filter(Boolean).join(" · ")}</p>}
         <div className="mt-3">
-          {room.book && <a href={room.book.href} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{room.book.label}</span></a>}
+          {room.lock ? <StayCodeForm token={room.lock} /> : room.book && <a href={room.book.href} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{room.book.label}</span></a>}
           <button type="button" onClick={toMenu} className="mt-1 flex min-h-10 items-center gap-1 text-[12px] font-medium text-white/75 transition hover:text-white">
             {t("See the menu")}<ChevronRight className="size-3.5 text-(--vr-gold)" />
           </button>

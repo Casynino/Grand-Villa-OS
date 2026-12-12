@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { roomAccess } from "@/server/stay-access";
 import { getSettings } from "@/server/settings";
 import { guestStayBill } from "@/server/services/stay-bill";
 import { GuestBillPage } from "@/components/ordering/guest-bill-page";
@@ -18,6 +19,7 @@ export const dynamic = "force-dynamic";
 export default async function GuestStayBillPage({ params }: PageProps<"/r/[token]/bill">) {
   await guestLocale();
   const { token } = await params;
+  if ((await roomAccess(token)).locked) redirect(`/r/${token}`); // the stay code first
   const [bill, settings, online] = await Promise.all([guestStayBill({ roomQrToken: token }), getSettings(), stayBillPayOnline({ roomQrToken: token })]);
   if (!bill) notFound();
   return <GuestBillPage bill={bill} settings={settings} pay={online.offered || online.live ? { due: online.due, live: online.live, action: payRoomBillOnlineAction.bind(null, token) } : null} back={`/r/${token}?view=guest`} />;

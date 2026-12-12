@@ -18,11 +18,11 @@ export function paymentStatus(r: { netAmount: number; paidAmount: number; balanc
 
 export const PAYMENT_STATUS_META: Record<PaymentStatus, { label: string; className: string }> = {
   NOTHING_DUE: { label: msg("Nothing due"), className: "bg-muted text-muted-foreground" },
-  UNPAID: { label: msg("Unpaid"), className: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
-  PART_PAID: { label: msg("Part paid"), className: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  PAID: { label: msg("Paid"), className: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  CREDIT: { label: msg("Credit (overpaid)"), className: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  GROUP_PAYS: { label: msg("Group pays"), className: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
+  UNPAID: { label: msg("Unpaid"), className: "bg-rose-500/12 text-rose-700" },
+  PART_PAID: { label: msg("Part paid"), className: "bg-amber-500/15 text-amber-800" },
+  PAID: { label: msg("Paid"), className: "bg-emerald-500/12 text-emerald-700" },
+  CREDIT: { label: msg("Credit (overpaid)"), className: "bg-sky-500/12 text-sky-700" },
+  GROUP_PAYS: { label: msg("Group pays"), className: "bg-violet-500/12 text-violet-700" },
 };
 
 /**
@@ -44,12 +44,12 @@ export function billState(b: { total: number; paid: number; company: number; owe
  * company's invoice is "On company invoice", never "Paid" (an invoice is not money received); a zero bill is "Nothing due", never "Paid".
  */
 export const BILL_LOOK: Record<BillState, { label: string; className: string; text: string; owes: boolean }> = {
-  PAID: { label: msg("Paid"), className: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30 dark:text-emerald-300", text: "text-emerald-600 dark:text-emerald-300", owes: false },
-  UNPAID: { label: msg("Not paid"), className: "bg-rose-500/15 text-rose-700 ring-rose-500/35 dark:text-rose-300", text: "text-rose-600 dark:text-rose-300", owes: true },
-  PART_PAID: { label: msg("Part paid"), className: "bg-amber-500/15 text-amber-800 ring-amber-500/35 dark:text-amber-300", text: "text-amber-700 dark:text-amber-300", owes: true },
-  GROUP_PAYS: { label: msg("Group pays"), className: "bg-violet-500/15 text-violet-700 ring-violet-500/30 dark:text-violet-300", text: "text-violet-600 dark:text-violet-300", owes: false },
-  COMPANY_INVOICE: { label: msg("On company invoice"), className: "bg-violet-500/15 text-violet-700 ring-violet-500/30 dark:text-violet-300", text: "text-violet-600 dark:text-violet-300", owes: false },
-  CREDIT: { label: msg("Overpaid"), className: "bg-sky-500/15 text-sky-700 ring-sky-500/30 dark:text-sky-300", text: "text-sky-600 dark:text-sky-300", owes: false },
+  PAID: { label: msg("Paid"), className: "bg-emerald-500/15 text-emerald-700 ring-emerald-500/30", text: "text-emerald-700", owes: false },
+  UNPAID: { label: msg("Not paid"), className: "bg-rose-500/15 text-rose-700 ring-rose-500/35", text: "text-rose-700", owes: true },
+  PART_PAID: { label: msg("Part paid"), className: "bg-amber-500/15 text-amber-800 ring-amber-500/35", text: "text-amber-700", owes: true },
+  GROUP_PAYS: { label: msg("Group pays"), className: "bg-violet-500/15 text-violet-700 ring-violet-500/30", text: "text-violet-700", owes: false },
+  COMPANY_INVOICE: { label: msg("On company invoice"), className: "bg-violet-500/15 text-violet-700 ring-violet-500/30", text: "text-violet-700", owes: false },
+  CREDIT: { label: msg("Overpaid"), className: "bg-sky-500/15 text-sky-700 ring-sky-500/30", text: "text-sky-700", owes: false },
   NOTHING_DUE: { label: msg("Nothing due"), className: "bg-muted text-muted-foreground ring-border", text: "text-muted-foreground", owes: false },
 };
 

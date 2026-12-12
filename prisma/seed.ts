@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 /**
  * Idempotent configuration seed. Loads ONLY reference/configuration data
  * (settings, roles, inventory, lookup lists) and the first owner account.
@@ -20,18 +21,18 @@ const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.
 const ARGON_OPTS = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;
 
 // The hotel's 22 guest rooms: 4 Standard and 18 Premium (client brief, 2026-12-12). The real door numbers are not known
-// yet, so every room starts with a label that cannot be mistaken for one ("Standard 1", "Premium 1"…). The administrator
+// yet, so every room starts with a label that cannot be mistaken for one ("S1"…"S4", "P1"…"P18"). The administrator
 // types the real numbers in Staff → Rooms → Room numbers; a room keeps its id, its history and its QR code when renamed.
-const numbered = (name: string, n: number) => Array.from({ length: n }, (_, i) => `${name} ${i + 1}`);
+const numbered = (letter: string, n: number) => Array.from({ length: n }, (_, i) => `${letter}${i + 1}`);
 const ROOM_TYPES = [
   {
     code: "STANDARD", name: "Standard Room", slug: "standard-room", baseRate: 60_000, maxAdults: 2, maxChildren: 0, sortOrder: 1,
-    rooms: numbered("Standard", 4),
+    rooms: numbered("S", 4),
     shortDescription: "Quiet, simple and comfortable — everything you need for a good night in Makumbusho.",
   },
   {
     code: "PREMIUM", name: "Premium Room", slug: "premium-room", baseRate: 70_000, maxAdults: 2, maxChildren: 0, sortOrder: 2,
-    rooms: numbered("Premium", 18),
+    rooms: numbered("P", 18),
     shortDescription: "Our most popular room, with a little more comfort for longer stays.",
   },
 ];
@@ -196,6 +197,11 @@ async function main() {
   await seedMedia();
   await seedMenuPhotos();
   await seedUsers();
+
+  // One permanent QR code per guest room, from the first day (the same kind of code Staff → Rooms → Room QR codes makes).
+  for (const r of await db.room.findMany({ where: { qrCode: null, roomType: { category: "GUEST_ROOM" } }, select: { id: true } })) {
+    await db.roomQrCode.create({ data: { roomId: r.id, token: randomBytes(9).toString("base64url") } });
+  }
 
   const roomCount = await db.room.count({ where: { isActive: true, roomType: { category: "GUEST_ROOM" } } });
   console.log(`Seed complete: ${roomCount} guest rooms configured.`);
