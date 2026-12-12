@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { HotelSettings } from "@/generated/prisma/client";
 import { cn } from "@/lib/utils";
 import { HeaderShell } from "./header-shell";
-import { buttonClass } from "./kit/button";
 import { containers } from "./kit/tokens";
 import { MobileNav } from "./mobile-nav";
 import { NavLink } from "./nav-link";
@@ -55,7 +54,7 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
           <LanguageSwitch variant="toggle" tone="light" className="hidden sm:inline-flex xl:hidden" languages={settings.enabledLanguages} />
           <StaffLink iconOnly labels={{ signedIn: msg("Staff dashboard"), signedOut: msg("Staff login") }}
             className="hidden h-10 w-9 justify-center sm:inline-flex rounded-sm text-pub-muted transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none [&_svg]:size-[19px]" />
-          <Link href="/book" className={buttonClass({ size: "sm", className: "max-[359px]:px-3" })}>
+          <Link href="/book" className="inline-flex min-h-11 items-center rounded-sm px-2 text-[15px] font-semibold text-pub-eyebrow underline-offset-[6px] transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
             {t("Book now")}
           </Link>
           <MobileNav hidden={hidden} hotelName={settings.hotelName} phone={settings.phone} whatsapp={settings.whatsapp} className="lg:hidden" />
