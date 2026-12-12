@@ -1,0 +1,349 @@
+/* Staff sign-in: the hotel at night behind the form (drawn by login-scene.tsx). Decorative only. Gold, warm black, a little deep teal. */
+
+.vg-scene {
+  --vg-gold: 226, 186, 110;
+  --floor: 15cqh; /* the polished floor under the horizon */
+  --sky: min(40cqh, 84cqw); /* the height of the skyline: on a narrow phone it follows the width, so the buildings never crowd the words */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+  z-index: -1; /* behind the page's own content (the page makes its own stacking layer) */
+  background:
+    radial-gradient(760px 460px at 0% 0%, rgba(22, 70, 74, 0.3), transparent 62%),
+    radial-gradient(900px 540px at 80% -6%, rgba(var(--vg-gold), 0.15), transparent 62%),
+    radial-gradient(760px 480px at 6% 98%, rgba(150, 96, 40, 0.2), transparent 62%),
+    linear-gradient(180deg, #0a0805 0%, #110c07 52%, #1a1209 100%);
+}
+/* "Phone screen" in this page = a narrow screen, OR a short screen turned sideways (a phone in landscape). On those the page shows the welcome
+   and ONE button and the form opens as a pop-up; on a tablet or computer the card stays on the page. */
+@media (min-width: 768px) and (min-height: 521px), (min-width: 768px) and (orientation: portrait) {
+  /* a wide screen shows the whole drawing (1600 x 440), so the skyline's height follows the width */
+  .vg-scene { --sky: min(54cqh, 27.5cqw); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  /* a phone turned sideways has little height: a lower skyline, a thinner floor */
+  .vg-scene { --floor: 12cqh; --sky: min(36cqh, 22cqw); }
+}
+
+/* slow lights drifting in the dark */
+.vg-glow {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.vg-glow-a {
+  top: -22cqh;
+  right: -24cqw;
+  width: 90cqw;
+  height: 90cqw;
+  max-width: 1000px;
+  max-height: 1000px;
+  background: radial-gradient(closest-side, rgba(var(--vg-gold), 0.2), transparent);
+  animation: vg-drift-a 24s ease-in-out infinite alternate;
+}
+.vg-glow-b {
+  bottom: -18cqh;
+  left: -30cqw;
+  width: 100cqw;
+  height: 100cqw;
+  max-width: 1100px;
+  max-height: 1100px;
+  background: radial-gradient(closest-side, rgba(176, 108, 40, 0.18), transparent);
+  animation: vg-drift-b 30s ease-in-out infinite alternate;
+}
+@keyframes vg-drift-a {
+  to { transform: translate3d(-9cqw, 7cqh, 0) scale(1.15); }
+}
+@keyframes vg-drift-b {
+  to { transform: translate3d(11cqw, -6cqh, 0) scale(0.94); }
+}
+
+/* stars: three groups that twinkle at their own pace */
+.vg-stars { position: absolute; inset: 0 0 45% 0; }
+.vg-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff3d6;
+  box-shadow: 0 0 6px 1px rgba(255, 236, 190, 0.55);
+}
+.vg-stars-0 { animation: vg-star 5s ease-in-out infinite; }
+.vg-stars-1 { animation: vg-star 7.5s ease-in-out -2s infinite; }
+.vg-stars-2 { animation: vg-star 10s ease-in-out -5s infinite; }
+@keyframes vg-star {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+
+/* the glow behind the hotel */
+.vg-halo {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--floor) + var(--sky) * 0.3);
+  width: min(86cqw, 760px);
+  aspect-ratio: 1;
+  transform: translate(-50%, 50%);
+  background: radial-gradient(closest-side, rgba(var(--vg-gold), 0.22), rgba(var(--vg-gold), 0.05) 60%, transparent);
+}
+
+/* two searchlights, sweeping slowly across the sky from the horizon */
+.vg-beam {
+  --bw: clamp(150px, 20cqw, 300px);
+  position: absolute;
+  bottom: var(--floor);
+  width: var(--bw);
+  height: 82cqh;
+  margin-left: calc(var(--bw) / -2);
+  transform-origin: 50% 100%;
+  clip-path: polygon(46% 100%, 54% 100%, 100% 0, 0 0);
+  background: linear-gradient(0deg, rgba(var(--vg-gold), 0.5), rgba(var(--vg-gold), 0.12) 48%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 38%, #000 62%, transparent);
+  opacity: 0.42;
+  will-change: transform;
+}
+.vg-beam-l { left: 24%; animation: vg-sweep-l 15s ease-in-out infinite alternate; }
+.vg-beam-r { left: 76%; animation: vg-sweep-r 19s ease-in-out -7s infinite alternate; }
+@keyframes vg-sweep-l {
+  from { transform: rotate(-36deg); }
+  to { transform: rotate(-4deg); }
+}
+@keyframes vg-sweep-r {
+  from { transform: rotate(34deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* the city */
+.vg-sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--floor);
+  height: var(--sky);
+}
+.vg-sky svg,
+.vg-sky-r svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+/* windows: six groups that switch off and on at their own pace */
+.vg-w { animation: vg-tw 6s linear infinite; }
+.vg-w0 { animation-duration: 5.3s; animation-delay: -1s; }
+.vg-w1 { animation-duration: 7.1s; animation-delay: -4s; }
+.vg-w2 { animation-duration: 8.9s; animation-delay: -2s; }
+.vg-w3 { animation-duration: 6.2s; animation-delay: -5s; }
+.vg-w4 { animation-duration: 10.7s; animation-delay: -7s; }
+.vg-w5 { animation-duration: 12.3s; animation-delay: -3s; }
+@keyframes vg-tw {
+  0%, 38% { opacity: 1; }
+  44%, 66% { opacity: 0.07; }
+  72%, 100% { opacity: 1; }
+}
+.vg-beacon { animation: vg-blink 2.6s ease-in-out infinite; }
+@keyframes vg-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.12; }
+}
+
+/* the horizon: a thin line of gold light with a haze above it */
+.vg-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--floor);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--vg-gold), 0.85) 28%, #f6d68a 50%, rgba(var(--vg-gold), 0.85) 72%, transparent);
+  box-shadow: 0 0 18px 2px rgba(var(--vg-gold), 0.35);
+}
+.vg-horizon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 90px;
+  background: linear-gradient(0deg, rgba(var(--vg-gold), 0.13), transparent);
+}
+
+/* the floor: the hotel mirrored, fading away, with thin lights sliding over it */
+.vg-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--floor);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(var(--vg-gold), 0.07), rgba(8, 6, 3, 0.7));
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.2));
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.2));
+}
+.vg-sky-r {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--sky);
+  opacity: 0.38;
+  transform: scaleY(-1);
+}
+.vg-ripple {
+  position: absolute;
+  left: 0;
+  top: var(--t);
+  width: var(--w);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--vg-gold), 0.6), transparent);
+  animation: vg-ripple var(--d) linear infinite;
+  animation-delay: var(--s);
+  will-change: transform;
+}
+@keyframes vg-ripple {
+  from { transform: translateX(-40cqw); }
+  to { transform: translateX(110cqw); }
+}
+
+/* gold dust rising from the city */
+.vg-dust {
+  position: absolute;
+  left: var(--l);
+  bottom: var(--floor);
+  width: var(--z);
+  height: var(--z);
+  border-radius: 50%;
+  background: #f6d68a;
+  box-shadow: 0 0 8px 1px rgba(var(--vg-gold), 0.8);
+  opacity: 0;
+  animation: vg-dust var(--d) linear infinite;
+  animation-delay: var(--s);
+  will-change: transform, opacity;
+}
+@keyframes vg-dust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  14% { opacity: 0.85; }
+  100% { transform: translate3d(var(--dx), -54cqh, 0); opacity: 0; }
+}
+
+/* the edges fall into the dark, so the words and the form read clearly */
+.vg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(5, 4, 2, 0.62)),
+    linear-gradient(180deg, rgba(8, 6, 3, 0.5), transparent 26%);
+}
+
+/* things that come in when the page opens */
+.vg-up {
+  animation: vg-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--rd, 0s);
+}
+@keyframes vg-up {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.vg-panel {
+  animation: vg-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+/* the sign-in pop-up (phone screens), defined after .vg-panel so it wins */
+.vg-panel-open {
+  animation: vg-pop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* the sign-in form: one button + pop-up on phone screens, the card on the page everywhere else (login-gate.tsx) */
+.vg-intro { display: none; }
+.vg-intro-btn { margin-top: 1.75rem; }
+.vg-title { font-size: clamp(32px, 12vw, 46px); }
+.vg-card-wrap { display: contents; }
+.vg-close { display: none; place-items: center; }
+.vg-install-wide { display: block; }
+@media (max-width: 767.98px), (max-height: 520px) and (orientation: landscape) {
+  .vg-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .vg-card-wrap { display: none; }
+  .vg-card-wrap.is-open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+    padding-top: max(12svh, calc(env(safe-area-inset-top, 0px) + 1rem));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    background: rgba(5, 4, 3, 0.8); /* solid enough that no blur layer is needed over the moving scene: easier on a slow phone */
+  }
+  .vg-close { display: grid; }
+  .vg-install-wide { display: none; } /* (the pop-up is on a phone screen: its help link is the one under the Sign in button) */
+  .vg-main { align-items: flex-start; padding-top: 8svh; padding-bottom: 1rem; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .vg-card-wrap.is-open { padding-top: max(0.75rem, env(safe-area-inset-top, 0px)); padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); }
+  .vg-main { padding-top: 1svh; }
+  .vg-intro-eyebrow, .vg-intro-sub, .vg-intro-install { display: none; }
+  .vg-intro-btn { margin-top: 1rem; }
+  .vg-title { font-size: 34px; margin-top: 0; }
+}
+@keyframes vg-pop {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-scene *,
+  .vg-up,
+  .vg-panel,
+  .vg-panel-open {
+    animation: none !important;
+  }
+  .vg-star { opacity: 0.6; }
+  .vg-dust { display: none; }
+}
+
+/* the card: solid enough on a phone, glass on a tablet / computer (the blur is the heavy part, so only where there is room for it) */
+.vg-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.4rem;
+  background-color: rgba(21, 18, 14, 0.95);
+}
+@media (min-width: 768px) and (min-height: 521px), (min-width: 768px) and (orientation: portrait) {
+  .vg-card {
+    background-color: rgba(21, 18, 14, 0.88);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+  }
+}
+
+/* an engine without container units (older than Chrome 105 / Safari 16) cannot draw the scene: the page stays plain dark, the form still works */
+@supports not (width: 1cqw) {
+  .vg-scene { display: none; }
+}
+
+/* The sign-in pop-up on a phone screen (owner, 2026-11-09: small and clean, matching the install card): the dim behind it is light, the card is
+   see-through frosted glass, and the words the page already said (the "Staff access only" label and the line under the title) are left out. */
+@media (max-width: 767.98px), (max-height: 520px) and (orientation: landscape) {
+  .vg-card-wrap.is-open { background: rgba(5, 4, 3, 0.5); }
+  .vg-card-wrap.is-open .vg-pop-hide { display: none; }
+  .vg-card-wrap.is-open .vg-card {
+    padding: 1rem 1rem 1.1rem;
+    background-color: rgba(21, 17, 10, 0.97); /* nearly solid: a form must stay easy to read; the blur is the finish */
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+  .vg-card-wrap.is-open .vg-card h2 { margin-top: 0; font-size: 22px; line-height: 1.15; }
+  /* smaller still (owner, 2026-11-09: "this feels big"): a narrower card, shorter fields, a tighter form */
+  .vg-card-wrap.is-open .vg-panel { max-width: 20rem; }
+  .vg-card-wrap.is-open .vg-card { padding: 0.875rem 1rem 0.95rem; border-radius: 1.15rem; }
+  .vg-card-wrap.is-open .vg-card form > :not(:last-child) { margin-block-start: 0; margin-block-end: 0.7rem; }
+  .vg-card-wrap.is-open .vg-card form { margin-top: 0; }
+  .vg-card-wrap.is-open .vg-card .mt-5 { margin-top: 0.7rem; }
+  .vg-card-wrap.is-open .vg-card input[type="email"], .vg-card-wrap.is-open .vg-card input[type="password"], .vg-card-wrap.is-open .vg-card input[type="text"] { height: 2.5rem; }
+  .vg-card-wrap.is-open .vg-card button[type="submit"] { height: 2.5rem; margin-top: 0.15rem; }
+  .vg-card-wrap.is-open .vg-card .vg-pop-note { margin-top: 0.75rem; padding-top: 0.6rem; font-size: 11.5px; line-height: 1.35; }
+}
