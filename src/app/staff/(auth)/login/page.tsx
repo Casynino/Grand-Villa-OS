@@ -6,7 +6,6 @@ import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getCurrentUser } from "@/server/auth";
 import { getSettings } from "@/server/settings";
-import { addressLines } from "@/components/public/contact";
 import { I18nProvider } from "@/i18n/client";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { msg } from "@/i18n/msg";
@@ -58,8 +57,8 @@ export default async function LoginPage() {
         <LoginScene
           welcome={
             <>
-              <h1 className="font-display text-[clamp(2.5rem,1.4rem+4.6vw,5.5rem)] leading-[0.96] tracking-[-0.045em]">{t("Welcome back.")}</h1>
-              <p className="mt-3 max-w-[26rem] text-balance text-[15px] [@media(max-height:30rem)]:hidden leading-relaxed text-white/85 sm:text-base">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
+              <h1 className="font-display text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.02] tracking-[-0.04em]">{t("Welcome back.")}</h1>
+              <p className="sr-only">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
             </>
           }
         >
@@ -71,8 +70,7 @@ export default async function LoginPage() {
         </LoginScene>
       </I18nProvider>
 
-      <footer className="flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/75 sm:justify-between sm:px-8 sm:pb-5 lg:px-12">
-        <p className="hidden sm:block">{addressLines(settings).join(" · ")}</p>
+      <footer className="flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/70 sm:justify-end sm:px-8 sm:pb-5 lg:px-12">
         {/* Who made the system — one quiet line to Nino's page and work (only here, on the sign-in page). */}
         <p className="flex items-center gap-x-1.5">
           <span>{t("Hotel Management System")}</span>

@@ -106,10 +106,10 @@ export function SectionIntro({
 
   if (align === "split") {
     return (
-      <div className={cn("grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10", className)}>
+      <div className={cn("grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-10", className)}>
         <div className="lg:col-span-7">{head}</div>
         {(ledeEl || actionsEl) && (
-          <div className="space-y-6 lg:col-span-4 lg:col-start-9 lg:pb-1.5">
+          <div className="space-y-6 lg:col-span-5 lg:col-start-8 lg:pt-1.5">
             {ledeEl}
             {actionsEl}
           </div>

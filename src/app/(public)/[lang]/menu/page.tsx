@@ -70,7 +70,7 @@ export default async function MenuPage({ params, searchParams }: PageProps<"/[la
         image={{ src: ILLUSTRATIVE.restaurantWarm.src, alt: t.locale === "zh-CN" ? altZh(ILLUSTRATIVE.restaurantWarm.alt) : ILLUSTRATIVE.restaurantWarm.alt }}
         focal="50% 55%"
         focalWide="50% 50%"
-        meta={<LocalTimeLabel city={s.city || undefined} className="text-white/75" />}
+        meta={<LocalTimeLabel city={s.city || undefined} />}
         panel={
           <HeroPanel
             title={t("Order right here")}

@@ -61,7 +61,8 @@ export default async function MeetingRoomPage({ params }: PageProps<"/[lang]/mee
   const name = room?.name ? t(room.name) : p.fallbackName;
   const own = room ? parseImages(room.images) : [];
   const photos = own.length ? own : [OWN_PHOTO, ...MEETING_GALLERY_KEYS.map((k) => ILLUSTRATIVE[k].src)];
-  const [hero, detail] = photos;
+  const hero = photos[0];
+  const detail = photos.slice(1).find((src) => src !== hero); // never the same picture twice
   const more = own.slice(2, 8);
   // The site's own photo descriptions, in the visitor's language.
   const alt = (src: string) => {
@@ -140,7 +141,7 @@ export default async function MeetingRoomPage({ params }: PageProps<"/[lang]/mee
       <Section labelledBy="room-title">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           {detail && <MediaFrame src={detail} alt={alt(detail)} ratio="4/3" rounded="soft" className="lg:col-span-6" sizes="(min-width: 1024px) 48vw, 100vw" />}
-          <div className="lg:col-span-6">
+          <div className={detail ? "lg:col-span-6" : "max-w-[40rem] lg:col-span-8"}>
             <Heading id="room-title">{t("A quiet room to meet in")}</Heading>
             <Lede className={rhythm.afterHeading}>
               {room

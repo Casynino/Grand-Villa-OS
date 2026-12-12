@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, MousePointerClick } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
 import { buttonClass } from "../kit/button";
@@ -174,7 +174,7 @@ export function FilmHero({ places, labelledBy, children, footer }: {
         <div className={cn(containers.wide, "flex min-h-0 flex-1 flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-header lg:pb-10")}>
           <div className="pointer-events-auto mt-4 max-w-[46rem] sm:mt-8 lg:mt-auto lg:w-[49%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2.25rem]">{children}</div>
           <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mb-8 lg:mt-10 lg:w-[42%] max-lg:landscape:w-[44%]">
-            <p className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[#ffc979]"><MousePointerClick aria-hidden="true" className="size-4" strokeWidth={1.8} />{t("Tap a window to look inside")}</p>
+            <p className="mb-3 flex items-center gap-3 pl-1 text-[13px] font-medium text-[#ffc979]"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
             <ul className="grid grid-cols-2 border-t border-white/25 ">
               {places.map((p, i) => (
                 <li key={p.key} className={cn("border-white/20 odd:border-r", i < 2 && "border-b")}>

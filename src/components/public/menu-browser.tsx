@@ -127,11 +127,10 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
       {/* Sections + search: one slim bar under the header (search folds behind an icon on phones). */}
       {/* The bar sticks only while the menu is on screen (its parent ends with the last section). */}
       <div className="relative">
-      {/* Smoked glass (night ink) in both themes: it reads the same over the light kitchen and the dark bar bands. */}
-      <nav aria-label={t("Menu sections")} data-tone="night"
-        className="sticky top-16 z-30 border-b border-white/10 bg-[linear-gradient(to_bottom,rgb(15_19_30/0.8),rgb(9_13_23/0.86))] text-pub-fg shadow-[0_18px_40px_-26px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150">
-        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-linear-to-r from-transparent via-gold/50 to-transparent" />
-        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center px-4 sm:px-8 md:flex-nowrap md:gap-6">
+      {/* A veil of the page's own paper, so it follows the day and night themes. */}
+      <nav aria-label={t("Menu sections")}
+        className="sticky top-16 z-30 border-y border-pub-line bg-[color-mix(in_oklab,var(--pub-paper)_82%,transparent)] text-pub-fg backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-[76rem] flex-wrap items-center px-5 sm:px-8 md:flex-nowrap md:gap-6">
           <div ref={chipsRef}
             className="relative flex min-w-0 flex-1 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {shown.map((s, i) => (
@@ -185,12 +184,12 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
               <section key={s.id} id={s.slug} aria-labelledby={`${s.slug}-title`} data-tone={tone}
                 className={cn(SECTION_TOP, "relative", own && cn("isolate", tones[tone]), "py-12 sm:py-16 lg:py-20", i === shown.length - 1 && "pb-20 sm:pb-28")}>
                 {own && <Atmosphere tone={tone} atmosphere="calm" />}
-                <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+                <div className="mx-auto w-full max-w-[76rem] px-5 sm:px-8">
                   <SectionIndex index={i + 1} label={food ? t("From the kitchen") : s.bar ? t("From the bar") : t("Drinks")}
                     aside={<HudLabel tick={false}>{food ? t.plural(s.entries.length, "{n} dish", "{n} dishes") : t.plural(s.entries.length, "{n} drink", "{n} drinks")}</HudLabel>} />
                   <header className="grid gap-3 pb-6 pt-5 sm:pb-8 sm:pt-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
                     <div className={cn("min-w-0 lg:col-span-7", tone === "night" && "flex items-end justify-between gap-4 lg:justify-start lg:gap-8")}>
-                      <h2 id={`${s.slug}-title`} className="min-w-0 font-display text-[clamp(2rem,1.5rem+1.8vw,3.25rem)] font-medium leading-[1.05] text-balance">{s.name}</h2>
+                      <h2 id={`${s.slug}-title`} className="min-w-0 font-display text-[clamp(1.625rem,1.25rem+1.5vw,2.5rem)] font-medium leading-[1.08] text-balance">{s.name}</h2>
                     </div>
                     {s.description && <p className={cn(typeScale.body, "max-w-md text-pub-muted lg:col-span-4 lg:col-start-9 lg:pb-1")}>{s.description}</p>}
                   </header>
@@ -253,7 +252,7 @@ function Photo({ entry, sizes, className, decorative, eager }: { entry: MenuEntr
   const t = useT();
   if (!entry.image) {
     return (
-      <span className={cn("grid size-full place-items-center bg-[#141926] text-gold/55", className)}>
+      <span className={cn("grid size-full place-items-center bg-[color-mix(in_oklab,var(--pub-tone)_8%,transparent)] text-pub-faint", className)}>
         <UtensilsCrossed className="size-5" strokeWidth={1.3} aria-hidden="true" />
       </span>
     );

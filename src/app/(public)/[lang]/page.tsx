@@ -82,6 +82,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       name: t(type.name),
       shortDescription: about != null ? t(about) : null,
       image: type.images[0],
+      photos: type.images.slice(0, 4).map((src) => ({ src, alt: (t.locale === "zh-CN" ? altZh(photo(src).alt) : photo(src).alt) })),
       maxAdults: type.maxAdults,
       maxChildren: type.maxChildren,
       bedType: type.bedType != null ? t(type.bedType) : type.bedType,

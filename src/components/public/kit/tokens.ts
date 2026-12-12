@@ -95,7 +95,7 @@ export const tones = {
   // Paper is clear: the sky behind the site (.pub-sky) shows through. Deep lays a thin veil over it.
   paper: "text-pub-fg",
   deep: "bg-[color-mix(in_oklab,var(--pub-tone)_5%,transparent)] text-pub-fg",
-  night: "bg-night text-pub-fg",
+  night: "tone-night text-pub-fg",
   none: "text-pub-fg",
 } as const;
 

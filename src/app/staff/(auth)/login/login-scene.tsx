@@ -54,7 +54,7 @@ export function LoginScene({ children, welcome }: { children: React.ReactNode; w
         <div data-open={open} inert={open} className="login-welcome flex flex-col items-center">
           {welcome}
           <button ref={opener} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}
-            className="mt-6 inline-flex h-13 min-w-52 items-center justify-center rounded-[2px] bg-[#ffbe6b] px-8 text-base font-semibold text-[#10172a] transition-colors duration-200 hover:bg-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            className="mt-5 inline-flex h-11 min-w-36 items-center justify-center rounded-[6px] bg-[#ffbe6b] px-7 text-[15px] font-semibold text-[#10172a] transition-colors duration-200 hover:bg-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             {t("Sign in")}
           </button>
         </div>
