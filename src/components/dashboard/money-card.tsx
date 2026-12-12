@@ -31,7 +31,6 @@ export async function MoneyCard({ title, href, linkLabel, headline, split, cells
   return (
     <section className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-60 rounded-full bg-[oklch(0.75_0.12_80/0.09)] blur-3xl" />
       <div className="relative flex items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
           <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-50" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>{title}

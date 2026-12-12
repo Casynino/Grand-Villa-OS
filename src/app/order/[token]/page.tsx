@@ -98,14 +98,14 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
           </span>
           <span className="leading-tight">
             <span className="block font-display text-[19px] font-semibold">{t("{hotel} Restaurant", { hotel: houseName(s.hotelName) })}</span>
-            <span className="block text-[11px] uppercase tracking-[0.18em] text-(--vr-muted)">{t("Restaurant & bar")}</span>
+            <span className="block text-[11px]  text-(--vr-muted)">{t("Restaurant & bar")}</span>
           </span>
         </Link>
         <LanguageSwitch variant="toggle" tone="light" languages={s.enabledLanguages} own={{ order: token }} className="shrink-0 text-(--vr-ink) hover:text-(--vr-gold-ink)" />
         </div>
 
         {/* Where it is */}
-        <section className="mt-6 overflow-hidden rounded-[28px] bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(27,35,28,0.7)] ring-1 ring-(--vr-line)">
+        <section className="mt-6 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(27,35,28,0.7)] ring-1 ring-(--vr-line)">
           <div className={cn("px-5 pb-5 pt-6 text-center", cancelled ? "bg-rose-50" : "bg-(--vr-dark) text-white")}>
             <span className={cn("mx-auto grid size-14 place-items-center rounded-full", cancelled ? "bg-rose-100 text-rose-700" : "bg-(--vr-gold) text-(--vr-ink)")}>
               {cancelled ? <XCircle className="size-7" /> : current >= 4 ? <PartyPopper className="size-7" /> : current >= 2 ? <Check className="size-7" /> : current >= 1 ? <ChefHat className="size-7" /> : <ReceiptText className="size-7" />}
@@ -145,18 +145,18 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
         {(online || livePay) && <PayOrderOnline token={token} due={due} live={livePay} failed={sp.pay === "0"} waits={waitsForPay} />}
 
         {/* What they ordered */}
-        <section className="mt-4 rounded-[28px] bg-(--vr-card) p-5 ring-1 ring-(--vr-line)">
+        <section className="mt-4 rounded-lg bg-(--vr-card) p-5 ring-1 ring-(--vr-line)">
           <h2 className="font-display text-2xl font-semibold">{t("Your order")}</h2>
           <ul className="mt-3 divide-y divide-(--vr-line) text-sm">
             {o.items.map((i, n) => (
               <li key={`${n}-${i.name}`} className="flex justify-between gap-3 py-2.5">
-                <span><span className="font-semibold tabular-nums">{i.quantity} ×</span> {orderItemName(i, t)}{o.round > 1 && i.round === o.round && <span className="ml-1.5 rounded-full bg-(--vr-gold-soft) px-1.5 py-px text-[10px] font-semibold text-(--vr-gold-ink)">{t("new")}</span>}</span>
+                <span><span className="font-semibold tabular-nums">{i.quantity} ×</span> {orderItemName(i, t)}{o.round > 1 && i.round === o.round && <span className="ml-1.5 rounded-full bg-(--vr-gold-soft) px-1.5 py-px text-[11.5px] font-semibold text-(--vr-gold-ink)">{t("new")}</span>}</span>
                 {!gift && <span className="tabular-nums text-(--vr-muted)">{i.lineTotal.toLocaleString("en-US")}</span>}
               </li>
             ))}
             {o.serviceFee > 0 && <li className="flex justify-between gap-3 py-2.5 text-(--vr-muted)"><span>{t("Room service delivery")}</span><span className="tabular-nums">{o.serviceFee.toLocaleString("en-US")}</span></li>}
           </ul>
-          <div className="mt-2 flex items-center justify-between rounded-2xl bg-(--vr-bg) px-4 py-3">
+          <div className="mt-2 flex items-center justify-between rounded-md bg-(--vr-bg) px-4 py-3">
             <span className="text-sm text-(--vr-muted)">{pay}</span>
             {!gift && <span className="text-lg font-semibold tabular-nums">{tzs(o.total)}</span>}
           </div>

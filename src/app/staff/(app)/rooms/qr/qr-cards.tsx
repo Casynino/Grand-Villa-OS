@@ -97,7 +97,7 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><QrCode className="size-4" />{t("Menu & guest QR")}</p>
           <h1 className="font-display text-3xl font-semibold">{t("Room QR codes")}</h1>
-          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Every room has its own permanent card. Scanning it opens the guest checked in to that room right now — their stay, bill, menu and ordering to the room. When the room is free it shows the room, its status and the menu. The public menu card is for the restaurant and anyone who is not staying.")}</p>
+          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Every room has its own permanent card. Anyone who scans it sees the room and the menu; the guest staying there types their 4-digit stay code to order to the room and see their bill. The public menu card is for the restaurant and anyone who is not staying.")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => print(rooms.map((r) => r.id))}><Printer />{t("Print all rooms ({n})", { n: rooms.length })}</Button>

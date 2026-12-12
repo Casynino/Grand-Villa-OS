@@ -65,6 +65,11 @@ async function roomForSpinQr(token: string) {
   if (!code || !code.active || !code.room.isActive) return null;
   return { codeId: code.id, room: code.room };
 }
+/** The stay behind a Spin QR right now (null: unknown code, or nobody staying) — for the stay-code check. */
+export async function stayBehindSpinQr(token: string) {
+  const code = await roomForSpinQr(token);
+  return code ? (await stayNow(db, code.room.id))?.reservationId ?? null : null;
+}
 type SpinRoom = NonNullable<Awaited<ReturnType<typeof roomForSpinQr>>>["room"];
 
 /** Who is checked in to the room right now (a night stay — not a short-time stay). */

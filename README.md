@@ -17,6 +17,15 @@ npm run dev                     # http://localhost:3000  ·  staff: /staff
 ```
 `SEED_DEV_STAFF=1` additionally creates dev-only manager/receptionist accounts (`*@grandvilla.test`). Never use in production.
 
+## Rooms, QR cards and the stay code
+- 22 guest rooms: 4 Standard (TZS 60,000) and 18 Premium (TZS 70,000). Rooms start as `S1`–`S4` and `P1`–`P18`, which are labels, not door
+  numbers: type the real ones in **Staff → Rooms → Room types & inventory**. A renamed room keeps its history and its QR code.
+- Every room has one permanent QR (`/staff/rooms/qr`: download, print one, print all 22) and a separate Spin to Win card.
+- A card alone shows only the room and the menu. Orders to the room, the bill, Wi-Fi, requests and spins need the guest's **4-digit stay code**
+  (`src/server/stay-code.ts`, `src/server/stay-access.ts`). Reception sees it after check-in, on the reservation, on the welcome card and in the
+  welcome message. It is different for every stay and stops working at check-out. It is derived from `SESSION_SECRET`: changing that secret
+  changes every code.
+
 ## Core rules (single source of truth)
 | Rule | Where |
 |---|---|

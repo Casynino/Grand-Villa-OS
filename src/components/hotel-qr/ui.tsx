@@ -15,9 +15,9 @@ import { historyDepth, telHref } from "./lib";
  * accent; the ".vr" colours), sized for one hand on a phone: 14–15px text, 22px serif titles, 44–48px buttons.
  */
 
-export const card = "rounded-3xl bg-(--vr-card) ring-1 ring-(--vr-line)";
-export const caps = "text-[10.5px] font-semibold uppercase tracking-[0.2em] text-(--vr-muted)";
-export const input = "block h-12 w-full rounded-2xl border border-(--vr-line) bg-white px-4 text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px] aria-invalid:border-rose-400";
+export const card = "rounded-lg bg-(--vr-card) ring-1 ring-(--vr-line)";
+export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
+export const input = "block h-12 w-full rounded-md border border-(--vr-line) bg-white px-4 text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px] aria-invalid:border-rose-400";
 export const darkButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-dark) font-semibold text-white transition hover:bg-black disabled:opacity-45";
 export const lightButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-card) font-medium ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold) disabled:opacity-45";
 /** The one gold button of a screen (See rooms · Pay now / Send booking). */
@@ -74,7 +74,7 @@ export function BrandBar({ hotel, phone, className }: { hotel: string; phone: st
         <BrandMark className="size-9" />
         <span className="min-w-0 leading-none">
           <span className="block truncate font-display text-[17px] font-semibold tracking-wide">{hotel}</span>
-          <span className="mt-0.5 block text-[10px] uppercase tracking-[0.2em] text-(--vr-muted)">{t("Book your stay")}</span>
+          <span className="mt-0.5 block text-[11.5px]  text-(--vr-muted)">{t("Book your stay")}</span>
         </span>
       </span>
       {phone && <a href={telHref(phone)} className={cn(lightButton, "h-10 px-4 text-[13px]")}><Phone className="size-4 text-(--vr-gold-ink)" />{phone}</a>}
@@ -103,7 +103,7 @@ export function Photo({ src, alt, sizes, eager, className, imgClassName }: {
 }
 
 /** Photos that slide sideways (a swipe on phones, arrows on computers) with small dots — no words over the photos. */
-export function Gallery({ images, alt, sizes, eager, className, round = "rounded-3xl" }: {
+export function Gallery({ images, alt, sizes, eager, className, round = "rounded-lg" }: {
   images: string[]; alt: string; sizes: string; eager?: boolean; className?: string; round?: string;
 }) {
   const t = useT();
@@ -297,7 +297,7 @@ export function StaySummary({ photo, title, sub, rows, total }: {
 
 /** A soft block while something loads. */
 export function Skeleton({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("gvh-shimmer block rounded-2xl bg-(--vr-line)/70", className)} />;
+  return <span aria-hidden className={cn("gvh-shimmer block rounded-md bg-(--vr-line)/70", className)} />;
 }
 
 /** Something went wrong (no connection, booking switched off…): what happened and what to do. */
@@ -367,7 +367,7 @@ export function Sheet({ open, onClose, label, footer, children, wide }: {
             onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 600) onClose(); }}
             initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className={cn("vr relative flex max-h-[94svh] w-full flex-col overflow-hidden rounded-t-[28px] bg-(--vr-card) text-[14.5px] text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:rounded-[28px]", wide ? "sm:max-w-[620px]" : "sm:max-w-[440px]")}>
+            className={cn("vr relative flex max-h-[94svh] w-full flex-col overflow-hidden rounded-t-[28px] bg-(--vr-card) text-[14.5px] text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:rounded-lg", wide ? "sm:max-w-[620px]" : "sm:max-w-[440px]")}>
             <div onPointerDown={(e) => drag.start(e)} className="absolute inset-x-0 top-0 z-20 flex cursor-grab touch-none justify-center pb-3 pt-2.5 sm:hidden" aria-hidden>
               <span className="h-1.5 w-10 rounded-full bg-white/80 shadow-[0_1px_4px_rgba(0,0,0,0.35)]" />
             </div>
@@ -388,7 +388,7 @@ export function SectionHead({ id, eyebrow, title, line, action, dark, className 
   return (
     <div className={cn("flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
-        {eyebrow && <p className={cn("text-[10.5px] font-semibold uppercase tracking-[0.24em]", dark ? "text-(--vr-gold)" : "text-(--vr-gold-ink)")}>{eyebrow}</p>}
+        {eyebrow && <p className={cn("text-[11.5px] font-semibold ", dark ? "text-(--vr-gold)" : "text-(--vr-gold-ink)")}>{eyebrow}</p>}
         <h2 id={id} className="mt-1.5 font-display text-[30px] font-semibold leading-[1.02] tracking-tight sm:text-[34px] lg:text-[40px]">{title}</h2>
         {line && <p className={cn("mt-1.5 max-w-xl text-[13.5px] leading-relaxed", dark ? "text-white/60" : "text-(--vr-muted)")}>{line}</p>}
       </div>

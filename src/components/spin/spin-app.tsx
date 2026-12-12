@@ -222,7 +222,7 @@ function Wheel({ segments, rot, phase, reduce, nameOf, label, onStop, onHub, hub
       </svg>
       <button
         type="button" onClick={onHub} disabled={hubOff} aria-label={t("Spin the wheel")}
-        className="absolute left-1/2 top-1/2 grid size-[23%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--vr-dark) text-[clamp(8.5px,3.4cqw,13px)] font-bold uppercase tracking-[0.16em] text-(--vr-gold) shadow-[0_4px_14px_rgba(0,0,0,0.55)] ring-[3px] ring-(--vr-gold) transition active:scale-95 disabled:active:scale-100"
+        className="absolute left-1/2 top-1/2 grid size-[23%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-(--vr-dark) text-[clamp(8.5px,3.4cqw,13px)] font-bold  text-(--vr-gold) shadow-[0_4px_14px_rgba(0,0,0,0.55)] ring-[3px] ring-(--vr-gold) transition active:scale-95 disabled:active:scale-100"
       >
         {t("Spin")}
       </button>
@@ -261,7 +261,7 @@ function giftStatus(r: Won, t: T) {
 function Gifts({ gifts, nameOf, className }: { gifts: Won[]; nameOf: (g: Named) => string; className?: string }) {
   const t = useT();
   return (
-    <ul className={cn("divide-y divide-white/[0.08] rounded-2xl bg-white/[0.04] px-3.5 ring-1 ring-white/10", className)}>
+    <ul className={cn("divide-y divide-white/[0.08] rounded-md bg-white/[0.04] px-3.5 ring-1 ring-white/10", className)}>
       {gifts.map((r) => (
         <li key={r.id} className={cn("flex items-center gap-3 py-2.5", r.declined && "opacity-55")}>
           <GiftMark image={r.image} className={cn("size-9", r.declined && "grayscale")} />
@@ -269,7 +269,7 @@ function Gifts({ gifts, nameOf, className }: { gifts: Won[]; nameOf: (g: Named) 
             <p className="truncate text-[13.5px] font-semibold">{nameOf(r)}</p>
             <p className="text-[12px] leading-snug text-white/55">{giftStatus(r, t)}</p>
           </div>
-          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.16em] text-(--vr-gold)">{t("Gift {n}", { n: r.prizeNumber })}</span>
+          <span className="shrink-0 text-[11.5px] font-semibold  text-(--vr-gold)">{t("Gift {n}", { n: r.prizeNumber })}</span>
         </li>
       ))}
     </ul>
@@ -288,7 +288,7 @@ function Rewards({ view, at, left, over, className }: { view: Open; at: Standing
     [t("Gift budget left"), formatTZS(Math.max(0, view.budget - at.valueUsed))],
   ];
   return (
-    <div className={cn("rounded-2xl bg-white/[0.04] px-4 py-3.5 text-left ring-1 ring-white/10", className)}>
+    <div className={cn("rounded-md bg-white/[0.04] px-4 py-3.5 text-left ring-1 ring-white/10", className)}>
       <h2 className={capsGold}>{t("Your Grand Villa rewards")}</h2>
       <dl className="mt-2.5 grid gap-x-6 gap-y-1.5 text-[12.5px] sm:grid-cols-2">
         {rows.map(([k, v]) => (
@@ -303,24 +303,20 @@ function Rewards({ view, at, left, over, className }: { view: Open; at: Standing
 }
 
 // The one main button of a screen: as wide as its words, never the whole phone.
-const gold = "inline-flex h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] px-8 text-[13px] font-bold uppercase tracking-[0.18em] text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_26px_-14px_rgba(192,165,75,0.95)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
-const goldSmall = "inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] px-6 text-[12px] font-bold uppercase tracking-[0.14em] text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50";
+const gold = "inline-flex h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] px-8 text-[13px] font-bold  text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_26px_-14px_rgba(192,165,75,0.95)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
+const goldSmall = "inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] px-6 text-[12px] font-bold  text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50";
 // A quiet action: plain words, no box.
 const quiet = "inline-flex min-h-9 items-center px-2 text-[12.5px] text-white/55 underline-offset-4 transition hover:text-white/90 hover:underline disabled:opacity-50";
 // Where to enjoy the gifts: two small tiles, side by side.
-const tile = "flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl bg-white/[0.05] px-2.5 py-3 text-[12.5px] font-semibold leading-tight text-balance text-white ring-1 ring-white/[0.14] transition hover:bg-(--vr-gold)/10 hover:ring-(--vr-gold)/60 active:scale-[0.98] disabled:opacity-50";
+const tile = "flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-md bg-white/[0.05] px-2.5 py-3 text-[12.5px] font-semibold leading-tight text-balance text-white ring-1 ring-white/[0.14] transition hover:bg-(--vr-gold)/10 hover:ring-(--vr-gold)/60 active:scale-[0.98] disabled:opacity-50";
 const tileOn = "bg-(--vr-gold)/[0.14] ring-(--vr-gold) hover:bg-(--vr-gold)/[0.14] hover:ring-(--vr-gold)";
-const capsGold = "text-[10.5px] font-semibold uppercase tracking-[0.24em] text-(--vr-gold)";
-const note = "rounded-2xl bg-white/[0.04] px-5 py-5 text-[13.5px] leading-relaxed text-white/80 ring-1 ring-white/10";
+const capsGold = "text-[11.5px] font-semibold  text-(--vr-gold)";
+const note = "rounded-md bg-white/[0.04] px-5 py-5 text-[13.5px] leading-relaxed text-white/80 ring-1 ring-white/10";
 
 function Shell({ hotel, languages, children }: { hotel: string; languages?: readonly string[]; children: React.ReactNode }) {
   const t = useT();
   return (
     <main className="vr relative min-h-svh overflow-x-clip bg-(--vr-dark) text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-28 -top-32 size-96 rounded-full bg-(--vr-gold)/[0.12] blur-3xl" />
-        <div className="absolute -bottom-40 -right-24 size-[28rem] rounded-full bg-(--vr-gold)/[0.07] blur-3xl" />
-      </div>
       {/* A phone: one column. A computer: the words on the left, the wheel on the right, in the middle of the page. */}
       <div className="relative mx-auto flex min-h-svh w-full max-w-md flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] lg:max-w-[66rem] lg:px-10">
         <header className="flex items-center gap-3 py-2 lg:border-b lg:border-white/[0.08] lg:py-4">
@@ -328,14 +324,14 @@ function Shell({ hotel, languages, children }: { hotel: string; languages?: read
           <img src="/brand/logo-192.png" alt="" className="size-10 rounded-full ring-1 ring-(--vr-gold)/60" />
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate font-display text-lg font-semibold">{hotel}</p>
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-(--vr-gold)">{t("Spin to Win")}</p>
+            <p className="text-[11.5px] font-semibold  text-(--vr-gold)">{t("Spin to Win")}</p>
           </div>
           <LanguageSwitch variant="toggle" languages={languages} />
           <WebsiteLink hotel={hotel} className="text-white/85 hover:text-white [&>svg]:text-(--vr-gold)" />
         </header>
         <div className="flex flex-1 flex-col lg:justify-center lg:py-10">{children}</div>
         <footer className="mt-10 lg:mt-0">
-          <WebsiteLine hotel={hotel} className="text-white/85" link="text-(--vr-gold)" />
+          <WebsiteLine className="text-white/85" link="text-(--vr-gold)" />
           <p className="mt-5 text-center text-[11px] leading-relaxed text-white/35">{t("Complimentary gifts for guests staying with us. No purchase, no payment.")}</p>
         </footer>
       </div>
@@ -535,7 +531,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
           {!over && view.paused && <p className="mx-auto mt-2 max-w-[21rem] text-[12.5px] leading-relaxed text-white/45">{t("Spin to Win is resting for now. The gifts you have won are still yours.")}</p>}
 
           {pending.length > 0 ? (
-            <div className="mt-6 rounded-[24px] bg-white/[0.04] px-4 pb-5 pt-3 text-left ring-1 ring-(--vr-gold)/30">
+            <div className="mt-6 rounded-lg bg-white/[0.04] px-4 pb-5 pt-3 text-left ring-1 ring-(--vr-gold)/30">
               <ul className="divide-y divide-white/[0.08]">
                 {pending.map((g) => {
                   const off = skip.has(g.id);
@@ -664,7 +660,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
                 <ol className={cn("order-3 mx-auto mt-7 max-w-[20rem] space-y-2.5 text-left text-[13px] leading-snug text-white/75 lg:order-none lg:mt-5 lg:max-w-md lg:text-[14px]", wheelOn && "lg:mx-0")}>
                   {[t("Spin the wheel — a gift, a bonus spin, or try again."), t("When you have finished, we send your gifts together — to your room, or at the restaurant."), t("It is on us. Nothing is added to your bill.")].map((line, i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="grid size-5 shrink-0 place-items-center rounded-full text-[10.5px] font-bold text-(--vr-gold) ring-1 ring-(--vr-gold)/55">{i + 1}</span>
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full text-[11.5px] font-bold text-(--vr-gold) ring-1 ring-(--vr-gold)/55">{i + 1}</span>
                       <span className="pt-px">{line}</span>
                     </li>
                   ))}
@@ -721,7 +717,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
               className={cn(
-                "relative w-full max-w-[21.5rem] rounded-[28px] bg-[linear-gradient(180deg,#233225,#1b231c_62%)] px-5 pb-5 pt-[3.75rem] text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1",
+                "relative w-full max-w-[21.5rem] rounded-lg bg-[linear-gradient(180deg,#233225,#1b231c_62%)] px-5 pb-5 pt-[3.75rem] text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1",
                 reveal.kind === "TRY_AGAIN" ? "ring-white/15" : "ring-(--vr-gold)/40",
               )}
             >
@@ -764,7 +760,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
 
               {reveal.kind === "TRY_AGAIN" && (
                 <>
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/50">{t("No gift this time")}</p>
+                  <p className="text-[11.5px] font-semibold  text-white/50">{t("No gift this time")}</p>
                   <h2 className="mt-2 font-display text-[28px] font-semibold leading-[1.08]">{t("Almost!")}</h2>
                   <div aria-hidden className="mx-auto mt-4 h-px w-10 bg-white/20" />
                   <p className="mx-auto mt-4 max-w-[17.5rem] text-[13.5px] leading-snug text-white/80">

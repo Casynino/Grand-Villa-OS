@@ -154,8 +154,6 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
     <article id="invoice-doc" className="invoice-sheet group/doc relative mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl bg-white text-[#1e251e] shadow-[0_2px_6px_rgba(29,40,30,0.05),0_40px_80px_-40px_rgba(29,40,30,0.55)] print:max-w-none print:rounded-none print:shadow-none" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
       {/* Header */}
       <header data-break className="relative overflow-hidden bg-[#1d2a21] px-8 pb-8 pt-7 text-white sm:px-10">
-        <div className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-[#baa24f]/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 left-1/3 size-72 rounded-full bg-[#baa24f]/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="flex min-w-0 items-center gap-4">
             <span className="grid size-16 place-items-center rounded-2xl bg-white/[0.06] ring-1 ring-white/10">

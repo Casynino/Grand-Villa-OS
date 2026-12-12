@@ -27,7 +27,7 @@ export async function spinAction(input: z.input<typeof Spin>): Promise<ActionRes
     const d = parseInput(Spin, input);
     await rateLimit(`spin:${d.token}`, 30, 600);
     await guestOnly();
-    await assertRoomOpen(d.token);
+    await assertRoomOpen(d.token, "spin");
     return spinOnce(d.token, d.clientKey, new Date(), ipAddress);
   });
 }
@@ -43,7 +43,7 @@ export async function sendGiftsAction(input: z.input<typeof Send>): Promise<Acti
     const d = parseInput(Send, input);
     await rateLimit(`spin-claim:${d.token}`, 30, 600);
     await guestOnly();
-    await assertRoomOpen(d.token);
+    await assertRoomOpen(d.token, "spin");
     return sendGifts(d.token, d.where, d.skip, new Date(), ipAddress, d.seen);
   });
 }
@@ -54,7 +54,7 @@ export async function beginSpinAction(input: { token: string }): Promise<ActionR
     const { ipAddress } = await requestMeta();
     await rateLimit(`spin-ip:${ipAddress ?? "unknown"}`, 120, 600);
     const d = parseInput(z.object({ token }), input);
-    if (!(await getCurrentUser())) { await assertRoomOpen(d.token); await beginSpin(d.token); }
+    if (!(await getCurrentUser())) { await assertRoomOpen(d.token, "spin"); await beginSpin(d.token); }
     return null;
   });
 }

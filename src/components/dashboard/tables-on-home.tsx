@@ -152,7 +152,6 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
   return (
     <>
       <div className="relative overflow-hidden bg-[#1d2a21] px-5 py-5 text-white">
-        <div aria-hidden className="absolute -right-16 -top-20 size-56 rounded-full blur-3xl" style={{ background: `${m.hex}26` }} />
         <div className="relative flex items-center gap-4 pr-8">
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-xl font-bold tabular-nums ring-1 ring-white/15">{p.kind === "COUNTER" ? <Store className="size-6" /> : p.number}</span>
           <div className="min-w-0">

@@ -47,7 +47,7 @@ export function TableSessionCard({ table, placeLabel }: { table: GuestTable; pla
   const settled = asked && !m.due && m.orders.length > 0;
   return (
     <>
-      <section className="mt-2.5 overflow-hidden rounded-2xl bg-(--vr-card) ring-1 ring-(--vr-line)">
+      <section className="mt-2.5 overflow-hidden rounded-md bg-(--vr-card) ring-1 ring-(--vr-line)">
         <div className="flex items-center gap-3 px-3.5 py-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{m.name.charAt(0).toUpperCase()}</span>
           <div className="min-w-0 flex-1 leading-tight">
@@ -90,7 +90,7 @@ export function TableSessionCard({ table, placeLabel }: { table: GuestTable; pla
 
 function Note({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <p className="mt-2.5 flex items-start gap-2.5 rounded-2xl bg-(--vr-gold-soft) px-3.5 py-3 text-[13px] leading-snug text-(--vr-gold-ink) ring-1 ring-(--vr-gold)/30">
+    <p className="mt-2.5 flex items-start gap-2.5 rounded-md bg-(--vr-gold-soft) px-3.5 py-3 text-[13px] leading-snug text-(--vr-gold-ink) ring-1 ring-(--vr-gold)/30">
       <span className="mt-px shrink-0">{icon}</span><span>{children}</span>
     </p>
   );
@@ -134,7 +134,7 @@ function PayBillOnline({ due, live }: { due: number; live: string | null }) {
         {open && (
           <motion.div className="fixed inset-0 z-50 grid place-items-end bg-[#1b231c]/50 p-4 backdrop-blur-[2px] sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
             <motion.div role="dialog" aria-modal="true" aria-label={t("Pay your bill now")} onClick={(e) => e.stopPropagation()} initial={{ y: 24 }} animate={{ y: 0 }} exit={{ y: 24 }}
-              className="vr w-full max-w-sm space-y-3 rounded-3xl bg-(--vr-card) p-5 text-(--vr-ink) shadow-2xl">
+              className="vr w-full max-w-sm space-y-3 rounded-lg bg-(--vr-card) p-5 text-(--vr-ink) shadow-2xl">
               <div className="flex items-start justify-between gap-3">
                 <span className="grid size-11 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Smartphone className="size-5" /></span>
                 <button type="button" onClick={() => setOpen(false)} aria-label={t("Close")} className="grid size-9 place-items-center rounded-full ring-1 ring-(--vr-line)"><X className="size-4" /></button>
@@ -186,7 +186,7 @@ function DoneButton({ disabled }: { disabled: boolean }) {
         {asking && (
           <motion.div className="fixed inset-0 z-50 grid place-items-end bg-[#1b231c]/50 p-4 backdrop-blur-[2px] sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setAsking(false)}>
             <motion.div role="dialog" aria-modal="true" aria-label={t("Ask for the bill")} onClick={(e) => e.stopPropagation()} initial={{ y: 24 }} animate={{ y: 0 }} exit={{ y: 24 }}
-              className="vr w-full max-w-sm rounded-3xl bg-(--vr-card) p-5 text-(--vr-ink) shadow-2xl">
+              className="vr w-full max-w-sm rounded-lg bg-(--vr-card) p-5 text-(--vr-ink) shadow-2xl">
               <span className="grid size-11 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-5" /></span>
               <h2 className="mt-3 font-display text-[24px] font-semibold leading-tight">{t("Ready for the bill?")}</h2>
               <p className="mt-1 text-[13px] leading-snug text-(--vr-muted)">{t("Your waiter brings it to your table — cash, card or mobile money. You can still order more.")}</p>
@@ -222,7 +222,7 @@ function BillSheet({ open, onClose, mine }: { open: boolean; onClose: () => void
       </div>
       <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
         {mine.orders.length === 0 ? (
-          <div className="mt-6 flex flex-col items-center rounded-2xl border border-dashed border-(--vr-line) px-4 py-8 text-center">
+          <div className="mt-6 flex flex-col items-center rounded-md border border-dashed border-(--vr-line) px-4 py-8 text-center">
             <span className="grid size-11 place-items-center rounded-full bg-(--vr-gold-soft) text-(--vr-gold-ink)"><UtensilsCrossed className="size-5" /></span>
             <p className="mt-3 text-[14px] font-semibold">{t("Nothing ordered yet")}</p>
             <p className="mt-0.5 text-[12.5px] text-(--vr-muted)">{t.rich("Tap <b>+</b> on anything you like.", { b: (c) => <strong className="text-(--vr-ink)">{c}</strong> })}</p>

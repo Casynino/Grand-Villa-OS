@@ -296,7 +296,7 @@ const catalog: Catalog = {
   // ── Room QR cards ──
   "In use · {name}": "使用中 · {name}",
   "Menu & guest QR": "菜单与客人二维码",
-  "Every room has its own permanent card. Scanning it opens the guest checked in to that room right now — their stay, bill, menu and ordering to the room. When the room is free it shows the room, its status and the menu. The public menu card is for the restaurant and anyone who is not staying.": "每间房都有自己的固定卡片。扫码会打开此刻入住该房间的客人页面——他们的住宿、账单、菜单以及送餐到房的点单。房间空闲时显示房间、房态和菜单。公共菜单卡用于餐厅以及非住店人士。",
+  "Every room has its own permanent card. Anyone who scans it sees the room and the menu; the guest staying there types their 4-digit stay code to order to the room and see their bill. The public menu card is for the restaurant and anyone who is not staying.": "每间客房有一张固定的二维码卡。任何人扫描都能看到房间和菜单；入住客人输入 4 位入住码后即可点餐到房间并查看账单。公共菜单卡供餐厅和非住店客人使用。",
   "Print all rooms ({n})": "打印全部房间（{n}）",
   "Download all (PDF)": "全部下载（PDF）",
   "For restaurant tables, the bar and reception — anyone can order (dine in, takeaway, pickup). It is never linked to a room.": "用于餐厅餐桌、酒吧和前台——任何人都可以点单（堂食、外带、自取）。它从不关联任何房间。",
@@ -316,7 +316,7 @@ const catalog: Catalog = {
   "The card in the room now stops working — print the new card and replace it. Past orders are not affected. Use this if a card went missing or was copied.": "房间里现有的卡片将立即失效——请打印新卡片并替换。以往订单不受影响。卡片丢失或被复制时使用。",
   "Put it on restaurant tables, the bar and reception — anyone can order (dine in, takeaway, pickup).": "放在餐厅餐桌、酒吧和前台——任何人都可以点单（堂食、外带、自取）。",
   "Put it at reception, the entrance, in rooms and on flyers — guests see our rooms, pick their dates, book and pay.": "放在前台、入口、客房和宣传单上——客人可以查看客房、选择日期、预订并付款。",
-  "Put it in the room. Scanning it opens the guest checked in to this room right now — their stay, bill and ordering. When the room is free it shows the room and the menu.": "放在房间里。扫码会打开此刻入住该房间的客人页面——他们的住宿、账单和点单。房间空闲时显示房间和菜单。",
+  "Put it in the room. Anyone who scans it sees the room and the menu; the guest staying here types their 4-digit stay code to order to the room and see their bill.": "每间客房有一张固定的二维码卡。任何人扫描都能看到房间和菜单；入住客人输入 4 位入住码后即可点餐到房间并查看账单。",
   "See what guests see": "查看客人看到的页面",
 
   // ── Room types & inventory (messages) ──

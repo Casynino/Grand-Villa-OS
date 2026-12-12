@@ -32,7 +32,7 @@ export default async function PayPage({ params }: PageProps<"/pay/[token]">) {
           <Image src="/brand/logo-192.png" alt="" width={40} height={40} className="rounded-full ring-1 ring-(--vr-line)" />
           <div className="leading-tight">
             <p className="font-display text-lg font-semibold">{s.hotelName}</p>
-            <p className="text-[11px] uppercase tracking-[0.18em] text-(--vr-muted)">{t("Payment")}</p>
+            <p className="text-[11px]  text-(--vr-muted)">{t("Payment")}</p>
           </div>
           <LanguageSwitch variant="toggle" tone="light" languages={s.enabledLanguages} className="ml-auto shrink-0 text-(--vr-ink) hover:text-(--vr-gold-ink)" />
         </header>

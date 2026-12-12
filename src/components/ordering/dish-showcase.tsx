@@ -96,7 +96,7 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
             </span>
           ))}
         </div>
-        <span className="absolute left-3.5 top-7 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/90 ring-1 ring-white/15 backdrop-blur">{t("From our kitchen & bar")}</span>
+        <span className="absolute left-3.5 top-7 rounded-full bg-black/45 px-2.5 py-1 text-[11.5px] font-semibold  text-white/90 ring-1 ring-white/15 backdrop-blur">{t("From our kitchen & bar")}</span>
 
         {/* Tap the sides to move (phones), arrows on hover (computers) */}
         <button type="button" aria-label={t("Previous")} onClick={() => go(i - 1, -1)} className="group absolute inset-y-12 left-0 w-1/4 lg:w-16">
@@ -110,7 +110,7 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={p.id} className="min-w-0" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}>
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{t(p.category)}</p>
+              <p className="truncate text-[11.5px] font-semibold " style={{ color: GOLD }}>{t(p.category)}</p>
               <p className="mt-0.5 line-clamp-2 font-display text-[26px] leading-[1.02] text-white sm:text-[34px]">{t(p.name)}</p>
               <p className="mt-1 text-sm font-semibold tabular-nums text-white/85">{tzs(p.price)}</p>
             </motion.div>
@@ -134,10 +134,10 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
       <div className="relative mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {picks.map((x, k) => (
           <button key={x.id} type="button" onClick={() => go(k, k >= i ? 1 : -1)} aria-label={t(x.name)} aria-current={k === i}
-            className={cn("relative size-14 shrink-0 overflow-hidden rounded-2xl ring-2 transition sm:size-16", k === i ? "ring-[#d4bc6e]" : "opacity-60 ring-transparent hover:opacity-100")}>
+            className={cn("relative size-14 shrink-0 overflow-hidden rounded-md ring-2 transition sm:size-16", k === i ? "ring-[#d4bc6e]" : "opacity-60 ring-transparent hover:opacity-100")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={x.src} alt="" className="size-full object-cover" />
-            {(basket?.basket[x.id] ?? 0) > 0 && <span className="absolute right-1 top-1 grid size-4 place-items-center rounded-full text-[9px] font-bold text-[#0f2012]" style={{ background: GOLD_GRADIENT }}>{basket!.basket[x.id]}</span>}
+            {(basket?.basket[x.id] ?? 0) > 0 && <span className="absolute right-1 top-1 grid size-4 place-items-center rounded-full text-[11.5px] font-bold text-[#0f2012]" style={{ background: GOLD_GRADIENT }}>{basket!.basket[x.id]}</span>}
           </button>
         ))}
       </div>
@@ -156,7 +156,7 @@ export function DishStrip({ picks, title = msg("Tap + to add"), canOrder = true 
     return (
     <section aria-label={t("More from our menu")} className="relative">
       <div className="mx-auto mb-2 flex max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: GOLD }}>{t("Popular now")}</span>
+        <span className="text-[11px] font-semibold " style={{ color: GOLD }}>{t("Popular now")}</span>
         <span className="h-px flex-1 bg-linear-to-r from-[#d4bc6e]/40 to-transparent" />
         {basket && <span className="text-[11px] text-white/50">{t(title)}</span>}
       </div>
@@ -177,7 +177,7 @@ export function DishStrip({ picks, title = msg("Tap + to add"), canOrder = true 
                   <button type="button" onClick={() => { basket.setQty(x.id, qty + 1); flash(x.name); }} aria-label={t("Add {name}", { name: t(x.name) })}
                     className="relative ml-1 grid size-9 shrink-0 place-items-center rounded-full text-[#0f2012] transition active:scale-90" style={{ background: GOLD_GRADIENT }}>
                     <Plus className="size-4" strokeWidth={3} />
-                    {qty > 0 && <span key={qty} className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[9px] font-bold text-[#0f2012] motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>}
+                    {qty > 0 && <span key={qty} className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[11.5px] font-bold text-[#0f2012] motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>}
                   </button>
                 ) : <span className="w-2" />}
               </div>

@@ -65,7 +65,6 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
 
       {/* Hero */}
       <section className="relative overflow-hidden rounded-2xl bg-[#1d2a21] p-6 text-white sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-28 size-80 rounded-full bg-[#baa24f]/25 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-(--staff-gold)">{t("Company account")}</p>

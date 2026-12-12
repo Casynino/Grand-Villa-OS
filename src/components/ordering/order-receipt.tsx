@@ -62,7 +62,7 @@ export function OrderReceipt({ bill, leadId, hotel, payTo, t = englishT }: {
       <section className="px-5 pt-5 sm:px-8">
         <table className="w-full border-collapse text-[13px]">
           <thead>
-            <tr className="border-b-2 border-[#141c15] text-[9.5px] uppercase tracking-[0.2em] text-black/55">
+            <tr className="border-b-2 border-[#141c15] text-[11.5px]  text-black/55">
               <th className="pb-2 text-left font-semibold">{t("Item")}</th>
               <th className="w-12 pb-2 text-center font-semibold">{t("Qty")}</th>
               <th className="w-24 pb-2 text-right font-semibold">{t("Unit price")}</th>
@@ -78,7 +78,7 @@ export function OrderReceipt({ bill, leadId, hotel, payTo, t = englishT }: {
                 <tr key={`${o.id}-h`}>
                   <td colSpan={4} className="pb-1 pt-4 text-[11px]">
                     <span className="font-semibold">{t("Order {number}", { number: short(o.number) })}</span><span className="text-black/50"> · {time(o.createdAt)}</span>
-                    <span className="ml-2 rounded-full px-2 py-px text-[9.5px] font-semibold uppercase tracking-wider"
+                    <span className="ml-2 rounded-full px-2 py-px text-[11.5px] font-semibold "
                       style={o.isGift ? { background: "#f2f0df", color: "#7d6924" } : o.settlement === "ROOM" ? { background: "#efeafc", color: "#5b3fc4" } : o.paidAmount >= o.total ? { background: "#e7f6ee", color: "#0f7a47" } : { background: "#fdecec", color: "#b42318" }}>
                       {o.isGift ? t("Complimentary gift") : o.settlement === "ROOM" ? t("On room bill") : o.paidAmount >= o.total ? t("Paid") : o.paidAmount > 0 ? t("Part-paid") : t("To pay")}
                     </span>
@@ -86,7 +86,7 @@ export function OrderReceipt({ bill, leadId, hotel, payTo, t = englishT }: {
                 </tr>,
               );
               for (const [label, items] of groups) {
-                if (label) rows.push(<tr key={`${o.id}-${label}`}><td colSpan={4} className="pb-0.5 pt-3 text-[9.5px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{label}</td></tr>);
+                if (label) rows.push(<tr key={`${o.id}-${label}`}><td colSpan={4} className="pb-0.5 pt-3 text-[11.5px] font-semibold " style={{ color: GOLD }}>{label}</td></tr>);
                 for (const i of items) rows.push(
                   <tr key={i.id} className="border-b border-[#eeede4]">
                     <td className="py-2 pr-2 align-top">{orderItemName(i, t)}</td>
@@ -115,7 +115,7 @@ export function OrderReceipt({ bill, leadId, hotel, payTo, t = englishT }: {
           {sum.food > 0 && <div className="flex justify-between py-0.5"><dt className="text-black/60">{t("Food")}</dt><dd className="tabular-nums">{money(sum.food)}</dd></div>}
           {sum.drinks > 0 && <div className="flex justify-between py-0.5"><dt className="text-black/60">{t("Drinks")}</dt><dd className="tabular-nums">{money(sum.drinks)}</dd></div>}
           {sum.fee > 0 && <div className="flex justify-between py-0.5"><dt className="text-black/60">{t("Room service")}</dt><dd className="tabular-nums">{money(sum.fee)}</dd></div>}
-          <div className="mt-1.5 flex items-baseline justify-between border-t border-[#141c15] pt-2"><dt className="text-[11px] font-bold uppercase tracking-[0.2em]">{t("Total")}</dt><dd className="text-[16px] font-bold tabular-nums">TZS {money(sum.total)}</dd></div>
+          <div className="mt-1.5 flex items-baseline justify-between border-t border-[#141c15] pt-2"><dt className="text-[11px] font-bold ">{t("Total")}</dt><dd className="text-[16px] font-bold tabular-nums">TZS {money(sum.total)}</dd></div>
           {sum.paid > 0 && <div className="flex justify-between py-0.5 text-[#0f7a47]"><dt>{t("Paid")}{paidWith.length ? ` · ${paidWith.map((a) => t(a)).join(", ")}` : ""}</dt><dd className="tabular-nums">− {money(sum.paid)}</dd></div>}
           {sum.onRoom > 0 && <div className="flex justify-between py-0.5 text-[#5b3fc4]"><dt>{t("On the room bill")}{room ? ` · ${t("Room {room}", { room })}` : ""}</dt><dd className="tabular-nums">− {money(sum.onRoom)}</dd></div>}
           <DueBar due={sum.due} t={t} />
@@ -125,7 +125,7 @@ export function OrderReceipt({ bill, leadId, hotel, payTo, t = englishT }: {
       {/* Each payment received (who took it, how, the reference) */}
       {bill.orders.some((o) => o.payments.length) && (
         <section className="px-5 pt-4 sm:px-8">
-          <p className="border-b border-[#eeede4] pb-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-black/50">{t("Payments received")}</p>
+          <p className="border-b border-[#eeede4] pb-1 text-[11.5px] font-semibold  text-black/50">{t("Payments received")}</p>
           <ul className="text-[11.5px]">
             {bill.orders.flatMap((o) => o.payments.map((p, i) => (
               <li key={`${o.id}-${i}`} className="flex justify-between gap-3 border-b border-[#f4f4ed] py-1.5">

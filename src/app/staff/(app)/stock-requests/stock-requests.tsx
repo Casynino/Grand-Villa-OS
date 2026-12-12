@@ -61,7 +61,6 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
     <div className="space-y-5">
       {/* The top: one tidy card — the title, the counts (tap one to see just those), and the two parts of the page */}
       <header className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
-        <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[oklch(0.75_0.13_80)]/[0.12] blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[oklch(0.2_0.03_60)]">
             <PackagePlus className="size-5" />

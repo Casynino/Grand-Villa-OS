@@ -137,7 +137,6 @@ function DialogHeader({
       )}
       {...props}
     >
-      <div aria-hidden className={cn("pointer-events-none absolute -top-20 -right-16 size-56 rounded-full blur-3xl", t.glow)} />
       <div className="relative flex items-center gap-3.5 pr-8">
         {icon && <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl sm:size-12 [&_svg]:size-5 sm:[&_svg]:size-6", t.tile)}>{icon}</span>}
         <div className="flex min-w-0 flex-1 flex-col gap-1">

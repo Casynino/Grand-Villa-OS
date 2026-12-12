@@ -163,14 +163,13 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
       <div className="print:hidden">
         {/* ── Where the booking stands ── */}
         <section className="relative overflow-hidden bg-(--vr-dark) text-white">
-          <div aria-hidden className="pointer-events-none absolute -left-24 -top-28 size-80 rounded-full bg-(--vr-gold)/10 blur-3xl" />
           <div className="relative mx-auto max-w-5xl px-4 pb-8 pt-[max(0.9rem,env(safe-area-inset-top))] sm:px-6 lg:pb-12">
             <header className="flex items-center justify-between gap-3">
               <span className="flex min-w-0 items-center gap-2.5">
                 <BrandMark />
                 <span className="min-w-0 leading-none">
                   <span className="block truncate font-display text-[17px] font-semibold tracking-wide">{b.hotel.name}</span>
-                  <span className="mt-1 block truncate text-[10px] uppercase tracking-[0.22em] text-white/55">{t("Your booking")}</span>
+                  <span className="mt-1 block truncate text-[11.5px]  text-white/55">{t("Your booking")}</span>
                 </span>
               </span>
               <Link href={`/b/${token}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-white/80 ring-1 ring-white/15 transition hover:bg-white/10">
@@ -188,9 +187,9 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
               {b.paymentStatus === "PAYMENT_PENDING" && (
                 <p className="mt-3 inline-flex items-center gap-2 text-[12.5px] text-white/60"><Loader2 className="size-3.5 animate-spin" />{t("Checking with NTZS…")}</p>
               )}
-              <div className="mx-auto mt-6 flex max-w-xs items-center justify-center gap-3 rounded-2xl bg-white/[0.06] py-3 pl-5 pr-3 ring-1 ring-white/10">
+              <div className="mx-auto mt-6 flex max-w-xs items-center justify-center gap-3 rounded-md bg-white/[0.06] py-3 pl-5 pr-3 ring-1 ring-white/10">
                 <span className="min-w-0 text-left leading-tight">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/50">{t("Booking reference")}</span>
+                  <span className="block text-[11.5px] font-semibold  text-white/50">{t("Booking reference")}</span>
                   <span className="mt-1 block font-display text-[30px] font-semibold tracking-wide text-(--vr-gold)">{b.reference}</span>
                 </span>
                 <button type="button" onClick={copy} aria-label={t("Copy the reference")} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/[0.08] transition hover:bg-white/15"><Copy className="size-4" /></button>
@@ -204,7 +203,7 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
           {toDo && (
             <div className="space-y-3 lg:col-start-2 lg:row-start-1">
               {b.livePayment && (
-                <Link href={`/pay/${b.livePayment}`} className="flex items-center gap-3 rounded-3xl bg-(--vr-dark) p-4 text-white">
+                <Link href={`/pay/${b.livePayment}`} className="flex items-center gap-3 rounded-lg bg-(--vr-dark) p-4 text-white">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink)"><Loader2 className="size-5 animate-spin" /></span>
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block text-[15px] font-semibold">{t("Your payment is on its way")}</span>
@@ -373,7 +372,7 @@ function PrintSheet({ b, title, payment }: { b: QrConfirmation; title: string; p
           <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full bg-[#1b231c]" />
           <div>
             <p className="font-display text-[24px] font-semibold leading-none">{b.hotel.name}</p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#5f6657]">{t("Booking confirmation")}</p>
+            <p className="mt-1 text-[11px]  text-[#5f6657]">{t("Booking confirmation")}</p>
           </div>
         </div>
         <p className="text-right text-[12px] text-[#5f6657]">{b.hotel.phone}<br />{b.hotel.whatsapp && b.hotel.whatsapp !== b.hotel.phone ? `WhatsApp ${b.hotel.whatsapp}` : ""}</p>

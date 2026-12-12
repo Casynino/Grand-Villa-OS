@@ -14,45 +14,26 @@ import { useT } from "@/i18n/client";
  * its small building blocks.
  */
 
-export const card = "rounded-3xl bg-(--vr-card) ring-1 ring-(--vr-line)";
-export const caps = "text-[10.5px] font-semibold uppercase tracking-[0.2em] text-(--vr-muted)";
+export const card = "rounded-lg bg-(--vr-card) ring-1 ring-(--vr-line)";
+export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
 export const sectionTitle = "font-display text-[24px] font-semibold leading-none lg:text-[28px]";
 /** The one gold button of the card — the restaurant banner's pill: a dark dot with the arrow, then the words. */
 export const goldButton =
   "inline-flex max-w-full items-center gap-2 rounded-full bg-(--vr-gold) py-1 pl-1 pr-3.5 text-[13px] font-semibold text-(--vr-ink) shadow-[0_10px_24px_-14px_rgba(192,165,75,0.8)] transition hover:brightness-105 active:scale-[0.99] motion-reduce:active:scale-100";
 export const goldDot = "grid size-7 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)";
 
-/**
- * The banner every state of the page opens with — the restaurant banner's look (owner, 2026-10-05: "the same look as
- * the restaurant one, but better"): a compact dark card, the words on the left, the room on a round photo on the
- * right (three on computers), never words over a photo. Tap a photo to see them all.
- */
+/** The banner every state of the page opens with: the room's photo, and the words on solid green beside it (under it on a phone). Tap the photo to see them all. */
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
-  const three = photos.slice(0, 3);
   return (
-    <section aria-label={title} className="relative mt-3 overflow-hidden rounded-3xl bg-(--vr-dark) text-white shadow-[0_24px_50px_-34px_rgba(27,35,28,0.9)] sm:mt-4">
-      <div aria-hidden className="pointer-events-none absolute -left-10 -top-16 size-52 rounded-full bg-(--vr-gold)/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-24 right-1/4 hidden size-72 rounded-full bg-(--vr-gold)/[0.07] blur-3xl lg:block" />
+    <section aria-label={title} className="mt-3 grid overflow-hidden rounded-lg bg-(--vr-dark) text-white sm:mt-4 sm:grid-cols-[1fr_1.1fr]">
       {photos[0] && (
-        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })}
-          className={cn("absolute -right-8 top-1/2 size-[150px] -translate-y-1/2 overflow-hidden rounded-full shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)] ring-4 ring-white/10 transition hover:ring-(--vr-gold)/50 sm:right-8 sm:size-[190px]", three.length >= 3 && "lg:hidden")}>
-          <Photo src={photos[0]} alt={title} eager sizes="190px" />
+        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative h-40 overflow-hidden sm:order-last sm:h-auto sm:min-h-64">
+          <Photo src={photos[0]} alt={title} eager sizes="(min-width:640px) 560px, 100vw" />
+          {photos.length > 1 && <span aria-hidden className="absolute bottom-2 right-2 rounded-sm bg-black/65 px-2 py-0.5 text-[11.5px] font-medium tabular-nums">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
         </button>
       )}
-      {/* Computers: three of the room's photos side by side, the middle one larger */}
-      {three.length >= 3 && (
-        <div className="absolute right-10 top-1/2 hidden -translate-y-1/2 items-center lg:flex xl:right-14">
-          {three.map((src, i) => (
-            <button key={src} type="button" onClick={() => onPhotos(i)} aria-label={t("{title} — photo {n}", { title, n: i + 1 })}
-              className={cn("relative shrink-0 overflow-hidden rounded-full shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)] ring-4 ring-(--vr-dark) transition hover:ring-(--vr-gold)/50",
-                i === 1 ? "z-10 -mx-7 size-[200px] xl:size-[220px]" : "size-[150px] opacity-90 xl:size-[165px]")}>
-              <Photo src={src} alt="" eager={i === 1} sizes="220px" />
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="relative max-w-[64%] p-4 sm:max-w-[60%] sm:p-6 lg:max-w-[46%] lg:px-8 lg:py-7 motion-safe:animate-[gvh-fade_0.7s_ease-out_both]">{children}</div>
+      <div className="p-4 sm:p-6 lg:px-8 lg:py-7">{children}</div>
     </section>
   );
 }
@@ -71,7 +52,7 @@ export function QuickLink({ icon: Icon, label, onClick, href, external }: {
 export function QuickRow({ children }: { children: React.ReactNode }) {
   const t = useT();
   return (
-    <nav aria-label={t("Quick links")} className="mt-2.5 grid grid-flow-col auto-cols-fr divide-x divide-(--vr-line) rounded-2xl bg-(--vr-card) ring-1 ring-(--vr-line) lg:max-w-xl">
+    <nav aria-label={t("Quick links")} className="mt-2.5 grid grid-flow-col auto-cols-fr divide-x divide-(--vr-line) rounded-md bg-(--vr-card) ring-1 ring-(--vr-line) lg:max-w-xl">
       {children}
     </nav>
   );
@@ -97,7 +78,7 @@ export function BottomSheet({ open, onClose, label, children }: { open: boolean;
             onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 600) onClose(); }}
             initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className="vr relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-[28px]">
+            className="vr relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-lg">
             <div onPointerDown={(e) => drag.start(e)} className="flex cursor-grab touch-none justify-center pb-1 pt-2.5 sm:hidden" aria-hidden>
               <span className="h-1.5 w-10 rounded-full bg-(--vr-line)" />
             </div>

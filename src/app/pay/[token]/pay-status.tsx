@@ -79,7 +79,7 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
   const paid = v.status === "PAID";
   const waiting = v.status === "PENDING";
   return (
-    <section className="mt-2 overflow-hidden rounded-3xl bg-(--vr-card) shadow-[0_18px_40px_-28px_rgba(0,0,0,0.5)] ring-1 ring-(--vr-line)">
+    <section className="mt-2 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_18px_40px_-28px_rgba(0,0,0,0.5)] ring-1 ring-(--vr-line)">
       <div className={cn("px-5 pb-5 pt-6 text-center", paid ? "bg-emerald-50" : waiting ? "" : "bg-rose-50/60")}>
         <span className={cn("mx-auto grid size-16 place-items-center rounded-full", paid ? "bg-emerald-500 text-white" : waiting ? "bg-(--vr-gold-soft) text-(--vr-gold-ink)" : "bg-rose-100 text-rose-600")}>
           {paid ? <Check className="size-8" strokeWidth={3} /> : waiting ? <Smartphone className="size-7" /> : <X className="size-8" />}
@@ -99,14 +99,14 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
               <li className="flex gap-3"><Step n={2} />{t("Open it on your phone and enter your mobile-money PIN.")}</li>
               <li className="flex gap-3"><Step n={3} />{t("This page confirms by itself — you can leave it open.")}</li>
             </ol>
-            <p className="flex items-center justify-center gap-2 rounded-2xl bg-(--vr-bg) px-3 py-2.5 text-[13px] text-(--vr-muted)"><Loader2 className="size-4 animate-spin" />{t("Waiting for your approval…")}</p>
+            <p className="flex items-center justify-center gap-2 rounded-md bg-(--vr-bg) px-3 py-2.5 text-[13px] text-(--vr-muted)"><Loader2 className="size-4 animate-spin" />{t("Waiting for your approval…")}</p>
             <button type="button" onClick={cancel} disabled={pending} className="w-full text-center text-[13px] font-medium text-(--vr-muted) underline-offset-4 hover:underline">{t("Cancel — I will pay another way")}</button>
           </>
         )}
         {paid && (
           <>
             {v.message && <p className="rounded-xl bg-amber-50 px-3 py-2 text-center text-[13px] text-amber-800">{words(v.message, t)}</p>}
-            <dl className="divide-y divide-(--vr-line) rounded-2xl ring-1 ring-(--vr-line)">
+            <dl className="divide-y divide-(--vr-line) rounded-md ring-1 ring-(--vr-line)">
               <Row k={t("Amount")} v={tzs(v.amount)} />
               <Row k={t("For")} v={t(v.what)} />
               <Row k={t("Paid")} v={v.paidAt ? new Date(v.paidAt).toLocaleString(t.intl, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"} />

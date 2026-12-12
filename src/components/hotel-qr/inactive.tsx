@@ -16,14 +16,12 @@ export async function QrMessage({ hotel, title, message, website = true }: {
   const btn = "inline-flex h-12 items-center justify-center gap-2 rounded-full text-[14px] font-semibold transition";
   return (
     <main className="vr relative grid min-h-svh place-items-center overflow-hidden bg-(--vr-dark) px-4 py-10 text-white">
-      <div aria-hidden className="pointer-events-none absolute -left-24 -top-28 size-80 rounded-full bg-(--vr-gold)/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 size-96 rounded-full bg-(--vr-gold)/[0.06] blur-3xl" />
       <div className="relative w-full max-w-sm text-center">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-(--vr-dark) ring-[1.5px] ring-(--vr-gold)/60">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full" />
         </span>
-        <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/55">{hotel.name}</p>
+        <p className="mt-4 text-[11.5px] font-semibold  text-white/55">{hotel.name}</p>
         <h1 className="mt-3 font-display text-[32px] font-semibold leading-[1.05]">{t(title)}</h1>
         <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-white/70">{t(message)}</p>
         <div className="mt-7 grid gap-2.5">

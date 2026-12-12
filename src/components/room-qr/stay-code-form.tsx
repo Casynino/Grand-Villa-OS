@@ -6,14 +6,14 @@ import { openStayAction } from "@/app/r/[token]/actions";
 import { useT } from "@/i18n/client";
 
 /** The guest's 4-digit stay code — on the dark card of the room page and the Spin to Win page. */
-export function StayCodeForm({ token, hint }: { token: string; hint?: string }) {
+export function StayCodeForm({ token, card = "room", hint }: { token: string; card?: "room" | "spin"; hint?: string }) {
   const t = useT();
   const router = useRouter();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const send = () => start(async () => {
-    const r = await openStayAction({ token, code });
+    const r = await openStayAction({ token, code, card });
     if (r.ok) { setError(null); router.refresh(); return; }
     setError(r.error); setCode("");
   });

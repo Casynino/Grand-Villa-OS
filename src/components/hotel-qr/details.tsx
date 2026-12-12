@@ -66,7 +66,7 @@ export function Extras({ open, onOpen, d, errors, onChange, checkInTime, checkIn
     d.arrivalTime && t("arriving {time}", { time: d.arrivalTime }), d.specialRequest.trim() && t("a request"), d.pickup && t("airport pickup"), d.email.trim() && t("email"),
   ].filter(Boolean) as string[];
   return (
-    <div className="rounded-2xl ring-1 ring-(--vr-line)">
+    <div className="rounded-md ring-1 ring-(--vr-line)">
       <button type="button" onClick={() => onOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 px-4 py-3.5 text-left">
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block text-[14px] font-semibold">{t("Arrival time, a request or airport pickup")}</span>
@@ -95,7 +95,7 @@ export function Extras({ open, onOpen, d, errors, onChange, checkInTime, checkIn
           </Field>
 
           {/* Airport pickup */}
-          <div className="overflow-hidden rounded-2xl bg-(--vr-bg)/60 ring-1 ring-(--vr-line)">
+          <div className="overflow-hidden rounded-md bg-(--vr-bg)/60 ring-1 ring-(--vr-line)">
             <button type="button" role="switch" aria-checked={d.pickup} onClick={() => onChange({ pickup: !d.pickup })} className="flex w-full items-center gap-3 px-3.5 py-3 text-left">
               <span className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", d.pickup ? "bg-(--vr-dark) text-(--vr-gold)" : "bg-(--vr-card) text-(--vr-gold-ink) ring-1 ring-(--vr-line)")}><Plane className="size-4" /></span>
               <span className="min-w-0 flex-1 leading-tight">

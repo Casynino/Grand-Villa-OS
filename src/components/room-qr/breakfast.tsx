@@ -51,7 +51,7 @@ export function BreakfastCard({ breakfast: b, onMore, className }: { breakfast: 
   }, [b.now, b.changesInMs, router]);
 
   return (
-    <button type="button" id="breakfast" onClick={onMore} className={cn("flex min-h-14 w-full scroll-mt-3 items-center gap-3 rounded-2xl bg-(--vr-card) px-3 py-2 text-left ring-1 ring-(--vr-line) transition active:scale-[0.99]", className)}>
+    <button type="button" id="breakfast" onClick={onMore} className={cn("flex min-h-14 w-full scroll-mt-3 items-center gap-3 rounded-md bg-(--vr-card) px-3 py-2 text-left ring-1 ring-(--vr-line) transition active:scale-[0.99]", className)}>
       <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-(--vr-gold-soft) text-(--vr-gold-ink)"><Coffee className="size-[17px]" /></span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13.5px] font-semibold leading-tight">{t("Your breakfast is on us")}</span>

@@ -40,13 +40,12 @@ export const useMeetingInsight = (roomId: string, enabled: boolean) => useInsigh
 
 // ───────────────────────── shared parts (rooms, the meeting room — like the table card) ─────────────────────────
 
-function Head({ number, title, dot, status, subtitle, glow, minis }: {
-  number: string; title: string; dot: string; status: string; subtitle: string; glow: string; minis: { label: string; value: string; strong?: boolean }[];
+function Head({ number, title, dot, status, subtitle, minis }: {
+  number: string; title: string; dot: string; status: string; subtitle: string; minis: { label: string; value: string; strong?: boolean }[];
 }) {
   const t = useT();
   return (
     <div className="relative overflow-hidden bg-[#1d2a21] px-5 py-5 text-white">
-      <div aria-hidden className={cn("absolute -right-16 -top-20 size-56 rounded-full blur-3xl", glow)} />
       <DialogClose render={<button type="button" aria-label={t("Close")} className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" />}>
         <span aria-hidden className="text-lg leading-none">×</span>
       </DialogClose>
@@ -153,7 +152,7 @@ export function InsightHeader({ room, overdue, data }: { room: RoomBoardRoom; ov
   const meta = ROOM_STATUS_META[room.displayStatus];
   return (
     <Head number={room.number} title={t("Room {room}", { room: room.number })} dot={overdue ? "bg-rose-500" : meta.dot} status={overdue ? t("Checkout overdue") : t(meta.label)}
-      subtitle={`${t(room.roomType.name)} · ${t("TZS {amount} a night", { amount: n(room.roomType.baseRate) })}`} glow="bg-violet-500/20"
+      subtitle={`${t(room.roomType.name)} · ${t("TZS {amount} a night", { amount: n(room.roomType.baseRate) })}`}
       minis={[
         { label: t("Earned · {month}", { month: data ? monthName(data.month.label, t) : t("this month") }), value: data ? (data.month.earned ? n(data.month.earned) : "—") : "…", strong: true },
         { label: t("Nights sold"), value: data ? `${data.month.nights}${data.month.dayUse ? ` + ${data.month.dayUse}` : ""}` : "…" },
@@ -203,7 +202,7 @@ export function MeetingInsightHeader({ room, status, data }: { room: RoomBoardRo
   const t = useT();
   return (
     <Head number={room.number} title={t(room.roomType.name)} dot={ROOM_STATUS_META[status as keyof typeof ROOM_STATUS_META]?.dot ?? "bg-emerald-500"} status={t(MEETING_ROOM_STATUS_LABEL[status] ?? status)}
-      subtitle={t("TZS {amount} per booking · by time", { amount: n(room.roomType.baseRate) })} glow="bg-emerald-500/20"
+      subtitle={t("TZS {amount} per booking · by time", { amount: n(room.roomType.baseRate) })}
       minis={[
         { label: t("Income · {month}", { month: data ? monthName(data.month.label, t) : t("this month") }), value: data ? (data.month.income ? n(data.month.income) : "—") : "…", strong: true },
         { label: t("Bookings"), value: data ? String(data.month.bookings) : "…" },

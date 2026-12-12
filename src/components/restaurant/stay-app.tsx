@@ -204,7 +204,7 @@ function BillCard({ stay, info, payInCard, onPay }: { stay: GuestStay; info: Sta
           <h2 id="bill-title" className={sectionTitle}>{t("Your bill")}</h2>
           <p className="mt-1.5 text-[13px] text-(--vr-muted)">{stay.status === "CHECKED_IN" ? t("Extras are added as you go.") : t("Your stay and what is paid.")}</p>
         </div>
-        <Link href={info.billHref} className="-mt-2.5 inline-flex min-h-11 shrink-0 items-center gap-0.5 text-[13px] font-medium text-(--vr-gold-ink) hover:underline">{t("Full bill")}<ChevronRight className="size-4" /></Link>
+        {m && <Link href={info.billHref} className="-mt-2.5 inline-flex min-h-11 shrink-0 items-center gap-0.5 text-[13px] font-medium text-(--vr-gold-ink) hover:underline">{t("Full bill")}<ChevronRight className="size-4" /></Link>}
       </div>
       <div className={cn(card, "mt-3 p-4 sm:p-5")}>
         {m && m.total > 0 ? (
@@ -391,7 +391,7 @@ function WifiPanel({ info }: { info: StayInfo }) {
           </button>
           {qr && (
             <div className="flex flex-col items-center gap-2 pb-2 pt-1">
-              <div className="size-44 rounded-2xl bg-white p-3 ring-1 ring-(--vr-line)" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
+              <div className="size-44 rounded-md bg-white p-3 ring-1 ring-(--vr-line)" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
                 dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#141b15", "M") }} />
               <p className="text-center text-[12.5px] text-(--vr-muted)">{t("Point the other phone's camera at it to join.")}</p>
             </div>

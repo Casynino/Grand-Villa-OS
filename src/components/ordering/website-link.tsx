@@ -25,13 +25,13 @@ export function WebsiteLink({ hotel, className, word = true }: { hotel: string; 
 }
 
 /** At the bottom: what is there, and the link — one quiet line. */
-export function WebsiteLine({ hotel, className, link }: { hotel: string; className?: string; link?: string }) {
+export function WebsiteLine({ className, link }: { className?: string; link?: string }) {
   const t = useT();
   return (
     <p className={cn("text-center text-[13px] leading-relaxed", className)}>
       <span className="opacity-70">{t("Rooms, photos, the restaurant and more.")}</span>{" "}
       <a href={SITE} target="_blank" rel="noopener" className={cn("inline-flex items-center gap-1 whitespace-nowrap font-semibold underline-offset-4 hover:underline", link)}>
-        {t("Visit the {hotel} website", { hotel })}<ArrowUpRight className="size-3.5" /><span className="sr-only"> {t("(opens in a new tab)")}</span>
+        {t("Visit our website")}<ArrowUpRight className="size-3.5" /><span className="sr-only"> {t("(opens in a new tab)")}</span>
       </a>
     </p>
   );

@@ -23,7 +23,7 @@ import { postMovement } from "@/server/services/finance";
 import { checkOut } from "@/server/services/reservations";
 import { recordCompanyPayment } from "@/server/services/company-billing";
 import { refreshOverdueInvoices } from "@/server/services/invoices";
-import { createRestaurantOrder, setOrderStatus, ORDER_FLOW } from "@/server/services/restaurant";
+import { createRestaurantOrder, setOrderItemPrepared, setOrderStatus, ORDER_FLOW } from "@/server/services/restaurant";
 import { createServiceRequest } from "@/server/services/requests";
 import { requestTransportForReservation } from "@/server/services/transport";
 import { addHandoverNote } from "@/server/services/shifts";
@@ -70,7 +70,7 @@ function makeBooker(me: Actor, made: string[]) {
         return await bookAs(t.id);
       } catch (e) {
         lastErr = e;
-        if (!(e instanceof Error) || !/fully booked|not free|no .*available|fits up to|just booked/i.test(e.message)) throw e;
+        if (!(e instanceof Error) || !/fully booked|not free|no .*available|fits up to|just booked|no longer available/i.test(e.message)) throw e;
       }
     }
     throw lastErr;
@@ -88,7 +88,7 @@ function makeBooker(me: Actor, made: string[]) {
             const r = await create(roomTypeId, room.id);
             if (rank(room.status) === 1) await db.room.update({ where: { id: room.id }, data: { status: "READY" } });
             return r;
-          } catch (e) { err = e; if (!(e instanceof Error) || !/just booked|not free|fully booked/i.test(e.message)) throw e; }
+          } catch (e) { err = e; if (!(e instanceof Error) || !/just booked|not free|fully booked|no longer available/i.test(e.message)) throw e; }
         }
         throw err;
       }
@@ -263,7 +263,7 @@ async function money() {
   const today = await businessToday();
   // Never in the future: today's entries are placed before "now".
   const at = (daysAgo: number, hour: number) => new Date(Math.min(zonedInstant(addDays(today, -daysAgo), hour * 60, TZ).getTime(), Date.now() - (daysAgo + 1) * 10 * 60_000));
-  const acct = async (code: string) => (await db.moneyAccount.findUniqueOrThrow({ where: { code } })).id;
+  const acct = async (code: string) => (await db.moneyAccount.findUnique({ where: { code } }) ?? await db.moneyAccount.findFirstOrThrow({ where: { isActive: true }, orderBy: { sortOrder: "asc" } })).id;
   const [cash, lipa, mpesa, crdb, nmb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "BANK", "NMB_BANK"].map(acct));
 
   // ── Room payments (bookings for the coming weeks, paid now; dated over the last week) ──
@@ -329,7 +329,7 @@ async function world() {
   const u = await db.user.findUniqueOrThrow({ where: { id: me.userId! }, include: { role: true } });
   const staffActor = { userId: u.id, label: u.fullName, permissions: me.permissions!, roleCode: u.role.code };
   const today = await businessToday();
-  const acct = async (code: string) => (await db.moneyAccount.findUniqueOrThrow({ where: { code } })).id;
+  const acct = async (code: string) => (await db.moneyAccount.findUnique({ where: { code } }) ?? await db.moneyAccount.findFirstOrThrow({ where: { isActive: true }, orderBy: { sortOrder: "asc" } })).id;
   const [cash, lipa, mpesa, crdb, nmb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "BANK", "NMB_BANK"].map(acct));
   const used = await db.guest.findMany({ where: { phone: { startsWith: PHONE_PREFIX } }, select: { phone: true } });
   let n = Math.max(80, ...used.map((g) => Number(g.phone!.slice(PHONE_PREFIX.length)) || 0)) + 1;
@@ -355,12 +355,12 @@ async function world() {
 
   // ── A month of past stays (reports, occupancy, guest history) ──
   const history: [string, string, string, number, number, string][] = [
-    ["Hassan Mwinyi", "PREMIUM", "WEBSITE", 29, 2, crdb], ["Anna Swai", "STANDARD", "BOOKING_COM", 27, 3, crdb],
+    ["Hassan Mwinyi", "PREMIUM", "WEBSITE", 29, 2, crdb], ["Anna Swai", "PREMIUM", "BOOKING_COM", 27, 3, crdb],
     ["Emmanuel Ngowi", "PREMIUM", "PHONE", 25, 1, cash], ["Zawadi Mollel", "PREMIUM", "WHATSAPP", 23, 2, lipa],
     ["Frank Massawe", "PREMIUM", "DIRECT", 21, 4, nmb], ["Doris Shayo", "PREMIUM", "INSTAGRAM", 18, 2, mpesa],
-    ["Idd Rashid", "STANDARD", "WALK_IN", 16, 1, cash], ["Catherine Lema", "PREMIUM", "EXPEDIA", 14, 3, crdb],
+    ["Idd Rashid", "PREMIUM", "WALK_IN", 16, 1, cash], ["Catherine Lema", "PREMIUM", "EXPEDIA", 14, 3, crdb],
     ["Yusuf Abdallah", "PREMIUM", "PHONE", 11, 2, lipa], ["Pendo Mushi", "PREMIUM", "WEBSITE", 9, 1, mpesa],
-    ["George Kweka", "PREMIUM", "BOOKING_COM", 7, 2, crdb], ["Rukia Salum", "STANDARD", "WHATSAPP", 5, 2, cash],
+    ["George Kweka", "PREMIUM", "BOOKING_COM", 7, 2, crdb], ["Rukia Salum", "PREMIUM", "WHATSAPP", 5, 2, cash],
     ["Michael Temba", "PREMIUM", "DIRECT", 4, 1, nmb], ["Esther Nyerere", "PREMIUM", "PHONE", 3, 1, lipa],
   ];
   for (const [name, code, source, daysAgo, nights, account] of history) await pastStay({ name, code, source, daysAgo, nights, account });
@@ -370,7 +370,7 @@ async function world() {
   const ports = await db.corporateCustomer.create({ data: { companyName: "Dar Port Logistics (test)", contactPerson: "Salim Juma", phone: phone(n++), paymentTermDays: 14, creditLimit: 1_500_000, billingNotes: TAG } });
   await pastStay({ name: "Kelvin Mtui", code: "PREMIUM", source: "CORPORATE", daysAgo: 34, nights: 2, companyId: breweries.id });
   await pastStay({ name: "Janeth Kimaro", code: "PREMIUM", source: "CORPORATE", daysAgo: 12, nights: 1, companyId: breweries.id });
-  await pastStay({ name: "Abdul Karim", code: "STANDARD", source: "CORPORATE", daysAgo: 26, nights: 3, companyId: ports.id });
+  await pastStay({ name: "Abdul Karim", code: "PREMIUM", source: "CORPORATE", daysAgo: 26, nights: 3, companyId: ports.id });
   // The breweries paid their oldest invoice by bank transfer.
   const oldest = await db.invoice.findFirst({ where: { corporateCustomerId: breweries.id }, orderBy: { issueDate: "asc" } });
   if (oldest) await recordCompanyPayment({ companyId: breweries.id, amount: oldest.netAmount, accountId: crdb, reference: "TEST-TT-SBL" }, staffActor);
@@ -392,7 +392,11 @@ async function world() {
   const order = async (o: Parameters<typeof createRestaurantOrder>[0], to: RestaurantOrderStatus, at?: Date) => {
     const x = await createRestaurantOrder(o, me, at);
     const flow = ORDER_FLOW[o.type];
-    for (const st of flow.slice(1, flow.indexOf(to) + 1)) await setOrderStatus(x.id, st, me);
+    for (const st of flow.slice(1, flow.indexOf(to) + 1)) {
+      // The kitchen ticks every dish before an order is ready.
+      if (st === "READY") for (const i of await db.restaurantOrderItem.findMany({ where: { orderId: x.id, preparedAt: null } })) await setOrderItemPrepared(x.id, i.id, true, me);
+      await setOrderStatus(x.id, st, me).catch((e: Error) => { if (!/completes by itself/.test(e.message)) throw e; });
+    }
     return x;
   };
   const I = (id: string, quantity = 1) => ({ menuItemId: id, quantity });

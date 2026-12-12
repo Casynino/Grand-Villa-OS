@@ -55,7 +55,7 @@ export function QrPreview({ card, hotel, phone, printHref, fileName, className }
           ? t("Put it on restaurant tables, the bar and reception — anyone can order (dine in, takeaway, pickup).")
           : card.kind === "booking"
             ? t("Put it at reception, the entrance, in rooms and on flyers — guests see our rooms, pick their dates, book and pay.")
-            : t("Put it in the room. Scanning it opens the guest checked in to this room right now — their stay, bill and ordering. When the room is free it shows the room and the menu.")}</p>
+            : t("Put it in the room. Anyone who scans it sees the room and the menu; the guest staying here types their 4-digit stay code to order to the room and see their bill.")}</p>
         <div className="flex flex-wrap justify-center gap-2 @[30rem]:justify-start">
           <Button size="sm" disabled={busy} onClick={download}>{busy ? <Loader2 className="animate-spin" /> : <Download />}{t("Download")}</Button>
           <a href={printHref} target="_blank" rel="noopener" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted"><Printer className="size-4" />{t("Print")}</a>

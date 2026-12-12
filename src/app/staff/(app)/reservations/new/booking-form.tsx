@@ -840,7 +840,6 @@ export function BookingForm(props: {
         <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_22px_48px_-24px_rgba(29,40,30,0.45)]">
           {/* Dates */}
           <div className="relative overflow-hidden bg-[#1d2a21] px-5 pb-5 pt-4 text-white">
-            <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[oklch(0.75_0.13_80)]/25 blur-3xl" />
             <div className="relative flex items-center justify-between">
               <p className="text-xs font-semibold text-(--staff-gold)">{MODES.find((x) => x.m === mode)!.label}</p>
               <span className="text-xs font-medium text-white/40">The Grand Villa</span>

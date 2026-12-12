@@ -71,7 +71,6 @@ export default async function ReportsPage({ searchParams }: PageProps<"/staff/re
       {/* Slim header */}
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card print:hidden">
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <div aria-hidden className="pointer-events-none absolute -left-16 -top-20 size-56 rounded-full bg-[oklch(0.75_0.12_80/0.10)] blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[#1d2a21]"><FileClock className="size-6" /></span>

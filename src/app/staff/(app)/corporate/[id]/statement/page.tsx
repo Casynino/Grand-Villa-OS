@@ -54,7 +54,6 @@ export default async function StatementPage({ params, searchParams }: PageProps<
 
       <article id="statement-doc" className="group/doc mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl bg-white text-[#1e251e] shadow-[0_40px_80px_-40px_rgba(29,40,30,0.55)] print:max-w-none print:rounded-none print:shadow-none" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
         <header data-break className="relative overflow-hidden bg-[#1d2a21] px-8 py-7 text-white sm:px-10">
-          <div className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-[#baa24f]/25 blur-3xl" />
           <div className="relative flex flex-wrap items-start justify-between gap-6">
             <div className="flex items-center gap-4">
               <Image src="/brand/logo-192.png" alt="" width={52} height={52} />

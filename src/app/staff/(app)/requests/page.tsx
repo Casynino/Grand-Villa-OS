@@ -76,8 +76,6 @@ export default async function RequestsPage() {
     <div className="w-full space-y-5">
       <LiveRefresh every={10} active />
       <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-sky-500/20 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[oklch(0.75_0.13_80)]/10 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-500/20 text-sky-100 ring-1 ring-sky-300/30"><ConciergeBell className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">

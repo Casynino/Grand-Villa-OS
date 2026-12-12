@@ -43,7 +43,7 @@ export function DatesSheet({ open, onClose, onSubmit, initial, window: w, types,
             onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 600) onClose(); }}
             initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className="vr relative max-h-[94svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-[28px]">
+            className="vr relative max-h-[94svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-lg">
             <div onPointerDown={(e) => drag.start(e)} className="flex cursor-grab touch-none justify-center pb-1 pt-2.5 sm:hidden" aria-hidden>
               <span className="h-1.5 w-10 rounded-full bg-(--vr-line)" />
             </div>
@@ -138,7 +138,7 @@ function DatesForm({ initial, w, types, closed, phone, onSubmit }: {
       )}
 
       {closed ? (
-        <div className="mt-5 rounded-2xl bg-(--vr-gold-soft) p-3.5 text-[13px] text-(--vr-ink)/85">
+        <div className="mt-5 rounded-md bg-(--vr-gold-soft) p-3.5 text-[13px] text-(--vr-ink)/85">
           <p>{t(closed)}</p>
           {phone && <a href={telHref(phone)} className={cn(lightButton, "mt-3 h-11 w-full text-[14px]")}><Phone className="size-4 text-(--vr-gold-ink)" />{t("Call {phone}", { phone })}</a>}
         </div>
@@ -156,7 +156,7 @@ function DateTile({ label, value, min, max, onChange }: { label: string; value: 
   const t = useT();
   const ref = useRef<HTMLInputElement>(null);
   return (
-    <label className="relative block cursor-pointer rounded-2xl bg-(--vr-bg) px-3.5 py-3 ring-1 ring-(--vr-line) transition focus-within:ring-2 focus-within:ring-(--vr-gold) hover:ring-(--vr-gold)">
+    <label className="relative block cursor-pointer rounded-md bg-(--vr-bg) px-3.5 py-3 ring-1 ring-(--vr-line) transition focus-within:ring-2 focus-within:ring-(--vr-gold) hover:ring-(--vr-gold)">
       <span className={caps}>{label}</span>
       <span className="mt-1 flex items-center gap-2 text-[16px] font-semibold">
         <CalendarDays className="size-4 shrink-0 text-(--vr-gold-ink)" /><span className="truncate">{isBusinessDate(value) ? dayWeek(value, t) : t("Choose")}</span>

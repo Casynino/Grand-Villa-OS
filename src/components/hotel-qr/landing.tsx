@@ -63,7 +63,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
         <div className={cn(containers.wide, "flex flex-1 flex-col justify-end pb-[calc(2.75rem+env(safe-area-inset-bottom))] pt-8 sm:pb-16 lg:pb-14 lg:pt-[calc(var(--pub-header-h)+3rem)]")}>
           <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
             <div className="max-w-3xl">
-              <Eyebrow rule className="whitespace-nowrap max-[359px]:text-[10px] max-[359px]:tracking-[0.16em] max-[359px]:before:hidden">{hero.eyebrow}</Eyebrow>
+              <Eyebrow rule className="whitespace-nowrap max-[359px]:text-[11.5px] max-[359px]:tracking-[0.16em] max-[359px]:before:hidden">{hero.eyebrow}</Eyebrow>
               <Display id="qr-hero-title" className={cn("mt-5 sm:mt-6", heroCss.sheen)}>{hotel.name}</Display>
               <p className={cn(typeScale.subheading, "mt-4 text-pub-fg")}>{hero.title} <Accent>{hero.accent}</Accent></p>
               {closed ? (
@@ -105,7 +105,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
           { id: "find", label: t("Find us"), src: explore.hotel.filter((p) => p.label === "Outside").find((p) => p.width > p.height)?.src ?? explore.hotel[0]?.src },
         ]} />
         {/* Phones: the way to the full website, in words, right under the opening (owner, 2026-10-11). */}
-        <WebsiteLine hotel={hotel.name} className="pt-5 text-(--vr-ink) lg:hidden" link="text-(--vr-gold-ink)" />
+        <WebsiteLine className="pt-5 text-(--vr-ink) lg:hidden" link="text-(--vr-gold-ink)" />
 
         {/* ── A booking made a moment ago in this tab ── */}
         {last && (
@@ -185,7 +185,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
               <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-(--vr-muted)"><Lock className="size-3 text-(--vr-gold-ink)" />{t.rich("Secure payment by <b>NTZS</b>", { b: (c) => <span className="font-semibold tracking-wide text-(--vr-ink)/80">{c}</span> })}</p>
             </div>
           )}
-          <WebsiteLine hotel={hotel.name} className="mt-1 text-(--vr-ink)" link="text-(--vr-gold-ink)" />
+          <WebsiteLine className="mt-1 text-(--vr-ink)" link="text-(--vr-gold-ink)" />
         </footer>
       </div>
 
@@ -256,7 +256,7 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
         <Rail label={t("Photos of {name}", { name })}>
           {photos.map((p, k) => (
             <button key={`${p.src}-${k}`} type="button" onClick={() => view(photos, k)} aria-label={t("See {photo} full screen", { photo: p.alt })}
-              className={cn("group relative aspect-[4/3] shrink-0 snap-start overflow-hidden rounded-[22px] bg-(--vr-line)",
+              className={cn("group relative aspect-[4/3] shrink-0 snap-start overflow-hidden rounded-lg bg-(--vr-line)",
                 many ? "w-[86%] sm:w-[62%] lg:w-[86%]" : "w-full", wide && many && "lg:w-[64%]")}>
               <Photo src={p.src} alt={p.alt} sizes={wide ? "(min-width:1024px) 520px, 86vw" : "(min-width:1024px) 520px, (min-width:640px) 62vw, 86vw"} eager={first && k === 0}
                 imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
@@ -326,7 +326,7 @@ function HotelMosaic({ photos }: { photos: ExplorePhoto[] }) {
             const last = k === tiles.length - 1 && rest > 0;
             return (
               <button key={p.src} type="button" onClick={() => view(all, photos.indexOf(p))} aria-label={last ? t("See all {n} photos", { n: photos.length }) : t("See {photo} full screen", { photo: photoAlt(p.alt, t) })}
-                className={cn("group relative overflow-hidden rounded-[20px] bg-(--vr-line)", shape[k], tiles.length === 4 && k === 3 && "col-span-2 lg:col-span-1")}>
+                className={cn("group relative overflow-hidden rounded-lg bg-(--vr-line)", shape[k], tiles.length === 4 && k === 3 && "col-span-2 lg:col-span-1")}>
                 <Photo src={p.src} alt={photoAlt(p.alt, t)} sizes={k === 0 ? "(min-width:1024px) 620px, 50vw" : "(min-width:1024px) 310px, 50vw"}
                   imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.04] motion-reduce:group-hover:scale-100" />
                 {last && (
@@ -352,7 +352,6 @@ function Food({ food }: { food: QrExplore["food"] }) {
   const hours = [food.restaurantHours && t("Kitchen {hours}", { hours: t(food.restaurantHours) }), food.barHours && t("Bar {hours}", { hours: t(food.barHours) })].filter(Boolean).join(" · ");
   return (
     <section id="food" aria-labelledby="food-title" className="relative mt-16 scroll-mt-0 overflow-hidden bg-(--vr-dark) py-14 text-white lg:mt-28 lg:py-24">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-(--vr-gold)/10 blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
           <SectionHead id="food-title" dark eyebrow={t("Restaurant & bar")} title={t("Food & drinks")}
@@ -364,7 +363,7 @@ function Food({ food }: { food: QrExplore["food"] }) {
             {food.dishes.map((d, k) => (
               <button key={d.key} type="button" onClick={() => view(photos, k)} aria-label={t("{name}, {price} — see the photo", { name: t(d.name), price: tzs(d.price) })}
                 className="group w-[46%] shrink-0 snap-start text-left sm:w-[30%] lg:w-[calc((100%-36px)/4)]">
-                <span className="relative block aspect-square overflow-hidden rounded-[20px] bg-white/5">
+                <span className="relative block aspect-square overflow-hidden rounded-lg bg-white/5">
                   <Image src={d.image} alt={t(d.name)} fill sizes="(min-width:1024px) 300px, (min-width:640px) 30vw, 46vw"
                     className="object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
                 </span>
@@ -410,7 +409,7 @@ function Meeting({ meeting, hotel }: { meeting: NonNullable<QrExplore["meeting"]
         {meeting.photo && (
           <Reveal>
             <button type="button" onClick={() => view([asView(meeting.photo!, t)], 0)} aria-label={t("See {photo} full screen", { photo: photoAlt(meeting.photo.alt, t) })}
-              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-(--vr-line)">
+              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-(--vr-line)">
               <Photo src={meeting.photo.src} alt={photoAlt(meeting.photo.alt, t)} sizes="(min-width:1024px) 720px, 100vw"
                 imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
             </button>
@@ -448,7 +447,7 @@ function FindUs({ hotel, mapHref, photo }: { hotel: QrLanding["hotel"]; mapHref:
       <SectionHead id="find-title" eyebrow={t("Find us")} title={t("Where we are")} line={hotel.address ?? undefined} />
       {photo && (
         <button type="button" onClick={() => view([asView(photo, t)], 0)} aria-label={t("See {photo} full screen", { photo: photoAlt(photo.alt, t) })}
-          className="group relative mt-5 block aspect-[16/9] w-full overflow-hidden rounded-[20px] bg-(--vr-line)">
+          className="group relative mt-5 block aspect-[16/9] w-full overflow-hidden rounded-lg bg-(--vr-line)">
           <Photo src={photo.src} alt={photoAlt(photo.alt, t)} sizes="(min-width:1024px) 560px, 100vw" imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
         </button>
       )}

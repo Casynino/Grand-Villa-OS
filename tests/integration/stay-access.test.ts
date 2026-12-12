@@ -13,6 +13,7 @@ import { checkIn, createReservation } from "@/server/services/reservations";
 import { roomQrCodes } from "@/server/services/room-qr";
 import { openStayAction, placeRoomQrOrderAction, askFromRoomQrAction, payRoomBillOnlineAction } from "@/app/r/[token]/actions";
 import { spinAction } from "@/app/spin/[token]/actions";
+import { spinQrCodes } from "@/server/services/spin";
 import { addDays, businessDateOf, zonedInstant } from "@/lib/time/business-date";
 import { managerActor, resetBusinessData, roomType } from "../support/helpers";
 
@@ -30,6 +31,12 @@ async function stayIn(n: number, name: string) {
   await checkIn(r.id, await managerActor(), null, zonedInstant(addDays(t, -1), 15 * 60, TZ));
   await roomQrCodes();
   return { id: r.id, token: (await db.roomQrCode.findUniqueOrThrow({ where: { roomId: room.id } })).token };
+}
+/** The room's Spin to Win card has a code of its own. */
+async function spinCard(reservationId: string) {
+  await spinQrCodes();
+  const { roomId } = await db.reservationRoom.findFirstOrThrow({ where: { reservationId } });
+  return (await db.spinQrCode.findUniqueOrThrow({ where: { roomId: roomId! } })).token;
 }
 const wrong = (id: string) => String((Number(stayCode(id)) + 1) % 10_000).padStart(4, "0");
 const key = "a".repeat(32);
@@ -57,7 +64,7 @@ describe("stay codes", () => {
       await placeRoomQrOrderAction({ token: a.token, items: [{ menuItemId: item.id, quantity: 1 }], clientKey: key }),
       await askFromRoomQrAction({ token: a.token, type: "TOWELS", clientKey: key }),
       await payRoomBillOnlineAction(a.token, { phone: "0754111222", clientKey: key }),
-      await spinAction({ token: a.token, clientKey: key }),
+      await spinAction({ token: await spinCard(a.id), clientKey: key }),
     ];
     for (const r of tries) expect(r).toMatchObject({ ok: false, error: expect.stringContaining("stay code") });
     expect(await db.restaurantOrder.count()).toBe(0);
@@ -71,6 +78,8 @@ describe("stay codes", () => {
     expect((await openStayAction({ token: a.token, code: stayCode(a.id) })).ok).toBe(true);
     await expect(assertRoomOpen(a.token)).resolves.toBeUndefined();
     await expect(assertRoomOpen(b.token)).rejects.toThrow("stay code"); // another room's card stays shut
+    await expect(assertRoomOpen(await spinCard(a.id), "spin")).resolves.toBeUndefined(); // the same stay on its spin card
+    await expect(assertRoomOpen(await spinCard(b.id), "spin")).rejects.toThrow("stay code");
     const item = await db.menuItem.findFirstOrThrow({ where: { isActive: true, isAvailable: true } });
     const o = await placeRoomQrOrderAction({ token: a.token, items: [{ menuItemId: item.id, quantity: 1 }], clientKey: key });
     expect(o.ok).toBe(true);

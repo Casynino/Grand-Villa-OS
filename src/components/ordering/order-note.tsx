@@ -13,24 +13,24 @@ const TONE = {
   card: {
     box: "rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-900 dark:text-amber-200",
     chip: "rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-950 dark:text-amber-100",
-    label: "text-[9.5px] font-semibold uppercase tracking-[0.14em] text-amber-800/70 dark:text-amber-200/60",
-    tag: "rounded-full bg-sky-500/15 px-1.5 py-px text-[9.5px] font-semibold normal-case tracking-normal text-sky-800 dark:text-sky-200",
+    label: "text-[11.5px] font-semibold  text-amber-800/70 dark:text-amber-200/60",
+    tag: "rounded-full bg-sky-500/15 px-1.5 py-px text-[11.5px] font-semibold normal-case tracking-normal text-sky-800 dark:text-sky-200",
     link: "font-semibold text-sky-700 underline-offset-2 hover:underline dark:text-sky-300",
   },
   /** The order sheet (dark). */
   sheet: {
     box: "rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-200 ring-1 ring-inset ring-amber-500/20",
     chip: "rounded-full bg-amber-500/20 px-2 py-0.5 text-[11.5px] font-semibold text-amber-100",
-    label: "text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-200/60",
-    tag: "rounded-full bg-sky-500/15 px-1.5 py-px text-[10px] font-semibold normal-case tracking-normal text-sky-200",
+    label: "text-[11.5px] font-semibold  text-amber-200/60",
+    tag: "rounded-full bg-sky-500/15 px-1.5 py-px text-[11.5px] font-semibold normal-case tracking-normal text-sky-200",
     link: "font-semibold text-sky-300 underline-offset-2 hover:underline",
   },
   /** Printed slips: black on white, no colour needed. */
   print: {
     box: "mt-1 border border-black px-1.5 py-1 text-[11px] text-black",
     chip: "border border-black px-1 font-bold",
-    label: "text-[9px] font-semibold uppercase tracking-wider",
-    tag: "border border-black px-1 text-[9px] normal-case tracking-normal",
+    label: "text-[11.5px] font-semibold ",
+    tag: "border border-black px-1 text-[11.5px] normal-case tracking-normal",
     link: "",
   },
 } as const;

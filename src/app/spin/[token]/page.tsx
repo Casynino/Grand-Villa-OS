@@ -34,23 +34,21 @@ export default async function SpinPage({ params }: { params: Promise<{ token: st
   // A scan is the page being opened — not the page asking again after a spin.
   const opened = !(await headers()).has("rsc");
   const [view, s, user] = await Promise.all([spinView(token, new Date(), { count: opened }), getSettings(), getCurrentUser()]);
-  const locked = view.open && (await roomAccess(token)).locked;
+  const locked = view.open && (await roomAccess(token, "spin")).locked;
   if (view.open && !locked) return <SpinApp token={token} view={view} hotel={s.hotelName} languages={s.enabledLanguages} staff={!!user} />;
 
   const phone = s.phone ? prettyPhone(s.phone) : null;
   return (
     <main className="vr relative grid min-h-svh place-items-center overflow-hidden bg-(--vr-dark) px-4 py-10 text-white">
-      <div aria-hidden className="pointer-events-none absolute -left-24 -top-28 size-80 rounded-full bg-(--vr-gold)/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-20 size-96 rounded-full bg-(--vr-gold)/[0.06] blur-3xl" />
       <LanguageSwitch variant="toggle" languages={s.enabledLanguages} className="absolute right-3 top-3" />
       <div className="relative w-full max-w-sm text-center motion-safe:animate-[gvh-fade_0.7s_ease-out_both]">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-(--vr-dark) ring-[1.5px] ring-(--vr-gold)/60">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full" />
         </span>
-        <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-white/55">{s.hotelName}</p>
+        <p className="mt-4 text-[11.5px] font-semibold  text-white/55">{s.hotelName}</p>
         <h1 className="mt-3 font-display text-[30px] font-semibold leading-[1.08] text-balance">{locked ? t("Enter your stay code to spin") : t("Spin to Win is for our checked-in guests")}</h1>
-        {locked ? <div className="mx-auto mt-6 w-fit max-w-full"><StayCodeForm token={token} /></div> : (
+        {locked ? <div className="mx-auto mt-6 w-fit max-w-full"><StayCodeForm token={token} card="spin" /></div> : (
           <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-white/70">
             {t("Once you have checked in to this room, scan this code again to spin for complimentary treats from our restaurant.")}
           </p>
@@ -60,7 +58,7 @@ export default async function SpinPage({ params }: { params: Promise<{ token: st
             <Phone className="size-3.5 text-(--vr-gold)" />{t("Call reception · {phone}", { phone })}
           </a>
         )}
-        <WebsiteLine hotel={s.hotelName} className="mt-8 text-white/85" link="text-(--vr-gold)" />
+        <WebsiteLine className="mt-8 text-white/85" link="text-(--vr-gold)" />
       </div>
     </main>
   );

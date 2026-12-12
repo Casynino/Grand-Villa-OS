@@ -244,7 +244,6 @@ export function TablesBoard({ places, hotel, phone, canManage, canSetUp = canMan
 
       {/* The top: one tidy card */}
       <header className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
-        <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-emerald-500/[0.08] blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[oklch(0.2_0.03_60)]"><UtensilsCrossed className="size-5" /></span>
           <div className="min-w-[11rem] flex-1">
@@ -467,14 +466,12 @@ function TableDialog({ c, places, hotel, phone, canManage, canSetUp, can, accoun
   const held = s ? s.money : looseMoney(c.loose);
   const waiter = servedBy(c);
   const showWaiter = c.kind === "TABLE" && (!!s || (!!waiter && !c.blocked));
-  const glow = state === "free" ? "bg-[oklch(0.75_0.13_80)]/20" : state === "reserved" ? "bg-violet-500/25" : state === "bill" ? "bg-amber-500/25" : state === "seated" ? "bg-sky-500/25" : "bg-emerald-500/20";
 
   return (
     <Dialog open onOpenChange={(v) => { if (!v) onClose(); }}>
       <DialogContent className="flex max-h-[92svh] flex-col gap-0 overflow-hidden p-0 max-md:overflow-y-auto sm:max-w-4xl">
         {/* Who and where */}
         <div className="relative shrink-0 overflow-hidden bg-[#1d2a21] px-5 py-4 text-white">
-          <div aria-hidden className={cn("pointer-events-none absolute -right-16 -top-20 size-56 rounded-full blur-3xl", glow)} />
           <div className="relative flex items-center gap-3.5 pr-8">
             <span className={cn("grid size-14 shrink-0 place-items-center rounded-2xl text-lg font-bold tabular-nums ring-1", state === "free" ? "bg-white/10 text-white/80 ring-white/15" : cn(STATE[state as TState].pill, "ring-white/10"))}>
               {c.kind === "TABLE" ? `T${c.number}` : isMain ? <QrCode className="size-6" /> : <Store className="size-6" />}

@@ -38,7 +38,7 @@ export function PayOrderOnline({ token, due, live, failed, waits }: {
 
   if (live) {
     return (
-      <Link href={`/pay/${live}`} className="mt-4 flex items-center gap-3 rounded-[24px] bg-(--vr-dark) p-4 text-white ring-1 ring-(--vr-dark)">
+      <Link href={`/pay/${live}`} className="mt-4 flex items-center gap-3 rounded-lg bg-(--vr-dark) p-4 text-white ring-1 ring-(--vr-dark)">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink)"><Loader2 className="size-5 animate-spin" /></span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block text-[15px] font-semibold">{t("Your payment is on its way")}</span>
@@ -59,7 +59,7 @@ export function PayOrderOnline({ token, due, live, failed, waits }: {
   });
 
   return (
-    <section className="mt-4 space-y-3 rounded-[28px] bg-(--vr-card) p-5 ring-1 ring-(--vr-line)">
+    <section className="mt-4 space-y-3 rounded-lg bg-(--vr-card) p-5 ring-1 ring-(--vr-line)">
       <div className="flex items-start justify-between gap-3">
         <div className="leading-tight">
           <h2 className="flex items-center gap-2 font-display text-2xl font-semibold"><Smartphone className="size-5 text-(--vr-gold-ink)" />{t("Pay now")}</h2>

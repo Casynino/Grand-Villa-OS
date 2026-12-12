@@ -43,14 +43,14 @@ export async function placeRoomQrOrderAction(input: z.input<typeof Order>): Prom
 }
 
 const TOKEN = /^[A-Za-z0-9_-]{8,24}$/;
-const Code = z.object({ token: z.string().regex(TOKEN), code: z.string().trim().regex(/^\d{4}$/, msg("Enter the 4 digits of your stay code.")) });
+const Code = z.object({ token: z.string().regex(TOKEN), code: z.string().trim().regex(/^\d{4}$/, msg("Enter the 4 digits of your stay code.")), card: z.enum(["room", "spin"]).default("room") });
 
 /** The guest types the stay code reception gave them: from then on this phone may order to the room and see the bill. */
 export async function openStayAction(input: z.input<typeof Code>): Promise<ActionResult<null>> {
   return runAction(async () => {
     const { ipAddress } = await requestMeta();
     const d = parseInput(Code, input);
-    await openStay(d.token, d.code, ipAddress);
+    await openStay(d.token, d.code, ipAddress, d.card);
     return null;
   });
 }

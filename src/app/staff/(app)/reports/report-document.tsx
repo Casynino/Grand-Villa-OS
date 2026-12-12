@@ -45,8 +45,6 @@ export async function ReportDocument({ report: original, hotel, preparedBy, prep
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
       {/* Letterhead — only on paper (Print, PDF): on screen the page header already says what this is */}
       <header className="relative hidden overflow-hidden bg-[#1d2a21] px-6 pb-6 pt-6 text-white group-data-[paper=true]/report:block print:block sm:px-9 xl:px-12">
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-[#baa24f]/25 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/3 size-72 rounded-full bg-[#baa24f]/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/[0.06] ring-1 ring-white/10">

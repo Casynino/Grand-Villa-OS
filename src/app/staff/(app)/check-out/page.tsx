@@ -161,7 +161,6 @@ export default async function CheckOutPage({ searchParams }: PageProps<"/staff/c
         {done ? (
           <article className="overflow-hidden rounded-3xl border border-border/70 bg-card">
             <div className="relative overflow-hidden bg-[#1d2a21] px-6 py-10 text-center text-white sm:py-12">
-              <div className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full bg-[#baa24f]/25 blur-3xl" />
               <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-[#e3cd88] text-[#1d2a21] shadow-[0_12px_28px_-10px_#baa24f] motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500"><CheckCircle2 className="size-7" /></span>
               <p className="relative mt-4 text-xs font-semibold text-(--staff-gold)">{t("Check-out complete")}</p>
               <h2 className="relative mt-2 font-display text-3xl font-semibold">{t("Thank you for staying with {hotel}.", { hotel: settings.hotelName })}</h2>
