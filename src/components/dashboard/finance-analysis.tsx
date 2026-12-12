@@ -113,11 +113,11 @@ export function OutlookView({ t, money, aging, suppliers, pace, pending, booked,
               rows={suppliers.due.map((r) => ({ label: dueLabel[r.bucket], amount: r.amount, count: r.count, color: DUE_COLOR[r.bucket], note: invoices(r.count) }))} />
             {suppliers.next.length > 0 && (
               <div className="mt-4">
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Next to pay")}</p>
+                <p className="mb-1 text-xs font-semibold text-muted-foreground">{t("Next to pay")}</p>
                 <DataTable label={t("Next to pay")} empty="" head={[t("Supplier"), t("Due"), t("Owed")]} right={[2]}
                   rows={suppliers.next.map((n) => [
                     <span key="s" className="font-medium">{n.supplier}<span className="block text-[11px] font-normal text-muted-foreground">{n.number}{n.disputed ? ` · ${t("disputed")}` : ""}</span></span>,
-                    <span key="d" className={cn("whitespace-nowrap", n.late ? "font-medium text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>{shortDay(n.dueOn, t)}{n.late ? ` · ${t("late")}` : ""}</span>,
+                    <span key="d" className={cn("whitespace-nowrap", n.late ? "font-medium text-rose-700" : "text-muted-foreground")}>{shortDay(n.dueOn, t)}{n.late ? ` · ${t("late")}` : ""}</span>,
                     formatTZS(n.owed),
                   ])} />
               </div>
@@ -191,7 +191,7 @@ function MovementTable({ rows, label, costs, t }: { rows: Movement[]; label: str
           <span key="b" className="text-muted-foreground">{r.before > 0 ? formatTZS(r.before) : "—"}</span>,
           r.before === 0 && r.now > 0 ? <span key="c" className="text-muted-foreground">{t.ctx("money", "new")}</span>
             : diff === 0 ? <span key="c" className="text-muted-foreground">—</span>
-            : <span key="c" className={cn("whitespace-nowrap font-medium", worse ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>{sign(diff)}{formatTZS(Math.abs(diff))}{r.before > 0 && <span className="ml-1 text-[11px] font-normal">({sign(diff)}{Math.round((Math.abs(diff) / r.before) * 100)}%)</span>}</span>,
+            : <span key="c" className={cn("whitespace-nowrap font-medium", worse ? "text-rose-700" : "text-emerald-700")}>{sign(diff)}{formatTZS(Math.abs(diff))}{r.before > 0 && <span className="ml-1 text-[11px] font-normal">({sign(diff)}{Math.round((Math.abs(diff) / r.before) * 100)}%)</span>}</span>,
           <span key="s" className="text-muted-foreground">{percent(r.now, total) ?? 0}%</span>,
         ];
       })} />
@@ -224,7 +224,7 @@ export function TrendsView({ t, kpis, months, occupancySeries, streams, categori
                   const net = m.income - m.expenses;
                   return [
                     <span key="m" className="font-medium">{month(m.key, "long")}</span>, formatTZS(m.income), formatTZS(m.received), formatTZS(m.expenses),
-                    <span key="n" className={cn("font-medium", net < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(net)}</span>,
+                    <span key="n" className={cn("font-medium", net < 0 && "text-rose-700")}>{formatTZS(net)}</span>,
                     <span key="p" className="text-muted-foreground">{percent(m.expenses, m.income) != null ? `${percent(m.expenses, m.income)}%` : "—"}</span>,
                   ];
                 })} />

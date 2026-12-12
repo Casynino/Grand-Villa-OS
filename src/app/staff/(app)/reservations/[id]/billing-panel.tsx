@@ -46,7 +46,7 @@ export function BillingPanel(p: {
   return (
     <div className="space-y-3 text-sm">
       <div className="flex items-start gap-3">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl", p.company ? "bg-[#15110c] text-[#f0cf86]" : "bg-muted text-muted-foreground")}><Building2 className="size-4" /></span>
+        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl", p.company ? "bg-[#1d2a21] text-(--staff-gold)" : "bg-muted text-muted-foreground")}><Building2 className="size-4" /></span>
         <div className="min-w-0 flex-1">
           {p.company && p.billTo !== "GUEST" ? (
             <>
@@ -145,7 +145,7 @@ function GroupBilling(p: Parameters<typeof BillingPanel>[0] & { group: NonNullab
   return (
     <div className="space-y-3 text-sm">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700 dark:text-violet-300"><Building2 className="size-4" /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700"><Building2 className="size-4" /></span>
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{groupPays ? t("Paid by the group — {payer}", { payer: p.group.payer }) : t("Pays own bill")}</p>
           <p className="text-xs text-muted-foreground">

@@ -90,7 +90,7 @@ function TransferBody({ onOpenChange, title, what, exceptId, anyone = false, onT
         {/* From → to, at a glance */}
         <div className="mt-2.5 flex items-center gap-2 rounded-2xl bg-white/10 p-2 ring-1 ring-inset ring-white/15">
           <Who name={from} label={t("Now")} />
-          <ArrowRight className="size-4 shrink-0 text-[oklch(0.8_0.11_82)]" />
+          <ArrowRight className="size-4 shrink-0 text-(--staff-gold)" />
           <Who name={chosen?.name ?? null} label={t("To")} placeholder={t("Pick a waiter")} />
         </div>
       </DialogHeader>
@@ -105,7 +105,7 @@ function TransferBody({ onOpenChange, title, what, exceptId, anyone = false, onT
         ) : (
           [{ label: msg("On shift"), rows: onShift }, { label: msg("Not on shift"), rows: off }].filter((g) => g.rows.length).map((g) => (
             <div key={g.label}>
-              <p className="mb-1 px-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t(g.label)}</p>
+              <p className="mb-1 px-2 text-xs font-semibold text-muted-foreground">{t(g.label)}</p>
               <ul role="radiogroup" aria-label={t(g.label)} className="space-y-1">
                 {g.rows.map((w) => {
                   const on = to === w.id;
@@ -145,7 +145,7 @@ function TransferBody({ onOpenChange, title, what, exceptId, anyone = false, onT
         </div>
         <Textarea id="transfer-reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Or say why…")} className="resize-none" />
         <button type="button" disabled={pending || !ready} onClick={submit}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-14px_oklch(0.7_0.12_80)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100">
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#d9c27a] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100">
           {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRightLeft className="size-4" />}
           {chosen ? t("Transfer to {name}", { name: first(chosen.name) }) : t("Pick who takes it")}
         </button>
@@ -167,7 +167,7 @@ function Who({ name, label, placeholder }: { name: string | null; label: string;
         ? <Initials name={name} className="size-8 text-[11px]" />
         : <span className="size-8 shrink-0 rounded-full border-2 border-dashed border-white/30" />}
       <span className="min-w-0 leading-tight">
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">{label}</span>
+        <span className="block text-xs font-semibold text-white/60">{label}</span>
         <span className={cn("block truncate text-sm font-semibold", !name && "font-medium text-white/60")}>{name ? (name === "You" ? t("You") : first(name)) : placeholder ?? "—"}</span>
       </span>
     </span>

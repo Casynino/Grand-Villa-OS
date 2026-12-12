@@ -87,7 +87,7 @@ export function TransportRequest({ services, today, initial, online = false }: {
         title={t("Thank you, {name}.", { name: done.name })}
         line={t("Your transport request has been received. Our team will contact you to confirm the details.")}
         rows={[
-          { label: t("Reference"), value: <span className="font-mono font-semibold tracking-wide">{done.reference}</span> },
+          { label: t("Reference"), value: <span className="tabular-nums font-semibold tracking-wide">{done.reference}</span> },
           { label: t("Service"), value: done.option ? `${done.service} · ${done.option}` : done.service },
           { label: t("Date"), value: t.date(done.date, true) },
           { label: done.pickup ? t("Arrival") : t("Time"), value: <span className="tabular-nums">{done.time}</span> },
@@ -217,7 +217,7 @@ export function TransportRequest({ services, today, initial, online = false }: {
                 <div className={cn("grid grid-cols-2 gap-4", airport && "sm:grid-cols-3")}>
                   {airport && (
                     <Field label={t("Flight number")} required={pickup} error={errors.flightNumber} className="col-span-2 sm:col-span-1">
-                      <input className={cn(field.input, "uppercase placeholder:normal-case")} value={f.flightNumber} onChange={set("flightNumber")} placeholder={t("e.g. {example}", { example: "TK603" })} aria-required={pickup || undefined} aria-invalid={!!errors.flightNumber} />
+                      <input className={cn(field.input, "placeholder:normal-case")} value={f.flightNumber} onChange={set("flightNumber")} placeholder={t("e.g. {example}", { example: "TK603" })} aria-required={pickup || undefined} aria-invalid={!!errors.flightNumber} />
                     </Field>
                   )}
                   <Field label={t.ctx("trip", "Guests")} required error={errors.passengers}>
@@ -229,7 +229,7 @@ export function TransportRequest({ services, today, initial, online = false }: {
                 </div>
                 <div className={cn("grid gap-4", !airport && "sm:grid-cols-2")}>
                   <Field label={t("Booking number")} error={errors.reservationRef}>
-                    <input className={cn(field.input, "uppercase placeholder:normal-case")} value={f.reservationRef} onChange={set("reservationRef")} placeholder={t("GVH-… if you have a room booking")} aria-invalid={!!errors.reservationRef} />
+                    <input className={cn(field.input, "placeholder:normal-case")} value={f.reservationRef} onChange={set("reservationRef")} placeholder={t("GVH-… if you have a room booking")} aria-invalid={!!errors.reservationRef} />
                   </Field>
                   {!airport && (
                     <Field label={t("Room number")} error={errors.roomNumber}>

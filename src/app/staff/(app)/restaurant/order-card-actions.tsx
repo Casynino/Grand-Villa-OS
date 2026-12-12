@@ -89,11 +89,11 @@ export function OrderCardActions({ id, number, total, next, nextLabel, unpaid, c
           {update && <IconAction tip={t("WhatsApp the customer ({phone})", { phone: update.to })} onClick={whatsapp}
             className="bg-[#25D366]/12 text-[#25D366] ring-1 ring-inset ring-[#25D366]/35 hover:bg-[#25D366]/20"><WhatsAppGlyph /></IconAction>}
           {roomOk && <IconAction tip={roomWord} onClick={() => setDialog("room")}
-            className="bg-violet-500/12 text-violet-300 ring-1 ring-inset ring-violet-400/35 hover:bg-violet-500/20"><BedDouble /></IconAction>}
+            className="bg-violet-500/12 text-violet-700 ring-1 ring-inset ring-violet-400/35 hover:bg-violet-500/20"><BedDouble /></IconAction>}
           {canCancel && <IconAction tip={t("Cancel {number}", { number })} onClick={() => setDialog("cancel")}
-            className="bg-muted text-muted-foreground ring-1 ring-inset ring-border hover:bg-rose-500/12 hover:text-rose-300"><Ban /></IconAction>}
+            className="bg-muted text-muted-foreground ring-1 ring-inset ring-border hover:bg-rose-500/12 hover:text-rose-700"><Ban /></IconAction>}
           {unpaid && pay && <IconAction tip={t("Take payment · {total}", { total })} onClick={() => setDialog("pay")}
-            className="bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-[oklch(0.2_0.03_60)] shadow-[0_8px_18px_-10px_oklch(0.7_0.12_80)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Wallet /></IconAction>}
+            className="bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Wallet /></IconAction>}
           {next && <Button size="sm" className="h-8 rounded-lg text-xs" disabled={pending} onClick={go}>{pending && <Loader2 className="animate-spin" />}{nextLabel}</Button>}
         </div>
       ) : (
@@ -104,7 +104,7 @@ export function OrderCardActions({ id, number, total, next, nextLabel, unpaid, c
         {update && <Button size="sm" variant="outline" className="h-8 rounded-lg px-2.5 text-xs" onClick={whatsapp} title={t("Send the customer an update on WhatsApp ({phone})", { phone: update.to })}><MessageCircle className="size-3.5 text-[#128C7E]" />{labelled && t("Update customer")}</Button>}
         {canCancel && <Button size="sm" variant="outline" className="h-8 rounded-lg px-2.5 text-xs" onClick={() => setDialog("cancel")} aria-label={t("Cancel {number}", { number })}><Ban className="size-3.5" />{labelled && t("Cancel")}</Button>}
       </div>
-      {roomOk && <button type="button" onClick={() => setDialog("room")} className="flex items-center gap-1 text-[11px] font-medium text-violet-700 hover:underline dark:text-violet-300"><BedDouble className="size-3" />{roomWord}</button>}
+      {roomOk && <button type="button" onClick={() => setDialog("room")} className="flex items-center gap-1 text-[11px] font-medium text-violet-700 hover:underline"><BedDouble className="size-3" />{roomWord}</button>}
       </>
       )}
 
@@ -216,7 +216,7 @@ export function BillTo({ id, total, stays, rooms, roomOnly, onDone, children }: 
           {stay && (
             <div className="leading-snug">
               <p className="text-sm font-semibold">{t("Customer: {name} · Room {room}", { name: stay.guestName, room: stay.rooms })}</p>
-              {stay.foodPayer && <p className="text-xs text-violet-700 dark:text-violet-200/80">{t("{payer} for food on this stay", { payer: stay.foodPayer })}</p>}
+              {stay.foodPayer && <p className="text-xs text-violet-700">{t("{payer} for food on this stay", { payer: stay.foodPayer })}</p>}
             </div>
           )}
           {picked && (

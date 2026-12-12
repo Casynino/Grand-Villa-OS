@@ -114,19 +114,19 @@ export default async function CheckInPage({ searchParams }: PageProps<"/staff/ch
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
           <dt className="text-muted-foreground">{t("Who pays")}</dt><dd>{billToLabel(corp.billTo, [], t)}</dd>
           <dt className="text-muted-foreground">{t("Payment terms")}</dt><dd>{termsLabel(corp.paymentTermDays ?? c.paymentTermDays, t)}</dd>
-          <dt className="text-muted-foreground">{t("Invoice")}</dt><dd>{invoices.length ? invoices.map((i) => <Link key={i.id} href={`/staff/invoices/${i.id}`} className="mr-2 font-mono hover:underline">{i.number} · {t.locale === DEFAULT_LOCALE ? i.status.replace("_", " ").toLowerCase() : t(INVOICE_STATUS_META[i.status as InvoiceStatus]?.label ?? i.status)}</Link>) : t("Made at checkout from the final bill")}</dd>
-          <dt className="text-muted-foreground">{t("Payment status")}</dt><dd className="font-semibold text-rose-600 dark:text-rose-400">{corp.paidAmount > 0 ? t("Partly paid — checking in records no payment") : t("Unpaid — checking in records no payment")}</dd>
+          <dt className="text-muted-foreground">{t("Invoice")}</dt><dd>{invoices.length ? invoices.map((i) => <Link key={i.id} href={`/staff/invoices/${i.id}`} className="mr-2 font-mono hover:underline">{i.number} · {t.locale === DEFAULT_LOCALE ? i.status.replace("_","").toLowerCase() : t(INVOICE_STATUS_META[i.status as InvoiceStatus]?.label ?? i.status)}</Link>) : t("Made at checkout from the final bill")}</dd>
+          <dt className="text-muted-foreground">{t("Payment status")}</dt><dd className="font-semibold text-rose-700">{corp.paidAmount > 0 ? t("Partly paid — checking in records no payment") : t("Unpaid — checking in records no payment")}</dd>
           <dt className="text-muted-foreground">{t("Bill so far")}</dt><dd className="tabular-nums">{formatTZS(corp.netAmount)}{corp.companyBilledAmount ? ` · ${t("on invoice {amount}", { amount: formatTZS(corp.companyBilledAmount) })}` : ""}</dd>
         </dl>
-        {c.status !== "ACTIVE" && <p className="rounded-lg bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-700 dark:text-rose-300">{c.status === "ON_HOLD" ? t("{company} is suspended — check with a manager before extending credit.", { company: c.companyName }) : t("{company} is inactive — check with a manager before extending credit.", { company: c.companyName })}</p>}
+        {c.status !== "ACTIVE" && <p className="rounded-lg bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-700">{c.status === "ON_HOLD" ? t("{company} is suspended — check with a manager before extending credit.", { company: c.companyName }) : t("{company} is inactive — check with a manager before extending credit.", { company: c.companyName })}</p>}
       </div>
     );
   })() : null;
 
   const href = (id: string) => `/staff/check-in?${new URLSearchParams({ ...(q && { q }), id })}#workspace`;
   const groups: { title: string; tone: string; rows: CheckInArrival[] }[] = [
-    { title: t("Late — still to arrive"), tone: "text-amber-700 dark:text-amber-400", rows: late },
-    { title: t("Arriving today"), tone: "text-emerald-700 dark:text-emerald-400", rows: todays },
+    { title: t("Late — still to arrive"), tone: "text-amber-700", rows: late },
+    { title: t("Arriving today"), tone: "text-emerald-700", rows: todays },
     ...Array.from(new Set(upcoming.map(firstArrival))).map((d) => ({
       title: d === addDays(today, 1) ? t("Tomorrow · {date}", { date: t.date(d) }) : t.date(d),
       tone: "text-muted-foreground", rows: upcoming.filter((r) => firstArrival(r) === d),
@@ -154,14 +154,14 @@ export default async function CheckInPage({ searchParams }: PageProps<"/staff/ch
               <p className="px-3 py-8 text-center text-sm text-muted-foreground">{q ? t("No booking matches “{q}”.", { q }) : t("No bookings waiting in the next 14 days.")}</p>
             ) : groups.map((g) => (
               <div key={g.title} className="mb-2">
-                <p className={cn("px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em]", g.tone)}>{g.title} · {g.rows.length}</p>
+                <p className={cn("px-3 pb-1 pt-2 text-xs font-semibold", g.tone)}>{g.title} · {g.rows.length}</p>
                 <ul>
                   {g.rows.map((r) => {
                     const active = r.id === booking?.id;
                     return (
                       <li key={r.id}>
                         <Link href={href(r.id)} scroll={false} aria-current={active ? "true" : undefined}
-                          className={cn("flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors", active ? "bg-[oklch(0.95_0.045_85)] dark:bg-[oklch(0.72_0.12_80/0.16)]" : "hover:bg-muted")}>
+                          className={cn("flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors", active ? "bg-[oklch(0.95_0.045_85)]" : "hover:bg-muted")}>
                           <Initials name={r.guest.fullName} />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-semibold text-foreground">{r.guest.fullName}</span>
@@ -169,12 +169,12 @@ export default async function CheckInPage({ searchParams }: PageProps<"/staff/ch
                           </span>
                           <span className="shrink-0 text-right text-[11px] leading-tight">
                             {r.eta && <span className="block text-muted-foreground">{r.eta}</span>}
-                            {r.trips.length > 0 && <Plane className="ml-auto size-3 text-sky-500" aria-label={t("Airport pickup")} />}
-                            <span className={cn("block font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>
+                            {r.trips.length > 0 && <Plane className="ml-auto size-3 text-sky-700" aria-label={t("Airport pickup")} />}
+                            <span className={cn("block font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-700" : "text-emerald-700")}>
                               {r.balanceAmount > 0 ? formatTZS(r.balanceAmount).replace("TZS ", "") : t("Paid")}
                             </span>
                             {/* Booked to pay later (or an enquiry): not paid, the room not held. */}
-                            {r.status === "INQUIRY" && <span className="block font-medium text-orange-700 dark:text-orange-300">{t(RESERVATION_STATUS_META.INQUIRY.label)}</span>}
+                            {r.status === "INQUIRY" && <span className="block font-medium text-orange-700">{t(RESERVATION_STATUS_META.INQUIRY.label)}</span>}
                           </span>
                         </Link>
                       </li>
@@ -226,9 +226,9 @@ function JustCheckedIn({ t, r, composer, orders }: {
   return (
     <section id="workspace" aria-labelledby="done-title" className="scroll-mt-24 overflow-hidden rounded-3xl border border-border/70 bg-card max-lg:order-first">
       <div className="flex items-center gap-4 border-b border-border/70 p-5 sm:p-6">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"><CircleCheck className="size-6" /></span>
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-emerald-500/12 text-emerald-700"><CircleCheck className="size-6" /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">{t("Checked in")}</p>
+          <p className="text-xs font-semibold text-emerald-700">{t("Checked in")}</p>
           <h2 id="done-title" className="truncate text-xl font-semibold">{r.guest.fullName}</h2>
           <p className="truncate text-sm text-muted-foreground">{t("Room {room}", { room: rooms })}{types && ` · ${types}`}{out && ` · ${t("until {date}", { date: t.date(out.toISOString().slice(0, 10)) })}`}</p>
         </div>

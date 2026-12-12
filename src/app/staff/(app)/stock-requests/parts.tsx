@@ -18,13 +18,13 @@ export type Row = { key: number; id?: string | null; name: string; quantity: str
 export const norm = (v: string) => v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 const DEPT: Record<string, { icon: LucideIcon; tone: string; emoji: string }> = {
-  KITCHEN: { icon: ChefHat, tone: "bg-amber-500/12 text-amber-700 dark:text-amber-300", emoji: "🥘" },
-  BAR: { icon: Wine, tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300", emoji: "🍾" },
-  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700 dark:text-orange-300", emoji: "🍽️" },
-  HOUSEKEEPING: { icon: BedDouble, tone: "bg-teal-500/12 text-teal-700 dark:text-teal-300", emoji: "🧺" },
-  MAINTENANCE: { icon: Wrench, tone: "bg-stone-500/15 text-stone-700 dark:text-stone-300", emoji: "🔧" },
-  RECEPTION: { icon: ConciergeBell, tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300", emoji: "🛎️" },
-  OFFICE: { icon: Briefcase, tone: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300", emoji: "🗂️" },
+  KITCHEN: { icon: ChefHat, tone: "bg-amber-500/12 text-amber-700", emoji: "🥘" },
+  BAR: { icon: Wine, tone: "bg-sky-500/12 text-sky-700", emoji: "🍾" },
+  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700", emoji: "🍽️" },
+  HOUSEKEEPING: { icon: BedDouble, tone: "bg-teal-500/12 text-teal-700", emoji: "🧺" },
+  MAINTENANCE: { icon: Wrench, tone: "bg-stone-500/15 text-stone-700", emoji: "🔧" },
+  RECEPTION: { icon: ConciergeBell, tone: "bg-violet-500/12 text-violet-700", emoji: "🛎️" },
+  OFFICE: { icon: Briefcase, tone: "bg-indigo-500/12 text-indigo-700", emoji: "🗂️" },
 };
 const deptMeta = (code: string) => DEPT[code] ?? { icon: Building2, tone: "bg-muted text-muted-foreground", emoji: "📦" };
 
@@ -50,7 +50,7 @@ export function Pic({ item, className }: { item: StockItem; className?: string }
   return item.image
     // eslint-disable-next-line @next/next/no-img-element
     ? <img src={item.image} alt="" loading="lazy" className={cn("object-cover", className)} />
-    : <span aria-hidden className={cn("grid place-items-center bg-linear-to-br from-foreground/[0.07] to-foreground/[0.02] leading-none dark:from-white/[0.09] dark:to-white/[0.02]", className)}>{item.emoji}</span>;
+    : <span aria-hidden className={cn("grid place-items-center bg-linear-to-br from-foreground/[0.07] to-foreground/[0.02] leading-none", className)}>{item.emoji}</span>;
 }
 
 /** "From the stores": the department's stock items as tiles (their picture from the catalogue when the name matches). */

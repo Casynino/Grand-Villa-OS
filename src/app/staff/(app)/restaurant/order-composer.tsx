@@ -123,7 +123,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                   return (
                     <button key={i.id} type="button" disabled={!i.isAvailable} onClick={() => add(i.id, 1)}
                       className={cn("relative flex min-h-24 flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition",
-                        !i.isAvailable ? "cursor-not-allowed border-dashed border-border opacity-50" : qty ? "border-emerald-500 bg-emerald-500/[0.07]" : "border-border/80 hover:-translate-y-0.5 hover:border-foreground/30")}>
+                        !i.isAvailable ? "cursor-not-allowed border-dashed border-border opacity-50" : qty ? "border-emerald-500 bg-emerald-500/[0.07]" : "border-border/80 hover:border-foreground/30")}>
                       {i.image && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={i.image} alt="" loading="lazy" decoding="async" className="-mx-3 -mt-3 mb-2 aspect-[16/10] w-[calc(100%+1.5rem)] max-w-none object-cover" />
@@ -218,7 +218,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                       <button key={a.id} type="button" onClick={() => setAccountId(a.id)} aria-pressed={accountId === a.id}
                         className={cn("flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-left text-xs leading-tight", accountId === a.id ? "border-emerald-500 bg-emerald-500/10" : "border-border hover:bg-muted")}>
                         <span className="min-w-0"><span className="block truncate font-medium">{t(a.name)}</span><span className="font-mono text-[10px] text-muted-foreground">{a.number ?? "—"}</span></span>
-                        {accountId === a.id && <Check className="size-3.5 shrink-0 text-emerald-600" />}
+                        {accountId === a.id && <Check className="size-3.5 shrink-0 text-emerald-700" />}
                       </button>
                     ))}
                   </div>

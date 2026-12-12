@@ -3,7 +3,7 @@ import { orderItemName } from "@/i18n/content";
 import { DEFAULT_LOCALE, LOCALE_META } from "@/i18n/config";
 
 /**
- * THE GUEST MESSAGES (WhatsApp / SMS) — one place, one Vegas style (owner, 2026-10-05: "complete, clear, elegant,
+ * THE GUEST MESSAGES (WhatsApp / SMS) — one place, one house style (owner, 2026-10-05: "complete, clear, elegant,
  * useful — not 'Your booking is confirmed. Thank you.'"). Every message reads the same way:
  *
  *   Hello {first name},            greeting
@@ -238,7 +238,7 @@ export function welcomeMessage(v: { hotel: Hotel; name: string; stay: StayFacts;
     section(t("PAYMENT"), [...moneyLines(v.money, t, { totalSoFar: true }), t("Status: {status}", { status: payStatus(v.money, t) })]),
     v.breakfast || null,
     v.wifi ? section(t("WI-FI"), v.wifi.split("\n")) : null,
-    v.stayUrl ? block(t("EXPLORE VEGAS"), `${t("See our menu, order food & drinks to your room, ask for anything and see your bill:")}\n\n${v.stayUrl}`) : null,
+    v.stayUrl ? block(t("EXPLORE THE HOTEL"), `${t("See our menu, order food & drinks to your room, ask for anything and see your bill:")}\n\n${v.stayUrl}`) : null,
     v.hotel.phone ? block(t("NEED ANYTHING?"), `${t("Call or WhatsApp Reception:")}\n${v.hotel.phone}`) : null,
     t("Enjoy your stay at {hotel}!", { hotel: v.hotel.name }),
   ]);

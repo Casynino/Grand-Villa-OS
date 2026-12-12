@@ -48,7 +48,7 @@ export function RoomHistoryInline({ roomId, roomNumber }: { roomId: string; room
   return (
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/30 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><History className="size-4" />{t("Room {room} — history", { room: roomNumber })}</p>
-      {error ? <p className="text-rose-600">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p> : (
+      {error ? <p className="text-rose-700">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p> : (
         <>
           <div>
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t("Last bookings")}</p>
@@ -97,7 +97,7 @@ export function TransportInline({ reservationId, today, onDone }: { reservationI
   return (
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/30 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><Car className="size-4" />{t("Transport for this guest")}</p>
-      {error ? <p className="text-rose-600">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p>
+      {error ? <p className="text-rose-700">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p>
         : data.services.length === 0 ? <p className="text-muted-foreground">{t("No transport services are set up yet.")}</p>
           : <RequestForm services={data.services} bookings={[data.booking]} today={today} prefill={{ reservationId }} onDone={onDone} />}
     </div>

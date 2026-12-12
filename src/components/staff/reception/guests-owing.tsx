@@ -30,7 +30,7 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
         ].map(([k, v, h], i) => (
           <div key={k} className={cn("bg-card px-4 py-3", i === 3 && s.totalOutstanding > 0 && "bg-rose-500/[0.06]")}>
             <p className="text-[11px] text-muted-foreground">{k}</p>
-            <p className={cn("text-lg font-semibold tabular-nums", i === 3 && s.totalOutstanding > 0 && "text-rose-600 dark:text-rose-400")}>{v}</p>
+            <p className={cn("text-lg font-semibold tabular-nums", i === 3 && s.totalOutstanding > 0 && "text-rose-700")}>{v}</p>
             <p className="text-[10px] text-muted-foreground">{h}</p>
           </div>
         ))}
@@ -61,7 +61,7 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
                   {!compact && <><td className="px-2 py-2.5 text-xs">{t.date(x.arrival)}</td><td className="px-2 py-2.5 text-xs">{t.date(x.departure)}</td></>}
                   <td className="px-2 py-2.5 text-right tabular-nums">{x.total.toLocaleString("en-US")}</td>
                   <td className="px-2 py-2.5 text-right tabular-nums">{x.paid.toLocaleString("en-US")}</td>
-                  <td className="px-2 py-2.5 text-right font-semibold tabular-nums text-rose-600 dark:text-rose-400">{x.outstanding.toLocaleString("en-US")}
+                  <td className="px-2 py-2.5 text-right font-semibold tabular-nums text-rose-700">{x.outstanding.toLocaleString("en-US")}
                     {x.owedSoFar !== x.outstanding && <span className="block text-[10px] font-normal text-muted-foreground">{t("{amount} so far", { amount: x.owedSoFar.toLocaleString("en-US") })}</span>}
                   </td>
                   {!compact && <><td className="px-2 py-2.5 text-right tabular-nums">{x.daysStaying}</td><td className="px-2 py-2.5 text-xs text-muted-foreground">{x.lastPayment ? t.dateTime(x.lastPayment) : t("none yet")}</td></>}
@@ -76,7 +76,7 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
                 </tr>
               ))}
             </tbody>
-            <tfoot data-foot className="[&_td]:sticky [&_td]:bottom-0 [&_td]:bg-card [&_td]:shadow-[inset_0_1px_0_var(--border)]"><tr className="border-t border-border/70 font-semibold"><td className="px-4 py-2" colSpan={compact ? 4 : 6}>{t("Total outstanding")}</td><td className="px-2 py-2 text-right tabular-nums text-rose-600 dark:text-rose-400">{s.totalOutstanding.toLocaleString("en-US")}</td><td colSpan={compact ? 1 : 3} /></tr></tfoot>
+            <tfoot data-foot className="[&_td]:sticky [&_td]:bottom-0 [&_td]:bg-card [&_td]:shadow-[inset_0_1px_0_var(--border)]"><tr className="border-t border-border/70 font-semibold"><td className="px-4 py-2" colSpan={compact ? 4 : 6}>{t("Total outstanding")}</td><td className="px-2 py-2 text-right tabular-nums text-rose-700">{s.totalOutstanding.toLocaleString("en-US")}</td><td colSpan={compact ? 1 : 3} /></tr></tfoot>
           </table>
         </ShowRows>
       )}

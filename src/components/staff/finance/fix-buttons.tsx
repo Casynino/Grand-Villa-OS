@@ -65,7 +65,7 @@ export function ExpenseEditButton({ expense, categories, accounts, manager }: { 
                   <select id={`f-${expense.id}`} value={accountId} onChange={(ev) => setAccountId(ev.target.value)} className="h-10 w-full rounded-xl border border-border bg-background px-2 text-sm">
                     {accounts.map((a) => <option key={a.id} value={a.id}>{t(a.name)}</option>)}
                   </select>
-                  {manager && expense.status !== "PENDING_APPROVAL" && <p className="text-[11px] text-amber-700 dark:text-amber-400">{t("Changing a cost that has already been paid cancels the old line and posts a corrected one — both stay on the register.")}</p>}
+                  {manager && expense.status !== "PENDING_APPROVAL" && <p className="text-[11px] text-amber-700">{t("Changing a cost that has already been paid cancels the old line and posts a corrected one — both stay on the register.")}</p>}
                 </div>
                 <div className="space-y-1.5"><Label htmlFor={`n-${expense.id}`}>{t("Note")}</Label><Input id={`n-${expense.id}`} name="notes" defaultValue={expense.notes} className="h-10" /></div>
                 <div className="space-y-1.5"><Label>{t("Receipt")}</Label>
@@ -153,7 +153,7 @@ export function PaymentEditButton({ payment, accounts, canReference }: { payment
               ? <Input id={`ref-${payment.id}`} value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("Not recorded — type it in")} className="h-10 font-mono" />
               : <p className="rounded-xl border border-dashed border-border px-3 py-2 text-sm text-muted-foreground">{payment.reference || t("Not recorded")} <span className="text-xs">· {t("only a manager can change it")}</span></p>}
           </div>
-          {accountId !== payment.accountId && <p className="rounded-xl bg-violet-500/10 px-3 py-2 text-xs text-violet-800 dark:text-violet-300">{from ? t(from.name) : t("Old account")} → {to ? t(to.name) : ""} · {t("{amount} stays the same. Saved with your name and the time.", { amount: formatTZS(payment.amount) })}</p>}
+          {accountId !== payment.accountId && <p className="rounded-xl bg-violet-500/10 px-3 py-2 text-xs text-violet-800">{from ? t(from.name) : t("Old account")} → {to ? t(to.name) : ""} · {t("{amount} stays the same. Saved with your name and the time.", { amount: formatTZS(payment.amount) })}</p>}
           <div className="flex gap-2">
             <Button disabled={pending || !changed} onClick={save}>{pending && <Loader2 className="animate-spin" />}{t("Save the correction")}</Button>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t("Leave it")}</Button>
@@ -203,7 +203,7 @@ export function SaleEditButton({ sale, accounts }: { sale: EditableSale; account
               ))}
             </div>
           </div>
-          {accountId !== sale.accountId && <p className="rounded-xl bg-violet-500/10 px-3 py-2 text-xs text-violet-800 dark:text-violet-300">{from ? t(from.name) : t("Old account")} → {to ? t(to.name) : ""} · {t("{amount} stays the same. Saved with your name and the time.", { amount: formatTZS(sale.amount) })}</p>}
+          {accountId !== sale.accountId && <p className="rounded-xl bg-violet-500/10 px-3 py-2 text-xs text-violet-800">{from ? t(from.name) : t("Old account")} → {to ? t(to.name) : ""} · {t("{amount} stays the same. Saved with your name and the time.", { amount: formatTZS(sale.amount) })}</p>}
           <div className="flex gap-2">
             <Button disabled={pending || accountId === sale.accountId} onClick={save}>{pending && <Loader2 className="animate-spin" />}{t("Save the correction")}</Button>
             <Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t("Leave it")}</Button>

@@ -79,9 +79,9 @@ export default async function InventoryPage({ searchParams }: PageProps<"/staff/
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
         <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-amber-400 to-orange-600 text-white shadow-[0_10px_24px_-12px_rgb(234_88_12)]"><Boxes className="size-6" /></span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-amber-400 to-orange-600 text-white shadow-[0_10px_24px_-12px_rgb(175_131_0)]"><Boxes className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Inventory · {role}", { role: t(user.roleName) })}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Inventory · {role}", { role: t(user.roleName) })}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{title}</h1>
               <p className="text-xs text-muted-foreground">{t("{n} items · worth {amount} · {date}", { n: active.length, amount: tzs(active.reduce((sum, i) => sum + i.value, 0)), date: t.shortDate(today) })}</p>
             </div>
@@ -153,17 +153,17 @@ async function Overview({ today, deptId, items, pending, perms, setup, wasteHref
   const exp = deptId ? expiring.filter((e) => active.some((i) => i.id === e.item.id)) : expiring;
   const n = (l: string) => active.filter((i) => i.level === l).length;
   const figures: { label: string; value: string; sub: string; icon: LucideIcon; tint: string; tone?: string }[] = [
-    { label: t("Stock items"), value: String(active.length), sub: t("{n} categories", { n: new Set(active.map((i) => i.category.id)).size }), icon: Layers, tint: "bg-sky-500/15 text-sky-500" },
-    { label: t("Low stock"), value: String(n("LOW") + n("REORDER")), sub: t("{n} below minimum", { n: n("LOW") }), icon: TrendingDown, tint: "bg-amber-500/15 text-amber-500", tone: n("LOW") ? "text-amber-600 dark:text-amber-400" : undefined },
-    { label: t("Out of stock"), value: String(n("OUT")), sub: n("OUT") ? t("nothing left") : t("none"), icon: PackageX, tint: "bg-rose-500/15 text-rose-500", tone: n("OUT") ? "text-rose-600 dark:text-rose-400" : undefined },
-    { label: t("Stock value"), value: short(active.reduce((sum, i) => sum + i.value, 0)), sub: t("at the last price paid"), icon: Coins, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.72_0.12_80)]" },
-    { label: t.ctx("stock", "Received today"), value: short(day.receivedValue), sub: t.plural(day.receivedLines, "{n} delivery", "{n} deliveries"), icon: ArrowDownToLine, tint: "bg-emerald-500/15 text-emerald-500", tone: day.receivedValue ? "text-emerald-600 dark:text-emerald-400" : undefined },
-    { label: t("Used today"), value: short(day.usedValue), sub: `${t.plural(day.usedItems, "{n} item", "{n} items")}${day.soldValue ? ` · ${t("{amount} by recipes", { amount: tzs(day.soldValue) })}` : ""}`, icon: Flame, tint: "bg-orange-500/15 text-orange-500" },
-    { label: t("Waste today"), value: short(day.wasteValue), sub: t.plural(day.wasteLines, "{n} record", "{n} records"), icon: Trash2, tint: "bg-rose-500/15 text-rose-500", tone: day.wasteValue ? "text-rose-600 dark:text-rose-400" : undefined },
-    { label: t("Waiting approval"), value: String(pending), sub: pending ? t("waste to review") : t("nothing waiting"), icon: Hourglass, tint: "bg-violet-500/15 text-violet-500", tone: pending ? "text-amber-600 dark:text-amber-400" : undefined },
+    { label: t("Stock items"), value: String(active.length), sub: t("{n} categories", { n: new Set(active.map((i) => i.category.id)).size }), icon: Layers, tint: "bg-sky-500/15 text-sky-700" },
+    { label: t("Low stock"), value: String(n("LOW") + n("REORDER")), sub: t("{n} below minimum", { n: n("LOW") }), icon: TrendingDown, tint: "bg-amber-500/15 text-amber-700", tone: n("LOW") ? "text-amber-700" : undefined },
+    { label: t("Out of stock"), value: String(n("OUT")), sub: n("OUT") ? t("nothing left") : t("none"), icon: PackageX, tint: "bg-rose-500/15 text-rose-700", tone: n("OUT") ? "text-rose-700" : undefined },
+    { label: t("Stock value"), value: short(active.reduce((sum, i) => sum + i.value, 0)), sub: t("at the last price paid"), icon: Coins, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)" },
+    { label: t.ctx("stock", "Received today"), value: short(day.receivedValue), sub: t.plural(day.receivedLines, "{n} delivery", "{n} deliveries"), icon: ArrowDownToLine, tint: "bg-emerald-500/15 text-emerald-700", tone: day.receivedValue ? "text-emerald-700" : undefined },
+    { label: t("Used today"), value: short(day.usedValue), sub: `${t.plural(day.usedItems, "{n} item", "{n} items")}${day.soldValue ? ` · ${t("{amount} by recipes", { amount: tzs(day.soldValue) })}` : ""}`, icon: Flame, tint: "bg-orange-500/15 text-orange-700" },
+    { label: t("Waste today"), value: short(day.wasteValue), sub: t.plural(day.wasteLines, "{n} record", "{n} records"), icon: Trash2, tint: "bg-rose-500/15 text-rose-700", tone: day.wasteValue ? "text-rose-700" : undefined },
+    { label: t("Waiting approval"), value: String(pending), sub: pending ? t("waste to review") : t("nothing waiting"), icon: Hourglass, tint: "bg-violet-500/15 text-violet-700", tone: pending ? "text-amber-700" : undefined },
     ...(asset ? [
       { label: t("Assets"), value: asset.units.toLocaleString("en-US"), sub: t("{n} records · {amount}", { n: asset.records, amount: short(asset.value) }), icon: Sofa, tint: "bg-indigo-500/15 text-indigo-500" },
-      { label: t("Assets in repair"), value: String(asset.underRepair + asset.outOfOrder), sub: t("{n} out of order", { n: asset.outOfOrder }), icon: Wrench, tint: "bg-amber-500/15 text-amber-500", tone: asset.underRepair + asset.outOfOrder ? "text-amber-600 dark:text-amber-400" : undefined },
+      { label: t("Assets in repair"), value: String(asset.underRepair + asset.outOfOrder), sub: t("{n} out of order", { n: asset.outOfOrder }), icon: Wrench, tint: "bg-amber-500/15 text-amber-700", tone: asset.underRepair + asset.outOfOrder ? "text-amber-700" : undefined },
     ] : []),
   ];
   const maxUsed = Math.max(1, ...day.topUsed.map((u) => u.value));
@@ -183,12 +183,12 @@ async function Overview({ today, deptId, items, pending, perms, setup, wasteHref
         <AlertsPanel items={items} expiring={exp} pendingWaste={pending} wasteHref={wasteHref} perms={perms} setup={setup} />
         <div className="space-y-4">
           <section className="rounded-3xl border border-border/70 bg-card px-4 py-3">
-            <p className="mb-1 flex items-center justify-between text-sm font-semibold">{t("Recent movements")}<Link href={movementsHref} className="text-xs font-semibold text-[oklch(0.6_0.12_78)] dark:text-[oklch(0.8_0.1_82)]">{t("All →")}</Link></p>
+            <p className="mb-1 flex items-center justify-between text-sm font-semibold">{t("Recent movements")}<Link href={movementsHref} className="text-xs font-semibold text-(--staff-gold)">{t("All →")}</Link></p>
             {moves.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">{t("Nothing has moved yet.")}</p> : <MovementList rows={moves} />}
           </section>
           {day.topUsed.length > 0 && (
             <section className="rounded-3xl border border-border/70 bg-card p-4">
-              <p className="mb-3 flex items-center gap-2 text-sm font-semibold"><Flame className="size-4 text-orange-500" />{t("Used most today")}</p>
+              <p className="mb-3 flex items-center gap-2 text-sm font-semibold"><Flame className="size-4 text-orange-700" />{t("Used most today")}</p>
               <ul className="space-y-2">
                 {day.topUsed.map((u) => (
                   <li key={u.name} className="text-xs">

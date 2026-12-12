@@ -25,10 +25,10 @@ export async function QrNumbers({ a }: { a: BookingQrAnalytics }) {
   const max = Math.max(1, ...steps.map((s) => s.value));
   const failed = a.paymentsFailed + a.paymentsExpired;
   const tiles: { label: string; value: string; sub: string; icon: LucideIcon; tint: string; tone?: string }[] = [
-    { label: t("Revenue"), value: formatTZS(a.revenue), sub: t("{amount} paid online", { amount: formatTZS(a.paidOnline) }), icon: Banknote, tint: "bg-emerald-500/15 text-emerald-500", tone: "text-emerald-600 dark:text-emerald-400" },
-    { label: t("Conversion"), value: rate(a), sub: t("bookings ÷ scans"), icon: Percent, tint: "bg-violet-500/15 text-violet-400" },
-    { label: t("Payments failed"), value: String(failed), sub: t("{expired} timed out · {pending} on the way", { expired: a.paymentsExpired, pending: a.paymentsPending }), icon: XCircle, tint: "bg-rose-500/15 text-rose-400", tone: failed ? "text-rose-600 dark:text-rose-400" : undefined },
-    { label: t("Waiting · released"), value: `${a.waiting} · ${a.cancelled}`, sub: t("held to pay · hold ran out or cancelled"), icon: Clock, tint: "bg-amber-500/15 text-amber-400" },
+    { label: t("Revenue"), value: formatTZS(a.revenue), sub: t("{amount} paid online", { amount: formatTZS(a.paidOnline) }), icon: Banknote, tint: "bg-emerald-500/15 text-emerald-700", tone: "text-emerald-700" },
+    { label: t("Conversion"), value: rate(a), sub: t("bookings ÷ scans"), icon: Percent, tint: "bg-violet-500/15 text-violet-700" },
+    { label: t("Payments failed"), value: String(failed), sub: t("{expired} timed out · {pending} on the way", { expired: a.paymentsExpired, pending: a.paymentsPending }), icon: XCircle, tint: "bg-rose-500/15 text-rose-700", tone: failed ? "text-rose-700" : undefined },
+    { label: t("Waiting · released"), value: `${a.waiting} · ${a.cancelled}`, sub: t("held to pay · hold ran out or cancelled"), icon: Clock, tint: "bg-amber-500/15 text-amber-700" },
   ];
 
   return (
@@ -62,7 +62,7 @@ export async function QrNumbers({ a }: { a: BookingQrAnalytics }) {
         <div className="overflow-x-auto rounded-2xl border border-border/70 max-sm:px-3">
           {/* Phones: each place as a small card (data-stack), no sideways scrolling. */}
           <table data-stack className="w-full text-sm sm:min-w-[34rem]">
-            <thead className="bg-muted/40 text-left text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+            <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
               <tr><th className="px-3 py-2 font-semibold">{t("Place")}</th><th className="px-3 py-2 text-right font-semibold">{t("Scans")}</th><th className="px-3 py-2 text-right font-semibold">{t("Bookings")}</th><th className="px-3 py-2 text-right font-semibold">{t("Confirmed")}</th><th className="px-3 py-2 text-right font-semibold">{t("Revenue")}</th><th className="px-3 py-2 text-right font-semibold">{t("Conversion")}</th></tr>
             </thead>
             <tbody className="divide-y divide-border/60">

@@ -52,7 +52,7 @@ export function CloseWaiterShift({ shiftId, name, waiterId, left }: {
     if (r.ok) {
       const h = r.data.handed;
       toast.success(t("{name}'s shift is closed.", { name: first(r.data.name) }), {
-        description: h ? t("Transferred to {name}: {what}.", { name: first(h.to), what: [h.orders && t.plural(h.orders, "{n} order", "{n} orders"), h.tables && t.plural(h.tables, "{n} table", "{n} tables"), h.rooms && t.plural(h.rooms, "{n} room", "{n} rooms")].filter(Boolean).join(t.locale === "en" ? ", " : "，") || t("their work") }) : undefined,
+        description: h ? t("Transferred to {name}: {what}.", { name: first(h.to), what: [h.orders && t.plural(h.orders, "{n} order", "{n} orders"), h.tables && t.plural(h.tables, "{n} table", "{n} tables"), h.rooms && t.plural(h.rooms, "{n} room", "{n} rooms")].filter(Boolean).join(t.locale === "en" ?"," : "，") || t("their work") }) : undefined,
       });
       setOpen(false); setReason(""); setTo(null);
       router.refresh();
@@ -73,7 +73,7 @@ export function CloseWaiterShift({ shiftId, name, waiterId, left }: {
 
           {picker && (
             <div className="space-y-2.5">
-              <p className="flex gap-2 rounded-xl bg-amber-500/12 px-3 py-2 text-xs text-amber-900 dark:text-amber-100">
+              <p className="flex gap-2 rounded-xl bg-amber-500/12 px-3 py-2 text-xs text-amber-900">
                 <ArrowRightLeft className="mt-0.5 size-3.5 shrink-0" />
                 <span>{leftNow && leftNow !== left ? leftNow : t("{name} still has {what}. Choose the waiter who carries on with it — it is recorded as a transfer, with your reason.", { name: who, what: left ?? t("work open") })}</span>
               </p>

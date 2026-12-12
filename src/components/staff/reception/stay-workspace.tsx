@@ -76,7 +76,7 @@ function Box({ icon, title, action, children, className }: { icon: React.ReactNo
   return (
     <section className={cn("rounded-3xl border border-border/70 bg-card p-4 sm:p-5", className)}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground [&_svg]:size-3.5">{icon}{title}</h3>
+        <h3 className="flex items-center gap-2 text-xs font-semibold text-muted-foreground [&_svg]:size-3.5">{icon}{title}</h3>
         {action}
       </div>
       {children}
@@ -116,7 +116,7 @@ export function OpenOrdersNote({ reservationId, room, orders, canCharge }: {
   const t = useT();
   if (!orders.length) return null;
   return (
-    <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/[0.08] p-3 text-xs text-amber-900 dark:text-amber-200">
+    <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/[0.08] p-3 text-xs text-amber-900">
       {orders.map((o) => (
         <div key={o.id} className="flex flex-wrap items-center gap-2">
           <UtensilsCrossed className="size-3.5 shrink-0" />
@@ -213,7 +213,7 @@ export function ExtendStay({ reservationId, today, room, canDiscount = false, di
       </div>
       <div className="flex flex-wrap gap-1.5">
         {canCut && (() => { const d = plusDays(room.departure, -1); return (
-          <button type="button" onClick={() => choose(d)} className={cn(chip, date === d ? "border-rose-500 bg-rose-500 text-white" : "border-rose-500/40 text-rose-700 hover:bg-rose-500/10 dark:text-rose-300")}>{t("−1 night")}</button>
+          <button type="button" onClick={() => choose(d)} className={cn(chip, date === d ? "border-rose-500 bg-rose-500 text-white" : "border-rose-500/40 text-rose-700 hover:bg-rose-500/10")}>{t("−1 night")}</button>
         ); })()}
         {[1, 2, 3, 7].map((n) => {
           const d = plusDays(base, n);
@@ -227,7 +227,7 @@ export function ExtendStay({ reservationId, today, room, canDiscount = false, di
           <dl className="grid grid-cols-2 gap-y-1.5">
             <dt className="text-muted-foreground">{t("New checkout")}</dt><dd className="text-right font-semibold">{t.date(date)} · {time(t, room.endAt)}</dd>
             <dt className="text-muted-foreground">{t("Nights taken off")}</dt><dd className="text-right font-semibold">{cut.nights}</dd>
-            <dt className="text-muted-foreground">{t("Off the bill")}</dt><dd className="text-right font-semibold text-emerald-700 dark:text-emerald-400">− {formatTZS(Math.abs(cut.difference))}</dd>
+            <dt className="text-muted-foreground">{t("Off the bill")}</dt><dd className="text-right font-semibold text-emerald-700">− {formatTZS(Math.abs(cut.difference))}</dd>
             <dt className="text-muted-foreground">{t("Balance after")}</dt><dd className="text-right font-semibold">{cut.balanceAfter < 0 ? t("Credit {amount}", { amount: formatTZS(-cut.balanceAfter) }) : formatTZS(cut.balanceAfter)}</dd>
           </dl>
           <Button className="w-full" variant="outline" disabled={saving} onClick={shorten}>{saving ? <Loader2 className="animate-spin" /> : <CalendarPlus />}{cut.nights === 1 ? t("Take the night off") : t("Take {n} nights off", { n: cut.nights })}</Button>
@@ -258,10 +258,10 @@ export function ExtendStay({ reservationId, today, room, canDiscount = false, di
             </div>
           )}
           {p.currentRoomAvailable ? (
-            <p className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="size-3.5" />{t("Room {room} is free for the extra nights.", { room: room.number })}</p>
+            <p className="flex items-center gap-1.5 text-xs text-emerald-700"><CheckCircle2 className="size-3.5" />{t("Room {room} is free for the extra nights.", { room: room.number })}</p>
           ) : (
             <div className="space-y-2">
-              <p className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400"><AlertTriangle className="mt-0.5 size-3.5 shrink-0" />{t("Room {room} is booked for those nights. Move the guest — with their bill, charges and payments — to a free room:", { room: room.number })}</p>
+              <p className="flex items-start gap-1.5 text-xs text-amber-700"><AlertTriangle className="mt-0.5 size-3.5 shrink-0" />{t("Room {room} is booked for those nights. Move the guest — with their bill, charges and payments — to a free room:", { room: room.number })}</p>
               {p.alternatives.length ? (
                 <div role="radiogroup" aria-label={t("Move to room")} className="grid gap-1.5 sm:grid-cols-2">
                   {p.alternatives.map((a) => {
@@ -275,7 +275,7 @@ export function ExtendStay({ reservationId, today, room, canDiscount = false, di
                           <span className="block truncate text-xs font-semibold">{t(a.type)}</span>
                           <span className="block truncate text-[11px] text-muted-foreground">{a.perNight != null ? `${formatTZS(a.perNight)}${t("/night")}` : formatTZS(a.baseRate)}</span>
                         </span>
-                        <span className={cn("shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold", Math.abs(more) < 1 ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : more > 0 ? "bg-amber-500/14 text-amber-800 dark:text-amber-300" : "bg-sky-500/12 text-sky-700 dark:text-sky-300")}>
+                        <span className={cn("shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold", Math.abs(more) < 1 ? "bg-emerald-500/12 text-emerald-700" : more > 0 ? "bg-amber-500/14 text-amber-800" : "bg-sky-500/12 text-sky-700")}>
                           {Math.abs(more) < 1 ? t("Same price") : more > 0 ? `+${formatTZS(Math.round(more)).replace("TZS ", "")}${t("/night")}` : `−${formatTZS(Math.round(-more)).replace("TZS ", "")}${t("/night")}`}
                         </span>
                       </button>
@@ -370,17 +370,17 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
   }
 
   const stateBadge = s.state === "OVERDUE"
-    ? <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-rose-700 dark:text-rose-300">{t("Checkout overdue")}</span>
+    ? <span className="rounded-full bg-rose-500/15 px-2.5 py-1 text-rose-700">{t("Checkout overdue")}</span>
     : s.state === "DUE_TODAY"
-      ? <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-800 dark:text-amber-300">{t("Leaving today · {time}", { time: time(t, s.checkoutAt) })}</span>
-      : <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-emerald-700 dark:text-emerald-300">{t("In house")}</span>;
+      ? <span className="rounded-full bg-amber-500/15 px-2.5 py-1 text-amber-800">{t("Leaving today · {time}", { time: time(t, s.checkoutAt) })}</span>
+      : <span className="rounded-full bg-emerald-500/12 px-2.5 py-1 text-emerald-700">{t("In house")}</span>;
 
   return (
     <article id="workspace" className="scroll-mt-24 space-y-4">
       {/* Header */}
       <header className="overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#17130e] text-center text-[#f0cf86] dark:bg-gold dark:text-[#17130e]">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#1d2a21] text-center text-(--staff-gold)">
             <span className="text-[9px] font-semibold uppercase leading-none opacity-70">{t("Room")}<span className="block text-base leading-tight">{roomsLabel}</span></span>
           </span>
           <Initials name={s.guest} className="size-10 text-xs" />
@@ -396,13 +396,13 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
         <div className="@container">
         <dl className="grid grid-cols-2 border-t border-border/70 text-sm @xl:grid-cols-4">
           <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t("Checked in")}</dt><dd className="font-semibold">{s.rooms[0]?.checkedInAt ? dt(t, s.rooms[0].checkedInAt) : "—"}</dd></div>
-          <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t("Checkout")}</dt><dd className={cn("font-semibold", s.state === "OVERDUE" && "text-rose-600 dark:text-rose-400")}>{dt(t, s.checkoutAt)}</dd></div>
+          <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t("Checkout")}</dt><dd className={cn("font-semibold", s.state === "OVERDUE" && "text-rose-700")}>{dt(t, s.checkoutAt)}</dd></div>
           <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t("Nights")}</dt><dd className="font-semibold">{s.rooms.reduce((a, r) => Math.max(a, r.nights), 0)}</dd></div>
-          <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{overstayCharged ? t("To pay now") : t("Balance")}</dt><dd className={cn("text-base font-bold tabular-nums", bal > 0 ? "text-rose-600 dark:text-rose-400" : bal < 0 ? "text-amber-700 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400")}>{bal > 0 ? formatTZS(bal) : bal < 0 ? t("Credit {amount}", { amount: formatTZS(-bal) }) : t("Paid")}</dd></div>
+          <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{overstayCharged ? t("To pay now") : t("Balance")}</dt><dd className={cn("text-base font-bold tabular-nums", bal > 0 ? "text-rose-700" : bal < 0 ? "text-amber-700" : "text-emerald-700")}>{bal > 0 ? formatTZS(bal) : bal < 0 ? t("Credit {amount}", { amount: formatTZS(-bal) }) : t("Paid")}</dd></div>
         </dl>
         </div>
         {s.state === "OVERDUE" && (
-          <p className="flex items-start gap-2 border-t border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 sm:px-6 dark:text-rose-300">
+          <p className="flex items-start gap-2 border-t border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 sm:px-6">
             <AlertTriangle className="mt-0.5 size-4 shrink-0" />{t("Checkout time passed at {time}.", { time: time(t, s.checkoutAt) })}{(preview?.overstayNights ?? 0) > 0 ? ` ${t.plural(preview!.overstayNights, "The {n} extra night is on the bill already.", "The {n} extra nights are on the bill already.")}` : ""} {t("Check the guest out below — or add nights if they are staying on.")}
           </p>
         )}
@@ -420,11 +420,11 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
               <div key={r.id} className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("Room {room}", { room: r.number })} · {t.plural(r.nights, "{n} night", "{n} nights")}</dt><dd className="tabular-nums">{formatTZS(r.gross)}</dd></div>
             ))}
             {s.folio.map((f) => <div key={f.label} className="flex justify-between gap-3"><dt className="text-muted-foreground">{t(f.label)}</dt><dd className="tabular-nums">{formatTZS(f.amount)}</dd></div>)}
-            {overstayCharged && <div className="flex justify-between gap-3 text-rose-700 dark:text-rose-300"><dt>{t("Extra nights · stayed past checkout ({n})", { n: preview!.overstayNights })}</dt><dd className="tabular-nums">{formatTZS(preview!.overstayAmount)}</dd></div>}
-            {s.discount > 0 && <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("Discount")}</dt><dd className="tabular-nums text-emerald-600 dark:text-emerald-400">− {formatTZS(s.discount)}</dd></div>}
+            {overstayCharged && <div className="flex justify-between gap-3 text-rose-700"><dt>{t("Extra nights · stayed past checkout ({n})", { n: preview!.overstayNights })}</dt><dd className="tabular-nums">{formatTZS(preview!.overstayAmount)}</dd></div>}
+            {s.discount > 0 && <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("Discount")}</dt><dd className="tabular-nums text-emerald-700">− {formatTZS(s.discount)}</dd></div>}
             <div className="flex justify-between gap-3 border-t border-border pt-2 font-semibold"><dt>{t("Total")}</dt><dd className="tabular-nums">{formatTZS(preview?.total ?? s.total)}</dd></div>
-            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("Paid")}</dt><dd className="tabular-nums text-emerald-700 dark:text-emerald-400">{formatTZS(preview?.paid ?? s.paid)}</dd></div>
-            <div className={cn("flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-lg font-bold", bal > 0 ? "bg-rose-500/10 text-rose-700 dark:text-rose-300" : bal < 0 ? "bg-amber-500/10 text-amber-800 dark:text-amber-300" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300")}>
+            <div className="flex justify-between gap-3"><dt className="text-muted-foreground">{t("Paid")}</dt><dd className="tabular-nums text-emerald-700">{formatTZS(preview?.paid ?? s.paid)}</dd></div>
+            <div className={cn("flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-lg font-bold", bal > 0 ? "bg-rose-500/10 text-rose-700" : bal < 0 ? "bg-amber-500/10 text-amber-800" : "bg-emerald-500/10 text-emerald-700")}>
               <dt>{bal < 0 ? t("Credit (refund due)") : bal > 0 ? t("Balance to pay") : t("All paid")}</dt><dd className="tabular-nums">{bal === 0 ? formatTZS(0) : formatTZS(Math.abs(bal))}</dd>
             </div>
           </dl>
@@ -471,7 +471,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
               {s.payments.map((p) => (
                 <li key={p.id} className="flex justify-between gap-2">
                   <span className="text-muted-foreground">{dt(t, p.at)} · {t(p.method)}{p.reference ? ` · ${p.reference}` : ""} · {p.by}</span>
-                  <span className={cn("font-semibold tabular-nums", p.refund ? "text-rose-600" : "text-emerald-600 dark:text-emerald-400")}>{p.refund ? "−" : "+"}{formatTZS(p.amount)}</span>
+                  <span className={cn("font-semibold tabular-nums", p.refund ? "text-rose-700" : "text-emerald-700")}>{p.refund ? "−" : "+"}{formatTZS(p.amount)}</span>
                 </li>
               ))}
             </ul>
@@ -500,7 +500,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
             {preview.overstayNights > 0 && (
               <div className="space-y-2 rounded-2xl border border-rose-500/30 bg-rose-500/[0.06] p-3">
                 <p className="flex items-start gap-2 text-sm">
-                  <CalendarPlus className="mt-0.5 size-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                  <CalendarPlus className="mt-0.5 size-4 shrink-0 text-rose-700" />
                   <span>{t.rich("Stayed <b>{nights}</b> past checkout —", { b: (c) => <strong>{c}</strong> }, { nights: t.plural(preview.overstayNights, "{n} night", "{n} nights") })} {chargeOverstay === false
                     ? <span className="text-muted-foreground">{t("not charged (manager).")}</span>
                     : t.rich("<b>{amount}</b> is on the bill already.", { b: (c) => <strong className="tabular-nums">{c}</strong> }, { amount: formatTZS(preview.overstayAmount) })}</span>
@@ -539,7 +539,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
                   ))}
                 </Fragment>
               ))}
-              {preview.discount > 0 && <div className="flex justify-between text-emerald-600 dark:text-emerald-400"><dt>{t("Discounts")}</dt><dd className="tabular-nums">− {formatTZS(preview.discount)}</dd></div>}
+              {preview.discount > 0 && <div className="flex justify-between text-emerald-700"><dt>{t("Discounts")}</dt><dd className="tabular-nums">− {formatTZS(preview.discount)}</dd></div>}
               <div className="flex justify-between border-t border-border pt-1 font-semibold"><dt>{t("Total")}</dt><dd className="tabular-nums">{formatTZS(preview.total)}</dd></div>
               <div className="flex justify-between"><dt className="text-muted-foreground">{t("Paid")}</dt><dd className="tabular-nums">{formatTZS(preview.paid)}</dd></div>
               {preview.company && preview.company.billedBefore + billed !== 0 && <div className="flex justify-between"><dt className="text-muted-foreground">{t("On {company}'s invoice", { company: preview.company.name })}</dt><dd className="tabular-nums">{formatTZS(preview.company.billedBefore + billed)}</dd></div>}
@@ -551,7 +551,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider">{owes ? t("Payment required — pay balance to check out") : t("Ready to check out")}</p>
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">{preview.company ? t("Guest pays") : t("Outstanding")}</p>
-                <p className={cn("text-3xl font-bold tabular-nums", owes ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>{formatTZS(Math.max(0, finalBalance))}</p>
+                <p className={cn("text-3xl font-bold tabular-nums", owes ? "text-rose-700" : "text-emerald-700")}>{formatTZS(Math.max(0, finalBalance))}</p>
                 {preview.total !== s.total && <p className="text-xs text-muted-foreground">{t("Final total {total} (was {was})", { total: formatTZS(preview.total), was: formatTZS(s.total) })}</p>}
               </div>
               {billed !== 0 && <p className="max-w-xs text-right text-xs text-muted-foreground">{owes ? t("{amount} goes on {company}'s invoice — the guest pays the rest.", { amount: formatTZS(billed), company: preview.company!.name }) : t("{amount} goes on {company}'s invoice — nothing more for the guest to pay.", { amount: formatTZS(billed), company: preview.company!.name })}</p>}
@@ -587,14 +587,14 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
               </div>
             )}
             {owes && s.leaveOwing && (
-              <p className={cn("rounded-xl px-3 py-2 text-xs", approvedOwing ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300" : "bg-amber-500/10 text-amber-800 dark:text-amber-300")}>
+              <p className={cn("rounded-xl px-3 py-2 text-xs", approvedOwing ? "bg-emerald-500/10 text-emerald-800" : "bg-amber-500/10 text-amber-800")}>
                 {approvedOwing
                   ? t.rich("<b>{name}</b> allowed this guest to leave owing (up to TZS {amount}) — {reason}. You can check them out without the full payment; the rest stays on their account.", { b: (c) => <strong>{c}</strong> }, { name: s.leaveOwing.by, amount: s.leaveOwing.upTo.toLocaleString("en-US"), reason: s.leaveOwing.reason })
                   : t("A manager allowed leaving owing up to TZS {amount}, but the guest now owes more. Receive a payment, or ask the manager again.", { amount: s.leaveOwing.upTo.toLocaleString("en-US") })}
               </p>
             )}
             {owes && !perms.override && !approvedOwing && amount > 0 && !coversAll && (
-              <p className="text-xs text-amber-700 dark:text-amber-400">{t("The full balance must be paid to check out — or a manager can allow the guest to leave owing (on the room card).")}</p>
+              <p className="text-xs text-amber-700">{t("The full balance must be paid to check out — or a manager can allow the guest to leave owing (on the room card).")}</p>
             )}
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

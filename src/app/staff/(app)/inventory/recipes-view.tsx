@@ -72,7 +72,7 @@ function RecipeEditor({ dish, items, stock }: { dish: Dish; items: Stock[]; stoc
   };
   return (
     <section className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
-      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground"><ChefHat className="size-4 text-[oklch(0.7_0.12_78)]" />{dish.type === "DRINK" ? t("Recipe · one drink") : t("Recipe · one portion")}</p>
+      <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><ChefHat className="size-4 text-(--staff-gold)" />{dish.type === "DRINK" ? t("Recipe · one drink") : t("Recipe · one portion")}</p>
       <h3 className="mt-1 text-lg font-semibold">{t(dish.name)}</h3>
       <p className="text-xs text-muted-foreground">{t("Sells for {amount}", { amount: tzs(dish.price) })}{cost > 0 ? ` · ${t("stock cost {amount} ({pct}%)", { amount: tzs(cost), pct: Math.round((cost / Math.max(1, dish.price)) * 100) })}` : ""}</p>
       <ul className="mt-4 space-y-2">

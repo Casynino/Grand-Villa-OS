@@ -156,9 +156,9 @@ function ChineseFieldEditor({ field, zh }: { field: Field; zh: Zh }) {
         <Label htmlFor={id} className="flex flex-wrap items-center gap-1.5">
           {t(field.label)}
           {saved ? <Badge variant="outline">{t("Chinese saved")}</Badge>
-            : zh.fallbackIsEnglish ? <Badge variant="outline" className="border-amber-500/40 text-amber-700 dark:text-amber-400">{t("Shows in English")}</Badge>
+            : zh.fallbackIsEnglish ? <Badge variant="outline" className="border-amber-500/40 text-amber-700">{t("Shows in English")}</Badge>
             : <Badge variant="outline" className="text-muted-foreground">{t("Default Chinese")}</Badge>}
-          {zh.stale && <Badge variant="outline" className="border-amber-500/40 text-amber-700 dark:text-amber-400">{t("English changed since")}</Badge>}
+          {zh.stale && <Badge variant="outline" className="border-amber-500/40 text-amber-700">{t("English changed since")}</Badge>}
         </Label>
         {saved && <Button size="xs" variant="ghost" disabled={pending} onClick={() => run(() => resetContentAction({ path: field.path, locale: "zh-CN" }))}><RotateCcw /> {t("Default")}</Button>}
       </div>
@@ -173,7 +173,7 @@ function ChineseFieldEditor({ field, zh }: { field: Field; zh: Zh }) {
       </div>
       <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
         <Languages className="mt-px size-3.5 shrink-0" />
-        <span className="min-w-0 break-words">{t("English:")} {asText(field.value, list).replace(/\n/g, " · ")}</span>
+        <span className="min-w-0 break-words">{t("English:")} {asText(field.value, list).replace(/\n/g," · ")}</span>
       </p>
       {field.help && <p className="text-xs text-muted-foreground">{t(field.help)}</p>}
     </div>

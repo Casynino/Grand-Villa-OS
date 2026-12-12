@@ -134,7 +134,7 @@ describe("the boss's weekly report", () => {
 
   it("the message stays short and always keeps its link", () => {
     const people = Array.from({ length: 80 }, (_, i) => ({ userId: `u${i}`, name: `Person number ${i} with a long name`, role: "Waiter", department: "RESTAURANT" as const, reportId: "x", token: "t", shifts: 6, minutes: 3000, headline: [{ label: "Orders handled", value: 120 }, { label: "Orders served / delivered", value: 110 }] }));
-    const text = renderTeamText({ v: 1, kind: "MONTH", from: "2026-09-01", to: "2026-09-30", label: "September 2026", people }, "Vegas", "https://hotel.example/staff-report/abc");
+    const text = renderTeamText({ v: 1, kind: "MONTH", from: "2026-09-01", to: "2026-09-30", label: "September 2026", people }, "Grand Villa", "https://hotel.example/staff-report/abc");
     expect(text.length).toBeLessThanOrEqual(3500);
     expect(text.endsWith("https://hotel.example/staff-report/abc")).toBe(true);
   });

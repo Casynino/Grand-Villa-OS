@@ -88,7 +88,7 @@ export default async function AuditTrailPage({ searchParams }: PageProps<"/staff
 
       <p className="mb-3 text-xs text-muted-foreground">{t("Times are in the hotel's time zone ({zone}). Newest first.", { zone: timezone })}</p>
       {rangeShortened && (
-        <p role="status" className="mb-3 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200">
+        <p role="status" className="mb-3 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900">
           {t("One search covers at most {days} days — showing the {days} days up to {to}.", { days: AUDIT_MAX_DAYS, to: t.date(f.to) })}
         </p>
       )}

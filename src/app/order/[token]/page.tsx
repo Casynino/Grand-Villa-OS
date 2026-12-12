@@ -1,3 +1,4 @@
+import { houseName } from "@/components/restaurant/shell";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -96,7 +97,7 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
             <img src="/brand/logo-192.png" alt="" className="size-8 rounded-full" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-[19px] font-semibold">{t("{hotel} Restaurant", { hotel: s.hotelName.split(/\s+/)[0] })}</span>
+            <span className="block font-display text-[19px] font-semibold">{t("{hotel} Restaurant", { hotel: houseName(s.hotelName) })}</span>
             <span className="block text-[11px] uppercase tracking-[0.18em] text-(--vr-muted)">{t("Restaurant & bar")}</span>
           </span>
         </Link>
@@ -104,7 +105,7 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
         </div>
 
         {/* Where it is */}
-        <section className="mt-6 overflow-hidden rounded-[28px] bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(29,23,18,0.7)] ring-1 ring-(--vr-line)">
+        <section className="mt-6 overflow-hidden rounded-[28px] bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(27,35,28,0.7)] ring-1 ring-(--vr-line)">
           <div className={cn("px-5 pb-5 pt-6 text-center", cancelled ? "bg-rose-50" : "bg-(--vr-dark) text-white")}>
             <span className={cn("mx-auto grid size-14 place-items-center rounded-full", cancelled ? "bg-rose-100 text-rose-700" : "bg-(--vr-gold) text-(--vr-ink)")}>
               {cancelled ? <XCircle className="size-7" /> : current >= 4 ? <PartyPopper className="size-7" /> : current >= 2 ? <Check className="size-7" /> : current >= 1 ? <ChefHat className="size-7" /> : <ReceiptText className="size-7" />}

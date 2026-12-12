@@ -121,7 +121,7 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
         title={t("Thank you, {name}.", { name: done.name })}
         line={t("We have your meeting room request. Our team will call or WhatsApp you to confirm it.")}
         rows={[
-          { label: t("Reference"), value: <span className="font-mono font-semibold tracking-wide">{done.reference}</span> },
+          { label: t("Reference"), value: <span className="tabular-nums font-semibold tracking-wide">{done.reference}</span> },
           { label: t("Room"), value: done.room },
           { label: t("Date"), value: t.date(done.date, true) },
           { label: t("Time"), value: <span className="tabular-nums">{done.time}</span> },
@@ -176,13 +176,13 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                       className={cn(
                         "relative flex min-h-14 flex-col items-start justify-center gap-1 rounded-[0.625rem] border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
                         on
-                          ? "border-gold/70 bg-gold/[0.1] shadow-[inset_0_1px_0_rgb(255_240_210/0.12),0_0_26px_-10px_rgb(227_189_106/0.8)]"
+                          ? "border-gold/70 bg-gold/[0.1] shadow-[inset_0_1px_0_rgb(246_243_214/0.12),0_0_26px_-10px_rgb(212_188_110/0.8)]"
                           : "border-pub-line bg-pub-fg/[0.025] hover:border-pub-fg/30",
                       )}
                     >
-                      {on && <span aria-hidden="true" className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-gold shadow-[0_0_8px_1px_rgb(227_189_106/0.7)]" />}
+                      {on && <span aria-hidden="true" className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-gold shadow-[0_0_8px_1px_rgb(212_188_110/0.7)]" />}
                       <span className="text-[13px] font-medium leading-tight text-pub-fg">{t(label)}</span>
-                      <span className="font-mono text-[11px] tabular-nums leading-tight tracking-[0.06em] text-pub-muted">{a}–{b}</span>
+                      <span className="tabular-nums text-[13px] tabular-nums leading-tight text-pub-muted">{a}–{b}</span>
                     </button>
                   );
                 })}
@@ -231,13 +231,13 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                       <input className={cn(field.input, "pr-11 tabular-nums")} value={phone} onChange={(e) => { setPhoneTyped(true); setF((x) => ({ ...x, phone: e.target.value })); }} inputMode="tel" autoComplete="tel" placeholder="0712 345 678" aria-invalid={!!errors.phone} aria-required="true" />
                       <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                         {guest.step === "checking" ? <LoaderCircle className="size-4 animate-spin text-pub-faint" aria-hidden="true" />
-                          : guest.step === "known" || guest.step === "new" ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#16110a]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
+                          : guest.step === "known" || guest.step === "new" ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#131d14]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
                       </span>
                     </span>
                   </Field>
                   {known ? (
                     <div role="status" className="flex items-center gap-3 self-end rounded-[0.75rem] border border-pub-line bg-pub-fg/[0.03] p-3">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#15120e] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#151d16] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
                       <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{guest.knownName}</span></span>
                       <button type="button" onClick={guest.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>
                     </div>
@@ -278,7 +278,7 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                           <input className={cn(field.input, "tabular-nums")} value={number} onChange={(e) => setPayPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder={t("e.g. {example}", { example: "0712 345 678" })} aria-invalid={!!errors.payPhone} aria-required="true" />
                         </Field>
                         <p className="text-[13px] leading-relaxed text-pub-muted">{t("You will get a payment request on your phone — enter your PIN to pay. The time is held for you while you pay.")}</p>
-                        <p className="flex items-center gap-1.5 text-[11px] font-medium text-pub-muted">
+                        <p className="flex items-center gap-1.5 text-[13px] font-medium text-pub-muted">
                           <Lock className="size-3 shrink-0 text-pub-eyebrow" aria-hidden="true" />{t.rich("Secure payment by <b>NTZS</b>", { b: (c) => <span className="font-semibold tracking-wide text-pub-fg">{c}</span> })}
                         </p>
                       </div>

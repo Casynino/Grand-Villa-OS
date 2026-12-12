@@ -46,7 +46,7 @@ const catalog: Catalog = {
   "Served · to pay": "已上菜 · 待付款",
 
   // The main restaurant screen
-  "Vegas Restaurant & Bar": "Vegas 餐厅与酒吧",
+  "The Grand Villa Restaurant & Bar": "The Grand Villa 餐厅与酒吧",
   "Live · {time}": "实时 · {time}",
   "<b>{ready}</b> ready to serve<s>·</s><b>{fresh}</b> new<s>·</s><b>{serving}</b> serving": "<b>{ready}</b> 单可上菜<s>·</s><b>{fresh}</b> 单新订单<s>·</s><b>{serving}</b> 单上菜中",
   "Collected today": "今日收款",

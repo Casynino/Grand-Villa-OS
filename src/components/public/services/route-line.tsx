@@ -24,7 +24,7 @@ const TALL = {
 function Diagram({ g, className }: { g: typeof WIDE; className?: string }) {
   return (
     <svg aria-hidden="true" viewBox={g.box} className={cn(fx.routeSvg, className)} preserveAspectRatio="xMidYMid meet">
-      <path d={g.streets} fill="none" stroke="rgb(227 189 106 / 0.1)" strokeWidth="1" />
+      <path d={g.streets} fill="none" stroke="rgb(212 188 110 / 0.1)" strokeWidth="1" />
       <path d={g.d} pathLength={1} className={fx.routeTrack} />
       <path d={g.d} className={fx.routeLine} />
       <path d={g.d} pathLength={1} className={fx.routeGlow} />
@@ -103,7 +103,7 @@ export async function RouteMap({
         <span className="absolute left-[53.5%] top-[58%] -translate-x-1/2">
           <Distance>{distance}</Distance>
         </span>
-        <span aria-hidden="true" className="absolute right-0 top-0 flex flex-col items-center gap-1 font-mono text-[10px] tracking-[0.2em] text-pub-muted">
+        <span aria-hidden="true" className="absolute right-0 top-0 flex flex-col items-center gap-1 tabular-nums text-[13px] text-pub-muted">
           N
           <span className="h-6 w-px bg-linear-to-b from-pub-eyebrow to-transparent" />
         </span>
@@ -119,7 +119,7 @@ function Endpoint({ icon, code, name, hud, align = "start" }: { icon?: boolean; 
       <span className="flex items-center gap-2 text-pub-fg">
         {icon && <PlaneLanding className="size-4 text-pub-eyebrow" strokeWidth={1.5} />}
         {code ? (
-          <span className="font-mono text-[13px] font-medium tracking-[0.2em] sm:text-[14px]">{code}</span>
+          <span className="tabular-nums text-[13px] font-medium sm:text-[14px]">{code}</span>
         ) : (
           <span className="font-display text-[1.25rem] leading-tight sm:text-[1.5rem]">{name}</span>
         )}
@@ -134,7 +134,7 @@ function Distance({ children }: { children: React.ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className="pub-glass inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-pub-fg"
+      className="pub-glass inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 tabular-nums text-[13px] font-medium text-pub-fg"
     >
       <span className="size-1.5 rounded-full bg-gold" />
       {children}
@@ -154,7 +154,7 @@ export async function MiniRoute({ from, to, className }: { from: React.ReactNode
     <div data-live-watch="" suppressHydrationWarning className={cn(fx.route, "relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-4", className)}>
       {/* From: a lit dot, then the dashed road down to the destination's ring. */}
       <span aria-hidden="true" className="flex flex-col items-center pt-0.5">
-        <span className="size-2.5 shrink-0 rounded-full bg-gold shadow-[0_0_12px_2px_rgb(227_189_106/0.55)]" />
+        <span className="size-2.5 shrink-0 rounded-full bg-gold shadow-[0_0_12px_2px_rgb(212_188_110/0.55)]" />
         <span className={cn(fx.miniRoad, "mt-1.5 w-px flex-1")} />
       </span>
       <div className="min-w-0 pb-6">

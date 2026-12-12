@@ -19,7 +19,7 @@ export type StatusTone = "ok" | "muted" | "warn";
 
 /** Printing a night block: dark ink on white paper (browsers drop backgrounds when printing). */
 export const printInk =
-  "print:bg-none print:bg-transparent print:shadow-none print:ring-0 print:[--pub-fg:#15120e] print:[--pub-muted:#5b5249] print:[--pub-faint:#8a7f72] print:[--pub-line:#d9d2c5] print:[--pub-eyebrow:#7a5a1c]";
+  "print:bg-none print:bg-transparent print:shadow-none print:ring-0 print:[--pub-fg:#151d16] print:[--pub-muted:#4e5348] print:[--pub-faint:#7a8172] print:[--pub-line:#d5d4c7] print:[--pub-eyebrow:#6c5b1f]";
 
 /** The status line: a dot and plain words, gold when all is well, the error tone when not. */
 export async function StatusPill({ label, tone, className }: { label: string; tone: StatusTone; className?: string }) {
@@ -84,10 +84,10 @@ export async function ConfirmationBand({
       </h1>
       {lede && <div className={cn(typeScale.lede, "mt-4 max-w-[38rem] text-pub-muted sm:mt-5")}>{lede}</div>}
       {/* The reference as a glass readout — the one thing to keep. */}
-      <GlassPanel variant="clear" padding="none" rounded="lg" hud className={cn("mt-8 max-w-4xl sm:mt-10 print:mt-6 print:border print:border-pub-line print:backdrop-blur-none", printInk)}>
+      <GlassPanel variant="clear" padding="none" rounded="lg" className={cn("mt-8 max-w-4xl sm:mt-10 print:mt-6 print:border print:border-pub-line print:backdrop-blur-none", printInk)}>
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:p-7">
           <div className="min-w-0">
-            <p className="flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-pub-muted sm:text-[11px]">
+            <p className="flex items-center gap-2.5 tabular-nums text-[13px] font-medium text-pub-muted sm:text-[13px]">
               <span aria-hidden="true" className="h-px w-3.5 bg-gold" />
               {t(referenceLabel)}
             </p>

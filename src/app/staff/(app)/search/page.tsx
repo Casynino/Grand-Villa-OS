@@ -20,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const STATUS_TONE: Record<string, string> = {
-  CHECKED_IN: "bg-emerald-600/10 text-emerald-800 dark:text-emerald-300",
-  CONFIRMED: "bg-sky-600/10 text-sky-800 dark:text-sky-300",
-  RESERVED: "bg-sky-600/10 text-sky-800 dark:text-sky-300",
-  INQUIRY: "bg-orange-500/10 text-orange-800 dark:text-orange-300",
+  CHECKED_IN: "bg-emerald-600/10 text-emerald-800",
+  CONFIRMED: "bg-sky-600/10 text-sky-800",
+  RESERVED: "bg-sky-600/10 text-sky-800",
+  INQUIRY: "bg-orange-500/10 text-orange-800",
   CHECKED_OUT: "bg-muted text-muted-foreground",
-  CANCELLED: "bg-red-600/10 text-red-800 dark:text-red-300",
-  NO_SHOW: "bg-red-600/10 text-red-800 dark:text-red-300",
+  CANCELLED: "bg-red-600/10 text-red-800",
+  NO_SHOW: "bg-red-600/10 text-red-800",
 };
 /** The status word on a reservation card (shown lower-case, capitalised by CSS). */
 const STATUS_WORD: Record<string, string> = {
@@ -84,8 +84,8 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
                       <Link href={`/staff/reservations/${r.id}`} className="min-w-0 flex-1">
                         <p className="flex flex-wrap items-center gap-2 font-semibold">
                           {meeting && r.companyName ? r.companyName : r.guest.fullName}
-                          {r.group && <span className="rounded-full bg-violet-500/12 px-2 py-0.5 text-[11px] font-medium text-violet-800 dark:text-violet-200">{t("Group · {name}", { name: r.group.name })}</span>}
-                          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium capitalize", STATUS_TONE[r.status])}>{meeting ? t(MEETING_STATUS_LABEL[r.status]).toLowerCase() : r.status === "INQUIRY" ? t("not paid · room not held") : STATUS_WORD[r.status] ? t(STATUS_WORD[r.status]) : r.status.toLowerCase().replace("_", " ")}</span>
+                          {r.group && <span className="rounded-full bg-violet-500/12 px-2 py-0.5 text-[11px] font-medium text-violet-800">{t("Group · {name}", { name: r.group.name })}</span>}
+                          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium capitalize", STATUS_TONE[r.status])}>{meeting ? t(MEETING_STATUS_LABEL[r.status]).toLowerCase() : r.status === "INQUIRY" ? t("not paid · room not held") : STATUS_WORD[r.status] ? t(STATUS_WORD[r.status]) : r.status.toLowerCase().replace("_","")}</span>
                         </p>
                         <p className="text-sm text-muted-foreground">
                           <span className="font-mono text-xs">{r.reference}</span> · {r.guest.phone ?? t("no phone")} · {t(r.source.name)}

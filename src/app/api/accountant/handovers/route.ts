@@ -39,6 +39,6 @@ export async function GET(req: Request) {
     ].map(esc).join(",")),
   ];
   return new Response("﻿" + lines.join("\n"), {
-    headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="vegas-cash-handovers-${from}-to-${to}.csv"`, "Cache-Control": "private, no-store" },
+    headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="grand-villa-cash-handovers-${from}-to-${to}.csv"`, "Cache-Control": "private, no-store" },
   });
 }

@@ -6,24 +6,24 @@ const long = (n: number, word = "Room 204 paid in cash at the desk") => Array.fr
 
 describe("reportMessage — short, and the link always arrives", () => {
   it("puts the link last, on its own line under its label", () => {
-    const text = reportMessage([["*VEGAS*", "", "*Income:* TZS 1,000"]], LINK, "Full report:");
-    expect(text).toBe(`*VEGAS*\n\n*Income:* TZS 1,000\n\n*Full report:*\n${LINK}`);
+    const text = reportMessage([["*THE GRAND VILLA*", "", "*Income:* TZS 1,000"]], LINK, "Full report:");
+    expect(text).toBe(`*THE GRAND VILLA*\n\n*Income:* TZS 1,000\n\n*Full report:*\n${LINK}`);
   });
 
   it("sends the fullest version that fits", () => {
-    const full = ["*VEGAS*", ...long(40)], short = ["*VEGAS*", ...long(3)];
+    const full = ["*THE GRAND VILLA*", ...long(40)], short = ["*THE GRAND VILLA*", ...long(3)];
     const text = reportMessage([full, short], LINK, "Full report:");
     expect(text).toContain("• 3. Room 204");
     expect(text).not.toContain("• 4. ");
     expect(text.endsWith(LINK)).toBe(true);
-    expect(reportMessage([short, ["*VEGAS*"]], LINK, "Full report:")).toContain("• 3. Room 204");
+    expect(reportMessage([short, ["*THE GRAND VILLA*"]], LINK, "Full report:")).toContain("• 3. Room 204");
   });
 
   it("leaves lines out — never the link — when even the shortest version is too long", () => {
-    const text = reportMessage([["*VEGAS*", ...long(60)]], LINK, "Full report:");
+    const text = reportMessage([["*THE GRAND VILLA*", ...long(60)]], LINK, "Full report:");
     expect(fitsWhatsApp(text)).toBe(true);
     expect(text.endsWith(`\n\n*Full report:*\n${LINK}`)).toBe(true);
-    expect(text.startsWith("*VEGAS*\n• 1. ")).toBe(true);
+    expect(text.startsWith("*THE GRAND VILLA*\n• 1. ")).toBe(true);
     // Whole lines only.
     expect(text.split("\n").filter((l) => l.startsWith("• ")).every((l) => l.endsWith("at the desk"))).toBe(true);
   });
@@ -49,7 +49,7 @@ describe("reportMessage — short, and the link always arrives", () => {
 
 describe("keepLink — the last check before a message is sent", () => {
   it("leaves a message that fits exactly as it is", () => {
-    const text = `*VEGAS*\nIncome 1,000\n\n*Full report:*\n${LINK}`;
+    const text = `*THE GRAND VILLA*\nIncome 1,000\n\n*Full report:*\n${LINK}`;
     expect(keepLink(text)).toBe(text);
   });
 
@@ -70,9 +70,9 @@ describe("keepLink — the last check before a message is sent", () => {
   });
 
   it("keeps what was written under a link near the top", () => {
-    const text = keepLink(["*VEGAS*", `Full report: ${LINK}`, "", ...long(40)].join("\n"));
+    const text = keepLink(["*THE GRAND VILLA*", `Full report: ${LINK}`, "", ...long(40)].join("\n"));
     expect(fitsWhatsApp(text)).toBe(true);
-    expect(text.startsWith("*VEGAS*\n\n• 1. ")).toBe(true);
+    expect(text.startsWith("*THE GRAND VILLA*\n\n• 1. ")).toBe(true);
     expect(text.endsWith(`\n\nFull report:\n${LINK}`)).toBe(true);
   });
 

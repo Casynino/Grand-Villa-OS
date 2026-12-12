@@ -26,10 +26,10 @@ export async function generateMetadata() {
 const PAGE = 40;
 
 const VIEWS = [
-  { key: "arrivals", label: msg("Arriving today"), hint: msg("Still to check in"), icon: LogIn, tone: "text-sky-600 bg-sky-500/12 dark:text-sky-300", ring: "ring-sky-500/50" },
-  { key: "inhouse", label: msg("In the hotel"), hint: msg("Checked in now"), icon: BedDouble, tone: "text-emerald-600 bg-emerald-500/12 dark:text-emerald-300", ring: "ring-emerald-500/50" },
-  { key: "departures", label: msg("Leaving today"), hint: msg("Incl. overdue"), icon: LogOut, tone: "text-rose-600 bg-rose-500/12 dark:text-rose-300", ring: "ring-rose-500/50" },
-  { key: "upcoming", label: msg("Coming soon"), hint: msg("Future bookings"), icon: CalendarClock, tone: "text-violet-600 bg-violet-500/12 dark:text-violet-300", ring: "ring-violet-500/50" },
+  { key: "arrivals", label: msg("Arriving today"), hint: msg("Still to check in"), icon: LogIn, tone: "text-sky-700 bg-sky-500/12", ring: "ring-sky-500/50" },
+  { key: "inhouse", label: msg("In the hotel"), hint: msg("Checked in now"), icon: BedDouble, tone: "text-emerald-700 bg-emerald-500/12", ring: "ring-emerald-500/50" },
+  { key: "departures", label: msg("Leaving today"), hint: msg("Incl. overdue"), icon: LogOut, tone: "text-rose-700 bg-rose-500/12", ring: "ring-rose-500/50" },
+  { key: "upcoming", label: msg("Coming soon"), hint: msg("Future bookings"), icon: CalendarClock, tone: "text-violet-700 bg-violet-500/12", ring: "ring-violet-500/50" },
   { key: "all", label: msg("All bookings"), hint: msg("Newest first"), icon: List, tone: "text-muted-foreground bg-muted", ring: "ring-foreground/30" },
 ] as const;
 type View = (typeof VIEWS)[number]["key"];
@@ -160,11 +160,11 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
   /** A booking waiting for its guest: late, coming late, today, or in some days (null: none of these). */
   function upcomingSituation(r: (typeof rows)[number], arrival: string, departure: string, nightsLabel: string) {
     const checkIn = { href: `/staff/check-in?id=${r.id}#workspace`, perm: can(user, "reservations.check_in") };
-    if (arrival < todayStr && departure > todayStr) return { tag: t("Late"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300", note: t("Was due {date}", { date: t.date(arrival) }), action: { label: msg("Check in"), ...checkIn } };
-    if (arrival <= todayStr && r.lateArrivalNotedAt) return { tag: t("Late arrival"), tone: "bg-violet-500/15 text-violet-700 dark:text-violet-300", note: r.eta ? t("Around {eta} · room kept", { eta: r.eta }) : t("room kept"), action: { label: msg("Check in"), ...checkIn } };
-    if (arrival === todayStr) return { tag: t("Expected today"), tone: "bg-sky-500/15 text-sky-700 dark:text-sky-300", note: r.eta ? t("Around {eta} · {nights}", { eta: r.eta, nights: nightsLabel }) : nightsLabel, action: { label: msg("Check in"), ...checkIn } };
+    if (arrival < todayStr && departure > todayStr) return { tag: t("Late"), tone: "bg-amber-500/15 text-amber-800", note: t("Was due {date}", { date: t.date(arrival) }), action: { label: msg("Check in"), ...checkIn } };
+    if (arrival <= todayStr && r.lateArrivalNotedAt) return { tag: t("Late arrival"), tone: "bg-violet-500/15 text-violet-700", note: r.eta ? t("Around {eta} · room kept", { eta: r.eta }) : t("room kept"), action: { label: msg("Check in"), ...checkIn } };
+    if (arrival === todayStr) return { tag: t("Expected today"), tone: "bg-sky-500/15 text-sky-700", note: r.eta ? t("Around {eta} · {nights}", { eta: r.eta, nights: nightsLabel }) : nightsLabel, action: { label: msg("Check in"), ...checkIn } };
     const days = Math.round((Date.parse(arrival) - Date.parse(todayStr)) / 86_400_000);
-    if (days > 0) return { tag: days === 1 ? t("Tomorrow") : t("In {n} days", { n: days }), tone: "bg-violet-500/15 text-violet-700 dark:text-violet-300", note: r.eta ? t("{nights} · around {eta}", { nights: nightsLabel, eta: r.eta }) : nightsLabel, action: { label: msg("Prepare"), ...checkIn } };
+    if (days > 0) return { tag: days === 1 ? t("Tomorrow") : t("In {n} days", { n: days }), tone: "bg-violet-500/15 text-violet-700", note: r.eta ? t("{nights} · around {eta}", { nights: nightsLabel, eta: r.eta }) : nightsLabel, action: { label: msg("Prepare"), ...checkIn } };
     return null;
   }
 
@@ -176,12 +176,12 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
       const time = m ? timeRange(m.startAt, m.endAt) : "";
       const open = { href: `/staff/reservations/${r.id}`, perm: true };
       if (r.status === "CHECKED_IN") return m && m.endAt <= now
-        ? { tag: t("Running over"), tone: "bg-rose-500/15 text-rose-700 dark:text-rose-300", note: t("Meeting {time}", { time }), action: { label: msg("Complete"), ...open } }
-        : { tag: t("In use"), tone: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", note: t("Meeting {time}", { time }), action: { label: msg("Complete"), ...open } };
+        ? { tag: t("Running over"), tone: "bg-rose-500/15 text-rose-700", note: t("Meeting {time}", { time }), action: { label: msg("Complete"), ...open } }
+        : { tag: t("In use"), tone: "bg-emerald-500/15 text-emerald-700", note: t("Meeting {time}", { time }), action: { label: msg("Complete"), ...open } };
       if (["RESERVED", "CONFIRMED", "INQUIRY"].includes(r.status)) {
         const d = fromDbDate(r.arrivalDate);
         const days = Math.round((Date.parse(d) - Date.parse(todayStr)) / 86_400_000);
-        return { tag: days === 0 ? t("Meeting today") : days === 1 ? t("Tomorrow") : days > 0 ? t("In {n} days", { n: days }) : t("Missed"), tone: days < 0 ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-sky-500/15 text-sky-700 dark:text-sky-300", note: t("Meeting {time}", { time }), action: { label: days === 0 ? msg("Start") : msg("Open"), ...open } };
+        return { tag: days === 0 ? t("Meeting today") : days === 1 ? t("Tomorrow") : days > 0 ? t("In {n} days", { n: days }) : t("Missed"), tone: days < 0 ? "bg-rose-500/15 text-rose-700" : "bg-sky-500/15 text-sky-700", note: t("Meeting {time}", { time }), action: { label: days === 0 ? msg("Start") : msg("Open"), ...open } };
       }
       return { tag: t(MEETING_STATUS_LABEL[r.status]), tone: RESERVATION_STATUS_META[r.status].className, note: t("Meeting {time}", { time }), action: null };
     }
@@ -192,9 +192,9 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
       const out = live.reduce((m, x) => (x.endAt > m ? x.endAt : m), live[0].endAt);
       const outDate = fromDbDate(live.reduce((m, x) => (x.departureDate > m ? x.departureDate : m), live[0].departureDate));
       const stay = { href: `/staff/check-out?id=${r.id}#workspace`, perm: can(user, "reservations.check_out") };
-      if (live.some((x) => x.endAt <= now)) return { tag: t("Overdue"), tone: "bg-rose-500/15 text-rose-700 dark:text-rose-300", note: outDate === todayStr ? t("Should have left at {time}", { time: hhmm(out) }) : t("Should have left {date}, {time}", { date: t.date(outDate), time: hhmm(out) }), action: { label: msg("Check out"), ...stay } };
-      if (outDate <= todayStr) return { tag: t("Leaving today"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300", note: t("Checkout {time}", { time: hhmm(out) }), action: { label: msg("Check out"), ...stay } };
-      return { tag: t("In the hotel"), tone: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", note: outDate === addDays(todayStr, 1) ? t("Leaves tomorrow · {time}", { time: hhmm(out) }) : t("Leaves {date} · {time}", { date: t.date(outDate), time: hhmm(out) }), action: { label: msg("Open stay"), ...stay } };
+      if (live.some((x) => x.endAt <= now)) return { tag: t("Overdue"), tone: "bg-rose-500/15 text-rose-700", note: outDate === todayStr ? t("Should have left at {time}", { time: hhmm(out) }) : t("Should have left {date}, {time}", { date: t.date(outDate), time: hhmm(out) }), action: { label: msg("Check out"), ...stay } };
+      if (outDate <= todayStr) return { tag: t("Leaving today"), tone: "bg-amber-500/15 text-amber-800", note: t("Checkout {time}", { time: hhmm(out) }), action: { label: msg("Check out"), ...stay } };
+      return { tag: t("In the hotel"), tone: "bg-emerald-500/15 text-emerald-700", note: outDate === addDays(todayStr, 1) ? t("Leaves tomorrow · {time}", { time: hhmm(out) }) : t("Leaves {date} · {time}", { date: t.date(outDate), time: hhmm(out) }), action: { label: msg("Open stay"), ...stay } };
     }
     if (["RESERVED", "CONFIRMED", "INQUIRY"].includes(r.status)) {
       const when = upcomingSituation(r, arrival, departure, nightsLabel);
@@ -205,8 +205,8 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
     if (r.status === "NO_SHOW") {
       const held = r.rooms.some((x) => x.status === "NO_SHOW" && !x.releasedAt);
       return held
-        ? { tag: t("No-show · action required"), tone: "bg-rose-500/15 text-rose-700 dark:text-rose-300", note: t("Room still held — keep or release"), action: { label: msg("Decide"), href: `/staff/reservations/${r.id}`, perm: true } }
-        : { tag: t("No-show · room released"), tone: "bg-orange-600/10 text-orange-700 dark:text-orange-300", note: nightsLabel, action: null };
+        ? { tag: t("No-show · action required"), tone: "bg-rose-500/15 text-rose-700", note: t("Room still held — keep or release"), action: { label: msg("Decide"), href: `/staff/reservations/${r.id}`, perm: true } }
+        : { tag: t("No-show · room released"), tone: "bg-orange-600/10 text-orange-700", note: nightsLabel, action: null };
     }
     const meta = RESERVATION_STATUS_META[r.status];
     return { tag: t(meta.label), tone: meta.className, note: nightsLabel, action: null };
@@ -229,7 +229,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-violet-400 to-indigo-600 text-white shadow-[0_10px_24px_-12px_rgb(139_92_246)]"><CalendarRange className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Reservations")} · {t(user.roleName)}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Reservations")} · {t(user.roleName)}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Reservations")}</h1>
               <p className="text-xs text-muted-foreground">{watching ? t("Everyone booked at the hotel — and what reception is doing with them today.") : t("Everyone booked — who arrives, who is here, who leaves and who is coming.")}</p>
             </div>
@@ -248,11 +248,11 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
         <section className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-3">
             {[
-              { label: t("Bookings made today"), value: String(desk.made), icon: CalendarPlus, tint: "bg-violet-500/15 text-violet-400" },
-              { label: t("Checked in today"), value: String(desk.ins), icon: LogIn, tint: "bg-sky-500/15 text-sky-400" },
-              { label: t("Checked out today"), value: String(desk.outs), icon: LogOut, tint: "bg-rose-500/15 text-rose-400" },
-              { label: t("Money received on bookings"), value: formatTZS(desk.paid), sub: t.plural(desk.payments, "{n} payment", "{n} payments"), icon: Banknote, tint: "bg-emerald-500/15 text-emerald-500", tone: "text-emerald-600 dark:text-emerald-400" },
-              { label: t("Still to arrive today"), value: String(counts[0]), icon: Clock, tint: "bg-amber-500/15 text-amber-400" },
+              { label: t("Bookings made today"), value: String(desk.made), icon: CalendarPlus, tint: "bg-violet-500/15 text-violet-700" },
+              { label: t("Checked in today"), value: String(desk.ins), icon: LogIn, tint: "bg-sky-500/15 text-sky-700" },
+              { label: t("Checked out today"), value: String(desk.outs), icon: LogOut, tint: "bg-rose-500/15 text-rose-700" },
+              { label: t("Money received on bookings"), value: formatTZS(desk.paid), sub: t.plural(desk.payments, "{n} payment", "{n} payments"), icon: Banknote, tint: "bg-emerald-500/15 text-emerald-700", tone: "text-emerald-700" },
+              { label: t("Still to arrive today"), value: String(counts[0]), icon: Clock, tint: "bg-amber-500/15 text-amber-700" },
               { label: t("Cancelled · no-shows today"), value: String(desk.cancels), icon: Ban, tint: "bg-muted text-muted-foreground" },
             ].map((c) => (
               <div key={c.label} className="min-w-0 bg-card px-4 py-3.5">
@@ -263,7 +263,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
             ))}
           </div>
           <div className="rounded-3xl border border-border/70 bg-card p-4">
-            <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>{t("Reception, today")}</p>
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-muted-foreground"><span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>{t("Reception, today")}</p>
             {desk.feed.length === 0 ? <p className="py-4 text-center text-xs text-muted-foreground">{t("Nothing done on bookings yet today.")}</p> : (
               <ul className="space-y-1.5">
                 {desk.feed.map((a) => {
@@ -291,7 +291,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
           const I = v.icon;
           return (
             <Link key={v.key} href={`?view=${v.key}`} aria-current={on ? "page" : undefined}
-              className={cn("flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgba(15,23,42,0.4)]",
+              className={cn("flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 transition-all",
                 on && cn("ring-2", v.ring), i === 4 && "col-span-2 sm:col-span-1")}>
               <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5", v.tone)}><I /></span>
               <span className="min-w-0">
@@ -349,15 +349,15 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
                   const who = meeting && r.companyName ? r.companyName : r.guest.fullName;
                   // Who pays, in plain words: a group or company room never shows as the guest owing.
                   const owed = formatTZS(r.balanceAmount);
-                  const money = r.billTo === "GROUP" ? { text: `${t("Group pays")}${r.group ? ` · ${r.group.name}` : ""}`, cls: "text-violet-700 dark:text-violet-300" }
-                    : r.billTo !== "GUEST" ? { text: `${t("Company invoice")}${r.corporateCustomer ? ` · ${r.corporateCustomer.companyName}` : ""}`, cls: "text-violet-700 dark:text-violet-300" }
-                      : r.balanceAmount > 0 ? { text: r.paidAmount > 0 ? t("Part paid · owes {amount}", { amount: owed }) : r.status === "RESERVED" ? t("Unpaid · owes {amount}", { amount: owed }) : t("Owes {amount}", { amount: owed }), cls: "text-rose-600 dark:text-rose-400" }
-                        : r.balanceAmount < 0 ? { text: t("Credit {amount}", { amount: formatTZS(-r.balanceAmount) }), cls: "text-amber-700 dark:text-amber-400" }
-                          : r.netAmount > 0 ? { text: t("Paid in full"), cls: "text-emerald-700 dark:text-emerald-400" } : { text: t("Nothing to pay"), cls: "text-muted-foreground" };
+                  const money = r.billTo === "GROUP" ? { text: `${t("Group pays")}${r.group ? ` · ${r.group.name}` : ""}`, cls: "text-violet-700" }
+                    : r.billTo !== "GUEST" ? { text: `${t("Company invoice")}${r.corporateCustomer ? ` · ${r.corporateCustomer.companyName}` : ""}`, cls: "text-violet-700" }
+                      : r.balanceAmount > 0 ? { text: r.paidAmount > 0 ? t("Part paid · owes {amount}", { amount: owed }) : r.status === "RESERVED" ? t("Unpaid · owes {amount}", { amount: owed }) : t("Owes {amount}", { amount: owed }), cls: "text-rose-700" }
+                        : r.balanceAmount < 0 ? { text: t("Credit {amount}", { amount: formatTZS(-r.balanceAmount) }), cls: "text-amber-700" }
+                          : r.netAmount > 0 ? { text: t("Paid in full"), cls: "text-emerald-700" } : { text: t("Nothing to pay"), cls: "text-muted-foreground" };
                   const urgent = c.bar === "bg-rose-500";
                   return (
-                    <li key={r.id} className={cn("group/card relative flex flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-16px_rgba(15,23,42,0.6)] dark:bg-white/[0.035]",
-                      urgent ? "border-rose-500/25 hover:border-rose-500/60" : "border-slate-200 hover:border-foreground/20 dark:border-white/[0.12]", c.tint)}>
+                    <li key={r.id} className={cn("group/card relative flex flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 shadow-[0_1px_2px_rgba(29,40,30,0.05)] transition-all duration-150",
+                      urgent ? "border-rose-500/25 hover:border-rose-500/60" : "border-slate-200 hover:border-foreground/20", c.tint)}>
                       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", c.bar)} />
                       <div className="flex items-center justify-between gap-2">
                         <span className="flex min-w-0 items-baseline gap-1.5">
@@ -371,15 +371,15 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
                       <p className="mt-1 flex min-w-0 items-center gap-1 text-xs tabular-nums">
                         <CalendarRange className="size-3 shrink-0 text-muted-foreground" />
                         <span className="truncate">{meeting ? `${t.shortDate(arrival)} · ${first ? timeRange(first.startAt, first.endAt) : ""}` : `${t.shortDate(arrival)} → ${t.shortDate(departure)}`}</span>
-                        {r.trips.length > 0 && <Plane className="size-3 shrink-0 text-sky-500" aria-label={t("Airport pickup")} />}
+                        {r.trips.length > 0 && <Plane className="size-3 shrink-0 text-sky-700" aria-label={t("Airport pickup")} />}
                       </p>
-                      <p className={cn("truncate pl-4 text-[10px]", urgent ? "font-medium text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>{s.note}</p>
+                      <p className={cn("truncate pl-4 text-[10px]", urgent ? "font-medium text-rose-700" : "text-muted-foreground")}>{s.note}</p>
                       <div className="min-h-2.5 flex-1" />
                       <div className="flex items-center justify-between gap-2 border-t border-dashed border-border/70 pt-2">
                         <div className="min-w-0">
                           <p className={cn("truncate text-xs font-semibold tabular-nums", money.cls)}>{money.text}</p>
                           <p className="truncate text-[10px] text-muted-foreground">
-                            {formatTZS(r.netAmount)} · <span className="font-mono">{r.reference}</span> · {r.source.code === "HOTEL_QR" && <QrCode className="-mt-px mr-0.5 inline size-2.5 text-[oklch(0.8_0.11_82)]" aria-hidden />}{t(r.source.name)}
+                            {formatTZS(r.netAmount)} · <span className="font-mono">{r.reference}</span> · {r.source.code === "HOTEL_QR" && <QrCode className="-mt-px mr-0.5 inline size-2.5 text-(--staff-gold)" aria-hidden />}{t(r.source.name)}
                             {r.status === "RESERVED" && r.holdUntil ? ` · ${t("held till {time}", { time: t.dateTime(r.holdUntil) })}` : ""}
                           </p>
                         </div>

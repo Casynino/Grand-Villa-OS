@@ -355,7 +355,7 @@ describe("tracking & updates", () => {
   });
 
   it("updates are short and say where the order is", () => {
-    const v = { name: "John Smith", hotel: "The Grand Villa Hotel", number: "ORD-2026-000012", room: "301", track: "https://h/order/x", menu: "https://h/order", prepMinutes: 20, phone: "+255 710 223 344" };
+    const v = { name: "John Smith", hotel: "The Grand Villa Hotel", number: "ORD-2026-000012", room: "301", track: "https://h/order/x", menu: "https://h/order", prepMinutes: 20, phone: "+255 700 111 222" };
     const preparing = orderMessageText("PREPARING", { ...v, type: "ROOM_SERVICE" });
     expect(preparing).toContain("Hello John");
     expect(preparing).toContain("Your order #12 is now being prepared. It should be ready in about 20 minutes.");
@@ -366,7 +366,7 @@ describe("tracking & updates", () => {
     // A cancelled order has no tracking link, but says how to reach the hotel.
     const cancelled = orderMessageText("CANCELLED", { ...v, type: "DINE_IN" });
     expect(cancelled).not.toContain("https://h/order/x");
-    expect(cancelled).toContain("+255 710 223 344");
+    expect(cancelled).toContain("+255 700 111 222");
     expect(orderEventFor("DELIVERED", "TAKEAWAY", true)).toBe("DELIVERED");
     expect(orderEventFor("DELIVERED", "TAKEAWAY")).toBe("COLLECTED");
     expect(orderMessageText("PREPARING", { ...v, type: "DINE_IN", prepMinutes: null })).not.toContain("minutes");

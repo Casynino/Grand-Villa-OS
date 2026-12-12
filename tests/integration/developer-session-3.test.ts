@@ -89,7 +89,7 @@ const form = (fields: Record<string, string>) => {
   for (const [k, v] of Object.entries(fields)) f.set(k, v);
   return f;
 };
-const GOOD = "Tz-Vegas-Dev#2026-ok";
+const GOOD = "Tz-Grand Villa-Dev#2026-ok";
 
 // ═════════════════════════════ 1. a work-as that ends with no request is written down ═════════════════════════════
 describe("the cron's clean-up of expired sessions writes the end of a work-as first", () => {

@@ -21,12 +21,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 const DELIVERY: Record<string, { label: string; cls: string }> = {
-  SENDING: { label: msg("Sending…"), cls: "bg-sky-500/15 text-sky-600 dark:text-sky-400" },
+  SENDING: { label: msg("Sending…"), cls: "bg-sky-500/15 text-sky-700" },
   OFF: { label: msg("Not sent"), cls: "bg-muted text-muted-foreground" },
   PENDING: { label: msg("Waiting"), cls: "bg-muted text-muted-foreground" },
-  SENT: { label: msg("Sent"), cls: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" },
-  DELIVERED: { label: msg("Delivered"), cls: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" },
-  FAILED: { label: msg("Failed"), cls: "bg-rose-500/15 text-rose-600 dark:text-rose-400" },
+  SENT: { label: msg("Sent"), cls: "bg-emerald-500/15 text-emerald-700" },
+  DELIVERED: { label: msg("Delivered"), cls: "bg-emerald-500/15 text-emerald-700" },
+  FAILED: { label: msg("Failed"), cls: "bg-rose-500/15 text-rose-700" },
 };
 
 /**
@@ -61,7 +61,7 @@ export default async function ShiftReportPage({ params }: PageProps<"/staff/shif
         <div className="flex min-w-0 items-start gap-3">
           <Link href={back} aria-label={t("Back to the shift")} className="grid size-10 shrink-0 place-items-center rounded-xl border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="size-4" /></Link>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Shift report")} · {shift.department === "RESTAURANT" ? t("Restaurant") : t("Reception")}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{t("Shift report")} · {shift.department === "RESTAURANT" ? t("Restaurant") : t("Reception")}</p>
             <h1 className="text-xl font-semibold leading-tight tracking-tight">{shift.user.fullName}</h1>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               <span>{t(shift.user.role.name)} · {t.shortDate(date)} · {clock(shift.startedAt)} → {shift.endedAt ? `${shift.endedAt.getTime() - shift.startedAt.getTime() > 20 * 3_600_000 ? `${t.shortDate(shift.endedAt.toISOString().slice(0, 10))} ` : ""}${clock(shift.endedAt)}` : t("now")}{shift.endedAt ? ` · ${shiftDuration(Math.round((shift.endedAt.getTime() - shift.startedAt.getTime()) / 60000))}` : ""}</span>
@@ -79,7 +79,7 @@ export default async function ShiftReportPage({ params }: PageProps<"/staff/shif
       <div className="w-full space-y-4">
         {header()}
         <section className="grid place-items-center rounded-3xl border border-dashed border-border/80 bg-card/40 px-6 py-14 text-center">
-          <span className="grid size-14 place-items-center rounded-2xl bg-[oklch(0.75_0.12_80)]/15 text-[oklch(0.62_0.11_78)]"><Clock className="size-7" /></span>
+          <span className="grid size-14 place-items-center rounded-2xl bg-[oklch(0.75_0.12_80)]/15 text-(--staff-gold)"><Clock className="size-7" /></span>
           <p className="mt-3 text-base font-semibold">{shift.endedAt ? t("The report is being made") : t("The shift is still running")}</p>
           <p className="mt-1 max-w-md text-sm text-muted-foreground">{shift.endedAt ? t("It is made automatically right after the shift ends. If it does not appear in a moment, make it now — it is still made only once.") : t("The report is made automatically when the shift ends — from what was done in it.")}</p>
           {shift.endedAt && <MakeShiftReportButton shiftId={shift.id} className="mt-4" />}
@@ -137,9 +137,9 @@ export default async function ShiftReportPage({ params }: PageProps<"/staff/shif
 
       {manager && failed.length > 0 && status !== "SENT" && status !== "SENDING" && (
         <section className="flex flex-wrap items-center gap-3 rounded-3xl border border-rose-500/30 bg-rose-500/[0.07] px-4 py-3 print:hidden">
-          <AlertTriangle className="size-5 shrink-0 text-rose-500" />
+          <AlertTriangle className="size-5 shrink-0 text-rose-700" />
           <div className="min-w-0 flex-1 text-sm">
-            <p className="font-semibold text-rose-700 dark:text-rose-300">{t("The report was made, but the message to the Boss failed")}</p>
+            <p className="font-semibold text-rose-700">{t("The report was made, but the message to the Boss failed")}</p>
             <p className="truncate text-xs text-muted-foreground">{failed[0].lastError ?? t("No answer from the provider")} · {t.plural(failed[0].attempts, "{n} attempt", "{n} attempts")} · {failed[0].attempts < MAX_ATTEMPTS ? t("it is tried again automatically") : t("no more automatic tries — send it again by hand")}</p>
           </div>
           {send && <SendShiftReportButton reportId={r.id} label={t("Retry send")} className="h-9 text-xs" />}
@@ -156,7 +156,7 @@ export default async function ShiftReportPage({ params }: PageProps<"/staff/shif
               {[...texts.entries()].map(([l, text]) => (
                 <div key={l}>
                   {texts.size > 1 && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{LOCALE_META[l].label}</p>}
-                  <div className="max-w-md rounded-2xl rounded-tl-sm bg-[#e7ffdb] p-4 text-[13px] leading-relaxed text-zinc-900 shadow-sm dark:bg-[#1f3a2c] dark:text-white">
+                  <div className="max-w-md rounded-2xl rounded-tl-sm bg-[#e7ffdb] p-4 text-[13px] leading-relaxed text-zinc-900 shadow-sm">
                     {text.split("\n").map((line, i) => (
                       <p key={i} className={cn(line === "" && "h-3", "break-words")} dangerouslySetInnerHTML={{ __html: whatsapp(line) }} />
                     ))}
@@ -175,8 +175,8 @@ export default async function ShiftReportPage({ params }: PageProps<"/staff/shif
                     return (
                       <li key={x.id} className="rounded-2xl bg-muted/40 px-3 py-2.5">
                         <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-xs">{x.recipient}</span><span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", look.cls)}>{t(look.label)}</span></div>
-                        <p className="mt-0.5 text-[11px] text-muted-foreground">{x.channel === "WHATSAPP_CALLMEBOT" ? "WhatsApp (CallMeBot)" : x.channel.replace("_", " ").toLowerCase()} · {LOCALE_META[langOf.get(x.recipient) ?? "en"].label} · {t.plural(x.attempts, "{n} attempt", "{n} attempts")}{x.sentAt && ` · ${when(x.sentAt)}`}</p>
-                        {x.lastError && <p className="mt-0.5 text-[11px] text-rose-600 dark:text-rose-400">{x.lastError}</p>}
+                        <p className="mt-0.5 text-[11px] text-muted-foreground">{x.channel === "WHATSAPP_CALLMEBOT" ? "WhatsApp (CallMeBot)" : x.channel.replace("_","").toLowerCase()} · {LOCALE_META[langOf.get(x.recipient) ?? "en"].label} · {t.plural(x.attempts, "{n} attempt", "{n} attempts")}{x.sentAt && ` · ${when(x.sentAt)}`}</p>
+                        {x.lastError && <p className="mt-0.5 text-[11px] text-rose-700">{x.lastError}</p>}
                       </li>
                     );
                   })}

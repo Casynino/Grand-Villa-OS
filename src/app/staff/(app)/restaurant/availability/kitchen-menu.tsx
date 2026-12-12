@@ -25,8 +25,8 @@ export function KitchenMenu({ sections }: { sections: OrderMenuSection[] }) {
     .filter((s) => s.items.length);
   return (
     <div className="space-y-4">
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#2a1d10] via-[#1c1610] to-[#141a24] p-5 text-white">
-        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-amber-300"><BookOpen className="size-4" />{t("Kitchen & bar")}</p>
+      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#1a2e1d] via-[#19221a] to-[#172119] p-5 text-white">
+        <p className="flex items-center gap-2 text-xs font-semibold text-amber-700"><BookOpen className="size-4" />{t("Kitchen & bar")}</p>
         <h1 className="mt-1 font-display text-3xl font-semibold">{t("Our menu")}</h1>
         <p className="mt-1 text-sm text-white/70">{t.rich("Run out of something? Tap <b>Sold out</b> — customers and waiters can't order it until you tap <b>Available</b> again.", { b: (c) => <strong className="text-white">{c}</strong> })}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@ export function KitchenMenu({ sections }: { sections: OrderMenuSection[] }) {
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/50" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Find a dish or drink")} className="h-10 w-64 rounded-xl bg-white/10 pl-9 pr-3 text-sm text-white outline-none ring-1 ring-white/15 placeholder:text-white/40 focus:ring-amber-300/60" />
           </label>
-          <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", soldOut ? "bg-rose-500/20 text-rose-200" : "bg-emerald-500/15 text-emerald-200")}>{soldOut ? t("{n} sold out", { n: soldOut }) : t("Everything available")}</span>
+          <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", soldOut ? "bg-rose-500/20 text-rose-700" : "bg-emerald-500/15 text-emerald-700")}>{soldOut ? t("{n} sold out", { n: soldOut }) : t("Everything available")}</span>
         </div>
       </section>
 
@@ -80,7 +80,7 @@ function Dish({ item, drink }: { item: OrderMenuSection["items"][number]; drink:
         {item.description && <p className="line-clamp-2 text-xs text-muted-foreground">{t(item.description)}</p>}
         <button type="button" onClick={toggle} disabled={pending}
           className={cn("flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-sm font-semibold transition disabled:opacity-60",
-            item.available ? "border border-rose-500/40 text-rose-600 hover:bg-rose-500/10 dark:text-rose-300" : "bg-emerald-600 text-white hover:bg-emerald-700")}>
+            item.available ? "border border-rose-500/40 text-rose-700 hover:bg-rose-500/10" : "bg-emerald-600 text-white hover:bg-emerald-700")}>
           {pending && <Loader2 className="size-4 animate-spin" />}{item.available ? t("Sold out") : t("Available again")}
         </button>
       </div>

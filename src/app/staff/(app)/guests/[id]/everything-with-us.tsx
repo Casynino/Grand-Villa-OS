@@ -39,8 +39,8 @@ const STAND_IN = new Set<string>([msg("Restaurant customer"), msg("Table guest")
 export const shownName = (t: T, name: string) => (STAND_IN.has(name) ? t(name) : name);
 
 const BILL_TONE: Record<OrderBilling["tone"], string> = {
-  room: "text-violet-600 dark:text-violet-300", paid: "text-emerald-600 dark:text-emerald-400",
-  waiting: "text-amber-600 dark:text-amber-400", due: "text-rose-600 dark:text-rose-400",
+  room: "text-violet-700", paid: "text-emerald-700",
+  waiting: "text-amber-700", due: "text-rose-700",
 };
 
 /**
@@ -89,8 +89,8 @@ export async function EverythingWithUs({ h, roomMoney, canStays }: { h: Customer
                           <span className="mt-0.5 block text-xs tabular-nums text-muted-foreground">
                             {formatTZS(s.net)}
                             {s.billTo !== "GUEST" ? <> · {s.billTo === "GROUP" ? t("group pays") : t("company pays")}</>
-                              : s.balance > 0 ? <span className="font-medium text-rose-600 dark:text-rose-400"> · {t("owes {amount}", { amount: formatNumber(s.balance) })}</span>
-                              : s.net > 0 ? <span className="text-emerald-600 dark:text-emerald-400"> · {t("paid")}</span> : null}
+                              : s.balance > 0 ? <span className="font-medium text-rose-700"> · {t("owes {amount}", { amount: formatNumber(s.balance) })}</span>
+                              : s.net > 0 ? <span className="text-emerald-700"> · {t("paid")}</span> : null}
                           </span>
                         )}
                       </>
@@ -110,14 +110,14 @@ export async function EverythingWithUs({ h, roomMoney, canStays }: { h: Customer
                   <Group>{t("At our tables")}</Group>
                   <ul className="divide-y divide-border/60">
                     {h.tables.map((v) => (
-                      <Row key={v.id} title={<>{t(v.table)}{v.open && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px text-[10px] font-bold text-amber-700 dark:text-amber-300">{t("Now")}</span>}</>}
+                      <Row key={v.id} title={<>{t(v.table)}{v.open && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px text-[10px] font-bold text-amber-700">{t("Now")}</span>}</>}
                         sub={[t.dateTime(v.at), t("Session {no}", { no: v.visit }), t.plural(v.money.orders, "{n} order", "{n} orders"), v.withName ? t("with {name}", { name: shownName(t, v.withName) }) : null].filter(Boolean).join(" · ")}
                         end={
                           <>
                             <span className="block tabular-nums">{formatTZS(v.money.total)}</span>
                             <span className="block text-xs text-muted-foreground">
                               {[v.money.paid ? t("paid {amount}", { amount: formatNumber(v.money.paid) }) : null, v.money.onRoom ? t("on a room {amount}", { amount: formatNumber(v.money.onRoom) }) : null].filter(Boolean).join(" · ")}
-                              {v.money.due > 0 && <span className="font-medium text-rose-600 dark:text-rose-400">{v.money.paid || v.money.onRoom ? " · " : ""}{t("due {amount}", { amount: formatNumber(v.money.due) })}</span>}
+                              {v.money.due > 0 && <span className="font-medium text-rose-700">{v.money.paid || v.money.onRoom ?" · " : ""}{t("due {amount}", { amount: formatNumber(v.money.due) })}</span>}
                             </span>
                           </>
                         } />
@@ -159,8 +159,8 @@ export async function EverythingWithUs({ h, roomMoney, canStays }: { h: Customer
                         end={
                           <>
                             <span className={cn("block tabular-nums", p.reversed && "text-muted-foreground line-through")}>{p.refund ? "− " : ""}{formatTZS(p.amount)}</span>
-                            {p.reversed ? <span className="block text-xs text-rose-600 dark:text-rose-400">{t("Reversed")}{p.why ? ` — ${p.why}` : ""}</span>
-                              : p.refund ? <span className="block text-xs text-amber-600 dark:text-amber-400">{t("Given back")}</span> : null}
+                            {p.reversed ? <span className="block text-xs text-rose-700">{t("Reversed")}{p.why ? ` — ${p.why}` : ""}</span>
+                              : p.refund ? <span className="block text-xs text-amber-700">{t("Given back")}</span> : null}
                           </>
                         } />
                     ))}
@@ -177,8 +177,8 @@ export async function EverythingWithUs({ h, roomMoney, canStays }: { h: Customer
                         end={
                           <>
                             <span className={cn("block tabular-nums", p.reversed && "text-muted-foreground line-through")}>{formatTZS(p.amount)}</span>
-                            {p.reversed ? <span className="block text-xs text-rose-600 dark:text-rose-400">{t("Reversed")}{p.why ? ` — ${p.why.replace(/^Payment reversed:\s*/, "")}` : ""}</span>
-                              : !p.confirmed ? <span className="block text-xs text-amber-600 dark:text-amber-400">{t("Waiting for reception")}</span> : null}
+                            {p.reversed ? <span className="block text-xs text-rose-700">{t("Reversed")}{p.why ? ` — ${p.why.replace(/^Payment reversed:\s*/, "")}` : ""}</span>
+                              : !p.confirmed ? <span className="block text-xs text-amber-700">{t("Waiting for reception")}</span> : null}
                           </>
                         } />
                     ))}

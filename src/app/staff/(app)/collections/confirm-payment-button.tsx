@@ -30,7 +30,7 @@ export function ConfirmPaymentButton({ paymentId, label }: { paymentId: string; 
           if (res.ok) { toast.success(t("Confirmed — {label}.", { label })); router.refresh(); } else toast.error(res.error);
         });
       }}
-      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
+      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60"
     >
       {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}
       {t("Confirm")}
@@ -55,7 +55,7 @@ export function ConfirmOnlineButton({ orderId, accountId, reference, label }: { 
         const res = await recordOrderPaymentAction({ id: orderId, accountId, reference: reference ?? undefined });
         if (res.ok) { toast.success(t("Confirmed — {label}. The order can be accepted now.", { label })); router.refresh(); } else toast.error(res.error);
       })}
-      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:bg-emerald-400"
+      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60"
     >
       {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Check className="size-3.5" />}
       {t("Confirm")}
@@ -81,7 +81,7 @@ export function NotReceivedButton({ orderId, label, account }: { orderId: string
       <button
         type="button"
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); setOpen(true); }}
-        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-rose-500/35 px-2.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/10 dark:text-rose-300"
+        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-rose-500/35 px-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-500/10"
       >
         <X className="size-3.5" />{t("Not received")}
       </button>

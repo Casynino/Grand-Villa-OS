@@ -70,7 +70,7 @@ export function ExpenseTypePicker({ types, onPick }: { types: ExpenseTypes; onPi
 
         {/* Expenses in the group (or search results) */}
         <div className="flex max-h-[22rem] min-h-[14rem] flex-col">
-          <p className="border-b border-border/60 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="border-b border-border/60 px-4 py-2 text-xs font-semibold text-muted-foreground">
             {needle ? t.plural(shown.length, "{n} match", "{n} matches") : groupId === "recent" ? t("Used most") : group && t(group.name)}
           </p>
           <ul className="flex-1 overflow-y-auto">
@@ -84,7 +84,7 @@ export function ExpenseTypePicker({ types, onPick }: { types: ExpenseTypes; onPi
                       <span className="block truncate text-sm font-medium">{t(i.name)}</span>
                       {(needle || groupId === "recent" || i.payee) && <span className="text-[11px] text-muted-foreground">{[(needle || groupId === "recent") && t(i.group.name), i.payee && t("to {payee}", { payee: i.payee })].filter(Boolean).join(" · ")}</span>}
                     </span>
-                    {i.frequency === "MONTHLY" && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-700 dark:text-sky-300"><CalendarClock className="size-3" />{t("Monthly")}</span>}
+                    {i.frequency === "MONTHLY" && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold text-sky-700"><CalendarClock className="size-3" />{t("Monthly")}</span>}
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground/40 transition group-hover:translate-x-0.5 group-hover:text-foreground" />
                   </button>
                 </li>
@@ -117,7 +117,7 @@ function NewType({ types, initial, onBack, onDone }: { types: ExpenseTypes; init
       <input value={name} onChange={(e) => setName(e.target.value)} autoFocus placeholder={t("Name, e.g. Swimming pool chemicals")}
         className="h-12 w-full rounded-2xl border border-border bg-muted/40 px-4 text-[15px] outline-none focus:border-foreground/30 focus:bg-background" />
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Which group?")}</p>
+        <p className="text-xs font-semibold text-muted-foreground">{t("Which group?")}</p>
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
           {types.groups.map((g) => {
             const { icon: Icon, tone } = expenseLook(g.icon);
@@ -132,7 +132,7 @@ function NewType({ types, initial, onBack, onDone }: { types: ExpenseTypes; init
         </div>
       </div>
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("How often is it paid?")}</p>
+        <p className="text-xs font-semibold text-muted-foreground">{t("How often is it paid?")}</p>
         <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-muted/60 p-1">
           {(["DAILY", "MONTHLY", "OCCASIONAL"] as const).map((f) => (
             <button key={f} type="button" onClick={() => setFrequency(f)} aria-pressed={frequency === f}

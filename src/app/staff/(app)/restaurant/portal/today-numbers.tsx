@@ -32,24 +32,24 @@ export async function TodayNumbers({ d }: { d: TodayNumbersData }) {
           <h2 className="text-base font-semibold">{t("Today in numbers")}</h2>
           <p className="text-xs text-muted-foreground">{t.plural(orders, "{n} order so far today", "{n} orders so far today")}</p>
         </div>
-        <Link href="/staff/reports" className="inline-flex items-center gap-1 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.8_0.11_82)]">{t("Reports")}<ArrowRight className="size-3.5" /></Link>
+        <Link href="/staff/reports" className="inline-flex items-center gap-1 text-xs font-semibold text-(--staff-gold) hover:underline">{t("Reports")}<ArrowRight className="size-3.5" /></Link>
       </div>
 
       <div className="mt-3 grid flex-1 grid-cols-1 border-t border-border/70 @2xl:grid-cols-2 [&>div]:border-border/60 [&>div]:px-4 [&>div]:py-3.5 sm:[&>div]:px-5 [&>div:not(:last-child)]:border-b @2xl:[&>div:first-child]:border-r">
         {/* What sold */}
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Sold")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{t("Sold")}</p>
           <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">{tzs(sold)}</p>
           <div className="mt-2 flex h-2 gap-0.5 overflow-hidden rounded-full bg-muted">
             {d.food > 0 && <span className="h-full rounded-full bg-amber-500" style={{ width: `${foodShare}%` }} />}
             {d.drinks > 0 && <span className="h-full flex-1 rounded-full bg-sky-500" />}
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
-            <Split icon={<UtensilsCrossed />} tone="bg-amber-500/15 text-amber-600 dark:text-amber-300" label={t("Food")} value={tzs(d.food)} sub={t.plural(d.foodOrders, "{n} order", "{n} orders")} />
-            <Split icon={<Wine />} tone="bg-sky-500/15 text-sky-600 dark:text-sky-300" label={t("Drinks")} value={tzs(d.drinks)} sub={t.plural(d.drinkOrders, "{n} order", "{n} orders")} />
+            <Split icon={<UtensilsCrossed />} tone="bg-amber-500/15 text-amber-700" label={t("Food")} value={tzs(d.food)} sub={t.plural(d.foodOrders, "{n} order", "{n} orders")} />
+            <Split icon={<Wine />} tone="bg-sky-500/15 text-sky-700" label={t("Drinks")} value={tzs(d.drinks)} sub={t.plural(d.drinkOrders, "{n} order", "{n} orders")} />
           </div>
           <p className="mt-2.5 flex items-center gap-2 rounded-xl bg-violet-500/10 px-2.5 py-1.5 text-xs">
-            <BedDouble className="size-3.5 shrink-0 text-violet-500" />
+            <BedDouble className="size-3.5 shrink-0 text-violet-700" />
             <span className="min-w-0 flex-1 truncate text-muted-foreground">{t("Room service")} · {t.plural(d.roomServiceOrders, "{n} order", "{n} orders")}{d.fees ? ` · ${t("fees {amount}", { amount: tzs(d.fees) })}` : ""}</span>
             <strong className="shrink-0 font-semibold tabular-nums">{tzs(d.roomService)}</strong>
           </p>
@@ -57,14 +57,14 @@ export async function TodayNumbers({ d }: { d: TodayNumbersData }) {
 
         {/* Speed */}
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Speed today")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{t("Speed today")}</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <Speed t={t} icon={<Flame />} tone="text-amber-500" label={t("Preparation")} minutes={d.avgPrep} hint={t("accepted → ready")} />
-            <Speed t={t} icon={<Bike />} tone="text-violet-500" label={t("Serving")} minutes={d.avgDelivery} hint={t("ready → served")} />
+            <Speed t={t} icon={<Flame />} tone="text-amber-700" label={t("Preparation")} minutes={d.avgPrep} hint={t("accepted → ready")} />
+            <Speed t={t} icon={<Bike />} tone="text-violet-700" label={t("Serving")} minutes={d.avgDelivery} hint={t("ready → served")} />
           </div>
           {d.sources.length > 0 && (
             <>
-              <p className="mt-3.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Came from")}</p>
+              <p className="mt-3.5 text-xs font-semibold text-muted-foreground">{t("Came from")}</p>
               <ul className="mt-1.5 flex flex-wrap gap-1.5">
                 {d.sources.map((s) => (
                   <li key={s.label} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-xs">
@@ -78,7 +78,7 @@ export async function TodayNumbers({ d }: { d: TodayNumbersData }) {
 
         {/* Who handled orders */}
         <div className="@2xl:col-span-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Team today")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{t("Team today")}</p>
           {d.team.length === 0 ? <p className="mt-1.5 text-sm text-muted-foreground">{t("Nobody has handled an order yet today.")}</p> : (
             <ul className="mt-2 grid max-h-[8.5rem] gap-1.5 overflow-y-auto overscroll-contain [scrollbar-width:thin] @lg:grid-cols-2">
               {d.team.map((p) => (

@@ -122,7 +122,7 @@ const catalog: Catalog = {
   "Reception is open {hours}. A call or a WhatsApp is the quickest way to reach us.": "前台服务时间：{hours}。致电或发 WhatsApp 是联系我们最快的方式。",
   "A call or a WhatsApp is the quickest way to reach us.": "致电或发 WhatsApp 是联系我们最快的方式。",
   "Find us": "如何到达",
-  "Map showing {hotel} near Makumbusho, Mwenge, Dar es Salaam": "地图：{hotel}，位于达累斯萨拉姆 Mwenge 的 Makumbusho 附近",
+  "Map showing {hotel} near Makumbusho, Dar es Salaam": "地图：{hotel}，位于达累斯萨拉姆 Makumbusho 附近",
   "From {time}": "{time} 起",
   "By {time}": "{time} 前",
   "Airport": "机场",

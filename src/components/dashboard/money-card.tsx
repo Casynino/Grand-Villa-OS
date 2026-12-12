@@ -6,7 +6,7 @@ import { getT } from "@/i18n/server";
 export type MoneySplit = { label: string; value: number; color: string };
 export type MoneyCell = { label: string; value: string; sub?: string; tone?: "good" | "bad" | "warn"; bar?: number; href?: string; icon?: React.ReactNode; tint?: string };
 
-const TONE = { good: "text-emerald-600 dark:text-emerald-400", bad: "text-rose-600 dark:text-rose-400", warn: "text-amber-600 dark:text-amber-300" };
+const TONE = { good: "text-emerald-700", bad: "text-rose-700", warn: "text-amber-700" };
 const n = (v: number) => v.toLocaleString("en-US");
 /** "TZS 112,000" → a small, quiet "TZS" and the number in full. */
 function Amount({ value, unit = "text-[0.55em]" }: { value: string; unit?: string }) {
@@ -33,16 +33,16 @@ export async function MoneyCard({ title, href, linkLabel, headline, split, cells
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-60 rounded-full bg-[oklch(0.75_0.12_80/0.09)] blur-3xl" />
       <div className="relative flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
           <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-50" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>{title}
         </p>
-        {href && <Link href={href} className="inline-flex items-center gap-1 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.8_0.11_82)]">{linkLabel}<ArrowUpRight className="size-3.5" /></Link>}
+        {href && <Link href={href} className="inline-flex items-center gap-1 text-xs font-semibold text-(--staff-gold) hover:underline">{linkLabel}<ArrowUpRight className="size-3.5" /></Link>}
       </div>
 
       <div className="relative mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <p className="text-[clamp(1.75rem,7vw,2.25rem)] font-semibold leading-none tracking-tight tabular-nums"><Amount value={headline.value} unit="text-[0.45em]" /></p>
         {d != null && (
-          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums", d >= 0 ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400" : "bg-rose-500/12 text-rose-600 dark:text-rose-400")}>
+          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums", d >= 0 ? "bg-emerald-500/12 text-emerald-700" : "bg-rose-500/12 text-rose-700")}>
             {d >= 0 ? "▲" : "▼"} {Math.abs(Math.round(d))}% {headline.deltaLabel ?? t("vs yesterday")}
           </span>
         )}

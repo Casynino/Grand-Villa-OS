@@ -68,7 +68,7 @@ export default async function DeveloperAuditPage({ searchParams }: PageProps<"/s
         description={t("The permanent diary of the system: who did what, and when. Developer actions can't be edited or deleted — the database refuses it. The only change the system ever makes to an older line is marking a cancelled check-in as cancelled.")}
       />
 
-      <aside className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(15,23,42,0.03)]">
+      <aside className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(29,40,30,0.03)]">
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground" aria-hidden="true"><ScrollText className="size-4" /></span>
         <div className="min-w-0">
           <h2 className="text-sm font-semibold">{t("How to read this page")}</h2>
@@ -114,7 +114,7 @@ export default async function DeveloperAuditPage({ searchParams }: PageProps<"/s
 
       <p className="text-xs text-muted-foreground">{t("Times are in the hotel's time zone ({zone}). Newest first.", { zone: timezone })}</p>
       {rangeShortened && (
-        <p role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200">
+        <p role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900">
           {t("One search covers at most {days} days — showing the {days} days up to {to}.", { days: AUDIT_MAX_DAYS, to: t.date(f.to) })}
         </p>
       )}

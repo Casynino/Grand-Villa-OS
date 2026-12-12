@@ -81,7 +81,7 @@ export default async function HandoversPage({ searchParams }: PageProps<"/staff/
                   <td className="px-2 py-2.5">{h.submittedBy.fullName}<span className="block text-[11px] text-muted-foreground">{h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")}</span></td>
                   <td className="px-2 py-2.5 text-right tabular-nums">{formatTZS(h.expected)}</td>
                   <td className="px-2 py-2.5 text-right tabular-nums">{formatTZS(h.declared)}</td>
-                  <td className="px-2 py-2.5 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[11px] text-amber-700 dark:text-amber-300">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
+                  <td className="px-2 py-2.5 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[11px] text-amber-700">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
                   <td className="px-4 py-2.5 text-right"><span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", TONE[h.status])}>{t(STATUS_TEXT[h.status])}</span></td>
                 </tr>
               ))}

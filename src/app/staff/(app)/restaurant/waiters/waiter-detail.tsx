@@ -37,22 +37,22 @@ export async function WaiterDetailView({ d, multiDay }: { d: WaiterDetail; multi
 
       <section className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("How the served orders were settled")}</p>
+          <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("How the served orders were settled")}</p>
           <SettleBar s={f.settle} />
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Fact label={t("Paid")} value={formatTZS(f.settle.paid.value)} sub={t.plural(f.settle.paid.count, "{n} order", "{n} orders")} tone="text-emerald-700 dark:text-emerald-300" />
-            <Fact label={t("To confirm")} value={formatTZS(f.settle.toConfirm.value)} sub={t.plural(f.settle.toConfirm.count, "{n} order", "{n} orders")} tone="text-amber-800 dark:text-amber-300" />
-            <Fact label={t("On room bills")} value={formatTZS(f.settle.onRoom.value)} sub={t.plural(f.settle.onRoom.count, "{n} order", "{n} orders")} tone="text-violet-700 dark:text-violet-300" />
-            <Fact label={t("Still to pay")} value={formatTZS(f.settle.unpaid.value)} sub={t.plural(f.settle.unpaid.count, "{n} order", "{n} orders")} tone="text-rose-700 dark:text-rose-300" />
+            <Fact label={t("Paid")} value={formatTZS(f.settle.paid.value)} sub={t.plural(f.settle.paid.count, "{n} order", "{n} orders")} tone="text-emerald-700" />
+            <Fact label={t("To confirm")} value={formatTZS(f.settle.toConfirm.value)} sub={t.plural(f.settle.toConfirm.count, "{n} order", "{n} orders")} tone="text-amber-800" />
+            <Fact label={t("On room bills")} value={formatTZS(f.settle.onRoom.value)} sub={t.plural(f.settle.onRoom.count, "{n} order", "{n} orders")} tone="text-violet-700" />
+            <Fact label={t("Still to pay")} value={formatTZS(f.settle.unpaid.value)} sub={t.plural(f.settle.unpaid.count, "{n} order", "{n} orders")} tone="text-rose-700" />
           </div>
           <p className="mt-3 text-[11px] text-muted-foreground">{t("Payments are recorded at the Restaurant Counter — the waiter serves; the money is not theirs to record.")}</p>
         </div>
         <div className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Tables & rooms served")}</p>
+          <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Tables & rooms served")}</p>
           {f.tables.length || f.rooms.length ? (
             <div className="flex flex-wrap gap-1.5">
-              {f.tables.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium"><Armchair className="size-3 text-sky-500" />{t(x)}</span>)}
-              {f.rooms.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium"><BedDouble className="size-3 text-violet-500" />{t("Room {room}", { room: x })}</span>)}
+              {f.tables.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium"><Armchair className="size-3 text-sky-700" />{t(x)}</span>)}
+              {f.rooms.map((x) => <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium"><BedDouble className="size-3 text-violet-700" />{t("Room {room}", { room: x })}</span>)}
             </div>
           ) : <p className="text-sm text-muted-foreground">{t("No table or room orders in this period.")}</p>}
           <div className="mt-4 grid grid-cols-2 gap-3">
@@ -64,7 +64,7 @@ export async function WaiterDetailView({ d, multiDay }: { d: WaiterDetail; multi
 
       {/* Their orders */}
       <div>
-        <h2 className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <h2 className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
           <span>{t("Their orders")}</span><span className="tracking-normal">{t.plural(d.orders.length, "{n} order · newest first", "{n} orders · newest first")}</span>
         </h2>
         {d.orders.length === 0 ? (
@@ -93,7 +93,7 @@ export async function WaiterDetailView({ d, multiDay }: { d: WaiterDetail; multi
       {/* Hand-overs and shifts */}
       <section className="grid gap-3 lg:grid-cols-2">
         <div className="rounded-3xl border border-border/70 bg-card">
-          <p className="flex items-center gap-1.5 border-b border-border/60 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"><ArrowLeftRight className="size-3.5" />{t("Hand-overs")}</p>
+          <p className="flex items-center gap-1.5 border-b border-border/60 px-4 py-3 text-xs font-semibold text-muted-foreground"><ArrowLeftRight className="size-3.5" />{t("Hand-overs")}</p>
           {d.handOvers.length ? (
             <ul className="divide-y divide-border/50">
               {d.handOvers.map((h) => (
@@ -113,7 +113,7 @@ export async function WaiterDetailView({ d, multiDay }: { d: WaiterDetail; multi
           ) : <p className="px-4 py-6 text-center text-sm text-muted-foreground">{t("No hand-overs in this period.")}</p>}
         </div>
         <div className="rounded-3xl border border-border/70 bg-card">
-          <p className="flex items-center gap-1.5 border-b border-border/60 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"><Clock className="size-3.5" />{t("Restaurant shifts")}</p>
+          <p className="flex items-center gap-1.5 border-b border-border/60 px-4 py-3 text-xs font-semibold text-muted-foreground"><Clock className="size-3.5" />{t("Restaurant shifts")}</p>
           {d.shifts.length ? (
             <ul className="divide-y divide-border/50">
               {d.shifts.map((s) => (
@@ -133,7 +133,7 @@ export async function WaiterDetailView({ d, multiDay }: { d: WaiterDetail; multi
 function Box({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: string }) {
   return (
     <div className="min-w-0 bg-card px-4 py-3.5">
-      <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</p>
+      <p className="truncate text-xs font-semibold text-muted-foreground">{label}</p>
       <p className={cn("mt-1 truncate text-lg font-semibold tabular-nums", tone)}>{value}</p>
       {sub && <p className="truncate text-[11px] text-muted-foreground">{sub}</p>}
     </div>

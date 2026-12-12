@@ -11,7 +11,7 @@ export default function Loading() {
       <section className="relative bg-(--vr-dark)">
         <div className="h-[61svh] min-h-[380px] max-h-[640px] bg-linear-to-b from-white/[0.06] to-transparent lg:h-[min(90svh,880px)] lg:max-h-none" />
         <div className="absolute inset-x-0 top-0 mx-auto flex max-w-7xl items-center gap-2.5 px-4 pt-[max(0.9rem,env(safe-area-inset-top))] sm:px-6 lg:px-10 lg:pt-7">
-          <span className="grid size-10 place-items-center rounded-full bg-(--vr-dark) ring-[1.5px] ring-[#e3bd6a]/60">
+          <span className="grid size-10 place-items-center rounded-full bg-(--vr-dark) ring-[1.5px] ring-[#d4bc6e]/60">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-192.png" alt="" className="size-8 rounded-full" />
           </span>

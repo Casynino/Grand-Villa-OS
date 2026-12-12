@@ -117,7 +117,7 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
                   <td className="px-4 py-3"><input type="checkbox" aria-label={t("Tick room {room}", { room: r.room?.number })} checked={picked.has(r.id)} onChange={() => toggle(r.id)} /></td>
                   <td className="px-2 py-3">
                     <Link href={`/staff/reservations/${r.id}`} className="inline-flex items-center gap-2 font-semibold hover:underline">
-                      <span className="grid size-9 place-items-center rounded-xl bg-[#17130e] text-sm font-bold tabular-nums text-[#f0cf86] dark:bg-gold dark:text-[#17130e]">{r.room?.number ?? "—"}</span>
+                      <span className="grid size-9 place-items-center rounded-xl bg-[#1d2a21] text-sm font-bold tabular-nums text-(--staff-gold)">{r.room?.number ?? "—"}</span>
                     </Link>
                     <p className="mt-1 text-[11px] text-muted-foreground">{r.room?.type ? t(r.room.type) : null}</p>
                   </td>
@@ -133,18 +133,18 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
                   <td className="px-2 py-3">
                     <span className={cn("inline-flex whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold", meta.className)}>{t(meta.label)}</span>
                     {(r.status === "RESERVED" || r.status === "CONFIRMED") && r.arrival <= today && (
-                      <span className={cn("mt-1 block text-[11px]", ready ? "text-emerald-600 dark:text-emerald-400" : "text-orange-600 dark:text-orange-400")}>{ready ? t("Room ready") : t("Room not ready")}</span>
+                      <span className={cn("mt-1 block text-[11px]", ready ? "text-emerald-700" : "text-orange-700")}>{ready ? t("Room ready") : t("Room not ready")}</span>
                     )}
                   </td>
                   <td className="px-2 py-3 text-right tabular-nums">{formatTZS(r.roomCharge).replace("TZS ", "")}</td>
                   <td className="px-2 py-3 text-right tabular-nums">{r.extras ? formatTZS(r.extras).replace("TZS ", "") : "—"}</td>
                   <td className="px-2 py-3 text-right tabular-nums">{r.paid ? formatTZS(r.paid).replace("TZS ", "") : "—"}</td>
-                  <td className={cn("px-2 py-3 text-right font-semibold tabular-nums", r.billTo !== "GROUP" && r.balance > 0 ? "text-rose-600 dark:text-rose-400" : "")}>
+                  <td className={cn("px-2 py-3 text-right font-semibold tabular-nums", r.billTo !== "GROUP" && r.balance > 0 ? "text-rose-700" : "")}>
                     {r.balance > 0 ? formatTZS(r.balance).replace("TZS ", "") : "—"}
                     {r.billTo === "GROUP" && r.balance > 0 && <span className="block text-[10px] font-normal text-muted-foreground">{t("to the group bill")}</span>}
                   </td>
                   <td className="px-4 py-3 text-xs">
-                    {r.billTo === "GROUP" ? <span className="font-medium text-violet-700 dark:text-violet-300">{t("Group pays")}</span> : <span className="font-medium text-amber-700 dark:text-amber-400">{t("Own bill")}</span>}
+                    {r.billTo === "GROUP" ? <span className="font-medium text-violet-700">{t("Group pays")}</span> : <span className="font-medium text-amber-700">{t("Own bill")}</span>}
                     {r.invoices.map((i) => (
                       <Link key={i.id} href={`/staff/invoices/${i.id}`} className="mt-0.5 block font-mono text-[11px] text-muted-foreground hover:underline">{i.number} · {t(INVOICE_STATUS_META[i.status].label).toLowerCase()}</Link>
                     ))}
@@ -170,7 +170,7 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
             {g.rooms.filter((r) => pickedIn.includes(r.id)).map((r) => (
               <li key={r.id} className="flex justify-between gap-2 rounded-lg bg-muted/50 px-3 py-1.5">
                 <span>{t("Room {room}", { room: r.room?.number })} · {r.guest.fullName}</span>
-                <span className={cn("tabular-nums", r.billTo !== "GROUP" && r.balance > 0 && "font-semibold text-rose-600 dark:text-rose-400")}>{r.billTo === "GROUP" ? t("Group pays") : r.balance > 0 ? t("Owes {amount}", { amount: formatTZS(r.balance) }) : t("Paid")}</span>
+                <span className={cn("tabular-nums", r.billTo !== "GROUP" && r.balance > 0 && "font-semibold text-rose-700")}>{r.billTo === "GROUP" ? t("Group pays") : r.balance > 0 ? t("Owes {amount}", { amount: formatTZS(r.balance) }) : t("Paid")}</span>
               </li>
             ))}
           </ul>
@@ -196,7 +196,7 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
           <ul className="space-y-1.5 text-sm">
             {results?.rows.map((x) => (
               <li key={x.reservationId} className="flex items-start gap-2 rounded-lg bg-muted/50 px-3 py-2">
-                {x.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" /> : <XCircle className="mt-0.5 size-4 shrink-0 text-rose-600" />}
+                {x.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" /> : <XCircle className="mt-0.5 size-4 shrink-0 text-rose-700" />}
                 <span className="min-w-0 flex-1"><strong>{t("Room {room}", { room: x.room })}</strong> · {x.guest}<span className="block text-xs text-muted-foreground">{t(x.message)}</span></span>
               </li>
             ))}
@@ -471,7 +471,7 @@ export function CancelGroup({ groupId, rooms }: { groupId: string; rooms: number
   });
   return (
     <>
-      <Button size="sm" variant="ghost" className="text-rose-600" onClick={() => setOpen(true)}><Ban />{t("Cancel group")}</Button>
+      <Button size="sm" variant="ghost" className="text-rose-700" onClick={() => setOpen(true)}><Ban />{t("Cancel group")}</Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader icon={<Ban />} eyebrow={t("Group booking")} tone="rose"><DialogTitle>{t("Cancel the rooms not yet arrived?")}</DialogTitle><DialogDescription>{t("{n} booked room(s) are cancelled; guests already in the hotel are not affected. Payments stay on record.", { n: rooms })}</DialogDescription></DialogHeader>

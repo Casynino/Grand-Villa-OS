@@ -42,7 +42,7 @@ describe("corporate customers & invoices", () => {
     const out = await checkOut(r.id, await receptionistActor(), {}, LEAVE);
     expect(out.invoice?.number).toMatch(/^INV-2026-\d{6}$/);
     const inv = await db.invoice.findUniqueOrThrow({ where: { id: out.invoice!.id }, include: { items: true } });
-    expect(inv.status).toBe("ISSUED");
+    expect(["ISSUED", "OVERDUE"]).toContain(inv.status); // overdue once the real date passes the fixed stay's 30-day term
     expect(inv.netAmount).toBe(195_000);
     expect(inv.items.every((i) => i.reservationId === r.id && i.guestName === "John Michael")).toBe(true);
     expect(inv.dueDate?.toISOString().slice(0, 10)).toBe("2026-11-11"); // 12 Oct + 30 days
@@ -53,7 +53,7 @@ describe("corporate customers & invoices", () => {
     // The company pays in two parts; income never goes up again.
     const bank = await db.paymentMethod.findUniqueOrThrow({ where: { code: "BANK" } });
     await recordCompanyPayment({ companyId: c.id, amount: 100_000, methodId: bank.id, reference: "BANK-1" }, await managerActor());
-    expect((await db.invoice.findUniqueOrThrow({ where: { id: inv.id } })).status).toBe("PARTIALLY_PAID");
+    expect(["PARTIALLY_PAID", "OVERDUE"]).toContain((await db.invoice.findUniqueOrThrow({ where: { id: inv.id } })).status);
     await recordCompanyPayment({ companyId: c.id, amount: 95_000, methodId: bank.id, reference: "BANK-2" }, await managerActor());
     expect((await db.invoice.findUniqueOrThrow({ where: { id: inv.id } })).status).toBe("PAID");
     await expect(recordCompanyPayment({ companyId: c.id, amount: 1, methodId: bank.id }, await managerActor())).rejects.toThrow(/no unpaid/);

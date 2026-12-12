@@ -50,12 +50,12 @@ export function WaiterShiftSwitch({ me, shift, left }: {
         {/* The switch itself */}
         <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", on ? "bg-emerald-500" : "bg-muted ring-1 ring-inset ring-border")}>
           <span className={cn("absolute top-0.5 grid size-5 place-items-center rounded-full bg-white shadow-sm transition-all", on ? "left-[1.125rem]" : "left-0.5")}>
-            {pending ? <Loader2 className="size-3 animate-spin text-slate-500" /> : <Power className={cn("size-3", on ? "text-emerald-600" : "text-slate-400")} />}
+            {pending ? <Loader2 className="size-3 animate-spin text-slate-500" /> : <Power className={cn("size-3", on ? "text-emerald-700" : "text-slate-400")} />}
           </span>
         </span>
         {on
           ? <span className="tabular-nums">{t.rich("<on>On shift</on> · since <b>{time}</b>", {
-              on: (c) => <strong className="font-semibold text-emerald-700 dark:text-emerald-300">{c}</strong>,
+              on: (c) => <strong className="font-semibold text-emerald-700">{c}</strong>,
               b: (c) => <strong className="font-semibold text-foreground">{c}</strong>,
             }, { time: shift.since })}</span>
           : <span className="font-semibold text-foreground">{t("Start my shift")}</span>}

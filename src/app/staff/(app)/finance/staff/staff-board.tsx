@@ -76,7 +76,7 @@ export function StaffBoard({ people, days, from, to }: { people: StaffPerson[]; 
                     className={cn("grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-left transition-colors hover:bg-muted/40 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,0.6fr)_minmax(0,0.9fr)_1.25rem]",
                       !p.actions && "opacity-60")}>
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80)]/15 text-xs font-bold text-[oklch(0.55_0.12_78)] dark:text-[#f0cf86]">{initials(p.name)}</span>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80)]/15 text-xs font-bold text-(--staff-gold)">{initials(p.name)}</span>
                       <span className="min-w-0 leading-tight">
                         <span className="block truncate font-medium">{p.name}</span>
                         <span className="block truncate text-xs text-muted-foreground">{t(p.role)} · {t(p.department)}</span>
@@ -145,12 +145,12 @@ function PersonCard({ p, from, to }: { p: StaffPerson; from: string; to: string 
           ))}
         </div>
 
-        {error ? <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm text-rose-600 dark:text-rose-300">{error}</p> : !detail ? (
+        {error ? <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm text-rose-700">{error}</p> : !detail ? (
           <p className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading their days…")}</p>
         ) : (
           <>
             <div>
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Day by day")}</p>
+              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Day by day")}</p>
               {detail.perDay.length === 0 ? <p className="rounded-2xl border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">{t("No activity in this period.")}</p> : (
                 <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
                   {detail.perDay.map((d) => (
@@ -177,7 +177,7 @@ function PersonCard({ p, from, to }: { p: StaffPerson; from: string; to: string 
             </div>
 
             <div>
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("What they did")}{detail.total > detail.timeline.length ? ` · ${t("latest {n} of {total}", { n: detail.timeline.length, total: n(detail.total) })}` : ""}</p>
+              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("What they did")}{detail.total > detail.timeline.length ? ` · ${t("latest {n} of {total}", { n: detail.timeline.length, total: n(detail.total) })}` : ""}</p>
               {detail.timeline.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing recorded.")}</p> : (
                 <ol className="relative ml-2 space-y-2.5 border-l border-border/70 pl-4">
                   {detail.timeline.map((e, i) => {
@@ -215,7 +215,7 @@ function Mini({ label, value, strong }: { label: string; value: string; strong?:
   return (
     <div className="rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
       <p className="text-[10px] uppercase tracking-wider text-white/50">{label}</p>
-      <p className={cn("font-semibold tabular-nums", strong ? "text-lg text-emerald-300" : "text-base")}>{value}</p>
+      <p className={cn("font-semibold tabular-nums", strong ? "text-lg text-emerald-700" : "text-base")}>{value}</p>
     </div>
   );
 }

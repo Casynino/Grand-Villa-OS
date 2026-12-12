@@ -49,7 +49,7 @@ export function useAudioReady() {
 
 // ── On / off (the top-bar bell) — off silences every alert for this person: in every tab at once, and
 // in their other browsers / devices within seconds (it is kept on their account and comes with each check) ──
-const MUTE_KEY = "vegas-staff-sound-off";
+const MUTE_KEY = "gvh-staff-sound-off";
 let mutedMemory = false; // private mode (no storage): remembered for this tab only
 let muteEdits = 0; // bumps on every switch — an answer from the server asked for before it is stale
 let lastEditAt = 0;
@@ -140,7 +140,7 @@ export function ringAlert(name: string, volume: number) {
 }
 
 // Several tabs open: the first one to see a notification rings for it — the others stay quiet.
-const RUNG_KEY = "vegas-staff-rung";
+const RUNG_KEY = "gvh-staff-rung";
 /** The notifications (ids) no other tab of this browser has rung for yet — now marked as rung. */
 export function claimRing(ids: string[]) {
   if (!ids.length) return ids;
@@ -216,7 +216,7 @@ export function useOrderAlerts({ attention, alertId, settings, sound, label, des
     if (sound && !quiet && settings.enabled && claimRing(arrivedNews).length) ringAlert(sound, settings.volume);
     // A pop-up from the browser plays the computer's own sound — so none while the bell is off.
     if (sound && !quiet && !isMuted() && typeof Notification !== "undefined" && Notification.permission === "granted") {
-      try { new Notification(label, { body: arrived.map((id) => describeRef.current(id)).join("\n"), tag: `vegas-${label}`, requireInteraction: false }); } catch { /* ignored */ }
+      try { new Notification(label, { body: arrived.map((id) => describeRef.current(id)).join("\n"), tag: `gvh-${label}`, requireInteraction: false }); } catch { /* ignored */ }
     }
     const t0 = setTimeout(() => setFresh((f) => [...new Set([...f, ...arrived])]), 0);
     const t = setTimeout(() => setFresh((f) => f.filter((id) => !arrived.includes(id))), 15000);

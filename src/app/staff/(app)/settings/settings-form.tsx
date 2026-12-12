@@ -122,7 +122,7 @@ export function SettingsForm({ defaults: d }: { defaults: Defaults }) {
             <CardHeader>
               <CardTitle>{t("Guest messages (WhatsApp / SMS)")}</CardTitle>
               <CardDescription>
-                {t("Every message is written by the system from the real booking, bill, payment or order — the hotel's name, the guest's name, dates, rooms, what was paid and what is left, and the guest's own secure link — in one Vegas style. Nothing to fill in here.")}
+                {t("Every message is written by the system from the real booking, bill, payment or order — the hotel's name, the guest's name, dates, rooms, what was paid and what is left, and the guest's own secure link — in one house style. Nothing to fill in here.")}
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -183,9 +183,9 @@ export function SettingsForm({ defaults: d }: { defaults: Defaults }) {
               </div>
               <Field name="thankYouPromoTitle" label={t("Welcome-back heading")} d={d} errors={e} placeholder={t(THANK_YOU_DEFAULTS.promoTitle)} />
               <Field name="thankYouPromoText" label={t("Welcome-back text")} d={d} errors={e} placeholder={t(THANK_YOU_DEFAULTS.promoText)} />
-              <Field name="instagramUrl" label={t("Instagram link (optional)")} d={d} errors={e} placeholder="https://instagram.com/vegasluxuryhotel" />
-              <Field name="facebookUrl" label={t("Facebook link (optional)")} d={d} errors={e} placeholder="https://facebook.com/vegasluxuryhotel" />
-              <Field name="tiktokUrl" label={t("TikTok link (optional)")} d={d} errors={e} placeholder="https://www.tiktok.com/@vegasluxuryhotel" />
+              <Field name="instagramUrl" label={t("Instagram link (optional)")} d={d} errors={e} placeholder="https://instagram.com/thegrandvillahotel" />
+              <Field name="facebookUrl" label={t("Facebook link (optional)")} d={d} errors={e} placeholder="https://facebook.com/thegrandvillahotel" />
+              <Field name="tiktokUrl" label={t("TikTok link (optional)")} d={d} errors={e} placeholder="https://www.tiktok.com/@thegrandvillahotel" />
             </CardContent>
           </Card>
 
@@ -297,7 +297,7 @@ export function SettingsForm({ defaults: d }: { defaults: Defaults }) {
               <div className="space-y-1.5 sm:col-span-2">
                 <Label htmlFor="reportRecipients">{t("Report recipients (WhatsApp via CallMeBot)")}</Label>
                 <Textarea id="reportRecipients" name="reportRecipients" rows={3} defaultValue={String(d.reportRecipients)}
-                  placeholder={"Boss, +255710223344"} aria-invalid={!!e?.reportRecipients} />
+                  placeholder={"Boss, +255700111222"} aria-invalid={!!e?.reportRecipients} />
                 <p className="text-xs text-muted-foreground">
                   {t.rich("One per line: <code>Name, +255…</code>. Each number needs its own CallMeBot API key, stored as a server environment variable (see deployment notes).", { code: (c) => <code>{c}</code> })}
                 </p>

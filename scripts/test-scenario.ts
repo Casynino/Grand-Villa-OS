@@ -132,8 +132,8 @@ async function load() {
   const book = makeBooker(me, made);
 
   // ── Arrivals today ──
-  await book({ name: "Amina Juma", n: 1, code: "DOUBLE_DELUXE", source: "WEBSITE", arrival: today, departure: addDays(today, 2), eta: "14:30", idNumber: "TZ-TEST-001" });
-  const peter = await book({ name: "Peter Kim", n: 2, code: "EXECUTIVE_SUITE", source: "PHONE", arrival: today, departure: addDays(today, 3), eta: "16:00", requests: "Quiet room, high floor if possible" });
+  await book({ name: "Amina Juma", n: 1, code: "PREMIUM", source: "WEBSITE", arrival: today, departure: addDays(today, 2), eta: "14:30", idNumber: "TZ-TEST-001" });
+  const peter = await book({ name: "Peter Kim", n: 2, code: "PREMIUM", source: "PHONE", arrival: today, departure: addDays(today, 3), eta: "16:00", requests: "Quiet room, high floor if possible" });
   // Peter's booked room is not ready yet → practise "Assign another room & check in".
   const peterRoom = await db.reservationRoom.findFirstOrThrow({ where: { reservationId: peter.id } });
   await db.room.update({ where: { id: peterRoom.roomId }, data: { status: "DIRTY" } });
@@ -141,19 +141,19 @@ async function load() {
   await recordReservationPayment({ reservationId: grace.id, amount: grace.balanceAmount, methodId: mobile.id, reference: "TEST-MPESA-001" }, me);
 
   // ── Departures today (checked in yesterday) ──
-  const john = await book({ name: "John Michael", n: 4, code: "DOUBLE_DELUXE", source: "WEBSITE", arrival: yesterday, departure: today, idNumber: "TZ-TEST-004", now: yNoon });
+  const john = await book({ name: "John Michael", n: 4, code: "PREMIUM", source: "WEBSITE", arrival: yesterday, departure: today, idNumber: "TZ-TEST-004", now: yNoon });
   await checkIn(john.id, me, null, yCheckIn);
   const johnNow = await db.reservation.findUniqueOrThrow({ where: { id: john.id } });
   await recordReservationPayment({ reservationId: john.id, amount: johnNow.balanceAmount, methodId: cash.id, reference: "TEST-CASH-004" }, me);
-  const sarah = await book({ name: "Sarah Ali", n: 5, code: "EXECUTIVE", source: "PHONE", arrival: yesterday, departure: today, idNumber: "TZ-TEST-005", now: yNoon });
+  const sarah = await book({ name: "Sarah Ali", n: 5, code: "PREMIUM", source: "PHONE", arrival: yesterday, departure: today, idNumber: "TZ-TEST-005", now: yNoon });
   await checkIn(sarah.id, me, null, yCheckIn); // leaves with a balance → practise taking payment at checkout
 
   // ── In house, staying on (practise extend stay / room change / guest request) ──
-  const ahmed = await book({ name: "Ahmed Said", n: 6, code: "EXECUTIVE_SUITE", source: "DIRECT", arrival: yesterday, departure: addDays(today, 2), adults: 1, idNumber: "TZ-TEST-006", now: yNoon });
+  const ahmed = await book({ name: "Ahmed Said", n: 6, code: "PREMIUM", source: "DIRECT", arrival: yesterday, departure: addDays(today, 2), adults: 1, idNumber: "TZ-TEST-006", now: yNoon });
   await checkIn(ahmed.id, me, null, yCheckIn);
 
   // ── Upcoming ──
-  await book({ name: "Neema Paul", n: 7, code: "TWIN", source: "PHONE", arrival: addDays(today, 3), departure: addDays(today, 5) });
+  await book({ name: "Neema Paul", n: 7, code: "PREMIUM", source: "PHONE", arrival: addDays(today, 3), departure: addDays(today, 5) });
 
   // ── Online booking requests (not yet reservations) ──
   const request = async (slugs: string[], run: (slug: string) => ReturnType<typeof submitBookingRequest>) => {
@@ -213,11 +213,11 @@ async function departures() {
   };
 
   // 1 · Paid in full → check out in seconds.
-  const paul = await inHouse({ name: "Paul Otieno", code: "DOUBLE_DELUXE", source: "WEBSITE", from: yesterday, to: today });
+  const paul = await inHouse({ name: "Paul Otieno", code: "PREMIUM", source: "WEBSITE", from: yesterday, to: today });
   await recordReservationPayment({ reservationId: paul.id, amount: paul.balanceAmount, methodId: cash.id, reference: "TEST-CASH-PAUL" }, me);
 
   // 2 · Paid a deposit → collect the rest, then check out.
-  const halima = await inHouse({ name: "Halima Omar", code: "EXECUTIVE", source: "PHONE", from: twoDaysAgo, to: today });
+  const halima = await inHouse({ name: "Halima Omar", code: "PREMIUM", source: "PHONE", from: twoDaysAgo, to: today });
   await recordReservationPayment({ reservationId: halima.id, amount: Math.round(halima.balanceAmount / 2 / 1000) * 1000, methodId: mobile.id, reference: "TEST-MPESA-HALIMA" }, me);
 
   // 3 · Room paid, but restaurant & bar bills added during the stay.
@@ -227,10 +227,10 @@ async function departures() {
   await addReservationCharge({ reservationId: david.id, description: "Bar — drinks", amount: 30_000, category: "BAR" }, me);
 
   // 4 · Overdue: should have left yesterday and still owes.
-  await inHouse({ name: "Rose Kimaro", code: "TWIN", source: "DIRECT", from: twoDaysAgo, to: yesterday });
+  await inHouse({ name: "Rose Kimaro", code: "PREMIUM", source: "DIRECT", from: twoDaysAgo, to: yesterday });
 
   // 5 · Booked 2 more nights but wants to leave early today → practise an early departure (give a reason).
-  const mary = await inHouse({ name: "Mary Lyimo", code: "DOUBLE_DELUXE", source: "PHONE", from: yesterday, to: addDays(today, 2) });
+  const mary = await inHouse({ name: "Mary Lyimo", code: "PREMIUM", source: "PHONE", from: yesterday, to: addDays(today, 2) });
   await recordReservationPayment({ reservationId: mary.id, amount: mary.balanceAmount, methodId: cash.id, reference: "TEST-CASH-MARY" }, me);
 
   console.log(`\nCheck-out practice guests added for hotel day ${today}:\n`);
@@ -272,9 +272,9 @@ async function money() {
   const made: string[] = [];
   const book = makeBooker(me, made);
   const guests: [string, string, string, number, number][] = [
-    ["James Mwakyusa", "DOUBLE_DELUXE", crdb, 6, 10], ["Rehema Kassim", "STANDARD", lipa, 5, 9], ["Omari Bakari", "EXECUTIVE", mpesa, 4, 11],
-    ["Lucy Wanjiru", "TWIN", cash, 3, 15], ["Kampuni ya Safari Ltd", "EXECUTIVE_SUITE", nmb, 2, 12], ["Baraka Minja", "DOUBLE_DELUXE", crdb, 1, 16],
-    ["Salma Hamisi", "STANDARD", lipa, 0, 10], ["Victor Mrema", "TWIN", cash, 0, 13],
+    ["James Mwakyusa", "PREMIUM", crdb, 6, 10], ["Rehema Kassim", "STANDARD", lipa, 5, 9], ["Omari Bakari", "PREMIUM", mpesa, 4, 11],
+    ["Lucy Wanjiru", "PREMIUM", cash, 3, 15], ["Kampuni ya Safari Ltd", "PREMIUM", nmb, 2, 12], ["Baraka Minja", "PREMIUM", crdb, 1, 16],
+    ["Salma Hamisi", "STANDARD", lipa, 0, 10], ["Victor Mrema", "PREMIUM", cash, 0, 13],
   ];
   for (const [i, [name, code, accountId, daysAgo, hour]] of guests.entries()) {
     const arrival = addDays(today, 12 + i * 2);
@@ -355,29 +355,29 @@ async function world() {
 
   // ── A month of past stays (reports, occupancy, guest history) ──
   const history: [string, string, string, number, number, string][] = [
-    ["Hassan Mwinyi", "DOUBLE_DELUXE", "WEBSITE", 29, 2, crdb], ["Anna Swai", "STANDARD", "BOOKING_COM", 27, 3, crdb],
-    ["Emmanuel Ngowi", "EXECUTIVE", "PHONE", 25, 1, cash], ["Zawadi Mollel", "TWIN", "WHATSAPP", 23, 2, lipa],
-    ["Frank Massawe", "EXECUTIVE_SUITE", "DIRECT", 21, 4, nmb], ["Doris Shayo", "DOUBLE_DELUXE", "INSTAGRAM", 18, 2, mpesa],
-    ["Idd Rashid", "STANDARD", "WALK_IN", 16, 1, cash], ["Catherine Lema", "EXECUTIVE", "EXPEDIA", 14, 3, crdb],
-    ["Yusuf Abdallah", "TWIN", "PHONE", 11, 2, lipa], ["Pendo Mushi", "DOUBLE_DELUXE", "WEBSITE", 9, 1, mpesa],
-    ["George Kweka", "EXECUTIVE_SUITE", "BOOKING_COM", 7, 2, crdb], ["Rukia Salum", "STANDARD", "WHATSAPP", 5, 2, cash],
-    ["Michael Temba", "EXECUTIVE", "DIRECT", 4, 1, nmb], ["Esther Nyerere", "TWIN", "PHONE", 3, 1, lipa],
+    ["Hassan Mwinyi", "PREMIUM", "WEBSITE", 29, 2, crdb], ["Anna Swai", "STANDARD", "BOOKING_COM", 27, 3, crdb],
+    ["Emmanuel Ngowi", "PREMIUM", "PHONE", 25, 1, cash], ["Zawadi Mollel", "PREMIUM", "WHATSAPP", 23, 2, lipa],
+    ["Frank Massawe", "PREMIUM", "DIRECT", 21, 4, nmb], ["Doris Shayo", "PREMIUM", "INSTAGRAM", 18, 2, mpesa],
+    ["Idd Rashid", "STANDARD", "WALK_IN", 16, 1, cash], ["Catherine Lema", "PREMIUM", "EXPEDIA", 14, 3, crdb],
+    ["Yusuf Abdallah", "PREMIUM", "PHONE", 11, 2, lipa], ["Pendo Mushi", "PREMIUM", "WEBSITE", 9, 1, mpesa],
+    ["George Kweka", "PREMIUM", "BOOKING_COM", 7, 2, crdb], ["Rukia Salum", "STANDARD", "WHATSAPP", 5, 2, cash],
+    ["Michael Temba", "PREMIUM", "DIRECT", 4, 1, nmb], ["Esther Nyerere", "PREMIUM", "PHONE", 3, 1, lipa],
   ];
   for (const [name, code, source, daysAgo, nights, account] of history) await pastStay({ name, code, source, daysAgo, nights, account });
 
   // ── Companies: one pays on time, one is overdue ──
   const breweries = await db.corporateCustomer.create({ data: { companyName: "Serengeti Breweries Ltd (test)", contactPerson: "Agnes Mushi", phone: phone(n++), email: "accounts.test@example.com", paymentTermDays: 30, creditLimit: 3_000_000, billingNotes: TAG } });
   const ports = await db.corporateCustomer.create({ data: { companyName: "Dar Port Logistics (test)", contactPerson: "Salim Juma", phone: phone(n++), paymentTermDays: 14, creditLimit: 1_500_000, billingNotes: TAG } });
-  await pastStay({ name: "Kelvin Mtui", code: "EXECUTIVE", source: "CORPORATE", daysAgo: 34, nights: 2, companyId: breweries.id });
-  await pastStay({ name: "Janeth Kimaro", code: "DOUBLE_DELUXE", source: "CORPORATE", daysAgo: 12, nights: 1, companyId: breweries.id });
+  await pastStay({ name: "Kelvin Mtui", code: "PREMIUM", source: "CORPORATE", daysAgo: 34, nights: 2, companyId: breweries.id });
+  await pastStay({ name: "Janeth Kimaro", code: "PREMIUM", source: "CORPORATE", daysAgo: 12, nights: 1, companyId: breweries.id });
   await pastStay({ name: "Abdul Karim", code: "STANDARD", source: "CORPORATE", daysAgo: 26, nights: 3, companyId: ports.id });
   // The breweries paid their oldest invoice by bank transfer.
   const oldest = await db.invoice.findFirst({ where: { corporateCustomerId: breweries.id }, orderBy: { issueDate: "asc" } });
   if (oldest) await recordCompanyPayment({ companyId: breweries.id, amount: oldest.netAmount, accountId: crdb, reference: "TEST-TT-SBL" }, staffActor);
   // A company guest in the hotel now, and one coming next week (company pays the room, guest pays extras).
-  const exec = await book({ name: "Brian Moshi", n: n++, code: "EXECUTIVE_SUITE", source: "CORPORATE", arrival: addDays(today, -1), departure: addDays(today, 2), adults: 1, idNumber: `TZ-TEST-${n}`, now: zonedInstant(addDays(today, -1), 10 * 60, TZ), companyId: breweries.id });
+  const exec = await book({ name: "Brian Moshi", n: n++, code: "PREMIUM", source: "CORPORATE", arrival: addDays(today, -1), departure: addDays(today, 2), adults: 1, idNumber: `TZ-TEST-${n}`, now: zonedInstant(addDays(today, -1), 10 * 60, TZ), companyId: breweries.id });
   await checkIn(exec.id, me, null, zonedInstant(addDays(today, -1), 14 * 60, TZ));
-  await book({ name: "Winfrida Laizer", n: n++, code: "DOUBLE_DELUXE", source: "CORPORATE", arrival: addDays(today, 6), departure: addDays(today, 8), companyId: ports.id, billTo: "COMPANY" });
+  await book({ name: "Winfrida Laizer", n: n++, code: "PREMIUM", source: "CORPORATE", arrival: addDays(today, 6), departure: addDays(today, 8), companyId: ports.id, billTo: "COMPANY" });
   await refreshOverdueInvoices();
 
   // Rooms used by past stays go back to how they were (practice history must not dirty the real board).
@@ -400,7 +400,7 @@ async function world() {
   if (ahmed) await order({ type: "ROOM_SERVICE", reservationId: ahmed.id, settlement: "ROOM", items: [I("mi_main_courses_chicken_biryani"), I("mi_beers_safari", 2)] }, "PREPARING");
   if (mary) await order({ type: "ROOM_SERVICE", reservationId: mary.id, settlement: "ROOM", items: [I("mi_main_courses_beef_burger"), I("mi_main_courses_french_fries"), I("mi_sides_drinks_soda_cold_soft_drink")] }, "PENDING");
   if (brian) await order({ type: "ROOM_SERVICE", reservationId: brian.id, settlement: "ROOM", items: [I("mi_main_courses_beef_steak_veg_pepper_sauce"), I("mi_wines_robertson_red")] }, "OUT_FOR_DELIVERY");
-  if (halima) await order({ type: "DINE_IN", reservationId: halima.id, tableLabel: "Table 6", settlement: "ROOM", items: [I("mi_breakfast_vegas_english_breakfast", 2), I("mi_sides_drinks_fresh_assorted_juices", 2)] }, "COMPLETED");
+  if (halima) await order({ type: "DINE_IN", reservationId: halima.id, tableLabel: "Table 6", settlement: "ROOM", items: [I("mi_breakfast_english_breakfast", 2), I("mi_sides_drinks_fresh_assorted_juices", 2)] }, "COMPLETED");
   await order({ type: "DINE_IN", tableLabel: "Table 4", customerName: "Walk-in family (test)", settlement: "PAY_NOW", accountId: cash, items: [I("mi_local_favorites_nyama_choma_beef", 2), I("mi_beers_kilimanjaro", 3), I("mi_sides_drinks_mineral_water", 2)] }, "READY");
   await order({ type: "DINE_IN", tableLabel: "Table 2", customerName: "Lunch guests (test)", settlement: "PAY_NOW", accountId: mpesa, reference: "TEST-QK81", items: [I("mi_main_courses_fish_chips"), I("mi_beers_heineken")] }, "ACCEPTED");
   await order({ type: "TAKEAWAY", customerName: "Musa takeaway (test)", settlement: "PAY_NOW", accountId: lipa, reference: "TEST-LP22", items: [I("mi_main_courses_chicken_pilau_beef_pilau", 3)] }, "PENDING");
@@ -501,9 +501,9 @@ async function groups() {
     catch (e) { console.log(`  (${label} skipped: ${(e as Error).message})`); return null; }
   };
   const team: GroupRoomInput[] = [
-    { roomTypeId: type("EXECUTIVE"), guest: person("Salum Director", 60), adults: 1, children: 0 },
-    { roomTypeId: type("DOUBLE_DELUXE"), guest: person("Aisha Accountant", 61), adults: 1, children: 0 },
-    { roomTypeId: type("DOUBLE_DELUXE"), guest: person("John Engineer", 62), adults: 1, children: 0 },
+    { roomTypeId: type("PREMIUM"), guest: person("Salum Director", 60), adults: 1, children: 0 },
+    { roomTypeId: type("PREMIUM"), guest: person("Aisha Accountant", 61), adults: 1, children: 0 },
+    { roomTypeId: type("PREMIUM"), guest: person("John Engineer", 62), adults: 1, children: 0 },
     { roomTypeId: type("STANDARD"), guest: person("Mary Driver", 63), adults: 1, children: 0, ownBill: true },
   ];
   const g1 = await tryGroup(`${company?.companyName ?? "Company team (test)"} — 4 rooms today`, () => createGroupBooking({
@@ -520,9 +520,9 @@ async function groups() {
     name: "Chuwa family (test)", type: "FAMILY", contact: person("Nino Chuwa", 64), sourceCode: "WHATSAPP", billing: "COMBINED",
     arrivalDate: addDays(today, 1), departureDate: addDays(today, 4),
     rooms: [
-      { roomTypeId: type("EXECUTIVE_SUITE"), guest: person("Nino Chuwa", 64), occupants: [{ fullName: "Mama Chuwa (test)" }], adults: 2, children: 0 },
-      { roomTypeId: type("DOUBLE_DELUXE"), guest: person("Baraka Chuwa", 65), adults: 1, children: 0 },
-      { roomTypeId: type("DOUBLE_DELUXE"), guest: person("Neema Chuwa", 66), occupants: [{ fullName: "Upendo Chuwa (test)" }], adults: 1, children: 1 },
+      { roomTypeId: type("PREMIUM"), guest: person("Nino Chuwa", 64), occupants: [{ fullName: "Mama Chuwa (test)" }], adults: 2, children: 0 },
+      { roomTypeId: type("PREMIUM"), guest: person("Baraka Chuwa", 65), adults: 1, children: 0 },
+      { roomTypeId: type("PREMIUM"), guest: person("Neema Chuwa", 66), occupants: [{ fullName: "Upendo Chuwa (test)" }], adults: 1, children: 1 },
     ],
   }, me));
   if (made.length) console.log(`\nGroup bookings:\n  ${made.join("\n  ")}`);

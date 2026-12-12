@@ -91,15 +91,15 @@ export function useLightbox(images: LightboxImage[]) {
       onKeyDown={onKeyDown}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       aria-label={t("Photo viewer")}
-      className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-transparent p-0 text-white backdrop:bg-[#0b0906]/95 backdrop:backdrop-blur-sm"
+      className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-transparent p-0 text-white backdrop:bg-[#0c130d]/95 backdrop:backdrop-blur-sm"
     >
       {current && (
         <div className="flex h-full w-full flex-col pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
           <div className="flex items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6">
-            <p className="flex shrink-0 items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 tabular-nums" aria-live="polite">
+            <p className="flex shrink-0 items-center gap-2.5 tabular-nums text-[13px] font-medium text-white/80 tabular-nums" aria-live="polite">
               <span aria-hidden="true" className="h-px w-4 bg-gold" />
               <span>
-                {String(index! + 1).padStart(2, "0")} <span className="text-white/45">/ {String(images.length).padStart(2, "0")}</span>
+                {index! + 1} <span className="text-white/45">/ {images.length}</span>
               </span>
             </p>
             {/* Where you are in the set: one hairline segment per photo (a single line for long sets). */}
@@ -128,11 +128,6 @@ export function useLightbox(images: LightboxImage[]) {
             onTouchEnd={onTouchEnd}
           >
             <div className="relative h-full w-full">
-              <span
-                aria-hidden="true"
-                className="pub-hud-corners hidden sm:block"
-                style={{ "--hud-o": "0.5rem", "--hud-l": "1.25rem", "--hud-c": "rgb(240 214 160 / 0.5)" } as React.CSSProperties}
-              />
               <Image
                 key={current.src}
                 src={current.src}

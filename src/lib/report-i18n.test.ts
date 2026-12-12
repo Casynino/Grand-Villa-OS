@@ -77,24 +77,24 @@ describe("a whole report document", () => {
 
 describe("report recipients typed in Settings", () => {
   it("reads a language word anywhere after the phone", () => {
-    expect(parseRecipientLine("Boss, +255 710 223 344, zh")).toEqual({ name: "Boss", phone: "+255710223344", apiKeyRef: null, lang: "zh-CN" });
-    expect(parseRecipientLine("Boss, +255710223344, CALLMEBOT_KEY_BOSS, 中文")).toEqual({ name: "Boss", phone: "+255710223344", apiKeyRef: "CALLMEBOT_KEY_BOSS", lang: "zh-CN" });
+    expect(parseRecipientLine("Boss, +255 700 111 222, zh")).toEqual({ name: "Boss", phone: "+255700111222", apiKeyRef: null, lang: "zh-CN" });
+    expect(parseRecipientLine("Boss, +255700111222, CALLMEBOT_KEY_BOSS, 中文")).toEqual({ name: "Boss", phone: "+255700111222", apiKeyRef: "CALLMEBOT_KEY_BOSS", lang: "zh-CN" });
     expect(parseRecipientLine("Owner, +255710000000, Chinese, KEY_2")).toMatchObject({ apiKeyRef: "KEY_2", lang: "zh-CN" });
     expect(parseRecipientLine("MD, +255710000001, en")).toMatchObject({ lang: "en", apiKeyRef: null });
   });
 
   it("keeps old lines English and rejects a line without a phone", () => {
-    expect(parseRecipientLine("Boss, +255710223344")).toEqual({ name: "Boss", phone: "+255710223344", apiKeyRef: null, lang: null });
+    expect(parseRecipientLine("Boss, +255700111222")).toEqual({ name: "Boss", phone: "+255700111222", apiKeyRef: null, lang: null });
     expect(parseRecipientLine("Boss, zh")).toBeNull();
     expect(langWord("CHINESE")).toBe("zh-CN");
     expect(langWord("CALLMEBOT_KEY")).toBeNull();
   });
 
   it("shows a saved recipient back the same way", () => {
-    expect(formatRecipientLine({ name: "Boss", phone: "+255710223344", apiKeyRef: null, lang: "zh-CN" })).toBe("Boss, +255710223344, zh");
-    expect(formatRecipientLine({ name: "Boss", phone: "+255710223344", apiKeyRef: "KEY" })).toBe("Boss, +255710223344, KEY");
-    expect(formatRecipientLine({ phone: "+255710223344", lang: "en" })).toBe(", +255710223344");
-    const back = parseRecipientLine(formatRecipientLine({ name: "Boss", phone: "+255710223344", apiKeyRef: "KEY", lang: "zh-CN" }));
-    expect(back).toEqual({ name: "Boss", phone: "+255710223344", apiKeyRef: "KEY", lang: "zh-CN" });
+    expect(formatRecipientLine({ name: "Boss", phone: "+255700111222", apiKeyRef: null, lang: "zh-CN" })).toBe("Boss, +255700111222, zh");
+    expect(formatRecipientLine({ name: "Boss", phone: "+255700111222", apiKeyRef: "KEY" })).toBe("Boss, +255700111222, KEY");
+    expect(formatRecipientLine({ phone: "+255700111222", lang: "en" })).toBe(", +255700111222");
+    const back = parseRecipientLine(formatRecipientLine({ name: "Boss", phone: "+255700111222", apiKeyRef: "KEY", lang: "zh-CN" }));
+    expect(back).toEqual({ name: "Boss", phone: "+255700111222", apiKeyRef: "KEY", lang: "zh-CN" });
   });
 });

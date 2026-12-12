@@ -1,6 +1,6 @@
 {
   "name": "The Grand Villa Hotel — Staff",
-  "short_name": "Vegas Hotel",
+  "short_name": "Grand Villa",
   "description": "The staff app of The Grand Villa Hotel: reception, rooms, restaurant, money and reports.",
   "id": "/staff",
   "start_url": "/staff",

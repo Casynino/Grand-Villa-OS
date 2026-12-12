@@ -67,7 +67,7 @@ export function ShowRows({ show = 3, total, children, className, compact = false
           {children}
         </div>
         {/* a soft edge that says "the list goes on" without hiding the last row */}
-        <div aria-hidden style={{ bottom: foot }} className={cn("pointer-events-none absolute inset-x-0 h-4 bg-gradient-to-t from-black/25 to-transparent transition-opacity dark:from-black/50", !below && "opacity-0")} />
+        <div aria-hidden style={{ bottom: foot }} className={cn("pointer-events-none absolute inset-x-0 h-4 bg-gradient-to-t from-black/25 to-transparent transition-opacity", !below && "opacity-0")} />
       </div>
       <button type="button" onClick={step}
         className={cn("flex w-full items-center justify-center border-t border-border/60 bg-muted/30 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",

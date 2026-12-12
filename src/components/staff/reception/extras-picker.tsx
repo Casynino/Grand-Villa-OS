@@ -70,7 +70,7 @@ export function ExtrasPicker({ menu, picks, onPicks, extras, onExtras }: {
                   <p className="text-[10px] text-muted-foreground">{t("Price each (TZS)")}</p>
                   <Input type="number" min={0} step={500} value={x.unitPrice} onChange={(e) => set(x.key, { unitPrice: e.target.value })} className="h-9 tabular-nums" aria-label={t("Price each")} autoFocus={!x.unitPrice} />
                 </div>
-                <button type="button" aria-label={t("Remove item")} onClick={() => onExtras(extras.filter((y) => y.key !== x.key))} className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><Trash2 className="size-4" /></button>
+                <button type="button" aria-label={t("Remove item")} onClick={() => onExtras(extras.filter((y) => y.key !== x.key))} className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><Trash2 className="size-4" /></button>
               </li>
             ))}
           </ul>

@@ -51,7 +51,7 @@ export function MenuOrder({ menu, picks, onChange, extraLine }: {
                 <button type="button" className="px-1.5 disabled:opacity-30" disabled={p.qty >= 99} onClick={() => setQty(p.item.id, p.qty + 1)} aria-label={t("One more {item}", { item: t(p.item.name) })}>+</button>
               </div>
               <span className="w-24 text-right text-sm font-semibold tabular-nums">{formatTZS(p.qty * p.item.price)}</span>
-              <button type="button" aria-label={t("Remove {item}", { item: t(p.item.name) })} onClick={() => setQty(p.item.id, 0)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><Trash2 className="size-4" /></button>
+              <button type="button" aria-label={t("Remove {item}", { item: t(p.item.name) })} onClick={() => setQty(p.item.id, 0)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><Trash2 className="size-4" /></button>
             </li>
           ))}
           {extraLine && extraLine.amount > 0 && <li className="flex justify-between px-3 py-2 text-xs"><span className="text-muted-foreground">{t(extraLine.label)}</span><span className="tabular-nums">{formatTZS(extraLine.amount)}</span></li>}

@@ -71,10 +71,10 @@ export function NoWaiterYet({ orders, now, canTake, watch }: { orders: PortalOrd
     <section id="no-waiter" aria-label={t("Orders with no waiter yet")} className="scroll-mt-24 overflow-hidden rounded-3xl border border-amber-500/30 bg-card">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-amber-500/20 bg-amber-500/[0.06] px-4 py-2.5 sm:px-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 [&_svg]:size-4"><UserRoundSearch /></span>
+          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-amber-500/15 text-amber-700 [&_svg]:size-4"><UserRoundSearch /></span>
           {t("No waiter yet")}
           <span className="text-muted-foreground">·</span>
-          <span className="tabular-nums text-amber-700 dark:text-amber-300">{list.length}</span>
+          <span className="tabular-nums text-amber-700">{list.length}</span>
         </h2>
         <p className="min-w-0 flex-1 text-xs text-muted-foreground sm:text-right">{hint}</p>
       </div>
@@ -89,14 +89,14 @@ export function NoWaiterYet({ orders, now, canTake, watch }: { orders: PortalOrd
                 <span className="block truncate text-[13px] font-semibold"><span className="font-mono text-[11px] font-normal text-muted-foreground">{shortNo(o.number)}</span> {placeText(o, t)}</span>
                 {/* On a phone the step and the age go under the place; wider, they get their own columns. */}
                 <span className="block truncate text-[11px] text-muted-foreground sm:hidden">
-                  <span className={cn(o.status === "READY" && "font-semibold text-emerald-700 dark:text-emerald-300")}>{word}</span> · <span suppressHydrationWarning>{age(o, now, t)}</span>
+                  <span className={cn(o.status === "READY" && "font-semibold text-emerald-700")}>{word}</span> · <span suppressHydrationWarning>{age(o, now, t)}</span>
                 </span>
               </a>
               <span className="hidden w-32 shrink-0 sm:block"><span className={cn("inline-block max-w-full truncate rounded-full px-2 py-0.5 text-[10px] font-semibold", a.tile)}>{word}</span></span>
               <span suppressHydrationWarning className="hidden w-16 shrink-0 text-right text-xs tabular-nums text-muted-foreground sm:block">{age(o, now, t)}</span>
               {canTake && (
                 <button type="button" disabled={!!busy} onClick={() => void take(o)}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-3 text-xs font-semibold text-[oklch(0.2_0.03_60)] shadow-[0_8px_18px_-12px_oklch(0.7_0.12_80)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 active:scale-[0.97] disabled:opacity-60">
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#d9c27a] px-3 text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 active:scale-[0.97] disabled:opacity-60">
                   {busy === o.id ? <Loader2 className="size-3.5 animate-spin" /> : <UserRoundCheck className="size-3.5" />}{t("Serve")}
                 </button>
               )}
@@ -156,10 +156,10 @@ export function Assignments({ orders, now }: { orders: PortalOrder[]; now: numbe
                 <button type="button" onClick={() => toggle(g.id)} aria-expanded={!shut}
                   className={cn("flex w-full items-center gap-2.5 px-4 py-2 text-left transition-colors hover:bg-muted/40 sm:px-5", isNone && "bg-amber-500/[0.06]")}>
                   {isNone
-                    ? <span className="grid size-7 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300"><UserRoundSearch className="size-3.5" /></span>
+                    ? <span className="grid size-7 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-700"><UserRoundSearch className="size-3.5" /></span>
                     : <Initials name={first(g.name)} className="size-7 text-[10px]" />}
-                  <span className={cn("min-w-0 flex-1 truncate text-sm font-semibold", isNone && "text-amber-800 dark:text-amber-200")}>{isNone ? t(g.name) : t("Waiter · {name}", { name: first(g.name) })}</span>
-                  <span className={cn("min-w-6 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums", isNone ? "bg-amber-400 text-[#1b1611]" : "bg-muted text-muted-foreground")}>{g.orders.length}</span>
+                  <span className={cn("min-w-0 flex-1 truncate text-sm font-semibold", isNone && "text-amber-800")}>{isNone ? t(g.name) : t("Waiter · {name}", { name: first(g.name) })}</span>
+                  <span className={cn("min-w-6 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums", isNone ? "bg-amber-400 text-[#1d2a21]" : "bg-muted text-muted-foreground")}>{g.orders.length}</span>
                   <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", shut && "-rotate-90")} />
                 </button>
                 {!shut && (

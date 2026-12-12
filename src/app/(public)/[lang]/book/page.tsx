@@ -292,7 +292,7 @@ async function SearchConsole({ children }: { children: React.ReactNode }) {
     <div className={cn(fx.card, "relative p-5 sm:p-7")}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-pub-line pb-4">
         <HudLabel live>{t("Live availability")}</HudLabel>
-        <span aria-hidden="true" className="font-mono text-[10px] uppercase tracking-[0.2em] text-pub-muted sm:text-[11px]">{t("Dates · guests · room type")}</span>
+        <span aria-hidden="true" className="tabular-nums text-[13px] text-pub-muted sm:text-[13px]">{t("Dates · guests · room type")}</span>
       </div>
       {children}
     </div>
@@ -303,7 +303,7 @@ async function SearchConsole({ children }: { children: React.ReactNode }) {
 async function StaySummary({ stay, changeHref }: { stay: StayParams; changeHref: string }) {
   const t = await getT();
   const nights = Math.round((Date.parse(stay.checkOut) - Date.parse(stay.checkIn)) / 86_400_000);
-  const dt = "font-mono text-[10px] uppercase tracking-[0.2em] text-pub-muted sm:text-[11px]";
+  const dt = "tabular-nums text-[13px] text-pub-muted sm:text-[13px]";
   const dd = "mt-1.5 font-display text-[1.25rem] font-medium leading-tight text-pub-fg lining-nums sm:text-[1.5rem]";
   const cell = "min-w-0 px-4 py-3.5 sm:px-5 sm:py-4";
   return (
@@ -405,13 +405,12 @@ async function SelectionAside({ quote }: { quote: SelectionQuote }) {
         {img && (
           <div className="relative p-2.5 pb-0">
             <MediaFrame src={img} alt={t("{name} at The Grand Villa Hotel", { name: typeName })} ratio="3/2" rounded="soft" sizes="(min-width: 1024px) 30vw, 100vw" />
-            <span aria-hidden="true" className="pub-hud-corners" style={{ "--hud-o": "-1.25rem", "--hud-l": "0.875rem", "--hud-c": "rgb(244 220 168 / 0.85)" } as React.CSSProperties} />
           </div>
         )}
         <div className="p-6 xl:p-7">
           <div className="flex items-center justify-between gap-4">
             <HudLabel>{t("Your selection")}</HudLabel>
-            <span aria-hidden="true" className="font-mono text-[10px] uppercase tracking-[0.2em] text-pub-muted sm:text-[11px]">
+            <span aria-hidden="true" className="tabular-nums text-[13px] text-pub-muted sm:text-[13px]">
               {t.plural(quote.nights, "{n} night", "{n} nights", { n: String(quote.nights).padStart(2, "0") })}
             </span>
           </div>

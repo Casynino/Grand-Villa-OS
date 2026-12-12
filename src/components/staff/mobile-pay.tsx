@@ -140,7 +140,7 @@ export function SendToPhone({ target, amount, phone = "", editableAmount = false
     return (
       <div className={cn("rounded-xl border p-3 text-sm", s === "COMPLETED" ? "border-emerald-500/40 bg-emerald-500/[0.07]" : s === "PENDING" ? "border-sky-500/40 bg-sky-500/[0.06]" : "border-rose-500/40 bg-rose-500/[0.06]", className)} role="status" aria-live="polite">
         <div className="flex items-start gap-2.5">
-          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", s === "COMPLETED" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : s === "PENDING" ? "bg-sky-500/15 text-sky-600 dark:text-sky-300" : "bg-rose-500/15 text-rose-600 dark:text-rose-300")}>
+          <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", s === "COMPLETED" ? "bg-emerald-500/15 text-emerald-700" : s === "PENDING" ? "bg-sky-500/15 text-sky-700" : "bg-rose-500/15 text-rose-700")}>
             {s === "COMPLETED" ? <Check className="size-4" /> : s === "PENDING" ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4" />}
           </span>
           <span className="min-w-0 flex-1 leading-tight">
@@ -161,7 +161,7 @@ export function SendToPhone({ target, amount, phone = "", editableAmount = false
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)}
-        className={cn("flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-sky-500/50 px-3 py-2 text-sm font-medium text-sky-700 transition-colors hover:bg-sky-500/[0.06] dark:text-sky-300", className)}>
+        className={cn("flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-sky-500/50 px-3 py-2 text-sm font-medium text-sky-700 transition-colors hover:bg-sky-500/[0.06]", className)}>
         <Smartphone className="size-4" />{t("Take payment on the customer's phone")}{amount > 0 ? ` · ${fmt(editableAmount ? amt : amount)}` : ""}
       </button>
     );
@@ -172,7 +172,7 @@ export function SendToPhone({ target, amount, phone = "", editableAmount = false
     // the customer pays on their own phone — then the number and the button.
     <div className={cn("space-y-2 rounded-xl border border-sky-500/30 bg-sky-500/[0.04] p-2.5", className)}>
       <div className="flex items-center gap-2">
-        <Smartphone className="size-4 shrink-0 text-sky-500" />
+        <Smartphone className="size-4 shrink-0 text-sky-700" />
         <span className="text-sm font-semibold">{t("Take payment on the customer's phone")}</span>
         {/* A definite width, so the marks shrink inside it (container query) instead of spilling out. */}
         <div className="ml-auto w-44 min-w-0 max-w-[55%]"><NetworkMarks label={null} compact className="justify-end" /></div>
@@ -231,7 +231,7 @@ export function PayWays({ accounts, account, onAccount, byHand: handProp, onByHa
       <div role="group" aria-label={t("How are they paying?")} className="flex flex-wrap gap-1.5">
         {offered && (
           <button type="button" aria-pressed={onPhone} onClick={() => setByHand(false)}
-            className={cn(chip, onPhone ? "border-sky-600 bg-sky-600 text-white" : "border-sky-500/40 bg-card text-sky-700 hover:bg-sky-500/[0.08] dark:text-sky-300")}>
+            className={cn(chip, onPhone ? "border-sky-600 bg-sky-600 text-white" : "border-sky-500/40 bg-card text-sky-700 hover:bg-sky-500/[0.08]")}>
             <Smartphone className="size-4" />{t("Customer's phone")}
           </button>
         )}

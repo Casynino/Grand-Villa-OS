@@ -2,7 +2,7 @@ import { invoiceMessageText } from "./wa-messages";
 import { englishT, type T } from "@/i18n/translate";
 
 /**
- * The message sent with an invoice (WhatsApp / email), in the Vegas style (src/lib/wa-messages.ts): who, what, the
+ * The message sent with an invoice (WhatsApp / email), in the house style (src/lib/wa-messages.ts): who, what, the
  * total, paid and balance, by when, and the invoice's own page — where it is checked and paid by mobile money. No bank
  * or account numbers (owner, 2026-10-05: online payment is mobile money only); `payTo` is no longer used. In the
  * recipient's language when their translator is passed (dates `issued` / `due` come written in it).

@@ -22,7 +22,7 @@ type Perms = { manage: boolean; move: boolean };
 
 const STATUS = new Map<string, (typeof ASSET_STATUSES)[number]>(ASSET_STATUSES.map((s) => [s.code, s]));
 const COND = new Map<string, string>(ASSET_CONDITIONS.map((c) => [c.code, c.label]));
-const condTone = (c: string) => (c === "DAMAGED" || c === "POOR" ? "text-rose-600 dark:text-rose-400" : c === "FAIR" ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground");
+const condTone = (c: string) => (c === "DAMAGED" || c === "POOR" ? "text-rose-700" : c === "FAIR" ? "text-amber-700" : "text-muted-foreground");
 const KIND: Record<string, string> = { MOVED: msg("Moved"), CONDITION: msg("Condition"), STATUS: msg("Status"), ASSIGNED: msg("Assigned to") };
 /** A place in the reader's words: "Room 305" (the page's own wording) or the hotel's place names (they fall back to themselves). */
 const placeName = (v: string, t: T) => { const m = /^Room (\S+)$/.exec(v); return m ? t("Room {room}", { room: m[1] }) : t(v); };
@@ -60,11 +60,11 @@ export function AssetsView({ assets, opts, perms }: { assets: AssetRow[]; opts: 
             <button key={k} type="button" onClick={() => setStatus(k)} aria-pressed={status === k} className={cn("h-9 shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors", status === k ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{l}</button>
           ))}
         </div>
-        {perms.manage && <button type="button" onClick={() => setAdding(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><Plus className="size-4" />{t("New asset")}</button>}
+        {perms.manage && <button type="button" onClick={() => setAdding(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#d9c27a] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><Plus className="size-4" />{t("New asset")}</button>}
       </div>
       {groups.length === 0 ? <p className="px-4 py-12 text-center text-sm text-muted-foreground">{assets.length ? t("Nothing matches.") : t("No assets recorded yet — add the beds, TVs, air conditioners, kitchen equipment…")}</p> : groups.map(([cat, rows]) => (
         <div key={cat}>
-          <p className="flex justify-between gap-3 bg-muted/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="flex justify-between gap-3 bg-muted/40 px-4 py-1.5 text-xs font-semibold text-muted-foreground">
             <span>{t(cat)} · {rows.reduce((sum, r) => sum + r.quantity, 0)}</span><span className="tabular-nums normal-case tracking-normal">{tzs(rows.reduce((sum, r) => sum + (r.purchaseCost ?? 0), 0))}</span>
           </p>
           <ul className="divide-y divide-border/50">
@@ -127,7 +127,7 @@ function AssetSheet({ a, opts, perms, onClose }: { a: AssetRow; opts: Opts; perm
         <DialogHeader icon={<Sofa />} eyebrow={`${a.code} · ${t(a.category)}`} tone="amber" className="mx-0 mt-0 [&>div:last-child]:items-start">
           <DialogTitle>{a.quantity > 1 ? `${a.quantity} × ` : ""}{a.name}</DialogTitle>
           {/* `dark`: on the dark band the status chip and condition take their night-mode colours. */}
-          <DialogDescription className="dark mt-0.5 flex flex-wrap items-center gap-2">
+          <DialogDescription className="mt-0.5 flex flex-wrap items-center gap-2">
             <span className={cn("rounded-full px-2 py-0.5 font-semibold", st?.chip)}>{st ? t(st.label) : null}</span>
             <span className={condTone(a.condition)}>{cond ? t(cond) : null}</span>
             <span className="inline-flex items-center gap-1 text-white/60"><MapPin className="size-3" />{a.location ? placeName(a.location, t) : t("no place set")}</span>

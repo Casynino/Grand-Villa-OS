@@ -51,7 +51,7 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
         <Tile label={t("Recorded as cash")} value={formatTZS(h.expected)} sub={t("{collected} collected − {refunds} refunded", { collected: formatTZS(h.collected), refunds: formatTZS(h.refunds) })} />
         <Tile label={t("Staff hand over")} value={formatTZS(h.declared)} sub={h.declared === h.expected ? t("as recorded") : `${h.declared < h.expected ? t("short") : t("over")} ${formatTZS(Math.abs(h.declared - h.expected))}`} />
         <Tile label={t("You received")} value={h.received === null ? "—" : formatTZS(h.received)} sub={h.toAccount ? t("into {account}", { account: t(h.toAccount.name) }) : undefined} strong />
-        <Tile label={t("Difference")} value={h.difference === null ? "—" : h.difference === 0 ? t("none") : `${h.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(h.difference))}`} tone={h.difference ? "text-amber-700 dark:text-amber-300" : undefined} />
+        <Tile label={t("Difference")} value={h.difference === null ? "—" : h.difference === 0 ? t("none") : `${h.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(h.difference))}`} tone={h.difference ? "text-amber-700" : undefined} />
       </dl>
 
       {(h.declaredNote || h.reviewNote) && (
@@ -62,7 +62,7 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
       )}
 
       {changed && h.status !== "ACCEPTED" && (
-        <p className="flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />
+        <p className="flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
           {t("The cash records changed after this was sent: they now add up to {now}, it was sent as {then}. Check the records below before you receive it.", { now: formatTZS(h.now.expected), then: formatTZS(h.expected) })}</p>
       )}
 
@@ -80,7 +80,7 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
                     <td className="whitespace-nowrap px-4 py-2 tabular-nums text-muted-foreground">{t.dateTime(r.at)}</td>
                     <td className="px-2 py-2">{t(SOURCE[r.source])}{r.refund && ` · ${t("refund")}`}</td>
                     <td className="px-2 py-2">{r.href ? <Link href={r.href} className="underline-offset-4 hover:underline">{r.party ?? r.reference}</Link> : (r.party ?? "")}{r.reference && r.party ? <span className="text-muted-foreground"> · {r.reference}</span> : !r.party && !r.href ? (r.reference ?? "") : ""}</td>
-                    <td className={cn("px-4 py-2 text-right font-medium tabular-nums", r.refund && "text-rose-600 dark:text-rose-400")}>{r.refund ? "−" : ""}{formatTZS(r.amount)}</td>
+                    <td className={cn("px-4 py-2 text-right font-medium tabular-nums", r.refund && "text-rose-700")}>{r.refund ? "−" : ""}{formatTZS(r.amount)}</td>
                   </tr>
                 ))}
               </tbody>

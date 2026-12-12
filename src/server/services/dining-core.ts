@@ -227,7 +227,7 @@ export async function endSessionTx(tx: Tx, s: { id: string; number: string; stat
 // ───────────────────────── The customer's seat (their phone, remembered) ─────────────────────────
 
 /** A private, httpOnly cookie: this phone said who it is at a table — not asked again while the session lasts. */
-export const SEAT_COOKIE = "vegas_seat";
+export const SEAT_COOKIE = "gvh_seat";
 export const SEAT_HOURS = 16;
 const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 const SEAT = /^[A-Za-z0-9_-]{32,64}$/;

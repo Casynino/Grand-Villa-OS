@@ -392,7 +392,7 @@ function WifiPanel({ info }: { info: StayInfo }) {
           {qr && (
             <div className="flex flex-col items-center gap-2 pb-2 pt-1">
               <div className="size-44 rounded-2xl bg-white p-3 ring-1 ring-(--vr-line)" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
-                dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#14110c", "M") }} />
+                dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#141b15", "M") }} />
               <p className="text-center text-[12.5px] text-(--vr-muted)">{t("Point the other phone's camera at it to join.")}</p>
             </div>
           )}

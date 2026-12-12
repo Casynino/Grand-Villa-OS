@@ -8,12 +8,12 @@ import type { T } from "@/i18n/translate";
 /** The pieces Finance's Home is made of: account cards, bars, a pipeline and tables. Plain data in, no money logic here. */
 
 const KIND: Record<string, { icon: React.ReactNode; chip: string; bar: string }> = {
-  CASH: { icon: <Banknote />, chip: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300", bar: "bg-emerald-500" },
-  BANK: { icon: <Landmark />, chip: "bg-sky-500/15 text-sky-600 dark:text-sky-300", bar: "bg-sky-500" },
-  MOBILE_MONEY: { icon: <Smartphone />, chip: "bg-amber-500/15 text-amber-600 dark:text-amber-300", bar: "bg-amber-500" },
-  CARD: { icon: <CreditCard />, chip: "bg-violet-500/15 text-violet-600 dark:text-violet-300", bar: "bg-violet-500" },
-  PETTY_CASH: { icon: <Coins />, chip: "bg-slate-500/15 text-slate-600 dark:text-slate-300", bar: "bg-slate-500" },
-  OTHER: { icon: <Wallet />, chip: "bg-slate-500/15 text-slate-600 dark:text-slate-300", bar: "bg-slate-500" },
+  CASH: { icon: <Banknote />, chip: "bg-emerald-500/15 text-emerald-700", bar: "bg-emerald-500" },
+  BANK: { icon: <Landmark />, chip: "bg-sky-500/15 text-sky-700", bar: "bg-sky-500" },
+  MOBILE_MONEY: { icon: <Smartphone />, chip: "bg-amber-500/15 text-amber-700", bar: "bg-amber-500" },
+  CARD: { icon: <CreditCard />, chip: "bg-violet-500/15 text-violet-700", bar: "bg-violet-500" },
+  PETTY_CASH: { icon: <Coins />, chip: "bg-slate-500/15 text-slate-600", bar: "bg-slate-500" },
+  OTHER: { icon: <Wallet />, chip: "bg-slate-500/15 text-slate-600", bar: "bg-slate-500" },
 };
 
 export interface AccountCardData { id: string; code: string; name: string; kind: string; balance: number; dayIn: number; dayOut: number }
@@ -43,10 +43,10 @@ export function AccountCards({ accounts, canWithdraw, canOpen, t }: {
                 <p className="min-w-0 flex-1 truncate text-sm font-medium">{t(a.name)}</p>
                 {share > 0 && <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">{share}%</span>}
               </div>
-              <p className={cn("mt-3 text-2xl font-semibold tabular-nums tracking-tight", a.balance < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(a.balance)}</p>
+              <p className={cn("mt-3 text-2xl font-semibold tabular-nums tracking-tight", a.balance < 0 && "text-rose-700")}>{formatTZS(a.balance)}</p>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", k.bar)} style={{ width: `${share}%` }} /></div>
               <p className="mt-2 text-[11px] tabular-nums text-muted-foreground">
-                {a.dayIn !== 0 || a.dayOut !== 0 ? <>{t("today")} <span className="text-emerald-600 dark:text-emerald-300">+{formatTZS(a.dayIn)}</span> · <span className="text-rose-600 dark:text-rose-300">−{formatTZS(a.dayOut)}</span></> : t("nothing moved today")}
+                {a.dayIn !== 0 || a.dayOut !== 0 ? <>{t("today")} <span className="text-emerald-700">+{formatTZS(a.dayIn)}</span> · <span className="text-rose-700">−{formatTZS(a.dayOut)}</span></> : t("nothing moved today")}
               </p>
             </>
           );
@@ -88,7 +88,7 @@ export function FigureCards({ items }: { items: { label: string; value: string; 
       {items.map((i) => (
         <div key={i.label} className="min-w-0 rounded-2xl border border-border/60 bg-muted/20 px-3 py-2.5">
           <dt className="text-[11px] text-muted-foreground">{i.label}</dt>
-          <dd className={cn("mt-0.5 text-base font-semibold tabular-nums", i.tone === "warn" && "text-amber-700 dark:text-amber-300", i.tone === "bad" && "text-rose-600 dark:text-rose-400", i.tone === "good" && "text-emerald-600 dark:text-emerald-300")}>{i.value}</dd>
+          <dd className={cn("mt-0.5 text-base font-semibold tabular-nums", i.tone === "warn" && "text-amber-700", i.tone === "bad" && "text-rose-700", i.tone === "good" && "text-emerald-700")}>{i.value}</dd>
           {i.sub && <dd className="text-[11px] text-muted-foreground">{i.sub}</dd>}
         </div>
       ))}
@@ -162,8 +162,8 @@ export function SplitBar({ rows, empty, total }: { rows: { label: string; amount
 }
 
 const TINT = {
-  violet: "bg-violet-500/15 text-violet-600 dark:text-violet-300", sky: "bg-sky-500/15 text-sky-600 dark:text-sky-300", emerald: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300",
-  amber: "bg-amber-500/15 text-amber-600 dark:text-amber-300", rose: "bg-rose-500/15 text-rose-600 dark:text-rose-300", slate: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
+  violet: "bg-violet-500/15 text-violet-700", sky: "bg-sky-500/15 text-sky-700", emerald: "bg-emerald-500/15 text-emerald-700",
+  amber: "bg-amber-500/15 text-amber-700", rose: "bg-rose-500/15 text-rose-700", slate: "bg-slate-500/15 text-slate-600",
 } as const;
 export type PanelTone = keyof typeof TINT;
 
@@ -233,7 +233,7 @@ export function WeekColumns({ days, best, bestLabel }: { days: { label: string; 
             <div className="h-3.5 overflow-hidden rounded-full bg-muted">
               <div className="h-full rounded-full" style={{ width: `${Math.max(d.value ? 2 : 0, (d.value / max) * 100)}%`, background: top ? "linear-gradient(90deg,#10b981,#34d399)" : "linear-gradient(90deg,#8b5cf6,#a78bfa)" }} />
             </div>
-            <span className="min-w-[7.5rem] text-right font-semibold tabular-nums">{formatTZS(d.value)}{top && <span className="ml-1.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-300">{bestLabel}</span>}</span>
+            <span className="min-w-[7.5rem] text-right font-semibold tabular-nums">{formatTZS(d.value)}{top && <span className="ml-1.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">{bestLabel}</span>}</span>
           </li>
         );
       })}
@@ -242,10 +242,10 @@ export function WeekColumns({ days, best, bestLabel }: { days: { label: string; 
 }
 
 const INSIGHT = {
-  bad: { icon: <AlertCircle />, chip: "bg-rose-500/15 text-rose-600 dark:text-rose-300" },
-  warn: { icon: <Info />, chip: "bg-amber-500/15 text-amber-600 dark:text-amber-300" },
-  info: { icon: <Info />, chip: "bg-sky-500/15 text-sky-600 dark:text-sky-300" },
-  good: { icon: <TrendingUp />, chip: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" },
+  bad: { icon: <AlertCircle />, chip: "bg-rose-500/15 text-rose-700" },
+  warn: { icon: <Info />, chip: "bg-amber-500/15 text-amber-700" },
+  info: { icon: <Info />, chip: "bg-sky-500/15 text-sky-700" },
+  good: { icon: <TrendingUp />, chip: "bg-emerald-500/15 text-emerald-700" },
 } as const;
 
 /** The few sentences worth reading, most serious first; one with a place to act on it is a link. */

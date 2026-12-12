@@ -132,7 +132,7 @@ function PayBillOnline({ due, live }: { due: number; live: string | null }) {
       </button>
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-50 grid place-items-end bg-[#1d1712]/50 p-4 backdrop-blur-[2px] sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
+          <motion.div className="fixed inset-0 z-50 grid place-items-end bg-[#1b231c]/50 p-4 backdrop-blur-[2px] sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}>
             <motion.div role="dialog" aria-modal="true" aria-label={t("Pay your bill now")} onClick={(e) => e.stopPropagation()} initial={{ y: 24 }} animate={{ y: 0 }} exit={{ y: 24 }}
               className="vr w-full max-w-sm space-y-3 rounded-3xl bg-(--vr-card) p-5 text-(--vr-ink) shadow-2xl">
               <div className="flex items-start justify-between gap-3">
@@ -184,7 +184,7 @@ function DoneButton({ disabled }: { disabled: boolean }) {
       </button>
       <AnimatePresence>
         {asking && (
-          <motion.div className="fixed inset-0 z-50 grid place-items-end bg-[#1d1712]/50 p-4 backdrop-blur-[2px] sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setAsking(false)}>
+          <motion.div className="fixed inset-0 z-50 grid place-items-end bg-[#1b231c]/50 p-4 backdrop-blur-[2px] sm:place-items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setAsking(false)}>
             <motion.div role="dialog" aria-modal="true" aria-label={t("Ask for the bill")} onClick={(e) => e.stopPropagation()} initial={{ y: 24 }} animate={{ y: 0 }} exit={{ y: 24 }}
               className="vr w-full max-w-sm rounded-3xl bg-(--vr-card) p-5 text-(--vr-ink) shadow-2xl">
               <span className="grid size-11 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-5" /></span>

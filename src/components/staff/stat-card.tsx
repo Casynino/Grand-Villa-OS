@@ -5,20 +5,20 @@ import { cn } from "@/lib/utils";
 
 /** Status accents — used only for the icon chip and hairline, never as full-card fills. */
 const ACCENTS = {
-  blue: { chip: "bg-blue-500/12 text-blue-700 dark:text-blue-300", bar: "bg-blue-500" },
-  green: { chip: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", bar: "bg-emerald-500" },
-  amber: { chip: "bg-amber-500/15 text-amber-700 dark:text-amber-300", bar: "bg-amber-500" },
-  red: { chip: "bg-rose-500/12 text-rose-700 dark:text-rose-300", bar: "bg-rose-500" },
-  violet: { chip: "bg-violet-500/12 text-violet-700 dark:text-violet-300", bar: "bg-violet-500" },
-  orange: { chip: "bg-orange-500/12 text-orange-700 dark:text-orange-300", bar: "bg-orange-500" },
-  slate: { chip: "bg-slate-500/12 text-slate-700 dark:text-slate-300", bar: "bg-slate-500" },
-  gold: { chip: "bg-gold/20 text-[oklch(0.5_0.1_75)] dark:text-gold", bar: "bg-gold" },
+  blue: { chip: "bg-blue-500/12 text-blue-700", bar: "bg-blue-500" },
+  green: { chip: "bg-emerald-500/12 text-emerald-700", bar: "bg-emerald-500" },
+  amber: { chip: "bg-amber-500/15 text-amber-700", bar: "bg-amber-500" },
+  red: { chip: "bg-rose-500/12 text-rose-700", bar: "bg-rose-500" },
+  violet: { chip: "bg-violet-500/12 text-violet-700", bar: "bg-violet-500" },
+  orange: { chip: "bg-orange-500/12 text-orange-700", bar: "bg-orange-500" },
+  slate: { chip: "bg-slate-500/12 text-slate-700", bar: "bg-slate-500" },
+  gold: { chip: "bg-gold/20 text-[oklch(0.5_0.1_75)]", bar: "bg-gold" },
 } as const;
 
 export type StatTone = keyof typeof ACCENTS;
 
 /**
- * KPI card in the Vegas staff design system.
+ * KPI card in the Grand Villa staff design system.
  *  - variant "feature": ink card with gold hairline for level-1 metrics (revenue, profit, occupancy…)
  *  - variant "status":  light card with a status accent for level-2 metrics
  * Cards with `href` act as navigation into the underlying list. Values always come from the database.
@@ -48,7 +48,7 @@ export function StatCard({ label, value, icon, tone = "slate", href, sub, varian
         <span aria-hidden className={cn("absolute left-0 top-4 h-6 w-[3px] rounded-r-full", accent.bar)} />
       )}
       <div className="flex items-start justify-between gap-3">
-        <p className={cn("text-[11px] font-semibold uppercase tracking-[0.14em]", feature ? "text-white/60" : "text-muted-foreground")}>{label}</p>
+        <p className={cn("text-xs font-semibold", feature ? "text-white/60" : "text-muted-foreground")}>{label}</p>
         <span className={cn(
           "grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-4",
           feature ? "bg-white/8 text-gold ring-1 ring-white/10" : accent.chip,

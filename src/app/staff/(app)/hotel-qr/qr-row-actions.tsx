@@ -35,7 +35,7 @@ export function SendDetailsButton({ reservationId }: { reservationId: string }) 
   return (
     <>
       <button type="button" onClick={open} disabled={pending}
-        className="inline-flex items-center gap-1 rounded-lg bg-[#25D366]/12 px-2.5 py-1 text-xs font-semibold text-[#128C7E] transition-colors hover:bg-[#25D366]/20 disabled:opacity-60 dark:text-[#5fe39a]">
+        className="inline-flex items-center gap-1 rounded-lg bg-[#25D366]/12 px-2.5 py-1 text-xs font-semibold text-[#128C7E] transition-colors hover:bg-[#25D366]/20 disabled:opacity-60">
         {pending ? <Loader2 className="size-3.5 animate-spin" /> : <MessageCircle className="size-3.5" />}{t("Send booking details")}
       </button>
       {/* Only its window shows (the list of messages is on the booking itself); a new press opens it again. */}

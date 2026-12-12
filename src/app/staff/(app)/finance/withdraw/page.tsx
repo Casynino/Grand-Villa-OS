@@ -22,11 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const TONES = {
-  emerald: "text-emerald-700 dark:text-emerald-300 bg-emerald-500/12",
-  sky: "text-sky-700 dark:text-sky-300 bg-sky-500/12",
-  amber: "text-amber-700 dark:text-amber-300 bg-amber-500/15",
-  rose: "text-rose-700 dark:text-rose-300 bg-rose-500/12",
-  zinc: "text-zinc-600 dark:text-zinc-300 bg-zinc-500/12",
+  emerald: "text-emerald-700 bg-emerald-500/12",
+  sky: "text-sky-700 bg-sky-500/12",
+  amber: "text-amber-700 bg-amber-500/15",
+  rose: "text-rose-700 bg-rose-500/12",
+  zinc: "text-zinc-600 bg-zinc-500/12",
 } as const;
 const NOTICE = "flex flex-wrap items-start gap-x-3 gap-y-1 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] px-3 py-2 text-sm";
 
@@ -77,12 +77,12 @@ export default async function WithdrawFundsPage({ searchParams }: PageProps<"/st
         </div>
         {(!o.enabled || !o.live || problem || o.unsettled) && (
           <div className="mt-4 space-y-2">
-            {!o.enabled && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" /><span className="min-w-0 flex-1">{t("Withdrawals are not switched on yet — the administrator has to connect the hotel's nTZS account.")}</span></p>}
+            {!o.enabled && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" /><span className="min-w-0 flex-1">{t("Withdrawals are not switched on yet — the administrator has to connect the hotel's nTZS account.")}</span></p>}
             {o.enabled && !o.live && <p className="rounded-2xl bg-muted/60 px-3 py-2 text-sm">{t("Test mode — the hotel's nTZS account is connected with a test key, so no real money moves.")}</p>}
-            {problem && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" /><span className="min-w-0 flex-1">{t(problem)}</span></p>}
+            {problem && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" /><span className="min-w-0 flex-1">{t(problem)}</span></p>}
             {o.unsettled && (
               <p className={NOTICE}>
-                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />
+                <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
                 <span className="min-w-0 flex-1">{t("Withdrawal {number} has no clear answer from nTZS yet. No other withdrawal can be sent until it is settled — so the same money is never sent twice.", { number: o.unsettled.number ?? "" })}</span>
                 <WithdrawalDetails id={o.unsettled.id} label={t("Open it")} timezone={tz} />
               </p>
@@ -98,7 +98,7 @@ export default async function WithdrawFundsPage({ searchParams }: PageProps<"/st
           <p className="mt-1 text-xs text-muted-foreground">
             {t("In the nTZS account's books: {amount}.", { amount: formatTZS(av.books) })}
             {o.bookAccountId && <Link href={`/staff/finance/accounts/${o.bookAccountId}`} className="mt-0.5 block font-medium text-foreground underline-offset-4 hover:underline">{t("Open the account")}</Link>}
-            {av.onItsWay > 0 && <span className="mt-0.5 block text-amber-700 dark:text-amber-300">{t("{amount} is on its way out and not counted.", { amount: formatTZS(av.onItsWay) })}</span>}
+            {av.onItsWay > 0 && <span className="mt-0.5 block text-amber-700">{t("{amount} is on its way out and not counted.", { amount: formatTZS(av.onItsWay) })}</span>}
           </p>
         </section>
         <section className="rounded-3xl border border-border/70 bg-card p-5">
@@ -143,7 +143,7 @@ export default async function WithdrawFundsPage({ searchParams }: PageProps<"/st
                 </div>
                 <p className="mt-1 truncate">{r.recipientName ? `${r.recipientName} · ` : ""}<span className="tabular-nums">{r.destination}</span></p>
                 <p className="text-xs text-muted-foreground">{t.dateTime(r.createdAt, tz)} · {r.requestedBy}</p>
-                {r.attention.length > 0 && <p className="mt-1 flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-300"><TriangleAlert className="size-3.5" />{t("Needs a look")}</p>}
+                {r.attention.length > 0 && <p className="mt-1 flex items-center gap-1 text-xs font-medium text-amber-700"><TriangleAlert className="size-3.5" />{t("Needs a look")}</p>}
                 <p className="mt-2"><WithdrawalDetails id={r.id} label={r.number ? t("Open {number}", { number: r.number }) : t("Open")} timezone={tz} /></p>
               </li>
             ))}
@@ -174,7 +174,7 @@ export default async function WithdrawFundsPage({ searchParams }: PageProps<"/st
                       </td>
                       <td className="px-4 py-2.5">
                         <StatusChip status={r.status} test={r.test} />
-                        {r.attention.length > 0 && <span className="mt-1 flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-300"><TriangleAlert className="size-3.5" />{t("Needs a look")}</span>}
+                        {r.attention.length > 0 && <span className="mt-1 flex items-center gap-1 text-xs font-medium text-amber-700"><TriangleAlert className="size-3.5" />{t("Needs a look")}</span>}
                       </td>
                       <td className="px-4 py-2.5 font-mono text-xs break-all text-muted-foreground">{r.payoutReference ?? r.providerId ?? "—"}</td>
                     </tr>

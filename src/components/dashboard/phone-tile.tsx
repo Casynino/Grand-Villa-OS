@@ -9,13 +9,13 @@ export type TileTone = "gold" | "emerald" | "sky" | "violet" | "rose" | "amber" 
 
 /** The icon's own colour — a thin line glyph, no box (as in the owner's Target console). */
 const GLYPH: Record<TileTone, string> = {
-  gold: "text-[oklch(0.84_0.11_82)]",
-  emerald: "text-emerald-400",
-  sky: "text-sky-400",
-  violet: "text-violet-400",
-  rose: "text-rose-400",
-  amber: "text-amber-400",
-  teal: "text-teal-400",
+  gold: "text-(--staff-gold)",
+  emerald: "text-emerald-700",
+  sky: "text-sky-700",
+  violet: "text-violet-700",
+  rose: "text-rose-700",
+  amber: "text-amber-700",
+  teal: "text-teal-700",
 };
 
 /** Columns on the phone: up to SIX in ONE row (a phone shows at most six: owner, 2026-11-08, "one line like the others"). */

@@ -101,7 +101,7 @@ function QrFlow({ token, landing, explore, hero }: { token: string; landing: QrL
 
   // ── The scan: counted once per visit (this tab), by the page itself — link previews and bots do not count ──
   useEffect(() => {
-    const k = `vegas-qr-scan:${token}`;
+    const k = `gvh-qr-scan:${token}`;
     try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch { /* private mode: counted per load */ }
     recordQrEventAction(token, { type: "SCAN", visitor: visitorId() }).catch(() => null);
   }, [token]);

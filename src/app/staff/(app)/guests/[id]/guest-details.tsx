@@ -55,7 +55,7 @@ export function GuestDetails({ rows, guest, canEdit, canVip, canIdentity, footpr
           <div key={r.label} className={cn("gap-3 px-4 py-2.5", r.long ? "block" : "flex items-baseline justify-between")}>
             <dt className="shrink-0 text-muted-foreground">{r.label}</dt>
             <dd className={cn(r.long ? "mt-1 whitespace-pre-line" : "min-w-0 truncate text-right font-medium", r.mono && "font-mono text-[13px]",
-              r.warn ? "text-amber-600 dark:text-amber-400" : !r.value && "text-muted-foreground/60")}>{r.value || "—"}</dd>
+              r.warn ? "text-amber-700" : !r.value && "text-muted-foreground/60")}>{r.value || "—"}</dd>
           </div>
         ))}
         <GuestLanguage id={guest.id} value={language} canEdit={canEdit} />
@@ -92,7 +92,7 @@ function RemoveCustomer({ id, name, footprint: f }: { id: string; name: string; 
   });
   return (
     <>
-      <Button size="sm" variant="ghost" className="h-8 text-muted-foreground hover:text-rose-500" onClick={() => setOpen(true)} aria-label={t("Remove customer")} title={t("Remove customer")}><Trash2 /></Button>
+      <Button size="sm" variant="ghost" className="h-8 text-muted-foreground hover:text-rose-700" onClick={() => setOpen(true)} aria-label={t("Remove customer")} title={t("Remove customer")}><Trash2 /></Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader icon={<Trash2 />} eyebrow={t("Customer")} tone="rose">

@@ -19,19 +19,19 @@ type Work = Extract<Awaited<ReturnType<typeof myShiftWorkAction>>, { ok: true }>
 /** What is still open as the shift ends — shown before it closes, so nothing is left silently. */
 function OpenWork({ work, failed }: { work: Work | null; failed: boolean }) {
   const t = useT();
-  if (failed && !work) return <p className="rounded-xl bg-amber-500/10 px-3 py-2.5 text-xs text-amber-800 dark:text-amber-200">{t("Could not check what is still open — you can still end your shift; the handover lists who owes.")}</p>;
+  if (failed && !work) return <p className="rounded-xl bg-amber-500/10 px-3 py-2.5 text-xs text-amber-800">{t("Could not check what is still open — you can still end your shift; the handover lists who owes.")}</p>;
   if (!work) return <p className="flex items-center gap-2 rounded-xl bg-muted/50 px-3 py-2.5 text-xs text-muted-foreground"><Loader2 className="size-3.5 animate-spin" />{t("Checking what is still open…")}</p>;
   const tzs = (n: number) => `TZS ${n.toLocaleString("en-US")}`;
   const items = [
-    work.requests.length > 0 && { icon: ConciergeBell, tone: "text-sky-600 dark:text-sky-300", text: t.plural(work.requests.length, "{n} guest request with you — {list}", "{n} guest requests with you — {list}", { list: work.requests.map((r) => r.what).join(t.locale === "en" ? ", " : "、") }), sub: t("They go back to New for the next shift (the bell rings for them).") },
-    work.arrivals > 0 && { icon: DoorOpen, tone: "text-amber-600 dark:text-amber-300", text: t.plural(work.arrivals, "{n} arrival not checked in yet", "{n} arrivals not checked in yet"), sub: t("Still open at the desk — mention them in your note if needed.") },
-    work.departures > 0 && { icon: BedDouble, tone: "text-amber-600 dark:text-amber-300", text: t.plural(work.departures, "{n} departure not checked out yet", "{n} departures not checked out yet"), sub: t("Due today or earlier — still in their rooms.") },
-    work.owing.count > 0 && { icon: Wallet, tone: "text-rose-600 dark:text-rose-300", text: t.plural(work.owing.count, "{n} guest owe {amount}", "{n} guests owe {amount}", { amount: tzs(work.owing.total) }), sub: t("Shown live on the Shifts page and in your shift report.") },
+    work.requests.length > 0 && { icon: ConciergeBell, tone: "text-sky-700", text: t.plural(work.requests.length, "{n} guest request with you — {list}", "{n} guest requests with you — {list}", { list: work.requests.map((r) => r.what).join(t.locale === "en" ?"," : "、") }), sub: t("They go back to New for the next shift (the bell rings for them).") },
+    work.arrivals > 0 && { icon: DoorOpen, tone: "text-amber-700", text: t.plural(work.arrivals, "{n} arrival not checked in yet", "{n} arrivals not checked in yet"), sub: t("Still open at the desk — mention them in your note if needed.") },
+    work.departures > 0 && { icon: BedDouble, tone: "text-amber-700", text: t.plural(work.departures, "{n} departure not checked out yet", "{n} departures not checked out yet"), sub: t("Due today or earlier — still in their rooms.") },
+    work.owing.count > 0 && { icon: Wallet, tone: "text-rose-700", text: t.plural(work.owing.count, "{n} guest owe {amount}", "{n} guests owe {amount}", { amount: tzs(work.owing.total) }), sub: t("Shown live on the Shifts page and in your shift report.") },
   ].filter(Boolean) as { icon: typeof Wallet; tone: string; text: string; sub: string }[];
-  if (!items.length) return <p className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"><CircleCheck className="size-4" />{t("Nothing left open — a clean handover.")}</p>;
+  if (!items.length) return <p className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2.5 text-xs font-medium text-emerald-700"><CircleCheck className="size-4" />{t("Nothing left open — a clean handover.")}</p>;
   return (
     <div className="rounded-xl border border-border/70 bg-muted/30 p-3">
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Still open")}</p>
+      <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Still open")}</p>
       <ul className="space-y-2">
         {items.map((x) => (
           <li key={x.text} className="flex gap-2.5 text-sm">
@@ -56,14 +56,14 @@ function ShiftSwitch({ on, since, locked, pending, onClick }: { on: boolean; sin
       title={locked ? t("Desk full — {names} on shift. Ask one of them to end their shift, or the Manager.", { names: locked }) : undefined}
       aria-label={on ? t("On shift since {time} — tap to end your shift", { time: String(since) }) : locked ? t("Desk full") : t("Off shift — tap to start your shift")}
       className={cn("group inline-flex h-9 shrink-0 items-center gap-2 rounded-full border bg-card pl-1.5 pr-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed",
-        on ? "border-emerald-500/40 hover:bg-emerald-500/[0.07]" : locked ? "border-amber-500/40 text-amber-700 dark:text-amber-300" : "border-[oklch(0.75_0.12_80)]/50 hover:bg-[oklch(0.75_0.12_80)]/10")}>
+        on ? "border-emerald-500/40 hover:bg-emerald-500/[0.07]" : locked ? "border-amber-500/40 text-amber-700" : "border-[oklch(0.75_0.12_80)]/50 hover:bg-[oklch(0.75_0.12_80)]/10")}>
       <span className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", on ? "bg-emerald-500" : "bg-muted ring-1 ring-inset ring-border")}>
         <span className={cn("absolute top-0.5 grid size-5 place-items-center rounded-full bg-white shadow-sm transition-all", on ? "left-[1.125rem]" : "left-0.5")}>
-          {pending ? <Loader2 className="size-3 animate-spin text-slate-500" /> : locked ? <Lock className="size-3 text-amber-600" /> : <Power className={cn("size-3", on ? "text-emerald-600" : "text-slate-400")} />}
+          {pending ? <Loader2 className="size-3 animate-spin text-slate-500" /> : locked ? <Lock className="size-3 text-amber-700" /> : <Power className={cn("size-3", on ? "text-emerald-700" : "text-slate-400")} />}
         </span>
       </span>
       {on
-        ? <span className="tabular-nums">{t.rich("<on>On shift</on> · since <b>{time}</b>", { on: (c) => <strong className="font-semibold text-emerald-700 dark:text-emerald-300">{c}</strong>, b: (c) => <strong className="font-semibold text-foreground">{c}</strong> }, { time: since ?? "" })}</span>
+        ? <span className="tabular-nums">{t.rich("<on>On shift</on> · since <b>{time}</b>", { on: (c) => <strong className="font-semibold text-emerald-700">{c}</strong>, b: (c) => <strong className="font-semibold text-foreground">{c}</strong> }, { time: since ?? "" })}</span>
         : <span className={cn(!locked && "font-semibold text-foreground")}>{locked ? t("Desk full") : t("Start my shift")}</span>}
     </button>
   );
@@ -82,7 +82,7 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   /** The big gold Start button (the Start-shift page). */
   big?: boolean;
 }) {
-  const darkPrimary = "h-7 gap-1.5 rounded-lg border-0 bg-linear-to-r from-[#f2d28c] to-[#d9a646] px-2.5 text-[11px] font-semibold text-[#1b1611] hover:opacity-95 [&_svg]:size-3.5";
+  const darkPrimary = "h-7 gap-1.5 rounded-lg border-0 bg-linear-to-r from-[#e5d08e] to-[#d9a646] px-2.5 text-[11px] font-semibold text-[#1d2a21] hover:opacity-95 [&_svg]:size-3.5";
   const darkOutline = "h-7 gap-1.5 rounded-lg border border-white/25 bg-white/10 px-2.5 text-[11px] font-semibold text-white hover:bg-white/15 hover:text-white [&_svg]:size-3.5";
   const router = useRouter();
   const t = useT();
@@ -131,7 +131,7 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   if (otherOpenBy) {
     if (toggle) return toggle;
     return (
-      <span className={cn("inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium", onDark ? "bg-white/10 text-white/85" : "bg-amber-500/12 text-amber-800 dark:text-amber-200")}>
+      <span className={cn("inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium", onDark ? "bg-white/10 text-white/85" : "bg-amber-500/12 text-amber-800")}>
         <Lock className="size-3.5 shrink-0" />{otherOpenBy.includes(" and ") ? t("Desk full — {names} are on shift", { names: otherOpenBy }) : t("Desk full — {names} is on shift", { names: otherOpenBy })}
       </span>
     );
@@ -140,7 +140,7 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   return (
     <>
       {toggle ?? (
-        <Button className={big ? "h-12 gap-2 rounded-2xl border-0 bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-7 text-base font-semibold text-[oklch(0.2_0.03_60)] shadow-[0_14px_32px_-14px_oklch(0.7_0.12_75)] hover:brightness-105 [&_svg]:size-5" : onDark ? darkPrimary : undefined}
+        <Button className={big ? "h-12 gap-2 rounded-2xl border-0 bg-[#d9c27a] px-7 text-base font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 [&_svg]:size-5" : onDark ? darkPrimary : undefined}
           onClick={startIt} disabled={pending}>
           {pending ? <Loader2 className="animate-spin" /> : <LogIn />} {t("Start my shift")}
         </Button>
@@ -172,7 +172,7 @@ export function ManagerCloseShiftView({ shiftId, name, onDark = false, compact =
   return (
     <>
       {compact
-        ? <Button variant="ghost" size="icon-sm" title={t("Close {name}'s shift", { name })} aria-label={t("Close {name}'s shift", { name })} className="text-muted-foreground hover:text-rose-500" onClick={() => setOpen(true)}><ShieldAlert /></Button>
+        ? <Button variant="ghost" size="icon-sm" title={t("Close {name}'s shift", { name })} aria-label={t("Close {name}'s shift", { name })} className="text-muted-foreground hover:text-rose-700" onClick={() => setOpen(true)}><ShieldAlert /></Button>
         : <Button variant="outline" size="sm" className={onDark ? "border-white/25 bg-white/10 text-white hover:bg-white/15 hover:text-white" : undefined} onClick={() => setOpen(true)}><ShieldAlert />{t("Close this shift")}</Button>}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

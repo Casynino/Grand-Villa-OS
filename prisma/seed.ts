@@ -38,8 +38,8 @@ const ROOM_TYPES = [
 
 /** Drawings in the hotel's own style, used until the hotel's photos are uploaded (Staff → Website → Photos). Never passed off as photos. */
 const ROOM_TYPE_IMAGES: Record<string, string[]> = {
-  STANDARD: ["/images/villa/room-standard.webp"],
-  PREMIUM: ["/images/villa/room-premium.webp"],
+  STANDARD: ["amber-bed", "amber-window", "amber-desk", "shower"].map((n) => `/images/hotel/${n}.webp`),
+  PREMIUM: ["blue-bed", "blue-pillows", "blue-desk", "bathroom"].map((n) => `/images/hotel/${n}.webp`),
 };
 
 /** The list to tick from in Staff → Rooms → Types. Nothing is ticked for a room type until the hotel confirms it. */
@@ -275,7 +275,7 @@ async function seedMedia() {
   for (const [i, g] of GALLERY.entries()) {
     if (await db.mediaAsset.findFirst({ where: { url: g.src } })) continue;
     await db.mediaAsset.create({
-      data: { url: g.src, title: g.alt, altText: g.alt, category: category[g.category as keyof typeof category] ?? "FACILITIES", isIllustrative: true, sortOrder: i, width: g.width, height: g.height, roomTypeId: owner.get(g.src) ?? null, isFeatured: i === 0 },
+      data: { url: g.src, title: g.alt, altText: g.alt, category: category[g.category as keyof typeof category] ?? "FACILITIES", isIllustrative: false, sortOrder: i, width: g.width, height: g.height, roomTypeId: owner.get(g.src) ?? null, isFeatured: i === 0 },
     });
   }
 }

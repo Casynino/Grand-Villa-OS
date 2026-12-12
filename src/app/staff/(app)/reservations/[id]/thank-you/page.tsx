@@ -43,7 +43,7 @@ export default async function ThankYouPage({ params, searchParams }: PageProps<"
   const doneBy = (at: Date) => doneByText(t, markFor(marks, r.id, { near: at, windowMs: 10_000 }));
   const canRemake = can(user, "reservations.checkout_override") || can(user, "invoices.manage");
   const link = note ? `${await siteOrigin()}/thanks/${note.token}` : null;
-  // The same message as at check-out: the final bill and the thank-you link, in the one Vegas format — in the guest's language.
+  // The same message as at check-out: the final bill and the thank-you link, in the one house format — in the guest's language.
   const sent = note ? await reservationMessage(r.id, "CHECKOUT", await siteOrigin(), { thanksUrl: link }) : null;
   // The same message in each language: it opens in the guest's, and whoever sends it may change it.
   const sentTexts = sent ? await reservationMessageTexts(r.id, "CHECKOUT", await siteOrigin(), { thanksUrl: link }) : undefined;

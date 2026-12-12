@@ -36,7 +36,7 @@ export default async function OrderSlipPage({ searchParams }: PageProps<"/staff/
   const newest = o.round > 1 ? o.items.filter((i) => i.round === o.round) : [];
 
   return (
-    <main className="min-h-svh bg-[#e9e6e1] px-3 py-6 font-sans text-black print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e7e7e2] px-3 py-6 font-sans text-black print:bg-white print:p-0">
       <style>{`@media print { @page { size: 80mm auto; margin: 3mm; } body { background: #fff !important; } }`}</style>
       <div className="mx-auto max-w-[340px] space-y-3">
         <div className="flex items-center justify-between gap-2 print:hidden">
@@ -44,8 +44,8 @@ export default async function OrderSlipPage({ searchParams }: PageProps<"/staff/
           <PrintSlipButton />
         </div>
         <article className="bg-white px-5 py-5 font-mono text-[13px] leading-snug shadow-[0_20px_40px_-26px_rgba(0,0,0,0.5)] print:px-0 print:py-0 print:shadow-none">
-          <p className="text-center text-[11px] font-bold uppercase tracking-[0.2em]">{s.hotelName}</p>
-          <p className="text-center text-[10px] uppercase tracking-[0.2em] text-black/60">{t("Order slip")}</p>
+          <p className="text-center text-xs font-bold ">{s.hotelName}</p>
+          <p className="text-center text-xs text-black/60">{t("Order slip")}</p>
           <div className="my-3 border-y-2 border-dashed border-black py-2 text-center">
             <p className="text-[11px] uppercase tracking-widest text-black/60">{t("Order")}</p>
             <p className="text-3xl font-black tracking-tight">#{o.number.replace(/^ORD-\d{4}-0*/, "")}</p>

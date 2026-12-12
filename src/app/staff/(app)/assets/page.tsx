@@ -43,11 +43,11 @@ export default async function AssetsPage() {
   const movedMonth = data.moves.filter((m) => m.kind === "MOVED" && new Date(m.at) >= monthStart).length;
   const figures: { label: string; value: string; sub: string; icon: LucideIcon; tint: string; tone?: string }[] = [
     { label: t("Assets"), value: units.toLocaleString("en-US"), sub: t("{n} records", { n: live.length }), icon: Sofa, tint: "bg-indigo-500/15 text-indigo-500" },
-    { label: t("Value (cost)"), value: short(live.reduce((sum, a) => sum + (a.purchaseCost ?? 0), 0)), sub: t("what was paid"), icon: Coins, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.72_0.12_80)]" },
-    { label: t("In use"), value: String(live.filter((a) => a.status === "IN_USE").reduce((sum, a) => sum + a.quantity, 0)), sub: t("{n} in store", { n: live.filter((a) => a.status === "IN_STORE").reduce((sum, a) => sum + a.quantity, 0) }), icon: PackageCheck, tint: "bg-emerald-500/15 text-emerald-500" },
-    { label: t("Under repair"), value: String(repair.length), sub: t("{n} out of order", { n: repair.filter((a) => a.status === "OUT_OF_ORDER").length }), icon: Wrench, tint: "bg-amber-500/15 text-amber-500", tone: repair.length ? "text-amber-600 dark:text-amber-400" : undefined },
-    { label: t("Poor or damaged"), value: String(attention.length), sub: attention.length ? t("check or replace") : t("none"), icon: TriangleAlert, tint: "bg-rose-500/15 text-rose-500", tone: attention.length ? "text-rose-600 dark:text-rose-400" : undefined },
-    { label: t("Moved this month"), value: String(movedMonth), sub: t("with who and when"), icon: MoveRight, tint: "bg-sky-500/15 text-sky-500" },
+    { label: t("Value (cost)"), value: short(live.reduce((sum, a) => sum + (a.purchaseCost ?? 0), 0)), sub: t("what was paid"), icon: Coins, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)" },
+    { label: t("In use"), value: String(live.filter((a) => a.status === "IN_USE").reduce((sum, a) => sum + a.quantity, 0)), sub: t("{n} in store", { n: live.filter((a) => a.status === "IN_STORE").reduce((sum, a) => sum + a.quantity, 0) }), icon: PackageCheck, tint: "bg-emerald-500/15 text-emerald-700" },
+    { label: t("Under repair"), value: String(repair.length), sub: t("{n} out of order", { n: repair.filter((a) => a.status === "OUT_OF_ORDER").length }), icon: Wrench, tint: "bg-amber-500/15 text-amber-700", tone: repair.length ? "text-amber-700" : undefined },
+    { label: t("Poor or damaged"), value: String(attention.length), sub: attention.length ? t("check or replace") : t("none"), icon: TriangleAlert, tint: "bg-rose-500/15 text-rose-700", tone: attention.length ? "text-rose-700" : undefined },
+    { label: t("Moved this month"), value: String(movedMonth), sub: t("with who and when"), icon: MoveRight, tint: "bg-sky-500/15 text-sky-700" },
   ];
 
   return (
@@ -58,7 +58,7 @@ export default async function AssetsPage() {
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-indigo-400 to-violet-600 text-white shadow-[0_10px_24px_-12px_rgb(99_102_241)]"><Sofa className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Assets · {role}", { role: t(user.roleName) })}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Assets · {role}", { role: t(user.roleName) })}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Hotel assets")}</h1>
               <p className="text-xs text-muted-foreground">{t("Furniture, equipment and electronics — kept apart from stock that gets used up.")}</p>
             </div>

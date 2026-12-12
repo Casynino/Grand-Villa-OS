@@ -74,7 +74,7 @@ export function TakeTableOut({ id, name, onDone }: { id: string; name: string; o
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [pending, start] = useTransition();
-  if (!open) return <Button size="sm" variant="ghost" className="w-full text-xs text-rose-300 hover:text-rose-200" onClick={() => setOpen(true)}><Ban />{t("Switch this table off")}</Button>;
+  if (!open) return <Button size="sm" variant="ghost" className="w-full text-xs text-rose-700 hover:text-rose-700" onClick={() => setOpen(true)}><Ban />{t("Switch this table off")}</Button>;
   return (
     <div className="space-y-2 rounded-xl border border-rose-500/30 bg-rose-500/[0.05] p-2.5">
       <Input autoFocus value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Why? e.g. broken leg, used for an event")} className="h-9" />
@@ -114,12 +114,12 @@ export function TableAvailability({ id, name }: { id: string; name: string }) {
     <div className="space-y-1.5 border-t border-border/60 pt-2">
       {!as ? (
         <div className="grid grid-cols-2 gap-1.5">
-          <Button size="sm" variant="ghost" className="text-xs text-amber-300 hover:text-amber-200" onClick={() => setAs("UNAVAILABLE")}><Ban />{t("Not available")}</Button>
-          <Button size="sm" variant="ghost" className="text-xs text-amber-300 hover:text-amber-200" onClick={() => setAs("MAINTENANCE")}><Wrench />{t("Maintenance")}</Button>
+          <Button size="sm" variant="ghost" className="text-xs text-amber-700 hover:text-amber-700" onClick={() => setAs("UNAVAILABLE")}><Ban />{t("Not available")}</Button>
+          <Button size="sm" variant="ghost" className="text-xs text-amber-700 hover:text-amber-700" onClick={() => setAs("MAINTENANCE")}><Wrench />{t("Maintenance")}</Button>
         </div>
       ) : (
         <div className="space-y-2 rounded-xl border border-amber-500/30 bg-amber-500/[0.05] p-2.5">
-          <p className="text-[11px] font-semibold text-amber-200">{t("{state} — why?", { state: t(BLOCK_LABEL[as]) })}</p>
+          <p className="text-[11px] font-semibold text-amber-700">{t("{state} — why?", { state: t(BLOCK_LABEL[as]) })}</p>
           <Input autoFocus value={reason} onChange={(e) => setReason(e.target.value)} placeholder={as === "MAINTENANCE" ? t("e.g. broken leg, chair repair") : t("e.g. kept for a group at 8")} className="h-9" />
           <div className="grid grid-cols-2 gap-1.5">
             <Button size="sm" variant="ghost" onClick={() => setAs(null)}>{t("Back")}</Button>
@@ -140,7 +140,7 @@ export function BlockedBody({ id, name, blocked, canReopen, onHistory }: { id: s
   return (
     <div className="space-y-3 p-4 sm:p-5">
       <section className="rounded-2xl border border-amber-500/30 bg-amber-500/[0.06] p-4">
-        <p className="flex items-center gap-2 text-sm font-semibold text-amber-200">{blocked.as === "MAINTENANCE" ? <Wrench className="size-4" /> : <Ban className="size-4" />}{BLOCK_LABEL[blocked.as] ? t(BLOCK_LABEL[blocked.as]) : t("Blocked")}</p>
+        <p className="flex items-center gap-2 text-sm font-semibold text-amber-700">{blocked.as === "MAINTENANCE" ? <Wrench className="size-4" /> : <Ban className="size-4" />}{BLOCK_LABEL[blocked.as] ? t(BLOCK_LABEL[blocked.as]) : t("Blocked")}</p>
         {blocked.reason && <p className="mt-1 text-sm">{blocked.reason}</p>}
         <p className="mt-1 text-xs text-muted-foreground">{t("Since {when} · nobody can be seated here or order from its QR until it is reopened.", { when: at(t, blocked.at) })}</p>
       </section>
@@ -180,7 +180,7 @@ export function TableWaiter({ locationId, waiter, free, onTransfer }: { location
   return (
     <section className="rounded-2xl border border-border/70 bg-muted/10 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex min-w-0 items-center gap-2 text-sm"><UserRoundCheck className="size-4 shrink-0 text-emerald-300" />{waiter ? <span>{t.rich("Waiter for this table: <b>{name}</b>", { b: (c) => <strong>{c}</strong> }, { name: clean(waiter.name) })}{free && <span className="block text-xs text-muted-foreground">{t("The next customer seated here goes to them.")}</span>}</span> : <span className="text-muted-foreground">{free ? t("No waiter set — any waiter can serve it") : t("No waiter yet — any waiter can serve it")}</span>}</p>
+        <p className="flex min-w-0 items-center gap-2 text-sm"><UserRoundCheck className="size-4 shrink-0 text-emerald-700" />{waiter ? <span>{t.rich("Waiter for this table: <b>{name}</b>", { b: (c) => <strong>{c}</strong> }, { name: clean(waiter.name) })}{free && <span className="block text-xs text-muted-foreground">{t("The next customer seated here goes to them.")}</span>}</span> : <span className="text-muted-foreground">{free ? t("No waiter set — any waiter can serve it") : t("No waiter yet — any waiter can serve it")}</span>}</p>
         <div className="flex gap-1.5">
           {waiter && onTransfer && <Button size="sm" variant="outline" onClick={onTransfer}><ArrowRightLeft />{t("Transfer")}</Button>}
           <Button size="sm" variant="outline" onClick={load}>{waiter ? t("Change") : t("Choose a waiter")}</Button>

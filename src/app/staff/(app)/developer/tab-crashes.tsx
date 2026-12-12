@@ -54,7 +54,7 @@ export function DeniedPanel({ t, rows, when }: { t: T; rows: DeniedEntry[]; when
     >
       {rows.length === 0 ? (
         <div className="border-t border-border/60 pt-4 sm:px-6 sm:pb-6">
-          <p className="flex items-center gap-2.5 rounded-xl bg-emerald-500/[0.09] px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200">
+          <p className="flex items-center gap-2.5 rounded-xl bg-emerald-500/[0.09] px-4 py-3 text-sm text-emerald-800">
             <CircleCheck className="size-4 shrink-0" aria-hidden />{t("Nothing was refused to a Developer account.")}
           </p>
         </div>
@@ -99,7 +99,7 @@ function ErrorRow({ t, g, when, now }: { t: T; g: ErrorGroup; when: (x: Date) =>
   return (
     <details className="group min-w-0 border-b border-border/60 last:border-b-0">
       <summary className="flex cursor-pointer list-none items-start gap-3 py-3.5 marker:content-none hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold sm:px-6 [&::-webkit-details-marker]:hidden">
-        <span className="mt-0.5 grid h-7 min-w-9 shrink-0 place-items-center rounded-lg bg-rose-500/12 px-2 text-xs font-semibold tabular-nums text-rose-700 dark:text-rose-300" title={t("Times seen")}>{num(t, g.count)}×</span>
+        <span className="mt-0.5 grid h-7 min-w-9 shrink-0 place-items-center rounded-lg bg-rose-500/12 px-2 text-xs font-semibold tabular-nums text-rose-700" title={t("Times seen")}>{num(t, g.count)}×</span>
         <span className="min-w-0 flex-1 leading-snug">
           <span className="block break-words text-sm font-semibold text-foreground">{g.message || t("(no message)")}</span>
           <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
@@ -113,17 +113,17 @@ function ErrorRow({ t, g, when, now }: { t: T; g: ErrorGroup; when: (x: Date) =>
       <div className="space-y-3 pb-4 pt-1 text-sm sm:px-6">
         <p className="text-xs text-muted-foreground">{t("First seen {first} · last seen {last}", { first: when(g.firstSeenAt), last: when(g.lastSeenAt) })}</p>
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("What it means")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{t("What it means")}</p>
           <p className="mt-1 leading-relaxed text-foreground/90">{t(g.hint.what)}</p>
         </div>
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("What to fix")}</p>
+          <p className="text-xs font-semibold text-muted-foreground">{t("What to fix")}</p>
           <p className="mt-1 leading-relaxed text-foreground/90">{t(g.hint.todo)}</p>
         </div>
         {g.frames.length > 0 && (
           <div>
             <p
-              className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
+              className="text-xs font-semibold text-muted-foreground"
               title={g.frames.some((f) => /^(src|app|pages)\//.test(f)) ? undefined : t("These lines are in the built code: the hosting does not keep the original file names. The message and the place named above tell where to look.")}
             >{t("Where in the code")}</p>
             <ul className="mt-1 space-y-0.5 break-all font-mono text-xs text-foreground/90">{g.frames.map((f) => <li key={f}>{f}</li>)}</ul>
@@ -234,7 +234,7 @@ export function WebhooksPanel({ t, hooks, when }: { t: T; hooks: WebhookStatus[]
               h.lastOkAt ? <span key="o" className="whitespace-nowrap">{when(h.lastOkAt)}</span> : <span key="o" className="text-muted-foreground">{t("None yet")}</span>,
               h.lastFailedAt ? <span key="f" className="whitespace-nowrap">{when(h.lastFailedAt)}</span> : null,
               num(t, h.ok7d),
-              <span key="n7" className={h.failed7d > 0 ? "font-semibold text-rose-700 dark:text-rose-300" : undefined}>{num(t, h.failed7d)}</span>,
+              <span key="n7" className={h.failed7d > 0 ? "font-semibold text-rose-700" : undefined}>{num(t, h.failed7d)}</span>,
               num(t, h.refused7d),
             ],
           }))}
@@ -309,7 +309,7 @@ function AddressPanel({ t, c, when, now }: { t: T; c: CrashData; when: (x: Date)
     cells: [
       <span key="a" className="block min-w-0"><span className="block break-all font-mono text-xs">{r.ip}</span>{names(namesAt.get(r.ip) ?? [])}</span>,
       <span key="t" className="font-semibold">{num(t, r.tries)}</span>,
-      <span key="c" className={r.accounts > 1 ? "font-semibold text-amber-700 dark:text-amber-300" : undefined}>{num(t, r.accounts)}</span>,
+      <span key="c" className={r.accounts > 1 ? "font-semibold text-amber-700" : undefined}>{num(t, r.accounts)}</span>,
       <span key="l" className="whitespace-nowrap text-muted-foreground">{agoText(t, r.last, now)}</span>,
     ],
   }));
@@ -436,7 +436,7 @@ export function SecurityTab({ t, c, when, now = new Date() }: { t: T; c: CrashDa
             <DeniedPanel t={t} rows={c.denied} when={when} />
           </div>
           <div className={cn("flex items-start gap-4 rounded-2xl border px-5 py-4", f.own24h > 0 ? "border-amber-500/35 bg-amber-500/[0.07]" : "border-emerald-500/30 bg-emerald-500/[0.07]")}>
-            <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", f.own24h > 0 ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300")} aria-hidden><KeyRound className="size-[18px]" /></span>
+            <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", f.own24h > 0 ? "bg-amber-500/15 text-amber-800" : "bg-emerald-500/15 text-emerald-700")} aria-hidden><KeyRound className="size-[18px]" /></span>
             <div className="min-w-0 text-sm">
               <p className="font-semibold">{t("Your Developer sign-in")}</p>
               <p className="mt-0.5 text-muted-foreground">

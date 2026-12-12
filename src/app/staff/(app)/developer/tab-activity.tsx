@@ -193,7 +193,7 @@ export function ActivityTab({ t, a, now, timezone }: { t: T; a: ActivityData; no
               <table data-stack className="w-full min-w-[520px] text-sm">
                 <caption className="sr-only">{titleRecent}</caption>
                 <thead>
-                  <tr className="text-left text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                  <tr className="text-left text-xs font-medium text-muted-foreground">
                     {[t("Person"), t("Device"), t("From")].map((h, i) => (
                       <th key={h} scope="col" className={cn("sticky top-0 z-10 bg-card py-2.5 pr-4 font-medium shadow-[inset_0_-1px_0_var(--border)]", i === 0 && "pl-4 sm:pl-6")}>{h}</th>
                     ))}

@@ -29,7 +29,7 @@ describe("website copy in Chinese", () => {
     expect(zh.home.hero.slides.map((s) => s.src)).toEqual(DEFAULT_CONTENT.home.hero.slides.map((s) => s.src));
     expect(zh.home.stay.items.map((s) => s.href)).toEqual(DEFAULT_CONTENT.home.stay.items.map((s) => s.href));
     expect(zh.home.hero.primaryCta.href).toBe("/book");
-    expect(zh.home.hero.title).toBe("您的旅居，");
+    expect(zh.home.hero.title).toBe("一座可以");
     expect(zh.facts.airportKm).toBe(DEFAULT_CONTENT.facts.airportKm);
     expect(zh.pages.restaurant.cuisines.length).toBe(DEFAULT_CONTENT.pages.restaurant.cuisines.length);
     expect(zh.services.map((s) => s.icon)).toEqual(DEFAULT_CONTENT.services.map((s) => s.icon));

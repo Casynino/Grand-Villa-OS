@@ -47,7 +47,7 @@ type Guest = {
 };
 type Line = { key: number; roomTypeId: string; roomId: string; adults: number; children: number; discountPerNight: string; discountReason: string };
 
-const LBL = "text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+const LBL = "text-xs font-semibold text-muted-foreground";
 
 const EMPTY_GUEST: Guest = { id: null, fullName: "", phone: "", email: "", idType: "", idNumber: "", nationality: "", address: "" };
 
@@ -320,7 +320,7 @@ export function BookingForm(props: {
               onClick={() => { setMode(m); setLines([]); if (m === "walkIn") setSource("WALK_IN"); else if (source === "WALK_IN") setSource("PHONE"); }}
               // Five in a row: icon above the words while space is tight, beside them on a wide screen.
               className={cn("group flex items-center gap-2.5 rounded-2xl border bg-card px-3 py-2.5 text-left transition-all disabled:opacity-40 @[46rem]:flex-col @[46rem]:items-start @[46rem]:gap-2 @[70rem]:flex-row @[70rem]:items-center",
-                on ? "border-[oklch(0.75_0.13_80)] bg-[oklch(0.75_0.13_80)]/[0.08] shadow-[0_10px_30px_-18px_oklch(0.75_0.13_80)]" : "border-border/70 hover:-translate-y-0.5 hover:border-foreground/20")}>
+                on ? "border-[oklch(0.75_0.13_80)] bg-[oklch(0.75_0.13_80)]/[0.08]" : "border-border/70 hover:border-foreground/20")}>
               <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl [&_svg]:size-[18px]", on ? "bg-[oklch(0.75_0.13_80)] text-black" : "bg-muted text-foreground/70")}><I /></span>
               <span className="min-w-0">
                 <span className="block truncate text-[13px] font-semibold leading-tight">{label}</span>
@@ -384,7 +384,7 @@ export function BookingForm(props: {
             <RoomBadge number={pinned.number} />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">{t("Room {room}", { room: pinned.number })} · {t(pinned.typeName)}</p>
-              <p className={cn("text-xs", !avail ? "text-muted-foreground" : pinnedFree ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300")}>
+              <p className={cn("text-xs", !avail ? "text-muted-foreground" : pinnedFree ? "text-emerald-700" : "text-rose-700")}>
                 {!avail ? t("Checking the dates…") : pinnedFree ? t("Free for these dates — already added below.") : t("Taken for these dates. Change the dates, or pick any free room.")}
               </p>
             </div>
@@ -459,7 +459,7 @@ export function BookingForm(props: {
                 </div>
               </div>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-[oklch(0.75_0.13_80)]/50 bg-[oklch(0.75_0.13_80)]/[0.06] px-3 py-2 text-xs">
-                <span className="font-semibold text-[oklch(0.5_0.11_76)] dark:text-[oklch(0.8_0.12_80)]">{t("Short-time price: 25% off the room")}</span>
+                <span className="font-semibold text-[oklch(0.5_0.11_76)]">{t("Short-time price: 25% off the room")}</span>
                 <span className="text-muted-foreground">{t("No overnight · no breakfast · no extra discount")}</span>
               </p>
             </div>
@@ -484,7 +484,7 @@ export function BookingForm(props: {
                 })}
               </div>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-dashed border-violet-500/40 bg-violet-500/[0.06] px-3 py-2 text-xs">
-                <span className="font-semibold text-violet-700 dark:text-violet-300">{t("One price per booking")}</span>
+                <span className="font-semibold text-violet-700">{t("One price per booking")}</span>
                 <span className="text-muted-foreground">{t("The room is free again from the end time · extras go on the same bill")}</span>
               </p>
             </div>
@@ -501,9 +501,9 @@ export function BookingForm(props: {
             <div className="mt-3 overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-br from-muted/60 to-muted/20">
               <div className="grid items-center gap-3 px-4 py-4 sm:grid-cols-[1fr_auto_1fr]">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"><LogIn className="size-5" /></span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/12 text-emerald-700"><LogIn className="size-5" /></span>
                   <div className="min-w-0 leading-tight">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{avail.meeting ? t("Starts") : t("Check-in")}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{avail.meeting ? t("Starts") : t("Check-in")}</p>
                     <p className="text-base font-semibold">{relDay(avail.stay.startAt, t)} <span className="text-muted-foreground">·</span> {t.time(avail.stay.startAt)}</p>
                     <p className="truncate text-xs text-muted-foreground">{t.date(darDate(avail.stay.startAt), true)}</p>
                   </div>
@@ -517,11 +517,11 @@ export function BookingForm(props: {
                 </div>
                 <div className="flex items-center gap-3 sm:justify-end sm:text-right">
                   <div className="min-w-0 leading-tight sm:order-first">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{avail.meeting ? t("Ends") : avail.stay.isDayUse ? t("Leaves") : t("Check-out")}</p>
-                    <p className="text-base font-semibold text-[oklch(0.5_0.11_76)] dark:text-[oklch(0.8_0.12_80)]">{relDay(avail.stay.endAt, t)} <span className="text-muted-foreground">·</span> {t.time(avail.stay.endAt)}</p>
+                    <p className="text-xs font-semibold text-muted-foreground">{avail.meeting ? t("Ends") : avail.stay.isDayUse ? t("Leaves") : t("Check-out")}</p>
+                    <p className="text-base font-semibold text-[oklch(0.5_0.11_76)]">{relDay(avail.stay.endAt, t)} <span className="text-muted-foreground">·</span> {t.time(avail.stay.endAt)}</p>
                     <p className="truncate text-xs text-muted-foreground">{t.date(darDate(avail.stay.endAt), true)}</p>
                   </div>
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[oklch(0.75_0.13_80)]/15 text-[oklch(0.5_0.11_76)] dark:text-[#f0cf86]"><LogOut className="size-5" /></span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[oklch(0.75_0.13_80)]/15 text-[oklch(0.5_0.11_76)]"><LogOut className="size-5" /></span>
                 </div>
               </div>
               {!avail.stay.isDayUse && (
@@ -550,12 +550,12 @@ export function BookingForm(props: {
         <Step n={2} title={meetingMode ? t("Meeting room") : t("Room")} done={lines.length > 0}
           aside={avail && (
             <span className="text-xs text-muted-foreground">
-              {t.rich("<b>{free}</b> of {total} rooms free", { b: (c) => <strong className={cn(totalFree ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400")}>{c}</strong> }, { free: totalFree, total: totalRooms })}
+              {t.rich("<b>{free}</b> of {total} rooms free", { b: (c) => <strong className={cn(totalFree ? "text-emerald-700" : "text-rose-700")}>{c}</strong> }, { free: totalFree, total: totalRooms })}
             </span>
           )}>
           {!avail && !availError && <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Finding free rooms…")}</p>}
           {avail && totalFree === 0 && (
-            <p className="mb-3 rounded-xl border border-dashed border-rose-500/40 p-3 text-center text-sm text-rose-700 dark:text-rose-300">
+            <p className="mb-3 rounded-xl border border-dashed border-rose-500/40 p-3 text-center text-sm text-rose-700">
               {meetingMode ? t("Already booked for part of that time — choose another time.") : t("Fully booked for these dates.")}{nextFree && mode === "overnight" ? <> {t.rich("The first room free again is on <b>{date}</b> — tap a grey room to move to its date.", { b: (c) => <strong>{c}</strong> }, { date: t.date(nextFree) })}</> : ""}
             </p>
           )}
@@ -586,14 +586,14 @@ export function BookingForm(props: {
                         <button key={r.id} type="button" aria-pressed={taken} onClick={() => (taken ? removeRoom(r.id) : addSpecific(rt.id, r.id))}
                           title={taken ? t("Room {room} chosen — tap again to remove", { room: r.number }) : notReady ? t("Room {room} — cleaned before the guest arrives", { room: r.number }) : t("Choose room {room}", { room: r.number })}
                           className={cn("flex h-12 w-[3.9rem] flex-col items-center justify-center rounded-xl border-2 text-[15px] font-bold leading-none tabular-nums transition-all active:scale-95",
-                            taken ? "border-[oklch(0.75_0.13_80)] bg-[oklch(0.75_0.13_80)] text-black shadow-[0_6px_16px_-8px_oklch(0.75_0.13_80)]" : "border-emerald-500/35 bg-card hover:-translate-y-0.5 hover:border-[oklch(0.75_0.13_80)] hover:bg-[oklch(0.75_0.13_80)]/10")}>
+                            taken ? "border-[oklch(0.75_0.13_80)] bg-[oklch(0.75_0.13_80)] text-black" : "border-emerald-500/35 bg-card hover:border-[oklch(0.75_0.13_80)] hover:bg-[oklch(0.75_0.13_80)]/10")}>
                           {r.number}
-                          <span className={cn("mt-1 text-[9px] font-semibold uppercase tracking-wide", taken ? "text-black/70" : "text-emerald-600 dark:text-emerald-400")}>{taken ? t("Chosen") : notReady ? t("Clean 1st") : t("Free")}</span>
+                          <span className={cn("mt-1 text-[9px] font-semibold uppercase tracking-wide", taken ? "text-black/70" : "text-emerald-700")}>{taken ? t("Chosen") : notReady ? t("Clean 1st") : t("Free")}</span>
                         </button>
                       );
                     }
-                    const tone = r.reason === "IN_USE" ? "bg-sky-500/12 text-sky-800 dark:text-sky-200" : r.reason === "BOOKED" ? "bg-violet-500/12 text-violet-800 dark:text-violet-200"
-                      : r.reason === "NOT_CLEAN" ? "bg-orange-500/12 text-orange-800 dark:text-orange-200" : "bg-zinc-500/15 text-zinc-600 dark:text-zinc-300";
+                    const tone = r.reason === "IN_USE" ? "bg-sky-500/12 text-sky-800" : r.reason === "BOOKED" ? "bg-violet-500/12 text-violet-800"
+                      : r.reason === "NOT_CLEAN" ? "bg-orange-500/12 text-orange-800" : "bg-zinc-500/15 text-zinc-600";
                     const label = r.reason === "NOT_CLEAN" ? t("Cleaning") : r.reason === "OUT_OF_ORDER" ? t("Repair") : r.time ? r.time.split("–")[0] + "–" : r.freeFrom ? shortDate(r.freeFrom, t) : r.reason === "IN_USE" ? t("In use") : t("Booked");
                     const canJump = mode === "overnight" && !!r.freeFrom;
                     return (
@@ -616,7 +616,7 @@ export function BookingForm(props: {
                     <div key={rt.id} className={cn("grid gap-3 p-3.5 md:grid-cols-[13.5rem_1fr] md:items-center", full && "bg-muted/20")}>
                       {/* Type */}
                       <div className="flex items-center gap-3">
-                        <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#17130e] ring-1 ring-border/70">
+                        <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#1d2a21] ring-1 ring-border/70">
                           {rt.photo && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={rt.photo} alt="" className={cn("size-full object-cover", full && "opacity-50 grayscale")} />
@@ -628,14 +628,14 @@ export function BookingForm(props: {
                             {((avail.stay.isDayUse && !avail.meeting) || rt.promoPerNight > 0) && <span className="mr-1 text-muted-foreground line-through tabular-nums">{((avail.stay.isDayUse ? rt.fullRate : rt.baseRate) / 1000).toLocaleString("en-US")}k</span>}
                             {rt.datePrices.length > 0 && !avail.stay.isDayUse ? (
                               <><strong className="tabular-nums">{formatTZS(Math.round(rt.totalNet / Math.max(1, avail.stay.units)))}</strong><span className="text-muted-foreground">{t("/night avg")}</span>
-                                <span className="ml-1.5 inline-block rounded-full bg-violet-500/12 px-1.5 py-px text-[10px] font-semibold text-violet-700 dark:text-violet-300" title={t("Some nights have a date price")}>{rt.datePrices.map((x) => t(x)).join(", ")}</span></>
+                                <span className="ml-1.5 inline-block rounded-full bg-violet-500/12 px-1.5 py-px text-[10px] font-semibold text-violet-700" title={t("Some nights have a date price")}>{rt.datePrices.map((x) => t(x)).join(", ")}</span></>
                             ) : (
                               <><strong className="tabular-nums">{formatTZS(rt.baseRate - rt.promoPerNight)}</strong><span className="text-muted-foreground">{avail.meeting ? ` ${t("per booking")}` : avail.stay.isDayUse ? ` ${t("short time")}` : t("/night")}</span></>
                             )}
-                            {rt.promotion && <span className="ml-1.5 inline-block rounded-full bg-rose-500/12 px-1.5 py-px text-[10px] font-semibold text-rose-700 dark:text-rose-300" title={rt.promotion.name}>{rt.promotion.label}</span>}
+                            {rt.promotion && <span className="ml-1.5 inline-block rounded-full bg-rose-500/12 px-1.5 py-px text-[10px] font-semibold text-rose-700" title={rt.promotion.name}>{rt.promotion.label}</span>}
                           </p>
                           <p className="mt-0.5 text-[11px] text-muted-foreground">
-                            <span className={cn("font-semibold", full ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>{full ? t("Full") : t("{left} of {total} free", { left: Math.max(0, left), total: all.length })}</span>
+                            <span className={cn("font-semibold", full ? "text-rose-700" : "text-emerald-700")}>{full ? t("Full") : t("{left} of {total} free", { left: Math.max(0, left), total: all.length })}</span>
                             {" · "}<Users className="inline size-3 align-[-2px]" /> {avail.meeting ? t("up to {n} people", { n: rt.maxAdults }) : `${rt.maxAdults}${rt.maxChildren ? `+${rt.maxChildren}` : ""}`}
                           </p>
                           {avail.meeting && rt.schedule && rt.schedule.length > 0 && (
@@ -651,10 +651,10 @@ export function BookingForm(props: {
                           )}
                           {full ? (
                             typeNext && (mode === "overnight"
-                              ? <button type="button" onClick={() => jumpTo(typeNext, null)} className="mt-1 text-[11px] font-medium text-[oklch(0.55_0.11_76)] hover:underline dark:text-[oklch(0.8_0.12_80)]">{t("Free {date} →", { date: shortDate(typeNext, t) })}</button>
+                              ? <button type="button" onClick={() => jumpTo(typeNext, null)} className="mt-1 text-[11px] font-medium text-(--staff-gold) hover:underline">{t("Free {date} →", { date: shortDate(typeNext, t) })}</button>
                               : <p className="mt-1 text-[11px] text-muted-foreground">{t("Free {date}", { date: shortDate(typeNext, t) })}</p>)
                           ) : (
-                            !avail.meeting && <button type="button" disabled={left <= 0} onClick={() => addRoom(rt.id)} className="mt-1 text-[11px] font-medium text-[oklch(0.55_0.11_76)] hover:underline disabled:opacity-40 dark:text-[oklch(0.8_0.12_80)]">{t("+ Any {type} room", { type: t.locale === "en" ? rt.name.split(" ")[0].toLowerCase() : t(rt.name) })}</button>
+                            !avail.meeting && <button type="button" disabled={left <= 0} onClick={() => addRoom(rt.id)} className="mt-1 text-[11px] font-medium text-(--staff-gold) hover:underline disabled:opacity-40">{t("+ Any {type} room", { type: t.locale === "en" ? rt.name.split(" ")[0].toLowerCase() : t(rt.name) })}</button>
                           )}
                         </div>
                       </div>
@@ -680,7 +680,7 @@ export function BookingForm(props: {
               {lines.length > 1 && !meetingMode && (
                 <p className="rounded-xl border border-dashed border-violet-500/40 bg-violet-500/[0.06] px-3 py-2 text-xs">
                   {t.rich("A different guest in each room (a team, a family)? <link>Make it a group booking →</link> — each room its own guest and booking, one bill for the group.", {
-                    link: (c) => <button type="button" onClick={() => { setMode("group"); setLines([]); }} className="font-semibold text-violet-700 underline-offset-2 hover:underline dark:text-violet-300">{c}</button>,
+                    link: (c) => <button type="button" onClick={() => { setMode("group"); setLines([]); }} className="font-semibold text-violet-700 underline-offset-2 hover:underline">{c}</button>,
                   })}
                 </p>
               )}
@@ -724,16 +724,16 @@ export function BookingForm(props: {
                         <p className="text-sm font-semibold tabular-nums">{formatTZS(lq.net)}</p>
                         <p className="text-[11px] text-muted-foreground tabular-nums">{formatTZS(lq.perNight)}{avail?.meeting ? ` ${t("per booking")}` : avail?.stay.isDayUse ? "" : ` × ${units}`}</p>
                       </div>
-                      <button type="button" aria-label={t("Remove room")} onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><Trash2 className="size-4" /></button>
+                      <button type="button" aria-label={t("Remove room")} onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><Trash2 className="size-4" /></button>
                     </div>
                     {lq.promotion && (
                       <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-lg bg-rose-500/[0.07] px-2.5 py-1.5 text-xs">
-                        <span className="font-semibold text-rose-700 dark:text-rose-300">{t("Promotion: {name} · {label}", { name: lq.promotion.name, label: lq.promotion.label })}</span>
+                        <span className="font-semibold text-rose-700">{t("Promotion: {name} · {label}", { name: lq.promotion.name, label: lq.promotion.label })}</span>
                         <span className="text-muted-foreground tabular-nums">{t("{base} − {promo} = {net}/night · set by Admin", { base: formatTZS(rt.baseRate), promo: formatTZS(lq.promoPerNight), net: formatTZS(rt.baseRate - lq.promoPerNight) })}</span>
                       </p>
                     )}
                     {(!avail?.stay.isDayUse || avail.meeting) && dMax > 0 && <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-dashed border-border pt-2.5">
-                      <span className="inline-flex items-center gap-1 text-xs font-medium"><BadgePercent className="size-3.5 text-emerald-600" />{t("Discount")}</span>
+                      <span className="inline-flex items-center gap-1 text-xs font-medium"><BadgePercent className="size-3.5 text-emerald-700" />{t("Discount")}</span>
                       <div className="min-w-0 flex-1">
                         <DiscountChips value={d} rate={rt.baseRate - lq.promoPerNight} max={dMax}
                           onChange={(v) => update(l.key, { discountPerNight: String(v) })} />
@@ -795,7 +795,7 @@ export function BookingForm(props: {
                           <p className="text-[10px] text-muted-foreground">{t("Price each (TZS)")}</p>
                           <Input type="number" min={0} step={500} value={x.unitPrice} onChange={(e) => setExtra(x.key, { unitPrice: e.target.value })} className="h-9 tabular-nums" aria-label={t("Price each")} autoFocus={!x.unitPrice} />
                         </div>
-                        <button type="button" aria-label={t("Remove item")} onClick={() => setExtras((xs) => xs.filter((y) => y.key !== x.key))} className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><Trash2 className="size-4" /></button>
+                        <button type="button" aria-label={t("Remove item")} onClick={() => setExtras((xs) => xs.filter((y) => y.key !== x.key))} className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><Trash2 className="size-4" /></button>
                       </li>
                     ))}
                   </ul>
@@ -837,13 +837,13 @@ export function BookingForm(props: {
 
       {/* The ticket */}
       <aside className="lg:sticky lg:top-20 lg:self-start">
-        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(15,23,42,0.03),0_22px_48px_-24px_rgba(15,23,42,0.45)]">
+        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_22px_48px_-24px_rgba(29,40,30,0.45)]">
           {/* Dates */}
-          <div className="relative overflow-hidden bg-[#15110c] px-5 pb-5 pt-4 text-white">
+          <div className="relative overflow-hidden bg-[#1d2a21] px-5 pb-5 pt-4 text-white">
             <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[oklch(0.75_0.13_80)]/25 blur-3xl" />
             <div className="relative flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f0cf86]">{MODES.find((x) => x.m === mode)!.label}</p>
-              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/40">Vegas Luxury</span>
+              <p className="text-xs font-semibold text-(--staff-gold)">{MODES.find((x) => x.m === mode)!.label}</p>
+              <span className="text-xs font-medium text-white/40">The Grand Villa</span>
             </div>
             {avail ? (
               <div className="relative mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
@@ -881,7 +881,7 @@ export function BookingForm(props: {
                     const tq = lineQuote(l)!;
                     return (
                       <li key={l.key} className="flex items-center gap-3 px-3.5 py-3">
-                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[oklch(0.75_0.13_80)] text-[15px] font-bold tabular-nums text-black shadow-[0_6px_14px_-8px_oklch(0.75_0.13_80)]">
+                        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[oklch(0.75_0.13_80)] text-[15px] font-bold tabular-nums text-black">
                           {number ?? <BedDouble className="size-4" />}
                         </span>
                         <span className="min-w-0 flex-1 leading-tight">
@@ -893,7 +893,7 @@ export function BookingForm(props: {
                         <span className="text-right leading-tight">
                           <span className="block text-[15px] font-semibold tabular-nums">{formatTZS(tq.net).replace("TZS ", "")}</span>
                           {tq.promoPerNight + tq.manual > 0
-                            ? <span className="block text-[10px] font-medium text-emerald-600 dark:text-emerald-400">−{((tq.promoPerNight + tq.manual) / 1000).toLocaleString("en-US")}k{avail?.meeting ? "" : ` ${t("a night")}`}</span>
+                            ? <span className="block text-[10px] font-medium text-emerald-700">−{((tq.promoPerNight + tq.manual) / 1000).toLocaleString("en-US")}k{avail?.meeting ? "" : ` ${t("a night")}`}</span>
                             : <span className="block text-[10px] text-muted-foreground">TZS</span>}
                         </span>
                       </li>
@@ -902,15 +902,15 @@ export function BookingForm(props: {
                 </ul>
               )}
               <div className="flex items-center gap-3 border-t border-border/60 bg-background/40 px-3.5 py-3">
-                <span className={cn("grid size-11 shrink-0 place-items-center rounded-full text-sm font-bold", guest.fullName.trim() ? "bg-sky-500/15 text-sky-700 ring-1 ring-sky-500/30 dark:text-sky-300" : "border border-dashed border-border text-muted-foreground")}>
+                <span className={cn("grid size-11 shrink-0 place-items-center rounded-full text-sm font-bold", guest.fullName.trim() ? "bg-sky-500/15 text-sky-700 ring-1 ring-sky-500/30" : "border border-dashed border-border text-muted-foreground")}>
                   {guest.fullName.trim() ? guest.fullName.trim().split(/\s+/).filter((w) => /^\p{L}/u.test(w)).map((x) => x[0]).slice(0, 2).join("").toUpperCase() : <UserCheck className="size-4" />}
                 </span>
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{meetingMode ? t("Customer") : t("Guest")}</span>
+                  <span className="block text-xs font-semibold text-muted-foreground">{meetingMode ? t("Customer") : t("Guest")}</span>
                   <span className={cn("block truncate", guest.fullName.trim() ? "text-[15px] font-semibold" : "text-sm text-muted-foreground")}>{guest.fullName.trim() || t("Enter the name below")}{meetingMode && companyName.trim() ? ` · ${companyName.trim()}` : ""}</span>
                   {(guest.phone || guest.id) && <span className="block truncate text-[11px] text-muted-foreground">{[guest.phone, guest.id ? t("Returning guest") : null].filter(Boolean).join(" · ")}</span>}
                 </span>
-                {guest.id && <span className="shrink-0 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">{t("On file")}</span>}
+                {guest.id && <span className="shrink-0 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">{t("On file")}</span>}
               </div>
             </div>
 
@@ -971,16 +971,16 @@ export function BookingForm(props: {
                 {props.mobilePay && (
                   <div className={cn("rounded-xl border p-2.5 transition", payMethod === PROMPT ? "border-sky-500/60 bg-sky-500/[0.09]" : "border-border hover:bg-muted")}>
                     <button type="button" aria-pressed={payMethod === PROMPT} onClick={() => setPayMethod(PROMPT)} className="flex w-full items-center gap-2.5 text-left">
-                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", payMethod === PROMPT ? "bg-sky-600 text-white" : "bg-sky-500/12 text-sky-600 dark:text-sky-300")}><Smartphone className="size-4" /></span>
+                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", payMethod === PROMPT ? "bg-sky-600 text-white" : "bg-sky-500/12 text-sky-700")}><Smartphone className="size-4" /></span>
                       <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("Pay on the customer's phone")}</span><span className="mt-0.5 block text-[11px] text-muted-foreground">{t("They get a prompt and enter their PIN — recorded by itself.")}</span><NetworkMarks label={null} compact className="mt-1" /></span>
-                      {payMethod === PROMPT && <CheckCircle2 className="size-4 shrink-0 text-sky-600 dark:text-sky-300" />}
+                      {payMethod === PROMPT && <CheckCircle2 className="size-4 shrink-0 text-sky-700" />}
                     </button>
                     {payMethod === PROMPT && (
                       <Input aria-label={t("Guest's phone number")} type="tel" inputMode="tel" value={promptPhone ?? guest.phone} onChange={(e) => setPromptPhone(e.target.value)} placeholder={t("Their mobile money number, e.g. 0712 345 678")} className="mt-2.5 h-10 text-sm tabular-nums" />
                     )}
                   </div>
                 )}
-                {props.mobilePay && <p className="pt-0.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Other payment methods")}</p>}
+                {props.mobilePay && <p className="pt-0.5 text-xs font-semibold text-muted-foreground">{t("Other payment methods")}</p>}
                 <div className="flex flex-wrap gap-1.5">
                   {company && <button type="button" aria-pressed={!payMethod} onClick={() => setPayMethod(null)} title={t("No payment now")}
                     className={cn("rounded-lg border px-2.5 py-1.5 text-xs font-medium", !payMethod ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{checkInNow ? t("Pay at check-out") : t("Pay later")}</button>}
@@ -994,16 +994,16 @@ export function BookingForm(props: {
                   <>
                     <div className="grid grid-cols-[1fr_auto] gap-2">
                       <Input aria-label={payMethod === PROMPT ? t("Amount to request") : t("Amount received")} type="number" min={1} step={1000} value={payAmount === "" ? String(guestPart) : payAmount} onChange={(e) => setPayAmount(e.target.value)} className="h-10 text-base font-semibold tabular-nums" />
-                      <button type="button" onClick={() => setPayAmount("")} className={cn("rounded-lg border px-2.5 text-xs font-medium", payAmount === "" ? "border-emerald-600 text-emerald-700 dark:text-emerald-300" : "border-border hover:bg-muted")}>{/* "Full" here is the full amount (elsewhere "Full" means fully booked). */}{t.locale === "en" ? "Full" : t("Full amount")}</button>
+                      <button type="button" onClick={() => setPayAmount("")} className={cn("rounded-lg border px-2.5 text-xs font-medium", payAmount === "" ? "border-emerald-600 text-emerald-700" : "border-border hover:bg-muted")}>{/* "Full" here is the full amount (elsewhere "Full" means fully booked). */}{t.locale === "en" ? "Full" : t("Full amount")}</button>
                     </div>
                     {payMethod !== PROMPT && <Input aria-label={t("Reference")} value={payRef} onChange={(e) => setPayRef(e.target.value)} placeholder={t("M-Pesa / bank ref (optional)")} className="h-9 text-xs" />}
                     {(() => {
                       const paid = payNow;
                       // A prompt is not money yet: say what will be asked for.
-                      if (payMethod === PROMPT && paid <= guestPart) return <p className="text-xs font-medium text-sky-700 dark:text-sky-300">{paid < guestPart ? t("Requests {amount} — {rest} still to pay after", { amount: formatTZS(paid), rest: formatTZS(guestPart - paid) }) : t("Requests the full {amount}", { amount: formatTZS(paid) })}</p>;
-                      if (paid > guestPart) return <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{companyPart > 0 ? t("More than the guest's part ({amount}).", { amount: formatTZS(guestPart) }) : t("More than the total ({amount}).", { amount: formatTZS(guestPart) })}</p>;
-                      if (paid === guestPart) return <p className="flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><CheckCircle2 className="size-3.5" />{t("Fully paid")}</p>;
-                      return <p className="text-xs text-amber-700 dark:text-amber-400">{t("Still owes {amount}", { amount: formatTZS(guestPart - paid) })}</p>;
+                      if (payMethod === PROMPT && paid <= guestPart) return <p className="text-xs font-medium text-sky-700">{paid < guestPart ? t("Requests {amount} — {rest} still to pay after", { amount: formatTZS(paid), rest: formatTZS(guestPart - paid) }) : t("Requests the full {amount}", { amount: formatTZS(paid) })}</p>;
+                      if (paid > guestPart) return <p className="text-xs font-medium text-rose-700">{companyPart > 0 ? t("More than the guest's part ({amount}).", { amount: formatTZS(guestPart) }) : t("More than the total ({amount}).", { amount: formatTZS(guestPart) })}</p>;
+                      if (paid === guestPart) return <p className="flex items-center gap-1 text-xs font-semibold text-emerald-700"><CheckCircle2 className="size-3.5" />{t("Fully paid")}</p>;
+                      return <p className="text-xs text-amber-700">{t("Still owes {amount}", { amount: formatTZS(guestPart - paid) })}</p>;
                     })()}
                   </>
                 )}
@@ -1015,7 +1015,7 @@ export function BookingForm(props: {
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                 <span>{t("Still to do:")}</span>
                 {steps.filter((st) => !st.done).map((st) => (
-                  <span key={st.label} className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-medium text-amber-800 dark:text-amber-300"><Circle className="size-2.5" />{st.label}</span>
+                  <span key={st.label} className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-medium text-amber-800"><Circle className="size-2.5" />{st.label}</span>
                 ))}
               </p>
             )}
@@ -1102,7 +1102,7 @@ function TicketDate({ label, date, time, right }: { label: string; date: string;
 function Step({ n, title, done, optional, aside, children }: { n: number; title: string; done: boolean; optional?: boolean; aside?: React.ReactNode; children: React.ReactNode }) {
   const t = useT();
   return (
-    <section className="rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(15,23,42,0.03)] sm:p-5">
+    <section className="rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(29,40,30,0.03)] sm:p-5">
       <div className="mb-4 flex items-center gap-2.5">
         <span className={cn("grid size-7 place-items-center rounded-full text-xs font-bold", done ? "bg-emerald-500 text-white" : "bg-foreground text-background")}>{done ? <Check className="size-3.5" /> : n}</span>
         <h2 className="text-base font-semibold">{title}</h2>
@@ -1116,7 +1116,7 @@ function Step({ n, title, done, optional, aside, children }: { n: number; title:
 
 function RoomBadge({ number }: { number: string | null }) {
   return (
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#17130e] text-sm font-bold tabular-nums text-[#f0cf86] dark:bg-[oklch(0.75_0.13_80)] dark:text-[#17130e]">
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#1d2a21] text-sm font-bold tabular-nums text-(--staff-gold)">
       {number ?? <BedDouble className="size-4" />}
     </span>
   );
@@ -1173,7 +1173,7 @@ function nextDay(d: string) {
 
 function Row({ label, value, strong, green }: { label: string; value: string; strong?: boolean; green?: boolean }) {
   return (
-    <div className={cn("flex justify-between text-muted-foreground", strong && "text-base font-semibold", green && "text-emerald-600 dark:text-emerald-400")}>
+    <div className={cn("flex justify-between text-muted-foreground", strong && "text-base font-semibold", green && "text-emerald-700")}>
       <dt>{label}</dt><dd className="tabular-nums">{value}</dd>
     </div>
   );
@@ -1256,9 +1256,9 @@ function GuestCard({ guest, setGuest, meeting, staff }: {
                   <li key={g.id}>
                     <button type="button" className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm hover:bg-muted"
                       onClick={() => { setGuest(g); setQuery(""); setResults([]); }}>
-                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sky-500/12 text-[11px] font-bold text-sky-700 dark:text-sky-300">{initials(g.fullName)}</span>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sky-500/12 text-[11px] font-bold text-sky-700">{initials(g.fullName)}</span>
                       <span className="min-w-0 flex-1 leading-tight">
-                        <span className="flex items-center gap-1.5 font-medium">{g.fullName}{g.vip && <span className="rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]">VIP</span>}</span>
+                        <span className="flex items-center gap-1.5 font-medium">{g.fullName}{g.vip && <span className="rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}</span>
                         <span className="block truncate text-xs text-muted-foreground">{[g.reference, g.phone].filter(Boolean).join(" · ")}</span>
                       </span>
                       <span className="shrink-0 text-[11px] text-muted-foreground">{g.stays ? t.plural(g.stays, "{n} stay", "{n} stays") : t("New")}</span>
@@ -1297,9 +1297,9 @@ function GuestCard({ guest, setGuest, meeting, staff }: {
         )}
         <div className="@container rounded-2xl border border-border/70 bg-muted/20 p-3 sm:p-4">
           <div className="grid gap-x-4 gap-y-3.5 @[36rem]:grid-cols-2">
-            <label className="block space-y-1.5"><span className={LBL}>{t("Full name")} <span className="text-rose-500">*</span></span>
+            <label className="block space-y-1.5"><span className={LBL}>{t("Full name")} <span className="text-rose-700">*</span></span>
               <Input id="g-name" value={guest.fullName} onChange={set("fullName")} placeholder={meeting ? t("Person booking / contact") : t("As on their ID")} className="h-11 rounded-xl bg-card text-base font-medium" /></label>
-            <label className="block space-y-1.5"><span className={LBL}>{t("Phone")} <span className="text-rose-500">*</span> <span className="font-normal normal-case tracking-normal">· WhatsApp</span></span>
+            <label className="block space-y-1.5"><span className={LBL}>{t("Phone")} <span className="text-rose-700">*</span> <span className="font-normal normal-case tracking-normal">· WhatsApp</span></span>
               <Input id="g-phone" type="tel" inputMode="tel" value={guest.phone} onChange={(e) => setGuest({ ...guest, phone: e.target.value, createNew: false })} placeholder={t("07XX XXX XXX or +44…")} required
                 aria-invalid={guest.phone.replace(/\D/g, "").length >= 9 && !validPhone(guest.phone)} className="h-11 rounded-xl bg-card text-base" /></label>
             {meeting ? (
@@ -1377,14 +1377,14 @@ function WhoPays(p: {
             ))}
           </div>
           {p.company.available != null && (
-            <p className={cn("text-[11px]", p.overCredit ? "font-semibold text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>
+            <p className={cn("text-[11px]", p.overCredit ? "font-semibold text-rose-700" : "text-muted-foreground")}>
               {t("Credit left {amount}", { amount: formatTZS(Math.max(0, p.company.available)) })}{p.overCredit && ` — ${t("this booking puts {amount} on the account", { amount: formatTZS(p.companyPart) })}`}
             </p>
           )}
           {p.overCredit && (p.canApprove ? (
             <Input value={p.creditReason} onChange={(e) => p.onCreditReason(e.target.value)} placeholder={t("Manager approval: why allow it?")} className="h-9 text-xs" />
           ) : (
-            <p className="rounded-lg bg-rose-500/10 px-2.5 py-2 text-[11px] text-rose-700 dark:text-rose-300">{t("Over the company's credit limit — a manager must approve this booking.")}</p>
+            <p className="rounded-lg bg-rose-500/10 px-2.5 py-2 text-[11px] text-rose-700">{t("Over the company's credit limit — a manager must approve this booking.")}</p>
           ))}
           <p className="text-[11px] text-muted-foreground">{t("The company pays the whole bill — room, food, drinks and extras all go on its invoice. The guest pays nothing.")}</p>
         </>
@@ -1400,11 +1400,11 @@ function ExistingCustomer({ found, onUse, onNew }: { found: Guest; onUse: () => 
   const t = useT();
   return (
     <div className="overflow-hidden rounded-2xl border border-sky-500/35 bg-sky-500/[0.06] animate-in fade-in-0 slide-in-from-top-1">
-      <p className="border-b border-sky-500/20 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">{t("Existing customer found")}</p>
+      <p className="border-b border-sky-500/20 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-700">{t("Existing customer found")}</p>
       <div className="flex flex-wrap items-center gap-3 px-3.5 py-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky-500/15 text-sm font-bold text-sky-700 ring-1 ring-sky-500/30 dark:text-sky-300">{initials(found.fullName)}</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sky-500/15 text-sm font-bold text-sky-700 ring-1 ring-sky-500/30">{initials(found.fullName)}</span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="flex items-center gap-1.5 font-semibold">{found.fullName}{found.vip && <span className="rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]">VIP</span>}</p>
+          <p className="flex items-center gap-1.5 font-semibold">{found.fullName}{found.vip && <span className="rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}</p>
           <p className="truncate text-xs text-muted-foreground">{[found.reference, found.phone, found.email].filter(Boolean).join(" · ")}</p>
           <p className="text-xs text-muted-foreground">{found.stays ? `${t.plural(found.stays, "{n} previous stay", "{n} previous stays")}${found.lastStay ? ` · ${t("last {date}", { date: t.date(found.lastStay, true) })}` : ""}` : t("No completed stay yet")}</p>
         </div>

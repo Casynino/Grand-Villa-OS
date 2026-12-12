@@ -11,11 +11,10 @@ import { cn } from "@/lib/utils";
 import { RoomBookDock } from "@/components/public/booking/room-book-dock";
 import { telHref, whatsappHref } from "@/components/public/contact";
 import {
-  Actions, Atmosphere, Eyebrow, GlassPanel, HOTEL_COORDS, Heading, HudLabel, InfoList, LinkButton, MediaFrame, PriceTag, Rail, Reveal, Section,
+  Actions, Eyebrow, GlassPanel, Heading, HudLabel, InfoList, LinkButton, MediaFrame, PriceTag, Rail, Reveal, Section,
   SectionIntro, TextLink, containers, measure, rhythm, typeScale,
 } from "@/components/public/kit";
 import { RoomCard } from "@/components/public/room-card";
-import { pad2 } from "@/components/public/room-chapter";
 import { RoomDetails } from "@/components/public/room-details";
 import { RoomGallery } from "@/components/public/room-gallery";
 import { RoomSpecSheet } from "@/components/public/room-spec";
@@ -38,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/rooms/[slu
   const name = t(room.name);
   return {
     title: name,
-    description: t("{name} at The Grand Villa Hotel, Dar es Salaam — up to {adults} adult(s), free Wi-Fi and breakfast. From {price} per night when you book direct.", {
+    description: t("{name} at The Grand Villa Hotel, Dar es Salaam — up to {adults} adult(s). From {price} per night when you book direct.", {
       name,
       adults: room.maxAdults,
       price: formatTZS(price.net),
@@ -64,8 +63,6 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
   if (!room) notFound();
   // The room type's name in the visitor's language (the hotel's own translation, else the English).
   const name = t(room.name);
-  /** "Up to 2 adults · 1 child" — from the database only. */
-  const guests = t.plural(room.maxAdults, "Up to {n} adult", "Up to {n} adults") + (room.maxChildren > 0 ? ` · ${t.plural(room.maxChildren, "{n} child", "{n} children")}` : "");
   const stay = bookingWindow(settings);
   const priceOf = await websitePricer(settings);
   const price = priceOf(room);
@@ -88,7 +85,6 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
     room.sizeSqm ? { label: `${room.sizeSqm} m²` } : null,
   ].filter((f): f is { label: string } => f !== null);
   const bookHref = stay.enabled ? "#book" : "/contact?subject=booking";
-  const position = all.findIndex((t) => t.slug === room.slug) + 1;
   const about = room.description ?? room.shortDescription;
   const includedNote = breakfast && wifi ? t("Breakfast and Wi-Fi included") : breakfast ? t("Breakfast included") : wifi ? t("Wi-Fi included") : undefined;
   const spec = [
@@ -103,103 +99,45 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
 
   return (
     <>
-      {/* Hero: the room's first photograph under a calm HUD, its name, facts and price. */}
-      <section
-        data-tone="night"
-        aria-labelledby="room-title"
-        className="relative isolate flex min-h-[80svh] overflow-hidden bg-night text-pub-fg sm:min-h-[66svh] lg:min-h-[88vh]"
-      >
-        {hero ? (
-          <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">
-            <MediaFrame src={hero.src} alt={hero.alt} ratio="fill" sizes="100vw" preload overlay="hero" imgClassName="pub-settle" className="-z-10" />
-          </ViewTransition>
-        ) : (
-          <div aria-hidden="true" className="pub-sky absolute inset-0 -z-10" />
-        )}
-        <Atmosphere tone="night" atmosphere="calm" pattern="grid" edges="top" className="pub-atmo--hero" />
-        <span
-          aria-hidden="true"
-          className="pub-hud-corners hidden sm:block"
-          style={{ inset: "calc(var(--pub-header-h) + 0.75rem) 1.25rem 1.25rem", "--hud-l": "1.25rem", "--hud-c": "rgb(240 214 160 / 0.55)" } as React.CSSProperties}
-        />
-        <span aria-hidden="true" className="pub-hero-scan" />
-        <HudLabel tick={false} className="absolute right-10 top-[calc(var(--pub-header-h)+2rem)] hidden text-white/70 lg:inline-flex">
-          {HOTEL_COORDS.label}
-        </HudLabel>
-
-        <div
-          className={cn(
-            containers.wide,
-            "relative flex w-full flex-col justify-end pb-10 pt-[calc(var(--pub-header-h)+3rem)] sm:pb-14 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-20",
-          )}
-        >
-          <div className="min-w-0 max-w-4xl">
+      {/* The room: its name, price and facts on paper, with its first photograph. */}
+      <section data-tone="paper" aria-labelledby="room-title" className="bg-[var(--pub-paper)] pt-header text-pub-fg">
+        <div className={cn(containers.wide, "grid gap-8 pb-12 pt-6 sm:pt-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16")}>
+          <div className="min-w-0 lg:col-span-7">
+            {hero && (
+              <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">
+                <MediaFrame src={hero.src} alt={hero.alt} ratio="3/2" rounded="soft" sizes="(min-width: 1024px) 56vw, 100vw" preload />
+              </ViewTransition>
+            )}
+          </div>
+          <div className="min-w-0 lg:col-span-5">
             <Link
               href="/rooms"
-              className={cn(
-                typeScale.eyebrow,
-                "-ml-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm px-1 text-gold transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-gold motion-reduce:transition-none",
-              )}
+              className="-ml-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm px-1 text-sm font-semibold text-pub-eyebrow transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-gold"
             >
-              <ChevronLeft className="size-3.5" strokeWidth={1.8} aria-hidden="true" /> {t("All rooms")}
+              <ChevronLeft className="size-4" strokeWidth={1.8} aria-hidden="true" /> {t("All rooms")}
             </Link>
-            {position > 0 && (
-              <HudLabel className="mt-3 flex text-white/70 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700">
-                {t("Room type {n} / {total}", { n: pad2(position), total: pad2(all.length) })}
-              </HudLabel>
-            )}
-            <h1
-              id="room-title"
-              className={cn(
-                "mt-3 max-w-4xl",
-                typeScale.display,
-                "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:fill-mode-both motion-safe:duration-700 motion-safe:ease-pub",
-              )}
-            >
+            <h1 id="room-title" className={cn("mt-1", typeScale.title)}>
               {name}
             </h1>
-            {room.shortDescription && <p className={cn("mt-4 text-white/80 sm:mt-5", typeScale.lede, measure.lede)}>{t(room.shortDescription)}</p>}
-            <InfoList items={facts} className="mt-5 text-white/75" />
-            <PriceTag amount={price.net} from was={price.discount > 0 ? price.baseRate : null} className="mt-5 lg:hidden" />
-            <Actions className="mt-7 sm:mt-8">
-              <LinkButton href={bookHref} icon="arrow" className="lg:hidden">
-                {stay.enabled ? t("Book this room") : t("Ask to book")}
-              </LinkButton>
-              {images.length > 1 && <TextLink href="#photos">{t("View photos")}</TextLink>}
-            </Actions>
-          </div>
-
-          {/* Desktop: the price floats on glass over the photograph. */}
-          <GlassPanel padding="md" rounded="lg" hud spotlight className="hidden w-[22rem] shrink-0 lg:block xl:w-[24rem]">
-            <div className="flex items-center justify-between gap-4">
-              <HudLabel>{t("Website rate")}</HudLabel>
-              <span aria-hidden="true" className="font-mono text-[11px] tracking-[0.2em] text-pub-muted">{t("TONIGHT")}</span>
-            </div>
-            <PriceTag amount={price.net} from size="lg" was={price.discount > 0 ? price.baseRate : null} note={includedNote} className="mt-5" />
+            {room.shortDescription && <p className={cn("mt-3 text-pub-muted", typeScale.lede, measure.lede)}>{t(room.shortDescription)}</p>}
+            <InfoList items={facts} className="mt-4" />
+            <PriceTag amount={price.net} size="lg" was={price.discount > 0 ? price.baseRate : null} note={includedNote} className="mt-6" />
             {price.discount > 0 && (
-              <p className="mt-2 text-[13px] leading-snug text-pub-eyebrow">
+              <p className="mt-2 text-sm leading-snug text-pub-eyebrow">
                 {price.promotion != null ? t(price.promotion) : t("Website rate")} · {t("save {amount} per night", { amount: formatTZS(price.discount) })}
               </p>
             )}
-            <dl className="mt-5 space-y-2 border-t border-pub-line pt-4 text-[13.5px]">
-              {[{ term: t("Guests"), value: guests }, ...(room.bedType ? [{ term: t("Bed"), value: t(room.bedType) }] : []), ...(room.sizeSqm ? [{ term: t("Size"), value: `${room.sizeSqm} m²` }] : [])].map((s) => (
-                <div key={s.term} className="flex items-baseline gap-3">
-                  <dt className="shrink-0 text-[10.5px] font-medium uppercase tracking-[0.16em] text-pub-muted">{s.term}</dt>
-                  <span aria-hidden="true" className="min-w-3 flex-1 translate-y-[-3px] border-b border-dotted border-pub-line" />
-                  <dd className="text-right">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <LinkButton href={bookHref} icon="arrow" full className="mt-6">
-              {stay.enabled ? t("Book this room") : t("Ask to book")}
-            </LinkButton>
-          </GlassPanel>
+            <Actions className="mt-7">
+              <LinkButton href={bookHref}>{stay.enabled ? t("Book this room") : t("Ask to book")}</LinkButton>
+              {images.length > 1 && <TextLink href="#photos">{t("View photos")}</TextLink>}
+            </Actions>
+          </div>
         </div>
       </section>
 
       {/* The other photographs (the hero already shows the first), then details from across the hotel's rooms. */}
       <Section
-        tone="night"
+        tone="deep"
         id="photos"
         labelledBy={images.length > 1 ? "photos-title" : "room-details-title"}
         space="sm"
@@ -240,16 +178,12 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
             aria-label={t("Book the {name}", { name })}
             className="min-w-0 scroll-mt-[calc(var(--pub-header-h)+1rem)] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1"
           >
-            <GlassPanel variant="paper" padding="md" rounded="lg" hud className="lg:sticky lg:top-24">
+            <GlassPanel variant="paper" padding="md" rounded="lg" className="lg:sticky lg:top-24">
               <div className="flex items-center justify-between gap-4">
                 <HudLabel live={stay.enabled}>{stay.enabled ? t("Live availability") : t("Reservations")}</HudLabel>
-                <span aria-hidden="true" className="font-mono text-[10px] tracking-[0.2em] text-pub-muted sm:text-[11px]">
-                  {pad2(position)}/{pad2(all.length)}
-                </span>
               </div>
               <PriceTag
                 amount={price.net}
-                from
                 size="lg"
                 was={price.discount > 0 ? price.baseRate : null}
                 note={includedNote}
@@ -306,7 +240,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
           </aside>
 
           <Reveal className="min-w-0 lg:col-span-7 lg:row-start-2">
-            <RoomSpecSheet name={name} index={position} total={all.length} facts={spec} amenities={amenities} included={HIGHLIGHT} />
+            <RoomSpecSheet facts={spec} amenities={amenities} included={HIGHLIGHT} />
           </Reveal>
         </div>
       </Section>
@@ -317,9 +251,8 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
           space="md"
           width="wide"
           labelledBy="other-rooms"
-          marker={{ label: t("Room types"), aside: <HudLabel tick={false}>{t("{n} to choose from", { n: pad2(all.length) })}</HudLabel> }}
         >
-          <SectionIntro align="split" eyebrow={t("Stay your way")} title={t("Other rooms")} id="other-rooms" actions={<TextLink href="/rooms">{t("All rooms")}</TextLink>} />
+          <SectionIntro align="split" title={t("Other rooms")} id="other-rooms" actions={<TextLink href="/rooms">{t("All rooms")}</TextLink>} />
           <Rail label={t("Other room types")} desktop="grid" cols={3} className={rhythm.afterIntro}>
             {others.map((r) => (
               <RoomCard key={r.slug} room={r} t={t} />

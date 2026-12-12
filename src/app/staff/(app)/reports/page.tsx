@@ -74,9 +74,9 @@ export default async function ReportsPage({ searchParams }: PageProps<"/staff/re
         <div aria-hidden className="pointer-events-none absolute -left-16 -top-20 size-56 rounded-full bg-[oklch(0.75_0.12_80/0.10)] blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[oklch(0.84_0.11_85)] to-[oklch(0.62_0.12_65)] text-[#1b1611] shadow-[0_10px_24px_-12px_oklch(0.7_0.12_75)]"><FileClock className="size-6" /></span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[#1d2a21]"><FileClock className="size-6" /></span>
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Reports")} · {t(user.roleName)}</p>
+              <p className="truncate text-xs font-semibold text-(--staff-gold)">{t("Reports")} · {t(user.roleName)}</p>
               <h1 className="truncate text-lg font-semibold leading-tight tracking-tight sm:text-xl">{shown.title}</h1>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                 <span className="font-medium tabular-nums text-foreground/85">{t.locale === "en" ? formatDateRange(p.from, p.to) : t.dateRange(p.from, p.to)}</span>

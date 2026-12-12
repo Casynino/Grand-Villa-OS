@@ -8,9 +8,9 @@ import { getT } from "@/i18n/server";
 import { msg } from "@/i18n/msg";
 
 const GROUPS: { kind: PlaceKind; title: string; icon: typeof Armchair; tone: string }[] = [
-  { kind: "TABLE", title: msg("Tables"), icon: Armchair, tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  { kind: "ROOM", title: msg("Rooms (room service)"), icon: BedDouble, tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  { kind: "COUNTER", title: msg("Counter & restaurant"), icon: Store, tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
+  { kind: "TABLE", title: msg("Tables"), icon: Armchair, tone: "bg-sky-500/12 text-sky-700" },
+  { kind: "ROOM", title: msg("Rooms (room service)"), icon: BedDouble, tone: "bg-violet-500/12 text-violet-700" },
+  { kind: "COUNTER", title: msg("Counter & restaurant"), icon: Store, tone: "bg-amber-500/15 text-amber-800" },
   { kind: "OTHER", title: msg("Take out & other"), icon: ShoppingBag, tone: "bg-muted text-muted-foreground" },
 ];
 
@@ -34,7 +34,7 @@ export async function PlacesView({ places, href, multiDay }: { places: PlaceServ
         if (!list.length) return null;
         return (
           <section key={g.kind}>
-            <h2 className="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <h2 className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
               <span className="flex items-center gap-1.5"><span className={cn("grid size-5 place-items-center rounded-md [&_svg]:size-3", g.tone)}><g.icon /></span>{t(g.title)}</span>
               <span className="tracking-normal tabular-nums">{g.kind === "ROOM" ? t.plural(list.length, "{n} room", "{n} rooms") : t.plural(list.length, "{n} place", "{n} places")} · {formatTZS(list.reduce((sum, p) => sum + p.value, 0))}</span>
             </h2>

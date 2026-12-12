@@ -280,7 +280,7 @@ describe("a staff member's export writes no Developer entry and works as before"
     expect(user.actorType).toBe("STAFF");
     const csv = await ledgerCsv(get(`/api/finance/ledger?${RANGE}`));
     expect(csv.status).toBe(200);
-    expect(csv.headers.get("content-disposition")).toContain("vegas-ledger-2026-10-01-to-2026-10-07.csv");
+    expect(csv.headers.get("content-disposition")).toContain("grand-villa-ledger-2026-10-01-to-2026-10-07.csv");
     expect((await csv.text()).startsWith("business_date,")).toBe(true); // (the file starts with a byte-order mark; reading it as text drops it)
     expect((await reportsCsv(get(`/api/reports/csv?${RANGE}`))).status).toBe(200);
     expect((await handoversCsv(get("/api/accountant/handovers?period=month"))).status).toBe(200);

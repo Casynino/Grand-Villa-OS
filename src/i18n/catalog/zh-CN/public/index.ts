@@ -3,6 +3,7 @@ import type { Catalog } from "../../../translate";
 import m_fix_guest_apps_restaurant from "./fix-guest-apps-restaurant";
 import m_fix_site_misc from "./fix-site-misc";
 import m_fix_site_services_dining from "./fix-site-services-dining";
+import m_grand_villa from "./grand-villa";
 import m_guest_apps_ordering from "./guest-apps-ordering";
 import m_guest_apps_restaurant from "./guest-apps-restaurant";
 import m_hotel_qr from "./hotel-qr";
@@ -21,6 +22,7 @@ const catalog: Catalog = {
   ...m_fix_guest_apps_restaurant,
   ...m_fix_site_misc,
   ...m_fix_site_services_dining,
+  ...m_grand_villa,
   ...m_guest_apps_ordering,
   ...m_guest_apps_restaurant,
   ...m_hotel_qr,

@@ -143,8 +143,7 @@ export default async function BookingPage({ params, searchParams }: PageProps<"/
   const price = (
     <section aria-labelledby="price-title" className="min-w-0 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
       <div data-tone="night" className={cn(fx.night, "relative p-5 text-pub-fg sm:p-7 lg:sticky lg:top-24", printInk, "print:border print:border-pub-line")}>
-        <span aria-hidden="true" className="pub-hud-corners print:hidden" style={{ "--hud-o": "-0.625rem", "--hud-l": "0.875rem" } as React.CSSProperties} />
-        <h2 id="price-title" className="flex items-center gap-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-pub-eyebrow sm:text-[11px]">
+        <h2 id="price-title" className="flex items-center gap-2.5 tabular-nums text-[13px] font-medium text-pub-eyebrow sm:text-[13px]">
           <span aria-hidden="true" className="h-px w-3.5 bg-current" />
           {t("Price")}
         </h2>

@@ -20,7 +20,7 @@ export type ListHotel = { name: string; address: string; contact: string };
 export type ListStamp = { number: string | null; by: string | null };
 export const LIST_PAPER_ID = "daily-list";
 
-const INK = "#111111", MUTED = "#45413b", BAND = "#e9e7e2";
+const INK = "#111111", MUTED = "#3d403a", BAND = "#e8e7e3";
 const cell = "border px-1.5 py-1 align-middle";
 const line = { borderColor: INK } as const;
 
@@ -47,7 +47,7 @@ function Letterhead({ hotel, title, date, generatedAt, timezone, stamp, t }: {
         {/* eslint-disable-next-line @next/next/no-img-element -- a plain picture prints and saves to PDF as it is */}
         <img src="/brand/logo-192.png" alt="" width={52} height={52} className="size-[52px] shrink-0" />
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]">{hotel.name}</p>
+          <p className="text-xs font-semibold ">{hotel.name}</p>
           <h1 className="font-display text-[26px] font-semibold leading-tight">{title}</h1>
           <p className="text-[13px] font-semibold">{t("Reporting date: {date}", { date: t.date(date, true) })}</p>
         </div>

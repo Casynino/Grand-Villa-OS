@@ -67,7 +67,7 @@ function Viewer({ photos, start, onClose }: { photos: ViewPhoto[]; start: number
   const arrow = "absolute top-1/2 hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-white/20 disabled:opacity-0 sm:grid";
   return (
     <div ref={box} role="dialog" aria-modal="true" aria-label={t("Photos")} onKeyDown={onKey}
-      className="vr fixed inset-0 z-[70] flex flex-col bg-[#0d0a07] text-white motion-safe:animate-[gvh-fade_0.2s_ease-out_both]">
+      className="vr fixed inset-0 z-[70] flex flex-col bg-[#0d140e] text-white motion-safe:animate-[gvh-fade_0.2s_ease-out_both]">
       <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
         <p className="text-[12px] font-medium tabular-nums text-white/65" aria-live="polite">{at + 1} / {photos.length}</p>
         <button type="button" data-close onClick={onClose} aria-label={t("Close photos")}

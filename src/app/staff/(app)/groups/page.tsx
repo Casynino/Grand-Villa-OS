@@ -54,9 +54,9 @@ export default async function GroupsPage({ searchParams }: PageProps<"/staff/gro
             const done = g.checkedIn + g.checkedOut;
             return (
               <li key={g.id}>
-                <Link href={`/staff/groups/${g.id}`} className="flex h-full flex-col gap-3 rounded-3xl border border-border/70 bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgba(15,23,42,0.4)]">
+                <Link href={`/staff/groups/${g.id}`} className="flex h-full flex-col gap-3 rounded-3xl border border-border/70 bg-card p-4 transition-all">
                   <div className="flex items-start gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700 dark:text-violet-300"><I className="size-5" /></span>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700"><I className="size-5" /></span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{g.name}</p>
                       <p className="truncate text-xs text-muted-foreground"><span className="font-mono">{g.reference}</span> · {g.contact}{g.phone ? ` · ${g.phone}` : ""}</p>
@@ -74,7 +74,7 @@ export default async function GroupsPage({ searchParams }: PageProps<"/staff/gro
                   </div>
                   <div className="mt-auto flex items-end justify-between gap-2 border-t border-dashed border-border pt-2.5 text-xs">
                     <span className="text-muted-foreground">{t.rich("Pays: <b>{payer}</b>", { b: (c) => <strong className="text-foreground">{c}</strong> }, { payer: g.payer })}</span>
-                    <span className="text-right tabular-nums">{formatTZS(g.total)}{g.outstanding > 0 && <span className="block font-semibold text-rose-600 dark:text-rose-400">{t("owes {amount}", { amount: formatTZS(g.outstanding) })}</span>}</span>
+                    <span className="text-right tabular-nums">{formatTZS(g.total)}{g.outstanding > 0 && <span className="block font-semibold text-rose-700">{t("owes {amount}", { amount: formatTZS(g.outstanding) })}</span>}</span>
                   </div>
                 </Link>
               </li>

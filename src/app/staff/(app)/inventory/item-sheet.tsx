@@ -42,7 +42,7 @@ export function ItemSheet({ item, perms, setup, onClose, initial }: { item: Inve
           {/* Pulled back under the tile (size-11 / sm:size-12 + gap-3.5) and over the close button's room (pr-8). */}
           <div className="relative -mr-8 -ml-[3.625rem] sm:-ml-[3.875rem]">
             {/* `dark`: on the dark band the level chip takes its night-mode colours. */}
-            <div className="dark mt-2 flex items-end justify-between gap-3">
+            <div className="mt-2 flex items-end justify-between gap-3">
               <p className="text-3xl font-semibold tabular-nums tracking-tight">{formatQty(item.quantity, item.unit, t)}</p>
               <span className={cn("mb-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold", lv.chip)}><span className={cn("size-1.5 rounded-full", lv.dot)} />{t(lv.label)}</span>
             </div>
@@ -93,7 +93,7 @@ function Preview({ before, change, unit, label }: { before: number; change: numb
   const after = round3(before + change);
   return (
     <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border/70 bg-border/60 text-center">
-      {([[t.ctx("stock", "Now"), formatQty(before, unit, t), ""], [label, `${change >= 0 ? "+" : "−"}${formatQty(Math.abs(change), unit, t)}`, change >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"], [t("Becomes"), formatQty(after, unit, t), after < 0 ? "text-rose-600" : ""]] as const).map(([k, v, c]) => (
+      {([[t.ctx("stock", "Now"), formatQty(before, unit, t), ""], [label, `${change >= 0 ? "+" : "−"}${formatQty(Math.abs(change), unit, t)}`, change >= 0 ? "text-emerald-700" : "text-rose-700"], [t("Becomes"), formatQty(after, unit, t), after < 0 ? "text-rose-700" : ""]] as const).map(([k, v, c]) => (
         <div key={k} className="bg-card px-2 py-2"><p className="text-[10px] uppercase tracking-wider text-muted-foreground">{k}</p><p className={cn("truncate text-sm font-semibold tabular-nums", c)}>{v}</p></div>
       ))}
     </div>
@@ -177,7 +177,7 @@ function WasteForm({ item, approver, onDone }: { item: InventoryRow; approver: b
       <div className="flex flex-wrap gap-1.5">{WASTE_REASONS.map((r) => <Chip key={r.code} tone="rose" on={reason === r.code} onClick={() => setReason(r.code)}>{t(r.label)}</Chip>)}</div>
       <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("What happened? e.g. fridge off overnight")} className={field} />
       {q > 0 && <Preview before={item.quantity} change={-q} unit={item.unit} label={t("Waste")} />}
-      {!approver && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">{t("A manager approves waste — the stock drops once it is approved.")}</p>}
+      {!approver && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800">{t("A manager approves waste — the stock drops once it is approved.")}</p>}
       <GoldButton pending={pending} disabled={q <= 0 || q > item.quantity} onClick={go} className="w-full">{approver ? t("Record waste") : t("Send to the manager")}</GoldButton>
     </div>
   );
@@ -245,13 +245,13 @@ export function MovementList({ rows, compact }: { rows: MovementRow[]; compact?:
         return (
           <li key={m.id} className="flex items-start gap-3 py-2.5">
             <span className={cn("mt-0.5 grid size-8 shrink-0 place-items-center rounded-xl text-[11px] font-bold",
-              m.status === "PENDING" ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : m.status === "REJECTED" ? "bg-muted text-muted-foreground" : plus ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-rose-500/10 text-rose-700 dark:text-rose-300")}>
+              m.status === "PENDING" ? "bg-amber-500/15 text-amber-700" : m.status === "REJECTED" ? "bg-muted text-muted-foreground" : plus ? "bg-emerald-500/12 text-emerald-700" : "bg-rose-500/10 text-rose-700")}>
               {plus ? "+" : "−"}
             </span>
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <span className="truncate text-sm font-medium">{compact ? kindText : m.item.name}</span>
-                <span className={cn("text-sm font-semibold tabular-nums", m.status !== "POSTED" ? "text-muted-foreground" : plus ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400")}>
+                <span className={cn("text-sm font-semibold tabular-nums", m.status !== "POSTED" ? "text-muted-foreground" : plus ? "text-emerald-700" : "text-rose-700")}>
                   {plus ? "+" : "−"}{formatQty(Math.abs(m.change), m.unit, t)}
                 </span>
               </p>
@@ -264,7 +264,7 @@ export function MovementList({ rows, compact }: { rows: MovementRow[]; compact?:
               <p className="text-[11px] text-muted-foreground/80">
                 {t.dateTime(m.at)} · {m.by === "System" ? t("System") : m.by}{m.byRole ? ` (${t(m.byRole)})` : ""}
                 {m.doneBy ? <DoneByDeveloper text={m.doneBy} /> : null}
-                {m.status === "PENDING" && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px font-semibold text-amber-700 dark:text-amber-300">{t("waiting for approval")}</span>}
+                {m.status === "PENDING" && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 py-px font-semibold text-amber-700">{t("waiting for approval")}</span>}
                 {m.status === "REJECTED" && <span className="ml-1.5 rounded-full bg-muted px-1.5 py-px font-semibold">{t("rejected by {name}", { name: m.approvedBy ?? "" })}{m.decisionNote ? ` — ${m.decisionNote}` : ""}</span>}
                 {m.status === "POSTED" && (m.kind === "WASTE" || m.kind === "RECEIVE") && m.approvedBy && <span> · {bought ? t("final approval by {name}", { name: m.approvedBy }) : t("approved by {name}", { name: m.approvedBy })}</span>}
               </p>

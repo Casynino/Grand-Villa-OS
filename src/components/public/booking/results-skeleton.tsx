@@ -13,7 +13,7 @@ export async function ResultsSkeleton({ rows = 3 }: { rows?: number }) {
       <span className="sr-only">{t("Checking live availability…")}</span>
       <div className="flex items-center gap-3 border-b border-pub-line pb-4" aria-hidden="true">
         <span className="pub-live-dot relative inline-block size-1.5 rounded-full bg-gold after:absolute after:inset-0 after:rounded-full after:bg-gold" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-pub-muted sm:text-[11px]">{t("Checking live availability")}</span>
+        <span className="tabular-nums text-[13px] text-pub-muted sm:text-[13px]">{t("Checking live availability")}</span>
       </div>
       <div className="mt-6 space-y-5 sm:mt-8 sm:space-y-6">
         {Array.from({ length: rows }, (_, i) => (

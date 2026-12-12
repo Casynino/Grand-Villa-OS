@@ -42,7 +42,7 @@ export async function WaitersToday({ rows }: { rows: WaiterDay[] }) {
               </div>
               {(r.active > 0 || r.tables.length > 0) && (
                 <div className="mt-2 flex flex-wrap gap-1.5 pl-10.5 text-[11px]">
-                  {r.active > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 font-medium tabular-nums text-sky-700 dark:text-sky-300"><HandPlatter className="size-3" />{t("{n} still going", { n: r.active })}</span>}
+                  {r.active > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 font-medium tabular-nums text-sky-700"><HandPlatter className="size-3" />{t("{n} still going", { n: r.active })}</span>}
                   {r.tables.length > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-muted-foreground"><Armchair className="size-3" />{r.tables.map((x) => t(x)).join(", ")}</span>}
                 </div>
               )}

@@ -60,7 +60,7 @@ function Bars({ rows, value, today, fmt, tone, label, empty, t }: { rows: Week["
               </div>
             </div>
             <span className={cn("h-px w-full", "bg-border")} />
-            <span className={cn("text-[10.5px] font-medium", r.day === today ? "font-semibold text-[oklch(0.55_0.11_75)] dark:text-[#f0cf86]" : "text-muted-foreground")}>{r.day === today ? t("Today") : wd(r.day, t)}</span>
+            <span className={cn("text-[10.5px] font-medium", r.day === today ? "font-semibold text-(--staff-gold)" : "text-muted-foreground")}>{r.day === today ? t("Today") : wd(r.day, t)}</span>
           </div>
         );
       })}
@@ -77,9 +77,9 @@ export async function MyWeek({ week }: { week: Week }) {
   const longest = rows.reduce((b, r) => (r.minutes > b.minutes ? r : b), rows[0]);
   const worked = rows.filter((r) => r.minutes > 0).length;
   const facts = [
-    { icon: Clock, tone: "bg-sky-500/12 text-sky-600 dark:text-sky-300", label: t("On shift"), value: dur(totals.minutes, t), sub: t("{n} of 7 days", { n: worked }) },
-    { icon: DoorOpen, tone: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-300", label: t("Guests checked in"), value: String(totals.checkIns), sub: t("{n} checked out", { n: totals.checkOuts }) },
-    { icon: ConciergeBell, tone: "bg-violet-500/12 text-violet-600 dark:text-violet-300", label: t("Guest requests"), value: String(totals.requests), sub: t("you took care of") },
+    { icon: Clock, tone: "bg-sky-500/12 text-sky-700", label: t("On shift"), value: dur(totals.minutes, t), sub: t("{n} of 7 days", { n: worked }) },
+    { icon: DoorOpen, tone: "bg-emerald-500/12 text-emerald-700", label: t("Guests checked in"), value: String(totals.checkIns), sub: t("{n} checked out", { n: totals.checkOuts }) },
+    { icon: ConciergeBell, tone: "bg-violet-500/12 text-violet-700", label: t("Guest requests"), value: String(totals.requests), sub: t("you took care of") },
   ];
   const highlights = [
     guests(busiest) > 0 && t("Your busiest day: {day} — {in} in, {out} out", { day: wd(busiest.day, t), in: busiest.checkIns, out: busiest.checkOuts }),
@@ -91,7 +91,7 @@ export async function MyWeek({ week }: { week: Week }) {
     <section className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold"><CalendarCheck className="size-4 text-[oklch(0.62_0.11_78)]" />{t("Your week")}</h2>
+          <h2 className="flex items-center gap-2 text-base font-semibold"><CalendarCheck className="size-4 text-(--staff-gold)" />{t("Your week")}</h2>
           <p className="text-xs text-muted-foreground">{t("Your own work over the last 7 hotel days — from your records.")}</p>
         </div>
       </div>
@@ -100,7 +100,7 @@ export async function MyWeek({ week }: { week: Week }) {
           <div key={f.label} className="flex items-center gap-3 rounded-2xl bg-muted/40 px-3.5 py-3 ring-1 ring-inset ring-border/60">
             <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", f.tone)}><f.icon className="size-[18px]" /></span>
             <div className="min-w-0 leading-tight">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{f.label}</p>
+              <p className="text-xs font-semibold text-muted-foreground">{f.label}</p>
               <p className="mt-0.5 text-lg font-semibold tabular-nums [overflow-wrap:anywhere]">{f.value}</p>
               <p className="truncate text-[11px] text-muted-foreground">{f.sub}</p>
             </div>
@@ -120,7 +120,7 @@ export async function MyWeek({ week }: { week: Week }) {
       {highlights.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-2">
           {highlights.map((h) => (
-            <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.75_0.12_80)]/12 px-3 py-1.5 text-xs font-medium text-[oklch(0.45_0.09_75)] dark:text-[#f0cf86]"><Trophy className="size-3.5" />{h}</li>
+            <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.75_0.12_80)]/12 px-3 py-1.5 text-xs font-medium text-[oklch(0.45_0.09_75)]"><Trophy className="size-3.5" />{h}</li>
           ))}
         </ul>
       )}

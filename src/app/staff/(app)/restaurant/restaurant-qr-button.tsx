@@ -44,7 +44,7 @@ export function RestaurantQrButton({ qr }: { qr: RestaurantQr }) {
     <>
       <button type="button" onClick={() => setOpen(true)}
         className="group inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[oklch(0.72_0.12_80/0.45)] bg-card pl-1 pr-3 text-xs font-medium text-foreground/90 sm:h-9 sm:gap-2 sm:pl-1.5 sm:pr-3.5 sm:text-sm transition-colors hover:bg-[oklch(0.72_0.12_80/0.08)] hover:text-foreground">
-        <span className="grid size-6 place-items-center rounded-full bg-linear-to-br from-[oklch(0.85_0.1_84)] to-[oklch(0.68_0.12_76)] text-[oklch(0.2_0.03_60)] transition-transform group-hover:scale-105 sm:size-7"><QrCode className="size-3.5" /></span>
+        <span className="grid size-6 place-items-center rounded-full bg-[#d9c27a] text-[oklch(0.2_0.03_60)] transition-transform group-hover:scale-105 sm:size-7"><QrCode className="size-3.5" /></span>
         {t("Restaurant QR")}
       </button>
 
@@ -63,18 +63,18 @@ export function RestaurantQrButton({ qr }: { qr: RestaurantQr }) {
             </div>
             <div className="flex min-w-0 flex-col gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t("Put it at")}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{t("Put it at")}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {[msg("The entrance"), msg("The bar"), msg("Reception"), msg("Flyers & menus")].map((x) => (
-                    <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 px-2.5 py-1 text-xs"><MapPin className="size-3 text-[oklch(0.8_0.11_82)]" />{t(x)}</span>
+                    <span key={x} className="inline-flex items-center gap-1 rounded-full border border-border/70 px-2.5 py-1 text-xs"><MapPin className="size-3 text-(--staff-gold)" />{t(x)}</span>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t("Customers can")}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{t("Customers can")}</p>
                 <ul className="mt-2 space-y-2 text-sm">
-                  <li className="flex gap-2.5"><UtensilsCrossed className="mt-0.5 size-4 shrink-0 text-[oklch(0.8_0.11_82)]" /><span>{t.rich("<b>Eat here</b> <m>— say where they sit; the bill comes to them.</m>", { b: (c) => <b className="font-semibold">{c}</b>, m: (c) => <span className="text-muted-foreground">{c}</span> })}</span></li>
-                  <li className="flex gap-2.5"><ShoppingBag className="mt-0.5 size-4 shrink-0 text-[oklch(0.8_0.11_82)]" /><span>{t.rich("<b>Take out</b> <m>— with a delivery address, paid first with a payment screenshot.</m>", { b: (c) => <b className="font-semibold">{c}</b>, m: (c) => <span className="text-muted-foreground">{c}</span> })}</span></li>
+                  <li className="flex gap-2.5"><UtensilsCrossed className="mt-0.5 size-4 shrink-0 text-(--staff-gold)" /><span>{t.rich("<b>Eat here</b> <m>— say where they sit; the bill comes to them.</m>", { b: (c) => <b className="font-semibold">{c}</b>, m: (c) => <span className="text-muted-foreground">{c}</span> })}</span></li>
+                  <li className="flex gap-2.5"><ShoppingBag className="mt-0.5 size-4 shrink-0 text-(--staff-gold)" /><span>{t.rich("<b>Take out</b> <m>— with a delivery address, paid first with a payment screenshot.</m>", { b: (c) => <b className="font-semibold">{c}</b>, m: (c) => <span className="text-muted-foreground">{c}</span> })}</span></li>
                 </ul>
               </div>
               <div className="mt-auto grid grid-cols-2 gap-2">

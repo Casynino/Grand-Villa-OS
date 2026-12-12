@@ -78,7 +78,7 @@ function PaymentChoice({ way, setWay, later, online, phone, setPhone, after }: {
   return (
     <section aria-labelledby="pay-way">
       <p id="pay-way" className={heading}>{t("Payment")}</p>
-      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 overflow-hidden rounded-[22px] bg-(--vr-card) shadow-[0_18px_40px_-34px_rgba(29,23,18,0.85)] ring-1 ring-(--vr-line)">
+      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 overflow-hidden rounded-[22px] bg-(--vr-card) shadow-[0_18px_40px_-34px_rgba(27,35,28,0.85)] ring-1 ring-(--vr-line)">
         {online && (
           <WayRow on={way === "NOW"} onSelect={() => setWay("NOW")} icon={Smartphone} title={t("Pay now")} sub={<NetworkMarks label={null} compact />}>
             <PayNowDetails phone={phone} setPhone={setPhone} after={after} />
@@ -116,7 +116,7 @@ function PayNowDetails({ phone, setPhone, after }: { phone: string; setPhone: (v
   const ok = payPhoneOk(phone);
   const steps: { text: string; icon: typeof Receipt }[] = [{ text: msg("Check your phone"), icon: BellRing }, { text: msg("Enter your PIN"), icon: KeyRound }, after];
   return (
-    <div className="space-y-4 rounded-2xl bg-(--vr-card) p-3.5 shadow-[0_10px_28px_-22px_rgba(29,23,18,0.9)] ring-1 ring-(--vr-line)">
+    <div className="space-y-4 rounded-2xl bg-(--vr-card) p-3.5 shadow-[0_10px_28px_-22px_rgba(27,35,28,0.9)] ring-1 ring-(--vr-line)">
       <label className="block">
         <span className="text-[12px] font-medium text-(--vr-ink)/75">{t("Enter your number")}</span>
         <span className="relative mt-1 block">
@@ -254,7 +254,7 @@ function DeliveryAddress({ value, onChange }: { value: string; onChange: (v: str
 function Submit({ pending, disabled, onClick, children, paying }: { pending: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode; /** Paying now: a lock, in gold. */ paying?: boolean }) {
   return (
     <button type="button" disabled={pending || disabled} onClick={onClick}
-      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--vr-dark) text-[14.5px] font-semibold text-white shadow-[0_14px_30px_-18px_rgba(29,23,18,0.9)] transition hover:bg-black disabled:opacity-50">
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--vr-dark) text-[14.5px] font-semibold text-white shadow-[0_14px_30px_-18px_rgba(27,35,28,0.9)] transition hover:bg-black disabled:opacity-50">
       {pending ? <Loader2 className="size-4 animate-spin" /> : paying ? <Lock className="size-4 text-(--vr-gold)" /> : <Check className="size-4" />}{children}
     </button>
   );

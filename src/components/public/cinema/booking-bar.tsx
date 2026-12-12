@@ -69,7 +69,7 @@ function Stepper({
   tone?: "sheet" | "bar";
 }) {
   const btn = cn(
-    "grid size-11 place-items-center rounded-full border transition-colors duration-200 disabled:opacity-30 motion-reduce:transition-none",
+    "grid size-11 place-items-center rounded-[3px] border transition-colors duration-200 disabled:opacity-30 motion-reduce:transition-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
     tone === "bar" ? "border-white/20 hover:border-gold" : "border-pub-line hover:border-pub-fg/50",
   );
@@ -92,7 +92,7 @@ function Stepper({
 }
 
 /**
- * Desktop: one slim glass bar — dates, guests, room type and a slim "Check availability" button.
+ * Desktop: one slim bar — dates, guests, room type and a slim "Check availability" button.
  * The guests panel opens upward (the bar sits at the foot of the hero).
  */
 export function HeroBookingBar({ className, submitLabel, ...search }: StaySearchProps & { className?: string; submitLabel?: string }) {
@@ -116,10 +116,10 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
   }, [guestsOpen]);
 
   const cell =
-    "relative flex min-w-0 flex-col justify-center rounded-full px-5 py-2 transition-colors duration-200 hover:bg-white/[0.06] focus-within:bg-white/[0.08] motion-reduce:transition-none";
-  const divider = "before:absolute before:inset-y-3 before:left-0 before:w-px before:bg-white/15";
-  const label = "text-[10px] font-medium uppercase tracking-[0.22em] text-white/65";
-  const value = "mt-1 w-full min-w-0 truncate bg-transparent text-[15px] text-white outline-none [color-scheme:dark]";
+    "relative flex min-w-0 flex-col justify-center px-5 py-3 transition-colors duration-200 hover:bg-pub-fg/[0.03] focus-within:bg-pub-fg/[0.05] motion-reduce:transition-none";
+  const divider = "before:absolute before:inset-y-3 before:left-0 before:w-px before:bg-pub-line";
+  const label = "text-[13px] font-medium text-pub-muted";
+  const value = "mt-1 w-full min-w-0 truncate bg-transparent text-base font-semibold text-pub-fg outline-none";
 
   return (
     <form
@@ -128,8 +128,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
       role="search"
       aria-label={t("Check availability")}
       className={cn(
-        // Smoked glass with a light edge and a gold hairline on top (kit .pub-glass).
-        "pub-glass grid grid-cols-[1fr_1fr_1fr_1.1fr_auto] items-stretch gap-1 rounded-full p-1.5 pl-2 text-white",
+        "grid grid-cols-[1fr_1fr_1fr_1.1fr_auto] items-stretch rounded-md border border-pub-line bg-pub-raised text-pub-fg",
         className,
       )}
     >
@@ -156,7 +155,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
           aria-expanded={guestsOpen}
           aria-controls={`${id}-gp`}
           onClick={() => setGuestsOpen((o) => !o)}
-          className={cn(value, "text-left after:absolute after:inset-0 after:rounded-full focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-gold")}
+          className={cn(value, "text-left after:absolute after:inset-0  focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-gold")}
         >
           <span id={`${id}-gv`}>{s.guestsLabel}</span>
         </button>
@@ -167,11 +166,11 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
             id={`${id}-gp`}
             role="group"
             aria-label={t("Guests")}
-            className="absolute bottom-full left-0 z-30 mb-3 w-72 rounded-[1rem] border border-white/10 bg-night-raised/95 p-4 text-white shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
+            className="absolute bottom-full left-0 z-30 mb-3 w-72 rounded-md border border-pub-line bg-pub-raised p-4 text-pub-fg shadow-[0_16px_40px_-16px_rgb(29_42_33/0.35)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
           >
-            <Stepper tone="bar" label={t("Adults")} fewer={t("Fewer adults")} more={t("More adults")} value={s.adults} onChange={s.setAdults} min={LIMITS.adults[0]} max={LIMITS.adults[1]} />
-            <Stepper tone="bar" label={t("Children")} fewer={t("Fewer children")} more={t("More children")} value={s.kids} onChange={s.setKids} min={LIMITS.children[0]} max={LIMITS.children[1]} />
-            <button type="button" onClick={() => setGuestsOpen(false)} className={buttonClass({ variant: "glass", size: "sm", full: true, className: "mt-2" })}>
+            <Stepper label={t("Adults")} fewer={t("Fewer adults")} more={t("More adults")} value={s.adults} onChange={s.setAdults} min={LIMITS.adults[0]} max={LIMITS.adults[1]} />
+            <Stepper label={t("Children")} fewer={t("Fewer children")} more={t("More children")} value={s.kids} onChange={s.setKids} min={LIMITS.children[0]} max={LIMITS.children[1]} />
+            <button type="button" onClick={() => setGuestsOpen(false)} className={buttonClass({ variant: "secondary", size: "sm", full: true, className: "mt-2" })}>
               {t("Done")}
             </button>
           </div>
@@ -182,7 +181,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
         <label htmlFor={`${id}-type`} className={label}>
           {t("Room")}
         </label>
-        <select id={`${id}-type`} name="type" defaultValue="" className={cn(value, "cursor-pointer appearance-none [&>option]:bg-night-raised")}>
+        <select id={`${id}-type`} name="type" defaultValue="" className={cn(value, "cursor-pointer appearance-none [&>option]:bg-pub-raised")}>
           <option value="">{t("Any room type")}</option>
           {search.roomTypes.map((rt) => (
             <option key={rt.slug} value={rt.slug}>
@@ -192,7 +191,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
         </select>
       </div>
 
-      <button type="submit" className={buttonClass({ className: "mx-1 self-center px-5" })}>
+      <button type="submit" className={buttonClass({ className: "mx-3 self-center" })}>
         {submitLabel ? t(submitLabel) : t("Check availability")}
         <ArrowRight className="size-3.5 transition-transform duration-300 ease-pub group-hover/btn:translate-x-0.5 motion-reduce:transition-none" strokeWidth={1.6} aria-hidden="true" />
       </button>
@@ -257,7 +256,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
       <dialog
         ref={ref}
         aria-labelledby={`${id}-title`}
-        data-tone="night"
+        data-tone="paper"
         onClose={() => {
           document.documentElement.style.overflow = "";
           closed();
@@ -266,14 +265,14 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
         className={cn(
-          "fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92svh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[1.25rem] border-t border-white/10 bg-night-raised p-0 text-pub-fg",
+          "fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92svh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border-t border-pub-line bg-[var(--pub-paper)] p-0 text-pub-fg",
           "shadow-[0_-30px_80px_-20px_rgb(0_0_0/0.85)] backdrop:bg-black/65",
-          "sm:bottom-6 sm:mx-auto sm:max-w-lg sm:rounded-[1.25rem] sm:border",
+          "sm:bottom-6 sm:mx-auto sm:max-w-lg sm:rounded-lg sm:border",
           "open:motion-safe:animate-in open:motion-safe:fade-in open:motion-safe:slide-in-from-bottom-6 open:motion-safe:duration-300",
         )}
       >
         <div className="px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 sm:px-7 sm:pb-7 sm:pt-6">
-          <span aria-hidden="true" className="mx-auto block h-1 w-10 rounded-full bg-white/20 sm:hidden" />
+          <span aria-hidden="true" className="mx-auto block h-1 w-10 rounded-full bg-pub-line sm:hidden" />
           <div className="mt-3 flex items-start justify-between gap-4 sm:mt-0">
             <div>
               <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Book direct")}</p>
@@ -306,7 +305,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
                   max={search.maxDate}
                   value={s.checkIn}
                   onChange={(e) => s.onCheckIn(e.target.value)}
-                  className={cn(field.input, "min-w-0 appearance-none px-3 text-left [color-scheme:dark]")}
+                  className={cn(field.input, "min-w-0 appearance-none px-3 text-left")}
                 />
               </div>
               <div className="min-w-0">
@@ -322,7 +321,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
                   max={s.maxOut}
                   value={s.checkOut}
                   onChange={(e) => s.setCheckOut(e.target.value)}
-                  className={cn(field.input, "min-w-0 appearance-none px-3 text-left [color-scheme:dark]")}
+                  className={cn(field.input, "min-w-0 appearance-none px-3 text-left")}
                 />
               </div>
             </div>
@@ -341,7 +340,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
               <label htmlFor={`${id}-type`} className={field.label}>
                 {t("Room type")}
               </label>
-              <select id={`${id}-type`} name="type" defaultValue="" className={cn(field.input, "cursor-pointer appearance-none [&>option]:bg-night-raised")}>
+              <select id={`${id}-type`} name="type" defaultValue="" className={cn(field.input, "cursor-pointer appearance-none [&>option]:bg-pub-raised")}>
                 <option value="">{t("Any room type")}</option>
                 {search.roomTypes.map((rt) => (
                   <option key={rt.slug} value={rt.slug}>

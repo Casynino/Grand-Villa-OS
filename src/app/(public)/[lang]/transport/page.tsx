@@ -10,26 +10,19 @@ import { ILLUSTRATIVE } from "@/components/public/content";
 import {
   Accent,
   Actions,
-  Atmosphere,
-  HOTEL_COORDS,
-  Heading,
+      Heading,
   HudLabel,
-  IllustrativeTag,
-  LinkButton,
-  MediaFrame,
-  PriceTag,
+    LinkButton,
+    PriceTag,
   Reveal,
   Section,
-  SectionIndex,
-  SectionIntro,
+    SectionIntro,
   TextLink,
-  containers,
-  rhythm,
+    rhythm,
   typeScale,
 } from "@/components/public/kit";
 import { ClosingBand } from "@/components/public/closing-band";
 import { PageHero } from "@/components/public/page-hero";
-import { RouteMap } from "@/components/public/services/route-line";
 import { Steps } from "@/components/public/services/steps";
 import { TransportRequest } from "@/components/public/transport-request";
 import { altZh } from "@/components/public/content.zh-CN";
@@ -66,8 +59,7 @@ export default async function TransportPage({ params, searchParams }: PageProps<
   const external = contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const newTab = contact.external && <span className="sr-only"> {t("(opens in a new tab)")}</span>;
   const call = s.whatsapp && s.phone ? { href: telHref(s.phone), label: t("Call {phone}", { phone: s.phone }) } : null;
-  const distance = t("About {airportKm} km", { airportKm: c.facts.airportKm });
-  const backdrop = ILLUSTRATIVE.darCoastAerial;
+  const km = c.facts.airportKm;
   // The site's own photo descriptions, in the visitor's language.
   const alt = (a: string) => (t.locale === "zh-CN" ? altZh(a) : a);
 
@@ -81,8 +73,7 @@ export default async function TransportPage({ params, searchParams }: PageProps<
         focal="50% 60%"
         scrim="strong"
         id="transport-title"
-        meta={<>JNIA → {s.hotelName} · {distance}</>}
-        intro={<p>{t("About {airportKm} km from the airport to our door — with a hotel driver waiting at arrivals.", { airportKm: c.facts.airportKm })}</p>}
+        intro={<p>{km > 0 ? t("About {airportKm} km from the airport to our door — with a hotel driver waiting at arrivals.", { airportKm: km }) : t("Tell us your flight or pickup time and we will let you know how we can help with the ride.")}</p>}
       >
         {pickup && (
           <PriceTag className="mt-6" amount={pickup.price} from={isFromPrice(pickup.type, pickup.options.length)} unit={t("pickup")} />
@@ -101,7 +92,6 @@ export default async function TransportPage({ params, searchParams }: PageProps<
         tone="night"
         pattern="contour"
         labelledBy="how-title"
-        marker={{ index: 1, label: t("The route"), aside: <HudLabel tick={false}>JNIA → Makumbusho</HudLabel> }}
       >
         <Reveal>
           <SectionIntro
@@ -110,15 +100,6 @@ export default async function TransportPage({ params, searchParams }: PageProps<
             id="how-title"
             title={t.rich("From arrivals <accent>to our door</accent>", { accent: (x) => <Accent>{x}</Accent> })}
             lede={t("Airport pickups, drop-offs and trips around Dar es Salaam with the hotel’s own drivers.")}
-          />
-        </Reveal>
-        <Reveal className="mt-10 sm:mt-14">
-          <RouteMap
-            airport={t("Julius Nyerere International Airport")}
-            hotel={s.hotelName}
-            coords={HOTEL_COORDS.label}
-            distance={distance}
-            className="mx-auto max-w-6xl"
           />
         </Reveal>
         <Reveal className="mt-12 sm:mt-16 lg:mt-20">
@@ -134,26 +115,8 @@ export default async function TransportPage({ params, searchParams }: PageProps<
       </Section>
 
       {/* #request · the request console in glass, over the city. */}
-      <section id="request" data-tone="night" aria-labelledby="request-title" className="relative isolate scroll-mt-header overflow-clip bg-night text-pub-fg">
-        <div className="absolute inset-x-0 top-0 -z-10 h-[34rem] sm:h-[40rem] lg:h-[46rem]">
-          <MediaFrame src={backdrop.src} alt="" ratio="fill" sizes="100vw" focal="60% 40%" illustrative={false} />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--pub-night)_0%,rgb(15_12_9/0.78)_12%,rgb(15_12_9/0.62)_32%,rgb(15_12_9/0.72)_62%,var(--pub-night)_100%)]"
-          />
-          {/* Stock photo: the honest tag sits above the scrim. */}
-          <IllustrativeTag className="absolute right-4 top-4 sm:right-8 sm:top-8" />
-        </div>
-        <Atmosphere tone="night" atmosphere="calm" pattern="grid" />
-        <div className={cn(containers.default, "py-16 sm:py-20 lg:py-28")}>
-          <SectionIndex
-            index={2}
-            label={t("Request")}
-            aside={services.length > 0 ? <HudLabel tick={false}>{t("{n} services", { n: String(services.length).padStart(2, "0") })}</HudLabel> : undefined}
-            className="mb-8 sm:mb-10 lg:mb-14"
-          />
+      <Section id="request" labelledBy="request-title">
           <SectionIntro
-            eyebrow={t("Request transport")}
             id="request-title"
             title={t("Tell us where and when")}
             lede={t("No account needed. We call or WhatsApp you to confirm — your request is confirmed only then.")}
@@ -186,17 +149,16 @@ export default async function TransportPage({ params, searchParams }: PageProps<
               </div>
             )}
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* What next, when the trip is today: the closing moment at the hotel's own gate (where the driver brings you). */}
-      <ClosingBand image="/images/exterior/exterior-02.webp" focal="62% 50%" labelledBy="today-title">
-        {s.receptionHours && <HudLabel className="mb-5 justify-center text-white/75">{t("Reception · {hours}", { hours: t(s.receptionHours) })}</HudLabel>}
-        <Heading id="today-title" className="mx-auto max-w-xl">
+      <ClosingBand image="/images/villa/arrival.webp" focal="62% 50%" labelledBy="today-title">
+        {s.receptionHours && <HudLabel className="mb-5">{t("Reception · {hours}", { hours: t(s.receptionHours) })}</HudLabel>}
+        <Heading id="today-title" className="max-w-xl">
           {t.rich("Travelling <accent>today?</accent>", { accent: (x) => <Accent>{x}</Accent> })}
         </Heading>
-        <p className={cn(typeScale.lede, "mx-auto mt-4 max-w-md text-pub-muted")}>{t("Call or WhatsApp us — we arrange it directly.")}</p>
-        <Actions align="center" className={rhythm.beforeActions}>
+        <p className={cn(typeScale.lede, "mt-4 max-w-md text-pub-muted")}>{t("Call or WhatsApp us — we arrange it directly.")}</p>
+        <Actions className={rhythm.beforeActions}>
           <LinkButton href={contact.href} {...external}>
             {contact.label}
             {newTab}

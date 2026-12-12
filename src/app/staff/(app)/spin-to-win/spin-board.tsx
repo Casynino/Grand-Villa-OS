@@ -48,11 +48,11 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
     <div className="w-full space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"><Gift className="size-4" />{t("Gifts for checked-in guests")}</p>
+          <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><Gift className="size-4" />{t("Gifts for checked-in guests")}</p>
           <h1 className="font-display text-3xl font-semibold">{t("Spin to Win")}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Each room has its own Spin to Win card. A guest checked in to the room scans it and spins: up to two treats from the restaurant menu a stay — nothing to pay, never on the bill. When they have finished, all their gifts come to the restaurant as one order. When nobody is checked in, the card gives nothing.")}</p>
         </div>
-        <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", running ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>{state}</span>
+        <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", running ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{state}</span>
       </div>
 
       {/* What was given — its own numbers, never part of income */}
@@ -64,7 +64,7 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
 
       <Tabs defaultValue={firstTab} className="print:block">
         <TabsList className="print:hidden">
-          <TabsTrigger value="given">{t("Given")}{look > 0 && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">{look}</span>}</TabsTrigger>
+          <TabsTrigger value="given">{t("Given")}{look > 0 && <span className="ml-1.5 rounded-full bg-amber-500/15 px-1.5 text-[11px] font-semibold text-amber-700">{look}</span>}</TabsTrigger>
           <TabsTrigger value="setup">{t("Set-up")}</TabsTrigger>
           <TabsTrigger value="gifts">{t("Gifts")}</TabsTrigger>
           <TabsTrigger value="cards">{t("Room cards")}</TabsTrigger>
@@ -73,7 +73,7 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
         <TabsContent value="given" className="space-y-4 print:hidden">
           {look > 0 && (
             <section className={cn(box, "border-amber-500/40")}>
-              <p className="flex items-center gap-2 font-semibold"><CircleAlert className="size-4 text-amber-600" />{t("Needs a look")}</p>
+              <p className="flex items-center gap-2 font-semibold"><CircleAlert className="size-4 text-amber-700" />{t("Needs a look")}</p>
               <ul className="mt-2 space-y-1.5 text-sm">
                 {noGift.map((n) => <li key={n.id}>{t("Room {room} could not spin — no gift was available ({when}). Check the menu and the stores; the guest's spin was not used.", { room: n.room ?? "—", when: when(n.at) })}</li>)}
                 {unclaimed.map((u) => <li key={u.id}>{t("Room {room} · {guest} won {gift} and has not sent it to the restaurant yet ({when}). They send it from the same card — a kind reminder helps.", { room: u.room, guest: u.guest, gift: u.gifts.join(" + "), when: when(u.at) })}</li>)}
@@ -95,7 +95,7 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
                         <td className="py-2 pr-3 whitespace-nowrap text-muted-foreground">{when(r.at)}</td>
                         <td className="py-2 pr-3"><span className="font-semibold">{r.room}</span> <span className="text-muted-foreground">· {r.guest}</span></td>
                         <td className="py-2 pr-3">{r.name} <span className="text-xs text-muted-foreground">· {t("gift {n} of {total}", { n: r.gift, total: r.of })}</span></td>
-                        <td className="py-2 pr-3">{r.where === "ROOM" ? t("To the room") : r.where === "RESTAURANT" ? t("At the restaurant") : r.where === "DECLINED" ? <span className="text-muted-foreground">{t("Not taken")}</span> : r.where === "LEFT" ? <span className="text-muted-foreground">{t("Not sent — guest left")}</span> : <span className="text-amber-700 dark:text-amber-300">{t("Not sent yet")}</span>}</td>
+                        <td className="py-2 pr-3">{r.where === "ROOM" ? t("To the room") : r.where === "RESTAURANT" ? t("At the restaurant") : r.where === "DECLINED" ? <span className="text-muted-foreground">{t("Not taken")}</span> : r.where === "LEFT" ? <span className="text-muted-foreground">{t("Not sent — guest left")}</span> : <span className="text-amber-700">{t("Not sent yet")}</span>}</td>
                         <td className="py-2 pr-3 whitespace-nowrap">{r.order ? <>{r.order} <span className="text-xs text-muted-foreground">· {t(orderWord(r.status))}</span></> : "—"}</td>
                         <td className="py-2 text-right tabular-nums">{r.where === "DECLINED" || r.where === "LEFT" ? "—" : formatTZS(r.value)}</td>
                       </tr>
@@ -276,7 +276,7 @@ function Gifts({ gifts, canManage, limit }: { gifts: GiftRow[]; canManage: boole
               <span className="block truncate text-xs text-muted-foreground">{g.category} · {formatTZS(g.price)}{g.gift && g.value !== g.price ? ` · ${t("worth {amount} as a gift", { amount: formatTZS(g.value) })}` : ""}</span>
             </span>
             <span className="flex shrink-0 items-center gap-2">
-              <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", g.gift ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>{g.gift ? (g.choice === "ALWAYS" ? t("Gift · chosen") : t("Gift")) : why(g)}</span>
+              <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", g.gift ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{g.gift ? (g.choice === "ALWAYS" ? t("Gift · chosen") : t("Gift")) : why(g)}</span>
               {canManage && <Button size="sm" variant="ghost" className="h-8 px-2 text-xs" onClick={() => open(g)}>{t("Change")}</Button>}
             </span>
           </li>

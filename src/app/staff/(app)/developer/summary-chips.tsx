@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 export type ChipTone = "rose" | "amber" | "emerald" | "slate";
 
 const TONE: Record<ChipTone, string> = {
-  rose: "bg-rose-500/12 text-rose-700 ring-rose-500/30 dark:text-rose-300",
-  amber: "bg-amber-500/14 text-amber-800 ring-amber-500/35 dark:text-amber-300",
-  emerald: "bg-emerald-500/12 text-emerald-700 ring-emerald-500/30 dark:text-emerald-300",
+  rose: "bg-rose-500/12 text-rose-700 ring-rose-500/30",
+  amber: "bg-amber-500/14 text-amber-800 ring-amber-500/35",
+  emerald: "bg-emerald-500/12 text-emerald-700 ring-emerald-500/30",
   slate: "bg-muted text-foreground/80 ring-border",
 };
 

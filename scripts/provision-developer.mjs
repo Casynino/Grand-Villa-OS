@@ -263,7 +263,7 @@ async function inTransaction(steps) {
   try {
     await client.query("SET LOCAL TIME ZONE 'UTC'"); // the app keeps its times in UTC; now() must mean the same here
     await client.query("SET LOCAL lock_timeout = '15s'");
-    await client.query("SELECT pg_advisory_xact_lock(hashtext('vegas:developer-setup'))"); // two setups never run at the same moment
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('gvh:developer-setup'))"); // two setups never run at the same moment
     const result = await steps();
     await client.query("COMMIT");
     return result;

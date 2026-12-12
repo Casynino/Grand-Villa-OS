@@ -90,7 +90,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
         {o.status !== "CANCELLED" && <Link href={`/staff/restaurant-bill?order=${o.id}`} className={buttonVariants({ size: "sm" })}><Printer />{["COMPLETED", "COLLECTED"].includes(o.status) ? t("Print / download receipt") : t("Print / download bill")}</Link>}
       </div>
 
-      <section className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#2a1d10] via-[#1c1610] to-[#141a24] p-5 text-white sm:p-6">
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#1a2e1d] via-[#19221a] to-[#172119] p-5 text-white sm:p-6">
         <p className="font-mono text-xs text-white/60">{t("ORDER #{no} · {number}", { no: o.number.replace(/^ORD-\d{4}-0*/, ""), number: o.number })}</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -105,7 +105,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
               </p>
             )}
           </div>
-          <span className={cn("rounded-full px-3 py-1 text-sm font-bold", o.status === "CANCELLED" ? "bg-rose-500/25 text-rose-100" : ["COMPLETED", "COLLECTED"].includes(o.status) ? "bg-white/15" : "bg-amber-400 text-[#1a1206]")}>{t(STATUS_LABEL[o.status])}</span>
+          <span className={cn("rounded-full px-3 py-1 text-sm font-bold", o.status === "CANCELLED" ? "bg-rose-500/25 text-rose-100" : ["COMPLETED", "COLLECTED"].includes(o.status) ? "bg-white/15" : "bg-amber-400 text-[#0f2012]")}>{t(STATUS_LABEL[o.status])}</span>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           {[[t("Created"), `${time(t, o.createdAt)} · ${day(t, o.createdAt)}`], [t("Waited to accept"), gap(t, o.createdAt, o.acceptedAt)], [t("Preparation"), gap(t, o.acceptedAt, o.readyAt)], [t("Serving"), gap(t, o.readyAt, o.deliveredAt)]].map(([k, v]) => (
@@ -120,18 +120,18 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
             <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><UtensilsCrossed className="size-4" />{t("What was ordered")}</h2>
             {[[t("Food"), food], [t("Drinks"), drinks]].filter(([, xs]) => (xs as typeof food).length).map(([title, xs]) => (
               <div key={title as string} className="mt-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title as string}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{title as string}</p>
                 <ul className="mt-1 divide-y divide-border/60">
                   {(xs as typeof food).map((i) => (
                     <li key={i.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                      <span><span className="font-semibold tabular-nums">{i.quantity} ×</span> {orderItemName(i, t)}{i.preparedAt && <span className="ml-2 text-[11px] text-emerald-600 dark:text-emerald-400">{t("done {time}", { time: time(t, i.preparedAt) })}</span>}</span>
+                      <span><span className="font-semibold tabular-nums">{i.quantity} ×</span> {orderItemName(i, t)}{i.preparedAt && <span className="ml-2 text-[11px] text-emerald-700">{t("done {time}", { time: time(t, i.preparedAt) })}</span>}</span>
                       {money && <span className="shrink-0 tabular-nums text-muted-foreground">{formatTZS(i.lineTotal)}</span>}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
-            {o.notes && <p className="mt-3 rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-200">“{o.notes}”</p>}
+            {o.notes && <p className="mt-3 rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-800">“{o.notes}”</p>}
             {money && (
               <dl className="mt-3 space-y-1 border-t border-dashed border-border pt-3 text-sm">
                 {o.foodSubtotal > 0 && <div className="flex justify-between text-muted-foreground"><dt>{t("Food")}</dt><dd className="tabular-nums">{formatTZS(o.foodSubtotal)}</dd></div>}
@@ -147,7 +147,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
             <section className="rounded-3xl border border-border/70 bg-card p-5">
               <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><Wallet className="size-4" />{t("Payment")}</h2>
               <p className={cn("mt-3 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium",
-                o.settlement === "ROOM" ? "bg-violet-500/10 text-violet-800 dark:text-violet-200" : o.paymentStatus === "PAID" ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-200" : o.paymentStatus === "PENDING_CONFIRMATION" ? "bg-amber-500/10 text-amber-800 dark:text-amber-200" : "bg-rose-500/10 text-rose-800 dark:text-rose-200")}>
+                o.settlement === "ROOM" ? "bg-violet-500/10 text-violet-800" : o.paymentStatus === "PAID" ? "bg-emerald-500/10 text-emerald-800" : o.paymentStatus === "PENDING_CONFIRMATION" ? "bg-amber-500/10 text-amber-800" : "bg-rose-500/10 text-rose-800")}>
                 {o.settlement === "ROOM" ? <BedDouble className="size-4" /> : <Wallet className="size-4" />}
                 {o.settlement === "ROOM" ? t("On Room {room}'s bill — paid at check-out", { room: o.roomNumber ?? "" })
                   : o.paymentStatus === "PAID" ? t("Paid {amount}", { amount: formatTZS(o.paidAmount) })
@@ -162,7 +162,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
                     <li key={p.id} className={cn("rounded-xl border border-border/70 px-3 py-2 text-xs", p.status !== "POSTED" && "opacity-70")}>
                       <p className={cn("flex justify-between gap-2 text-sm font-semibold", p.status !== "POSTED" && "line-through")}><span>{p.status !== "POSTED" ? t("Reversed") : t("Paid")}</span><span className="tabular-nums">{formatTZS(p.amount)}</span></p>
                       <p className="text-muted-foreground">{t("Mobile money")}{p.collectedBy && p.collectedById !== ONLINE_RECORDER_ID ? ` · ${t("sent by {name}", { name: p.collectedBy.fullName.replace(/\s*\(.*\)/, "") })}` : ` · ${t("from the customer's phone")}`} · {time(t, p.collectedAt)} · {day(t, p.collectedAt)}</p>
-                      {p.status !== "POSTED" && <p className="text-rose-600 dark:text-rose-300">{p.reverseReason ?? t("Reversed")}</p>}
+                      {p.status !== "POSTED" && <p className="text-rose-700">{p.reverseReason ?? t("Reversed")}</p>}
                     </li>
                   ) : (
                     <li key={p.id} className={cn("rounded-xl border border-border/70 px-3 py-2 text-xs", p.status !== "POSTED" && "opacity-70")}>
@@ -170,7 +170,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
                       <p className="text-muted-foreground">{p.atCounter
                         ? <>{t("Recorded at the Restaurant Counter")}{p.handedOverBy ? ` · ${t("brought by {name}", { name: p.handedOverBy.fullName.replace(/\s*\(.*\)/, "") })}` : ""}</>
                         : <>{t("Collected by {name}", { name: p.collectedBy?.fullName.replace(/\s*\(.*\)/, "") ?? "—" })}{p.collectedByRole ? ` (${t(p.collectedByRole)})` : ""}</>} · {time(t, p.collectedAt)} · {day(t, p.collectedAt)}</p>
-                      <p className={p.status !== "POSTED" ? "text-rose-600 dark:text-rose-300" : p.confirmedAt ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"}>
+                      <p className={p.status !== "POSTED" ? "text-rose-700" : p.confirmedAt ? "text-emerald-700" : "text-amber-700"}>
                         {p.status !== "POSTED" ? `${p.reverseReason ?? t("Reversed")}${p.reversedBy ? ` — ${p.reversedBy.fullName.replace(/\s*\(.*\)/, "")}` : ""}`
                           : p.confirmedAt ? `${p.confirmedBy ? `${t("Confirmed by {name}", { name: p.confirmedBy.fullName.replace(/\s*\(.*\)/, "") })}${p.confirmedByRole ? ` (${t(p.confirmedByRole)})` : ""}` : p.online ? t("Paid online — recorded automatically") : t("Confirmed")} · ${time(t, p.confirmedAt)}` : t("Waiting to be confirmed")}
                       </p>
@@ -181,7 +181,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
               {o.reservation && <Link href={`/staff/reservations/${o.reservation.id}`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"><Package className="size-4" />{o.reservation.reference} · {t("the guest's bill")}</Link>}
               {o.sales.length > 0 && (
                 <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
-                  {o.sales.map((s) => <li key={s.id} className={cn("flex justify-between gap-2", s.isVoided && "line-through")}><span>{t(SALE_KIND[s.kind] ?? s.kind.toLowerCase().replace("_", " "))} · {t(s.account.name)} · {s.recordedBy.fullName.replace(/\s*\(.*\)/, "")}</span><span className="tabular-nums">{formatTZS(s.amount)}</span></li>)}
+                  {o.sales.map((s) => <li key={s.id} className={cn("flex justify-between gap-2", s.isVoided && "line-through")}><span>{t(SALE_KIND[s.kind] ?? s.kind.toLowerCase().replace("_",""))} · {t(s.account.name)} · {s.recordedBy.fullName.replace(/\s*\(.*\)/, "")}</span><span className="tabular-nums">{formatTZS(s.amount)}</span></li>)}
                 </ul>
               )}
               {o.charges.length > 0 && (
@@ -196,8 +196,8 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-muted-foreground"><HandPlatter className="size-4" />{t("Waiters")}</h2>
               {!["COMPLETED", "COLLECTED", "CANCELLED"].includes(o.status) && (o.assignedTo
-                ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300"><UserRoundCheck className="size-3.5" />{t("Waiter · {name}", { name: first(o.assignedTo.fullName) })}</span>
-                : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300"><UserRoundSearch className="size-3.5" />{t("No waiter yet")}</span>)}
+                ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700"><UserRoundCheck className="size-3.5" />{t("Waiter · {name}", { name: first(o.assignedTo.fullName) })}</span>
+                : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700"><UserRoundSearch className="size-3.5" />{t("No waiter yet")}</span>)}
             </div>
             {waiters.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">{o.assignedTo ? t("{name} is serving it.", { name: first(o.assignedTo.fullName) }) : t("No waiter on this order.")}</p> : (
               <ol className="mt-3 space-y-2.5">
@@ -251,7 +251,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
               );
             })}
           </ol>
-          {o.status === "CANCELLED" && o.cancelReason && <p className="mt-4 rounded-xl bg-rose-500/10 px-3 py-2 text-sm text-rose-800 dark:text-rose-200">{o.cancelledBy ? t("Cancelled by {name}: {reason}", { name: o.cancelledBy.fullName, reason: o.cancelReason }) : t("Cancelled: {reason}", { reason: o.cancelReason })}{cancelTag && <DoneByDeveloper text={cancelTag} />}</p>}
+          {o.status === "CANCELLED" && o.cancelReason && <p className="mt-4 rounded-xl bg-rose-500/10 px-3 py-2 text-sm text-rose-800">{o.cancelledBy ? t("Cancelled by {name}: {reason}", { name: o.cancelledBy.fullName, reason: o.cancelReason }) : t("Cancelled: {reason}", { reason: o.cancelReason })}{cancelTag && <DoneByDeveloper text={cancelTag} />}</p>}
         </section>
       </div>
     </div>

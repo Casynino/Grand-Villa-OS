@@ -26,14 +26,14 @@ export function ConsoleHead({
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-pub-line px-5 py-4 sm:px-7", className)}>
       {live ? <HudLabel live>{live}</HudLabel> : label ? <HudLabel>{label}</HudLabel> : <span />}
-      <ol aria-hidden="true" className="flex min-w-0 items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] sm:gap-3">
+      <ol aria-hidden="true" className="flex min-w-0 items-center gap-2 tabular-nums text-[13px] font-medium sm:gap-3">
         {steps.map((s, i) => {
           const on = i < reached;
           return (
             <li key={s} className="flex items-center gap-2 sm:gap-3">
               {i > 0 && <span className={cn("h-px w-3 sm:w-5", on ? "bg-pub-eyebrow/70" : "bg-pub-line")} />}
               <span className={cn("transition-colors duration-300 motion-reduce:transition-none", on ? "text-pub-eyebrow" : "text-pub-muted/70")}>
-                {String(i + 1).padStart(2, "0")}
+                {i + 1}
                 <span className="hidden min-[400px]:inline"> {s}</span>
               </span>
             </li>

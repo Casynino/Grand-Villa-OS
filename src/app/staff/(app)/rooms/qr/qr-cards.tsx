@@ -95,7 +95,7 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
       <style>{`@media print { @page { size: A4; margin: 8mm; } }`}</style>
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"><QrCode className="size-4" />{t("Menu & guest QR")}</p>
+          <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground"><QrCode className="size-4" />{t("Menu & guest QR")}</p>
           <h1 className="font-display text-3xl font-semibold">{t("Room QR codes")}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Every room has its own permanent card. Scanning it opens the guest checked in to that room right now — their stay, bill, menu and ordering to the room. When the room is free it shows the room, its status and the menu. The public menu card is for the restaurant and anyone who is not staying.")}</p>
         </div>
@@ -148,7 +148,7 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
             <div className="space-y-1.5 rounded-2xl border border-border/70 bg-card px-3 py-2 print:hidden">
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="min-w-0 truncate"><strong>{c.meeting ? t("Meeting room {room}", { room: c.number }) : t("Room {room}", { room: c.number })}</strong> · {c.type}</span>
-                <span className={cn("shrink-0 rounded-full px-2 py-0.5 font-semibold", c.active ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>{c.active ? t("Active") : t("Off")}</span>
+                <span className={cn("shrink-0 rounded-full px-2 py-0.5 font-semibold", c.active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{c.active ? t("Active") : t("Off")}</span>
               </div>
               <p className="text-[11px] text-muted-foreground">{t("Now: {now}", { now: c.now })} · {t.plural(c.scans, "{n} scan", "{n} scans")}{c.lastScan ? ` · ${t("last {when}", { when: new Date(c.lastScan).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })}` : ""}</p>
               <div className="flex flex-wrap gap-1">

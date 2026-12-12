@@ -69,7 +69,7 @@ export function CheckInLast({ reservationId, reference, guestName, roomLabel, am
           ? <p className="rounded-xl border border-emerald-500/40 bg-emerald-500/[0.07] px-3 py-2.5 font-semibold">{t("Payment recorded · {amount}", { amount: formatTZS(amount) })}</p>
           : (
             <>
-              {promptError && <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">{t("The payment request was not sent: {error} Send it again below.", { error: promptError })}</p>}
+              {promptError && <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-700">{t("The payment request was not sent: {error} Send it again below.", { error: promptError })}</p>}
               <SendToPhone target={{ kind: "stay", reservationId }} amount={amount} editableAmount phone={phone} who={guestName} resume={prompt} primary
                 onPaid={() => setPaid(true)} onChange={setLive} />
             </>

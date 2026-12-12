@@ -33,7 +33,7 @@ const sleep = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
 
 const C = 160;
-const INK = "#1d1712", INK_2 = "#2b2119", CREAM = "#f7ecd4", CREAM_2 = "#efdcb2", GOLD = "#d4a345", GOLD_2 = "#c08f36", GOLD_SOFT = "#f3d9a0";
+const INK = "#1b231c", INK_2 = "#223024", CREAM = "#f0eed7", CREAM_2 = "#e5d9b1", GOLD = "#c0a54b", GOLD_2 = "#ab923b", GOLD_SOFT = "#e7d7a1";
 /** How long the wheel turns, in seconds — and the easing it turns with. */
 const TURN = 5.6;
 const EASE = [0.13, 0.78, 0.12, 1] as const;
@@ -117,7 +117,7 @@ function turnTime(x: number) {
 }
 
 // The guest's own choice of sound, remembered on this phone. Off until they say so.
-const SOUND_KEY = "vegas-spin-sound";
+const SOUND_KEY = "gvh-spin-sound";
 let soundNow: boolean | null = null; // this visit's choice — also where the phone will not remember it
 const soundHeard = new Set<() => void>();
 const soundPref = {
@@ -150,14 +150,14 @@ function Wheel({ segments, rot, phase, reduce, nameOf, label, onStop, onHub, hub
       <svg aria-hidden viewBox="0 0 320 320" className="absolute inset-0 size-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.5)]">
         <defs>
           <linearGradient id="spin-rim" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f6dc98" /><stop offset="0.5" stopColor={GOLD} /><stop offset="1" stopColor="#8a6420" />
+            <stop offset="0" stopColor="#f1de9e" /><stop offset="0.5" stopColor={GOLD} /><stop offset="1" stopColor="#796623" />
           </linearGradient>
         </defs>
         <circle cx={C} cy={C} r={159} fill="url(#spin-rim)" />
         <circle cx={C} cy={C} r={146} fill={INK} />
         {Array.from({ length: 20 }, (_, i) => {
           const [x, y] = point(i * 18 + 9, 152.5);
-          return <circle key={i} cx={x} cy={y} r={2.5} fill="#fffaf0" opacity={i % 2 ? 0.55 : 1} className="motion-safe:animate-pulse" style={{ animationDelay: `${(i % 2) * 1}s` }} />;
+          return <circle key={i} cx={x} cy={y} r={2.5} fill="#fcfbf1" opacity={i % 2 ? 0.55 : 1} className="motion-safe:animate-pulse" style={{ animationDelay: `${(i % 2) * 1}s` }} />;
         })}
       </svg>
       {/* The wheel itself: it only ever turns to where the server said. Kept inside its circle — the corners of a turning square would make a phone's page wider than the screen. */}
@@ -193,7 +193,7 @@ function Wheel({ segments, rot, phase, reduce, nameOf, label, onStop, onHub, hub
                         <circle r={10.5} fill="none" stroke={GOLD} strokeWidth={1.1} />
                       </>
                     ) : s.kind === "GIFT" ? (
-                      <Gift x={-7.5} y={-7.5} width={15} height={15} color="#8a6420" strokeWidth={1.7} />
+                      <Gift x={-7.5} y={-7.5} width={15} height={15} color="#796623" strokeWidth={1.7} />
                     ) : s.kind === "FREE_SPIN" ? (
                       <>
                         <circle r={10.5} fill={INK} />
@@ -235,7 +235,7 @@ function Wheel({ segments, rot, phase, reduce, nameOf, label, onStop, onHub, hub
 /** The gift's picture when the menu has one — else a gift box in gold on the dark of the page. */
 function GiftMark({ image, className }: { image: string | null; className?: string }) {
   return (
-    <span className={cn("grid shrink-0 place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_30%_22%,#4d3c22,#231b13_72%)] text-(--vr-gold) ring-1 ring-(--vr-gold)/70", className)}>
+    <span className={cn("grid shrink-0 place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_30%_22%,#354127,#1c291e_72%)] text-(--vr-gold) ring-1 ring-(--vr-gold)/70", className)}>
       {image
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={image} alt="" className="size-full object-cover" />
@@ -289,7 +289,7 @@ function Rewards({ view, at, left, over, className }: { view: Open; at: Standing
   ];
   return (
     <div className={cn("rounded-2xl bg-white/[0.04] px-4 py-3.5 text-left ring-1 ring-white/10", className)}>
-      <h2 className={capsGold}>{t("Your Vegas rewards")}</h2>
+      <h2 className={capsGold}>{t("Your Grand Villa rewards")}</h2>
       <dl className="mt-2.5 grid gap-x-6 gap-y-1.5 text-[12.5px] sm:grid-cols-2">
         {rows.map(([k, v]) => (
           <div key={k} className="flex items-baseline justify-between gap-3">
@@ -303,8 +303,8 @@ function Rewards({ view, at, left, over, className }: { view: Open; at: Standing
 }
 
 // The one main button of a screen: as wide as its words, never the whole phone.
-const gold = "inline-flex h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ebc97f,#d4a345_55%,#bd8c31)] px-8 text-[13px] font-bold uppercase tracking-[0.18em] text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_26px_-14px_rgba(212,163,69,0.95)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
-const goldSmall = "inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ebc97f,#d4a345_55%,#bd8c31)] px-6 text-[12px] font-bold uppercase tracking-[0.14em] text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50";
+const gold = "inline-flex h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] px-8 text-[13px] font-bold uppercase tracking-[0.18em] text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_26px_-14px_rgba(192,165,75,0.95)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
+const goldSmall = "inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] px-6 text-[12px] font-bold uppercase tracking-[0.14em] text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50";
 // A quiet action: plain words, no box.
 const quiet = "inline-flex min-h-9 items-center px-2 text-[12.5px] text-white/55 underline-offset-4 transition hover:text-white/90 hover:underline disabled:opacity-50";
 // Where to enjoy the gifts: two small tiles, side by side.
@@ -523,15 +523,15 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
         <section className="mx-auto w-full max-w-md pt-6 text-center motion-safe:animate-[gvh-fade_0.8s_ease-out_both] lg:pt-0">
           <p className={capsGold}>{t("{name} · Room {room}", { name, room: view.roomNumber })}</p>
           <h1 className="mt-3 font-display text-[32px] font-semibold leading-[1.08] text-balance lg:text-[42px]">
-            {!kept.length ? t("Thanks for playing") : double ? t("Double win! You did it!") : t("Your Vegas surprises")}
+            {!kept.length ? t("Thanks for playing") : double ? t("Double win! You did it!") : t("Your Grand Villa surprises")}
           </h1>
           <p className="mx-auto mt-3 max-w-[21rem] text-[13.5px] leading-relaxed text-white/65">
-            {!kept.length ? t("Thanks for playing Vegas Spin to Win. We hope you enjoy the rest of your stay with us.")
-              : double ? t("You've unlocked both of your Vegas complimentary gifts. Enjoy every moment of your stay!")
+            {!kept.length ? t("Thanks for playing Grand Villa Spin to Win. We hope you enjoy the rest of your stay with us.")
+              : double ? t("You've unlocked both of your Grand Villa complimentary gifts. Enjoy every moment of your stay!")
               : kept.length === 1 ? t("You've won a complimentary gift during your stay. We hope you enjoy it!")
               : t("All of them are on us — nothing is added to your bill. Thank you for staying with us.")}
           </p>
-          {over === "BUDGET" && kept.length > 0 && <p className="mx-auto mt-2 max-w-[21rem] text-[12.5px] leading-relaxed text-white/45">{t("This completes your Vegas rewards for this stay.")}</p>}
+          {over === "BUDGET" && kept.length > 0 && <p className="mx-auto mt-2 max-w-[21rem] text-[12.5px] leading-relaxed text-white/45">{t("This completes your Grand Villa rewards for this stay.")}</p>}
           {!over && view.paused && <p className="mx-auto mt-2 max-w-[21rem] text-[12.5px] leading-relaxed text-white/45">{t("Spin to Win is resting for now. The gifts you have won are still yours.")}</p>}
 
           {pending.length > 0 ? (
@@ -626,10 +626,10 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
                 <div className={cn("mt-3 flex items-center justify-center gap-3", wheelOn && "lg:justify-start")}>
                   <span className="flex items-center gap-1.5" role="img" aria-label={spinsLeftWords}>
                     {Array.from({ length: view.spinsAllowed }, (_, i) => (
-                      <span key={i} className={cn("size-2 rounded-full transition", over || i < at.spinsUsed ? "bg-white/15" : "bg-(--vr-gold) shadow-[0_0_8px_rgba(212,163,69,0.8)]")} />
+                      <span key={i} className={cn("size-2 rounded-full transition", over || i < at.spinsUsed ? "bg-white/15" : "bg-(--vr-gold) shadow-[0_0_8px_rgba(192,165,75,0.8)]")} />
                     ))}
                     {/* The bonus spin, once it is won: one more light, ringed. */}
-                    {at.bonus !== "NONE" && <span className={cn("ml-1 size-2 rounded-full ring-1 ring-offset-2 ring-offset-(--vr-dark) transition", over || at.bonus === "USED" ? "bg-white/15 ring-white/25" : "bg-(--vr-gold) ring-(--vr-gold) shadow-[0_0_8px_rgba(212,163,69,0.8)]")} />}
+                    {at.bonus !== "NONE" && <span className={cn("ml-1 size-2 rounded-full ring-1 ring-offset-2 ring-offset-(--vr-dark) transition", over || at.bonus === "USED" ? "bg-white/15 ring-white/25" : "bg-(--vr-gold) ring-(--vr-gold) shadow-[0_0_8px_rgba(192,165,75,0.8)]")} />}
                   </span>
                   <span className="text-[13px] font-medium text-white/75">{spinsLeftWords}</span>
                   {wheelOn && (
@@ -658,7 +658,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
             {intro ? (
               <div className="flex flex-col motion-safe:animate-[gvh-fade_0.8s_ease-out_0.15s_both]">
                 <p className={cn("mx-auto max-w-[20rem] text-[14px] leading-relaxed text-white/70 lg:max-w-md lg:text-[15px]", wheelOn && "lg:mx-0")}>
-                  {t.plural(view.spinsAllowed, "You have {n} spin to win a complimentary treat from Vegas Restaurant.", "You have {n} spins to win up to two complimentary treats from Vegas Restaurant.", { n: view.spinsAllowed })}
+                  {t.plural(view.spinsAllowed, "You have {n} spin to win a complimentary treat from The Grand Villa Restaurant.", "You have {n} spins to win up to two complimentary treats from The Grand Villa Restaurant.", { n: view.spinsAllowed })}
                 </p>
                 {/* On a phone the button comes first; how it works sits just below it. */}
                 <ol className={cn("order-3 mx-auto mt-7 max-w-[20rem] space-y-2.5 text-left text-[13px] leading-snug text-white/75 lg:order-none lg:mt-5 lg:max-w-md lg:text-[14px]", wheelOn && "lg:mx-0")}>
@@ -721,7 +721,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
               className={cn(
-                "relative w-full max-w-[21.5rem] rounded-[28px] bg-[linear-gradient(180deg,#2c2319,#1d1712_62%)] px-5 pb-5 pt-[3.75rem] text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1",
+                "relative w-full max-w-[21.5rem] rounded-[28px] bg-[linear-gradient(180deg,#233225,#1b231c_62%)] px-5 pb-5 pt-[3.75rem] text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1",
                 reveal.kind === "TRY_AGAIN" ? "ring-white/15" : "ring-(--vr-gold)/40",
               )}
             >
@@ -732,9 +732,9 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
                 {reveal.kind === "GIFT" && reveal.gift ? (
                   <GiftMark image={reveal.gift.image} className="relative size-full ring-2 ring-(--vr-gold) ring-offset-4 ring-offset-(--vr-dark)" />
                 ) : reveal.kind === "FREE_SPIN" ? (
-                  <span className="relative grid size-full place-items-center rounded-full bg-[linear-gradient(180deg,#ebc97f,#d4a345_55%,#bd8c31)] font-display text-[30px] font-semibold text-(--vr-ink) ring-2 ring-(--vr-gold) ring-offset-4 ring-offset-(--vr-dark)">+1</span>
+                  <span className="relative grid size-full place-items-center rounded-full bg-[linear-gradient(180deg,#ddc882,#c0a54b_55%,#a88f37)] font-display text-[30px] font-semibold text-(--vr-ink) ring-2 ring-(--vr-gold) ring-offset-4 ring-offset-(--vr-dark)">+1</span>
                 ) : (
-                  <span className="relative grid size-full place-items-center rounded-full bg-[radial-gradient(circle_at_30%_22%,#3a2f24,#1d1712_72%)] text-white/60 ring-1 ring-white/25 ring-offset-4 ring-offset-(--vr-dark)"><RotateCw className="size-8" strokeWidth={1.4} /></span>
+                  <span className="relative grid size-full place-items-center rounded-full bg-[radial-gradient(circle_at_30%_22%,#2e3f30,#1b231c_72%)] text-white/60 ring-1 ring-white/25 ring-offset-4 ring-offset-(--vr-dark)"><RotateCw className="size-8" strokeWidth={1.4} /></span>
                 )}
               </div>
 

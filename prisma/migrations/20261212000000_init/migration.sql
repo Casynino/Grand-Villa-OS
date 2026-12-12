@@ -1854,7 +1854,7 @@ CREATE TABLE public.room_types (
     category public."RoomCategory" DEFAULT 'GUEST_ROOM'::public."RoomCategory" NOT NULL,
     "spinTier" text,
     "manualDiscountMax" integer,
-    CONSTRAINT room_types_rate_positive CHECK (("baseRate" > 0))
+    CONSTRAINT room_types_rate_positive CHECK ((("baseRate" > 0) OR (("baseRate" = 0) AND (NOT "isActive"))))
 );
 
 CREATE TABLE public.rooms (

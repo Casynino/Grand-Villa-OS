@@ -19,7 +19,7 @@ describe("what needs Finance", () => {
   });
 
   it("a supplier invoice past its due date and a disputed one are listed — only for those who may act on them", async () => {
-    const supplier = await db.supplier.create({ data: { name: "Mwenge Furniture (home test)" } });
+    const supplier = await db.supplier.create({ data: { name: "Kariakoo Furniture (home test)" } });
     const user = await db.user.findFirstOrThrow({ where: { isActive: true } });
     const request = await db.stockRequest.create({ data: { number: "SR-2026-9990", department: "RECEPTION", status: "ORDERED", requestedById: user.id, orderNumber: "PO-2026-9990" } });
     const invoice = (number: string, status: string, amount: number, paid: number, dueOn: string) => db.supplierInvoice.create({
@@ -34,7 +34,7 @@ describe("what needs Finance", () => {
     expect(snapshot.overdue).toEqual({ count: 1, amount: 300_000 });
     expect(snapshot.disputed).toBe(1);
     expect(snapshot.owed).toEqual({ count: 3, amount: 300_000 + 50_000 + 80_000 });
-    expect(snapshot.top[0]).toEqual({ name: "Mwenge Furniture (home test)", amount: 430_000 });
+    expect(snapshot.top[0]).toEqual({ name: "Kariakoo Furniture (home test)", amount: 430_000 });
 
     const finance = await financeNeeds(TODAY, perms("FINANCE"), EARLY);
     expect(finance.map((n) => n.kind)).toEqual(["supplierOverdue", "supplierDisputed", "verify", "pay"]);

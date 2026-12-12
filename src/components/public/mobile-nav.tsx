@@ -23,18 +23,17 @@ const quiet = cn(
 );
 
 /**
- * The phone/tablet menu (below 1024px): a full-screen night drawer that drops like a curtain.
- * Compact serif links in the order of the story (owner, 2026-10-05: the big links pushed everything off the screen
- * and the staff login could not be found) — related pages as small links beside their parent — then a slim
- * Book your stay button, small Call / WhatsApp / Staff login links and the theme switch, all on one phone screen.
- * Base UI Dialog gives the focus trap, Escape to close, scroll lock and focus return.
+ * The phone/tablet menu (below 1024px): a full-screen green sheet with every page, Book now, call, WhatsApp, the staff
+ * door, theme and language. Base UI Dialog gives the focus trap, Escape to close, scroll lock and focus return.
  */
 export function MobileNav({
+  hidden = [],
   hotelName,
   phone,
   whatsapp,
   className,
 }: {
+  hidden?: readonly string[];
   hotelName: string;
   phone: string | null;
   whatsapp: string | null;
@@ -59,7 +58,7 @@ export function MobileNav({
           <button
             type="button"
             className={cn(
-              "group relative -mr-2 inline-flex size-10 items-center justify-center rounded-full text-white transition-colors duration-200 after:absolute after:-inset-0.5 after:content-[''] hover:bg-white/[0.08] motion-reduce:transition-none",
+              "group relative -mr-2 inline-flex size-10 items-center justify-center rounded-full text-pub-fg transition-colors duration-200 after:absolute after:-inset-0.5 after:content-[''] hover:bg-white/[0.08] motion-reduce:transition-none",
               focus,
               className,
             )}
@@ -77,7 +76,7 @@ export function MobileNav({
         <Dialog.Popup
           data-tone="night"
           className={cn(
-            "pub-sky fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain bg-night text-white outline-none",
+            "fixed inset-0 z-[60] isolate flex flex-col overflow-y-auto overscroll-contain bg-night text-white outline-none",
             "transition-[clip-path] duration-500 ease-pub [clip-path:inset(0)] data-[ending-style]:duration-300 data-[ending-style]:[clip-path:inset(0_0_100%_0)] data-[starting-style]:[clip-path:inset(0_0_100%_0)] motion-reduce:transition-none",
           )}
         >
@@ -86,7 +85,7 @@ export function MobileNav({
           <div className="mx-auto flex h-16 w-full max-w-[90rem] shrink-0 items-center justify-between gap-4 px-4 sm:px-8">
             <Link href="/" onClick={close} className={cn("flex items-center gap-2.5 rounded-sm", focus)}>
               <Image src="/brand/logo-192.png" alt="" width={40} height={40} className="size-9" />
-              <span className="font-display text-lg font-semibold text-gold">{hotelName}</span>
+              <span className="font-display text-lg text-pub-fg">{hotelName}</span>
             </Link>
             <Dialog.Close
               render={
@@ -108,7 +107,7 @@ export function MobileNav({
             <div className="flex min-w-0 flex-col px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-2 sm:px-8 sm:pt-8">
               <nav aria-label={t("Menu")}>
                 <ul className="border-t border-white/10">
-                  {MENU_NAV.map((item, i) => {
+                  {MENU_NAV.filter((n) => !hidden.includes(n.href)).map((item, i) => {
                     const active = isNavActive(item, pathname);
                     return (
                       <li
@@ -121,7 +120,7 @@ export function MobileNav({
                           onClick={close}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex min-h-11 min-w-0 flex-1 items-center py-1.5 font-display text-[1.375rem] leading-none text-white/90 transition-colors duration-200 hover:text-gold aria-[current=page]:text-gold sm:min-h-14 sm:text-[1.875rem] motion-reduce:transition-none",
+                            "flex min-h-11 min-w-0 flex-1 items-center py-1.5 font-display text-[1.375rem] leading-none text-white/90 transition-colors duration-200 hover:text-pub-eyebrow aria-[current=page]:text-pub-eyebrow sm:min-h-14 sm:text-[1.875rem] motion-reduce:transition-none",
                             focus,
                           )}
                         >
@@ -136,7 +135,7 @@ export function MobileNav({
                                 onClick={close}
                                 aria-current={pathname === s.href ? "page" : undefined}
                                 className={cn(
-                                  "inline-flex h-11 items-center px-2.5 text-[10.5px] font-medium uppercase tracking-[0.2em] text-white/55 transition-colors duration-200 hover:text-gold aria-[current=page]:text-gold motion-reduce:transition-none",
+                                  "inline-flex h-11 items-center px-2.5 text-[13px] font-medium text-white/55 transition-colors duration-200 hover:text-pub-eyebrow aria-[current=page]:text-pub-eyebrow motion-reduce:transition-none",
                                   focus,
                                 )}
                               >
@@ -157,7 +156,7 @@ export function MobileNav({
               >
                 {/* Book now: plain gold words and an arrow — no box (owner, 2026-10-06). */}
                 <Link href="/book" onClick={close}
-                  className="group inline-flex min-h-12 items-center gap-2.5 rounded-sm font-display text-[1.9rem] leading-none text-gold transition-colors duration-200 hover:text-[#f0d6a0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none">
+                  className="group inline-flex min-h-12 items-center gap-2.5 rounded-sm font-display text-[1.7rem] leading-none text-pub-eyebrow transition-colors duration-200 hover:text-[#e4d4a0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none">
                   {t("Book now")}
                   <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
@@ -193,8 +192,7 @@ export function MobileNav({
 
             {/* Tablets: a hotel photo beside the links (loads only when the menu opens). */}
             <div className="relative hidden min-h-[28rem] overflow-hidden sm:block">
-              <Image src="/images/lobby/lobby-02.webp" alt="" fill sizes="45vw" className="pub-grade object-cover object-[50%_40%]" />
-              <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-night via-night/30 to-night/10" />
+              <Image src="/images/hotel/building.webp" alt="" fill sizes="45vw" className="object-cover" />
             </div>
           </div>
         </Dialog.Popup>

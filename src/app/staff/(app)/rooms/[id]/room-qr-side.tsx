@@ -19,7 +19,7 @@ export function RoomQrSide({ roomId, number, meeting, qr }: { roomId: string; nu
   if (!card) return null;
   return (
     <section className="rounded-3xl border border-border/70 bg-card p-4">
-      <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground"><QrCode className="size-3.5" />{t("This room's QR card")}</p>
+      <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-muted-foreground"><QrCode className="size-3.5" />{t("This room's QR card")}</p>
       <QrPreview card={card} hotel={qr.hotel} phone={qr.phone} printHref={`/staff/rooms/qr?print=${roomId}`} fileName={`${meeting ? "Meeting-room" : "Room"}-${number}-QR`} />
     </section>
   );

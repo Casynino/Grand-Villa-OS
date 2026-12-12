@@ -7,14 +7,13 @@ import { cn } from "@/lib/utils";
 import { ILLUSTRATIVE } from "@/components/public/content";
 import {
   Actions,
-  Eyebrow,
-  Heading,
+    Heading,
   HudLabel,
+  MediaFrame,
   InfoList,
   Lede,
   LinkButton,
-  QuietList,
-  Reveal,
+    Reveal,
   Section,
   SectionIntro,
   TextLink,
@@ -27,10 +26,9 @@ import { DiningHero } from "@/components/public/dining/dining-hero";
 import { DiningNav } from "@/components/public/dining/dining-nav";
 import { DishRail } from "@/components/public/dining/dish-rail";
 import { diningHours } from "@/components/public/dining/facts";
-import { HeroPanel, LocalTimeLabel } from "@/components/public/dining/hud";
-import { LayeredPhotos } from "@/components/public/dining/layered-photos";
+import { HeroPanel } from "@/components/public/dining/hud";
 import { buildMenuSections, creditsFor, kitchenDishes } from "@/components/public/dining/menu-data";
-import { PhotoBand } from "@/components/public/dining/photo-band";
+import { ClosingBand } from "@/components/public/closing-band";
 import { PhotoCredits } from "@/components/public/dining/photo-credits";
 import { RoomService } from "@/components/public/dining/room-service";
 import { altZh } from "@/components/public/content.zh-CN";
@@ -67,17 +65,12 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
   const sections = buildMenuSections(cats, mediaUrl);
   const dishes = kitchenDishes(cats, sections, 6);
   const food = sections.filter((x) => x.kind === "FOOD");
-  const foodCount = food.reduce((sum, x) => sum + x.entries.length, 0);
   const firstFood = food[0] ?? sections[0];
   const orderHref = firstFood ? `/menu#${firstFood.slug}` : "/menu";
   const hours = diningHours(s);
   const credits = creditsFor(dishes.map((d) => ({ name: d.name, src: d.image.src })));
   const evening = ILLUSTRATIVE.dinnerCityNight;
   const lounge = ILLUSTRATIVE.restaurantLounge;
-  // The plate that overlaps the evening photo: the last dish of the rail (the first ones are on screen there).
-  const plate = dishes.at(-1);
-  const drift = p.cuisines.length > 2 ? p.cuisines : food.map((x) => t(x.name));
-  const span = p.meals.length > 1 ? t("{first} to {last}", { first: p.meals[0], last: p.meals.at(-1)!.toLowerCase() }) : t("The restaurant");
 
   return (
     <>
@@ -88,15 +81,11 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
         intro={<p>{p.intro}</p>}
         image={{ src: ILLUSTRATIVE.restaurantWarm.src, alt: alt(ILLUSTRATIVE.restaurantWarm.alt) }}
         imageTall={{ src: lounge.src, alt: alt(lounge.alt) }}
-        alt={t("Warmly lit dining room with set tables (illustrative)")}
+        alt={t("The restaurant at The Grand Villa Hotel")}
         focal="50% 62%"
         focalWide="50% 55%"
-        meta={<LocalTimeLabel city={s.city || undefined} className="text-white/75" />}
         panel={
-          <HeroPanel
-            title={span}
-            rows={hours.length > 0 ? hours.map((h) => ({ label: t(h.label), value: t(h.value) })) : p.meals.map((m) => ({ label: m }))}
-          />
+          <HeroPanel title={t("Opening hours")} rows={hours.map((h) => ({ label: t(h.label), value: t(h.value) }))} />
         }
         nav={<DiningNav active="restaurant" />}
       >
@@ -111,7 +100,6 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
       {/* From the kitchen: where the menu travels, then real dishes with their prices. */}
       <Section
         labelledBy="kitchen-title"
-        marker={{ index: 1, label: t("From the kitchen"), aside: foodCount > 0 ? <HudLabel>{t("{n} dishes on the menu", { n: foodCount })}</HudLabel> : undefined }}
       >
         <SectionIntro
           align="split"
@@ -132,18 +120,16 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
         )}
       </Section>
 
-      {/* Morning to night: the cuisines drifting by, the meals as a timeline, layered photographs, the hours, dietary options. */}
+      {/* Morning to night: the meals, the hours and dietary options beside a set table. */}
       <Section tone="night" width="bleed" labelledBy="day-title" className="overflow-hidden">
-        {drift.length > 2 && <QuietList items={drift} icons={false} label={t("On the menu")} className="mx-auto mb-12 max-w-3xl px-4 sm:mb-16 lg:mb-20" />}
         <div className={containers.default}>
           <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-10">
             <Reveal className="min-w-0 lg:col-span-5">
-              <Eyebrow rule>{t.ctx("meals", "Served")}</Eyebrow>
-              <Heading id="day-title" className={rhythm.afterEyebrow}>
+                            <Heading id="day-title" className={rhythm.afterEyebrow}>
                 {p.mealsTitle}
               </Heading>
               <Lede className={rhythm.afterHeading}>{p.breakfastNote}</Lede>
-              <DayTimeline items={p.meals} className="mt-8 border-t border-pub-line pt-3" />
+              <DayTimeline items={p.meals} className="mt-8" />
               {hours.length > 0 && (
                 <div className="mt-8 flex flex-col gap-3">
                   <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Opening hours")}</p>
@@ -162,11 +148,7 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
               )}
             </Reveal>
             <div className="min-w-0 lg:col-span-6 lg:col-start-7">
-              <LayeredPhotos
-                main={{ src: evening.src, alt: alt(evening.alt), focal: "50% 60%" }}
-                inset={plate ? { src: plate.image.src, alt: t(plate.image.alt), illustrative: plate.stock } : undefined}
-                labelEnd={plate ? undefined : t("Evening service")}
-              />
+              <MediaFrame src={evening.src} alt={alt(evening.alt)} ratio="4/3" rounded="soft" sizes="(min-width: 1024px) 46vw, 100vw" />
             </div>
           </div>
         </div>
@@ -179,7 +161,6 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
         title={t("The same menu, in your room")}
         lede={t("Staying with us? Scan the QR card in your room — we bring your order up and add it to your room bill, settled at check-out.")}
         fee={s.roomServiceFee}
-        marker={{ index: 2, label: t("Room service") }}
         actions={
           <>
             <LinkButton href="/book" icon="arrow">
@@ -191,17 +172,8 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
       />
 
       {/* A word with the team: celebrations, working lunches — on glass over an evening photograph. */}
-      <PhotoBand
-        image={lounge.src}
-        alt={alt(lounge.alt)}
-        focal="40% 36%"
-        align="right"
-        imageSm={{ src: ILLUSTRATIVE.restaurantWarm.src, alt: alt(ILLUSTRATIVE.restaurantWarm.alt), focal: "62% 55%" }}
-        labelledBy="plan-title"
-        footnote={credits.length > 0 ? <PhotoCredits credits={credits} bare className="rounded-[0.625rem] open:bg-[rgb(12_10_7/0.82)] open:p-4" /> : undefined}
-      >
-        <Eyebrow>{t("Plan with us")}</Eyebrow>
-        <Heading id="plan-title" size="subheading" className="mt-4 text-balance">
+      <ClosingBand image={ILLUSTRATIVE.restaurantLounge.src} labelledBy="plan-title">
+        <Heading id="plan-title">
           {p.closingTitle}
         </Heading>
         <p className={cn(typeScale.body, "mt-3 text-pub-muted")}>{p.closingBody}</p>
@@ -210,7 +182,8 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
             {t("Contact the team")}
           </LinkButton>
         </Actions>
-      </PhotoBand>
+      </ClosingBand>
+      {credits.length > 0 && <div className={cn(containers.wide, "py-6")}><PhotoCredits credits={credits} bare /></div>}
     </>
   );
 }

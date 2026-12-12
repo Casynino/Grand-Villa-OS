@@ -101,7 +101,7 @@ describe("payment accounts", () => {
   it("admin adds / edits / deactivates accounts — never deletes; history stays linked", async () => {
     const admin = { userId: (await db.user.findUniqueOrThrow({ where: { email: "admin@grandvilla.test" } })).id, label: "Admin" };
     await expect(savePaymentAccount({ name: "crdb bank", kind: "BANK", acceptsPayments: true, acceptsExpenses: true, isActive: true }, admin)).rejects.toThrow(/already an account/);
-    const acc = await savePaymentAccount({ name: "Test Exim", kind: "BANK", accountNumber: "0200", holderName: "VEGAS", acceptsPayments: true, acceptsExpenses: false, isActive: true }, admin);
+    const acc = await savePaymentAccount({ name: "Test Exim", kind: "BANK", accountNumber: "0200", holderName: "GRAND VILLA", acceptsPayments: true, acceptsExpenses: false, isActive: true }, admin);
     await db.moneyAccount.update({ where: { id: acc.id }, data: { code: "TEST_EXIM" } });
     expect((await accountOptions("payments")).map((a) => a.name)).toContain("Test Exim");
     expect((await accountOptions("expenses")).map((a) => a.name)).not.toContain("Test Exim");

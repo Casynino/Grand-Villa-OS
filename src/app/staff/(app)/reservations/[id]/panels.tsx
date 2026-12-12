@@ -237,9 +237,9 @@ function DatesDialog({ reservationId, room, methods, onClose }: { reservationId:
         {preview && !checking && (
           <div className="space-y-3 text-sm">
             {preview.sameRoomFree && !roomId ? (
-              <p className="rounded-xl bg-emerald-500/10 px-3 py-2 text-emerald-700 dark:text-emerald-300">{t("Room {room} is free for {from} → {to}.", { room: preview.room, from: fmt(arrival), to: fmt(departure) })}</p>
+              <p className="rounded-xl bg-emerald-500/10 px-3 py-2 text-emerald-700">{t("Room {room} is free for {from} → {to}.", { room: preview.room, from: fmt(arrival), to: fmt(departure) })}</p>
             ) : !preview.sameRoomFree && !roomId ? (
-              <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-rose-700 dark:text-rose-300">{preview.alternatives.length ? t("Room {room} is not available for these dates — choose a free room:", { room: preview.room }) : t("Room {room} is not available for these dates, and no other room is free.", { room: preview.room })}</p>
+              <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-rose-700">{preview.alternatives.length ? t("Room {room} is not available for these dates — choose a free room:", { room: preview.room }) : t("Room {room} is not available for these dates, and no other room is free.", { room: preview.room })}</p>
             ) : null}
             {!inHouse && preview.alternatives.length > 0 && (!preview.sameRoomFree || roomId) && (
               <div className="flex flex-wrap gap-1.5">
@@ -280,7 +280,7 @@ function DatesDialog({ reservationId, room, methods, onClose }: { reservationId:
                 </dl>
                 {preview.money.dueNow > 0 ? (
                   <div className="space-y-2 rounded-lg bg-rose-500/10 p-2.5">
-                    <p className="flex justify-between font-semibold text-rose-700 dark:text-rose-300"><span>{t("Additional payment")}</span><span className="tabular-nums">{formatTZS(preview.money.dueNow)}</span></p>
+                    <p className="flex justify-between font-semibold text-rose-700"><span>{t("Additional payment")}</span><span className="tabular-nums">{formatTZS(preview.money.dueNow)}</span></p>
                     <div className="flex flex-wrap gap-1.5">
                       {methods.map((m) => (
                         <button key={m.id} type="button" onClick={() => setAccountId(m.id)} aria-pressed={accountId === m.id}
@@ -291,14 +291,14 @@ function DatesDialog({ reservationId, room, methods, onClose }: { reservationId:
                     {methods.length === 0 && <p className="text-xs text-rose-700">{t("Someone who can receive payments must do this change.")}</p>}
                   </div>
                 ) : preview.money.excess > 0 ? (
-                  <p className="rounded-lg bg-amber-500/10 p-2.5 text-xs text-amber-800 dark:text-amber-300">
+                  <p className="rounded-lg bg-amber-500/10 p-2.5 text-xs text-amber-800">
                     {t("The new dates are worth {amount} less than what was paid.", { amount: formatTZS(preview.money.excess) })}{" "}
                     {preview.money.policy === "NO_REFUND" ? t("Hotel policy: the price stays as paid (no refund).") : t("Hotel policy: it stays as a credit on the booking — a refund, if approved, is a separate payment.")}
                   </p>
                 ) : preview.money.additional > 0 ? (
                   <p className="rounded-lg bg-muted/60 p-2.5 text-xs">{t("The new dates cost {amount} more — added to what the guest owes.", { amount: formatTZS(preview.money.additional) })}</p>
                 ) : (
-                  <p className="rounded-lg bg-emerald-500/10 p-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">{t("No additional payment required.")}</p>
+                  <p className="rounded-lg bg-emerald-500/10 p-2.5 text-xs font-medium text-emerald-700">{t("No additional payment required.")}</p>
                 )}
               </div>
             )}
@@ -506,7 +506,7 @@ export function NoShowPanel({ reservationId, released, releasedAt, canRelease, p
   const [asking, setAsking] = useState<null | "reinstate" | "release">(null);
   if (released) {
     return (
-      <div className="border-t border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 sm:px-6 dark:text-rose-300">
+      <div className="border-t border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 sm:px-6">
         {releasedAt
           ? t.rich("<b>No-show · room released</b> on {date}. The room may already belong to another guest. If this guest arrives now, a manager decides — check which rooms are free and make a new booking.", { b: (c) => <strong>{c}</strong> }, { date: releasedAt })
           : t.rich("<b>No-show · room released</b>. The room may already belong to another guest. If this guest arrives now, a manager decides — check which rooms are free and make a new booking.", { b: (c) => <strong>{c}</strong> })}
@@ -515,7 +515,7 @@ export function NoShowPanel({ reservationId, released, releasedAt, canRelease, p
     );
   }
   return (
-    <div className="space-y-2 border-t border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 sm:px-6 dark:text-rose-300">
+    <div className="space-y-2 border-t border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-800 sm:px-6">
       <p>{t.rich("<b>No-show — action required.</b> The guest did not arrive by the cut-off. The room is still held for them.", { b: (c) => <strong>{c}</strong> })}</p>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="outline" className="bg-card" onClick={() => setAsking("reinstate")}><Undo2 /> {t("Guest confirmed — coming late / arrived")}</Button>

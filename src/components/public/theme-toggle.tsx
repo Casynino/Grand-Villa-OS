@@ -21,7 +21,7 @@ function subscribe(onChange: () => void) {
  * Visitor light/dark switch for the public website. The theme is applied before first paint
  * by THEME_SCRIPT in the root layout (src/app/layout.tsx): localStorage "gvh-theme", else the
  * device setting, written to html[data-pub-theme]. This button only flips it and remembers the
- * choice on this device. Sits on dark surfaces (header, menu, footer).
+ * choice on this device. Takes the colour of the surface it sits on.
  *
  * compact: a round icon button (desktop header, footer). withLabel: the switch with its text (menu).
  */
@@ -59,7 +59,7 @@ export function ThemeToggle({ className, withLabel, compact }: { className?: str
         aria-pressed={dark}
         title={dark ? t("Light mode") : t("Dark mode")}
         className={cn(
-          "group relative inline-grid size-11 place-items-center rounded-full text-white/75 transition-colors duration-200 hover:bg-white/[0.08] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+          "group relative inline-grid size-11 place-items-center rounded-full text-current opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
           className,
         )}
       >
@@ -86,7 +86,7 @@ export function ThemeToggle({ className, withLabel, compact }: { className?: str
       aria-pressed={dark}
       title={dark ? t("Light mode") : t("Dark mode")}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2.5 rounded-sm text-[14px] text-white/75 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+        "group inline-flex min-h-11 items-center gap-2.5 rounded-sm text-[14px] text-current opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
         className,
       )}
     >

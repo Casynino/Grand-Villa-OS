@@ -167,7 +167,7 @@ export function GuestStep({
                   onChange={(e) => setPhone(e.target.value)} {...invalid("phone")} className={cn(field.input, "pl-11 pr-11 tabular-nums")} />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2">
                   {guest.step === "checking" ? <LoaderCircle className="size-4 animate-spin text-pub-faint" aria-hidden="true" />
-                    : ready ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#16110a]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
+                    : ready ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#131d14]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
                 </span>
               </span>
               {guest.step === "phone" && <p className={field.hint}>{t("e.g. 0712 345 678, or +44 7700 900123 from abroad.")}</p>}
@@ -177,7 +177,7 @@ export function GuestStep({
             {/* Known: greeted, nothing to type. New: the name. */}
             {known ? (
               <div role="status" className="flex items-center gap-3 rounded-[0.75rem] border border-pub-line bg-pub-fg/[0.03] p-3 sm:col-span-2">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#15120e] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#151d16] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
                 <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{guest.knownName}</span></span>
                 <button type="button" onClick={guest.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>
               </div>
@@ -247,7 +247,7 @@ export function GuestStep({
                       <div className="mt-5 grid gap-x-4 gap-y-5 sm:grid-cols-2">
                         <div>
                           <label htmlFor="flightNumber" className={field.label}>{t("Flight number")} <span aria-hidden="true">*</span></label>
-                          <input id="flightNumber" name="flightNumber" autoComplete="off" placeholder={t("e.g. KQ484")} {...invalid("flightNumber")} className={cn(field.input, "uppercase")} />
+                          <input id="flightNumber" name="flightNumber" autoComplete="off" placeholder={t("e.g. KQ484")} {...invalid("flightNumber")} className={cn(field.input, "")} />
                           {errorOf("flightNumber")}
                         </div>
                         <div>
@@ -288,7 +288,6 @@ export function GuestStep({
 
           {/* The amount and how to pay: one dark panel, the screen's single focal point, with the one button. */}
           <div data-tone="night" className={cn(fx.night, "relative p-5 text-pub-fg sm:p-7")}>
-            <span aria-hidden="true" className="pub-hud-corners" style={{ "--hud-o": "-0.625rem", "--hud-l": "0.875rem" } as React.CSSProperties} />
             <dl className="space-y-3 text-[14px]">
               <div className="flex justify-between gap-4">
                 <dt className="text-pub-muted">{formatTZS(price.ratePerNight)} × {t.plural(price.nights, "{n} night", "{n} nights")}{price.rooms > 1 ? ` × ${t.plural(price.rooms, "{n} room", "{n} rooms")}` : ""}</dt>
@@ -323,7 +322,7 @@ export function GuestStep({
                         {[{ label: msg("Check your phone"), i: BellRing }, { label: msg("Enter your PIN"), i: KeyRound }, { label: msg("Room confirmed"), i: Check }].map(({ label, i: Icon }) => (
                           <li key={label} className="min-w-0">
                             <span className="mx-auto grid size-8 place-items-center rounded-full border border-gold/40 text-gold"><Icon className="size-3.5" strokeWidth={1.8} aria-hidden="true" /></span>
-                            <span className="mt-1.5 block text-[11px] leading-tight text-pub-muted">{t(label)}</span>
+                            <span className="mt-1.5 block text-[13px] leading-tight text-pub-muted">{t(label)}</span>
                           </li>
                         ))}
                       </ol>
@@ -340,7 +339,7 @@ export function GuestStep({
                 icon={busy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : payingNow ? <Lock className="size-4" strokeWidth={1.8} aria-hidden="true" /> : <Send className="size-4" strokeWidth={1.6} aria-hidden="true" />}>
                 {busy ? (payingNow ? t("Booking your room…") : t("Booking…")) : payingNow ? t("Pay {amount} now", { amount: formatTZS(price.total) }) : online ? t("Book — pay later") : t("Book now")}
               </Button>
-              <p className="mt-3 text-center text-[11.5px] leading-relaxed text-pub-muted">
+              <p className="mt-3 text-center text-[13px] leading-relaxed text-pub-muted">
                 {!ready ? t("Enter your number to continue.")
                   : payingNow ? <span className="inline-flex items-center gap-1.5"><Lock className="size-3 text-gold" strokeWidth={1.8} aria-hidden="true" />{t.rich("Secure payment by <b>NTZS</b>", { b: (c) => <span className="font-semibold tracking-wide text-pub-fg/85">{c}</span> })}</span>
                     : online ? t("The room is not reserved until it is paid.") : t("Nothing is charged online — the room is not reserved until it is paid.")}
@@ -370,7 +369,7 @@ function WayRow({ on, onSelect, icon, title, sub, children }: {
           <span className="block text-[15px] font-medium text-pub-fg">{title}</span>
           <span className="mt-1.5 block text-[12px] text-pub-muted">{sub}</span>
         </span>
-        <span aria-hidden="true" className={cn("grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-200", on ? "border-gold bg-gold text-[#16110a]" : "border-pub-faint")}>
+        <span aria-hidden="true" className={cn("grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-200", on ? "border-gold bg-gold text-[#131d14]" : "border-pub-faint")}>
           {on && <Check className="size-3" strokeWidth={3} />}
         </span>
       </button>

@@ -23,7 +23,7 @@ const catalog: Catalog = {
   "(opens in a new tab)": "（在新标签页中打开）",
   "(opens Google Maps in a new tab)": "（在新标签页中打开 Google 地图）",
   "Skip to content": "跳到主要内容",
-  "Discover Vegas": "探索 Vegas",
+  "Discover the hotel": "了解酒店",
   "The hotel": "酒店",
   "Rooms": "客房",
   "Rooms & suites": "客房与套房",

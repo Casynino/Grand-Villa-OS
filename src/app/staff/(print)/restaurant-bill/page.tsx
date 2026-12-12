@@ -64,7 +64,7 @@ export default async function RestaurantBillPage({ searchParams }: PageProps<"/s
   const onlineDue = open.filter(awaiting).reduce((sum, o) => sum + (o.total - o.paidAmount), 0);
 
   return (
-    <main className="min-h-svh bg-[#e9e6e1] px-3 py-6 sm:px-4 text-[#1b1611] print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e7e7e2] px-3 py-6 sm:px-4 text-[#1d2a21] print:bg-white print:p-0">
       <style>{`@media print { @page { margin: 6mm; } body { background: #fff !important; } }`}</style>
       <div className="mx-auto max-w-[680px] space-y-4">
         <WaiterPinProvider device={device}>

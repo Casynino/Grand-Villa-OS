@@ -87,7 +87,7 @@ export function DiscountEditor({ reservationId, room, canEdit, defaultOpen = fal
   }
 
   const current = room.discountPerNight > 0
-    ? t.rich("Discount <b>{amount}/night</b> · {total} off", { b: (c) => <strong className="text-emerald-600 dark:text-emerald-400">{c}</strong> }, { amount: formatTZS(room.discountPerNight), total: formatTZS(room.discountPerNight * nights) })
+    ? t.rich("Discount <b>{amount}/night</b> · {total} off", { b: (c) => <strong className="text-emerald-700">{c}</strong> }, { amount: formatTZS(room.discountPerNight), total: formatTZS(room.discountPerNight * nights) })
     : t("No discount · {amount}/night", { amount: formatTZS(room.ratePerNight) });
 
   if (!open) {
@@ -95,7 +95,7 @@ export function DiscountEditor({ reservationId, room, canEdit, defaultOpen = fal
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="text-muted-foreground">{current}</span>
         {canEdit && (
-          <button type="button" onClick={() => { setValue(room.discountPerNight); setOpen(true); }} className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 px-3 py-1 font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/10 dark:text-emerald-300">
+          <button type="button" onClick={() => { setValue(room.discountPerNight); setOpen(true); }} className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 px-3 py-1 font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/10">
             <BadgePercent className="size-3.5" />{room.discountPerNight > 0 ? t("Change discount") : t("Give discount")}
           </button>
         )}
@@ -106,7 +106,7 @@ export function DiscountEditor({ reservationId, room, canEdit, defaultOpen = fal
   return (
     <div className="space-y-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-3">
       <div className="flex items-center justify-between">
-        <p className="flex items-center gap-1.5 text-sm font-semibold"><BadgePercent className="size-4 text-emerald-600" />{t("Discount · Room {room}", { room: room.number })}</p>
+        <p className="flex items-center gap-1.5 text-sm font-semibold"><BadgePercent className="size-4 text-emerald-700" />{t("Discount · Room {room}", { room: room.number })}</p>
         <button type="button" aria-label={t("Close")} onClick={() => setOpen(false)} className="rounded-full p-1 text-muted-foreground hover:bg-muted"><X className="size-4" /></button>
       </div>
 

@@ -16,15 +16,15 @@ export type AlertSound = { enabled: boolean; volume: number; newSound: string; r
 
 /** Titles are shown with t.ctx("alert", title) — "alert::New booking" is a booking that arrived, not "make a booking". */
 const KIND: Record<StaffAlertKind, { icon: LucideIcon; tone: string; title: string }> = {
-  booking: { icon: CalendarCheck, tone: "bg-sky-500/15 text-sky-300", title: msg("New booking") },
-  request: { icon: ConciergeBell, tone: "bg-violet-500/15 text-violet-300", title: msg("Guest request") },
-  payment: { icon: Wallet, tone: "bg-emerald-500/15 text-emerald-300", title: msg("Payment to confirm") },
-  bill: { icon: Receipt, tone: "bg-amber-500/15 text-amber-300", title: msg("Bill asked") },
-  order_new: { icon: ChefHat, tone: "bg-rose-500/15 text-rose-300", title: msg("New order") },
-  order_ready: { icon: HandPlatter, tone: "bg-teal-500/15 text-teal-300", title: msg("Order ready") },
-  stock: { icon: ClipboardList, tone: "bg-orange-500/15 text-orange-300", title: msg("Stock request") },
+  booking: { icon: CalendarCheck, tone: "bg-sky-500/15 text-sky-700", title: msg("New booking") },
+  request: { icon: ConciergeBell, tone: "bg-violet-500/15 text-violet-700", title: msg("Guest request") },
+  payment: { icon: Wallet, tone: "bg-emerald-500/15 text-emerald-700", title: msg("Payment to confirm") },
+  bill: { icon: Receipt, tone: "bg-amber-500/15 text-amber-700", title: msg("Bill asked") },
+  order_new: { icon: ChefHat, tone: "bg-rose-500/15 text-rose-700", title: msg("New order") },
+  order_ready: { icon: HandPlatter, tone: "bg-teal-500/15 text-teal-700", title: msg("Order ready") },
+  stock: { icon: ClipboardList, tone: "bg-orange-500/15 text-orange-700", title: msg("Stock request") },
   purchase: { icon: PackageCheck, tone: "bg-indigo-500/15 text-indigo-300", title: msg("Purchase") },
-  checkin_cancelled: { icon: Undo2, tone: "bg-rose-500/15 text-rose-300", title: msg("Check-in cancelled") },
+  checkin_cancelled: { icon: Undo2, tone: "bg-rose-500/15 text-rose-700", title: msg("Check-in cancelled") },
 };
 /** Ready orders and bills are for the waiter: the "ready" sound; everything new: the "new" sound. */
 const soundFor = (k: StaffAlertKind, s: AlertSound) => (k === "order_ready" || k === "bill" ? s.readySound : s.newSound);
@@ -115,7 +115,7 @@ function StaffBell({ sound, soundOff }: { sound: AlertSound; soundOff: boolean }
         for (const a of arrived.slice(0, 3)) toast(tr.ctx("alert", KIND[a.kind].title), { description: a.text, action: { label: tr("Open"), onClick: () => router.push(a.href) }, duration: 10_000 });
         // A browser pop-up plays the computer's own sound — so none while the bell is off.
         if (document.hidden && !isMuted() && typeof Notification !== "undefined" && Notification.permission === "granted") {
-          try { new Notification(tr.ctx("alert", KIND[arrived[0].kind].title), { body: arrived.map((a) => a.text).join("\n"), tag: "vegas-staff" }); } catch { /* ignored */ }
+          try { new Notification(tr.ctx("alert", KIND[arrived[0].kind].title), { body: arrived.map((a) => a.text).join("\n"), tag: "gvh-staff" }); } catch { /* ignored */ }
         }
       } catch { if (!stop) setOnline(false); }
     };

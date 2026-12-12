@@ -3,7 +3,7 @@ import { msg } from "@/i18n/msg";
 import { englishT, type T } from "@/i18n/translate";
 
 /**
- * Order updates for the customer (WhatsApp / SMS), in the Vegas style of src/lib/wa-messages.ts: received (the whole
+ * Order updates for the customer (WhatsApp / SMS), in the house style of src/lib/wa-messages.ts: received (the whole
  * order — items, prices, fee, total, how it is paid), being prepared, ready, delivered / collected, cancelled, paid.
  * One message per real step, never a stream of them. In the customer's language: pass their translator last (English
  * when left out) — the words change, the order, its numbers and links do not.

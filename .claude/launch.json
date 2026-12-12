@@ -11,7 +11,7 @@
       "port": 3000
     },
     {
-      "name": "vegas-guides",
+      "name": "grand-villa-guides",
       "runtimeExecutable": "node",
       "runtimeArgs": [
         "guides/tools/local.mjs",

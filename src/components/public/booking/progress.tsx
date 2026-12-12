@@ -10,7 +10,6 @@ import fx from "../room-fx.module.css";
 /** Few steps (owner, 2026-10-05: "booking as easy as getting food from us"): dates, a room, then book & pay on one screen. */
 export const BOOKING_STEPS = [msg("Dates & guests"), msg("Choose room"), msg("Book & pay"), msg("Booked")] as const;
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * The booking progress as a HUD line: numbered nodes joined by hairlines that fill in gold up
@@ -26,8 +25,8 @@ export function BookingProgress({ current, last, className }: { current: 1 | 2 |
   return (
     <nav aria-label={t("Booking progress")} className={className}>
       <p className={cn(typeScale.meta, "flex items-center gap-2.5 text-pub-muted lg:sr-only")}>
-        <span className="font-mono text-pub-eyebrow">
-          {t("Step {n} / {total}", { n: pad2(current), total: pad2(steps.length) })}
+        <span className="tabular-nums text-pub-eyebrow">
+          {t("Step {n} / {total}", { n: current, total: steps.length })}
         </span>
         <span aria-hidden="true" className="h-px w-4 bg-pub-line" />
         <span className="text-pub-fg">{t(steps[current - 1])}</span>
@@ -42,14 +41,14 @@ export function BookingProgress({ current, last, className }: { current: 1 | 2 |
               <div aria-hidden="true" className="flex items-center">
                 <span
                   className={cn(
-                    "relative grid size-7 shrink-0 place-items-center rounded-full border font-mono text-[10px] font-medium tabular-nums sm:size-8 sm:text-[11px]",
+                    "relative grid size-7 shrink-0 place-items-center rounded-full border tabular-nums text-[13px] font-medium tabular-nums sm:size-8 sm:text-[13px]",
                     done && "border-pub-eyebrow/70 bg-pub-eyebrow/10 text-pub-eyebrow",
                     active &&
                       "border-pub-eyebrow bg-pub-eyebrow/12 text-pub-fg shadow-[0_0_0_4px_color-mix(in_oklab,var(--pub-eyebrow)_14%,transparent),0_0_22px_-4px_color-mix(in_oklab,var(--pub-eyebrow)_55%,transparent)]",
                     !done && !active && "border-pub-line text-pub-muted",
                   )}
                 >
-                  {done ? <Check className="size-3.5" strokeWidth={2} /> : pad2(n)}
+                  {done ? <Check className="size-3.5" strokeWidth={2} /> : n}
                   {active && (
                     <span className="pub-live-dot absolute -right-0.5 -top-0.5 inline-block size-1.5 rounded-full bg-gold after:absolute after:inset-0 after:rounded-full after:bg-gold" />
                   )}

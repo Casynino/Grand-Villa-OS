@@ -18,7 +18,7 @@ const FAST_MS = 150;
 const SLOW_MS = 400;
 
 const tone = (ms: number | null) => (ms === null ? "bg-rose-500" : ms < FAST_MS ? "bg-emerald-500" : ms < SLOW_MS ? "bg-amber-500" : "bg-rose-500");
-const text = (ms: number | null) => (ms === null ? "text-rose-600 dark:text-rose-400" : ms < FAST_MS ? "text-emerald-600 dark:text-emerald-400" : ms < SLOW_MS ? "text-amber-600 dark:text-amber-400" : "text-rose-600 dark:text-rose-400");
+const text = (ms: number | null) => (ms === null ? "text-rose-700" : ms < FAST_MS ? "text-emerald-700" : ms < SLOW_MS ? "text-amber-700" : "text-rose-700");
 const CHECK_ORDER = { fix: 0, look: 1, unknown: 2, ok: 3 } as const;
 
 /** An empty panel, drawn like the owner's other console: the title and subtitle stay, and ONE short quiet line says why there is nothing. */
@@ -113,7 +113,7 @@ export function SpeedTab({ t, s, dataChecks = [] }: { t: T; s: SpeedData; dataCh
           <ul aria-label={t("Data checks")} className="grid grid-cols-1 gap-x-8 gap-y-2.5 md:grid-cols-2">
             {checks.map((c) => (
               <li key={c.id} className="flex items-start gap-2 text-sm" title={t(c.what.key, c.what.vars)}>
-                {c.state === "ok" ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden /> : <CircleAlert className="mt-0.5 size-4 shrink-0 text-rose-600 dark:text-rose-400" aria-hidden />}
+                {c.state === "ok" ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden /> : <CircleAlert className="mt-0.5 size-4 shrink-0 text-rose-700" aria-hidden />}
                 <span className="min-w-0 flex-1">{t(c.title.key, c.title.vars)}</span>
                 <Tag tone={c.state === "ok" ? "emerald" : c.state === "fix" ? "rose" : "amber"}>{c.state === "ok" ? t("OK") : c.state === "fix" ? t("Fix now") : t("Look at it")}</Tag>
               </li>

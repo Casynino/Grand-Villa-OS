@@ -10,7 +10,6 @@ import { typeScale } from "./kit/tokens";
 import { useLightbox, type LightboxImage } from "./lightbox";
 import fx from "./room-fx.module.css";
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Room photos, immersive: phones swipe a filmstrip (every photo at its own shape, one height);
@@ -36,12 +35,6 @@ export function RoomGallery({ images, roomName, from = 0 }: { images: LightboxIm
     >
       <MediaFrame src={img.src} alt={t(img.alt)} ratio="fill" zoom sizes={sizes} />
       <span aria-hidden="true" className={fx.lens} />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 left-3 z-[4] font-mono text-[10px] tracking-[0.2em] text-white/85 [text-shadow:0_1px_8px_rgb(0_0_0/0.75)]"
-      >
-        {pad2(i + from + 1)}
-      </span>
       {extra}
       <span className="sr-only">
         {t("Open photo {n} of {total}", { n: i + from + 1, total: images.length })}
@@ -63,7 +56,7 @@ export function RoomGallery({ images, roomName, from = 0 }: { images: LightboxIm
       </div>
 
       {/* Desktop: the mosaic in a HUD frame. */}
-      <HudFrame className="hidden lg:block" label={t("Select a photo to enlarge")} labelEnd={<>{t("{n} photos", { n: pad2(images.length) })}</>}>
+      <HudFrame className="hidden lg:block" label={t("Select a photo to enlarge")} labelEnd={<>{t("{n} photos", { n: images.length })}</>}>
         <div
           className={cn(
             "grid gap-3",
@@ -81,7 +74,7 @@ export function RoomGallery({ images, roomName, from = 0 }: { images: LightboxIm
               i === mosaic.length - 1 && more > 0 ? (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[rgb(12_10_7/0.45)] transition-colors duration-500 group-hover:bg-[rgb(12_10_7/0.3)] motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[rgb(13_20_14/0.45)] transition-colors duration-500 group-hover:bg-[rgb(13_20_14/0.3)] motion-reduce:transition-none"
                 >
                   <span className="pub-glass rounded-full px-4 py-2 text-[13px] font-medium text-white">{t("+ {n} more", { n: more })}</span>
                 </span>
@@ -103,7 +96,7 @@ export function RoomGallery({ images, roomName, from = 0 }: { images: LightboxIm
           <Expand className="size-4" strokeWidth={1.6} aria-hidden="true" /> {t("View all {n} photos", { n: images.length })}
         </button>
         <HudLabel tick={false} className="lg:hidden">
-          {t("{n} photos", { n: pad2(images.length) })}
+          {t("{n} photos", { n: images.length })}
         </HudLabel>
       </div>
       {element}

@@ -177,7 +177,7 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
             <p className="mt-1 font-mono text-sm tracking-[0.15em] text-white/80">{account.accountNumber ? t("A/C {number}", { number: spacedNumber(account.accountNumber) }) : t("No account number")}</p>
           </div>
           <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75">{t("In the books")}</p>
+            <p className="text-xs font-semibold text-white/75">{t("In the books")}</p>
             <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight">{formatTZS(held?.balance ?? 0)}</p>
             <p className="mt-1 text-xs text-white/80">{t("in {amount}", { amount: formatTZS(held?.moneyIn ?? 0) })} · {t("out {amount}", { amount: formatTZS(held?.moneyOut ?? 0) })}{held?.openingBalance ? ` · ${t("opening {amount}", { amount: formatTZS(held.openingBalance) })}` : ""}</p>
             {av && av.onItsWay > 0 && <p className="mt-1 text-xs font-medium text-white/90">{t("{amount} is on its way out — available to withdraw {available}", { amount: formatTZS(av.onItsWay), available: formatTZS(av.available) })}</p>}
@@ -200,12 +200,12 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
       {withdraw && <LiveRefresh active={withdraw.following} every={20} />}
       {withdraw && (!withdraw.enabled || !withdraw.live || withdrawProblem || withdraw.unsettled || withdraw.latest.length > 0) && (
         <section className="space-y-2">
-          {!withdraw.enabled && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" /><span className="min-w-0 flex-1">{t("Withdrawals are not switched on yet — the administrator has to connect the hotel's nTZS account.")}</span></p>}
+          {!withdraw.enabled && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" /><span className="min-w-0 flex-1">{t("Withdrawals are not switched on yet — the administrator has to connect the hotel's nTZS account.")}</span></p>}
           {withdraw.enabled && !withdraw.live && <p className="rounded-2xl bg-muted/60 px-3 py-2 text-sm">{t("Test mode — the hotel's nTZS account is connected with a test key, so no real money moves.")}</p>}
-          {withdrawProblem && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" /><span className="min-w-0 flex-1">{t(withdrawProblem)}</span></p>}
+          {withdrawProblem && <p className={NOTICE}><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" /><span className="min-w-0 flex-1">{t(withdrawProblem)}</span></p>}
           {withdraw.unsettled && (
             <p className={NOTICE}>
-              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />
+              <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
               <span className="min-w-0 flex-1">{t("Withdrawal {number} has no clear answer from nTZS yet. No other withdrawal can be sent until it is settled — so the same money is never sent twice.", { number: withdraw.unsettled.number ?? "" })}</span>
               <WithdrawalDetails id={withdraw.unsettled.id} label={t("Open it")} timezone={withdraw.tz} />
             </p>
@@ -219,7 +219,7 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
                     <div className="flex items-center justify-between gap-x-3 sm:contents">
                       <span className="font-semibold whitespace-nowrap tabular-nums">{formatTZS(w.amount)}</span>
                       <span className="flex items-center gap-2 sm:order-3">
-                        {w.attention.length > 0 && <span className="flex items-center gap-1 text-xs font-medium whitespace-nowrap text-amber-700 dark:text-amber-300"><TriangleAlert className="size-3.5" />{t("Needs a look")}</span>}
+                        {w.attention.length > 0 && <span className="flex items-center gap-1 text-xs font-medium whitespace-nowrap text-amber-700"><TriangleAlert className="size-3.5" />{t("Needs a look")}</span>}
                         <StatusChip status={w.status} test={w.test} />
                       </span>
                     </div>
@@ -237,7 +237,7 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
         {tiles.map((tile) => (
           <div key={tile.label} className="rounded-3xl border border-border/70 bg-card p-4">
             <p className="text-xs text-muted-foreground">{tile.label}</p>
-            <p className={cn("mt-1 text-xl font-semibold tabular-nums", tile.tone === "in" ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400")}>{formatTZS(tile.value)}</p>
+            <p className={cn("mt-1 text-xl font-semibold tabular-nums", tile.tone === "in" ? "text-emerald-700" : "text-rose-700")}>{formatTZS(tile.value)}</p>
           </div>
         ))}
         <div className="rounded-3xl border border-border/70 bg-card p-4">
@@ -265,12 +265,12 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex items-center justify-between rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.05] px-4 py-3">
-          <span className="flex items-center gap-2 text-sm font-semibold"><ArrowDownLeft className="size-4 text-emerald-600" />{t("Money in")} · {periodLabel(p, t)}</span>
-          <span className="font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">+{formatTZS(periodIn)}</span>
+          <span className="flex items-center gap-2 text-sm font-semibold"><ArrowDownLeft className="size-4 text-emerald-700" />{t("Money in")} · {periodLabel(p, t)}</span>
+          <span className="font-semibold tabular-nums text-emerald-700">+{formatTZS(periodIn)}</span>
         </div>
         <div className="flex items-center justify-between rounded-2xl border border-rose-500/30 bg-rose-500/[0.05] px-4 py-3">
-          <span className="flex items-center gap-2 text-sm font-semibold"><ArrowUpRight className="size-4 text-rose-600" />{t("Money out")} · {periodLabel(p, t)}</span>
-          <span className="font-semibold tabular-nums text-rose-600 dark:text-rose-400">−{formatTZS(periodOut)}</span>
+          <span className="flex items-center gap-2 text-sm font-semibold"><ArrowUpRight className="size-4 text-rose-700" />{t("Money out")} · {periodLabel(p, t)}</span>
+          <span className="font-semibold tabular-nums text-rose-700">−{formatTZS(periodOut)}</span>
         </div>
       </div>
 
@@ -290,14 +290,14 @@ export default async function AccountDetailPage({ params, searchParams }: PagePr
                     <td className="whitespace-nowrap px-4 py-3 text-xs">{t.date(r.businessDate)}<span className="block text-[10px] text-muted-foreground">{t.time(r.at)}</span></td>
                     <td className="max-w-[22rem] px-3 py-3">
                       {r.href ? <Link href={r.href} className={cn("font-medium hover:underline", !r.counted && "line-through")}>{r.description}</Link> : <span className={cn("font-medium", !r.counted && "line-through")}>{r.description}</span>}
-                      {r.tag && <span className="ml-1.5 whitespace-nowrap rounded-full bg-[oklch(0.75_0.12_80)]/15 px-2 py-px text-[10px] font-semibold text-[oklch(0.55_0.11_75)] dark:text-[oklch(0.82_0.1_82)]">{r.tag}</span>}
+                      {r.tag && <span className="ml-1.5 whitespace-nowrap rounded-full bg-[oklch(0.75_0.12_80)]/15 px-2 py-px text-[10px] font-semibold text-(--staff-gold)">{r.tag}</span>}
                       <p className="truncate text-[11px] text-muted-foreground">{[r.room && t("Room {room}", { room: r.room }), r.reference, r.note && t(r.note)].filter(Boolean).join(" · ")}</p>
                     </td>
-                    <td className="px-3 py-3">{r.type === "OWNER" ? <span className="inline-flex whitespace-nowrap rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-semibold text-black">{r.amount < 0 ? t("Owner withdrawal") : t("Owner money in")}</span> : <span className={cn("inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium", (MONEY_IN.includes(r.type) || (!MONEY_OUT.includes(r.type) && r.amount > 0)) ? "border-emerald-500/40 text-emerald-700 dark:text-emerald-300" : "border-rose-500/40 text-rose-700 dark:text-rose-300")}>{t.ctx("money", ACTIVITY_LABEL[r.type])}</span>}</td>
+                    <td className="px-3 py-3">{r.type === "OWNER" ? <span className="inline-flex whitespace-nowrap rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-semibold text-black">{r.amount < 0 ? t("Owner withdrawal") : t("Owner money in")}</span> : <span className={cn("inline-flex whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium", (MONEY_IN.includes(r.type) || (!MONEY_OUT.includes(r.type) && r.amount > 0)) ? "border-emerald-500/40 text-emerald-700" : "border-rose-500/40 text-rose-700")}>{t.ctx("money", ACTIVITY_LABEL[r.type])}</span>}</td>
                     <td className="px-3 py-3 text-xs">{r.by}</td>
-                    <td className={cn("whitespace-nowrap px-3 py-3 text-right font-mono text-[13px] font-semibold tabular-nums", !r.counted ? "line-through" : r.amount > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400")}>{r.amount > 0 ? "+" : "−"}{Math.abs(r.amount).toLocaleString("en-US")}</td>
+                    <td className={cn("whitespace-nowrap px-3 py-3 text-right font-mono text-[13px] font-semibold tabular-nums", !r.counted ? "line-through" : r.amount > 0 ? "text-emerald-700" : "text-rose-700")}>{r.amount > 0 ? "+" : "−"}{Math.abs(r.amount).toLocaleString("en-US")}</td>
                     <td className="px-3 py-3 font-mono text-[11px] text-muted-foreground">{r.related ?? "—"}</td>
-                    <td className="px-3 py-3 text-center">{proofOf(r) ? <a href={proofOf(r)!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-sky-600 hover:underline dark:text-sky-400"><Paperclip className="size-3" />{t("View")}</a> : <span className="text-muted-foreground">—</span>}</td>
+                    <td className="px-3 py-3 text-center">{proofOf(r) ? <a href={proofOf(r)!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 hover:underline"><Paperclip className="size-3" />{t("View")}</a> : <span className="text-muted-foreground">—</span>}</td>
                     <td className="px-4 py-3"><div className="flex justify-end gap-1.5">{fix(r)}</div></td>
                   </tr>
                 ))}

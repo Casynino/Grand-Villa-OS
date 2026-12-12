@@ -5,7 +5,7 @@ import { BILL_STATE_LABEL, type BillState } from "@/lib/payment-status";
 
 type Hotel = { name: string; tagline?: string | null; address: string; contact: string };
 
-const INK = "#1d1a16", MUTED = "#6f665b", GOLD = "#c9a24a", LINE = "#e6dfd2";
+const INK = "#1e251e", MUTED = "#61675b", GOLD = "#baa24f", LINE = "#e2e1d4";
 const stamp = (iso: string, tz: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz }).format(new Date(iso));
 const day = (d: string) => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
 const short = (d: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
@@ -32,18 +32,18 @@ function Section({ no, title, note, children }: { no: number; title: string; not
  * A long table can run over a page: the PDF is cut between its rows (never through one, never right under the heading).
  */
 function Table({ head, rows, foot, empty, right = [], narrow, wide }: { head: string[]; rows: ReactNode[][]; foot?: ReactNode[]; empty: string; right?: number[]; narrow?: boolean; wide?: boolean }) {
-  if (!rows.length) return <p className="rounded-xl bg-[#f6f2ea] px-4 py-3 text-sm" style={{ color: MUTED }}>{empty}</p>;
+  if (!rows.length) return <p className="rounded-xl bg-[#f3f3eb] px-4 py-3 text-sm" style={{ color: MUTED }}>{empty}</p>;
   const cell = (i: number) => `px-2.5 py-2 align-top ${right.includes(i) ? "text-right tabular-nums" : "text-left"}`;
   return (
     <div className="report-scroll overflow-x-auto rounded-xl border" style={{ borderColor: LINE }}>
       <table className={`w-full border-collapse text-[12.5px] ${narrow ? "" : wide ? "min-w-[780px] print:min-w-0" : "min-w-[640px]"}`}>
         <thead>
-          <tr className="bg-[#f6f2ea]" style={{ color: MUTED }}>{head.map((h, i) => <th key={h} className={`${cell(i)} text-[10.5px] font-semibold uppercase tracking-wider`}>{h}</th>)}</tr>
+          <tr className="bg-[#f3f3eb]" style={{ color: MUTED }}>{head.map((h, i) => <th key={h} className={`${cell(i)} text-[10.5px] font-semibold uppercase tracking-wider`}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, ri) => <tr key={ri} data-break={ri >= 2 ? "" : undefined} className="break-inside-avoid border-t" style={{ borderColor: LINE }}>{r.map((c, i) => <td key={i} className={cell(i)}>{c}</td>)}</tr>)}
         </tbody>
-        {foot && <tfoot><tr className="border-t-2 bg-[#faf8f3] font-semibold" style={{ borderColor: LINE }}>{foot.map((c, i) => <td key={i} className={cell(i)}>{c}</td>)}</tr></tfoot>}
+        {foot && <tfoot><tr className="border-t-2 bg-[#f9f8f4] font-semibold" style={{ borderColor: LINE }}>{foot.map((c, i) => <td key={i} className={cell(i)}>{c}</td>)}</tr></tfoot>}
       </table>
     </div>
   );
@@ -61,10 +61,10 @@ const roomNos = (rows: { room: string }[]) => rows.map((x) => x.room).sort((a, b
 
 function Card({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
-    <div className="rounded-2xl border p-3.5" style={{ borderColor: LINE, background: accent ? "#15110c" : "#fff", color: accent ? "#fff" : INK }}>
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent ? "#f0cf86" : MUTED }}>{label}</p>
+    <div className="rounded-2xl border p-3.5" style={{ borderColor: LINE, background: accent ? "#1d2a21" : "#fff", color: accent ? "#fff" : INK }}>
+      <p className="text-xs font-semibold " style={{ color: accent ? "#e3cd88" : MUTED }}>{label}</p>
       <p className="mt-1 font-display text-2xl font-semibold tabular-nums leading-tight">{value}</p>
-      {sub && <p className="mt-0.5 text-[11px]" style={{ color: accent ? "#d8cdb8" : MUTED }}>{sub}</p>}
+      {sub && <p className="mt-0.5 text-[11px]" style={{ color: accent ? "#d1cfbb" : MUTED }}>{sub}</p>}
     </div>
   );
 }
@@ -76,7 +76,7 @@ function Bars({ items, money }: { items: { label: string; value: number; color?:
       {items.map((i) => (
         <li key={i.label}>
           <div className="flex items-baseline justify-between gap-3 text-xs"><span style={{ color: INK }}>{i.label}</span><span className="font-semibold tabular-nums">{money ? formatTZS(i.value) : n(i.value)}{i.sub && <span className="ml-1.5 font-normal" style={{ color: MUTED }}>{i.sub}</span>}</span></div>
-          <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#efe9dd]"><div className="h-full rounded-full" style={{ width: `${Math.max(i.value > 0 ? 2 : 0, (i.value / max) * 100)}%`, background: i.color ?? GOLD }} /></div>
+          <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#ebeadf]"><div className="h-full rounded-full" style={{ width: `${Math.max(i.value > 0 ? 2 : 0, (i.value / max) * 100)}%`, background: i.color ?? GOLD }} /></div>
         </li>
       ))}
     </ul>
@@ -133,7 +133,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
       {/* Letterhead */}
       <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 pb-5" style={{ borderColor: INK }}>
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{hotel.name}</p>
+          <p className="text-xs font-semibold " style={{ color: GOLD }}>{hotel.name}</p>
           <h1 className="mt-1 font-display text-3xl font-semibold leading-tight">Daily Room Report</h1>
           <p className="mt-1 text-sm font-medium">{day(d.date)}</p>
         </div>
@@ -419,7 +419,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
             <li><b style={{ color: INK }}>This report is kept as it was made.</b> A payment received later does not change it.</li>
           </ul>
           {rm.notes.length > 0 && (
-            <div className="mt-3 rounded-xl border px-4 py-3 text-[11.5px] leading-relaxed" style={{ borderColor: "#f1d9a8", background: "#fdf7e8", color: AMBER }}>
+            <div className="mt-3 rounded-xl border px-4 py-3 text-[11.5px] leading-relaxed" style={{ borderColor: "#e5d7a8", background: "#f9f8ea", color: AMBER }}>
               <p className="font-semibold">Records that need a look</p>
               <ul className="mt-1 list-disc space-y-1 pl-4">{rm.notes.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
@@ -456,7 +456,7 @@ export function ReceptionistRoomReport({ d, index, hotel, number, version }: { d
     <article id="report" className="mx-auto w-full max-w-[1000px] rounded-3xl bg-white p-5 shadow-sm sm:p-9 print:rounded-none print:p-0 print:shadow-none" style={{ color: INK }}>
       <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 pb-5" style={{ borderColor: INK }}>
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{hotel.name}</p>
+          <p className="text-xs font-semibold " style={{ color: GOLD }}>{hotel.name}</p>
           <h1 className="mt-1 font-display text-3xl font-semibold leading-tight">Receptionist report</h1>
           <p className="mt-1 text-sm font-medium">{name}{role ? ` · ${role}` : ""} — {day(d.date)}</p>
           {s.shift && <p className="text-xs" style={{ color: MUTED }}>Shift {s.shift}</p>}

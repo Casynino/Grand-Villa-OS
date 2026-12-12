@@ -67,14 +67,14 @@ function Badges({ row, t }: { row: AuditRow; t: T }) {
   return (
     <span className="col-start-2 row-start-2 flex flex-wrap items-center gap-1.5 md:col-start-3 md:row-start-1 md:flex-col md:items-end">
       {row.actorType === "DEVELOPER" && (
-        <span data-badge="developer" className="inline-flex h-5 items-center rounded-full bg-amber-500/15 px-2 text-xs font-semibold text-amber-800 dark:text-amber-300">{t("Developer")}</span>
+        <span data-badge="developer" className="inline-flex h-5 items-center rounded-full bg-amber-500/15 px-2 text-xs font-semibold text-amber-800">{t("Developer")}</span>
       )}
       {row.ok ? (
-        <span data-result="ok" className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+        <span data-result="ok" className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
           <CircleCheck className="size-3.5" aria-hidden="true" />{t("Succeeded")}
         </span>
       ) : (
-        <span data-result="failed" className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 dark:text-red-400">
+        <span data-result="failed" className="inline-flex items-center gap-1 text-xs font-semibold text-red-700">
           <CircleX className="size-3.5" aria-hidden="true" />{t("Failed")}
         </span>
       )}
@@ -86,7 +86,7 @@ function Badges({ row, t }: { row: AuditRow; t: T }) {
 function Fact({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
   return (
     <div className={cn("min-w-0", wide && "sm:col-span-2 lg:col-span-3")}>
-      <dt className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="break-words text-sm">{children}</dd>
     </div>
   );
@@ -144,7 +144,7 @@ function Entry({ row, t, timezone }: { row: AuditRow; t: T; timezone: string }) 
 
 export function DeveloperAuditList({ rows, t, timezone }: { rows: AuditRow[]; t: T; timezone: string }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(15,23,42,0.03)]">
+    <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03)]">
       <ul className="divide-y">
         {rows.map((r) => <Entry key={r.id} row={r} t={t} timezone={timezone} />)}
       </ul>

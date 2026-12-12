@@ -45,7 +45,7 @@ function Head({ number, title, dot, status, subtitle, glow, minis }: {
 }) {
   const t = useT();
   return (
-    <div className="relative overflow-hidden bg-[#15110c] px-5 py-5 text-white">
+    <div className="relative overflow-hidden bg-[#1d2a21] px-5 py-5 text-white">
       <div aria-hidden className={cn("absolute -right-16 -top-20 size-56 rounded-full blur-3xl", glow)} />
       <DialogClose render={<button type="button" aria-label={t("Close")} className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" />}>
         <span aria-hidden className="text-lg leading-none">×</span>
@@ -63,7 +63,7 @@ function Head({ number, title, dot, status, subtitle, glow, minis }: {
         {minis.map((m) => (
           <div key={m.label} className="min-w-0 rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
             <p className="truncate text-[10px] uppercase tracking-wider text-white/50">{m.label}</p>
-            <p className={cn("truncate font-semibold tabular-nums", m.strong ? "text-lg text-emerald-300" : "text-base")}>{m.value}</p>
+            <p className={cn("truncate font-semibold tabular-nums", m.strong ? "text-lg text-emerald-700" : "text-base")}>{m.value}</p>
           </div>
         ))}
       </div>
@@ -91,7 +91,7 @@ function Bars({ title, total, points, color, empty }: { title: string; total: st
   const any = points.some((p) => p.value > 0);
   return (
     <div>
-      <p className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+      <p className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
         <span className="flex items-center gap-1.5"><Moon className="size-3.5" />{title}</span>
         <span className="normal-case tracking-normal tabular-nums">{total}</span>
       </p>
@@ -113,14 +113,14 @@ function Latest({ title, empty, items }: { title: string; empty: string; items: 
   const t = useT();
   return (
     <div>
-      <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><Clock className="size-3.5" />{title}</p>
+      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><Clock className="size-3.5" />{title}</p>
       {items.length === 0 ? <p className="rounded-2xl border border-dashed border-border px-3 py-5 text-center text-sm text-muted-foreground">{empty}</p> : (
         <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
           {items.map((s) => (
             <li key={s.id}>
               <Link href={s.href} className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted/40">
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate font-medium">{s.title}{s.now && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[10px] font-semibold text-sky-600 dark:text-sky-300">{t("now")}</span>}</span>
+                  <span className="block truncate font-medium">{s.title}{s.now && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[10px] font-semibold text-sky-700">{t("now")}</span>}</span>
                   <span className="block truncate text-xs text-muted-foreground">{s.sub}</span>
                 </span>
                 <span className="shrink-0 font-semibold tabular-nums">{n(s.amount)}</span>

@@ -106,7 +106,7 @@ describe("messages to the guest", () => {
   });
 
   it("templates fill in the words in braces and drop empty lines; phones become +255…", () => {
-    const v = { name: "Neema Mushi", hotel: "Vegas", ref: "R1", room: "104", checkin: "a", checkout: "b", nights: 2, guests: "1 adult", status: "Reserved", balance: "", link: "L", menu: "M", phone: "P", wifi: "" };
+    const v = { name: "Neema Mushi", hotel: "Grand Villa", ref: "R1", room: "104", checkin: "a", checkout: "b", nights: 2, guests: "1 adult", status: "Reserved", balance: "", link: "L", menu: "M", phone: "P", wifi: "" };
     expect(guestMessageText("Hi {name}\n{balance}\nRef {ref} {unknown}", "", v)).toBe("Hi Neema\nRef R1 {unknown}");
     expect(internationalPhone("0715 000 222")).toBe("+255715000222");
     expect(internationalPhone("+44 7700 900123")).toBe("+447700900123");

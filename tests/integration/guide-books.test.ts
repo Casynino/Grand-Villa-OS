@@ -77,7 +77,7 @@ describe("who may see the Guide books page", () => {
 });
 
 /** The numbers of the books a role is given, from its real rights in the database. */
-const numbersOf = async (u: MadeUser) => guideBooksFor(await rightsOf(u)).files.map((f) => f.slice(12, 14));
+const numbersOf = async (u: MadeUser) => guideBooksFor(await rightsOf(u)).files.map((f) => f.match(/Guide-(\d{2})/)![1]);
 
 describe("which books each person gets", () => {
   it("the Boss, the MD, the Manager and the Developer: all twelve, and they may share them", async () => {

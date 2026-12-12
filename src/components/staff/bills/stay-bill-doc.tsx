@@ -34,14 +34,14 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
   ];
 
   const row = (key: string, desc: React.ReactNode, qty: string, rate: string, amount: string, dim = false) => (
-    <tr key={key} className={dim ? "border-b border-[#f1ece3] text-black/65" : "border-b border-[#f1ece3]"}>
+    <tr key={key} className={dim ? "border-b border-[#eeede4] text-black/65" : "border-b border-[#eeede4]"}>
       <td className="py-2 pr-2 align-top">{desc}</td>
       <td className="py-2 text-center align-top tabular-nums">{qty}</td>
       <td className="py-2 text-right align-top tabular-nums text-black/55">{rate}</td>
       <td className="py-2 text-right align-top font-medium tabular-nums">{amount}</td>
     </tr>
   );
-  const group = (label: string) => <tr key={`g-${label}`}><td colSpan={4} className="pb-0.5 pt-3 text-[9.5px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{label}</td></tr>;
+  const group = (label: string) => <tr key={`g-${label}`}><td colSpan={4} className="pb-0.5 pt-3 text-xs font-semibold " style={{ color: GOLD }}>{label}</td></tr>;
   /** A section's lines: each restaurant order's items together under the order ("Restaurant — Outside 3 · Order #184"), with its subtotal. */
   const lines = (list: Charge[]) => {
     const blocks: { key: string; order: Charge["order"]; lines: Charge[] }[] = [];
@@ -55,20 +55,20 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
       return [
         <tr key={`o-${b.key}`}><td colSpan={4} className="pb-0.5 pt-2.5 align-top"><span className="font-medium">{b.order.heading}</span><span className="text-[11px] text-black/45"> · {date(b.lines[0].date, false)}</span></td></tr>,
         ...b.lines.map((c) => row(c.id, <span className="block pl-3">{c.description}</span>, "", "", money(c.amount), b.lines.length > 1)),
-        ...(b.lines.length > 1 ? [row(`s-${b.key}`, <span className="block pl-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-black/55">{t("Order subtotal")}</span>, "", "", money(subtotal))] : []),
+        ...(b.lines.length > 1 ? [row(`s-${b.key}`, <span className="block pl-3 text-xs font-semibold text-black/55">{t("Order subtotal")}</span>, "", "", money(subtotal))] : []),
       ];
     });
   };
 
   return (
-    <article id="bill" className="relative overflow-hidden bg-white font-sans text-[#1b1611] shadow-[0_30px_60px_-34px_rgba(40,25,5,0.6)] [print-color-adjust:exact] print:shadow-none">
+    <article id="bill" className="relative overflow-hidden bg-white font-sans text-[#1d2a21] shadow-[0_30px_60px_-34px_rgba(15,44,21,0.6)] [print-color-adjust:exact] print:shadow-none">
       <FolioHeader hotel={hotel} sub={meeting ? t("Meeting room bill") : t("Room bill")} label={settled ? t("Receipt") : t("Bill")} number={bill.reference} when={t("Printed {time}", { time: stamp(new Date()) })} />
       <FolioDetails items={details} />
 
       <section className="px-5 pt-5 sm:px-8">
         <table className="w-full border-collapse text-[13px]">
           <thead>
-            <tr className="border-b-2 border-[#14110d] text-[9.5px] uppercase tracking-[0.2em] text-black/55">
+            <tr className="border-b-2 border-[#1d2a21] text-xs text-black/55">
               <th className="pb-2 text-left font-semibold">{t("Item")}</th>
               <th className="w-14 pb-2 text-center font-semibold">{meeting ? t("Qty") : t("Nights")}</th>
               <th className="w-24 pb-2 text-right font-semibold">{t("Rate")}</th>
@@ -93,7 +93,7 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
           <div className="flex justify-between py-0.5"><dt className="text-black/60">{meeting ? t("Meeting room") : t("Accommodation")}</dt><dd className="tabular-nums">{money(tot.rooms)}</dd></div>
           {tot.discount > 0 && <div className="flex justify-between py-0.5 text-[#0f7a47]"><dt>{t("Discounts")}</dt><dd className="tabular-nums">− {money(tot.discount)}</dd></div>}
           {tot.charges > 0 && <div className="flex justify-between py-0.5"><dt className="text-black/60">{t("Food, drinks & extras")}</dt><dd className="tabular-nums">{money(tot.charges)}</dd></div>}
-          <div className="mt-1.5 flex items-baseline justify-between border-t border-[#14110d] pt-2"><dt className="text-[11px] font-bold uppercase tracking-[0.2em]">{t("Total")}</dt><dd className="text-[16px] font-bold tabular-nums">TZS {money(tot.total)}</dd></div>
+          <div className="mt-1.5 flex items-baseline justify-between border-t border-[#1d2a21] pt-2"><dt className="text-xs font-bold ">{t("Total")}</dt><dd className="text-[16px] font-bold tabular-nums">TZS {money(tot.total)}</dd></div>
           {tot.paid !== 0 && <div className="flex justify-between py-0.5 text-[#0f7a47]"><dt>{t("Paid")}</dt><dd className="tabular-nums">− {money(tot.paid)}</dd></div>}
           {toCompany && <div className="flex justify-between py-0.5 text-[#5b3fc4]"><dt>{t("Billed to {company}", { company })}</dt><dd className="tabular-nums">− {money(tot.company)}</dd></div>}
           <DueBar due={Math.max(0, tot.balance)} label={tot.balance > 0 ? t("Balance due") : t("Balance")} t={t} />
@@ -103,11 +103,11 @@ export async function StayBillDoc({ bill, hotel, payTo }: { bill: StayBill; hote
 
       {bill.payments.length > 0 && (
         <section className="px-5 pt-6 sm:px-8">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8a6a2f]">{t("Payments")}</p>
+          <p className="text-xs font-semibold text-[#7b6a31]">{t("Payments")}</p>
           <table className="mt-1.5 w-full border-collapse text-[12px]">
             <tbody>
               {bill.payments.map((p) => (
-                <tr key={p.id} className="border-b border-[#f1ece3]">
+                <tr key={p.id} className="border-b border-[#eeede4]">
                   <td className="py-1.5 pr-2 text-black/55 tabular-nums">{stamp(p.at)}</td>
                   <td className="py-1.5 pr-2">{p.refund ? `${t("Refund")} · ` : ""}{t(p.account)}{p.reference ? <span className="text-black/45"> · {p.reference}</span> : null}</td>
                   <td className={p.refund ? "py-1.5 text-right tabular-nums text-rose-700" : "py-1.5 text-right tabular-nums text-[#0f7a47]"}>{p.refund ? "+ " : "− "}{money(p.amount)}</td>

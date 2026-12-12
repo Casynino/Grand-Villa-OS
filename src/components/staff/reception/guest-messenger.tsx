@@ -144,7 +144,7 @@ export function GuestMessenger({ reservationId, guest, options, link, sent, auto
           return (
             <button key={o.type} type="button" onClick={() => pick(o.type)}
               className="flex w-full items-center gap-3 rounded-2xl border border-border/70 px-3 py-2.5 text-left transition-colors hover:border-foreground/25 hover:bg-muted/40">
-              <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", s ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-[#25D366]/12 text-[#128C7E] dark:text-[#5fe39a]")}>
+              <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", s ? "bg-emerald-500/12 text-emerald-700" : "bg-[#25D366]/12 text-[#128C7E]")}>
                 {s ? <Check className="size-4" /> : <MessageCircle className="size-4" />}
               </span>
               <span className="min-w-0 flex-1 leading-tight">
@@ -160,7 +160,7 @@ export function GuestMessenger({ reservationId, guest, options, link, sent, auto
         })}
         <button type="button" onClick={async () => { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1600); }}
           className="flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-xs text-muted-foreground hover:bg-muted/50 hover:text-foreground">
-          {copied ? <Check className="size-3.5 text-emerald-600" /> : <Link2 className="size-3.5" />}
+          {copied ? <Check className="size-3.5 text-emerald-700" /> : <Link2 className="size-3.5" />}
           <span className="truncate">{copied ? t("Guest link copied") : t("Copy the guest's stay link (booking + menu)")}</span>
         </button>
         <p className="flex items-center gap-1.5 px-2 text-[11px] text-muted-foreground"><Languages className="size-3.5" />{langHint}</p>

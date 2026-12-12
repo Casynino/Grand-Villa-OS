@@ -12,7 +12,7 @@
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background-color: #100c08;
+  background-color: #101710;
   view-timeline: --gvh-bp block;
   --bp-cut: 54%;
   --bp-stroke: 2.4;
@@ -29,11 +29,11 @@
   inset: 0;
   background-image:
     radial-gradient(ellipse 80% 70% at 50% 45%, transparent 40%, rgb(0 0 0 / 0.55)),
-    linear-gradient(rgb(227 189 106 / 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(227 189 106 / 0.14) 1px, transparent 1px),
-    linear-gradient(rgb(227 189 106 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(227 189 106 / 0.05) 1px, transparent 1px),
-    radial-gradient(ellipse 70% 60% at 30% 20%, rgb(227 189 106 / 0.1), transparent 70%);
+    linear-gradient(rgb(212 188 110 / 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(212 188 110 / 0.14) 1px, transparent 1px),
+    linear-gradient(rgb(212 188 110 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(212 188 110 / 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 60% at 30% 20%, rgb(212 188 110 / 0.1), transparent 70%);
   background-size: 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px, 100% 100%;
   background-position: center, -1px -1px, -1px -1px, -1px -1px, -1px -1px, center;
 }
@@ -46,12 +46,12 @@
 }
 .bpDraw path {
   fill: none;
-  stroke: rgb(240 210 146 / 0.92);
+  stroke: rgb(227 208 147 / 0.92);
   stroke-width: var(--bp-stroke);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.bpDraw .bpMinor { stroke: rgb(240 210 146 / 0.5); stroke-width: calc(var(--bp-stroke) * 0.7); }
+.bpDraw .bpMinor { stroke: rgb(227 208 147 / 0.5); stroke-width: calc(var(--bp-stroke) * 0.7); }
 .bpPhoto {
   position: absolute;
   inset: 0;
@@ -71,7 +71,7 @@
   inset: 0 auto 0 0;
   width: 5rem;
   translate: -100% 0;
-  background: linear-gradient(90deg, transparent, rgb(240 214 160 / 0.14));
+  background: linear-gradient(90deg, transparent, rgb(228 212 160 / 0.14));
 }
 .bpScan::after {
   content: "";
@@ -79,21 +79,21 @@
   inset: 0 auto 0 0;
   width: 1px;
   translate: -50% 0;
-  background: linear-gradient(to bottom, transparent, rgb(255 232 186) 12%, rgb(255 232 186) 88%, transparent);
-  box-shadow: 0 0 14px 2px rgb(227 189 106 / 0.55);
+  background: linear-gradient(to bottom, transparent, rgb(248 235 190) 12%, rgb(248 235 190) 88%, transparent);
+  box-shadow: 0 0 14px 2px rgb(212 188 110 / 0.55);
 }
 /* Annotations (dimension lines, levels, centre lines) float over drawing and photo alike. */
 .bpNotes path,
 .bpNotes circle,
 .bpNotes line {
   fill: none;
-  stroke: rgb(244 220 168 / 0.75);
+  stroke: rgb(238 222 173 / 0.75);
   stroke-width: calc(var(--bp-stroke) * 0.75);
 }
-.bpNotes .bpCenter { stroke-dasharray: 14 5 2 5; stroke: rgb(244 220 168 / 0.55); }
-.bpNotes .bpSolid { fill: rgb(244 220 168 / 0.85); stroke: none; }
-.bpNotes .bpUnder :is(path, circle) { stroke: rgb(12 9 6 / 0.45); stroke-width: calc(var(--bp-stroke) * 2.6); stroke-dasharray: none; }
-.bpNotes .bpUnder .bpSolid { fill: rgb(12 9 6 / 0.45); }
+.bpNotes .bpCenter { stroke-dasharray: 14 5 2 5; stroke: rgb(238 222 173 / 0.55); }
+.bpNotes .bpSolid { fill: rgb(238 222 173 / 0.85); stroke: none; }
+.bpNotes .bpUnder :is(path, circle) { stroke: rgb(12 19 13 / 0.45); stroke-width: calc(var(--bp-stroke) * 2.6); stroke-dasharray: none; }
+.bpNotes .bpUnder .bpSolid { fill: rgb(12 19 13 / 0.45); }
 @keyframes bpDraw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
@@ -188,11 +188,11 @@
 /* ───────────── Route (Transport): JNIA → the hotel, a lit comet travelling the road ───────────── */
 .route { position: relative; }
 .routeSvg { display: block; width: 100%; height: auto; overflow: visible; }
-.routeTrack { fill: none; stroke: rgb(227 189 106 / 0.14); stroke-width: 10; stroke-linecap: round; }
-.routeLine { fill: none; stroke: rgb(240 210 146 / 0.9); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 9; }
+.routeTrack { fill: none; stroke: rgb(212 188 110 / 0.14); stroke-width: 10; stroke-linecap: round; }
+.routeLine { fill: none; stroke: rgb(227 208 147 / 0.9); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 2 9; }
 .routeComet {
   fill: none;
-  stroke: rgb(255 236 196);
+  stroke: rgb(250 238 200);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 0.08 1.2;
@@ -201,17 +201,17 @@
 }
 .routeGlow {
   fill: none;
-  stroke: rgb(240 200 120 / 0.35);
+  stroke: rgb(223 200 123 / 0.35);
   stroke-width: 12;
   stroke-linecap: round;
   stroke-dasharray: 0.1 1.2;
   stroke-dashoffset: 0.1;
   opacity: 0;
 }
-.routeTick { stroke: rgb(240 210 146 / 0.5); stroke-width: 1; }
-.routeRing { fill: none; stroke: rgb(240 210 146 / 0.55); stroke-width: 1; }
-.routeDot { fill: rgb(244 216 150); }
-.routePulse { fill: none; stroke: rgb(244 216 150 / 0.8); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.routeTick { stroke: rgb(227 208 147 / 0.5); stroke-width: 1; }
+.routeRing { fill: none; stroke: rgb(227 208 147 / 0.55); stroke-width: 1; }
+.routeDot { fill: rgb(232 213 152); }
+.routePulse { fill: none; stroke: rgb(232 213 152 / 0.8); stroke-width: 1.2; transform-box: fill-box; transform-origin: center; opacity: 0; }
 @keyframes routeRun {
   0% { stroke-dashoffset: 0.1; opacity: 0; }
   6% { opacity: 1; }
@@ -250,7 +250,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: #120e0a;
+  background-color: #121912;
 }
 /* While the map loads (or if it is blocked): a topographic sheet with the hotel at its centre. */
 .mapSheet {
@@ -258,15 +258,15 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(circle at 50% 50%, rgb(227 189 106 / 0.16), transparent 45%),
-    linear-gradient(rgb(227 189 106 / 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgb(227 189 106 / 0.07) 1px, transparent 1px) 0 0 / 48px 48px;
+    radial-gradient(circle at 50% 50%, rgb(212 188 110 / 0.16), transparent 45%),
+    linear-gradient(rgb(212 188 110 / 0.07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(212 188 110 / 0.07) 1px, transparent 1px) 0 0 / 48px 48px;
 }
 .mapSheet::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgb(227 189 106 / 0.3);
+  background-color: rgb(212 188 110 / 0.3);
   -webkit-mask: var(--pub-contours) center / 900px 675px repeat;
   mask: var(--pub-contours) center / 900px 675px repeat;
 }
@@ -283,7 +283,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 60%, rgb(10 8 6 / 0.4));
+  background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 60%, rgb(11 18 12 / 0.4));
 }
 .reticle {
   position: absolute;
@@ -293,7 +293,7 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   pointer-events: none;
-  color: rgb(244 216 150);
+  color: rgb(232 213 152);
 }
 .reticle svg { width: 100%; height: 100%; overflow: visible; }
 .reticleSpin { transform-box: fill-box; transform-origin: center; }
@@ -310,7 +310,7 @@
   border: 1px solid rgb(255 255 255 / 0.11);
   background:
     linear-gradient(165deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.015) 38%, rgb(255 255 255 / 0.035)),
-    rgb(17 13 10 / 0.86);
+    rgb(17 24 17 / 0.86);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 40px 90px -46px rgb(0 0 0 / 0.9);
 }
 /* Phones/tablets: a tall console over a mostly flat band — no backdrop surface to re-render on scroll. */
@@ -318,7 +318,7 @@
   .console {
     background:
       linear-gradient(165deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.015) 38%, rgb(255 255 255 / 0.035)),
-      rgb(17 13 10 / 0.74);
+      rgb(17 24 17 / 0.74);
     -webkit-backdrop-filter: blur(10px) saturate(125%);
     backdrop-filter: blur(10px) saturate(125%);
   }
@@ -330,7 +330,7 @@
   top: -1px;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(240 214 160 / 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgb(228 212 160 / 0.7), transparent);
 }
 /* A ticket: perforation between the head and the body. */
 .perf {
@@ -363,7 +363,7 @@
     border-radius: 1.25rem;
     padding: 2.25rem;
     border: 1px solid rgb(255 255 255 / 0.15);
-    background: linear-gradient(155deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.06)), rgb(14 11 8 / 0.5);
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.06)), rgb(14 21 15 / 0.5);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 30px 70px -32px rgb(0 0 0 / 0.75);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
@@ -375,7 +375,7 @@
     top: -1px;
     height: 1px;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgb(240 214 160 / 0.75), transparent);
+    background: linear-gradient(90deg, transparent, rgb(228 212 160 / 0.75), transparent);
   }
 }
 
@@ -388,7 +388,7 @@
   opacity: 0;
   scale: 1.06;
   transition: opacity 400ms var(--ease-pub), scale 600ms var(--ease-pub);
-  --c: rgb(244 220 168 / 0.9);
+  --c: rgb(238 222 173 / 0.9);
   --l: 1rem;
   background:
     linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
@@ -416,7 +416,7 @@
   translate: -50% -50%;
   z-index: -1;
   pointer-events: none;
-  color: rgb(227 189 106);
+  color: rgb(212 188 110);
   -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent);
   mask-image: radial-gradient(closest-side, #000 60%, transparent);
 }
@@ -434,8 +434,8 @@
 }
 .outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(227 189 106 / 0.5);
-  background: linear-gradient(to bottom, rgb(227 189 106 / 0.16), rgb(227 189 106 / 0) 80%);
+  -webkit-text-stroke: 1px rgb(212 188 110 / 0.5);
+  background: linear-gradient(to bottom, rgb(212 188 110 / 0.16), rgb(212 188 110 / 0) 80%);
   -webkit-background-clip: text;
   background-clip: text;
   font-feature-settings: "lnum" 1;
@@ -458,7 +458,7 @@
 /* ───────────── Mini route (trip page): a dashed road with a light travelling down it ───────────── */
 .miniRoad {
   position: relative;
-  background-image: linear-gradient(to bottom, rgb(227 189 106 / 0.75) 50%, transparent 50%);
+  background-image: linear-gradient(to bottom, rgb(212 188 110 / 0.75) 50%, transparent 50%);
   background-size: 1px 6px;
 }
 .miniRoad::after {
@@ -470,7 +470,7 @@
   height: 40%;
   translate: 0 -100%;
   opacity: 0;
-  background: linear-gradient(to bottom, transparent, rgb(255 236 196), transparent);
+  background: linear-gradient(to bottom, transparent, rgb(250 238 200), transparent);
 }
 /* The light's own height is 40% of the road, so -100% → 150% runs it from above the road to its foot. */
 @keyframes miniRun {

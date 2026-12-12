@@ -378,7 +378,7 @@ describe("cancelling a check-in while working as the receptionist (the Boss's Wh
   const noticeText = () => {
     const calls = vi.mocked(tellBossSoon).mock.calls;
     const make = calls[calls.length - 1][0] as unknown as (t: typeof englishT, s: { hotelName: string; timezone: string }) => string;
-    return make(englishT, { hotelName: "Vegas", timezone: TZ });
+    return make(englishT, { hotelName: "Grand Villa", timezone: TZ });
   };
   let n = 0;
   async function checkedIn() {
@@ -404,7 +404,7 @@ describe("cancelling a check-in while working as the receptionist (the Boss's Wh
     const label = `${devUser.fullName} (Developer) as ${rec.fullName} (${role})`;
     expect(done.by).toBe(label);
     expect(noticeText()).toContain(`Cancelled by: ${label} ·`);
-    expect(checkInCancelledText(done, englishT, "Vegas", TZ)).toContain(label);
+    expect(checkInCancelledText(done, englishT, "Grand Villa", TZ)).toContain(label);
 
     const row = await db.auditLog.findFirstOrThrow({ where: { entityId: r.id, action: "reservation.checkin_cancelled" } });
     expect(row).toMatchObject({ actorType: "DEVELOPER", actorLabel: label, userId: devUser.id });

@@ -21,12 +21,12 @@ const SPANS = [{ n: 7, label: msg("Week") }, { n: 14, label: msg("2 weeks") }, {
 
 /** One calm colour per kind of stay: a soft fill with a strong left edge. */
 const BAR = {
-  CHECKED_IN: { cls: "bg-linear-to-r from-sky-500/30 to-sky-500/[0.12] border-sky-500 text-sky-950 ring-1 ring-inset ring-sky-500/25 dark:text-white", dot: "bg-sky-500", label: msg("In the hotel") },
-  CONFIRMED: { cls: "bg-linear-to-r from-emerald-500/30 to-emerald-500/[0.12] border-emerald-500 text-emerald-950 ring-1 ring-inset ring-emerald-500/25 dark:text-white", dot: "bg-emerald-500", label: msg("Reserved · paid / confirmed") },
-  RESERVED: { cls: "border-dashed bg-linear-to-r from-amber-400/25 to-amber-400/[0.08] border-amber-500 text-amber-950 ring-1 ring-inset ring-amber-500/20 dark:text-amber-50", dot: "bg-amber-500", label: msg("Pending · unpaid (held for a while)") },
-  OVERDUE: { cls: "bg-linear-to-r from-rose-500/30 to-rose-500/[0.12] border-rose-500 text-rose-950 ring-1 ring-inset ring-rose-500/25 dark:text-white", dot: "bg-rose-500", label: msg("Checkout overdue") },
-  NO_SHOW: { cls: "border-dashed bg-rose-500/[0.12] border-rose-400 text-rose-950 ring-1 ring-inset ring-rose-400/20 dark:text-rose-50", dot: "bg-rose-400", label: msg("No-show · room still held") },
-  BLOCK: { cls: "border-zinc-400 text-zinc-600 dark:text-zinc-300 bg-[repeating-linear-gradient(135deg,rgba(120,120,120,0.14)_0_6px,transparent_6px_12px)]", dot: "bg-zinc-400", label: msg("Maintenance") },
+  CHECKED_IN: { cls: "bg-linear-to-r from-sky-500/30 to-sky-500/[0.12] border-sky-500 text-sky-950 ring-1 ring-inset ring-sky-500/25", dot: "bg-sky-500", label: msg("In the hotel") },
+  CONFIRMED: { cls: "bg-linear-to-r from-emerald-500/30 to-emerald-500/[0.12] border-emerald-500 text-emerald-950 ring-1 ring-inset ring-emerald-500/25", dot: "bg-emerald-500", label: msg("Reserved · paid / confirmed") },
+  RESERVED: { cls: "border-dashed bg-linear-to-r from-amber-400/25 to-amber-400/[0.08] border-amber-500 text-amber-950 ring-1 ring-inset ring-amber-500/20", dot: "bg-amber-500", label: msg("Pending · unpaid (held for a while)") },
+  OVERDUE: { cls: "bg-linear-to-r from-rose-500/30 to-rose-500/[0.12] border-rose-500 text-rose-950 ring-1 ring-inset ring-rose-500/25", dot: "bg-rose-500", label: msg("Checkout overdue") },
+  NO_SHOW: { cls: "border-dashed bg-rose-500/[0.12] border-rose-400 text-rose-950 ring-1 ring-inset ring-rose-400/20", dot: "bg-rose-400", label: msg("No-show · room still held") },
+  BLOCK: { cls: "border-zinc-400 text-zinc-600 bg-[repeating-linear-gradient(135deg,rgba(120,120,120,0.14)_0_6px,transparent_6px_12px)]", dot: "bg-zinc-400", label: msg("Maintenance") },
 } as const;
 type Tone = keyof typeof BAR;
 type Bar = { key: string; start: number; end: number; tone: Tone; title: string; sub: string; nights: number; href?: string; clipL: boolean; clipR: boolean; lane: number; info?: BarInfo };
@@ -192,7 +192,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-violet-400 to-indigo-600 text-white shadow-[0_10px_24px_-12px_rgb(139_92_246)]"><CalendarRange className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Room schedule")} · {t(user.roleName)}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Room schedule")} · {t(user.roleName)}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Every room, every night")}</h1>
               <p className="text-xs text-muted-foreground">{canBook ? t("Tap a booking to see its guest, dates and bill · tap an empty night to book it.") : t("Tap a booking to see its guest, dates and bill.")}</p>
             </div>
@@ -204,7 +204,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
         </div>
       </section>
 
-      <section className="min-w-0 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(15,23,42,0.03),0_12px_32px_-18px_rgba(15,23,42,0.18)]">
+      <section className="min-w-0 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_12px_32px_-18px_rgba(29,40,30,0.18)]">
         {/* Toolbar */}
         <div className="flex flex-wrap items-center gap-2 border-b border-border/70 px-3 py-2.5 sm:px-4">
           <div className="flex items-center rounded-xl border border-border/70 p-0.5">
@@ -237,8 +237,8 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
             })() : t("Rooms free every night")}
           </span>
           <span className="text-muted-foreground">{t.rich("<b>{pct}%</b> booked", { b: (c) => <strong className="text-foreground">{c}</strong> }, { pct: booked })}</span>
-          <span className="text-muted-foreground">{t.rich("Fewest free: <b>{n}</b> on {date}", { b: (c) => <strong className={cn("text-foreground", fewest <= 3 && "text-amber-600 dark:text-amber-400")}>{c}</strong> }, { n: fewest, date: t.date(dates[freePerNight.indexOf(fewest)]) })}</span>
-          {clashes > 0 && <span className="flex items-center gap-1 font-medium text-rose-600 dark:text-rose-400"><TriangleAlert className="size-3.5" />{t.plural(clashes, "{n} room with two guests at once — sort out", "{n} rooms with two guests at once — sort out")}</span>}
+          <span className="text-muted-foreground">{t.rich("Fewest free: <b>{n}</b> on {date}", { b: (c) => <strong className={cn("text-foreground", fewest <= 3 && "text-amber-700")}>{c}</strong> }, { n: fewest, date: t.date(dates[freePerNight.indexOf(fewest)]) })}</span>
+          {clashes > 0 && <span className="flex items-center gap-1 font-medium text-rose-700"><TriangleAlert className="size-3.5" />{t.plural(clashes, "{n} room with two guests at once — sort out", "{n} rooms with two guests at once — sort out")}</span>}
           <span className="ml-auto hidden flex-wrap gap-3 text-muted-foreground lg:flex">
             {(Object.keys(BAR) as Tone[]).map((k) => <span key={k} className="inline-flex items-center gap-1.5"><span className={cn("size-2 rounded-full", BAR[k].dot)} />{t(BAR[k].label)}</span>)}
           </span>
@@ -261,7 +261,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
                 const weekend = ["Sat", "Sun"].includes(wd(d));
                 return (
                   <div key={d} style={{ gridColumn: dayCols(i) }} className="flex flex-col items-center gap-0.5 py-1.5">
-                    <span className={cn("text-[10px] font-medium uppercase", weekend ? "text-amber-600/80 dark:text-amber-400/80" : "text-muted-foreground")}>{dayName(d, days > 14)}</span>
+                    <span className={cn("text-[10px] font-medium uppercase", weekend ? "text-amber-700" : "text-muted-foreground")}>{dayName(d, days > 14)}</span>
                     <span className={cn("grid size-7 place-items-center rounded-full text-[13px] font-semibold tabular-nums", isToday && "bg-[oklch(0.75_0.13_80)] text-black")}>{Number(d.slice(8))}</span>
                   </div>
                 );
@@ -278,7 +278,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
                       <span className="block rounded-md bg-rose-500 py-0.5 text-center text-[10px] font-bold uppercase text-white">{t("Full")}</span>
                     ) : (
                       <div className="flex flex-col items-center gap-1">
-                        <span className={cn("text-[11px] font-semibold tabular-nums", f <= 3 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400")}>{f}</span>
+                        <span className={cn("text-[11px] font-semibold tabular-nums", f <= 3 ? "text-amber-700" : "text-emerald-700")}>{f}</span>
                         <span className="h-1 w-full max-w-8 overflow-hidden rounded-full bg-muted"><span className={cn("block h-full rounded-full", f <= 3 ? "bg-amber-500" : "bg-emerald-500/70")} style={{ width: `${Math.round(pct * 100)}%` }} /></span>
                       </div>
                     )}
@@ -300,7 +300,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
                     <div key={r.id} className="group/row grid rounded-lg hover:bg-muted/40" style={{ ...grid, gridTemplateRows: `repeat(${n}, 2.5rem)` }}>
                       <div className="sticky left-0 z-20 flex items-center gap-2 bg-card pl-3 pr-2 group-hover/row:bg-muted" style={{ gridRow: rows, gridColumn: 1 }}>
                         <span className="text-sm font-semibold tabular-nums">{r.number}</span>
-                        {n > 1 && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-rose-600 dark:text-rose-400" title={t("Two stays on the same night — an overdue guest is still in the room")}><TriangleAlert className="size-3" />{t("Clash")}</span>}
+                        {n > 1 && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700" title={t("Two stays on the same night — an overdue guest is still in the room")}><TriangleAlert className="size-3" />{t("Clash")}</span>}
                       </div>
                       {dates.map((d, i) => {
                         const cell = cn("border-l border-border/40", i === todayIdx && "bg-[oklch(0.75_0.13_80)]/[0.07]");
@@ -317,11 +317,11 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
                         const endLine = b.clipR ? 2 + 2 * days : 3 + 2 * b.end;
                         const span = endLine - startLine; // in half-days
                         const wide = span * (days > 14 ? 1 : 1.6) >= 5;
-                        const cls = cn("relative z-10 my-1 flex min-w-0 items-center gap-1.5 overflow-hidden border-l-[3px] px-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.08)] transition-[box-shadow,transform] hover:z-20 hover:-translate-y-px hover:shadow-md",
+                        const cls = cn("relative z-10 my-1 flex min-w-0 items-center gap-1.5 overflow-hidden border-l-[3px] px-1.5 shadow-[0_1px_2px_rgba(29,40,30,0.08)] transition-[box-shadow,transform] hover:z-20 hover:shadow-md",
                           BAR[b.tone].cls, b.clipL ? "rounded-l-none border-l-0" : "rounded-l-lg", b.clipR ? "rounded-r-none" : "rounded-r-lg");
                         const inner = (
                           <>
-                            {wide && b.tone !== "BLOCK" && <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/70 text-[9px] font-bold text-foreground/80 dark:bg-black/25 dark:text-white/85">{initials(b.title)}</span>}
+                            {wide && b.tone !== "BLOCK" && <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/70 text-[9px] font-bold text-foreground/80">{initials(b.title)}</span>}
                             <span className="min-w-0 leading-tight">
                               <span className="block truncate text-[11px] font-semibold">{b.title}</span>
                               {span >= 4 && <span className="block truncate text-[10px] opacity-70">{b.nights ? `${t.plural(b.nights, "{n} night", "{n} nights")} · ` : ""}{b.sub}</span>}

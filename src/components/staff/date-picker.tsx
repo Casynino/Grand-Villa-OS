@@ -94,14 +94,14 @@ export function StayDatePicker({ label, value, onChange, min, max, today, time, 
       size === "lg" ? "px-3.5 py-2.5" : "px-3 py-2", !readOnly && "hover:border-foreground/30 hover:bg-muted/50", open && "border-[oklch(0.75_0.13_80)] ring-2 ring-[oklch(0.75_0.13_80)]/25")}>
       <span className={cn("grid shrink-0 place-items-center rounded-xl bg-background text-center leading-none ring-1 ring-border/70", size === "lg" ? "size-11" : "size-10")}>
         <span className="block">
-          <span className="block text-[9px] font-semibold uppercase tracking-wider text-[oklch(0.55_0.12_75)] dark:text-[#f0cf86]">{monthShort(value)}</span>
+          <span className="block text-[9px] font-semibold uppercase tracking-wider text-(--staff-gold)">{monthShort(value)}</span>
           <span className={cn("block font-bold tabular-nums", size === "lg" ? "text-lg" : "text-base")}>{parse(value).getUTCDate()}</span>
         </span>
       </span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block text-[11px] font-medium text-muted-foreground">{label}</span>
         <span className={cn("block font-semibold leading-snug", size === "lg" ? "text-sm" : "text-[13px]")}>
-          <span className="text-[oklch(0.55_0.12_75)] dark:text-[#f0cf86]">{dayWord(value, today, t)}</span> · {longDate(value, true, t)}{time && <span className="tabular-nums"> · {time}</span>}
+          <span className="text-(--staff-gold)">{dayWord(value, today, t)}</span> · {longDate(value, true, t)}{time && <span className="tabular-nums"> · {time}</span>}
         </span>
         {hint && <span className="block truncate text-xs text-muted-foreground">{hint}</span>}
       </span>
@@ -142,7 +142,7 @@ export function StayDatePicker({ label, value, onChange, min, max, today, time, 
                 <span className="tabular-nums leading-none">{parse(d).getUTCDate()}</span>
                 {availability && !disabled && a && (
                   <span className={cn("mt-0.5 text-[8px] font-semibold leading-none",
-                    selected ? "text-black/70" : full ? "text-rose-600 dark:text-rose-400" : onlyUnpaid ? "text-amber-600 dark:text-amber-400" : a.free <= 3 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400")}>
+                    selected ? "text-black/70" : full ? "text-rose-700" : onlyUnpaid ? "text-amber-700" : a.free <= 3 ? "text-amber-700" : "text-emerald-700")}>
                     {full ? t("Full") : onlyUnpaid ? t("Unpaid") : a.free}
                   </span>
                 )}
@@ -152,9 +152,9 @@ export function StayDatePicker({ label, value, onChange, min, max, today, time, 
         </div>
         {availability && (
           <p className="flex flex-wrap justify-center gap-x-2.5 gap-y-0.5 border-t border-border/70 pt-2 text-[10px] text-muted-foreground">
-            <span><span className="text-emerald-600 dark:text-emerald-400">●</span> {t("rooms free")}</span>
-            <span><span className="text-amber-600 dark:text-amber-400">●</span> {t("few / unpaid only")}</span>
-            <span><span className="text-rose-600 dark:text-rose-400">●</span> {t("full (paid)")}</span>
+            <span><span className="text-emerald-700">●</span> {t("rooms free")}</span>
+            <span><span className="text-amber-700">●</span> {t("few / unpaid only")}</span>
+            <span><span className="text-rose-700">●</span> {t("full (paid)")}</span>
           </p>
         )}
       </PopoverContent>

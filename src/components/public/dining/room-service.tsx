@@ -1,5 +1,4 @@
 import { QrCode } from "lucide-react";
-import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { getT } from "@/i18n/server";
 import { msg } from "@/i18n/msg";
@@ -46,14 +45,14 @@ export async function RoomService({
 }) {
   const t = await getT();
   return (
-    <Section id={id} tone="deep" labelledBy={titleId} marker={marker && { ...marker, aside: <HudLabel>{t("Delivery TZS {amount}", { amount: formatNumber(fee) })}</HudLabel> }}>
+    <Section id={id} tone="deep" labelledBy={titleId}>
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
         <Reveal className="min-w-0 lg:col-span-6">
           {/* With an index line above, the eyebrow would repeat it. */}
           <SectionIntro eyebrow={marker ? undefined : eyebrow ?? t("Room service")} title={title} id={titleId} lede={lede} actions={actions} />
         </Reveal>
         <Reveal delay={0.1} className="min-w-0 lg:col-span-5 lg:col-start-8">
-          <GlassPanel variant="paper" hud spotlight padding="lg" rounded="lg">
+          <GlassPanel variant="paper" spotlight padding="lg" rounded="lg">
             <div className="flex items-center justify-between gap-4">
               <HudLabel>{t("In-room ordering")}</HudLabel>
               <span aria-hidden="true" className="grid size-11 place-items-center rounded-full border border-pub-line text-pub-eyebrow">
@@ -63,7 +62,7 @@ export async function RoomService({
             <ol className="mt-6 border-t border-pub-line">
               {STEPS.map((step, i) => (
                 <li key={step.title} className="flex gap-5 border-b border-pub-line py-4">
-                  <span aria-hidden="true" className="pt-1 font-mono text-[11px] tracking-[0.16em] text-pub-eyebrow">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className="pt-1 tabular-nums text-[13px] text-pub-eyebrow">{i + 1}</span>
                   <span className="min-w-0">
                     <span className={cn(typeScale.item, "block text-pub-fg")}>{t(step.title)}</span>
                     <span className="mt-1 block text-[14px] leading-relaxed text-pub-muted">{t(step.body)}</span>

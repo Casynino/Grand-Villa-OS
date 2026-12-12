@@ -51,7 +51,7 @@ export function HandoverActions({ id, number, expected, declared, accountId, acc
                   <Input id="rc-received" name="received" type="number" min={0} step={1} inputMode="numeric" value={received} onChange={(ev) => setReceived(ev.target.value)} className="h-11 text-lg tabular-nums" />
                   <FieldError message={e?.received} />
                   {difference !== null && difference !== 0 && (
-                    <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
+                    <p className="text-xs font-medium text-amber-700">
                       {difference < 0 ? t("Short by {amount} compared with the cash recorded.", { amount: formatTZS(-difference) }) : t("Over by {amount} compared with the cash recorded.", { amount: formatTZS(difference) })}
                       {!canAcceptDifference && ` ${t("You may not accept a difference — send it back instead.")}`}
                     </p>

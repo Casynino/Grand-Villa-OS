@@ -11,7 +11,6 @@ import { Button, Eyebrow, HudLabel, InfoList, MediaFrame, PriceTag, TextLink, fi
 import fx from "../room-fx.module.css";
 import { formatDay } from "./parts";
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 
 function stayQuery(p: StayParams, extra: Record<string, string | number> = {}) {
   const q = new URLSearchParams({ checkIn: p.checkIn, checkOut: p.checkOut, adults: String(p.adults), children: String(p.children) });
@@ -112,7 +111,7 @@ export async function AvailabilityResults({
             className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:fill-mode-both motion-safe:duration-700"
             style={{ animationDelay: `${i * 90}ms` }}
           >
-            <AvailabilityRow option={o} params={params} nights={nights} preferred={o.type.slug === preferred} index={i + 1} total={ordered.length} t={t} />
+            <AvailabilityRow option={o} params={params} nights={nights} preferred={o.type.slug === preferred} t={t} />
           </li>
         ))}
       </ul>
@@ -160,16 +159,12 @@ function AvailabilityRow({
   params,
   nights,
   preferred,
-  index,
-  total,
   t,
 }: {
   option: SearchOption;
   params: StayParams;
   nights: number;
   preferred: boolean;
-  index: number;
-  total: number;
   t: T;
 }) {
   const rt = o.type;
@@ -212,11 +207,6 @@ function AvailabilityRow({
         ) : (
           <div className="aspect-[16/9] rounded-[0.375rem] bg-pub-fg/[0.06] sm:aspect-[3/2] lg:aspect-[4/3]" />
         )}
-        {/* Option index on the photo, on a small smoked chip. */}
-        <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-[rgb(12_10_7/0.55)] px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-white/90 backdrop-blur-sm">
-          {pad2(index)}/{pad2(total)}
-        </span>
-        {preferred && <span aria-hidden="true" className="pub-hud-corners" style={{ "--hud-o": "-0.625rem", "--hud-l": "0.875rem", "--hud-c": "rgb(244 220 168 / 0.9)" } as React.CSSProperties} />}
       </Link>
 
       <div className="flex min-w-0 flex-col px-1.5 pb-1.5 sm:px-1 md:py-2 md:pr-2">
@@ -263,7 +253,7 @@ function AvailabilityRow({
               <input type="hidden" name="rooms" value={o.minRooms} />
             )}
             <p className="min-w-0 pb-0.5 text-[13px] leading-snug text-pub-muted">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] sm:text-[11px]">
+              <span className="tabular-nums text-[13px] sm:text-[13px]">
                 {t.plural(nights, "{n} night", "{n} nights")}
                 {choices.length === 1 && o.minRooms > 1 && <> · {t.plural(o.minRooms, "{n} room", "{n} rooms")}</>}
               </span>

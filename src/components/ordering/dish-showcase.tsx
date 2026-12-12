@@ -26,8 +26,8 @@ function useAddedNote() {
       {note && (
         <motion.div key={note.n} initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }}
           className="pointer-events-none fixed inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4">
-          <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#0f1530]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-[#e3bd6a]/50 backdrop-blur-xl">
-            <span className="grid size-5 shrink-0 place-items-center rounded-full text-[#1a1206]" style={{ background: GOLD_GRADIENT }}><Check className="size-3" strokeWidth={3} /></span>
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#0f2113]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-[#d4bc6e]/50 backdrop-blur-xl">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full text-[#0f2012]" style={{ background: GOLD_GRADIENT }}><Check className="size-3" strokeWidth={3} /></span>
             <span className="truncate">{t("{name} added", { name: t(note.name) })}</span>
           </span>
         </motion.div>
@@ -67,7 +67,7 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
 
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgba(227,189,106,0.2),transparent)] blur-2xl" />
+      <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-[radial-gradient(closest-side,rgba(212,188,110,0.2),transparent)] blur-2xl" />
       <div className="relative aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-white/5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:aspect-[16/10] lg:aspect-auto lg:h-[440px]"
         onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)} onPointerDown={hold}>
         {/* The photo: slides in, then slowly settles (a gentle zoom) */}
@@ -81,7 +81,7 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
             <img src={p.src} alt={t(p.name)} draggable={false} className="size-full select-none object-cover" />
           </motion.div>
         </AnimatePresence>
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,28,0.55)_0%,transparent_22%,transparent_45%,rgba(7,11,28,0.92)_100%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,21,8,0.55)_0%,transparent_22%,transparent_45%,rgba(5,21,8,0.92)_100%)]" />
 
         {/* Story bars: the current one fills, then the next dish comes */}
         <div className="absolute inset-x-3.5 top-3.5 flex gap-1.5">
@@ -117,11 +117,11 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
           </AnimatePresence>
           {basket && (qty === 0 ? (
             <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={add} aria-label={t("Add {name}", { name: t(p.name) })}
-              className="relative z-10 inline-flex h-12 shrink-0 items-center gap-1.5 rounded-full px-5 text-sm font-bold text-[#1a1206] shadow-[0_14px_30px_-10px_rgba(227,189,106,0.9)]" style={{ background: GOLD_GRADIENT }}>
+              className="relative z-10 inline-flex h-12 shrink-0 items-center gap-1.5 rounded-full px-5 text-sm font-bold text-[#0f2012] shadow-[0_14px_30px_-10px_rgba(212,188,110,0.9)]" style={{ background: GOLD_GRADIENT }}>
               <Plus className="size-4" strokeWidth={3} />{t("Add")}
             </motion.button>
           ) : (
-            <div className="relative z-10 flex h-12 shrink-0 items-center rounded-full bg-black/55 ring-1 ring-[#e3bd6a]/60 backdrop-blur-xl">
+            <div className="relative z-10 flex h-12 shrink-0 items-center rounded-full bg-black/55 ring-1 ring-[#d4bc6e]/60 backdrop-blur-xl">
               <button type="button" onClick={() => basket.setQty(p.id, qty - 1)} aria-label={t("One less {name}", { name: t(p.name) })} className="grid size-12 place-items-center text-white"><Minus className="size-4" /></button>
               <span key={qty} className="w-6 text-center text-base font-bold tabular-nums text-white motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>
               <button type="button" onClick={add} aria-label={t("One more {name}", { name: t(p.name) })} className="grid size-12 place-items-center" style={{ color: GOLD }}><Plus className="size-4" strokeWidth={3} /></button>
@@ -134,10 +134,10 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
       <div className="relative mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {picks.map((x, k) => (
           <button key={x.id} type="button" onClick={() => go(k, k >= i ? 1 : -1)} aria-label={t(x.name)} aria-current={k === i}
-            className={cn("relative size-14 shrink-0 overflow-hidden rounded-2xl ring-2 transition sm:size-16", k === i ? "ring-[#e3bd6a]" : "opacity-60 ring-transparent hover:opacity-100")}>
+            className={cn("relative size-14 shrink-0 overflow-hidden rounded-2xl ring-2 transition sm:size-16", k === i ? "ring-[#d4bc6e]" : "opacity-60 ring-transparent hover:opacity-100")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={x.src} alt="" className="size-full object-cover" />
-            {(basket?.basket[x.id] ?? 0) > 0 && <span className="absolute right-1 top-1 grid size-4 place-items-center rounded-full text-[9px] font-bold text-[#1a1206]" style={{ background: GOLD_GRADIENT }}>{basket!.basket[x.id]}</span>}
+            {(basket?.basket[x.id] ?? 0) > 0 && <span className="absolute right-1 top-1 grid size-4 place-items-center rounded-full text-[9px] font-bold text-[#0f2012]" style={{ background: GOLD_GRADIENT }}>{basket!.basket[x.id]}</span>}
           </button>
         ))}
       </div>
@@ -146,30 +146,26 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
   );
 }
 
-/**
- * A slow, endless strip of more dishes and drinks sliding across the page; tap + to add one.
- * It stops while a finger or the mouse is on it; with reduced motion it simply scrolls.
- */
-export function DishMarquee({ picks, title = msg("Tap + to add"), canOrder = true }: { picks: ShowcasePick[]; title?: string; canOrder?: boolean }) {
+/** A row of more dishes and drinks to swipe through; tap + to add one. It never moves by itself. */
+export function DishStrip({ picks, title = msg("Tap + to add"), canOrder = true }: { picks: ShowcasePick[]; title?: string; canOrder?: boolean }) {
   const t = useT();
   const shared = useBasketContext();
   const basket = canOrder ? shared : null;
   const { flash, view } = useAddedNote();
   if (picks.length < 4) return null;
-  const loop = [...picks, ...picks];
-  return (
+    return (
     <section aria-label={t("More from our menu")} className="relative">
       <div className="mx-auto mb-2 flex max-w-6xl items-center gap-3 px-4 sm:px-6">
         <span className="text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: GOLD }}>{t("Popular now")}</span>
-        <span className="h-px flex-1 bg-linear-to-r from-[#e3bd6a]/40 to-transparent" />
+        <span className="h-px flex-1 bg-linear-to-r from-[#d4bc6e]/40 to-transparent" />
         {basket && <span className="text-[11px] text-white/50">{t(title)}</span>}
       </div>
-      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] motion-reduce:overflow-x-auto">
-        <div className="flex w-max gap-3 px-3 py-1 hover:[animation-play-state:paused] active:[animation-play-state:paused] motion-safe:animate-[gvh-marquee_60s_linear_infinite]">
-          {loop.map((x, k) => {
+      <div className="overflow-x-auto [scrollbar-width:none]">
+        <div className="flex w-max gap-3 px-3 py-1">
+          {picks.map((x) => {
             const qty = basket?.basket[x.id] ?? 0;
             return (
-              <div key={`${x.id}-${k}`} aria-hidden={k >= picks.length || undefined}
+              <div key={x.id}
                 className="flex shrink-0 items-center gap-2.5 rounded-full bg-white/[0.06] py-1.5 pl-1.5 pr-1.5 ring-1 ring-white/10 backdrop-blur">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={x.src} alt="" className="size-11 rounded-full object-cover ring-1 ring-white/15" />
@@ -178,10 +174,10 @@ export function DishMarquee({ picks, title = msg("Tap + to add"), canOrder = tru
                   <span className="text-[11px] tabular-nums" style={{ color: GOLD }}>{tzs(x.price)}</span>
                 </span>
                 {basket ? (
-                  <button type="button" tabIndex={k >= picks.length ? -1 : undefined} onClick={() => { basket.setQty(x.id, qty + 1); flash(x.name); }} aria-label={t("Add {name}", { name: t(x.name) })}
-                    className="relative ml-1 grid size-9 shrink-0 place-items-center rounded-full text-[#1a1206] transition active:scale-90" style={{ background: GOLD_GRADIENT }}>
+                  <button type="button" onClick={() => { basket.setQty(x.id, qty + 1); flash(x.name); }} aria-label={t("Add {name}", { name: t(x.name) })}
+                    className="relative ml-1 grid size-9 shrink-0 place-items-center rounded-full text-[#0f2012] transition active:scale-90" style={{ background: GOLD_GRADIENT }}>
                     <Plus className="size-4" strokeWidth={3} />
-                    {qty > 0 && <span key={qty} className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[9px] font-bold text-[#1a1206] motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>}
+                    {qty > 0 && <span key={qty} className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[9px] font-bold text-[#0f2012] motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>}
                   </button>
                 ) : <span className="w-2" />}
               </div>

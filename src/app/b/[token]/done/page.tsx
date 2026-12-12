@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return { title: t("Your booking"), robots: { index: false, follow: false }, referrer: "no-referrer" };
 }
-export const viewport: Viewport = { themeColor: "#1d1712" };
+export const viewport: Viewport = { themeColor: "#1b231c" };
 export const dynamic = "force-dynamic";
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";

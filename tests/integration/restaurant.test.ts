@@ -132,7 +132,7 @@ describe("restaurant & bar", () => {
   it("a menu photo is stored in the media library and shown on the public menu", async () => {
     const mgr = await managerActor();
     const item = await db.menuItem.findUniqueOrThrow({ where: { id: BIRYANI } });
-    const file = new File([readFileSync("public/images/illustrative/restaurant-warm.webp")], "biryani.webp", { type: "image/webp" });
+    const file = new File([readFileSync("public/images/hotel/plate.webp")], "biryani.webp", { type: "image/webp" });
     const saved = await saveMenuItem({ id: BIRYANI, categoryId: item.categoryId, name: item.name, price: item.price, isAvailable: true, isActive: true, image: file }, { ...mgr, userId: mgr.userId! });
     expect(saved.imageId).toBeTruthy();
     const shown = (await publicMenu()).flatMap((c) => c.items).find((i) => i.id === BIRYANI)!;

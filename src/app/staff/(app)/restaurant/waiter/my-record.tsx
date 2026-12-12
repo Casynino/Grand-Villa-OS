@@ -19,31 +19,31 @@ import type { T as Translator } from "@/i18n/translate";
 
 const KIND_ICON: Record<OrderSourceKind, typeof Store> = { TABLE: Armchair, ROOM: BedDouble, ONLINE: Globe, RESTAURANT: UtensilsCrossed };
 const KIND_TONE: Record<OrderSourceKind, string> = {
-  TABLE: "bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.84_0.11_82)]", ROOM: "bg-violet-500/15 text-violet-300",
-  ONLINE: "bg-sky-500/15 text-sky-300", RESTAURANT: "bg-rose-500/15 text-rose-300",
+  TABLE: "bg-[oklch(0.72_0.12_80/0.16)] text-(--staff-gold)", ROOM: "bg-violet-500/15 text-violet-700",
+  ONLINE: "bg-sky-500/15 text-sky-700", RESTAURANT: "bg-rose-500/15 text-rose-700",
 };
 /** How an order is paid, in plain words — what the Counter recorded. */
 const MONEY: Record<MoneyState, { text: string; tone: string }> = {
-  PAID: { text: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-300" },
-  PAID_ONLINE: { text: msg("Paid by phone"), tone: "bg-sky-500/12 text-sky-300" },
-  ROOM_BILL: { text: msg("Charged to room"), tone: "bg-violet-500/12 text-violet-300" },
-  PARTLY_PAID: { text: msg("Part-paid"), tone: "bg-amber-500/15 text-amber-300" },
-  UNPAID: { text: msg("Not paid yet"), tone: "bg-rose-500/12 text-rose-300" },
+  PAID: { text: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700" },
+  PAID_ONLINE: { text: msg("Paid by phone"), tone: "bg-sky-500/12 text-sky-700" },
+  ROOM_BILL: { text: msg("Charged to room"), tone: "bg-violet-500/12 text-violet-700" },
+  PARTLY_PAID: { text: msg("Part-paid"), tone: "bg-amber-500/15 text-amber-700" },
+  UNPAID: { text: msg("Not paid yet"), tone: "bg-rose-500/12 text-rose-700" },
   CANCELLED: { text: msg("Cancelled"), tone: "bg-muted text-muted-foreground" },
-  NOT_RECEIVED: { text: msg("Payment not received"), tone: "bg-rose-500/12 text-rose-300" },
+  NOT_RECEIVED: { text: msg("Payment not received"), tone: "bg-rose-500/12 text-rose-700" },
 };
 const DONE_WORD: Record<string, string> = { COMPLETED: msg("Done"), COLLECTED: msg("Done"), CANCELLED: msg("Cancelled") };
 const stepWord = (s: string) => STATUS_WORD[s] ?? DONE_WORD[s] ?? s;
 
 const Label = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground", className)}>{children}</p>
+  <p className={cn("text-xs font-semibold text-muted-foreground", className)}>{children}</p>
 );
 
 /** "My shift so far": what they handled — counts, then the value of those orders and how they are paid. */
 export function ShiftSummary({ s, onShift }: { s: WaiterActivity["summary"]; onShift: boolean }) {
   const t = useT();
   const tiles = [
-    { label: t("Orders"), value: s.orders, sub: s.pending ? t("{n} still with you", { n: s.pending }) : s.served ? t("{n} served", { n: s.served }) : t("None yet"), icon: HandPlatter, tone: "bg-emerald-500/15 text-emerald-300" },
+    { label: t("Orders"), value: s.orders, sub: s.pending ? t("{n} still with you", { n: s.pending }) : s.served ? t("{n} served", { n: s.served }) : t("None yet"), icon: HandPlatter, tone: "bg-emerald-500/15 text-emerald-700" },
     { label: t("Tables"), value: s.tables, sub: s.tableNames.slice(0, 2).map((x) => t(x)).join(" · ") || t("None yet"), icon: Armchair, tone: KIND_TONE.TABLE },
     { label: t("Rooms"), value: s.rooms, sub: s.rooms ? t.plural(s.rooms, "{n} room order", "{n} room orders") : t("None yet"), icon: BedDouble, tone: KIND_TONE.ROOM },
     { label: t("Online"), value: s.online, sub: s.online ? t.plural(s.online, "{n} online order", "{n} online orders") : t("None yet"), icon: Globe, tone: KIND_TONE.ONLINE },
@@ -62,7 +62,7 @@ export function ShiftSummary({ s, onShift }: { s: WaiterActivity["summary"]; onS
           <div key={tile.label} className="flex items-center gap-2.5 rounded-2xl bg-muted/40 px-3 py-2.5 ring-1 ring-inset ring-border/60">
             <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl [&_svg]:size-4", tile.tone)}><tile.icon /></span>
             <span className="min-w-0 leading-tight">
-              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{tile.label}</span>
+              <span className="block text-xs font-semibold text-muted-foreground">{tile.label}</span>
               <span className="block text-lg font-semibold tabular-nums">{tile.value}</span>
               <span className="block truncate text-[11px] text-muted-foreground">{tile.sub}</span>
             </span>
@@ -76,7 +76,7 @@ export function ShiftSummary({ s, onShift }: { s: WaiterActivity["summary"]; onS
           ].map(([k, v]) => (
             <div key={k as string} className="min-w-0">
               <dt className="truncate text-muted-foreground">{t(k as string)}</dt>
-              <dd className={cn("font-semibold tabular-nums", k === "Still to pay" && (v as number) > 0 && "text-rose-300")}>{tzs(v as number)}</dd>
+              <dd className={cn("font-semibold tabular-nums", k === "Still to pay" && (v as number) > 0 && "text-rose-700")}>{tzs(v as number)}</dd>
             </div>
           ))}
         </dl>
@@ -151,10 +151,10 @@ function OrderLine({ r }: { r: WaiterOrderRow }) {
 
 /** The four ways an order ends up paid — the bar, the tiles and the filters share them. */
 const WAYS = [
-  { key: "counter", label: msg("At the Counter"), icon: Store, bar: "bg-emerald-400", tile: "bg-emerald-500/12 text-emerald-300" },
-  { key: "rooms", label: msg("On room bills"), icon: BedDouble, bar: "bg-violet-400", tile: "bg-violet-500/12 text-violet-300" },
-  { key: "online", label: msg("Paid by phone"), icon: Globe, bar: "bg-sky-400", tile: "bg-sky-500/12 text-sky-300" },
-  { key: "unpaid", label: msg("Still to pay"), icon: Clock, bar: "bg-rose-400", tile: "bg-rose-500/12 text-rose-300" },
+  { key: "counter", label: msg("At the Counter"), icon: Store, bar: "bg-emerald-400", tile: "bg-emerald-500/12 text-emerald-700" },
+  { key: "rooms", label: msg("On room bills"), icon: BedDouble, bar: "bg-violet-400", tile: "bg-violet-500/12 text-violet-700" },
+  { key: "online", label: msg("Paid by phone"), icon: Globe, bar: "bg-sky-400", tile: "bg-sky-500/12 text-sky-700" },
+  { key: "unpaid", label: msg("Still to pay"), icon: Clock, bar: "bg-rose-400", tile: "bg-rose-500/12 text-rose-700" },
 ] as const;
 type Filter = "all" | "unpaid" | "paid" | "rooms";
 const PAY_FILTERS: { key: Filter; label: string; match: (m: MoneyState) => boolean }[] = [
@@ -209,7 +209,7 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
                   <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-3.5", w.tile)}><Icon /></span>
                   <p className="min-w-0 truncate text-[11px] font-medium text-muted-foreground">{t(w.label)}</p>
                 </div>
-                <p className={cn("mt-2 text-base font-semibold tabular-nums [overflow-wrap:anywhere] sm:text-lg", warn && "text-rose-300")}>{tzs(amounts[w.key])}</p>
+                <p className={cn("mt-2 text-base font-semibold tabular-nums [overflow-wrap:anywhere] sm:text-lg", warn && "text-rose-700")}>{tzs(amounts[w.key])}</p>
                 <p className="truncate text-[11px] text-muted-foreground">{subs[w.key]}</p>
               </div>
             );
@@ -236,7 +236,7 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
         <p className="rounded-3xl border border-dashed border-border/80 px-4 py-10 text-center text-sm text-muted-foreground">{live.length ? t("None here.") : t("No orders yet — the ones you handle show up here by themselves.")}</p>
       ) : (
         <div className="overflow-hidden rounded-3xl border border-border/70 bg-card">
-          <div className="hidden grid-cols-[5.5rem_minmax(0,1.6fr)_minmax(0,0.8fr)_8rem_minmax(0,1.4fr)] gap-4 border-b border-border/60 px-5 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[5.5rem_minmax(0,1.6fr)_minmax(0,0.8fr)_8rem_minmax(0,1.4fr)] gap-4 border-b border-border/60 px-5 py-2.5 text-xs font-semibold text-muted-foreground md:grid">
             <span>{t("Order")}</span><span>{t("Where")}</span><span>{t("Step")}</span><span className="text-right">{t("Amount")}</span><span>{t("Payment")}</span>
           </div>
           <ul className="divide-y divide-border/50">
@@ -247,7 +247,7 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
                 <span className="flex min-w-0 items-center gap-1.5">
                   <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", m.tone)}>{t(m.text)}</span>
                   {r.paidBy && r.money !== "PAID_ONLINE" && <span className="truncate text-xs text-muted-foreground">{r.paidBy}</span>}
-                  {r.money === "PARTLY_PAID" && <span className="truncate text-xs text-rose-300">{t("{amount} left", { amount: tzs(r.due) })}</span>}
+                  {r.money === "PARTLY_PAID" && <span className="truncate text-xs text-rose-700">{t("{amount} left", { amount: tzs(r.due) })}</span>}
                 </span>
               );
               return (
@@ -298,10 +298,10 @@ export function MyCollections({ rows, s }: { rows: WaiterOrderRow[]; s: WaiterAc
 /** What each line of the history looks like: its icon and colour, from what was done. */
 type Look = { icon: typeof Store; tone: string; label: string };
 const T = {
-  sky: "bg-sky-500/12 text-sky-700 dark:text-sky-300", amber: "bg-amber-500/14 text-amber-800 dark:text-amber-300",
-  emerald: "bg-emerald-500/14 text-emerald-700 dark:text-emerald-300", violet: "bg-violet-500/14 text-violet-700 dark:text-violet-300",
-  rose: "bg-rose-500/14 text-rose-700 dark:text-rose-300", slate: "bg-muted text-muted-foreground",
-  gold: "bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.5_0.12_75)] dark:text-[oklch(0.84_0.11_82)]",
+  sky: "bg-sky-500/12 text-sky-700", amber: "bg-amber-500/14 text-amber-800",
+  emerald: "bg-emerald-500/14 text-emerald-700", violet: "bg-violet-500/14 text-violet-700",
+  rose: "bg-rose-500/14 text-rose-700", slate: "bg-muted text-muted-foreground",
+  gold: "bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.5_0.12_75)]",
 };
 function look(x: WaiterHistoryItem): Look {
   if (x.kind === "shift") return { icon: x.text.startsWith("Started") ? LogIn : LogOut, tone: T.gold, label: msg("Shift") };
@@ -345,7 +345,7 @@ export function MyHistory({ items, multiDay, more }: { items: WaiterHistoryItem[
   }
   return (
     <div className="space-y-3">
-      {more && <p className="rounded-2xl bg-amber-500/10 px-4 py-2 text-xs text-amber-200 ring-1 ring-inset ring-amber-500/25">{t("The newest part is shown — pick a shorter period to see the rest.")}</p>}
+      {more && <p className="rounded-2xl bg-amber-500/10 px-4 py-2 text-xs text-amber-700 ring-1 ring-inset ring-amber-500/25">{t("The newest part is shown — pick a shorter period to see the rest.")}</p>}
       <div role="tablist" aria-label={t("Show")} className="flex flex-wrap gap-1.5">
         {HISTORY_FILTERS.map((f) => {
           const n = f.key === "all" ? items.length : items.filter((x) => x.kind === f.key).length;
@@ -362,7 +362,7 @@ export function MyHistory({ items, multiDay, more }: { items: WaiterHistoryItem[
       <div className="overflow-hidden rounded-3xl border border-border/70 bg-card">
         {groups.map((g) => (
           <section key={g.key} aria-label={g.key}>
-            <p className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground sm:px-5" suppressHydrationWarning>
+            <p className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-1.5 text-xs font-semibold text-muted-foreground sm:px-5" suppressHydrationWarning>
               <Clock className="size-3" />{g.key}<span className="font-medium normal-case tracking-normal">· {g.items.length}</span>
             </p>
             <ol className="divide-y divide-border/40">

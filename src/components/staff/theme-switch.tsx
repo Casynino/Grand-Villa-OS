@@ -3,17 +3,14 @@
 import { useEffect } from "react";
 
 /**
- * The staff system (admin, manager, reception, restaurant…) is always dark — one look for
- * every back-office screen; only the public website lets visitors pick light or dark.
- * Dialogs and sheets render outside the shell, so the page root is dark too while here.
+ * Marks the page root while a staff screen is open: pop-ups and menus are drawn outside the shell, and the staff
+ * rules in globals.css (touch behaviour, tighter corners, paper colours) hang on this mark.
  */
-export function StaffDarkMode() {
+export function StaffRoot() {
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.add("dark");
-    // pop-ups and menus are drawn outside the shell too: the app-like touch rules in globals.css hang on this mark
     root.dataset.staff = "1";
-    return () => { root.classList.remove("dark"); delete root.dataset.staff; };
+    return () => { delete root.dataset.staff; };
   }, []);
   return null;
 }

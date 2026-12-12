@@ -97,7 +97,7 @@ export const holdsText = (x: { maxAdults: number; maxChildren: number }, t?: T) 
 /** A fresh 32-hex key: one per Book / Pay press (the server makes one booking and one payment per key). */
 export const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, "0")).join("");
 
-const VISITOR = "vegas-qr-visitor";
+const VISITOR = "gvh-qr-visitor";
 /** This browser's own random key, so one visitor is counted once (kept on the phone; none in a private window). */
 export function visitorId(): string | undefined {
   try {
@@ -216,8 +216,8 @@ export const historyDepth = () => {
  * anywhere) so the next booking is two taps. "Not you?" forgets it.
  */
 export type SavedGuest = { name: string; phone: string };
-const GUEST = "vegas-qr-guest";
-const GUEST_EVENT = "vegas-qr-guest";
+const GUEST = "gvh-qr-guest";
+const GUEST_EVENT = "gvh-qr-guest";
 export function readSavedGuest(): string | null {
   try { return localStorage.getItem(GUEST); } catch { return null; }
 }
@@ -259,8 +259,8 @@ export type LastBooking = {
   qr: string; reference: string; confirmUrl: string; payUrl: string | null; payWay: "ONLINE" | "HOTEL";
   room: string; typeName: string; checkIn: string; checkOut: string; total: number;
 };
-const LAST = "vegas-qr-last-booking";
-const LAST_EVENT = "vegas-qr-last-booking";
+const LAST = "gvh-qr-last-booking";
+const LAST_EVENT = "gvh-qr-last-booking";
 
 export function saveLastBooking(b: LastBooking) {
   try { sessionStorage.setItem(LAST, JSON.stringify(b)); } catch { /* private mode */ }

@@ -42,7 +42,7 @@ export function Employees({ companyId, staff, canEdit, canBook }: { companyId: s
                 </span>
               </Link>
               {canBook && <Link href={`/staff/reservations/new?company=${companyId}&guest=${s.id}`} title={t("Book a room for {name}", { name: s.fullName })} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><CalendarPlus className="size-4" /></Link>}
-              {canEdit && <button type="button" disabled={pending} onClick={() => remove(s)} aria-label={t("Remove {name} from the company", { name: s.fullName })} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><X className="size-4" /></button>}
+              {canEdit && <button type="button" disabled={pending} onClick={() => remove(s)} aria-label={t("Remove {name} from the company", { name: s.fullName })} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><X className="size-4" /></button>}
             </li>
           ))}
         </ul>

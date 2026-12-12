@@ -1,3 +1,5 @@
+import { publicMeetingRoom } from "@/server/services/booking-requests";
+import { transportServices } from "@/server/services/transport";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { LOCALES, LOCALE_META, localeFromSegment } from "@/i18n/config";
@@ -8,7 +10,6 @@ import { getSettings } from "@/server/settings";
 import { getSiteContent } from "@/server/services/site-content";
 import { MotionProvider } from "@/components/public/motion";
 import { PubRuntime } from "@/components/public/kit/runtime";
-import { Starfield } from "@/components/public/starfield";
 import { SiteFooter } from "@/components/public/site-footer";
 import { SiteHeader } from "@/components/public/site-header";
 
@@ -34,48 +35,50 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       template: "%s | The Grand Villa Hotel",
     },
     description: t(
-      "The Grand Villa Hotel in Makumbusho, Dar es Salaam. Comfortable rooms with free Wi-Fi and breakfast, restaurant, bar and meeting room. Book direct for the best rate.",
+      "A 22-room villa hotel in Makumbusho, Dar es Salaam, with its own restaurant and bar. See live prices and book your room direct.",
     ),
     openGraph: {
       type: "website",
       siteName: "The Grand Villa Hotel",
       locale: t.locale === "zh-CN" ? "zh_CN" : "en_TZ",
-      images: [{ url: "/og/hotel", width: 1200, height: 630, alt: t("The Grand Villa Hotel — Your stay, elevated."), type: "image/jpeg" }],
+      images: [{ url: "/og/hotel", width: 1200, height: 630, alt: t("The Grand Villa Hotel, Makumbusho"), type: "image/jpeg" }],
     },
   };
 }
 
-// Phone browser chrome matches the night header (the root layout's colour stays for staff).
-export const viewport: Viewport = { themeColor: "#0f0c09" };
+export const viewport: Viewport = {
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#18211b" }, { color: "#f7f4ec" }],
+};
 
 /**
  * Public site shell. `.pub-site` scopes the design system (globals.css); the header is fixed
- * and overlays the page (first blocks clear var(--pub-header-h)); the night-sky backdrop is static.
- * PubRuntime (one tiny client island) lets the atmosphere/marquees animate only while on screen and
- * drives the desktop cursor spotlight.
+ * and first blocks clear var(--pub-header-h). PubRuntime is one tiny client island for reveals.
  */
 export default async function PublicLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   const locale = localeFromSegment(lang);
   if (!locale) notFound();
   setRequestLocale(locale);
-  const [settings, content, catalog, t] = await Promise.all([getSettings(), getSiteContent(), clientCatalog(locale, ["public"]), getT()]);
+  const [settings, content, catalog, t, meeting, transport] = await Promise.all([
+    getSettings(), getSiteContent(), clientCatalog(locale, ["public"]), getT(), publicMeetingRoom(), transportServices({ publicOnly: true }),
+  ]);
+  // Links to these pages show only while the hotel offers them.
+  const hidden = [meeting ? null : "/meeting-room", transport.length ? null : "/transport"].filter((x) => x !== null);
   return (
     <I18nProvider locale={locale} catalog={catalog}>
     <MotionProvider>
-      <div lang={LOCALE_META[locale].html} className="pub-site relative isolate flex min-h-svh flex-1 flex-col bg-night text-tone transition-colors duration-500">
-        <Starfield />
+      <div lang={LOCALE_META[locale].html} className="pub-site relative isolate flex min-h-svh flex-1 flex-col bg-[var(--pub-paper)] text-tone">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full border border-gold/60 bg-night px-5 py-2.5 text-sm font-medium text-gold focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-[3px] bg-night px-5 py-2.5 text-sm font-medium text-[#f7f4ec] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           {t("Skip to content")}
         </a>
-        <SiteHeader settings={settings} />
+        <SiteHeader settings={settings} hidden={hidden} />
         <main id="main" tabIndex={-1} className="flex flex-1 flex-col focus:outline-none">
           {children}
         </main>
-        <SiteFooter settings={settings} blurb={content.pages.footer.blurb} />
+        <SiteFooter settings={settings} hidden={hidden} blurb={content.pages.footer.blurb} />
         <PubRuntime />
       </div>
     </MotionProvider>

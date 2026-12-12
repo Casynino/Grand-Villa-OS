@@ -8,14 +8,12 @@ import { ILLUSTRATIVE } from "@/components/public/content";
 import {
   Actions,
   EditorialSplit,
-  Eyebrow,
-  FeatureList,
+    FeatureList,
   Heading,
   HudFrame,
   HudLabel,
   LinkButton,
-  QuietList,
-  MediaFrame,
+    MediaFrame,
   Reveal,
   Section,
   SectionIntro,
@@ -28,9 +26,9 @@ import { DiningHero } from "@/components/public/dining/dining-hero";
 import { DiningNav } from "@/components/public/dining/dining-nav";
 import { DrinkList } from "@/components/public/dining/drink-list";
 import { diningHours } from "@/components/public/dining/facts";
-import { HeroPanel, LocalTimeLabel } from "@/components/public/dining/hud";
+import { HeroPanel } from "@/components/public/dining/hud";
 import { buildMenuSections, drinkShelves } from "@/components/public/dining/menu-data";
-import { PhotoBand } from "@/components/public/dining/photo-band";
+import { ClosingBand } from "@/components/public/closing-band";
 import { altZh } from "@/components/public/content.zh-CN";
 import { getT, pageLocale } from "@/i18n/server";
 
@@ -62,7 +60,6 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
   const shelves = drinkShelves(buildMenuSections(cats, mediaUrl));
   const hours = diningHours(s, ["bar"]);
   const counter = ILLUSTRATIVE.barCounter;
-  const total = shelves.reduce((sum, x) => sum + x.count, 0);
   // "Beers, wines, whiskies and spirits" — named from the live menu, never a fixed list.
   const names = shelves.filter((x) => x.bar).map((x, i) => (i === 0 ? t(x.name) : t(x.name).toLowerCase()));
   const served = names.length > 1 ? t("{list} and {last}", { list: names.slice(0, -1).join(t(", ")), last: names.at(-1) }) : names[0];
@@ -77,20 +74,11 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
         intro={<p>{p.intro}</p>}
         image={{ src: ILLUSTRATIVE.barPour.src, alt: alt(ILLUSTRATIVE.barPour.alt) }}
         imageTall={{ src: ILLUSTRATIVE.barMartini.src, alt: alt(ILLUSTRATIVE.barMartini.alt) }}
-        alt={t("A drink being poured at a softly lit bar (illustrative)")}
+        alt={t("A drink on a set table at The Grand Villa Hotel")}
         focal="50% 40%"
         focalWide="50% 45%"
-        meta={<LocalTimeLabel city={s.city || undefined} className="text-white/75" />}
         panel={
-          shelves.length > 0 || hours.length > 0 ? (
-            <HeroPanel
-              title={total > 0 ? t("{n} drinks on the menu", { n: total }) : t("The bar")}
-              rows={[
-                ...hours.map((h) => ({ label: t("{label} hours", { label: t(h.label) }), value: t(h.value) })),
-                ...shelves.slice(0, hours.length > 0 ? 4 : 5).map((x) => ({ label: t(x.name), value: `${String(x.count).padStart(2, "0")}` })),
-              ]}
-            />
-          ) : undefined
+          <HeroPanel title={t("Opening hours")} rows={hours.map((h) => ({ label: t(h.label), value: t(h.value) }))} />
         }
         nav={<DiningNav active="drinks" />}
       >
@@ -103,7 +91,7 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
       </DiningHero>
 
       {/* Why the bar: a photograph, a short list, the hours the hotel set. */}
-      <Section labelledBy="evening-title" marker={{ index: 1, label: t("The bar"), aside: hours[0] ? <HudLabel>{t("Open {hours}", { hours: t(hours[0].value) })}</HudLabel> : undefined }}>
+      <Section labelledBy="evening-title">
         <Reveal>
           <EditorialSplit
             layout="media-wide"
@@ -143,9 +131,6 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
       {/* The drinks, shelf by shelf, with real prices from the live menu. */}
       {shelves.length > 0 && (
         <Section tone="night" width="bleed" labelledBy="drinks-title" className="overflow-hidden">
-          {shelves.length > 2 && (
-            <QuietList items={shelves.map((x) => t(x.name))} icons={false} label={t("On the shelves")} className="mx-auto mb-12 max-w-3xl px-4 sm:mb-16 lg:mb-20" />
-          )}
           <div className={containers.default}>
             <SectionIntro
               align="split"
@@ -167,16 +152,8 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
       )}
 
       {/* Closing invitation, on glass over an evening photograph. */}
-      <PhotoBand
-        image={ILLUSTRATIVE.barMartini.src}
-        alt={alt(ILLUSTRATIVE.barMartini.alt)}
-        focal="50% 50%"
-        imageSm={{ src: ILLUSTRATIVE.dinnerCityNight.src, alt: alt(ILLUSTRATIVE.dinnerCityNight.alt), focal: "50% 60%" }}
-        labelledBy="visit-title"
-        align="right"
-      >
-        <Eyebrow>{t("Visit us")}</Eyebrow>
-        <Heading id="visit-title" size="subheading" className="mt-4 text-balance">
+      <ClosingBand image={ILLUSTRATIVE.barMartini.src} labelledBy="visit-title">
+        <Heading id="visit-title">
           {p.closingTitle}
         </Heading>
         <Actions className="mt-7">
@@ -185,7 +162,7 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
           </LinkButton>
           <TextLink href="/restaurant">{t("See the restaurant")}</TextLink>
         </Actions>
-      </PhotoBand>
+      </ClosingBand>
     </>
   );
 }

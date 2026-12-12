@@ -43,8 +43,8 @@ function tablesLabel(party: Row[], t: T) {
 }
 
 const STATUS: Record<string, { label: string; tone: string }> = {
-  BOOKED: { label: msg("Booked"), tone: "bg-sky-500/15 text-sky-300" }, CONFIRMED: { label: msg("Confirmed"), tone: "bg-violet-500/15 text-violet-300" },
-  SEATED: { label: msg("Seated"), tone: "bg-emerald-500/15 text-emerald-300" }, CANCELLED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" }, NO_SHOW: { label: msg("No-show"), tone: "bg-rose-500/15 text-rose-300" },
+  BOOKED: { label: msg("Booked"), tone: "bg-sky-500/15 text-sky-700" }, CONFIRMED: { label: msg("Confirmed"), tone: "bg-violet-500/15 text-violet-700" },
+  SEATED: { label: msg("Seated"), tone: "bg-emerald-500/15 text-emerald-700" }, CANCELLED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" }, NO_SHOW: { label: msg("No-show"), tone: "bg-rose-500/15 text-rose-700" },
 };
 const addDay = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 /** "Monday 12 October" in the reader's language. */
@@ -93,27 +93,27 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
   return (
     <div className="w-full space-y-5">
       {/* The day at a glance */}
-      <header className="relative overflow-hidden rounded-3xl bg-[#15110c] text-white ring-1 ring-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-violet-500/25 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[oklch(0.75_0.13_80)]/10 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-violet-500/25 text-violet-100 ring-1 ring-violet-300/30"><CalendarClock className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f0cf86]">{t("Restaurant")}{hotelGuests ? ` · ${t("Hotel guests")}` : ""}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}{hotelGuests ? ` · ${t("Hotel guests")}` : ""}</p>
             <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Table reservations")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{q ? t("Found for “{q}”", { q }) : label} · {coming.length ? `${t("{n} coming", { n: coming.length })}, ${t("{n} people", { n: coming.reduce((sum, r) => sum + r.guests, 0) })}` : t("nobody coming yet")}</p>
           </div>
-          <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-5 text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-12px_oklch(0.7_0.12_75)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>
+          <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-[#d9c27a] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>
         </div>
         <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
           {[
-            { label: t("Coming"), value: coming.length, sub: t("booked or confirmed"), tone: "text-violet-200" },
+            { label: t("Coming"), value: coming.length, sub: t("booked or confirmed"), tone: "text-violet-700" },
             { label: t("People expected"), value: coming.reduce((sum, r) => sum + r.guests, 0), sub: t("at those tables"), tone: "text-white" },
-            { label: t("Seated"), value: seated, sub: t("already at their table"), tone: "text-emerald-300" },
-            { label: t("Cancelled · no-show"), value: gone, sub: t("kept on record"), tone: gone ? "text-rose-300" : "text-white/50" },
+            { label: t("Seated"), value: seated, sub: t("already at their table"), tone: "text-emerald-700" },
+            { label: t("Cancelled · no-show"), value: gone, sub: t("kept on record"), tone: gone ? "text-rose-700" : "text-white/50" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#15110c] px-5 py-3">
-              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/50">{x.label}</dt>
+            <div key={x.label} className="bg-[#1d2a21] px-5 py-3">
+              <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
               <p className="text-[11px] text-white/40">{x.sub}</p>
             </div>
@@ -160,7 +160,7 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
 
       {rows.length === 0 ? (
         <div className="grid place-items-center rounded-3xl border border-dashed border-border/80 bg-card/40 px-6 py-16 text-center">
-          <span className="grid size-14 place-items-center rounded-2xl bg-violet-500/12 text-violet-300"><CalendarClock className="size-7" /></span>
+          <span className="grid size-14 place-items-center rounded-2xl bg-violet-500/12 text-violet-700"><CalendarClock className="size-7" /></span>
           <p className="mt-3 text-base font-semibold">{q ? t("Nothing found for “{q}”", { q }) : week ? t("No reservations these 7 days") : day === today ? t("No reservations today") : t("No reservations on {day}", { day: dayTitle(day, today, t) })}</p>
           <p className="mt-1 text-sm text-muted-foreground">{hotelGuests ? t("Reserve a table for a guest staying in the hotel.") : t("Reserve a table — it shows as Reserved around the time.")}</p>
           <Button className="mt-4" onClick={() => setCreating(true)}><CalendarPlus />{t("Reserve a table")}</Button>
@@ -224,27 +224,27 @@ function ReservationItem({ r, nowMin, room, onEdit, onMove, onCancel }: { r: Gro
       <div className="flex flex-wrap items-stretch">
         {/* The time */}
         <div className={cn("flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 border-r py-3 sm:w-20", open(r) ? "border-violet-500/20 bg-violet-500/[0.08]" : "border-border/40 bg-muted/30")}>
-          <span className={cn("text-lg font-semibold leading-none tabular-nums sm:text-xl", open(r) ? "text-violet-700 dark:text-violet-100" : "text-muted-foreground")}>{r.clock.time}</span>
-          {late ? <span className="rounded-full bg-amber-500/20 px-1.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">{t("Late")}</span>
+          <span className={cn("text-lg font-semibold leading-none tabular-nums sm:text-xl", open(r) ? "text-violet-700" : "text-muted-foreground")}>{r.clock.time}</span>
+          {late ? <span className="rounded-full bg-amber-500/20 px-1.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-700">{t("Late")}</span>
             : <span className={cn("rounded-full px-1.5 text-[9.5px] font-semibold", st.tone)}>{t(st.label)}</span>}
         </div>
         {/* Who, how many, where */}
         <div className="flex min-w-0 flex-1 items-start gap-3 px-3 py-3 sm:px-3.5">
-          <span className={cn("hidden size-10 shrink-0 place-items-center rounded-full text-xs font-bold sm:grid", open(r) ? "bg-violet-500/15 text-violet-700 dark:text-violet-200" : "bg-muted text-muted-foreground")}>{initials}</span>
+          <span className={cn("hidden size-10 shrink-0 place-items-center rounded-full text-xs font-bold sm:grid", open(r) ? "bg-violet-500/15 text-violet-700" : "bg-muted text-muted-foreground")}>{initials}</span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="truncate text-[15px] font-semibold">{r.customer.name}</span>
-              {room && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-violet-700 dark:text-violet-200"><BedDouble className="size-3" />{t("Room {room}", { room })}</span>}
+              {room && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-violet-700"><BedDouble className="size-3" />{t("Room {room}", { room })}</span>}
               <span className="font-mono text-[10.5px] text-muted-foreground">{r.reference}</span>
             </p>
             <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
               <span className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1"><Users className="size-3 text-muted-foreground" />{people(r.guests, t)}</span>
-              <span className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1"><Store className="size-3 text-muted-foreground" />{tablesLabel(r.party, t)}{r.party.length > 1 && <span className="ml-0.5 rounded-full bg-violet-500/15 px-1.5 text-[10px] font-semibold text-violet-700 dark:text-violet-300">{t("{n} tables", { n: r.party.length })}</span>}</span>
+              <span className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1"><Store className="size-3 text-muted-foreground" />{tablesLabel(r.party, t)}{r.party.length > 1 && <span className="ml-0.5 rounded-full bg-violet-500/15 px-1.5 text-[10px] font-semibold text-violet-700">{t("{n} tables", { n: r.party.length })}</span>}</span>
               {r.customer.phone && <a href={`tel:${r.customer.phone}`} className="inline-flex items-center gap-1 rounded-lg bg-muted/60 px-2 py-1 tabular-nums hover:text-foreground"><Phone className="size-3 text-muted-foreground" />{r.customer.phone}</a>}
             </p>
             {r.notes && <p className="mt-2 rounded-lg border-l-2 border-violet-400/50 bg-violet-500/[0.05] px-2.5 py-1 text-xs text-foreground/85">{r.notes}</p>}
             {r.status === "CANCELLED" && r.cancelReason && <p className="mt-1.5 text-xs text-muted-foreground">{t("Cancelled — {reason}", { reason: r.cancelReason })}</p>}
-            {r.session && <Link href="/staff/restaurant/tables" className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline dark:text-emerald-300">{t("At the table · session #{no} →", { no: r.session.number.replace(/^TS-\d{4}-0*/, "") })}</Link>}
+            {r.session && <Link href="/staff/restaurant/tables" className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline">{t("At the table · session #{no} →", { no: r.session.number.replace(/^TS-\d{4}-0*/, "") })}</Link>}
             {r.moves.length > 0 && <p className="mt-1 text-[11px] text-muted-foreground">{r.moves.map((m) => m.by ? t("Moved {from} → {to} by {name}", { from: t(m.from.replace(/ — .*/, "")), to: t(m.to), name: m.by }) : t("Moved {from} → {to}", { from: t(m.from.replace(/ — .*/, "")), to: t(m.to) })).join(" · ")}</p>}
           </div>
         </div>
@@ -257,13 +257,13 @@ function ReservationItem({ r, nowMin, room, onEdit, onMove, onCancel }: { r: Gro
               <Button size="icon-sm" variant="outline" title={t("Edit")} aria-label={t("Edit")} onClick={onEdit}><Pencil /></Button>
               <Button size="icon-sm" variant="outline" title={t("Move to another table")} aria-label={t("Move to another table")} onClick={onMove}><ArrowRightLeft /></Button>
               {late ? <Button size="icon-sm" variant="ghost" title={t("No-show")} aria-label={t("No-show")} disabled={pending} onClick={() => act(() => setReservationStatusAction({ id: r.id, to: "NO_SHOW" }))}><UserX /></Button>
-                : <Button size="icon-sm" variant="ghost" title={t("Cancel")} aria-label={t("Cancel")} className="text-rose-300 hover:text-rose-200" onClick={onCancel}><X /></Button>}
+                : <Button size="icon-sm" variant="ghost" title={t("Cancel")} aria-label={t("Cancel")} className="text-rose-700 hover:text-rose-700" onClick={onCancel}><X /></Button>}
             </div>
           </div>
         )}
       </div>
       {seatWarn && (
-        <div className="border-t border-amber-500/20 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-900 dark:text-amber-100">
+        <div className="border-t border-amber-500/20 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-900">
           <p>{seatWarn.text}</p>
           <div className="mt-2 flex gap-2">
             {seatWarn.reserved && <Button size="sm" variant="outline" disabled={pending} onClick={() => seat(true)}>{t("Seat anyway")}</Button>}
@@ -309,7 +309,7 @@ function MoveReservation({ r: g, tables, onClose }: { r: Group; tables: TableOpt
         )}
         {areas.map((a) => (
           <div key={a} className="flex items-center gap-2">
-            <span className="w-16 shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{a === "INSIDE" ? t("Inside") : a === "OUTSIDE" ? t("Outside") : t("Other")}</span>
+            <span className="w-16 shrink-0 text-xs font-semibold text-muted-foreground">{a === "INSIDE" ? t("Inside") : a === "OUTSIDE" ? t("Outside") : t("Other")}</span>
             <div className="grid flex-1 grid-cols-6 gap-1.5">
               {tables.filter((x) => (x.area ?? "") === a).map((tb) => (
                 <button key={tb.id} type="button" disabled={g.party.some((x) => x.table.id === tb.id)} onClick={() => setTo(tb.id)} aria-pressed={to === tb.id}

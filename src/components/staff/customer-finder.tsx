@@ -107,20 +107,20 @@ export function CustomerFinder({ onPick, className, placeholder = msg("Find a cu
                   onClick={() => pick(c)} onMouseEnter={() => setActive(i)}
                   className={cn("flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2", i === active && "bg-muted")}>
                   <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold",
-                    c.vip ? "bg-[oklch(0.75_0.13_80)]/20 text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]" : "bg-muted text-muted-foreground")}>
+                    c.vip ? "bg-[oklch(0.75_0.13_80)]/20 text-[oklch(0.5_0.12_75)]" : "bg-muted text-muted-foreground")}>
                     {c.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}
                   </span>
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex items-center gap-1.5 text-sm font-semibold">
                       <span className="truncate">{c.name}</span>
-                      {c.vip && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]"><Crown className="size-2.5" />VIP</span>}
+                      {c.vip && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-2.5" />VIP</span>}
                     </span>
                     <span className="block truncate text-[11px] tabular-nums text-muted-foreground">{c.phone ? prettyPhone(c.phone) : t("No phone saved")}</span>
                   </span>
                   {(c.room || c.table) && (
                     <span className="flex shrink-0 flex-col items-end gap-0.5 text-[10.5px] font-medium">
-                      {c.room && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/12 px-1.5 py-0.5 text-violet-600 dark:text-violet-300"><BedDouble className="size-3" />{t("Room {room}", { room: c.room })}</span>}
-                      {c.table && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-emerald-700 dark:text-emerald-300"><Armchair className="size-3" />{c.table}</span>}
+                      {c.room && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/12 px-1.5 py-0.5 text-violet-700"><BedDouble className="size-3" />{t("Room {room}", { room: c.room })}</span>}
+                      {c.table && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-1.5 py-0.5 text-emerald-700"><Armchair className="size-3" />{c.table}</span>}
                     </span>
                   )}
                 </li>

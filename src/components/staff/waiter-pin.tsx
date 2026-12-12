@@ -110,7 +110,7 @@ function WhoServes({ open, what, onDone }: { open: boolean; what: string; onDone
                     <span className="flex min-w-0 items-baseline gap-2"><span className="truncate text-[15px] font-semibold">{first(w.name)}</span>{w.number && <span className="shrink-0 font-mono text-[11px] text-muted-foreground">{w.number}</span>}</span>
                     <span className="mt-0.5 block truncate text-xs text-muted-foreground">{w.onShiftSince ? t("On shift · since {time}", { time: t.time(w.onShiftSince) }) : t("Not on shift")}</span>
                   </span>
-                  <ArrowRight className="size-4 shrink-0 text-muted-foreground/60 transition group-hover:translate-x-0.5 group-hover:text-[oklch(0.84_0.11_82)]" />
+                  <ArrowRight className="size-4 shrink-0 text-muted-foreground/60 transition group-hover:translate-x-0.5 group-hover:text-(--staff-gold)" />
                 </button>
               </li>
             ))}

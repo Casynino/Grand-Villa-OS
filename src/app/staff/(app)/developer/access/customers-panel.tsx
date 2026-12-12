@@ -74,7 +74,7 @@ export function CustomerResults({ query, onCount }: { query: string; onCount?: (
                   <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                     <span className="min-w-0 break-words sm:truncate">{c.fullName}</span>
                     <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">{t("Customer")}</span>
-                    {c.suspended && <span className="rounded-full bg-rose-500/12 px-2 py-0.5 text-xs font-medium text-rose-700 dark:text-rose-300">{t("Suspended")}</span>}
+                    {c.suspended && <span className="rounded-full bg-rose-500/12 px-2 py-0.5 text-xs font-medium text-rose-700">{t("Suspended")}</span>}
                   </p>
                   <p className="text-sm text-muted-foreground">{[c.phone, c.reference].filter(Boolean).join(" · ") || "—"}</p>
                 </div>

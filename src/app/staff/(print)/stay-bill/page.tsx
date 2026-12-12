@@ -27,7 +27,7 @@ export default async function StayBillPage({ searchParams }: PageProps<"/staff/s
   const payTo = accounts.filter((a) => a.number && a.kind !== "CASH");
   const fileName = `${settings.hotelName.replace(/\s+/g, "-")}-${bill.reference}-bill`;
   return (
-    <main className="min-h-svh bg-[#e9e6e1] px-3 py-6 text-[#1b1611] print:bg-white print:p-0 sm:px-4">
+    <main className="min-h-svh bg-[#e7e7e2] px-3 py-6 text-[#1d2a21] print:bg-white print:p-0 sm:px-4">
       <style>{`@media print { @page { margin: 6mm; } body { background: #fff !important; } }`}</style>
       <div className="mx-auto max-w-[680px] space-y-4">
         <div className="flex items-center justify-between gap-2 font-sans print:hidden">
@@ -36,7 +36,7 @@ export default async function StayBillPage({ searchParams }: PageProps<"/staff/s
         </div>
         <ReceiptActions fileName={fileName} />
         {bill.totals.balance > 0 && can(user, "payments.record") && bill.status === "CHECKED_IN" && (
-          <Link href={`/staff/check-out?id=${bill.id}#workspace`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] font-sans text-[15px] font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 print:hidden">
+          <Link href={`/staff/check-out?id=${bill.id}#workspace`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#d9c27a] font-sans text-[15px] font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 print:hidden">
             <Wallet className="size-4" />{t("Receive payment · settle the bill")}
           </Link>
         )}

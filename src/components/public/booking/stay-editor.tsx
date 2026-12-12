@@ -47,7 +47,7 @@ export function StayEditor({ stay, type, rooms, minDate, maxDate, maxNights, max
 
   const adultsMax = Math.max(1, maxAdults * rooms);
   const childrenMax = Math.max(0, maxChildren * rooms);
-  const label = "mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-pub-muted sm:text-[11px]";
+  const label = "mb-1.5 block tabular-nums text-[13px] font-medium text-pub-muted sm:text-[13px]";
   const input = cn(field.input, "min-w-0 px-3 sm:px-4", scheme);
 
   return (

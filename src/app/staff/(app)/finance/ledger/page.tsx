@@ -23,9 +23,9 @@ export async function generateMetadata(): Promise<Metadata> {
 const LIMIT = 400;
 
 const TYPE_TONE: Record<string, string> = {
-  ROOM: "text-emerald-700 dark:text-emerald-300", CHARGE: "text-emerald-700 dark:text-emerald-300", SALE: "text-emerald-700 dark:text-emerald-300",
-  MEETING: "text-emerald-700 dark:text-emerald-300", PAYMENT: "text-sky-700 dark:text-sky-300", REFUND: "text-amber-700 dark:text-amber-300", REVERSAL: "text-rose-700 dark:text-rose-300", CORRECTION: "text-violet-700 dark:text-violet-300",
-  EXPENSE: "text-rose-700 dark:text-rose-300", MOVEMENT: "text-violet-700 dark:text-violet-300", INVOICE: "text-amber-700 dark:text-amber-300",
+  ROOM: "text-emerald-700", CHARGE: "text-emerald-700", SALE: "text-emerald-700",
+  MEETING: "text-emerald-700", PAYMENT: "text-sky-700", REFUND: "text-amber-700", REVERSAL: "text-rose-700", CORRECTION: "text-violet-700",
+  EXPENSE: "text-rose-700", MOVEMENT: "text-violet-700", INVOICE: "text-amber-700",
 };
 const money = (v: number) => `TZS ${v.toLocaleString("en-US")}`;
 
@@ -135,12 +135,12 @@ export default async function LedgerPage({ searchParams }: PageProps<"/staff/fin
       <div className="grid overflow-hidden rounded-3xl border border-border/70 sm:grid-cols-3">
         <div className="bg-linear-to-br from-emerald-500/[0.12] to-transparent p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t("Money in")}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{formatTZS(moneyIn)}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-emerald-700">{formatTZS(moneyIn)}</p>
           <p className="mt-1 text-xs text-muted-foreground">{t("Guest payments, dining & bar sales, owner money")}</p>
         </div>
         <div className="border-t border-border/70 bg-linear-to-br from-rose-500/[0.12] to-transparent p-5 sm:border-l sm:border-t-0">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t("Money out")}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-rose-600 dark:text-rose-400">{formatTZS(moneyOut)}</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-rose-700">{formatTZS(moneyOut)}</p>
           <p className="mt-1 text-xs text-muted-foreground">{t("Costs paid, refunds, owner withdrawals")}</p>
         </div>
         <div className="border-t border-border/70 bg-linear-to-br from-sky-500/[0.1] to-transparent p-5 sm:border-l sm:border-t-0">
@@ -191,14 +191,14 @@ function Row({ r, balance, accountNumber, fix, t }: { r: LedgerRow; balance: num
         <p className="flex flex-wrap items-center gap-1.5">
           {off && <span className="rounded bg-muted px-1.5 py-px text-[10px] font-semibold uppercase">{r.status === "PENDING" ? t("Waiting") : t("Cancelled")}</span>}
           {r.href ? <Link href={r.href} className={cn("font-medium hover:underline", off && r.status !== "PENDING" && "line-through")}>{r.description}</Link> : <span className={cn("font-medium", off && "line-through")}>{r.description}</span>}
-          {earnedOnly && <span className="rounded-full bg-emerald-500/12 px-2 py-px text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">{t("Earned {amount}", { amount: r.income.toLocaleString("en-US") })}</span>}
-          {r.tag && <span className={cn("rounded-full px-2 py-px text-[10px] font-semibold", r.tag.startsWith("Account") ? "bg-violet-500/12 text-violet-700 dark:text-violet-300"
-            : r.tag.startsWith("Purchase") ? "bg-[oklch(0.75_0.12_80)]/15 text-[oklch(0.55_0.11_75)] dark:text-[oklch(0.82_0.1_82)]" : "bg-rose-500/12 text-rose-700 dark:text-rose-300")}>{t(r.tag)}</span>}
+          {earnedOnly && <span className="rounded-full bg-emerald-500/12 px-2 py-px text-[10px] font-semibold text-emerald-700">{t("Earned {amount}", { amount: r.income.toLocaleString("en-US") })}</span>}
+          {r.tag && <span className={cn("rounded-full px-2 py-px text-[10px] font-semibold", r.tag.startsWith("Account") ? "bg-violet-500/12 text-violet-700"
+            : r.tag.startsWith("Purchase") ? "bg-[oklch(0.75_0.12_80)]/15 text-(--staff-gold)" : "bg-rose-500/12 text-rose-700")}>{t(r.tag)}</span>}
         </p>
         {r.gross != null && (r.discount ?? 0) > 0 ? (
           <p className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
             <span className="rounded-md bg-muted px-1.5 py-px tabular-nums">{t("Price {amount}", { amount: r.gross.toLocaleString("en-US") })}</span>
-            <span className="rounded-md bg-emerald-500/12 px-1.5 py-px tabular-nums text-emerald-700 dark:text-emerald-300">− {r.discount!.toLocaleString("en-US")}</span>
+            <span className="rounded-md bg-emerald-500/12 px-1.5 py-px tabular-nums text-emerald-700">− {r.discount!.toLocaleString("en-US")}</span>
             <span className="rounded-md bg-foreground/[0.07] px-1.5 py-px font-semibold tabular-nums">= {r.income.toLocaleString("en-US")}</span>
             <span className="truncate text-muted-foreground">{r.note?.split(" = ")[0].replace(/^[\d,]+ − /, "")}</span>
           </p>
@@ -211,8 +211,8 @@ function Row({ r, balance, accountNumber, fix, t }: { r: LedgerRow; balance: num
       </td>
       <td className="px-3 py-3 text-xs">{r.account ? t(r.account) : "—"}{r.account && accountNumber && <span className="block font-mono text-[10px] text-muted-foreground">{accountNumber}</span>}</td>
       <td className="px-3 py-3 text-xs">{r.by ?? "—"}{r.via && <span className="block text-[10px] text-muted-foreground">{t("via {how}", { how: t(r.via) })}</span>}</td>
-      <td className="px-3 py-3 text-right font-mono text-[13px] tabular-nums text-rose-600 dark:text-rose-400">{r.moneyOut ? <span className={cn(off && "line-through")}>{money(r.moneyOut)}</span> : off && r.source === "EXPENSE" ? <s>{money(r.expense || Number(r.note?.match(/[\d,]+/)?.[0]?.replace(/,/g, "")) || 0)}</s> : "—"}</td>
-      <td className="px-3 py-3 text-right font-mono text-[13px] tabular-nums text-emerald-600 dark:text-emerald-400">{r.moneyIn ? money(r.moneyIn) : "—"}</td>
+      <td className="px-3 py-3 text-right font-mono text-[13px] tabular-nums text-rose-700">{r.moneyOut ? <span className={cn(off && "line-through")}>{money(r.moneyOut)}</span> : off && r.source === "EXPENSE" ? <s>{money(r.expense || Number(r.note?.match(/[\d,]+/)?.[0]?.replace(/,/g, "")) || 0)}</s> : "—"}</td>
+      <td className="px-3 py-3 text-right font-mono text-[13px] tabular-nums text-emerald-700">{r.moneyIn ? money(r.moneyIn) : "—"}</td>
       <td className="px-3 py-3 text-right font-mono text-[13px] font-semibold tabular-nums">{money(balance)}</td>
       <td className="px-3 py-3 text-center">{r.attachment ? <a href={r.attachment} target="_blank" rel="noreferrer" title={t("Open the proof")} className="inline-grid size-8 place-items-center rounded-lg hover:bg-muted"><Paperclip className="size-3.5" /></a> : <span className="text-muted-foreground">—</span>}</td>
       <td className="px-4 py-3"><div className="flex justify-end gap-1.5">{fix}</div></td>

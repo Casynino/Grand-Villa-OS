@@ -20,7 +20,7 @@ export async function GuestBillPage({ bill, settings, back, pay }: {
 }) {
   const t = await getT();
   return (
-    <main className="min-h-svh bg-[#e9e6e1] px-3 py-6 text-[#1b1611] print:bg-white print:p-0 sm:px-4">
+    <main className="min-h-svh bg-[#e7e7e2] px-3 py-6 text-[#1a211b] print:bg-white print:p-0 sm:px-4">
       <style>{`@media print { @page { margin: 6mm; } body { background: #fff !important; } }`}</style>
       <div className="mx-auto max-w-[680px] space-y-4">
         <div className="flex items-center justify-between gap-2 font-sans print:hidden">

@@ -196,7 +196,7 @@ export async function GuestsList({ sp }: { sp: Record<string, string | string[] 
                     <div className="min-w-0 leading-tight">
                       <Link href={`/staff/guests/${g.id}`} className="flex items-center gap-1.5 font-medium after:absolute after:inset-0 after:content-['']">
                         <span className="truncate">{shownName(t, g.fullName)}</span>
-                        {g.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]">VIP</span>}
+                        {g.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}
                       </Link>
                       <p className="mt-0.5 truncate text-xs text-muted-foreground">
                         <span className="font-mono">{g.reference}</span>
@@ -208,38 +208,38 @@ export async function GuestsList({ sp }: { sp: Record<string, string | string[] 
                   <span className="hidden truncate text-sm tabular-nums xl:block">{g.phone ?? <Dash />}</span>
                   <div className="hidden leading-tight md:block">
                     <p className="text-sm font-medium tabular-nums">{stays}</p>
-                    {here ? <p className="truncate text-xs text-emerald-600 dark:text-emerald-400">{t("in house")}</p>
-                      : nextDay ? <p className="truncate text-xs text-violet-600 dark:text-violet-300">{nextDay === todayStr ? t("arrives today") : t("arrives {date}", { date: t.date(nextDay) })}</p>
-                      : stays > 1 ? <p className="text-xs text-amber-600 dark:text-amber-400">{t("returning")}</p> : null}
+                    {here ? <p className="truncate text-xs text-emerald-700">{t("in house")}</p>
+                      : nextDay ? <p className="truncate text-xs text-violet-700">{nextDay === todayStr ? t("arrives today") : t("arrives {date}", { date: t.date(nextDay) })}</p>
+                      : stays > 1 ? <p className="text-xs text-amber-700">{t("returning")}</p> : null}
                   </div>
                   <div className="hidden leading-tight xl:block">
                     <p className="text-sm font-medium tabular-nums">{orders}</p>
-                    {ordering && <p className="truncate text-xs text-amber-600 dark:text-amber-400">{t("ordering now")}</p>}
+                    {ordering && <p className="truncate text-xs text-amber-700">{t("ordering now")}</p>}
                   </div>
-                  <span className={cn("hidden text-right text-sm tabular-nums md:block", owes > 0 ? "font-semibold text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>{owes > 0 ? formatTZS(owes) : "—"}</span>
+                  <span className={cn("hidden text-right text-sm tabular-nums md:block", owes > 0 ? "font-semibold text-rose-700" : "text-muted-foreground")}>{owes > 0 ? formatTZS(owes) : "—"}</span>
                   <span className="hidden text-sm text-muted-foreground xl:block">{here || table || ordering ? t("Now") : lastVisit ? day(lastVisit) : <Dash />}</span>
                   <div className="relative z-10 flex flex-wrap items-center justify-end gap-1.5">
                     {phone && (
                       <a href={`https://wa.me/${phone.replace(/\D/g, "")}`} target="_blank" rel="noopener" aria-label={t("WhatsApp {name}", { name: shownName(t, g.fullName) })} title="WhatsApp"
-                        className="grid size-8 place-items-center rounded-lg border border-emerald-500/30 text-emerald-600 transition-colors hover:bg-emerald-500/10 dark:text-emerald-400">
+                        className="grid size-8 place-items-center rounded-lg border border-emerald-500/30 text-emerald-700 transition-colors hover:bg-emerald-500/10">
                         <MessageCircle className="size-4" />
                       </a>
                     )}
                     {here && (
-                      <Link href={`/staff/reservations/${here.id}`} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-emerald-500/30 px-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/10 dark:text-emerald-300">
+                      <Link href={`/staff/reservations/${here.id}`} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-emerald-500/30 px-2 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/10">
                         <BedDouble className="size-3.5" />{here.rooms.map((x) => x.room.number).join(", ") || t("In house")}
                       </Link>
                     )}
                     {table ? (
-                      <Link href="/staff/restaurant/tables" title={t("At {place} now", { place: t(table) })} className="inline-flex h-8 min-w-0 max-w-full items-center gap-1 rounded-lg border border-amber-500/30 px-2 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/10 dark:text-amber-300">
+                      <Link href="/staff/restaurant/tables" title={t("At {place} now", { place: t(table) })} className="inline-flex h-8 min-w-0 max-w-full items-center gap-1 rounded-lg border border-amber-500/30 px-2 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/10">
                         <UtensilsCrossed className="size-3.5 shrink-0" /><span className="truncate">{t(table)}</span>
                       </Link>
                     ) : here ? null : next && nextDay ? (
-                      <Link href={`/staff/reservations/${next.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-violet-500/30 px-2 text-xs font-medium text-violet-700 transition-colors hover:bg-violet-500/10 dark:text-violet-300">
+                      <Link href={`/staff/reservations/${next.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-violet-500/30 px-2 text-xs font-medium text-violet-700 transition-colors hover:bg-violet-500/10">
                         <CalendarClock className="size-3.5" />{nextDay === todayStr ? t("Today") : day(nextDay)}
                       </Link>
                     ) : ordering ? (
-                      <Link href="/staff/restaurant" className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-500/30 px-2 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/10 dark:text-amber-300"><UtensilsCrossed className="size-3.5" />{t("Order")}</Link>
+                      <Link href="/staff/restaurant" className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-500/30 px-2 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/10"><UtensilsCrossed className="size-3.5" />{t("Order")}</Link>
                     ) : null}
                   </div>
                 </li>

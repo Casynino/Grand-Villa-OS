@@ -32,7 +32,7 @@ export function MiniTable({ cols, rows, label, keepEmpty }: { cols: MiniCol[]; r
         <thead className={cn("text-left", scrolls && "sticky top-0 z-10 bg-card")}>
           <tr className="border-b border-border/60">
             {drawn.map((i) => (
-              <th key={cols[i].label} scope="col" className={cn("py-3 pl-0 pr-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground last:pr-0 sm:first:pl-6 sm:last:pr-6", aligned(i) && "text-right")}>{cols[i].label}</th>
+              <th key={cols[i].label} scope="col" className={cn("py-3 pl-0 pr-4 text-xs font-semibold text-muted-foreground last:pr-0 sm:first:pl-6 sm:last:pr-6", aligned(i) && "text-right")}>{cols[i].label}</th>
             ))}
           </tr>
         </thead>
@@ -56,7 +56,7 @@ export function MiniTable({ cols, rows, label, keepEmpty }: { cols: MiniCol[]; r
 export function EmptyLine({ children, hint, tone = "muted" }: { children: ReactNode; hint?: ReactNode; tone?: "good" | "muted" }) {
   return (
     <div className="border-t border-border/60 px-1 pb-1 pt-5 text-center sm:px-6 sm:pb-6">
-      <p className={cn("text-sm", tone === "good" ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground")}>{children}</p>
+      <p className={cn("text-sm", tone === "good" ? "text-emerald-700" : "text-muted-foreground")}>{children}</p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
     </div>
   );

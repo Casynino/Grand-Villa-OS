@@ -59,7 +59,7 @@ describe("quotations", () => {
   it("6 — the Accountant records supplier quotations; Finance's approval is what allows it; the Accountant cannot approve", async () => {
     const acc = await accountant();
     const x = await approvedRequest();
-    const a = await saveQuote(x.r.id, { supplierId: (await supplierOf("Mwenge Furniture")).id, validUntil: "2026-10-30", deliveryDays: 5, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
+    const a = await saveQuote(x.r.id, { supplierId: (await supplierOf("Kariakoo Furniture")).id, validUntil: "2026-10-30", deliveryDays: 5, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
     const b = await saveQuote(x.r.id, { newSupplier: { name: "Kariakoo Wholesale", phone: "+255711111111" }, lines: lines(x, 230_000, 20_000) }, new File([new Uint8Array([1, 2])], "q.pdf", { type: "application/pdf" }), acc, NOW);
     expect([a.total, b.total]).toEqual([430_000, 430_000]);
     expect(await db.supplier.findFirst({ where: { name: "Kariakoo Wholesale" } })).toBeTruthy();
@@ -81,7 +81,7 @@ describe("quotations", () => {
   it("the same quotation sent twice makes one", async () => {
     const acc = await accountant();
     const x = await approvedRequest();
-    const s = await supplierOf("Mwenge Furniture");
+    const s = await supplierOf("Kariakoo Furniture");
     const one = await saveQuote(x.r.id, { supplierId: s.id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
     const two = await saveQuote(x.r.id, { supplierId: s.id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
     expect(two.id).toBe(one.id);
@@ -93,7 +93,7 @@ describe("authorization above the budget", () => {
   it("within the approved budget the quotation is authorized at once — no second approval is asked", async () => {
     const acc = await accountant();
     const x = await approvedRequest(500_000);
-    const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Mwenge Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
+    const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Kariakoo Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
     expect(await proposeQuote(x.r.id, q.id, acc, NOW)).toEqual({ status: "APPROVED", needsFinance: false });
     expect(await db.stockRequest.findUniqueOrThrow({ where: { id: x.r.id } })).toMatchObject({ status: "APPROVED", chosenQuoteId: q.id, authorizedById: null });
     expect((await db.stockRequest.findUniqueOrThrow({ where: { id: x.r.id } })).authorizedAt).toEqual(NOW);
@@ -103,7 +103,7 @@ describe("authorization above the budget", () => {
     const acc = await accountant();
     const fin = await finance();
     const x = await approvedRequest(400_000);
-    const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Mwenge Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW); // 430,000 > 400,000
+    const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Kariakoo Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW); // 430,000 > 400,000
     expect(await proposeQuote(x.r.id, q.id, acc, NOW)).toEqual({ status: "AWAITING_AUTHORIZATION", needsFinance: true });
     await expect(issueOrder(x.r.id, { expectedDeliveryOn: "2026-10-20" }, acc, NOW)).rejects.toThrow(/not ready to be ordered/);
     // the Accountant cannot authorize her own proposal; neither can the departments
@@ -126,7 +126,7 @@ describe("authorization above the budget", () => {
     const x = await approvedRequest(100_000);
     await db.hotelSettings.update({ where: { id: 1 }, data: { financeAuthorizationLimit: 400_000 } });
     try {
-      const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Mwenge Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
+      const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Kariakoo Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
       await proposeQuote(x.r.id, q.id, acc, NOW);
       // it waits on the Boss's own dashboard, not Finance's (and nothing waits there when no limit is set)
       expect(await purchasesAboveFinanceLimit()).toEqual({ count: 1, limit: 400_000 });
@@ -145,7 +145,7 @@ describe("authorization above the budget", () => {
 async function ordered(budget = 500_000) {
   const acc = await accountant();
   const x = await approvedRequest(budget);
-  const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Mwenge Furniture")).id, validUntil: "2026-10-30", lines: lines(x, 250_000, 18_000) }, null, acc, NOW); // 430,000
+  const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Kariakoo Furniture")).id, validUntil: "2026-10-30", lines: lines(x, 250_000, 18_000) }, null, acc, NOW); // 430,000
   await proposeQuote(x.r.id, q.id, acc, NOW);
   const po = await issueOrder(x.r.id, { expectedDeliveryOn: "2026-10-20", note: "Deliver to reception" }, acc, NOW);
   return { acc, x, q, po };
@@ -345,7 +345,7 @@ describe("the bell", () => {
     // Finance organizes the purchasing too (owner, 2026-10-13), so it hears what the Accountant hears
     expect(await purchase(acc)).toEqual([expect.stringMatching(/get quotations for/)]);
     expect(await purchase(fin)).toEqual([expect.stringMatching(/get quotations for/)]);
-    const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Mwenge Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
+    const q = await saveQuote(x.r.id, { supplierId: (await supplierOf("Kariakoo Furniture")).id, lines: lines(x, 250_000, 18_000) }, null, acc, NOW);
     await proposeQuote(x.r.id, q.id, acc, NOW);
     expect(await purchase(acc)).toEqual([]);
     expect(await purchase(fin)).toEqual([expect.stringMatching(/authorize the price .*30,000 above the budget/)]);

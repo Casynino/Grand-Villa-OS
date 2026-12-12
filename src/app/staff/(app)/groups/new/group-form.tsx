@@ -364,7 +364,7 @@ export function GroupForm(props: {
                   const inGroup = members.some((m) => m.id === st.id);
                   return (
                     <button key={st.id} type="button" disabled={inGroup} onClick={() => addMembers([fromStaff(st)])}
-                      className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors", inGroup ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "border-border hover:bg-muted")}>
+                      className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors", inGroup ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700" : "border-border hover:bg-muted")}>
                       {inGroup ? <Check className="size-3" /> : <Plus className="size-3" />}{st.fullName}
                     </button>
                   );
@@ -392,12 +392,12 @@ export function GroupForm(props: {
                 // The room's adults, kids and "pays own bill" are set once — on the room's first person.
                 const firstInRoom = !!l && (l.guestKey ?? l.occupantKeys[0]) === m.key;
                 const ty = l ? typeById.get(l.typeId) : undefined;
-                const label = "text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+                const label = "text-xs font-semibold text-muted-foreground";
                 return (
                   <li key={m.key} className={cn("@container overflow-hidden rounded-2xl border bg-card transition-colors", l ? "border-border/70" : "border-amber-500/40")}>
                     {/* The person */}
                     <div className="flex items-start gap-3 p-3 sm:p-4">
-                      <span className="mt-5 grid size-9 shrink-0 place-items-center rounded-full bg-[oklch(0.75_0.13_80)]/15 text-sm font-bold tabular-nums text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]">{i + 1}</span>
+                      <span className="mt-5 grid size-9 shrink-0 place-items-center rounded-full bg-[oklch(0.75_0.13_80)]/15 text-sm font-bold tabular-nums text-[oklch(0.5_0.12_75)]">{i + 1}</span>
                       <div className="grid min-w-0 flex-1 gap-2.5 @[40rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.3fr)]">
                         <label className="min-w-0 space-y-1"><span className={label}>{t("Full name")}</span>
                           <Input autoFocus={!m.fullName && i === members.length - 1} value={m.fullName} onChange={(e) => set({ fullName: e.target.value })} placeholder={t("As on their ID")} className="h-10 rounded-xl" /></label>
@@ -406,14 +406,14 @@ export function GroupForm(props: {
                         <div className="min-w-0 space-y-1"><span className={cn(label, "flex items-center gap-1.5")}>{t("ID")} <span className="font-normal normal-case tracking-normal">{t("(optional)")}</span>{m.id && <span className="rounded-full bg-muted px-1.5 py-px text-[9px] normal-case tracking-normal">{t("on file")}</span>}</span>
                           <div className="grid gap-1.5">
                             <select value={m.idType} onChange={(e) => set({ idType: e.target.value })} aria-label={t("Guest {n} — ID type", { n: i + 1 })}
-                              className="h-10 min-w-0 rounded-xl border border-input bg-transparent px-2 text-sm outline-none dark:bg-input/30">
+                              className="h-10 min-w-0 rounded-xl border border-input bg-transparent px-2 text-sm outline-none">
                               <option value="">{t("Type")}</option>
                               {ID_TYPES.map(([v, lb]) => <option key={v} value={v}>{t(lb)}</option>)}
                             </select>
                           </div>
                         </div>
                       </div>
-                      <button type="button" aria-label={t("Remove {name}", { name: m.fullName || t("guest {n}", { n: i + 1 }) })} onClick={() => removeMember(m.key)} className="mt-5 grid size-9 shrink-0 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-rose-600"><X className="size-4" /></button>
+                      <button type="button" aria-label={t("Remove {name}", { name: m.fullName || t("guest {n}", { n: i + 1 }) })} onClick={() => removeMember(m.key)} className="mt-5 grid size-9 shrink-0 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-rose-700"><X className="size-4" /></button>
                     </div>
 
                     {/* Their room */}
@@ -422,7 +422,7 @@ export function GroupForm(props: {
                         <div className="relative min-w-[15rem] flex-1 @[40rem]:max-w-sm">
                           <BedDouble className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
                           <NativeSelect aria-label={t("Room for {name}", { name: m.fullName || t("guest {n}", { n: i + 1 }) })} value={l ? `line:${l.key}` : ""} onChange={(e) => setMemberRoom(m.key, e.target.value)}
-                            className={cn("h-10 rounded-xl pl-9 font-semibold", l ? "bg-card" : "border-amber-500/50 text-amber-800 dark:text-amber-300")}>
+                            className={cn("h-10 rounded-xl pl-9 font-semibold", l ? "bg-card" : "border-amber-500/50 text-amber-800")}>
                             <option value="">{t("Choose a room…")}</option>
                             {lines.length > 0 && (
                               <optgroup label={t("Rooms in this booking")}>
@@ -457,7 +457,7 @@ export function GroupForm(props: {
                             <NightChips value={lineNights(l)} onPick={(n) => setLineDates(l, lineIn(l), plusDay(lineIn(l), n))} />
                           </div>
                         ))}
-                        {!l && <span className="text-xs font-medium text-amber-700 dark:text-amber-400">{t("Choose the room this person sleeps in")}</span>}
+                        {!l && <span className="text-xs font-medium text-amber-700">{t("Choose the room this person sleeps in")}</span>}
                       </div>
                       {l && (
                         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -469,14 +469,14 @@ export function GroupForm(props: {
                                 <InlineStepper label={t("Kids")} value={l.children} min={0} max={ty?.maxChildren ?? 0} onChange={(v) => update(l.key, { children: v })} />
                               </span>
                               <label className={cn("inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-2.5 font-medium transition-colors",
-                                l.ownBill ? "border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
+                                l.ownBill ? "border-amber-500/50 bg-amber-500/10 text-amber-800" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
                                 <input type="checkbox" checked={l.ownBill} onChange={(e) => update(l.key, { ownBill: e.target.checked })} />{t("Pays own bill")}
                               </label>
                             </>
                           ) : (
-                            <span className="inline-flex h-9 items-center gap-1 rounded-xl bg-violet-500/10 px-2.5 font-medium text-violet-700 dark:text-violet-300"><Users className="size-3.5" />{t("Sharing with {names}", { names: others.join(", ") })}</span>
+                            <span className="inline-flex h-9 items-center gap-1 rounded-xl bg-violet-500/10 px-2.5 font-medium text-violet-700"><Users className="size-3.5" />{t("Sharing with {names}", { names: others.join(", ") })}</span>
                           )}
-                          {firstInRoom && others.length > 0 && <span className="inline-flex h-9 items-center gap-1 rounded-xl bg-violet-500/10 px-2.5 font-medium text-violet-700 dark:text-violet-300"><Users className="size-3.5" />{t("With {names}", { names: others.join(", ") })}</span>}
+                          {firstInRoom && others.length > 0 && <span className="inline-flex h-9 items-center gap-1 rounded-xl bg-violet-500/10 px-2.5 font-medium text-violet-700"><Users className="size-3.5" />{t("With {names}", { names: others.join(", ") })}</span>}
                           <div className="ml-auto flex flex-wrap gap-2">
                             <button type="button" onClick={() => addSharing(l)} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-dashed border-border bg-card px-3 font-medium text-muted-foreground hover:border-foreground/40 hover:text-foreground">
                               <UserPlus className="size-3.5" />{t("Someone sharing")}
@@ -534,7 +534,7 @@ export function GroupForm(props: {
                             className={cn("flex h-12 w-[4.2rem] flex-col items-center justify-center rounded-xl border-2 text-[15px] font-bold leading-none tabular-nums transition-all",
                               on ? "border-[oklch(0.75_0.13_80)] bg-[oklch(0.75_0.13_80)] text-black" : r.free ? "border-emerald-500/35 bg-card hover:border-[oklch(0.75_0.13_80)]" : "border-transparent bg-zinc-500/10 text-muted-foreground/60")}>
                             {r.number}
-                            <span className={cn("mt-1 max-w-full truncate px-1 text-[8.5px] font-semibold uppercase tracking-wide", on ? "text-black/70" : r.free ? "text-emerald-600 dark:text-emerald-400" : "")}>{on ? t("Chosen") : r.free ? t(r.t.name).split(" ")[0] : t.ctx("room", "Taken")}</span>
+                            <span className={cn("mt-1 max-w-full truncate px-1 text-[8.5px] font-semibold uppercase tracking-wide", on ? "text-black/70" : r.free ? "text-emerald-700" : "")}>{on ? t("Chosen") : r.free ? t(r.t.name).split(" ")[0] : t.ctx("room", "Taken")}</span>
                           </button>
                         );
                       })}
@@ -591,7 +591,7 @@ export function GroupForm(props: {
             {PAYMENT_TERMS.map((d) => <button key={d} type="button" aria-pressed={(terms ?? company?.terms ?? props.defaultTerms ?? 14) === d} onClick={() => setTerms(d)} className={chip((terms ?? company?.terms ?? props.defaultTerms ?? 14) === d)}>{d === 0 ? t.ctx("terms", "Now") : termsLabel(d, t)}</button>)}
           </div>
           {company?.available != null && (
-            <p className={cn("text-xs", groupPart > company.available ? "font-semibold text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>
+            <p className={cn("text-xs", groupPart > company.available ? "font-semibold text-rose-700" : "text-muted-foreground")}>
               {groupPart > company.available
                 ? t("Credit left {amount} — this group puts about {total} on the account; a manager must approve it", { amount: formatTZS(Math.max(0, company.available)), total: formatTZS(groupPart) })
                 : t("Credit left {amount}", { amount: formatTZS(Math.max(0, company.available)) })}
@@ -609,13 +609,13 @@ export function GroupForm(props: {
 
       {/* Summary — the same ticket as a single booking */}
       <aside className="lg:sticky lg:top-20 lg:self-start">
-        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(15,23,42,0.03),0_22px_48px_-24px_rgba(15,23,42,0.45)]">
+        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_22px_48px_-24px_rgba(29,40,30,0.45)]">
           {/* Dates */}
-          <div className="relative overflow-hidden bg-[#15110c] px-5 pb-5 pt-4 text-white">
+          <div className="relative overflow-hidden bg-[#1d2a21] px-5 pb-5 pt-4 text-white">
             <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-[oklch(0.75_0.13_80)]/25 blur-3xl" />
             <div className="relative flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f0cf86]">{t("Group booking")}</p>
-              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/40">Vegas Luxury</span>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Group booking")}</p>
+              <span className="text-xs font-medium text-white/40">The Grand Villa</span>
             </div>
             <div className="relative mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
               <TicketDate label={t("Check-in")} date={arrival} />
@@ -636,9 +636,9 @@ export function GroupForm(props: {
             {/* The group and its rooms */}
             <div className="overflow-hidden rounded-2xl border border-border/70 bg-muted/25">
               <div className="flex items-center gap-3 px-3.5 py-3">
-                <span className={cn("grid size-11 shrink-0 place-items-center rounded-full", name.trim() ? "bg-[oklch(0.75_0.13_80)]/15 text-[oklch(0.84_0.11_82)] ring-1 ring-[oklch(0.75_0.13_80)]/30" : "border border-dashed border-border text-muted-foreground")}><Users className="size-4" /></span>
+                <span className={cn("grid size-11 shrink-0 place-items-center rounded-full", name.trim() ? "bg-[oklch(0.75_0.13_80)]/15 text-(--staff-gold) ring-1 ring-[oklch(0.75_0.13_80)]/30" : "border border-dashed border-border text-muted-foreground")}><Users className="size-4" /></span>
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t(GROUP_TYPES.find((g) => g.v === type)?.label ?? "Group")}</span>
+                  <span className="block text-xs font-semibold text-muted-foreground">{t(GROUP_TYPES.find((g) => g.v === type)?.label ?? "Group")}</span>
                   <span className={cn("block truncate", name.trim() ? "text-[15px] font-semibold" : "text-sm text-muted-foreground")}>{name.trim() || t("Enter the group name")}</span>
                   <span className="block truncate text-[11px] text-muted-foreground">{t.plural(lines.length, "{n} room", "{n} rooms")} · {t.plural(guests, "{n} guest", "{n} guests")}{company ? ` · ${company.companyName}` : ""}</span>
                 </span>
@@ -656,7 +656,7 @@ export function GroupForm(props: {
                     const who = memberBy(l.guestKey)?.fullName.trim();
                     return (
                       <li key={l.key} className="flex items-center gap-3 px-3.5 py-2.5">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[oklch(0.75_0.13_80)] text-[14px] font-bold tabular-nums text-black shadow-[0_6px_14px_-8px_oklch(0.75_0.13_80)]">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[oklch(0.75_0.13_80)] text-[14px] font-bold tabular-nums text-black">
                           {number ?? <BedDouble className="size-4" />}
                         </span>
                         <span className="min-w-0 flex-1 leading-tight">
@@ -689,8 +689,8 @@ export function GroupForm(props: {
             {(!name.trim() || lines.length === 0) && (
               <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                 <span>{t("Still to do:")}</span>
-                {!name.trim() && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-medium text-amber-800 dark:text-amber-300"><Circle className="size-2.5" />{t("Group name")}</span>}
-                {lines.length === 0 && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-medium text-amber-800 dark:text-amber-300"><Circle className="size-2.5" />{t("Rooms")}</span>}
+                {!name.trim() && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-medium text-amber-800"><Circle className="size-2.5" />{t("Group name")}</span>}
+                {lines.length === 0 && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2 py-0.5 font-medium text-amber-800"><Circle className="size-2.5" />{t("Rooms")}</span>}
               </p>
             )}
 

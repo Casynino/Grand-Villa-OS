@@ -91,7 +91,7 @@ export function ChangeRoomDialog({ reservationId, reservationRoomId, guest, meth
           <div className="space-y-4 text-sm">
             {/* Who asked */}
             {data.inHouse ? (
-              <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
+              <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800">
                 {t.rich("The guest is checked in, so they cannot change room on request — they check out and make a new booking. A move here is only for a <b>problem in the room</b>, and it is free for the guest.", { b: (c) => <strong>{c}</strong> })}
               </p>
             ) : (
@@ -128,7 +128,7 @@ export function ChangeRoomDialog({ reservationId, reservationRoomId, guest, meth
                         <span className="text-[11px] opacity-70">{t(o.type)} · {formatTZS(o.nights ? Math.round(o.newPrice / o.nights) : o.newPrice).replace("TZS ", "")}{data.inHouse || o.nights ? t("/night") : ""}</span>
                       </span>
                       <span className="text-right text-xs font-semibold tabular-nums leading-tight">
-                        {hotel || o.difference <= 0 ? <span className="text-emerald-600 dark:text-emerald-400">{hotel ? t("Free") : o.difference < 0 ? t("Keeps agreed price") : t("Same price")}</span> : `+${formatTZS(o.perNight).replace("TZS ", "")}${t("/night")}`}
+                        {hotel || o.difference <= 0 ? <span className="text-emerald-700">{hotel ? t("Free") : o.difference < 0 ? t("Keeps agreed price") : t("Same price")}</span> : `+${formatTZS(o.perNight).replace("TZS ", "")}${t("/night")}`}
                         {!hotel && o.difference > 0 && <span className="block text-[10px] font-normal opacity-70">{t("+{amount} total", { amount: formatTZS(o.difference) })}</span>}
                       </span>
                     </button>
@@ -144,7 +144,7 @@ export function ChangeRoomDialog({ reservationId, reservationRoomId, guest, meth
                 <dl className="space-y-1 text-xs">
                   <div className="flex justify-between"><dt className="text-muted-foreground">{t("Guest pays now for these nights")}</dt><dd className="tabular-nums">{formatTZS(pick.newPrice - pick.difference)}</dd></div>
                   <div className="flex justify-between"><dt className="text-muted-foreground">{t("Room {room} normally ({type}, discount rules applied)", { room: pick.number, type: t(pick.type) })}</dt><dd className="tabular-nums">{formatTZS(pick.newPrice)}</dd></div>
-                  <div className={cn("flex justify-between border-t border-dashed border-border pt-1 text-sm font-semibold", hotel ? "text-emerald-600 dark:text-emerald-400" : up ? "text-rose-600 dark:text-rose-400" : "")}>
+                  <div className={cn("flex justify-between border-t border-dashed border-border pt-1 text-sm font-semibold", hotel ? "text-emerald-700" : up ? "text-rose-700" : "")}>
                     <dt>{hotel || down ? t("Guest pays extra") : up ? t("Additional payment") : t("Difference")}</dt>
                     <dd className="tabular-nums">{hotel || down ? "TZS 0" : formatTZS(Math.abs(pick.difference))}</dd>
                   </div>

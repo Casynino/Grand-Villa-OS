@@ -107,7 +107,7 @@ const catalog: Catalog = {
   "Invoice terms (bottom of the invoice)": "发票条款（发票底部）",
   "e.g. Payment within the agreed terms. Bank charges are paid by the customer.": "例如：请在约定期限内付款。银行手续费由客户承担。",
   "Guest messages (WhatsApp / SMS)": "客人消息（WhatsApp / 短信）",
-  "Every message is written by the system from the real booking, bill, payment or order — the hotel's name, the guest's name, dates, rooms, what was paid and what is left, and the guest's own secure link — in one Vegas style. Nothing to fill in here.": "每条消息都由系统根据真实的预订、账单、付款或订单生成——酒店名称、客人姓名、日期、房间、已付和未付金额，以及客人自己的安全链接——统一为 Vegas 风格。这里无需填写。",
+  "Every message is written by the system from the real booking, bill, payment or order — the hotel's name, the guest's name, dates, rooms, what was paid and what is left, and the guest's own secure link — in one house style. Nothing to fill in here.": "每条消息都由系统根据真实的预订、账单、付款或订单生成——酒店名称、客人姓名、日期、房间、已付和未付金额，以及客人自己的安全链接——统一为 Grand Villa 风格。这里无需填写。",
   "What guests receive": "客人会收到的消息",
   "Booking confirmation · booking request reply · pay-at-hotel": "预订确认 · 预订请求回复 · 到店付款",
   "Payment received · waiting for the PIN · did not go through": "已收款 · 等待输入 PIN · 付款未成功",

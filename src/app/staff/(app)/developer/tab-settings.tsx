@@ -119,7 +119,7 @@ function YouStrip({ t, id, when }: { t: T; id: SettingsData["identity"]; when: (
   const ses = id.session;
   const timeHint = ses ? (ses.endsBecause === "idle" ? t("Signs out at {time} unless you keep working (after {n} minutes without use).", { time: when(ses.endsAt), n: ses.idleMinutes }) : t("Signs out at {time} at the latest ({n} hours after signing in).", { time: when(ses.endsAt), n: ses.limitHours })) : undefined;
   return (
-    <section aria-label={t("Your session")} className="rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-5">
+    <section aria-label={t("Your session")} className="rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-[0_1px_2px_rgba(29,40,30,0.04)] sm:px-5">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
         <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
           <span className="font-semibold">{t("You: {name}", { name: id.name })}</span>
@@ -146,7 +146,7 @@ function YouStrip({ t, id, when }: { t: T; id: SettingsData["identity"]; when: (
         </details>
       </div>
       {id.heldButDenied.length > 0 && (
-        <p role="alert" className="mt-2 flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] px-3 py-2 text-sm text-amber-800 dark:text-amber-200">
+        <p role="alert" className="mt-2 flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] px-3 py-2 text-sm text-amber-800">
           <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>{t("This account holds {n} right(s) about money or accounts that the Developer role is meant never to hold: {codes}. Fix the role.", { n: id.heldButDenied.length, codes: id.heldButDenied.join(", ") })}</span>
         </p>

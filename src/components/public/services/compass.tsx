@@ -69,7 +69,7 @@ export function WayBack({ label = msg("The way back"), className }: { label?: Re
   return (
     <div className={cn("flex items-center justify-center gap-4", className)}>
       <span aria-hidden="true" className="h-px w-8 bg-linear-to-r from-transparent to-pub-line sm:w-16" />
-      <p className="flex flex-col items-center gap-1.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.2em] text-pub-muted sm:flex-row sm:gap-2 sm:text-[11px]">
+      <p className="flex flex-col items-center gap-1.5 tabular-nums text-[13px] font-medium leading-none text-pub-muted sm:flex-row sm:gap-2 sm:text-[13px]">
         <span>{label}</span>
         <span aria-hidden="true" className="hidden sm:inline">·</span>
         <span className="text-pub-eyebrow">{HOTEL_COORDS.label}</span>

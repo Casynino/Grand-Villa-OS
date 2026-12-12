@@ -43,8 +43,8 @@ beforeAll(async () => {
   await db.hotelSettings.update({
     where: { id: 1 },
     data: {
-      bankName: "Test Bank", bankAccountName: "Vegas Test", bankAccountNumber: "0150-111-222", bankBranch: "Mlimani", bankSwift: "TESTTZTZ",
-      mobileMoneyName: "Lipa", mobileMoneyNumber: "5551234", mobileMoneyAccountName: "Vegas Lipa", invoiceTerms: "Pay within 14 days.",
+      bankName: "Test Bank", bankAccountName: "Grand Villa Test", bankAccountNumber: "0150-111-222", bankBranch: "Mlimani", bankSwift: "TESTTZTZ",
+      mobileMoneyName: "Lipa", mobileMoneyNumber: "5551234", mobileMoneyAccountName: "Grand Villa Lipa", invoiceTerms: "Pay within 14 days.",
       expenseApprovalThreshold: 150000, financeAuthorizationLimit: 3000000, purchaseApproverMustDiffer: true,
       lateCheckoutFee: 10000, roomServiceFee: 2500, airportTransferPrice: 60000, taxName: "VAT", taxRatePercent: "18", taxIncludedInRates: true,
       earlyDeparturePolicy: "CHARGE_USED_NIGHTS", noShowPolicy: "RETAIN_PAYMENT", dateChangeExcessPolicy: "NO_REFUND", dateChangePayNow: true,

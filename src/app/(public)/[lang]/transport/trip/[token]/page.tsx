@@ -7,7 +7,7 @@ import { TRIP_TYPE_LABEL } from "@/lib/transport-meta";
 import { cn } from "@/lib/utils";
 import { telHref, whatsappHref } from "@/components/public/contact";
 import { StatusPill } from "@/components/public/booking/confirmation";
-import { Actions, Eyebrow, GlassPanel, HOTEL_COORDS, Heading, HudLabel, InfoList, PriceTag, Section, TextLink, typeScale } from "@/components/public/kit";
+import { Actions, Eyebrow, GlassPanel, Heading, HudLabel, InfoList, PriceTag, Section, TextLink, typeScale } from "@/components/public/kit";
 import { PayOnlineCard } from "@/components/public/pay-online-card";
 import { MiniRoute } from "@/components/public/services/route-line";
 import { payTripOnlineAction } from "../../actions";
@@ -67,7 +67,7 @@ export default async function TripPage({ params }: PageProps<"/[lang]/transport/
             </div>
           </div>
           {/* The route, as a small HUD line on glass. */}
-          <GlassPanel as="aside" aria-label={t("Route")} variant="smoke" padding="md" rounded="lg" hud className="min-w-0 lg:col-span-5">
+          <GlassPanel as="aside" aria-label={t("Route")} variant="smoke" padding="md" rounded="lg" className="min-w-0 lg:col-span-5">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <HudLabel>{t("Route")}</HudLabel>
               <HudLabel tick={false} className="tabular-nums">{t.dateTime(trip.pickupAt, tz)}</HudLabel>
@@ -77,7 +77,7 @@ export default async function TripPage({ params }: PageProps<"/[lang]/transport/
         </div>
       </Section>
 
-      <Section space="md" width="wide" atmosphere="calm" marker={{ index: 1, label: t("Your trip"), aside: <HudLabel tick={false}>{HOTEL_COORDS.label}</HudLabel> }}>
+      <Section space="md" width="wide" atmosphere="calm">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
           {/* What is owed and Pay now: first on phones, the right-hand column on desktop. */}
           <section aria-labelledby="price-title" className="min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1">

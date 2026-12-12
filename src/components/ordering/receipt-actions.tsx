@@ -55,7 +55,7 @@ export function ReceiptActions({ fileName, onDone }: { fileName: string; onDone?
   };
   return (
     <div className={cn("grid gap-2 font-sans print:hidden", canShare ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3")}>
-      <Button onClick={() => { onDone?.("print"); window.print(); }} className="bg-[#1b1611] text-white hover:bg-black"><Printer />{t("Print")}</Button>
+      <Button onClick={() => { onDone?.("print"); window.print(); }} className="bg-[#1a211b] text-white hover:bg-black"><Printer />{t("Print")}</Button>
       <Button variant="outline" disabled={!!busy} onClick={pdf} className="border-black/15 bg-white text-black hover:bg-white/80">{busy === "pdf" ? <Loader2 className="animate-spin" /> : <FileDown />}PDF</Button>
       <Button variant="outline" disabled={!!busy} onClick={image} className="border-black/15 bg-white text-black hover:bg-white/80">{busy === "image" ? <Loader2 className="animate-spin" /> : <ImageDown />}{t("Image")}</Button>
       {canShare && <Button variant="outline" disabled={!!busy} onClick={share} className="border-black/15 bg-white text-black hover:bg-white/80">{busy === "share" ? <Loader2 className="animate-spin" /> : <Share2 />}{t("Share")}</Button>}

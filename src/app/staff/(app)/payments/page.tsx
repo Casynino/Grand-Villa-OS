@@ -26,13 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const SOURCE_LOOK: Record<IncomeSource, { icon: LucideIcon; tone: string }> = {
-  ROOM: { icon: BedDouble, tone: "bg-sky-500/12 text-sky-600 dark:text-sky-300" },
-  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-600 dark:text-orange-300" },
-  BAR: { icon: Wine, tone: "bg-rose-500/12 text-rose-600 dark:text-rose-300" },
-  ROOM_SERVICE: { icon: BedDouble, tone: "bg-amber-500/12 text-amber-600 dark:text-amber-300" },
-  TRANSPORT: { icon: Car, tone: "bg-teal-500/12 text-teal-600 dark:text-teal-300" },
-  MEETING: { icon: Presentation, tone: "bg-violet-500/12 text-violet-600 dark:text-violet-300" },
-  COMPANY: { icon: Building2, tone: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-300" },
+  ROOM: { icon: BedDouble, tone: "bg-sky-500/12 text-sky-700" },
+  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700" },
+  BAR: { icon: Wine, tone: "bg-rose-500/12 text-rose-700" },
+  ROOM_SERVICE: { icon: BedDouble, tone: "bg-amber-500/12 text-amber-700" },
+  TRANSPORT: { icon: Car, tone: "bg-teal-500/12 text-teal-700" },
+  MEETING: { icon: Presentation, tone: "bg-violet-500/12 text-violet-700" },
+  COMPANY: { icon: Building2, tone: "bg-emerald-500/12 text-emerald-700" },
   OTHER: { icon: Coins, tone: "bg-muted text-muted-foreground" },
 };
 const n = (v: number) => v.toLocaleString("en-US");
@@ -148,7 +148,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <div className="relative overflow-hidden rounded-3xl border border-[oklch(0.75_0.13_80)]/40 bg-linear-to-br from-[oklch(0.75_0.13_80)]/[0.14] to-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Income received")}</p>
+            <p className="text-xs font-semibold text-muted-foreground">{t("Income received")}</p>
             <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight">{formatTZS(total)}</p>
             <p className="mt-1 text-xs text-muted-foreground">{t.plural(counted.length, "{n} transaction · refunds deducted", "{n} transactions · refunds deducted")}</p>
           </div>
@@ -164,7 +164,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
         </div>
         {tiles.map((tile) => (
           <Link key={tile.source} href={link({ source: source === tile.source ? "" : tile.source })}
-            className={cn("rounded-3xl border bg-card p-4 transition hover:-translate-y-0.5 hover:border-foreground/25", source === tile.source ? "border-foreground/40 ring-1 ring-foreground/20" : "border-border/70")}>
+            className={cn("rounded-3xl border bg-card p-4 transition hover:border-foreground/25", source === tile.source ? "border-foreground/40 ring-1 ring-foreground/20" : "border-border/70")}>
             <span className={cn("grid size-9 place-items-center rounded-xl", tile.tone)}><tile.icon className="size-4" /></span>
             <p className="mt-3 text-xs text-muted-foreground">{t(tile.label)}</p>
             <p className="mt-0.5 whitespace-nowrap text-base font-semibold tabular-nums">{formatTZS(tile.value)}</p>
@@ -188,7 +188,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
             <section key={d.date} className="overflow-hidden rounded-3xl border border-border/70 bg-card">
               <header className="flex items-baseline justify-between gap-2 border-b border-border/60 bg-muted/30 px-4 py-2.5">
                 <p className="text-sm font-semibold">{dayLabel(d.date)}<span className="ml-2 text-xs font-normal text-muted-foreground">{t.plural(d.rows.length, "{n} line", "{n} lines")}</span></p>
-                <p className="text-sm font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{formatTZS(d.total)}</p>
+                <p className="text-sm font-semibold tabular-nums text-emerald-700">{formatTZS(d.total)}</p>
               </header>
               <ul className="divide-y divide-border/50">
                 {d.rows.map((r) => {
@@ -209,7 +209,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                         <p className="truncate text-sm font-medium">{t(r.account.name)}</p>
                         <p className="truncate font-mono text-[11px] text-muted-foreground">{r.account.number ?? t(r.method)}</p>
                       </div>
-                      <span className={cn("shrink-0 text-right text-[15px] font-semibold tabular-nums sm:order-last sm:min-w-28", !r.counted ? "line-through" : r.amount < 0 ? "text-rose-600 dark:text-rose-400" : "")}>{r.amount < 0 ? "−" : ""}{formatTZS(Math.abs(r.amount))}</span>
+                      <span className={cn("shrink-0 text-right text-[15px] font-semibold tabular-nums sm:order-last sm:min-w-28", !r.counted ? "line-through" : r.amount < 0 ? "text-rose-700" : "")}>{r.amount < 0 ? "−" : ""}{formatTZS(Math.abs(r.amount))}</span>
                       <div className="flex w-full flex-wrap items-center gap-1.5 pl-[52px] empty:hidden sm:w-auto sm:pl-0">{fix(r)}</div>
                     </li>
                   );
@@ -222,7 +222,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
         <aside className="space-y-4 2xl:sticky 2xl:top-24">
           <section className="overflow-hidden rounded-3xl border border-amber-500/30 bg-card">
             <div className="bg-linear-to-br from-amber-500/[0.12] to-transparent p-4">
-              <p className="flex items-center gap-2 font-semibold"><Wallet className="size-4 text-amber-600" />{t("To collect")}</p>
+              <p className="flex items-center gap-2 font-semibold"><Wallet className="size-4 text-amber-700" />{t("To collect")}</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">{formatTZS(toCollect)}</p>
               <p className="text-xs text-muted-foreground">{t("Guests in the hotel who still owe, and arrivals not paid yet. It becomes income only when paid.")}</p>
             </div>
@@ -238,11 +238,11 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                     <li key={g.reservationId} className="flex items-center gap-3 px-4 py-3">
                       <div className="min-w-0 flex-1 leading-tight">
                         <p className="truncate text-sm font-semibold">{g.guest}</p>
-                        <p className="truncate text-xs text-muted-foreground">{t("Room {number}", { number: g.rooms.join(", ") })} · {overdue ? <span className="font-semibold text-rose-600">{t("overdue")}</span> : leaving ? <span className="font-semibold text-amber-600">{t("leaving today")}</span> : t("leaves {date}", { date: t.date(g.departure) })}</p>
+                        <p className="truncate text-xs text-muted-foreground">{t("Room {number}", { number: g.rooms.join(", ") })} · {overdue ? <span className="font-semibold text-rose-700">{t("overdue")}</span> : leaving ? <span className="font-semibold text-amber-700">{t("leaving today")}</span> : t("leaves {date}", { date: t.date(g.departure) })}</p>
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-semibold tabular-nums">{formatTZS(g.outstanding)}</p>
-                        {recorder(`r-${g.reservationId}`) ?? <Link href={`/staff/check-out?id=${g.reservationId}`} className="text-[11px] font-semibold text-[oklch(0.55_0.11_76)] hover:underline dark:text-[#f0cf86]">{t("Open →")}</Link>}
+                        {recorder(`r-${g.reservationId}`) ?? <Link href={`/staff/check-out?id=${g.reservationId}`} className="text-[11px] font-semibold text-(--staff-gold) hover:underline">{t("Open →")}</Link>}
                       </div>
                     </li>
                   );
@@ -255,7 +255,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
                     </div>
                     <div className="shrink-0 text-right">
                       <p className="text-sm font-semibold tabular-nums">{formatTZS(r.balanceAmount)}</p>
-                      {recorder(`r-${r.id}`) ?? <Link href={`/staff/reservations/${r.id}`} className="text-[11px] font-semibold text-[oklch(0.55_0.11_76)] hover:underline dark:text-[#f0cf86]">{t("Open booking →")}</Link>}
+                      {recorder(`r-${r.id}`) ?? <Link href={`/staff/reservations/${r.id}`} className="text-[11px] font-semibold text-(--staff-gold) hover:underline">{t("Open booking →")}</Link>}
                     </div>
                   </li>
                 ))}

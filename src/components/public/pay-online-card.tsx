@@ -116,10 +116,10 @@ export function PayOnlineCard({ due, phone, live, held, action, tone = "night", 
       </Button>
       <p className="text-[13px] leading-relaxed text-pub-muted">{t("You will get a payment request on your phone — enter your PIN to pay.")}</p>
       <div className="flex min-w-0 items-center gap-2">
-        <span className="shrink-0 text-[10.5px] font-medium text-pub-muted">{t("Works with")}</span>
+        <span className="shrink-0 text-[13px] font-medium text-pub-muted">{t("Works with")}</span>
         <NetworkMarks label={null} className="min-w-0 flex-1" />
       </div>
-      <p className="flex items-center gap-1.5 text-[11px] font-medium text-pub-muted">
+      <p className="flex items-center gap-1.5 text-[13px] font-medium text-pub-muted">
         <Lock className="size-3 shrink-0 text-pub-eyebrow" aria-hidden="true" />{t.rich("Secure payment by <b>NTZS</b>", { b: (c) => <span className="font-semibold tracking-wide text-pub-fg">{c}</span> })}
       </p>
     </div>

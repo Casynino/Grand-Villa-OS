@@ -36,7 +36,7 @@ export function DatesSheet({ open, onClose, onSubmit, initial, window: w, types,
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1d1712]/55 backdrop-blur-[2px] sm:items-center sm:p-6"
+        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1b231c]/55 backdrop-blur-[2px] sm:items-center sm:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div ref={panel} role="dialog" aria-modal="true" aria-labelledby="dates-title" onClick={(e) => e.stopPropagation()}
             drag={reduce ? false : "y"} dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.7 }}
@@ -108,7 +108,7 @@ function DatesForm({ initial, w, types, closed, phone, onSubmit }: {
             const on = q.checkIn === checkIn && q.checkOut === checkOut;
             return (
               <button key={q.label} type="button" onClick={() => { setCheckIn(q.checkIn); setCheckOut(q.checkOut); }} aria-pressed={on}
-                className={cn("h-9 rounded-full text-[13px] font-medium transition", on ? "bg-(--vr-card) text-(--vr-ink) shadow-[0_2px_8px_-2px_rgba(29,23,18,0.25)]" : "text-(--vr-ink)/65 hover:text-(--vr-ink)")}>
+                className={cn("h-9 rounded-full text-[13px] font-medium transition", on ? "bg-(--vr-card) text-(--vr-ink) shadow-[0_2px_8px_-2px_rgba(27,35,28,0.25)]" : "text-(--vr-ink)/65 hover:text-(--vr-ink)")}>
                 {t(q.label)}
               </button>
             );

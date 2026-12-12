@@ -18,7 +18,7 @@ import { FinanceTabs, PeriodPicker, periodLabel } from "@/components/staff/finan
 import { MoneyChart, type MoneyPoint } from "@/components/staff/finance/money-chart";
 
 /** One colour per income stream — the same in the ring, the bars and the legend. */
-const STREAM = ["#8b5cf6", "#0ea5e9", "#10b981", "#d6a64a", "#f43f5e", "#94a3b8", "#f97316"];
+const STREAM = ["#8b5cf6", "#0ea5e9", "#10b981", "#c2a84f", "#f43f5e", "#94a3b8", "#f97316"];
 const money = (v: number) => formatTZS(v).replace("TZS ", "");
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 /** "29 Sept" / "9月29日" — a day and month, in the reader's language. */
@@ -137,7 +137,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
             <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
             <div className="grid items-center gap-x-6 gap-y-4 px-5 py-4 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Finance")}</p>
+                <p className="text-xs font-semibold text-(--staff-gold)">{t("Finance")}</p>
                 <h1 className="text-lg font-semibold leading-tight tracking-tight">{periodLabel(range, t)}</h1>
                 <p className="text-[11px] text-muted-foreground">{t("vs {period}", { period: periodLabel(prev, t) })}</p>
               </div>
@@ -149,7 +149,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
                 <Sum t={t} label={t.ctx("finance", "Spent")} value={pl.expenses} before={plPrev.expenses} dot="bg-rose-500" invert href={`/staff/finance/ledger?view=expense&from=${p.from}&to=${p.to}`} />
                 <span aria-hidden className="text-lg font-light text-muted-foreground">=</span>
                 <Sum t={t} label={net >= 0 ? `${t.ctx("finance", "Result")}${margin !== null ? ` · ${t("{pct}% kept", { pct: margin })}` : ""}` : t("Loss")} value={Math.abs(net)} before={netPrev > 0 ? netPrev : 0} dot={net >= 0 ? "bg-emerald-500" : "bg-rose-500"}
-                  strong tone={net >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"} />
+                  strong tone={net >= 0 ? "text-emerald-700" : "text-rose-700"} />
               </div>
 
               {/* how much of it came in */}
@@ -163,7 +163,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
                 <span className="leading-tight">
                   <span className="block text-[11px] text-muted-foreground">{t("Came in")}</span>
                   <span className="flex items-baseline gap-1.5 font-semibold tabular-nums">{formatTZS(received.total)}{receivedPrev.total > 0 && <Delta value={change(received.total, receivedPrev.total)} />}</span>
-                  <span className="block text-[11px] text-muted-foreground">{t("Owed")} <span className="font-semibold text-rose-600 tabular-nums dark:text-rose-400">{money(owed.total + unpaidFoodTotal)}</span></span>
+                  <span className="block text-[11px] text-muted-foreground">{t("Owed")} <span className="font-semibold text-rose-700 tabular-nums">{money(owed.total + unpaidFoodTotal)}</span></span>
                 </span>
               </Link>
             </div>
@@ -225,7 +225,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
         </Panel>
 
         <Panel title={t("Where the money went")} subtitle={t("Expenses by category")} action={<PanelLink href="/staff/expenses">{t("All")}</PanelLink>}>
-          {expenses.byCategory.length === 0 ? <p className="flex items-center gap-2 rounded-2xl bg-emerald-500/[0.07] px-3.5 py-3 text-sm text-emerald-700 dark:text-emerald-300"><CheckCircle2 className="size-4 shrink-0" />{t("No expenses in this period.")}</p> : (
+          {expenses.byCategory.length === 0 ? <p className="flex items-center gap-2 rounded-2xl bg-emerald-500/[0.07] px-3.5 py-3 text-sm text-emerald-700"><CheckCircle2 className="size-4 shrink-0" />{t("No expenses in this period.")}</p> : (
             <ul className="space-y-3">
               {expenses.byCategory.map((c) => (
                 <li key={c.categoryId} className="text-sm">
@@ -238,7 +238,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
           )}
           {expenses.highValue.length > 0 && (
             <div className="mt-4 border-t border-dashed border-border pt-3">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Biggest")}</p>
+              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Biggest")}</p>
               <ul className="space-y-1.5 text-sm">
                 {expenses.highValue.map((e) => (
                   <li key={e.id} className="flex justify-between gap-3"><span className="min-w-0 leading-snug text-muted-foreground">{e.description || t(e.category.name)}</span><span className="shrink-0 tabular-nums">{formatTZS(e.amount)}</span></li>
@@ -262,7 +262,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
                     <span className="min-w-0 leading-tight"><span className="block truncate">{t(a.name)}</span>
                       <span className="text-[11px] text-muted-foreground">{t.plural(a.count, "{n} transaction", "{n} transactions")}{a.moneyOut ? ` · ${t("out {amount}", { amount: money(a.moneyOut) })}` : ""}</span></span>
                   </span>
-                  <span className={cn("shrink-0 font-semibold tabular-nums", a.moneyIn ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground")}>{money(a.moneyIn)}</span>
+                  <span className={cn("shrink-0 font-semibold tabular-nums", a.moneyIn ? "text-emerald-700" : "text-muted-foreground")}>{money(a.moneyIn)}</span>
                 </Link>
               </li>
             ))}
@@ -323,12 +323,12 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
       <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
         <Panel title={t("Guests & bookings")} subtitle={periodLabel(range, t)} action={<PanelLink href="/staff/reservations">{t("Stays")}</PanelLink>}>
           <div className="grid grid-cols-3 gap-2">
-            <Tile label={t("Checked in")} value={movement.checkIns} tone="text-emerald-600 dark:text-emerald-400" />
-            <Tile label={t("Checked out")} value={movement.checkOuts} tone="text-sky-600 dark:text-sky-300" />
-            <Tile label={t("New bookings")} value={movement.newBookings} tone="text-violet-600 dark:text-violet-300" />
-            <Tile label={t("Cancelled")} value={movement.cancellations} tone={movement.cancellations ? "text-rose-600 dark:text-rose-400" : undefined} />
-            <Tile label={t("No-show")} value={movement.noShows} tone={movement.noShows ? "text-rose-600 dark:text-rose-400" : undefined} />
-            <Tile label={t("In the hotel now")} value={movement.inHouse} tone="text-amber-600 dark:text-amber-300" />
+            <Tile label={t("Checked in")} value={movement.checkIns} tone="text-emerald-700" />
+            <Tile label={t("Checked out")} value={movement.checkOuts} tone="text-sky-700" />
+            <Tile label={t("New bookings")} value={movement.newBookings} tone="text-violet-700" />
+            <Tile label={t("Cancelled")} value={movement.cancellations} tone={movement.cancellations ? "text-rose-700" : undefined} />
+            <Tile label={t("No-show")} value={movement.noShows} tone={movement.noShows ? "text-rose-700" : undefined} />
+            <Tile label={t("In the hotel now")} value={movement.inHouse} tone="text-amber-700" />
           </div>
           <dl className="mt-4 space-y-1 border-t border-dashed border-border pt-3 text-sm">
             <Line label={t("Guests stay, on average")} value={patterns.stays ? t.plural(patterns.averageNights >= 1.05 ? 2 : 1, "{n} night", "{n} nights", { n: patterns.averageNights.toFixed(1) }) : "—"} muted />
@@ -376,7 +376,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
           </div>
           {food.best.length > 0 && (
             <div className="mt-4">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Best sellers")}</p>
+              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Best sellers")}</p>
               <ol className="space-y-1.5 text-sm">
                 {food.best.map((b, i) => (
                   <li key={`${b.name}-${i}`} className="flex items-center gap-2.5">
@@ -402,9 +402,9 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
               {topSpenders.map((c, i) => (
                 <li key={c.id}>
                   <Link href={`/staff/guests/${c.id}`} className="flex items-center gap-3 rounded-2xl px-1 py-0.5 transition-colors hover:bg-muted/50">
-                    <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold tabular-nums", i === 0 ? "bg-[oklch(0.72_0.12_80)]/20 text-[oklch(0.55_0.12_78)] dark:text-[#f0cf86]" : "bg-muted text-muted-foreground")}>{i + 1}</span>
+                    <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl text-xs font-bold tabular-nums", i === 0 ? "bg-[oklch(0.72_0.12_80)]/20 text-(--staff-gold)" : "bg-muted text-muted-foreground")}>{i + 1}</span>
                     <span className="min-w-0 flex-1 leading-tight">
-                      <span className="flex items-center gap-1.5 font-medium"><span className="truncate">{c.name}</span>{c.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]">VIP</span>}</span>
+                      <span className="flex items-center gap-1.5 font-medium"><span className="truncate">{c.name}</span>{c.vip && <span className="shrink-0 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)]">VIP</span>}</span>
                       <span className="block text-xs text-muted-foreground">{[c.rooms ? t("rooms {amount}", { amount: money(c.rooms) }) : null, c.food ? t("food & drinks {amount}", { amount: money(c.food) }) : null].filter(Boolean).join(" · ")}</span>
                     </span>
                     <span className="shrink-0 font-semibold tabular-nums">{money(c.total)}</span>
@@ -417,13 +417,13 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
 
         <Panel title={t("Who owes the hotel")} subtitle={t("Right now — whatever the period")} className="lg:col-span-2 xl:col-span-1" action={<PanelLink href="/staff/finance/receivables">{t("Who owes us")}</PanelLink>}>
           <ul className="space-y-2.5 text-sm">
-            <Owe icon={Users} tone="bg-rose-500/12 text-rose-600 dark:text-rose-300" label={t("Guests")} sub={t.plural(owed.reservations.count, "{n} stay with a balance (staying or left)", "{n} stays with a balance (staying or left)")} amount={owed.reservations.amount} href="/staff/finance/receivables" />
-            <Owe icon={Building2} tone="bg-violet-500/12 text-violet-600 dark:text-violet-300" label={t("Companies")} sub={`${t.plural(owed.invoices.count, "{n} invoice not fully paid", "{n} invoices not fully paid")}${overdueInv._count ? ` · ${t("{n} overdue", { n: overdueInv._count })}` : ""}`} amount={owed.invoices.amount} href="/staff/finance/receivables" />
-            <Owe icon={Presentation} tone="bg-amber-500/12 text-amber-600 dark:text-amber-300" label={t("Meeting room")} sub={t.plural(owed.meetings.count, "{n} booking with a balance", "{n} bookings with a balance")} amount={owed.meetings.amount} href="/staff/meeting-room" />
-            <Owe icon={UtensilsCrossed} tone="bg-sky-500/12 text-sky-600 dark:text-sky-300" label={t("Restaurant")} sub={t("Pay-later orders not paid yet")} amount={unpaidFoodTotal} href={restaurantLinks ? "/staff/restaurant" : undefined} />
+            <Owe icon={Users} tone="bg-rose-500/12 text-rose-700" label={t("Guests")} sub={t.plural(owed.reservations.count, "{n} stay with a balance (staying or left)", "{n} stays with a balance (staying or left)")} amount={owed.reservations.amount} href="/staff/finance/receivables" />
+            <Owe icon={Building2} tone="bg-violet-500/12 text-violet-700" label={t("Companies")} sub={`${t.plural(owed.invoices.count, "{n} invoice not fully paid", "{n} invoices not fully paid")}${overdueInv._count ? ` · ${t("{n} overdue", { n: overdueInv._count })}` : ""}`} amount={owed.invoices.amount} href="/staff/finance/receivables" />
+            <Owe icon={Presentation} tone="bg-amber-500/12 text-amber-700" label={t("Meeting room")} sub={t.plural(owed.meetings.count, "{n} booking with a balance", "{n} bookings with a balance")} amount={owed.meetings.amount} href="/staff/meeting-room" />
+            <Owe icon={UtensilsCrossed} tone="bg-sky-500/12 text-sky-700" label={t("Restaurant")} sub={t("Pay-later orders not paid yet")} amount={unpaidFoodTotal} href={restaurantLinks ? "/staff/restaurant" : undefined} />
           </ul>
           <dl className="mt-4 border-t border-dashed border-border pt-3 text-sm">
-            <Line label={t("Owed to the hotel")} value={formatTZS(owed.total + unpaidFoodTotal)} strong tone="text-rose-600 dark:text-rose-400" />
+            <Line label={t("Owed to the hotel")} value={formatTZS(owed.total + unpaidFoodTotal)} strong tone="text-rose-700" />
           </dl>
         </Panel>
       </div>
@@ -511,7 +511,7 @@ function Owe({ icon: Icon, tone, label, sub, amount, href }: { icon: typeof User
     <>
       <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", tone)}><Icon className="size-4" /></span>
       <span className="min-w-0 flex-1 leading-tight"><span className="block font-medium">{label}</span><span className="block text-xs leading-snug text-muted-foreground">{sub}</span></span>
-      <span className={cn("shrink-0 font-semibold tabular-nums", amount > 0 ? "text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>{formatTZS(amount)}</span>
+      <span className={cn("shrink-0 font-semibold tabular-nums", amount > 0 ? "text-rose-700" : "text-muted-foreground")}>{formatTZS(amount)}</span>
     </>
   );
   return (

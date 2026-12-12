@@ -21,14 +21,14 @@ import type {
 const LIMIT_NOTE = msg("Latest {n} · read-only");
 
 const NUM = "text-right tabular-nums whitespace-nowrap";
-const HEAD = "h-9 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground";
+const HEAD = "h-9 text-xs font-semibold text-muted-foreground";
 
 // On a phone a chip may wrap inside its half-width card column (e.g. "Not paid · room not held") instead of spilling into the next column.
 const chip = "inline-flex items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium max-sm:max-w-full max-sm:whitespace-normal max-sm:rounded-2xl";
 const quiet = "border-border bg-muted/50 text-muted-foreground";
-const warn = "border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-300";
-const bad = "border-red-600/30 bg-red-600/10 text-red-700 dark:text-red-300";
-const good = "border-green-600/30 bg-green-600/10 text-green-700 dark:text-green-300";
+const warn = "border-amber-500/40 bg-amber-500/15 text-amber-800";
+const bad = "border-red-600/30 bg-red-600/10 text-red-700";
+const good = "border-green-600/30 bg-green-600/10 text-green-700";
 
 function Cell({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
   return <TableCell data-label={label} className={className}>{children}</TableCell>;
@@ -72,7 +72,7 @@ export function StaysTable({ rows, t }: { rows: StayRow[]; t: T }) {
             <Cell label={t("Status")}><span className={cn(chip, RESERVATION_STATUS_META[r.status].className)}>{t(RESERVATION_STATUS_META[r.status].label)}</span></Cell>
             <Cell label={t("Total")} className={NUM}>{formatTZS(r.total)}</Cell>
             <Cell label={t("Paid")} className={NUM}>{formatTZS(r.paid)}</Cell>
-            <Cell label={t("Balance")} className={cn(NUM, r.balance > 0 && "font-semibold text-rose-700 dark:text-rose-300")}>{formatTZS(r.balance)}</Cell>
+            <Cell label={t("Balance")} className={cn(NUM, r.balance > 0 && "font-semibold text-rose-700")}>{formatTZS(r.balance)}</Cell>
           </TableRow>
         ))}
       </Grid>
@@ -200,7 +200,7 @@ export function LowStockTable({ rows, t }: { rows: LowStockRow[]; t: T }) {
           <TableRow key={i.id}>
             <Cell label={t("Item")} className="font-medium">{i.item}</Cell>
             <Cell label={t("Department")}>{t(i.department)}</Cell>
-            <Cell label={t("On hand")} className={cn(NUM, "font-semibold text-rose-700 dark:text-rose-300")}>{formatQty(i.quantity, i.unit, t)}</Cell>
+            <Cell label={t("On hand")} className={cn(NUM, "font-semibold text-rose-700")}>{formatQty(i.quantity, i.unit, t)}</Cell>
             <Cell label={t("Minimum")} className={NUM}>{formatQty(i.minimum, i.unit, t)}</Cell>
           </TableRow>
         ))}

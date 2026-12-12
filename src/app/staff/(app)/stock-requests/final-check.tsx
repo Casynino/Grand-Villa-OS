@@ -16,7 +16,7 @@ import { useT } from "@/i18n/client";
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
       <dd className="mt-0.5 text-sm">{children}</dd>
     </div>
   );
@@ -36,8 +36,8 @@ export function PurchaseFacts({ r }: { r: StockReqView }) {
       <Fact label={t("Receipt")}>
         {p.receiptNumber && <span className="block">{t("No. {number}", { number: p.receiptNumber })}</span>}
         {p.receiptFileId
-          ? <a href={`/api/files/${p.receiptFileId}`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-amber-600 hover:underline dark:text-amber-300"><ExternalLink className="size-3.5" />{p.receiptIsPdf ? t("Open the PDF") : t("Open the photo")}</a>
-          : p.noReceiptReason ? <span className="text-rose-600 dark:text-rose-300">{t("No receipt: {reason}", { reason: p.noReceiptReason })}</span> : !p.receiptNumber && <span className="text-muted-foreground">—</span>}
+          ? <a href={`/api/files/${p.receiptFileId}`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:underline"><ExternalLink className="size-3.5" />{p.receiptIsPdf ? t("Open the PDF") : t("Open the photo")}</a>
+          : p.noReceiptReason ? <span className="text-rose-700">{t("No receipt: {reason}", { reason: p.noReceiptReason })}</span> : !p.receiptNumber && <span className="text-muted-foreground">—</span>}
       </Fact>
       {p.note && <Fact label={t("Buyer's note")}>{p.note}</Fact>}
     </dl>
@@ -80,8 +80,8 @@ export function FinalCheck({ r, options, me, onDone, extra }: { r: StockReqView;
       <PurchaseFacts r={r} />
       {mine && (
         <p className={blocked
-          ? "flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-700 dark:text-rose-300"
-          : "flex items-center gap-2 rounded-xl bg-amber-500/12 px-3 py-2 text-sm font-medium text-amber-800 dark:text-amber-300"}>
+          ? "flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-700"
+          : "flex items-center gap-2 rounded-xl bg-amber-500/12 px-3 py-2 text-sm font-medium text-amber-800"}>
           {blocked ? <TriangleAlert className="size-4 shrink-0" /> : <UserCheck className="size-4 shrink-0" />}
           {blocked ? t("You bought this — another manager (or the MD) gives the final approval.") : t("You bought this — you are also approving it.")}
         </p>
@@ -127,7 +127,7 @@ export function CompletedSummary({ r, money }: { r: StockReqView; money: boolean
   if (!r.purchaseNumber) {
     return (
       <div className="flex gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] px-4 py-3 text-sm">
-        <PackageCheck className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+        <PackageCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" />
         <p>{!r.decidedBy ? t("Received before purchases were recorded.")
           : r.decidedAt ? t("Received before purchases were recorded · marked by {name} · {when}.", { name: person(r.decidedBy), when: when(r.decidedAt, t) })
           : t("Received before purchases were recorded · marked by {name}.", { name: person(r.decidedBy) })}</p>
@@ -141,13 +141,13 @@ export function CompletedSummary({ r, money }: { r: StockReqView; money: boolean
   return (
     <div className="space-y-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] px-4 py-3 text-sm">
       {inStock.length > 0 && (
-        <p className="flex gap-2"><PackageCheck className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+        <p className="flex gap-2"><PackageCheck className="mt-0.5 size-4 shrink-0 text-emerald-700" />
           <span><span className="font-semibold">{t("In stock:")}</span> {inStock.map((l) => `${t(l.stockItem!.name)} +${formatQty(l.purchasedQty!, l.stockItem!.unit, t)}`).join(" · ")}</span>
         </p>
       )}
       {outside.length > 0 && <p className="pl-6 text-muted-foreground">{t("Bought, not kept in stock: {items}", { items: outside.map((l) => t(l.name)).join(", ") })}</p>}
       {money && e && (
-        <p className="flex gap-2"><Receipt className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+        <p className="flex gap-2"><Receipt className="mt-0.5 size-4 shrink-0 text-emerald-700" />
           <span>{t("Expense")} <span className="font-mono font-semibold">{e.number ?? t("recorded")}</span> · {formatTZS(e.amount)}{r.purchase?.account && ` · ${t("paid from {account}", { account: t(r.purchase.account) })}`}</span>
         </p>
       )}

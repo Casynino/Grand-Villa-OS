@@ -5,7 +5,7 @@ import type { Metadata, Viewport } from "next";
  * The same value is the first paint, the phone's bar colour, the launch pictures (public/brand/splash) and the manifest colours.
  * It is a plain hex on purpose: an older phone browser that does not know oklch() would ignore the colour and show a white page.
  */
-export const STAFF_NIGHT = "#0c0a07";
+export const STAFF_NIGHT = "#0d140e";
 
 /**
  * How the staff app sits on a phone (every staff layout exports this):
@@ -50,7 +50,7 @@ export const STAFF_APP_METADATA: Metadata = {
   manifest: "/staff.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Vegas Hotel",
+    title: "Grand Villa",
     statusBarStyle: "black-translucent",
     startupImage: SPLASH.map(([w, h, r]) => ({
       url: `/brand/splash/${w}x${h}@${r}.png`,

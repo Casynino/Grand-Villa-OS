@@ -25,7 +25,7 @@ export async function StaffView({ p }: { p: { key: string; from: BusinessDate; t
       <section className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border/70 bg-card sm:grid-cols-3 xl:grid-cols-6 [&>div]:border-border/60 [&>div]:p-4 [&>div]:border-b xl:[&>div]:border-b-0 [&>div:not(:last-child)]:border-r">
         <Figure label={t("At work")} value={t("{n} of {total}", { n: active.length, total: people.length })} sub={t("staff who did something")} />
         <Figure label={t("Actions")} value={sum("actions").toLocaleString("en-US")} sub={t("bookings, payments, orders, rooms…")} />
-        <Figure label={t("Money handled")} value={formatTZS(sum("money"))} sub={t("payments & sales they received")} tone="text-emerald-600 dark:text-emerald-400" />
+        <Figure label={t("Money handled")} value={formatTZS(sum("money"))} sub={t("payments & sales they received")} tone="text-emerald-700" />
         <Figure label={t("Check-ins · outs")} value={`${sum("checkIns")} · ${sum("checkOuts")}`} />
         <Figure label={t("Bookings made")} value={String(sum("bookings"))} />
         <Figure label={t("Orders placed")} value={String(sum("orders"))} sub={t("restaurant & bar")} />

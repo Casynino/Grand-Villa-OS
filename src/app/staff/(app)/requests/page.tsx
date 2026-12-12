@@ -75,13 +75,13 @@ export default async function RequestsPage() {
   return (
     <div className="w-full space-y-5">
       <LiveRefresh every={10} active />
-      <header className="relative overflow-hidden rounded-3xl bg-[#15110c] text-white ring-1 ring-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-sky-500/20 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[oklch(0.75_0.13_80)]/10 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-500/20 text-sky-100 ring-1 ring-sky-300/30"><ConciergeBell className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f0cf86]">{t("Guest care")}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{t("Guest care")}</p>
             <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Guest requests")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{t("Towels, cleaning, repairs, help — accept it, handle it, mark it done.")}{boss ? ` ${t("Give one to a person when it needs someone.")}` : ""}</p>
           </div>
@@ -89,13 +89,13 @@ export default async function RequestsPage() {
         </div>
         <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
           {[
-            { label: t("New"), value: waiting.length, sub: fromGuests ? t("{n} from guests' phones", { n: fromGuests }) : t("waiting to be accepted"), tone: waiting.length ? "text-sky-200" : "text-white/50" },
-            { label: t("Yours"), value: yours, sub: t("given to you or accepted"), tone: yours ? "text-violet-200" : "text-white/50" },
-            { label: t("On it"), value: onIt.length, sub: t("being handled now"), tone: onIt.length ? "text-amber-200" : "text-white/50" },
-            { label: t("Done today"), value: done.length, sub: t("finished"), tone: "text-emerald-300" },
+            { label: t("New"), value: waiting.length, sub: fromGuests ? t("{n} from guests' phones", { n: fromGuests }) : t("waiting to be accepted"), tone: waiting.length ? "text-sky-700" : "text-white/50" },
+            { label: t("Yours"), value: yours, sub: t("given to you or accepted"), tone: yours ? "text-violet-700" : "text-white/50" },
+            { label: t("On it"), value: onIt.length, sub: t("being handled now"), tone: onIt.length ? "text-amber-700" : "text-white/50" },
+            { label: t("Done today"), value: done.length, sub: t("finished"), tone: "text-emerald-700" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#15110c] px-5 py-3">
-              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/50">{x.label}</dt>
+            <div key={x.label} className="bg-[#1d2a21] px-5 py-3">
+              <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
               <p className="text-[11px] text-white/40">{x.sub}</p>
             </div>

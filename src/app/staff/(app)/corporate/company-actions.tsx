@@ -63,7 +63,7 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
 
   return (
     <Dialog open={show} onOpenChange={setShow}>
-      <DialogTrigger render={<Button disabled={owed === 0} className="bg-[#f0cf86] text-[#15110c] hover:bg-[#f5dca3]" />}><Banknote />{t("Record payment")}</DialogTrigger>
+      <DialogTrigger render={<Button disabled={owed === 0} className="bg-[#e3cd88] text-[#1d2a21] hover:bg-[#efdea8]" />}><Banknote />{t("Record payment")}</DialogTrigger>
       <DialogContent className="max-h-[92svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader icon={<Banknote />} eyebrow={t("Corporate")} tone="emerald"><DialogTitle>{t("Company payment")}</DialogTitle><DialogDescription>{t("The company owes {amount}. The money goes to the oldest invoices first — or tick the invoices it is for.", { amount: formatTZS(owed) })}</DialogDescription></DialogHeader>
         <div className="space-y-4">
@@ -76,7 +76,7 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
           <div className="grid grid-cols-[1fr_auto] gap-2">
             <div className="space-y-1"><Label htmlFor="cp-amt">{t("Amount received (TZS)")}</Label>
               <Input id="cp-amt" type="number" min={1} step={1000} value={amount === "" ? String(max) : amount} onChange={(e) => setAmount(e.target.value)} className="h-11 text-lg font-semibold tabular-nums" /></div>
-            <button type="button" onClick={() => setAmount("")} className={cn("mt-6 rounded-lg border px-3 text-xs font-medium", amount === "" ? "border-emerald-600 text-emerald-700 dark:text-emerald-300" : "border-border hover:bg-muted")}>{t("All")}</button>
+            <button type="button" onClick={() => setAmount("")} className={cn("mt-6 rounded-lg border px-3 text-xs font-medium", amount === "" ? "border-emerald-600 text-emerald-700" : "border-border hover:bg-muted")}>{t("All")}</button>
           </div>
           <Input value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("Bank reference, cheque or M-Pesa code")} />
           <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
@@ -92,7 +92,7 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
                       <span className="font-mono font-medium">{i.number}</span>
                       <span className="block text-[11px] text-muted-foreground">{t("owes {amount}", { amount: formatTZS(i.balance) })}{i.due ? ` · ${t("due {date}", { date: t.date(i.due) })}` : ""}</span>
                     </span>
-                    <span className={cn("text-right text-xs font-semibold tabular-nums", p?.part ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground")}>
+                    <span className={cn("text-right text-xs font-semibold tabular-nums", p?.part ? "text-emerald-700" : "text-muted-foreground")}>
                       {p?.part ? `+ ${formatTZS(p.part)}` : "—"}
                       {p?.part === i.balance && <span className="block text-[10px] font-medium">{t("paid off")}</span>}
                     </span>
@@ -101,7 +101,7 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
               );
             })}
           </ul>
-          {value > max && <p className="text-xs font-medium text-rose-600">{picked.length ? t("That is more than these invoices owe ({amount}).", { amount: formatTZS(max) }) : t("That is more than the company owes ({amount}).", { amount: formatTZS(max) })}</p>}
+          {value > max && <p className="text-xs font-medium text-rose-700">{picked.length ? t("That is more than these invoices owe ({amount}).", { amount: formatTZS(max) }) : t("That is more than the company owes ({amount}).", { amount: formatTZS(max) })}</p>}
           <Button className="h-11 w-full" disabled={pending || value <= 0 || value > max || !accountId} onClick={save}>
             {pending && <Loader2 className="animate-spin" />}{t("Record {amount}", { amount: formatTZS(value) })}
           </Button>

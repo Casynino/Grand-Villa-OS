@@ -1,5 +1,5 @@
 /**
- * Vegas public design system — the class recipes every kit component is built from.
+ * The Grand Villa public design system — the class recipes every kit component is built from.
  * Use the components first (Section, Heading, LinkButton, MediaFrame…); reach for these
  * recipes only when a component does not fit (e.g. heading style on a <Link>).
  *
@@ -10,32 +10,32 @@
  * text-pub-muted or stronger.
  */
 
-/** Typography — Cormorant (display) for titles and prices, Inter for everything else. */
+/** Typography — Marcellus (display) for titles and prices, Mulish for everything else. */
 export const typeScale = {
   /** The one big moment: home hero, a closing "book" moment. Max one or two per page. */
-  display: "font-display font-medium text-[clamp(2.75rem,1.6rem+5.2vw,6rem)] leading-[0.95] tracking-[-0.015em] text-balance",
+  display: "font-display text-[clamp(2.5rem,1.6rem+3.9vw,4.75rem)] leading-[1.04] tracking-[-0.01em] text-balance",
   /** Page title (H1) of inner pages and page intros. */
-  title: "font-display font-medium text-[clamp(2.25rem,1.5rem+3.4vw,4.25rem)] leading-[1.02] tracking-[-0.01em] text-balance",
+  title: "font-display text-[clamp(2.125rem,1.5rem+2.6vw,3.5rem)] leading-[1.08] tracking-[-0.01em] text-balance",
   /** Section heading (H2). */
-  heading: "font-display font-medium text-[clamp(1.875rem,1.3rem+2.2vw,3.25rem)] leading-[1.06] tracking-[-0.005em] text-balance",
+  heading: "font-display text-[clamp(1.75rem,1.35rem+1.7vw,2.75rem)] leading-[1.14] tracking-[-0.005em] text-balance",
   /** A featured item's name: the home's lead room, a /rooms row, a story over a photo. */
-  feature: "font-display font-medium text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] leading-[1.08] tracking-[-0.005em] text-balance",
+  feature: "font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] leading-[1.08] tracking-[-0.005em] text-balance",
   /** Item title (H3): a room type, a venue, a service. */
-  subheading: "font-display font-medium text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)] leading-[1.15]",
+  subheading: "font-display text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)] leading-[1.15]",
   /** A name inside a list: a dish, a drinks shelf, a step, a service row, a choice. */
-  item: "font-display font-medium text-[clamp(1.25rem,1.15rem+0.45vw,1.5rem)] leading-[1.2]",
+  item: "font-display text-[clamp(1.25rem,1.15rem+0.45vw,1.5rem)] leading-[1.2]",
   /** One or two sentences under a heading. */
   lede: "text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] leading-[1.65] text-pretty",
   body: "text-[15px] leading-[1.7] text-pretty sm:text-base",
   small: "text-[13px] leading-[1.6] sm:text-sm",
-  /** Small caps label above headings. */
-  eyebrow: "text-[11px] font-medium uppercase leading-none tracking-[0.28em]",
+  /** Short label above a heading. */
+  eyebrow: "text-sm font-semibold leading-tight",
   /** Facts line: "2 guests · King bed · Breakfast included". */
-  meta: "text-[11px] font-medium uppercase leading-[1.5] tracking-[0.16em] sm:text-xs",
+  meta: "text-[13px] font-medium leading-[1.5] sm:text-sm",
   /** Buttons and text links. */
   cta: "text-[13px] font-medium tracking-[0.01em] sm:text-sm",
   /** Amounts (pair with a size). */
-  price: "font-display font-medium lining-nums tabular-nums",
+  price: "font-display lining-nums tabular-nums",
 } as const;
 
 export type TypeStyle = keyof typeof typeScale;
@@ -117,11 +117,11 @@ export const motionCls = {
  * dark mode). Inputs are 48px tall and 16px text (no iOS zoom).
  */
 export const field = {
-  label: "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-pub-muted",
+  label: "mb-2 block text-sm font-semibold text-pub-fg",
   input:
-    "block h-12 w-full rounded-[0.625rem] border border-pub-line bg-pub-field px-4 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error aria-invalid:ring-pub-error/20 disabled:opacity-60 motion-reduce:transition-none",
+    "block h-12 w-full rounded-[4px] border border-pub-line bg-pub-field px-4 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error aria-invalid:ring-pub-error/20 disabled:opacity-60 motion-reduce:transition-none",
   textarea:
-    "block min-h-28 w-full rounded-[0.625rem] border border-pub-line bg-pub-field px-4 py-3 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error disabled:opacity-60 motion-reduce:transition-none",
+    "block min-h-28 w-full rounded-[4px] border border-pub-line bg-pub-field px-4 py-3 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error disabled:opacity-60 motion-reduce:transition-none",
   error: "mt-1.5 text-sm text-pub-error",
   hint: "mt-1.5 text-[13px] text-pub-muted",
 } as const;
@@ -131,7 +131,7 @@ export const field = {
  * for marketing content, which sits directly on the section.
  */
 export const surface = {
-  panel: "rounded-[1rem] border border-pub-line bg-pub-raised p-5 sm:p-7",
+  panel: "rounded-md border border-pub-line bg-pub-raised p-5 sm:p-7",
   hairline: "border-t border-pub-line",
 } as const;
 

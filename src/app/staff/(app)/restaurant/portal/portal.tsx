@@ -29,12 +29,12 @@ import { msg } from "@/i18n/msg";
 
 type ColKey = "new" | "preparing" | "ready" | "out" | "done" | "cancelled";
 const COLS: Record<ColKey, { title: string; hint: string; statuses: string[]; icon: React.ReactNode; chip: string; badge: string; dot: string }> = {
-  new: { title: msg("New"), hint: msg("Waiting for the Mpishi"), statuses: ["PENDING"], icon: <BellRing />, chip: "bg-sky-500/12 text-sky-600 dark:text-sky-300", badge: "bg-sky-500 text-white", dot: "bg-sky-400" },
-  preparing: { title: msg("Preparing"), hint: msg("Tick each item, then mark ready"), statuses: ["ACCEPTED", "PREPARING"], icon: <Flame />, chip: "bg-amber-500/15 text-amber-700 dark:text-amber-300", badge: "bg-amber-500 text-black", dot: "bg-amber-400" },
-  ready: { title: msg("Ready to serve"), hint: msg("Bring it to the table or the room"), statuses: ["READY"], icon: <HandPlatter />, chip: "bg-emerald-500/12 text-emerald-600 dark:text-emerald-300", badge: "bg-emerald-500 text-white", dot: "bg-emerald-400" },
-  out: { title: msg("Serving"), hint: msg("Tap Served once the customer has it"), statuses: ["OUT_FOR_DELIVERY", "DELIVERED"], icon: <Bike />, chip: "bg-violet-500/12 text-violet-600 dark:text-violet-300", badge: "bg-violet-500 text-white", dot: "bg-violet-400" },
-  done: { title: msg("Done today"), hint: msg("Served and settled"), statuses: ["COMPLETED", "COLLECTED"], icon: <ChefHat />, chip: "bg-slate-500/12 text-slate-600 dark:text-slate-300", badge: "bg-slate-500 text-white", dot: "bg-slate-400" },
-  cancelled: { title: msg("Cancelled today"), hint: msg("With the reason"), statuses: ["CANCELLED"], icon: <ChefHat />, chip: "bg-rose-500/12 text-rose-600 dark:text-rose-300", badge: "bg-rose-500 text-white", dot: "bg-rose-400" },
+  new: { title: msg("New"), hint: msg("Waiting for the Mpishi"), statuses: ["PENDING"], icon: <BellRing />, chip: "bg-sky-500/12 text-sky-700", badge: "bg-sky-500 text-white", dot: "bg-sky-400" },
+  preparing: { title: msg("Preparing"), hint: msg("Tick each item, then mark ready"), statuses: ["ACCEPTED", "PREPARING"], icon: <Flame />, chip: "bg-amber-500/15 text-amber-700", badge: "bg-amber-500 text-black", dot: "bg-amber-400" },
+  ready: { title: msg("Ready to serve"), hint: msg("Bring it to the table or the room"), statuses: ["READY"], icon: <HandPlatter />, chip: "bg-emerald-500/12 text-emerald-700", badge: "bg-emerald-500 text-white", dot: "bg-emerald-400" },
+  out: { title: msg("Serving"), hint: msg("Tap Served once the customer has it"), statuses: ["OUT_FOR_DELIVERY", "DELIVERED"], icon: <Bike />, chip: "bg-violet-500/12 text-violet-700", badge: "bg-violet-500 text-white", dot: "bg-violet-400" },
+  done: { title: msg("Done today"), hint: msg("Served and settled"), statuses: ["COMPLETED", "COLLECTED"], icon: <ChefHat />, chip: "bg-slate-500/12 text-slate-600", badge: "bg-slate-500 text-white", dot: "bg-slate-400" },
+  cancelled: { title: msg("Cancelled today"), hint: msg("With the reason"), statuses: ["CANCELLED"], icon: <ChefHat />, chip: "bg-rose-500/12 text-rose-700", badge: "bg-rose-500 text-white", dot: "bg-rose-400" },
 };
 /** Each role sees its own work as the board; everything else as short lists underneath. */
 /** Each role's own columns first; everything else in one slim column at the end of the board. (Titles in English; shown with t().) */
@@ -176,7 +176,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
         onDragOver={(e) => { if (target) { e.preventDefault(); setOver(k); } }}
         onDragLeave={() => setOver((x) => (x === k ? null : x))}
         onDrop={(e) => { e.preventDefault(); if (target && dragging) move(dragging, target); setDragging(null); setOver(null); }}
-        className={cn("min-w-0 flex-col rounded-2xl border bg-muted/30 p-2 transition dark:bg-white/[0.02] lg:max-h-[calc(100svh-8rem)]", phoneHidden ? "hidden md:flex" : "flex",
+        className={cn("min-w-0 flex-col rounded-2xl border bg-muted/30 p-2 transition lg:max-h-[calc(100svh-8rem)]", phoneHidden ? "hidden md:flex" : "flex",
           over === k ? "border-[oklch(0.75_0.12_80)] ring-2 ring-[oklch(0.75_0.12_80/0.3)]" : target ? "border-dashed border-[oklch(0.75_0.12_80/0.6)]" : "border-border/50")}>
         <header className="flex items-center gap-2 px-1.5 pb-2 pt-0.5" title={t(col.hint)}>
           <span className={cn("size-2 shrink-0 rounded-full", col.dot)} />
@@ -228,7 +228,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
     const groups = sideGroups;
     const total = sideTotal;
     return (
-      <section key="side" className={cn("min-w-0 flex-col rounded-2xl border border-border/60 bg-muted/30 p-2 dark:bg-white/[0.02] lg:max-h-[calc(100svh-8rem)]", phoneHidden ? "hidden md:flex" : "flex")}>
+      <section key="side" className={cn("min-w-0 flex-col rounded-2xl border border-border/60 bg-muted/30 p-2 lg:max-h-[calc(100svh-8rem)]", phoneHidden ? "hidden md:flex" : "flex")}>
         <header className="flex items-center gap-2 px-1.5 pb-2 pt-0.5" title={t("Today · tap one for its history")}>
           <span className="size-2 shrink-0 rounded-full bg-slate-400" />
           <p className="min-w-0 flex-1 truncate text-[13px] font-semibold">{t(layout.side.title)}</p>
@@ -238,14 +238,14 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
           {total === 0 && <div className="grid place-items-center gap-1.5 rounded-2xl border border-dashed border-border/70 px-3 py-10 text-center text-xs text-muted-foreground"><CheckCheck className="size-6 opacity-40" />{t("Nothing yet today")}</div>}
           {groups.filter((g) => g.rows.length).map((g) => (
             <div key={g.title}>
-              <p className="px-1 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/80">{t(g.title)} · {g.rows.length}</p>
+              <p className="px-1 pb-1.5 text-xs font-semibold text-muted-foreground/80">{t(g.title)} · {g.rows.length}</p>
               <ul className="space-y-1.5">
                 {g.rows.slice(0, 20).map((o) => {
                   const a = ACCENT[o.status] ?? ACCENT.PENDING;
                   const detail = o.status === "CANCELLED" ? o.cancelReason ?? t("Cancelled") : o.status === "PREPARING" ? t("{done} of {total} done", { done: o.items.filter((i) => i.prepared).length, total: o.items.length }) : o.status === "PENDING" ? t("New") : o.status === "ACCEPTED" ? t("Accepted") : o.status === "OUT_FOR_DELIVERY" ? (o.assignedTo ? t("Waiter · {name}", { name: firstName(o.assignedTo.name) }) : o.takenBy ? t("{name} is serving", { name: firstName(o.takenBy) }) : t("No waiter yet")) : payBadgeFor(o, perms, role, t).text;
                   return (
                     <li key={o.id} className="flex items-center gap-1.5">
-                      <Link href={`/staff/restaurant/orders/${o.id}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-border/60 bg-card px-2 py-1.5 transition hover:-translate-y-px hover:shadow-[0_10px_22px_-16px_rgba(15,23,42,0.6)] dark:bg-white/[0.035]">
+                      <Link href={`/staff/restaurant/orders/${o.id}`} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-border/60 bg-card px-2 py-1.5 transition">
                         <span className={cn("grid h-7 min-w-7 shrink-0 place-items-center rounded-md px-1 text-[10px] font-bold tabular-nums [&_svg]:size-3.5", a.tile)}>{tileText(o)}</span>
                         <span className="min-w-0 flex-1 leading-tight">
                           <span className="block truncate text-xs font-semibold">{placeText(o, t)} <span className="font-mono text-[10px] font-normal text-muted-foreground">{shortNo(o.number)}</span></span>
@@ -256,7 +256,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
                       {role === "desk" && o.update && !o.told && <div className="w-24 shrink-0"><TextCustomer o={o} /></div>}
                       {o.status !== "CANCELLED" && (
                         <Link href={`/staff/restaurant-bill?order=${o.id}`} title={t("Print or download the receipt")} aria-label={t("Receipt for {no}", { no: shortNo(o.number) })}
-                          className="grid size-9 shrink-0 place-items-center rounded-xl border border-border/60 bg-card text-[oklch(0.55_0.11_75)] transition hover:bg-muted dark:bg-white/[0.035] dark:text-[oklch(0.8_0.11_82)]"><Receipt className="size-3.5" /></Link>
+                          className="grid size-9 shrink-0 place-items-center rounded-xl border border-border/60 bg-card text-(--staff-gold) transition hover:bg-muted"><Receipt className="size-3.5" /></Link>
                       )}
                     </li>
                   );
@@ -303,9 +303,9 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
       <div aria-hidden className="pointer-events-none absolute -left-16 -top-20 size-56 rounded-full bg-[oklch(0.75_0.12_80/0.10)] blur-3xl" />
       <div className="relative grid items-center gap-x-6 gap-y-4 px-4 py-4 sm:px-5 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
         <div className="flex min-w-0 items-center gap-3.5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[oklch(0.84_0.11_85)] to-[oklch(0.62_0.12_65)] text-[#1b1611] shadow-[0_10px_24px_-12px_oklch(0.7_0.12_75)] [&_svg]:size-6"><ChefHat /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[#1d2a21] [&_svg]:size-6"><ChefHat /></span>
           <div className="min-w-0">
-            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Restaurant & Bar · {name}", { name })}</p>
+            <p className="truncate text-xs font-semibold text-(--staff-gold)">{t("Restaurant & Bar · {name}", { name })}</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{role === "desk" ? t("Hotel guests' orders") : t("Restaurant & bar overview")}</h1>
             <p className="flex items-center gap-1.5 text-xs text-muted-foreground" suppressHydrationWarning>
               <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>
@@ -339,10 +339,10 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
   return (
     <div className="w-full space-y-6">
       {main ? (
-        // The main restaurant screen: "Vegas Restaurant & Bar", small, between the dining room and the bar.
+        // The main restaurant screen: "The Grand Villa Restaurant & Bar", small, between the dining room and the bar.
         <MainBanner ready={readyOnes.length} fresh={count("new")} serving={count("out")} time={clock(new Date(now).toISOString(), t.intl)}
           aside={restaurantQr || guide ? <span className="flex flex-wrap items-center gap-2">{restaurantQr && <RestaurantQrButton qr={restaurantQr} />}{guide && <GuidePill label={guide} />}</span> : undefined} />
-      ) : plain ? header : <HeroBanner image="/images/illustrative/restaurant-lounge.webp"
+      ) : plain ? header : <HeroBanner image="/images/hotel/restaurant.webp"
         // One portal for the whole restaurant and bar — everyone signs in with their own account and sees what their role does.
         eyebrow={<>{t("Restaurant & Bar")}</>}
         title={t("{greeting}, {name}", { greeting: t(greeting), name })}
@@ -396,7 +396,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
                 className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
                   payFilter === k ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>
                 {t(label)}
-                <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", k === "confirm" && n ? "bg-amber-400 text-[#1b1611]" : k === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
+                <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", k === "confirm" && n ? "bg-amber-400 text-[#1d2a21]" : k === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
               </button>
             ))}
           </div>
@@ -439,14 +439,14 @@ function MoneyStrip({ orders, money, hotel = false }: { orders: PortalOrder[]; m
   const sum = (xs: PortalOrder[]) => xs.reduce((s, o) => s + (o.total ?? 0), 0);
   const roomShare = live.length ? Math.round((rooms.length / live.length) * 100) : 0;
   const cells: { label: string; icon: React.ReactNode; tone: string; value: string; unit?: string; sub: React.ReactNode }[] = [
-    { label: hotel ? t("Hotel orders") : t("All orders"), icon: <Receipt />, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.84_0.11_82)]", value: String(live.length), unit: live.length === 1 ? t("order") : t("orders"),
+    { label: hotel ? t("Hotel orders") : t("All orders"), icon: <Receipt />, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)", value: String(live.length), unit: live.length === 1 ? t("order") : t("orders"),
       sub: <span className="flex items-center gap-2"><span className="flex h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-sky-500/70"><span className="h-full bg-violet-500" style={{ width: `${roomShare}%` }} /></span>{tzs(sum(live))}</span> },
-    { label: hotel ? t("To the rooms") : t("Room guests"), icon: <BedDouble />, tone: "bg-violet-500/15 text-violet-300", value: String(rooms.length), unit: rooms.length === 1 ? t("order") : t("orders"), sub: `${tzs(sum(rooms))} · ${hotel ? t("room service & room bills") : t("staying here")}` },
-    { label: hotel ? t("At the restaurant & desk") : t("Outside customers"), icon: <Users />, tone: "bg-sky-500/15 text-sky-300", value: String(outside.length), unit: outside.length === 1 ? t("order") : t("orders"), sub: `${tzs(sum(outside))} · ${hotel ? t("staying guests, sold at reception") : t("walk-in & online")}` },
-    { label: t("Received today"), icon: <Banknote />, tone: "bg-emerald-500/15 text-emerald-300", value: tzs(money.received),
-      sub: money.toConfirm ? <span className="font-medium text-amber-300">{t.plural(money.toConfirm, "{n} payment to confirm", "{n} payments to confirm")} · {tzs(money.toConfirmAmount)}</span> : t.plural(money.receivedOrders, "{n} order paid", "{n} orders paid") },
-    { label: t("To collect"), icon: <HandCoins />, tone: "bg-rose-500/15 text-rose-300", value: tzs(money.toCollect), sub: money.toCollectOrders ? t.plural(money.toCollectOrders, "{n} order not paid yet", "{n} orders not paid yet") : t("All paid") },
-    { label: t("On room bills"), icon: <Hotel />, tone: "bg-amber-500/15 text-amber-300", value: tzs(money.onRooms), sub: t.plural(money.rooms, "{n} room · paid at check-out", "{n} rooms · paid at check-out") },
+    { label: hotel ? t("To the rooms") : t("Room guests"), icon: <BedDouble />, tone: "bg-violet-500/15 text-violet-700", value: String(rooms.length), unit: rooms.length === 1 ? t("order") : t("orders"), sub: `${tzs(sum(rooms))} · ${hotel ? t("room service & room bills") : t("staying here")}` },
+    { label: hotel ? t("At the restaurant & desk") : t("Outside customers"), icon: <Users />, tone: "bg-sky-500/15 text-sky-700", value: String(outside.length), unit: outside.length === 1 ? t("order") : t("orders"), sub: `${tzs(sum(outside))} · ${hotel ? t("staying guests, sold at reception") : t("walk-in & online")}` },
+    { label: t("Received today"), icon: <Banknote />, tone: "bg-emerald-500/15 text-emerald-700", value: tzs(money.received),
+      sub: money.toConfirm ? <span className="font-medium text-amber-700">{t.plural(money.toConfirm, "{n} payment to confirm", "{n} payments to confirm")} · {tzs(money.toConfirmAmount)}</span> : t.plural(money.receivedOrders, "{n} order paid", "{n} orders paid") },
+    { label: t("To collect"), icon: <HandCoins />, tone: "bg-rose-500/15 text-rose-700", value: tzs(money.toCollect), sub: money.toCollectOrders ? t.plural(money.toCollectOrders, "{n} order not paid yet", "{n} orders not paid yet") : t("All paid") },
+    { label: t("On room bills"), icon: <Hotel />, tone: "bg-amber-500/15 text-amber-700", value: tzs(money.onRooms), sub: t.plural(money.rooms, "{n} room · paid at check-out", "{n} rooms · paid at check-out") },
   ];
   return (
     <section aria-label={t("Orders and money")} className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-3 2xl:grid-cols-6">
@@ -454,7 +454,7 @@ function MoneyStrip({ orders, money, hotel = false }: { orders: PortalOrder[]; m
         <div key={c.label} className="min-w-0 bg-card px-4 py-3.5">
           <p className="flex items-center gap-2">
             <span className={cn("grid size-6 shrink-0 place-items-center rounded-md [&_svg]:size-3.5", c.tone)}>{c.icon}</span>
-            <span className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{c.label}</span>
+            <span className="truncate text-xs font-semibold text-muted-foreground">{c.label}</span>
           </p>
           <p className="mt-2 flex items-baseline gap-1.5 whitespace-nowrap">
             <span className={cn("font-semibold leading-none tracking-tight tabular-nums", c.unit ? "text-2xl" : "text-xl")}>{c.value}</span>

@@ -73,14 +73,14 @@ export function RoomBookDock({ name, price, href, label = "Book" }: { name: stri
     >
       <div data-glass="dock" className="pub-glass mx-auto flex max-w-md items-center gap-3 rounded-full py-1.5 pl-5 pr-1.5 text-white">
         <p className="min-w-0 flex-1 leading-tight">
-          <span className="flex items-center gap-2 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+          <span className="flex items-center gap-2 truncate tabular-nums text-[13px] text-white/70">
             <span aria-hidden="true" className="h-px w-3 shrink-0 bg-gold/80" />
             <span className="truncate">{t(name)}</span>
           </span>
           {price && (
             <span className="mt-0.5 block truncate font-display text-[1.125rem] lining-nums tabular-nums text-gold">
               {price}
-              <span className="font-sans text-[11px] text-white/55"> {t("/ night")}</span>
+              <span className="font-sans text-[13px] text-white/55"> {t("/ night")}</span>
             </span>
           )}
         </p>

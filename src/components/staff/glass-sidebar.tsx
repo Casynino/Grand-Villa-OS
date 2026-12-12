@@ -17,9 +17,8 @@ import { openInstallSheet, useInstall } from "./install-app";
 import type { NavItem, NavSection } from "./nav-config";
 
 /**
- * The staff side menu, copied from the owner's Target Express / Swift Cargo console (2026-11-08) in the hotel's own warm gold:
- * a floating frosted panel — the hotel's name, a search over every page this person can open (⌘K), MAIN (Home, Find, single pages),
- * WORKSPACE (groups that fold open, their pages on a branch line), and at the bottom the person, whose small menu holds the account, the
+ * The staff side menu: a solid villa-green panel on the left edge — the hotel's name, a search over every page this person can open (⌘K),
+ * MAIN (Home, Find, single pages), WORKSPACE (groups that fold open, their pages on a branch line), and at the bottom the person, whose small menu holds the account, the
  * other language, the hotel's website and Sign out. On a computer it folds to a rail of icons; on a phone the same panel is the drawer.
  *
  * What a person opens or folds is remembered on this device; the group holding the page they are on opens by itself; a closed group
@@ -52,7 +51,7 @@ export interface SidebarProps {
 const iconFor = (name: string) => (name === "Search" ? Search : NAV_ICONS[name] ?? LayoutGrid);
 
 const STORE = "gvh-staff-nav";
-const LABEL = "px-4 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] g-dim";
+const LABEL = "px-4 pb-1 text-xs font-semibold g-dim";
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.76_0.13_82)]/60";
 
 function readChoices(): Record<string, boolean> {
@@ -209,7 +208,7 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
 
   const brand = (compact: boolean) => (
     <Link href={home ?? sections[0]?.items[0]?.href ?? "/staff"} onClick={onNavigate} data-hint={hotelName} className={cn("flex min-w-0 items-center gap-3 rounded-full", FOCUS)}>
-      <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-black ring-2 ring-[oklch(0.76_0.13_82)]/45">
+      <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-md">
         <Image src="/brand/logo-192.png" alt="" width={40} height={40} className="size-10 object-cover" />
       </span>
       {compact ? null : (
@@ -395,13 +394,13 @@ export function GlassSidebar({ mode, sidebar, bell, collapsed = false, onCollaps
   return (
     <aside aria-label={t("Staff navigation")}
       onPointerOver={(e) => showHint(e.target)} onPointerLeave={() => setHint(null)} onFocusCapture={(e) => showHint(e.target)} onBlurCapture={() => setHint(null)}
-      className={cn("fixed left-[max(0.75rem,env(safe-area-inset-left))] top-[max(0.75rem,env(safe-area-inset-top))] z-30 hidden lg:block print:hidden", rail ? "w-[4.5rem]" : "bottom-[max(0.75rem,env(safe-area-inset-bottom))] w-56")}>
-      <div className={cn("glass-panel flex flex-col", rail ? "max-h-[calc(100dvh-1.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))]" : "h-full")}>{rail ? railView : full}</div>
+      className={cn("fixed inset-y-0 left-0 z-30 hidden lg:block print:hidden", rail ? "w-[4.5rem]" : "w-60")}>
+      <div className={"glass-panel flex h-full flex-col"}>{rail ? railView : full}</div>
 
       {/* Fold and unfold, on the panel's own edge. */}
       <div className="group absolute -right-3.5 top-[1.65rem] z-10">
         <button type="button" onClick={() => onCollapsedChange?.(!collapsed)} aria-expanded={!collapsed}
-          className="glass-chip grid size-7 place-items-center rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.4)] ring-1 ring-white/10 outline-none transition hover:scale-105 focus-visible:ring-2 focus-visible:ring-[oklch(0.76_0.13_82)]">
+          className="glass-chip grid size-7 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[oklch(0.76_0.13_82)]">
           {collapsed ? <ChevronRight className="size-[15px]" strokeWidth={2.5} /> : <ChevronLeft className="size-[15px]" strokeWidth={2.5} />}
           <span className="sr-only">{collapsed ? t("Expand") : t("Collapse")}</span>
         </button>
@@ -461,7 +460,7 @@ function Footer({ mode, rail, user, languages, onNavigate }: {
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2.5 pb-1.5 pt-1 font-normal">
               <span className="block break-words text-[13px] font-semibold leading-snug text-foreground">{user.name}</span>
-              <span className={cn("block truncate text-[11px]", user.developer ? "font-semibold text-fuchsia-300" : "text-muted-foreground")}>{user.developer && !user.workAs ? t("Developer") : t(user.role)}</span>
+              <span className={cn("block truncate text-[11px]", user.developer ? "font-semibold text-fuchsia-700" : "text-muted-foreground")}>{user.developer && !user.workAs ? t("Developer") : t(user.role)}</span>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           {/* The account page of the person shown — the Developer's own, or (working as someone) that person's, as they see it. */}
@@ -483,7 +482,7 @@ function Footer({ mode, rail, user, languages, onNavigate }: {
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
-          <DropdownMenuItem className={cn(item, "text-rose-400 focus:text-rose-300")} onClick={() => logoutForm.current?.requestSubmit()}>
+          <DropdownMenuItem className={cn(item, "text-rose-700 focus:text-rose-800")} onClick={() => logoutForm.current?.requestSubmit()}>
             <LogOut className="size-3.5" />{t("Sign out")}
           </DropdownMenuItem>
         </DropdownMenuContent>

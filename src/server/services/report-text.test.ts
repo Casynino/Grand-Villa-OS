@@ -128,10 +128,10 @@ describe("the weekly / monthly team message", () => {
   };
 
   it("keeps its English and says it in Chinese", () => {
-    const en = renderTeamText(team, "Vegas", null);
+    const en = renderTeamText(team, "Grand Villa", null);
     expect(en).toContain("*Monthly report*\nSeptember 2026");
     expect(en).toContain("• Asha Mrema: 22 shifts, 166h 40m — 40 guests checked in");
-    const cn = renderTeamText(team, "Vegas", null, zh);
+    const cn = renderTeamText(team, "Grand Villa", null, zh);
     expect(cn).toContain("*月报*");
     expect(cn).toContain(periodLabel("MONTH", "2026-09-01", "2026-09-30", zh));
     expect(cn).toContain("• Asha Mrema: 22 个班次, 166h 40m — 办理入住的客人：40");
@@ -234,15 +234,15 @@ describe("the daily room report message", () => {
     // Nothing paid for an earlier day: no bracket.
     const plain = withRooms(report([["103", "Double Deluxe"]]));
     plain.rooms!.received.earlier = 0;
-    expect(renderRoomReportText(plain, "Vegas", LINK)).toContain("*Room guests paid:* TZS 2,000,000\n\n*Rooms sold today*");
+    expect(renderRoomReportText(plain, "Grand Villa", LINK)).toContain("*Room guests paid:* TZS 2,000,000\n\n*Rooms sold today*");
   });
 
   it("says money given back beside what room guests paid — never taken off silently", () => {
     const r = withRooms(report([["103", "Double Deluxe"]]));
     r.rooms!.received = { ...r.rooms!.received, total: 300_000, earlier: 0, refunds: 50_000 };
-    expect(renderRoomReportText(r, "Vegas", LINK)).toContain("*Room guests paid:* TZS 300,000 (TZS 50,000 given back)\n\n*Rooms sold today*");
+    expect(renderRoomReportText(r, "Grand Villa", LINK)).toContain("*Room guests paid:* TZS 300,000 (TZS 50,000 given back)\n\n*Rooms sold today*");
     r.rooms!.received.earlier = 120_000;
-    const both = renderRoomReportText(r, "Vegas", LINK);
+    const both = renderRoomReportText(r, "Grand Villa", LINK);
     expect(both).toContain("*Room guests paid:* TZS 300,000 (TZS 120,000 for earlier days, TZS 50,000 given back)\n\n*Rooms sold today*");
     expect(fitsWhatsApp(both)).toBe(true);
     expect(both.endsWith(tail("Full report:"))).toBe(true);
@@ -314,8 +314,8 @@ describe("the daily room report message", () => {
   it("shows a loss with its sign, and an older report without the day's money", () => {
     const loss = report([["103", "Double Deluxe"]]);
     loss.day!.profit = -80_000;
-    expect(renderRoomReportText(loss, "Vegas", LINK)).toContain("*Net profit:* − TZS 80,000");
-    const old = renderRoomReportText(report([["103", "Double Deluxe"]], false), "Vegas", null);
+    expect(renderRoomReportText(loss, "Grand Villa", LINK)).toContain("*Net profit:* − TZS 80,000");
+    const old = renderRoomReportText(report([["103", "Double Deluxe"]], false), "Grand Villa", null);
     expect(old).toContain("*Room income:* TZS 2,600,000\n*Money received:* TZS 2,000,000\n*Still owed:* TZS 600,000");
     expect(old).not.toContain("http");
   });

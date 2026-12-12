@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT())("Welcome card") };
 }
 
-const GOLD = "#e3bd6a";
+const GOLD = "#d4bc6e";
 const day = (d: string, o: Intl.DateTimeFormatOptions, intl: string) => new Intl.DateTimeFormat(intl, { ...o, timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
 
 /**
@@ -58,7 +58,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
   ]);
   // "Done by Developer": a message the Developer sent while working as someone says so, next to the sender (a failed lookup shows no tag).
   const sentDoneBy = await messageDoneBy(t, sent);
-  const qr = await QRCode.toString(`${link}#menu`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0b1026", light: "#00000000" } });
+  const qr = await QRCode.toString(`${link}#menu`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#0a1b0e", light: "#00000000" } });
 
   const first = r.guest.fullName.trim().split(/\s+/)[0];
   const short = r.rooms.length > 0 && r.rooms.every((x) => x.isDayUse);
@@ -90,7 +90,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
       {/* What reception says at the desk — breakfast is part of the stay, never a charge. */}
       {breakfast && (
         <section className="flex items-start gap-3 rounded-3xl border border-amber-500/30 bg-amber-500/[0.06] p-4 print:hidden">
-          <Coffee className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+          <Coffee className="mt-0.5 size-5 shrink-0 text-amber-600" />
           <div className="min-w-0 text-sm">
             <p className="font-semibold">{t("Tell {name}: breakfast is included with the room", { name: first })}</p>
             <p className="mt-0.5 text-muted-foreground">
@@ -136,29 +136,29 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
   return (
     <div className="overflow-x-auto pb-2 print:overflow-visible print:pb-0">
       <article id="welcome-card" lang={t.locale === "zh-CN" ? "zh-CN" : "en"}
-        className="relative mx-auto w-[640px] overflow-hidden rounded-[28px] bg-[#0b1026] text-white shadow-[0_40px_80px_-40px_rgba(5,8,25,0.9)] [print-color-adjust:exact] print:shadow-none">
+        className="relative mx-auto w-[640px] overflow-hidden rounded-2xl bg-[#0a1b0e] text-white shadow-[0_40px_80px_-40px_rgba(3,18,6,0.9)] [print-color-adjust:exact] print:shadow-none">
         {/* Night-sky texture behind everything */}
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_85%_30%,rgba(227,189,106,0.16),transparent_45%),radial-gradient(circle_at_10%_75%,rgba(56,97,210,0.22),transparent_50%)]" />
-        <div aria-hidden className="absolute inset-0 opacity-[0.07] [background-image:repeating-linear-gradient(135deg,#e3bd6a_0_1px,transparent_1px_14px)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_85%_30%,rgba(212,188,110,0.16),transparent_45%),radial-gradient(circle_at_10%_75%,rgba(56,97,210,0.22),transparent_50%)]" />
+        <div aria-hidden className="absolute inset-0 opacity-[0.07] [background-image:repeating-linear-gradient(135deg,#d4bc6e_0_1px,transparent_1px_14px)]" />
 
         {/* Hero: the hotel */}
         <header className="relative h-[270px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/exterior/exterior-02.webp" alt="" className="absolute inset-0 size-full object-cover object-[70%_60%]"
+          <img src="/images/hotel/entrance.webp" alt="" className="absolute inset-0 size-full object-cover object-[70%_60%]"
             style={{ maskImage: "linear-gradient(180deg,#000 40%,transparent 100%)", WebkitMaskImage: "linear-gradient(180deg,#000 40%,transparent 100%)" }} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(11,16,38,0.65) 0%, rgba(11,16,38,0.1) 34%, rgba(11,16,38,0.45) 70%, rgba(11,16,38,0) 100%)" }} />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,27,14,0.65) 0%, rgba(10,27,14,0.1) 34%, rgba(10,27,14,0.45) 70%, rgba(10,27,14,0) 100%)" }} />
           <div className="absolute inset-x-0 top-0 flex items-center justify-between px-7 pt-6">
             <div className="flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-full bg-[#0b1026]/80 ring-1 ring-[#e3bd6a]/60">
+              <span className="grid size-12 place-items-center rounded-full bg-[#0a1b0e]/80 ring-1 ring-[#d4bc6e]/60">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand/logo-192.png" alt="" className="size-10 rounded-full" />
               </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/90">{s.hotelName}</span>
+              <span className="text-xs font-semibold text-white/90">{s.hotelName}</span>
             </div>
-            <span className="rounded-full bg-[#0b1026]/70 px-3 py-1 font-mono text-[11px] tracking-wider text-white/85 ring-1 ring-white/20">{r.reference}</span>
+            <span className="rounded-full bg-[#0a1b0e]/70 px-3 py-1 font-mono text-[11px] tracking-wider text-white/85 ring-1 ring-white/20">{r.reference}</span>
           </div>
           <div className="absolute inset-x-0 bottom-0 px-7 pb-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.42em]" style={{ color: GOLD }}>{t("Welcome to")}</p>
+            <p className="text-xs font-semibold" style={{ color: GOLD }}>{t("Welcome to")}</p>
             <h1 className="font-display text-[44px] font-semibold leading-none">{s.hotelName}</h1>
           </div>
         </header>
@@ -175,9 +175,9 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
 
           {/* Room & dates */}
           <div className="grid grid-cols-[150px_1fr_1fr] gap-3">
-            <div className="flex flex-col justify-between rounded-2xl p-4 text-[#1a1206] shadow-[0_18px_40px_-18px_rgba(227,189,106,0.8)]"
-              style={{ background: "linear-gradient(145deg,#f6dc9c 0%,#e3bd6a 45%,#b98a33 100%)" }}>
-              <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em]"><KeyRound className="size-3.5" />{roomNumbers.length > 1 ? t("Rooms") : t("Your room")}</span>
+            <div className="flex flex-col justify-between rounded-2xl p-4 text-[#0f2012] shadow-[0_18px_40px_-18px_rgba(212,188,110,0.8)]"
+              style={{ background: "linear-gradient(145deg,#f0dea2 0%,#d4bc6e 45%,#a58d38 100%)" }}>
+              <span className="flex items-center gap-1.5 text-xs font-bold"><KeyRound className="size-3.5" />{roomNumbers.length > 1 ? t("Rooms") : t("Your room")}</span>
               <span className="font-display text-[46px] font-bold leading-none">{roomNumbers.join(" · ") || "—"}</span>
               <span className="text-[12px] font-semibold leading-tight">{roomTypes}</span>
             </div>
@@ -196,14 +196,14 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
           {/* Wi-Fi */}
           {has("WIFI") && (
             <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#e3bd6a]/15 ring-1 ring-[#e3bd6a]/40"><Wifi className="size-5" style={{ color: GOLD }} /></span>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#d4bc6e]/15 ring-1 ring-[#d4bc6e]/40"><Wifi className="size-5" style={{ color: GOLD }} /></span>
               {s.wifiNetwork ? (
                 <div className="grid flex-1 grid-cols-2 gap-4">
-                  <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{t("Wi-Fi network")}</p><p className="mt-0.5 text-[15px] font-semibold">{s.wifiNetwork}</p></div>
-                  <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{t("Password")}</p><p className="mt-0.5 font-mono text-[15px] font-semibold">{s.wifiPassword || t("No password")}</p></div>
+                  <div><p className="text-xs font-semibold text-white/50">{t("Wi-Fi network")}</p><p className="mt-0.5 text-[15px] font-semibold">{s.wifiNetwork}</p></div>
+                  <div><p className="text-xs font-semibold text-white/50">{t("Password")}</p><p className="mt-0.5 font-mono text-[15px] font-semibold">{s.wifiPassword || t("No password")}</p></div>
                 </div>
               ) : (
-                <div className="flex-1"><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{t("Free Wi-Fi")}</p><p className="mt-0.5 text-[15px] font-semibold">{t("Ask reception for the network and password")}</p></div>
+                <div className="flex-1"><p className="text-xs font-semibold text-white/50">{t("Free Wi-Fi")}</p><p className="mt-0.5 text-[15px] font-semibold">{t("Ask reception for the network and password")}</p></div>
               )}
             </div>
           )}
@@ -223,14 +223,14 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
           </div>
 
           {/* Menu QR */}
-          <div className="relative flex items-center gap-5 overflow-hidden rounded-2xl p-4 text-[#0b1026]"
-            style={{ background: "linear-gradient(120deg,#fbf3df 0%,#f3e2b8 100%)" }}>
-            <div aria-hidden className="absolute -right-10 -top-12 size-40 rounded-full bg-[#e3bd6a]/35" />
+          <div className="relative flex items-center gap-5 overflow-hidden rounded-2xl p-4 text-[#0a1b0e]"
+            style={{ background: "linear-gradient(120deg,#f6f5e2 0%,#efe3bc 100%)" }}>
+            <div aria-hidden className="absolute -right-10 -top-12 size-40 rounded-full bg-[#d4bc6e]/35" />
             <span className="relative block size-[112px] shrink-0 rounded-xl bg-white p-2.5 shadow-sm [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
             <div className="relative">
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#8a6419]">{t("Scan with your phone")}</p>
+              <p className="text-xs font-bold text-[#7a661e]">{t("Scan with your phone")}</p>
               <p className="font-display text-[26px] font-semibold leading-tight">{t("Menu & room service")}</p>
-              <p className="mt-1 text-[12.5px] leading-snug text-[#0b1026]/75">{t("See our dishes and drinks and order straight to Room {room} — it goes on your room bill. Your booking details are there too.", { room: roomNumbers.join(", ") })}</p>
+              <p className="mt-1 text-[12.5px] leading-snug text-[#0a1b0e]/75">{t("See our dishes and drinks and order straight to Room {room} — it goes on your room bill. Your booking details are there too.", { room: roomNumbers.join(", ") })}</p>
             </div>
           </div>
 
@@ -250,11 +250,11 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
 function DateTile({ t, icon: Icon, label, date, time }: { t: T; icon: typeof LogIn; label: string; date: string; time: string }) {
   return (
     <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.06] p-4">
-      <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55"><Icon className="size-3.5" />{label}</span>
+      <span className="flex items-center gap-1.5 text-xs font-semibold text-white/55"><Icon className="size-3.5" />{label}</span>
       <div className="flex items-center gap-3">
-        <span className="grid size-[52px] shrink-0 place-items-center rounded-xl bg-white text-center leading-none text-[#0b1026]">
+        <span className="grid size-[52px] shrink-0 place-items-center rounded-xl bg-white text-center leading-none text-[#0a1b0e]">
           <span>
-            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#a2771f]">{day(date, { month: "short" }, t.intl)}</span>
+            <span className="block text-[9px] font-bold uppercase tracking-wider text-[#907926]">{day(date, { month: "short" }, t.intl)}</span>
             <span className="block text-[22px] font-bold">{day(date, { day: "numeric" }, t.intl)}</span>
           </span>
         </span>
@@ -274,8 +274,8 @@ function Chip({ icon: Icon, children }: { icon: typeof LogIn; children: React.Re
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em]" style={{ color: GOLD }}>
-      {children}<span className="h-px flex-1 bg-linear-to-r from-[#e3bd6a]/60 to-transparent" />
+    <p className="flex items-center gap-3 text-xs font-semibold" style={{ color: GOLD }}>
+      {children}<span className="h-px flex-1 bg-linear-to-r from-[#d4bc6e]/60 to-transparent" />
     </p>
   );
 }
@@ -284,7 +284,7 @@ function Contact({ icon: Icon, label, value }: { icon: typeof LogIn; label: stri
   return (
     <div className="flex items-start gap-2.5">
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/[0.07] ring-1 ring-white/12"><Icon className="size-3.5" style={{ color: GOLD }} /></span>
-      <span className="min-w-0 leading-tight"><span className="block text-[10px] uppercase tracking-[0.18em] text-white/50">{label}</span><span className="mt-0.5 block font-medium">{value}</span></span>
+      <span className="min-w-0 leading-tight"><span className="block text-xs text-white/50">{label}</span><span className="mt-0.5 block font-medium">{value}</span></span>
     </div>
   );
 }
@@ -293,9 +293,9 @@ function Contact({ icon: Icon, label, value }: { icon: typeof LogIn; label: stri
 function Ornament() {
   return (
     <svg width="74" height="40" viewBox="0 0 74 40" aria-hidden className="shrink-0">
-      <path d="M2 20h24M48 20h24" stroke="#e3bd6a" strokeOpacity=".6" strokeWidth="1" />
-      <path d="M37 6l9 14-9 14-9-14z" fill="none" stroke="#e3bd6a" strokeWidth="1.2" />
-      <path d="M37 13l4.5 7-4.5 7-4.5-7z" fill="#e3bd6a" />
+      <path d="M2 20h24M48 20h24" stroke="#d4bc6e" strokeOpacity=".6" strokeWidth="1" />
+      <path d="M37 6l9 14-9 14-9-14z" fill="none" stroke="#d4bc6e" strokeWidth="1.2" />
+      <path d="M37 13l4.5 7-4.5 7-4.5-7z" fill="#d4bc6e" />
     </svg>
   );
 }

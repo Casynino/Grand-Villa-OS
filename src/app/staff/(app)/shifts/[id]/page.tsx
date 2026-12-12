@@ -21,21 +21,21 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 const EXPENSE_STATUS: Record<string, { label: string; tone: string }> = {
-  RECORDED: { label: msg("Recorded"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  APPROVED: { label: msg("Approved"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
-  PENDING_APPROVAL: { label: msg("Waiting for approval"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  CORRECTION_REQUESTED: { label: msg("Sent back to correct"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
+  RECORDED: { label: msg("Recorded"), tone: "bg-emerald-500/12 text-emerald-700" },
+  APPROVED: { label: msg("Approved"), tone: "bg-emerald-500/12 text-emerald-700" },
+  PENDING_APPROVAL: { label: msg("Waiting for approval"), tone: "bg-amber-500/15 text-amber-800" },
+  CORRECTION_REQUESTED: { label: msg("Sent back to correct"), tone: "bg-amber-500/15 text-amber-800" },
+  REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/12 text-rose-700" },
   VOIDED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" },
 };
 const AREA_TONE: Record<ActivityArea, string> = {
-  "Front desk": "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
-  Bookings: "bg-sky-500/12 text-sky-700 dark:text-sky-300",
-  Money: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
-  Restaurant: "bg-orange-500/12 text-orange-700 dark:text-orange-300",
-  Stores: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
-  Rooms: "bg-teal-500/12 text-teal-700 dark:text-teal-300",
-  Customers: "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300",
+  "Front desk": "bg-emerald-500/12 text-emerald-700",
+  Bookings: "bg-sky-500/12 text-sky-700",
+  Money: "bg-amber-500/15 text-amber-800",
+  Restaurant: "bg-orange-500/12 text-orange-700",
+  Stores: "bg-violet-500/12 text-violet-700",
+  Rooms: "bg-teal-500/12 text-teal-700",
+  Customers: "bg-indigo-500/12 text-indigo-700",
   Shifts: "bg-muted text-muted-foreground",
   "Sign-in": "bg-muted text-muted-foreground",
   Other: "bg-muted text-muted-foreground",
@@ -83,10 +83,10 @@ export default async function ShiftPage({ params }: { params: Promise<{ id: stri
         <div className="relative flex flex-wrap items-center gap-3.5 px-4 py-4 sm:px-5">
           <span className={cn("grid size-12 shrink-0 place-items-center rounded-2xl text-white", s.open ? "bg-linear-to-br from-emerald-500 to-emerald-700" : "bg-linear-to-br from-slate-500 to-slate-800")}><Clock className="size-6" /></span>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{mine ? t("My shift") : restaurant ? t("Restaurant shift") : t("Reception shift")} · {t(s.person.role)}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{mine ? t("My shift") : restaurant ? t("Restaurant shift") : t("Reception shift")} · {t(s.person.role)}</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{s.person.name} · {t(s.label)} · {t.date(s.businessDate)}</h1>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide", s.open ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>{s.open ? t.ctx("shift", "Open") : t("Closed")}</span>
+              <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide", s.open ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}>{s.open ? t.ctx("shift", "Open") : t("Closed")}</span>
               {s.open
                 ? <span>{t("Started {when} · open, running for {duration}", { when: when(s.startedAt), duration: duration(s.minutes, t) })}</span>
                 : <span>{when(s.startedAt)} → {when(s.endedAt!)} · {t("worked {duration}", { duration: duration(s.minutes, t) })}</span>}
@@ -96,7 +96,7 @@ export default async function ShiftPage({ params }: { params: Promise<{ id: stri
             <Link href={back.href} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-sm font-medium hover:bg-muted"><ArrowLeft className="size-4" />{back.label}</Link>
             {/* The report made when the shift ended (the same document the boss gets). */}
             {!s.open && (
-              <Link href={`/staff/shifts/${s.id}/report`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-2.5 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-4" />{t("Shift report")}</Link>
+              <Link href={`/staff/shifts/${s.id}/report`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#d9c27a] px-2.5 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-4" />{t("Shift report")}</Link>
             )}
             {s.open && manage && (restaurant
               ? <CloseWaiterShift shiftId={s.id} name={s.person.name} waiterId={s.person.id} left={left} />
@@ -113,7 +113,7 @@ export default async function ShiftPage({ params }: { params: Promise<{ id: stri
             {s.scheduled && s.scheduled !== s.person.name && <p className="text-muted-foreground">{t.rich("Scheduled that day: <b>{name}</b>", { b: (c) => <span className="font-medium text-foreground">{c}</span> }, { name: s.scheduled })}</p>}
             {s.replacement && <p className="text-muted-foreground">{t.rich("Worked instead of the schedule — <q>“{reason}”</q>", { q: (c) => <span className="text-foreground">{c}</span> }, { reason: s.replacement })}</p>}
             {s.closedBy && (s.closedBy.byManager
-              ? <p className="flex items-start gap-1.5 rounded-xl bg-amber-500/12 px-3 py-2 font-medium text-amber-800 dark:text-amber-200"><ShieldAlert className="mt-0.5 size-4 shrink-0" />{s.closeReason ? t("Closed by manager {name} — {reason}", { name: s.closedBy.name, reason: s.closeReason }) : t("Closed by manager {name}", { name: s.closedBy.name })}</p>
+              ? <p className="flex items-start gap-1.5 rounded-xl bg-amber-500/12 px-3 py-2 font-medium text-amber-800"><ShieldAlert className="mt-0.5 size-4 shrink-0" />{s.closeReason ? t("Closed by manager {name} — {reason}", { name: s.closedBy.name, reason: s.closeReason }) : t("Closed by manager {name}", { name: s.closedBy.name })}</p>
               : <p className="text-muted-foreground">{s.endedAt ? t("Closed by {name} at {time}", { name: mine ? t("you") : s.closedBy.name, time: t.time(s.endedAt) }) : t("Closed by {name}", { name: mine ? t("you") : s.closedBy.name })}</p>)}
             {s.closingNote && !s.closedBy?.byManager && <p className="whitespace-pre-line rounded-xl bg-muted/50 px-3 py-2 text-foreground"><span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("Handover note")}</span>{s.closingNote}</p>}
           </div>
@@ -124,7 +124,7 @@ export default async function ShiftPage({ params }: { params: Promise<{ id: stri
           A waiter's shift has none — waiters serve; the Restaurant Counter records the payments. */}
       {!restaurant && <section className="grid gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-2 xl:grid-cols-4">
         <div className="bg-card px-4 py-4 sm:col-span-2 sm:px-5">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"><Banknote className="size-3.5 text-emerald-500" />{t("Collected")}</p>
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><Banknote className="size-3.5 text-emerald-700" />{t("Collected")}</p>
           <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{formatTZS(m.collected)}</p>
           <p className="text-xs text-muted-foreground">
             {t.plural(m.payments, "{n} payment", "{n} payments")}{m.refunds ? ` · ${t("{amount} kept after refunds", { amount: formatTZS(m.net) })}` : ""}{m.toConfirm ? ` · ${t("{amount} still to confirm", { amount: formatTZS(m.toConfirm) })}` : ""}
@@ -135,32 +135,32 @@ export default async function ShiftPage({ params }: { params: Promise<{ id: stri
             </div>
           )}
           {m.bySource.length > 0 && <p className="mt-2 text-[11px] text-muted-foreground">{m.bySource.map((x) => `${t(x.label)} ${x.amount.toLocaleString("en-US")}`).join(" · ")}</p>}
-          <Link href={`/staff/collections?shift=${s.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.8_0.1_82)]">{t("See every payment")}<ChevronRight className="size-3.5" /></Link>
+          <Link href={`/staff/collections?shift=${s.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-(--staff-gold) hover:underline">{t("See every payment")}<ChevronRight className="size-3.5" /></Link>
         </div>
-        <Tile icon={BedDouble} tone="bg-violet-500/12 text-violet-600 dark:text-violet-300" label={t("Room charges handled")} value={formatTZS(m.roomCharges)}
+        <Tile icon={BedDouble} tone="bg-violet-500/12 text-violet-700" label={t("Room charges handled")} value={formatTZS(m.roomCharges)}
           sub={m.roomOrders ? t.plural(m.roomOrders, "{n} order put on room bills — not money collected", "{n} orders put on room bills — not money collected") : t("None this shift")} />
         <div className="grid gap-px bg-border/60">
-          <Tile icon={RotateCcw} tone="bg-sky-500/12 text-sky-600 dark:text-sky-300" label={t("Refunds given")} value={formatTZS(m.refunds)} sub={m.refundCount ? t.plural(m.refundCount, "{n} refund", "{n} refunds") : t("None")} />
-          <Tile icon={Undo2} tone="bg-rose-500/12 text-rose-600 dark:text-rose-300" label={t("Reversed")} value={formatTZS(m.reversed)} sub={m.reversedCount ? t.plural(m.reversedCount, "{n} payment — not counted", "{n} payments — not counted") : t("None")} />
+          <Tile icon={RotateCcw} tone="bg-sky-500/12 text-sky-700" label={t("Refunds given")} value={formatTZS(m.refunds)} sub={m.refundCount ? t.plural(m.refundCount, "{n} refund", "{n} refunds") : t("None")} />
+          <Tile icon={Undo2} tone="bg-rose-500/12 text-rose-700" label={t("Reversed")} value={formatTZS(m.reversed)} sub={m.reversedCount ? t.plural(m.reversedCount, "{n} payment — not counted", "{n} payments — not counted") : t("None")} />
         </div>
       </section>}
 
       {/* The work done */}
       {restaurant ? (
         <section className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-4">
-          <Tile icon={UserRoundCheck} tone="bg-emerald-500/12 text-emerald-600 dark:text-emerald-300" label={mine ? t("Orders you looked after") : t("Orders they looked after")} value={String(s.counts.ordersTaken)} sub={mine ? t("Picked up, given or transferred to you") : t("Picked up, given or transferred to them")} />
-          <Tile icon={ArrowRightLeft} tone="bg-sky-500/12 text-sky-600 dark:text-sky-300" label={t("Handed on")} value={String(s.counts.ordersHandedOn)} sub={t("Orders transferred to a colleague")} />
-          <Tile icon={HandPlatter} tone="bg-orange-500/12 text-orange-600 dark:text-orange-300" label={t("Served")} value={String(s.counts.delivered)} sub={t("Orders that reached the customer")} />
-          <Tile icon={Receipt} tone="bg-amber-500/15 text-amber-700 dark:text-amber-300" label={t("Expenses recorded")} value={formatTZS(s.expenses.total)} sub={s.expenses.rows.length ? `${t.plural(s.expenses.rows.length, "{n} expense", "{n} expenses")}${notCounted ? ` · ${t("{n} not counted (waiting, rejected or cancelled)", { n: notCounted })}` : ""}` : t("None")} />
+          <Tile icon={UserRoundCheck} tone="bg-emerald-500/12 text-emerald-700" label={mine ? t("Orders you looked after") : t("Orders they looked after")} value={String(s.counts.ordersTaken)} sub={mine ? t("Picked up, given or transferred to you") : t("Picked up, given or transferred to them")} />
+          <Tile icon={ArrowRightLeft} tone="bg-sky-500/12 text-sky-700" label={t("Handed on")} value={String(s.counts.ordersHandedOn)} sub={t("Orders transferred to a colleague")} />
+          <Tile icon={HandPlatter} tone="bg-orange-500/12 text-orange-700" label={t("Served")} value={String(s.counts.delivered)} sub={t("Orders that reached the customer")} />
+          <Tile icon={Receipt} tone="bg-amber-500/15 text-amber-700" label={t("Expenses recorded")} value={formatTZS(s.expenses.total)} sub={s.expenses.rows.length ? `${t.plural(s.expenses.rows.length, "{n} expense", "{n} expenses")}${notCounted ? ` · ${t("{n} not counted (waiting, rejected or cancelled)", { n: notCounted })}` : ""}` : t("None")} />
         </section>
       ) : (
         <section className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-5">
-          <Tile icon={LogIn} tone="bg-emerald-500/12 text-emerald-600 dark:text-emerald-300" label={t("Check-ins")} value={String(s.counts.checkIns)} sub={t("Guests checked in")} />
-          <Tile icon={LogOut} tone="bg-sky-500/12 text-sky-600 dark:text-sky-300" label={t("Check-outs")} value={String(s.counts.checkOuts)} sub={t("Guests checked out")} />
-          <Tile icon={CalendarPlus} tone="bg-indigo-500/12 text-indigo-600 dark:text-indigo-300" label={t("Bookings")} value={String(s.counts.bookings)} sub={t("Made, walk-ins included")} />
-          <Tile icon={ArrowLeftRight} tone="bg-teal-500/12 text-teal-600 dark:text-teal-300" label={t("Room changes")} value={String(s.counts.roomChanges)} sub={t("Guests moved")} />
+          <Tile icon={LogIn} tone="bg-emerald-500/12 text-emerald-700" label={t("Check-ins")} value={String(s.counts.checkIns)} sub={t("Guests checked in")} />
+          <Tile icon={LogOut} tone="bg-sky-500/12 text-sky-700" label={t("Check-outs")} value={String(s.counts.checkOuts)} sub={t("Guests checked out")} />
+          <Tile icon={CalendarPlus} tone="bg-indigo-500/12 text-indigo-600" label={t("Bookings")} value={String(s.counts.bookings)} sub={t("Made, walk-ins included")} />
+          <Tile icon={ArrowLeftRight} tone="bg-teal-500/12 text-teal-700" label={t("Room changes")} value={String(s.counts.roomChanges)} sub={t("Guests moved")} />
           <div className="col-span-2 grid sm:col-span-1">
-            <Tile icon={Receipt} tone="bg-amber-500/15 text-amber-700 dark:text-amber-300" label={t("Expenses recorded")} value={formatTZS(s.expenses.total)} sub={s.expenses.rows.length ? `${t.plural(s.expenses.rows.length, "{n} expense", "{n} expenses")}${notCounted ? ` · ${t("{n} not counted (waiting, rejected or cancelled)", { n: notCounted })}` : ""}` : t("None")} />
+            <Tile icon={Receipt} tone="bg-amber-500/15 text-amber-700" label={t("Expenses recorded")} value={formatTZS(s.expenses.total)} sub={s.expenses.rows.length ? `${t.plural(s.expenses.rows.length, "{n} expense", "{n} expenses")}${notCounted ? ` · ${t("{n} not counted (waiting, rejected or cancelled)", { n: notCounted })}` : ""}` : t("None")} />
           </div>
         </section>
       )}

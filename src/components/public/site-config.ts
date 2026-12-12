@@ -43,7 +43,7 @@ export const FOOTER_NAV: readonly { title: string; links: readonly NavLinkItem[]
   {
     title: msg("Stay"),
     links: [
-      { href: "/rooms", label: msg("Rooms & suites") },
+      { href: "/rooms", label: msg("Rooms") },
       { href: "/book", label: msg("Book your stay") },
       { href: "/meeting-room", label: msg("Meeting Room") },
       { href: "/transport", label: msg("Airport transfer") },
@@ -92,3 +92,4 @@ export const MAP_EMBED_URL = "https://www.google.com/maps?q=The+Grand+Villa+Hote
 export const MAP_LINK_URL = "https://www.google.com/maps/search/?api=1&query=The+Grand+Villa+Hotel+Makumbusho+Dar+es+Salaam";
 
 export { GALLERY, GALLERY_CATEGORIES, photo, type GalleryCategory, type GalleryImage } from "./content";
+

@@ -71,12 +71,12 @@ export default async function StaffReportPage({ params }: PageProps<"/staff/repo
           <div className="flex min-w-0 items-start gap-3">
             <Link href="/staff/reports/staff" aria-label={t("Back to the reports")} className="grid size-10 shrink-0 place-items-center rounded-xl border border-border/70 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="size-4" /></Link>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t(what)}{team ? ` · ${t("business & team")}` : ""}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t(what)}{team ? ` · ${t("business & team")}` : ""}</p>
               <h1 className="text-xl font-semibold leading-tight tracking-tight">{person ? person.person.name : t("The hotel & the team")}</h1>
               <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                 <span>{shownLabel} · {t("made automatically {time}", { time: when(r.generatedAt) })}</span>
                 {team && (
-                  <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold", status === "SENT" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : status === "FAILED" ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : status === "SENDING" ? "bg-sky-500/15 text-sky-600 dark:text-sky-400" : "bg-muted text-muted-foreground")}>
+                  <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold", status === "SENT" ? "bg-emerald-500/15 text-emerald-700" : status === "FAILED" ? "bg-rose-500/15 text-rose-700" : status === "SENDING" ? "bg-sky-500/15 text-sky-700" : "bg-muted text-muted-foreground")}>
                     {status === "SENT" ? <CheckCheck className="size-3" /> : status === "FAILED" ? <AlertTriangle className="size-3" /> : <CircleDashed className={cn("size-3", status === "SENDING" && "animate-spin")} />}
                     {status === "SENT" ? `${t("Sent to the Boss")}${sentNow[0]?.sentAt ? ` · ${when(sentNow[0].sentAt)}` : ""}` : status === "FAILED" ? t("Message failed") : status === "SENDING" ? t("Sending…") : s.shiftReportEnabled ? t("Not sent yet") : t("Not sent — sending is off")}
                   </span>
@@ -107,7 +107,7 @@ export default async function StaffReportPage({ params }: PageProps<"/staff/repo
               {[...texts.entries()].map(([l, text]) => (
                 <div key={l}>
                   {texts.size > 1 && <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{LOCALE_META[l].label}</p>}
-                  <div className="max-w-md rounded-2xl rounded-tl-sm bg-[#e7ffdb] p-4 text-[13px] leading-relaxed text-zinc-900 shadow-sm dark:bg-[#1f3a2c] dark:text-white">
+                  <div className="max-w-md rounded-2xl rounded-tl-sm bg-[#e7ffdb] p-4 text-[13px] leading-relaxed text-zinc-900 shadow-sm">
                     {text.split("\n").map((line, i) => <p key={i} className={cn(line === "" && "h-3", "break-words")} dangerouslySetInnerHTML={{ __html: whatsapp(line) }} />)}
                   </div>
                 </div>
@@ -121,9 +121,9 @@ export default async function StaffReportPage({ params }: PageProps<"/staff/repo
               <ul className="space-y-2 text-sm">
                 {r.deliveries.map((x) => (
                   <li key={x.id} className="rounded-2xl bg-muted/40 px-3 py-2.5">
-                    <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-xs">{x.recipient}</span><span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", sendingNow(x) ? "bg-sky-500/15 text-sky-600" : x.status === "SENT" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : x.status === "FAILED" ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : "bg-muted text-muted-foreground")}>{sendingNow(x) ? t("Sending…") : x.status === "SENT" ? t("Sent") : x.status === "FAILED" ? t("Failed") : t("Waiting")}</span></div>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">{x.channel === "WHATSAPP_CALLMEBOT" ? "WhatsApp (CallMeBot)" : x.channel.replace("_", " ").toLowerCase()} · {LOCALE_META[langOf.get(x.recipient) ?? "en"].label} · {t.plural(x.attempts, "{n} attempt", "{n} attempts")}{x.sentAt && ` · ${when(x.sentAt)}`}</p>
-                    {x.lastError && <p className="mt-0.5 text-[11px] text-rose-600 dark:text-rose-400">{x.lastError}{x.attempts >= MAX_ATTEMPTS ? ` · ${t("no more automatic tries")}` : ""}</p>}
+                    <div className="flex items-center justify-between gap-2"><span className="truncate font-mono text-xs">{x.recipient}</span><span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", sendingNow(x) ? "bg-sky-500/15 text-sky-700" : x.status === "SENT" ? "bg-emerald-500/15 text-emerald-700" : x.status === "FAILED" ? "bg-rose-500/15 text-rose-700" : "bg-muted text-muted-foreground")}>{sendingNow(x) ? t("Sending…") : x.status === "SENT" ? t("Sent") : x.status === "FAILED" ? t("Failed") : t("Waiting")}</span></div>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">{x.channel === "WHATSAPP_CALLMEBOT" ? "WhatsApp (CallMeBot)" : x.channel.replace("_","").toLowerCase()} · {LOCALE_META[langOf.get(x.recipient) ?? "en"].label} · {t.plural(x.attempts, "{n} attempt", "{n} attempts")}{x.sentAt && ` · ${when(x.sentAt)}`}</p>
+                    {x.lastError && <p className="mt-0.5 text-[11px] text-rose-700">{x.lastError}{x.attempts >= MAX_ATTEMPTS ? ` · ${t("no more automatic tries")}` : ""}</p>}
                   </li>
                 ))}
               </ul>

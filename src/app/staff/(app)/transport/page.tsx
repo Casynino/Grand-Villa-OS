@@ -172,9 +172,9 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
                               <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", meta.className)}>{t(meta.label)}</span>
                               <span className="text-sm font-semibold tabular-nums">
                                 {trip.priceOption && <span className="mr-1 text-xs font-normal text-muted-foreground">{t(trip.priceOption)} ·</span>}{formatTZS(trip.charge ?? 0)}
-                                {v.money === "ROOM" && <span className="ml-1 text-xs font-medium text-sky-700 dark:text-sky-300">· {t("on room")}</span>}
-                                {v.money === "PAID" && <span className="ml-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">· {t("paid")}</span>}
-                                {v.money === "TO_BILL" && <span className="ml-1 text-xs font-medium text-amber-700 dark:text-amber-400">· {t("to bill")}</span>}
+                                {v.money === "ROOM" && <span className="ml-1 text-xs font-medium text-sky-700">· {t("on room")}</span>}
+                                {v.money === "PAID" && <span className="ml-1 text-xs font-medium text-emerald-700">· {t("paid")}</span>}
+                                {v.money === "TO_BILL" && <span className="ml-1 text-xs font-medium text-amber-700">· {t("to bill")}</span>}
                               </span>
                             </span>
                           </span>
@@ -199,10 +199,10 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
             <PeriodPicker current={period.key} from={period.from} to={period.to} keep={{ tab: "report" }} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat label={t("Transport income")} value={formatTZS(report.revenue)} sub={`${t.plural(report.trips, "{n} trip", "{n} trips")} · ${t("{n} completed", { n: report.completed })}`} icon={<Wallet />} tone="bg-teal-500/12 text-teal-600 dark:text-teal-300" />
-            <Stat label={t("Paid directly")} value={formatTZS(report.paidDirect)} sub={t("Into a hotel account")} icon={<CheckCircle2 />} tone="bg-emerald-500/12 text-emerald-600 dark:text-emerald-300" />
-            <Stat label={t("On room bills")} value={formatTZS(report.onRooms)} sub={t("Collected at checkout")} icon={<BedDouble />} tone="bg-sky-500/12 text-sky-600 dark:text-sky-300" />
-            <Stat label={t("Not billed yet")} value={formatTZS(report.toBill)} sub={t.plural(report.toBillCount, "{n} completed trip", "{n} completed trips")} icon={<Clock />} tone="bg-amber-500/12 text-amber-700 dark:text-amber-300" />
+            <Stat label={t("Transport income")} value={formatTZS(report.revenue)} sub={`${t.plural(report.trips, "{n} trip", "{n} trips")} · ${t("{n} completed", { n: report.completed })}`} icon={<Wallet />} tone="bg-teal-500/12 text-teal-700" />
+            <Stat label={t("Paid directly")} value={formatTZS(report.paidDirect)} sub={t("Into a hotel account")} icon={<CheckCircle2 />} tone="bg-emerald-500/12 text-emerald-700" />
+            <Stat label={t("On room bills")} value={formatTZS(report.onRooms)} sub={t("Collected at checkout")} icon={<BedDouble />} tone="bg-sky-500/12 text-sky-700" />
+            <Stat label={t("Not billed yet")} value={formatTZS(report.toBill)} sub={t.plural(report.toBillCount, "{n} completed trip", "{n} completed trips")} icon={<Clock />} tone="bg-amber-500/12 text-amber-700" />
           </div>
           <p className="text-sm text-muted-foreground">{t("Trips in this period: {pending} pending · {active} confirmed or on the road · {completed} completed · {noShow} no-show · {cancelled} cancelled.", { pending: report.pending, active: report.active, completed: report.completed, noShow: report.noShow, cancelled: report.cancelled })}</p>
 

@@ -28,7 +28,7 @@ import { saveListPdf } from "./list-pdf";
  */
 
 const btn = "inline-flex h-9 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-border/70 bg-card px-2.5 text-xs font-semibold transition-colors hover:bg-muted disabled:opacity-60 sm:flex-none";
-const gold = "border-transparent bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-[oklch(0.2_0.03_60)] hover:brightness-105";
+const gold = "border-transparent bg-[#d9c27a] text-[oklch(0.2_0.03_60)] hover:brightness-105";
 /** Text that goes inside a CSS string of the print footer. */
 const plain = (s: string) => s.replace(/["\\<>\r\n]/g, "");
 
@@ -152,7 +152,7 @@ export function ListWorkspace({ kind, today, date, live, copy, copies, hotel, ta
 
         {copies.length > 0 && (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-1 text-xs">
-            <span className="font-semibold uppercase tracking-[0.16em] text-muted-foreground">{date === today ? t("Printed today") : t("Printed on this day")}</span>
+            <span className="font-semibold text-muted-foreground">{date === today ? t("Printed today") : t("Printed on this day")}</span>
             {copies.map((c) => (
               <Link key={c.id} href={`/staff/lists/${slug}?copy=${c.id}`} className={cn("underline-offset-2 hover:underline", c.id === stored?.id ? "font-semibold text-foreground" : "text-muted-foreground")}>
                 {t("Copy {n} · {time} · {name}", { n: c.copyNo, time: t.time(c.generatedAt, data?.timezone), name: c.generatedBy.replace(/\s*\(.*\)$/, "") })}{c.doneBy ? <DoneByDeveloper text={c.doneBy} /> : null}

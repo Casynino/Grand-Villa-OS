@@ -20,7 +20,7 @@ const TYPE_STYLE: Record<ActorType, string> = {
   DEVELOPER: "bg-muted text-foreground",
   STAFF: "bg-muted text-foreground",
   SYSTEM: "border border-border text-muted-foreground",
-  WEBSITE: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
+  WEBSITE: "bg-sky-100 text-sky-900",
 };
 
 /** The same columns for the heading row and every entry (md and up). */
@@ -36,11 +36,11 @@ export function ActorBadge({ type, t }: { type: ActorType; t: T }) {
 
 function Result({ ok, t }: { ok: boolean; t: T }) {
   return ok ? (
-    <span data-result="ok" className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+    <span data-result="ok" className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
       <CircleCheck className="size-3.5" aria-hidden="true" />{t("Done")}
     </span>
   ) : (
-    <span data-result="failed" className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 dark:text-red-400">
+    <span data-result="failed" className="inline-flex items-center gap-1 text-xs font-semibold text-red-700">
       <CircleX className="size-3.5" aria-hidden="true" />{t("Failed")}
     </span>
   );
@@ -58,7 +58,7 @@ export function showJson(value: unknown, t: T): string | null {
 function Fact({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
   return (
     <div className={cn("min-w-0", wide && "sm:col-span-2 lg:col-span-3")}>
-      <dt className="text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="break-words text-sm">{children}</dd>
     </div>
   );
@@ -145,7 +145,7 @@ function Entry({ row, t, timezone }: { row: AuditRow; t: T; timezone: string }) 
 export function AuditList({ rows, t, timezone }: { rows: AuditRow[]; t: T; timezone: string }) {
   return (
     <div className="overflow-hidden rounded-xl border bg-card">
-      <div aria-hidden="true" className={cn("hidden gap-x-3 border-b bg-muted/40 px-3 py-2 pl-[calc(0.75rem+2px)] text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground md:grid", COLUMNS)}>
+      <div aria-hidden="true" className={cn("hidden gap-x-3 border-b bg-muted/40 px-3 py-2 pl-[calc(0.75rem+2px)] text-xs font-semibold text-muted-foreground md:grid", COLUMNS)}>
         <span>{t("When")}</span>
         <span>{t("Account type")}</span>
         <span>{t("Who")}</span>

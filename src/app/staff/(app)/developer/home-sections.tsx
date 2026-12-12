@@ -68,7 +68,7 @@ export function JumpRow({ label, items }: { label: string; items: { id: string; 
 export function GroupLabel({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-center gap-4 pt-2" role="presentation">
-      <span className="rounded-full bg-muted px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/80">{children}</span>
+      <span className="rounded-full bg-muted px-3.5 py-1.5 text-xs font-semibold text-foreground/80">{children}</span>
       <span className="h-px flex-1 bg-border/70" aria-hidden />
     </div>
   );

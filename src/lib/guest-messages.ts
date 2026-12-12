@@ -58,7 +58,7 @@ You’re all checked in to Room {room}.
 
 Check-out: {checkout}
 
-Explore Vegas
+Explore the hotel
 View our menu, order food & drinks to your room, and explore more hotel services.
 
 View Menu & More: {menu}
@@ -130,7 +130,7 @@ export function thankYouMessageText(v: { name: string; hotel: string; link: stri
   ].filter(Boolean).join("\n");
 }
 
-/** "+255710223344" → "+255 710 223 344" (easy to read in a message). */
+/** "+255700111222" → "+255 700 111 222" (easy to read in a message). */
 export function prettyPhone(phone: string | null | undefined) {
   if (!phone) return "";
   const d = phone.replace(/[^\d+]/g, "");
@@ -138,7 +138,7 @@ export function prettyPhone(phone: string | null | undefined) {
   return m ? `+255 ${m[1]} ${m[2]} ${m[3]}` : phone;
 }
 
-/** "+255710223344" → "+255 7•• ••• 344": enough to recognise, not enough to copy. */
+/** "+255700111222" → "+255 7•• ••• 222": enough to recognise, not enough to copy. */
 export function maskPhone(phone: string | null | undefined) {
   if (!phone) return null;
   const d = phone.replace(/\D/g, "");

@@ -22,11 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 const INVOICE_STATUS: Record<string, { label: string; tone: string }> = {
-  RECEIVED: { label: msg("To verify"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  VERIFIED: { label: msg("Verified — to pay"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
-  DISPUTED: { label: msg("Disputed"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
-  PART_PAID: { label: msg("Partly paid"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
-  PAID: { label: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
+  RECEIVED: { label: msg("To verify"), tone: "bg-sky-500/12 text-sky-700" },
+  VERIFIED: { label: msg("Verified — to pay"), tone: "bg-amber-500/15 text-amber-800" },
+  DISPUTED: { label: msg("Disputed"), tone: "bg-rose-500/12 text-rose-700" },
+  PART_PAID: { label: msg("Partly paid"), tone: "bg-violet-500/12 text-violet-700" },
+  PAID: { label: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700" },
   CANCELLED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" },
 };
 const DOC_KIND: Record<string, string> = { REQUEST_PHOTO: msg("Photo with the request"), QUOTATION: msg("Quotation"), DELIVERY_NOTE: msg("Delivery note"), INVOICE: msg("Invoice"), OTHER: msg("Document") };
@@ -100,7 +100,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                 <td className="px-4 py-2">{i.name}{i.note && <span className="block text-[11px] text-muted-foreground">{i.note}</span>}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{num(i.quantity)} {i.unit}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{num(i.approvedQty ?? i.quantity)} {i.unit}</td>
-                <td className={cn("px-2 py-2 text-right tabular-nums", low && "font-medium text-amber-700 dark:text-amber-300")}>{stock ? `${num(stock.quantity)} ${stock.unit.toLowerCase()}${low ? ` · ${t("low")}` : ""}` : <span className="text-muted-foreground">{t("not a stock item")}</span>}</td>
+                <td className={cn("px-2 py-2 text-right tabular-nums", low && "font-medium text-amber-700")}>{stock ? `${num(stock.quantity)} ${stock.unit.toLowerCase()}${low ? ` · ${t("low")}` : ""}` : <span className="text-muted-foreground">{t("not a stock item")}</span>}</td>
                 <td className="px-2 py-2 text-right tabular-nums">{i.orderedQty != null ? `${num(i.orderedQty)} × ${formatTZS(i.orderedUnitPrice)}` : "—"}</td>
                 <td className="px-4 py-2 text-right tabular-nums">{i.orderedQty != null ? `${num(i.receivedQty)} / ${num(i.orderedQty)}` : "—"}</td>
               </tr>
@@ -111,7 +111,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
 
       <Section title={t("Supplier quotations")} hint={r.quotes.length > 1 ? t("Side by side. The cheapest total is marked — the Accountant proposes the one that is best for the hotel.") : undefined}
         action={buyer && quoteReady ? <QuoteDialog id={r.id} suppliers={suppliers} items={r.items.map((i) => ({ id: i.id, name: i.name, unit: i.unit, qty: i.approvedQty ?? i.quantity }))} /> : null}>
-        {returned && <p className="mb-3 rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">{t("Finance sent the last quotation back")}: {r.authorizationNote}</p>}
+        {returned && <p className="mb-3 rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-amber-800">{t("Finance sent the last quotation back")}: {r.authorizationNote}</p>}
         {r.quotes.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("No quotation yet. Ask suppliers for their prices and record each one here.")}</p>
         ) : (
@@ -130,7 +130,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                 ))}
                 <tr className="bg-muted/30 font-medium">
                   <td className="px-4 py-2">{t("Total")}</td>
-                  {r.quotes.map((q) => <td key={q.id} className="px-2 py-2 text-right tabular-nums">{formatTZS(q.total)}{q.total === lowest && r.quotes.length > 1 && <span className="block text-[11px] font-normal text-emerald-700 dark:text-emerald-300">{t("lowest")}</span>}</td>)}
+                  {r.quotes.map((q) => <td key={q.id} className="px-2 py-2 text-right tabular-nums">{formatTZS(q.total)}{q.total === lowest && r.quotes.length > 1 && <span className="block text-[11px] font-normal text-emerald-700">{t("lowest")}</span>}</td>)}
                 </tr>
                 <tr className="text-[11px] text-muted-foreground">
                   <td className="px-4 py-2">{t("Quotation terms")}</td>
@@ -140,7 +140,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                     return (
                       <td key={q.id} className="px-2 py-2 text-right">
                         {q.deliveryDays != null && <span className="block">{t.plural(q.deliveryDays, "{n} day to deliver", "{n} days to deliver")}</span>}
-                        {q.validUntil && <span className={cn("block", expired && "font-medium text-rose-700 dark:text-rose-300")}>{expired ? t("expired {date}", { date: t.date(day(q.validUntil)!) }) : t("holds until {date}", { date: t.date(day(q.validUntil)!) })}</span>}
+                        {q.validUntil && <span className={cn("block", expired && "font-medium text-rose-700")}>{expired ? t("expired {date}", { date: t.date(day(q.validUntil)!) }) : t("holds until {date}", { date: t.date(day(q.validUntil)!) })}</span>}
                         <span className="block">{t("by {name}", { name: q.recordedBy.fullName })}</span>
                         {doc && <a href={`/api/files/${doc.fileId}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline-offset-4 hover:underline"><FileText className="size-3" />{t("document")}</a>}
                       </td>
@@ -152,7 +152,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                     <td className="px-4 py-2 text-[11px] text-muted-foreground">{budget != null ? t("Budget {amount}", { amount: formatTZS(budget) }) : t("No budget set")}</td>
                     {r.quotes.map((q) => (
                       <td key={q.id} className="px-2 py-2 text-right">
-                        {q.validUntil && day(q.validUntil)! < today ? <span className="text-[11px] text-muted-foreground">—</span> : <div className="flex flex-col items-end gap-1"><ProposeButton id={r.id} quoteId={q.id} />{budget == null || q.total > budget ? <span className="text-[11px] text-amber-700 dark:text-amber-300">{t("Finance must authorize")}</span> : null}</div>}
+                        {q.validUntil && day(q.validUntil)! < today ? <span className="text-[11px] text-muted-foreground">—</span> : <div className="flex flex-col items-end gap-1"><ProposeButton id={r.id} quoteId={q.id} />{budget == null || q.total > budget ? <span className="text-[11px] text-amber-700">{t("Finance must authorize")}</span> : null}</div>}
                       </td>
                     ))}
                   </tr>
@@ -223,7 +223,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                         return (
                           <li key={l.id}>
                             {item?.name}: <span className="tabular-nums">{num(l.quantity)} {item?.unit}</span> {t("accepted")}{l.movementId && <span className="text-muted-foreground"> · {t("in stock")}</span>}
-                            {l.rejectedQty > 0 && <span className="text-rose-700 dark:text-rose-300"> · {num(l.rejectedQty)} {t("not accepted")} ({t(PROBLEM[l.problem ?? "OTHER"] ?? "other problem")}{l.note ? `: ${l.note}` : ""})</span>}
+                            {l.rejectedQty > 0 && <span className="text-rose-700"> · {num(l.rejectedQty)} {t("not accepted")} ({t(PROBLEM[l.problem ?? "OTHER"] ?? "other problem")}{l.note ? `: ${l.note}` : ""})</span>}
                           </li>
                         );
                       })}
@@ -260,7 +260,7 @@ export default async function PurchasePage({ params }: PageProps<"/staff/procure
                       <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", st.tone)}>{t(st.label)}</span>
                     </div>
                     {inv.verifiedBy && <p className="mt-1 text-xs text-muted-foreground">{inv.status === "DISPUTED" ? t("Disputed by {name}", { name: inv.verifiedBy.fullName }) : t("Verified by {name}", { name: inv.verifiedBy.fullName })}{inv.verifyNote ? `: ${inv.verifyNote}` : ""}</p>}
-                    {above && ["RECEIVED", "DISPUTED"].includes(inv.status) && <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">{t("More than what was delivered ({amount}).", { amount: formatTZS(deliveredValue) })}</p>}
+                    {above && ["RECEIVED", "DISPUTED"].includes(inv.status) && <p className="mt-1 text-xs font-medium text-amber-700">{t("More than what was delivered ({amount}).", { amount: formatTZS(deliveredValue) })}</p>}
                     {inv.payments.length > 0 && (
                       <ul className="mt-2 divide-y divide-border/50 rounded-xl bg-muted/30 px-3 text-xs">
                         {inv.payments.map((p) => (
@@ -344,7 +344,7 @@ function Tile({ label, value, sub, tone }: { label: string; value: string; sub?:
   return (
     <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5">
       <dt className="text-[11px] text-muted-foreground">{label}</dt>
-      <dd className={cn("text-sm font-semibold tabular-nums sm:text-base", tone === "warn" && "text-amber-700 dark:text-amber-300")}>{value}</dd>
+      <dd className={cn("text-sm font-semibold tabular-nums sm:text-base", tone === "warn" && "text-amber-700")}>{value}</dd>
       {sub && <dd className="truncate text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );

@@ -194,7 +194,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
         {floating && !closed && (
           <motion.div initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }} transition={{ type: "spring", stiffness: 380, damping: 34 }}
             className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-            <button type="button" onClick={onSee} className={cn(darkButton, "mx-auto flex h-14 w-full max-w-md justify-between pl-5 pr-4 shadow-[0_16px_40px_-14px_rgba(29,23,18,0.85)]")}>
+            <button type="button" onClick={onSee} className={cn(darkButton, "mx-auto flex h-14 w-full max-w-md justify-between pl-5 pr-4 shadow-[0_16px_40px_-14px_rgba(27,35,28,0.85)]")}>
               <span className="min-w-0 text-left leading-tight">
                 <span className="block text-[14.5px]">{t("See rooms")}</span>
                 <span className="block truncate text-[11.5px] font-normal text-white/60">{datesText(stay, t)} · {t.plural(stay.adults + stay.children, "{n} guest", "{n} guests")}</span>

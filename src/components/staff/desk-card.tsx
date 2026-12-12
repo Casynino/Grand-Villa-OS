@@ -14,14 +14,14 @@ export async function DeskCard({ desk, limit, meId, manage = false, timezone, no
   const dur = (d: Date) => { const m = Math.max(0, Math.round((now.getTime() - d.getTime()) / 60000)); return t("{h}h {m}m", { h: Math.floor(m / 60), m: String(m % 60).padStart(2, "0") }); };
   return (
     <div className={cn("rounded-3xl border border-border/70 bg-card px-4 py-3.5", className)}>
-      <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+      <p className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
         <span className="flex items-center gap-1.5">{desk.length > 0 && <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />}{t("At the desk")}</span>
         <span className="tabular-nums">{t("{n} of {limit}", { n: desk.length, limit })}</span>
       </p>
       <ul className="mt-2 space-y-1.5">
         {Array.from({ length: limit }, (_, i) => desk[i] ?? null).map((o, i) => o ? (
           <li key={o.id} className="flex items-center gap-2">
-            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">{initials(o.user.fullName)}</span>
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-emerald-500/15 text-[10px] font-bold text-emerald-700">{initials(o.user.fullName)}</span>
             {(() => {
               const body = <><span className="block truncate text-sm font-semibold">{o.userId === meId ? t("You") : o.user.fullName}</span><span className="block text-[10.5px] tabular-nums text-muted-foreground">{t("since {time}", { time: clock(o.startedAt) })} · {dur(o.startedAt)}</span></>;
               // A colleague's shift opens only for a manager (or their own).

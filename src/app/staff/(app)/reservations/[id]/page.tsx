@@ -201,10 +201,10 @@ export default async function ReservationPage({ params, searchParams }: PageProp
     const place = rawPlace ? t(rawPlace) : null;
     const at = place ? t("at {place}", { place }) : o.type === "ROOM_SERVICE" ? t("for room service") : o.type === "TAKEAWAY" ? t("for take out") : t("at the restaurant");
     const [badge, tone] = o.status === "CANCELLED" ? [t("Cancelled — not charged"), "bg-muted text-muted-foreground"]
-      : o.settlement === "ROOM" ? [o.reservationId === r.id ? t("On this room's bill") : t("On Room {room}'s bill", { room: o.roomNumber ?? "?" }), "bg-violet-500/12 text-violet-700 dark:text-violet-300"]
-      : o.paidAmount >= o.total ? [`${t("Paid at the restaurant")}${o.account ? ` · ${t(o.account.name)}` : ""}`, "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"]
-      : o.paidAmount > 0 ? [t("Part-paid · {amount} open {at} — not on the room", { amount: formatTZS(o.total - o.paidAmount), at }), "bg-rose-500/12 text-rose-700 dark:text-rose-300"]
-      : [t("Open {at} — not on the room", { at }), "bg-rose-500/12 text-rose-700 dark:text-rose-300"];
+      : o.settlement === "ROOM" ? [o.reservationId === r.id ? t("On this room's bill") : t("On Room {room}'s bill", { room: o.roomNumber ?? "?" }), "bg-violet-500/12 text-violet-700"]
+      : o.paidAmount >= o.total ? [`${t("Paid at the restaurant")}${o.account ? ` · ${t(o.account.name)}` : ""}`, "bg-emerald-500/12 text-emerald-700"]
+      : o.paidAmount > 0 ? [t("Part-paid · {amount} open {at} — not on the room", { amount: formatTZS(o.total - o.paidAmount), at }), "bg-rose-500/12 text-rose-700"]
+      : [t("Open {at} — not on the room", { at }), "bg-rose-500/12 text-rose-700"];
     return { o, place, badge, tone, canPut: canPutOnRoom && o.status !== "CANCELLED" && o.settlement !== "ROOM" && o.paymentStatus === "UNPAID" && o.paidAmount === 0 };
   });
   // At a table right now: "At Outside 3 now · 2 orders · TZS x to pay at the table · TZS y on this room".
@@ -268,39 +268,39 @@ export default async function ReservationPage({ params, searchParams }: PageProp
               {meeting && r.companyName ? r.companyName : r.guest.fullName}
               <Badge variant="outline" className={meta.className}>{t(meeting ? MEETING_STATUS_LABEL[r.status] : meta.label)}</Badge>
               {(() => { const ps = PAYMENT_STATUS_META[paymentStatus(r)]; return <Badge variant="outline" className={cn("border-transparent", ps.className)}>{t(ps.label)}</Badge>; })()}
-              {overdue && <Badge variant="outline" className="border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300">{meeting ? t("Running over") : t("Checkout overdue")}</Badge>}
+              {overdue && <Badge variant="outline" className="border-rose-500/40 bg-rose-500/10 text-rose-700">{meeting ? t("Running over") : t("Checkout overdue")}</Badge>}
             </h1>
             {r.group && (
-              <Link href={`/staff/groups/${r.group.id}`} className="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-violet-500/12 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-500/20 dark:text-violet-200">
+              <Link href={`/staff/groups/${r.group.id}`} className="mt-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-violet-500/12 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-500/20">
                 <Users className="size-3.5" />{t.plural(r.group._count.reservations, "Group booking · {name} · {reference} · {n} room →", "Group booking · {name} · {reference} · {n} rooms →", { name: r.group.name, reference: r.group.reference })}
               </Link>
             )}
             {(r.source.code === "HOTEL_QR" || ntzsPaid.length > 0 || payingOnline) && (
               <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 {r.source.code === "HOTEL_QR" && (
-                  <Link href="/staff/hotel-qr" className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.75_0.12_80/0.14)] px-3 py-1 text-xs font-semibold text-[oklch(0.5_0.1_75)] hover:bg-[oklch(0.75_0.12_80/0.22)] dark:text-[oklch(0.85_0.1_84)]">
+                  <Link href="/staff/hotel-qr" className="inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.75_0.12_80/0.14)] px-3 py-1 text-xs font-semibold text-[oklch(0.5_0.1_75)] hover:bg-[oklch(0.75_0.12_80/0.22)]">
                     <QrCode className="size-3.5" />{t("Booked from the Hotel QR")}{r.bookingQr ? ` · ${r.bookingQr.label}` : ""}
                   </Link>
                 )}
                 {ntzsPaid.length > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <BadgeCheck className="size-3.5" />{t("Paid online · NTZS · {amount}", { amount: formatTZS(ntzsPaid.reduce((sum, p) => sum + p.amount, 0)) })}{ntzsRef ? <span className="font-mono font-medium"> · {ntzsRef}</span> : null}
                   </span>
                 )}
                 {payingOnline && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/12 px-3 py-1 text-xs font-semibold text-sky-700">
                     <Loader2 className="size-3.5 animate-spin" />{t("Guest is paying online (NTZS) · {amount}", { amount: formatTZS(r.mobilePayments[0].amount) })}
                   </span>
                 )}
               </span>
             )}
             {atTables.map((tb) => (
-              <a key={tb.id} href="#restaurant" className="mt-1.5 mr-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-amber-500/12 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/20 dark:text-amber-200">
+              <a key={tb.id} href="#restaurant" className="mt-1.5 mr-1.5 inline-flex flex-wrap items-center gap-1.5 rounded-full bg-amber-500/12 px-3 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-500/20">
                 <UtensilsCrossed className="size-3.5" />{t.plural(tb.orders, "At {table} now · {n} order", "At {table} now · {n} orders", { table: t(tb.table) })}
                 {tb.due > 0 ? ` · ${t("{amount} to pay at the table", { amount: formatTZS(tb.due) })}` : ""}{tb.onThisRoom > 0 ? ` · ${t("{amount} on this room", { amount: formatTZS(tb.onThisRoom) })}` : ""}
               </a>
             ))}
-            {mr && <p className="mt-1 text-sm font-semibold text-violet-700 dark:text-violet-300">{t("Room {room}", { room: mr.room.number })} — {t(mr.roomType.name)} · {timeRange(mr.startAt, mr.endAt)}{meeting && r.companyName ? ` · ${t("contact {name}", { name: r.guest.fullName })}` : ""}</p>}
+            {mr && <p className="mt-1 text-sm font-semibold text-violet-700">{t("Room {room}", { room: mr.room.number })} — {t(mr.roomType.name)} · {timeRange(mr.startAt, mr.endAt)}{meeting && r.companyName ? ` · ${t("contact {name}", { name: r.guest.fullName })}` : ""}</p>}
             <p className="mt-1 text-sm text-muted-foreground">
               <span className="font-mono">{r.reference}</span> · {t(r.source.name)}{r.externalReference && ` · ${r.externalReference}`} · {t("booked {date} by {name}", { date: t.dateTime(r.createdAt), name: r.createdBy?.fullName ?? t(r.source.name) })}{doneBy(markFor(resMarks, r.id, { actions: MARK_CREATED, near: r.createdAt, windowMs: SAME_CALL, who: r.createdBy?.fullName }))}
             </p>
@@ -336,12 +336,12 @@ export default async function ReservationPage({ params, searchParams }: PageProp
             canRelease={perms.cancel} paid={r.paidAmount} keepPolicy={(await getSettings()).noShowPolicy === "RETAIN_PAYMENT"} />
         )}
         {r.lateArrivalNotedAt && ["RESERVED", "CONFIRMED"].includes(r.status) && (
-          <p className="flex flex-wrap items-center gap-2 border-t border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-800 sm:px-6 dark:text-sky-300">
+          <p className="flex flex-wrap items-center gap-2 border-t border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm text-sky-800 sm:px-6">
             <Clock3 className="size-4 shrink-0" /><span><strong>{t("Late arrival")}</strong>{r.eta ? ` · ${t("expected around {time}", { time: r.eta })}` : ""}{" "}{t("— {note}. The room stays reserved.", { note: r.lateArrivalNote ?? "" })}</span>
           </p>
         )}
         {r.status === "INQUIRY" && (
-          <p className="flex flex-wrap items-center gap-2 border-t border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm text-orange-800 sm:px-6 dark:text-orange-300">
+          <p className="flex flex-wrap items-center gap-2 border-t border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm text-orange-800 sm:px-6">
             <Clock3 className="size-4 shrink-0" />
             <span><strong>{t("Not paid — the room is not held.")}</strong>{" "}{payLater
               ? t("Booked online to pay later: the room stays free for everyone until this booking is paid — whoever pays first gets it. A payment (a deposit is enough) secures it; at check-in give them any free room.")
@@ -349,7 +349,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
           </p>
         )}
         {r.status === "RESERVED" && (
-          <p className="flex flex-wrap items-center gap-2 border-t border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 sm:px-6 dark:text-amber-300">
+          <p className="flex flex-wrap items-center gap-2 border-t border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 sm:px-6">
             <Clock3 className="size-4 shrink-0" />
             <span><strong>{t("Pending — not paid.")}</strong>{" "}{r.holdUntil
               ? t.rich("The room is held until <b>{time}</b>. Receive a payment (a deposit is enough) to confirm it; otherwise the room is released automatically.", { b: (c) => <strong>{c}</strong> }, { time: t.dateTime(r.holdUntil) })
@@ -372,10 +372,10 @@ export default async function ReservationPage({ params, searchParams }: PageProp
               ? t("{adults}, {children}", { adults: t.plural(r.adults, "{n} adult", "{n} adults"), children: t.plural(r.children, "{n} child", "{n} children") })
               : t.plural(r.adults, "{n} adult", "{n} adults")],
           ]).map(([k, v]) => (
-            <div key={k} className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t(k)}</dt><dd className={cn("font-semibold", k === "Checkout" && overdue && "text-rose-600 dark:text-rose-400")}>{v}</dd></div>
+            <div key={k} className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t(k)}</dt><dd className={cn("font-semibold", k === "Checkout" && overdue && "text-rose-700")}>{v}</dd></div>
           ))}
           <div className="px-4 py-3 sm:px-6"><dt className="text-xs text-muted-foreground">{t("Balance")}</dt>
-            <dd className={cn("font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-600 dark:text-rose-400" : r.balanceAmount < 0 ? "text-amber-700 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400")}>
+            <dd className={cn("font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-700" : r.balanceAmount < 0 ? "text-amber-700" : "text-emerald-700")}>
               {r.balanceAmount > 0 ? formatTZS(r.balanceAmount) : r.balanceAmount < 0 ? t("Credit {amount}", { amount: formatTZS(-r.balanceAmount) }) : t("Paid")}
             </dd></div>
         </dl>
@@ -417,7 +417,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                 return (
                   <div key={rr.id} className="rounded-2xl border border-border/70 p-4">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#17130e] text-lg font-bold tabular-nums text-[#f0cf86] dark:bg-gold dark:text-[#17130e]">{rr.room.number}</span>
+                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#1d2a21] text-lg font-bold tabular-nums text-(--staff-gold)">{rr.room.number}</span>
                       <div className="min-w-0 flex-1">
                         <p className="flex flex-wrap items-center gap-2 font-semibold">{t(rr.roomType.name)}<Badge variant="outline" className={rs.className}>{t(meeting ? MEETING_STATUS_LABEL[rr.status] : rs.label)}</Badge></p>
                         <p className="text-sm text-muted-foreground">
@@ -448,7 +448,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     {rr.nightsLedger.length > 0 && !meeting && (
                       <details className="group mt-3 rounded-xl border border-border/60" open={new Set(rr.nightsLedger.map((n) => n.netAmount)).size > 1}>
                         <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-xs font-medium">
-                          <span>{t("Price per night")}{rr.promotionName && <span className="ml-2 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300">{rr.promotionName}</span>}</span>
+                          <span>{t("Price per night")}{rr.promotionName && <span className="ml-2 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700">{rr.promotionName}</span>}</span>
                           <span className="text-muted-foreground group-open:hidden">{t("Show")}</span>
                         </summary>
                         <table className="w-full border-t border-border/60 text-xs">
@@ -472,7 +472,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     )}
                     <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       {rr.checkedInAt && <span>{meeting ? t("Started {time} by {name}", { time: t.dateTime(rr.checkedInAt), name: rr.checkedInBy?.fullName ?? "—" }) : t("In {time} by {name}", { time: t.dateTime(rr.checkedInAt), name: rr.checkedInBy?.fullName ?? "—" })}{doneBy(markFor(resMarks, r.id, { actions: MARK_CHECKED_IN, near: rr.checkedInAt, windowMs: SAME_CALL, who: rr.checkedInBy?.fullName }))}</span>}
-                      {rr.checkedOutAt ? <span>{meeting ? t("Completed {time} by {name}", { time: t.dateTime(rr.checkedOutAt), name: rr.checkedOutBy?.fullName ?? "—" }) : t("Out {time} by {name}", { time: t.dateTime(rr.checkedOutAt), name: rr.checkedOutBy?.fullName ?? "—" })}{doneBy(markFor(resMarks, r.id, { actions: MARK_CHECKED_OUT, near: rr.checkedOutAt, windowMs: SAME_CALL, who: rr.checkedOutBy?.fullName }))}</span> : <span className={cn(rr.status === "CHECKED_IN" && rr.endAt <= now && "font-semibold text-rose-600 dark:text-rose-400")}>{meeting ? t("Ends {time}", { time: t.dateTime(rr.endAt) }) : t("Checkout {time}", { time: t.dateTime(rr.endAt) })}</span>}
+                      {rr.checkedOutAt ? <span>{meeting ? t("Completed {time} by {name}", { time: t.dateTime(rr.checkedOutAt), name: rr.checkedOutBy?.fullName ?? "—" }) : t("Out {time} by {name}", { time: t.dateTime(rr.checkedOutAt), name: rr.checkedOutBy?.fullName ?? "—" })}{doneBy(markFor(resMarks, r.id, { actions: MARK_CHECKED_OUT, near: rr.checkedOutAt, windowMs: SAME_CALL, who: rr.checkedOutBy?.fullName }))}</span> : <span className={cn(rr.status === "CHECKED_IN" && rr.endAt <= now && "font-semibold text-rose-700")}>{meeting ? t("Ends {time}", { time: t.dateTime(rr.endAt) }) : t("Checkout {time}", { time: t.dateTime(rr.endAt) })}</span>}
                       {meeting && r.specialRequests && <span className="basis-full">{t("Requirements: {text}", { text: r.specialRequests })}</span>}
                     </p>
 
@@ -546,7 +546,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                 {r.requests.length === 0 ? <p className="text-muted-foreground">{t("No requests.")}</p> : r.requests.map((q) => (
                   <div key={q.id} className="flex items-start justify-between gap-2 rounded-xl border border-border/70 p-2.5">
                     <div><p className="font-medium">{t(REQUEST_TYPE_LABEL[q.type])}</p><p className="text-xs text-muted-foreground">{q.description}</p></div>
-                    <Badge variant="outline">{t(REQUEST_STATUS_WORD[q.status] ?? q.status.toLowerCase().replace("_", " "))}</Badge>
+                    <Badge variant="outline">{t(REQUEST_STATUS_WORD[q.status] ?? q.status.toLowerCase().replace("_",""))}</Badge>
                   </div>
                 ))}
               </div>
@@ -574,7 +574,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     <div key={a.id} className="rounded-xl border border-border/70 p-2.5">
                       <p className="flex flex-wrap items-center gap-2">
                         <strong>{a.fromRoom.number} → {a.toRoom.number}</strong>
-                        <span className={cn("rounded-full px-2 py-px text-[10px] font-semibold", a.source === "HOTEL" ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : a.source === "ARRIVAL" || a.source === "PAYMENT" ? "bg-muted text-muted-foreground" : "bg-sky-500/12 text-sky-700 dark:text-sky-300")}>
+                        <span className={cn("rounded-full px-2 py-px text-[10px] font-semibold", a.source === "HOTEL" ? "bg-amber-500/15 text-amber-800" : a.source === "ARRIVAL" || a.source === "PAYMENT" ? "bg-muted text-muted-foreground" : "bg-sky-500/12 text-sky-700")}>
                           {a.source === "HOTEL" ? t("Hotel-initiated") : a.source === "ARRIVAL" ? t("Assigned at arrival") : a.source === "PAYMENT" ? t("Room checked again at payment") : t("Customer requested")}
                         </span>
                         <span className="text-xs text-muted-foreground">{t.dateTime(a.changedAt)} · {a.changedBy?.fullName ?? "—"}{doneBy(markFor(resMarks, r.id, { actions: ["reservation.room_changed", "reservation.room_assigned"], near: a.changedAt, windowMs: SAME_CALL, who: a.changedBy?.fullName }))}</span>
@@ -584,7 +584,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                         <p className="mt-1 text-xs">
                           {a.fromTypeName && t(a.fromTypeName)} → {a.toTypeName && t(a.toTypeName)} · {t.plural(a.nights, "{n} night", "{n} nights")} · {t("was {old}, new room normally {standard}", { old: formatTZS(a.oldPrice), standard: formatTZS(a.newStandardPrice ?? 0) })} ·{" "}
                           <strong>{a.charged > 0 ? t("guest paid +{amount}", { amount: formatTZS(a.charged) }) : a.charged < 0 ? t("credit {amount}", { amount: formatTZS(-a.charged) }) : t("no charge")}</strong>
-                          {a.compensation > 0 && <span className="text-amber-700 dark:text-amber-400"> · {t("hotel compensation {amount}", { amount: formatTZS(a.compensation) })}</span>}
+                          {a.compensation > 0 && <span className="text-amber-700"> · {t("hotel compensation {amount}", { amount: formatTZS(a.compensation) })}</span>}
                           {a.oldRoomStatus && <span className="text-muted-foreground"> · {t("room {room} → {status}", { room: a.fromRoom.number, status: t.locale === DEFAULT_LOCALE ? a.oldRoomStatus.toLowerCase() : t(ROOM_STATUS_META[a.oldRoomStatus as RoomStatus]?.label ?? a.oldRoomStatus.toLowerCase()) })}</span>}
                         </p>
                       )}
@@ -612,7 +612,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                   {h.changes.length > 0 && (
                     <p className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
                       {h.changes.map((c) => (
-                        <span key={c.field}><span className="text-muted-foreground">{c.field}:</span> {c.from && <span className="text-rose-600 line-through decoration-rose-400/60 dark:text-rose-400">{c.from}</span>}{c.from && c.to && " → "}{c.to && <span className="font-medium text-emerald-700 dark:text-emerald-400">{c.to}</span>}</span>
+                        <span key={c.field}><span className="text-muted-foreground">{c.field}:</span> {c.from && <span className="text-rose-700 line-through decoration-rose-400/60">{c.from}</span>}{c.from && c.to &&" →"}{c.to && <span className="font-medium text-emerald-700">{c.to}</span>}</span>
                       ))}
                     </p>
                   )}
@@ -635,7 +635,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
               <Line label={t("Paid")} value={formatTZS(r.paidAmount)} />
               {r.companyBilledAmount !== 0 && <Line label={t("On {company}'s invoice", { company: r.corporateCustomer?.companyName ?? t("company") })} value={`− ${formatTZS(r.companyBilledAmount)}`} />}
               <div className={cn("mt-2 flex justify-between rounded-2xl px-3 py-2.5 text-base font-bold",
-                r.balanceAmount > 0 ? "bg-rose-500/10 text-rose-700 dark:text-rose-300" : r.balanceAmount < 0 ? "bg-amber-500/10 text-amber-800 dark:text-amber-300" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300")}>
+                r.balanceAmount > 0 ? "bg-rose-500/10 text-rose-700" : r.balanceAmount < 0 ? "bg-amber-500/10 text-amber-800" : "bg-emerald-500/10 text-emerald-700")}>
                 <span>{r.balanceAmount < 0 ? t("Credit (refund due)") : r.billTo !== "GUEST" && r.corporateCustomerId ? t("Still to settle") : t("Balance")}</span>
                 <span className="tabular-nums">{formatTZS(Math.abs(r.balanceAmount))}</span>
               </div>
@@ -657,7 +657,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                     <p className="text-xs text-muted-foreground">{t(p.method.name)} · {t.dateTime(p.receivedAt)} · {p.recordedBy.fullName}{p.reference && ` · ${p.reference}`}</p>
                     {p.status === "REVERSED" && <p className="text-xs text-destructive">{t("Reversed by {name}: {reason}", { name: p.reversedBy?.fullName ?? "", reason: p.reversalReason ?? "" })}</p>}
                     {p.corrections.map((c) => (
-                      <p key={c.id} className="text-[11px] text-violet-700 dark:text-violet-300">
+                      <p key={c.id} className="text-[11px] text-violet-700">
                         {t("Corrected {time}:", { time: t.dateTime(c.changedAt) })} {t(accountNames.get(c.fromAccountId ?? "") ?? "?")} → {t(accountNames.get(c.toAccountId ?? "") ?? "?")}{c.fromReference !== c.toReference ? ` · ${t("ref {from} → {to}", { from: c.fromReference ?? "—", to: c.toReference ?? "—" })}` : ""}{c.reason && ` · ${c.reason}`}
                       </p>
                     ))}
@@ -743,7 +743,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
             {!meeting && <Occupants reservationId={r.id} occupants={r.guests.map((x) => x.guest)} canEdit={open && (perms.edit || perms.checkIn)} />}
             {can(user, "guests.manage") && (
               <details className="group mt-4 border-t border-dashed border-border pt-3">
-                <summary className="cursor-pointer list-none text-sm font-semibold text-[oklch(0.55_0.11_76)] dark:text-gold">{t("Edit guest details")} <span className="text-xs font-normal text-muted-foreground group-open:hidden">{t("— name, phone, ID…")}</span></summary>
+                <summary className="cursor-pointer list-none text-sm font-semibold text-(--staff-gold)">{t("Edit guest details")} <span className="text-xs font-normal text-muted-foreground group-open:hidden">{t("— name, phone, ID…")}</span></summary>
                 <div className="mt-3">
                   <GuestEditForm canEdit guest={{
                     id: r.guest.id, fullName: r.guest.fullName, phone: r.guest.phone ?? "", email: r.guest.email ?? "", idType: r.guest.idType ?? "",

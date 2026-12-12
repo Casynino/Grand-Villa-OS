@@ -15,16 +15,16 @@ import { useT } from "@/i18n/client";
  * card (gifts for the guest checked in to that room; nothing to pay, so no "We accept" line).
  */
 export type Printable = { id: string; kind: "room" | "meeting" | "public" | "table" | "counter" | "restaurant" | "booking" | "spin"; title: string; url: string; qr: string; table?: string; area?: string };
-const GOLD = "#e3bd6a";
+const GOLD = "#d4bc6e";
 
 /** A card as a sharp JPEG, whatever size it is shown at (≈1240 px wide ≈ A6 at 300 dpi). The background colour is the
  * card's own espresso — html-to-image paints it on the card itself, so a light colour would hide the white words. */
 export function snapQrCard(node: HTMLElement) {
-  return toJpeg(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), quality: 0.95, cacheBust: true, backgroundColor: "#0c0806" });
+  return toJpeg(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), quality: 0.95, cacheBust: true, backgroundColor: "#0b120c" });
 }
 /** The same card as a PNG (sharp edges for print shops and social media). */
 export function snapQrCardPng(node: HTMLElement) {
-  return toPng(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), cacheBust: true, backgroundColor: "#0c0806" });
+  return toPng(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), cacheBust: true, backgroundColor: "#0b120c" });
 }
 export function saveFile(href: string, name: string) {
   const a = document.createElement("a");
@@ -79,30 +79,30 @@ export function QrPrintCard({ card, hotel }: { card: Printable; hotel: string; p
   const t = useT();
   const c = cardCopy(card);
   return (
-    <article id={`qr-${card.id}`} className="@container relative aspect-[105/148] w-full overflow-hidden rounded-[22px] bg-[#0c0806] text-center text-white shadow-[0_24px_50px_-28px_rgba(10,7,4,0.9)] [print-color-adjust:exact] print:rounded-none print:shadow-none">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_58%,#2a1f14_0%,#17100b_55%,#0c0806_100%)]" />
-      <div aria-hidden className="absolute inset-0 opacity-[0.16] [background:repeating-conic-gradient(from_-90deg_at_50%_58%,rgba(227,189,106,0.6)_0deg_0.5deg,transparent_0.5deg_6deg)] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_58%,#000_30%,transparent_75%)]" />
-      <div aria-hidden className="absolute inset-[3cqw] rounded-[3cqw] border border-[#e3bd6a]/45 print:rounded-none" />
+    <article id={`qr-${card.id}`} className="@container relative aspect-[105/148] w-full overflow-hidden rounded-[22px] bg-[#0b120c] text-center text-white shadow-[0_24px_50px_-28px_rgba(10,17,11,0.9)] [print-color-adjust:exact] print:rounded-none print:shadow-none">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_58%,#1e2f20_0%,#131c14_55%,#0b120c_100%)]" />
+      <div aria-hidden className="absolute inset-0 opacity-[0.16] [background:repeating-conic-gradient(from_-90deg_at_50%_58%,rgba(212,188,110,0.6)_0deg_0.5deg,transparent_0.5deg_6deg)] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_58%,#000_30%,transparent_75%)]" />
+      <div aria-hidden className="absolute inset-[3cqw] rounded-[3cqw] border border-[#d4bc6e]/45 print:rounded-none" />
       {["left-[3cqw] top-[3cqw]", "right-[3cqw] top-[3cqw] rotate-90", "bottom-[3cqw] right-[3cqw] rotate-180", "bottom-[3cqw] left-[3cqw] -rotate-90"].map((p) => (
-        <span key={p} aria-hidden className={cn("absolute size-[6cqw] border-l-[0.5cqw] border-t-[0.5cqw] border-[#e3bd6a]", p)} />
+        <span key={p} aria-hidden className={cn("absolute size-[6cqw] border-l-[0.5cqw] border-t-[0.5cqw] border-[#d4bc6e]", p)} />
       ))}
 
       <div className="relative flex h-full flex-col items-center px-[9cqw] pb-[7.5cqw] pt-[8cqw]">
-        <span className="grid size-[10cqw] place-items-center rounded-full bg-[#0c0806] ring-[0.35cqw] ring-[#e3bd6a]">
+        <span className="grid size-[10cqw] place-items-center rounded-full bg-[#0b120c] ring-[0.35cqw] ring-[#d4bc6e]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-192.png" alt="" className="size-[88%] rounded-full" />
         </span>
-        <p className="mt-[2.4cqw] text-[2.1cqw] font-semibold uppercase tracking-[0.5em] text-[#e3bd6a]/85">{hotel}</p>
+        <p className="mt-[2.4cqw] text-[2.1cqw] font-semibold text-[#d4bc6e]/85">{hotel}</p>
 
-        {c.eyebrow && <p className="mt-[5cqw] text-[2.1cqw] font-semibold uppercase tracking-[0.4em] text-white/55">{c.eyebrow}</p>}
+        {c.eyebrow && <p className="mt-[5cqw] text-[2.1cqw] font-semibold text-white/55">{c.eyebrow}</p>}
         {/* In capitals (owner, 2026-10-05), sized by length so every title sits well inside the frame */}
-        <p className={cn("max-w-[84cqw] text-balance font-display font-semibold uppercase leading-[1.02] tracking-[0.07em] [font-feature-settings:'lnum'_1] lining-nums", c.eyebrow ? "mt-[1.4cqw]" : "mt-[5.5cqw]")}
+        <p className={cn("max-w-[84cqw] text-balance font-display font-semibold leading-[1.02] [font-feature-settings:'lnum'_1] lining-nums", c.eyebrow ? "mt-[1.4cqw]" : "mt-[5.5cqw]")}
           style={{ fontSize: `${titleSize(c.title)}cqw` }}>{c.title}</p>
         <p className="mt-[1.8cqw] font-display text-[4.4cqw] italic leading-none" style={{ color: GOLD }}>{c.call}</p>
 
         {/* The QR, clean: a white tile, the logo in the middle (the QR tolerates it) */}
         <div className="relative mt-[5.5cqw] w-[56cqw] rounded-[3.4cqw] bg-white p-[3cqw] shadow-[0_2.5cqw_7cqw_-2cqw_rgba(0,0,0,0.7)]">
-          <span className="block aspect-square w-full [&_path[stroke]]:stroke-[#120d09] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: card.qr }} />
+          <span className="block aspect-square w-full [&_path[stroke]]:stroke-[#111812] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: card.qr }} />
           <span className="absolute left-1/2 top-1/2 grid size-[11cqw] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white p-[0.8cqw]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-192.png" alt="" className="size-full rounded-full" />
@@ -114,13 +114,13 @@ export function QrPrintCard({ card, hotel }: { card: Printable; hotel: string; p
         </p>
 
         {card.kind === "spin" ? (
-          <p className="mt-auto flex w-full items-center justify-center gap-[2cqw] text-[1.9cqw] font-semibold uppercase tracking-[0.42em] text-white/55">
-            <span aria-hidden className="h-px w-[8cqw] bg-[#e3bd6a]/45" />{t("Complimentary for our guests")}<span aria-hidden className="h-px w-[8cqw] bg-[#e3bd6a]/45" />
+          <p className="mt-auto flex w-full items-center justify-center gap-[2cqw] text-[1.9cqw] font-semibold text-white/55">
+            <span aria-hidden className="h-px w-[8cqw] bg-[#d4bc6e]/45" />{t("Complimentary for our guests")}<span aria-hidden className="h-px w-[8cqw] bg-[#d4bc6e]/45" />
           </p>
         ) : (
         <div className="mt-auto w-full">
-          <p className="flex items-center justify-center gap-[2cqw] text-[1.9cqw] font-semibold uppercase tracking-[0.42em] text-white/55">
-            <span aria-hidden className="h-px w-[8cqw] bg-[#e3bd6a]/45" />{t("We accept")}<span aria-hidden className="h-px w-[8cqw] bg-[#e3bd6a]/45" />
+          <p className="flex items-center justify-center gap-[2cqw] text-[1.9cqw] font-semibold text-white/55">
+            <span aria-hidden className="h-px w-[8cqw] bg-[#d4bc6e]/45" />{t("We accept")}<span aria-hidden className="h-px w-[8cqw] bg-[#d4bc6e]/45" />
           </p>
           <ul className="mt-[2.2cqw] flex items-center justify-center gap-[1.3cqw]" aria-label={t("Mobile-money networks")}>
             {NETWORK_MARKS.map((m) => (

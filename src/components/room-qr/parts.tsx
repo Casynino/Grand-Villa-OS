@@ -19,7 +19,7 @@ export const caps = "text-[10.5px] font-semibold uppercase tracking-[0.2em] text
 export const sectionTitle = "font-display text-[24px] font-semibold leading-none lg:text-[28px]";
 /** The one gold button of the card — the restaurant banner's pill: a dark dot with the arrow, then the words. */
 export const goldButton =
-  "inline-flex max-w-full items-center gap-2 rounded-full bg-(--vr-gold) py-1 pl-1 pr-3.5 text-[13px] font-semibold text-(--vr-ink) shadow-[0_10px_24px_-14px_rgba(212,163,69,0.8)] transition hover:brightness-105 active:scale-[0.99] motion-reduce:active:scale-100";
+  "inline-flex max-w-full items-center gap-2 rounded-full bg-(--vr-gold) py-1 pl-1 pr-3.5 text-[13px] font-semibold text-(--vr-ink) shadow-[0_10px_24px_-14px_rgba(192,165,75,0.8)] transition hover:brightness-105 active:scale-[0.99] motion-reduce:active:scale-100";
 export const goldDot = "grid size-7 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)";
 
 /**
@@ -31,7 +31,7 @@ export function RoomCard({ photos, title, onPhotos, children }: { photos: string
   const t = useT();
   const three = photos.slice(0, 3);
   return (
-    <section aria-label={title} className="relative mt-3 overflow-hidden rounded-3xl bg-(--vr-dark) text-white shadow-[0_24px_50px_-34px_rgba(29,23,18,0.9)] sm:mt-4">
+    <section aria-label={title} className="relative mt-3 overflow-hidden rounded-3xl bg-(--vr-dark) text-white shadow-[0_24px_50px_-34px_rgba(27,35,28,0.9)] sm:mt-4">
       <div aria-hidden className="pointer-events-none absolute -left-10 -top-16 size-52 rounded-full bg-(--vr-gold)/10 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-24 right-1/4 hidden size-72 rounded-full bg-(--vr-gold)/[0.07] blur-3xl lg:block" />
       {photos[0] && (
@@ -90,7 +90,7 @@ export function BottomSheet({ open, onClose, label, children }: { open: boolean;
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1d1712]/55 backdrop-blur-[2px] sm:items-center sm:p-6"
+        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1b231c]/55 backdrop-blur-[2px] sm:items-center sm:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}
             drag={reduce ? false : "y"} dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.7 }}
@@ -206,7 +206,7 @@ function Viewer({ photos, start, title, onClose }: { photos: string[]; start: nu
     return () => window.removeEventListener("keydown", k);
   }, [photos.length]);
   return (
-    <motion.div ref={box} role="dialog" aria-modal="true" aria-label={t("{title} — photos", { title })} className="fixed inset-0 z-[70] flex flex-col bg-[#0c0a08] text-white"
+    <motion.div ref={box} role="dialog" aria-modal="true" aria-label={t("{title} — photos", { title })} className="fixed inset-0 z-[70] flex flex-col bg-[#0d140e] text-white"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-[max(0.9rem,env(safe-area-inset-top))] sm:px-6">
         <p className="min-w-0 truncate font-display text-[20px] lining-nums">{title} <span className="ml-2 font-sans text-[12px] text-white/55">{i + 1} / {photos.length}</span></p>

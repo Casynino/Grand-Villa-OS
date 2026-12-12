@@ -61,7 +61,7 @@ export function RemoveItemDialog({ order, line, onClose }: { order: RemovableOrd
           </div>
           <Input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} placeholder={t("Or write the reason")} />
         </div>
-        {last && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-200">{t("That is everything on this order — decline or cancel the order instead.")}</p>}
+        {last && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-700">{t("That is everything on this order — decline or cancel the order instead.")}</p>}
         <div className="flex gap-2">
           <Button variant="destructive" disabled={pending || !reason.trim() || last} onClick={submit}>{pending ? <Loader2 className="animate-spin" /> : <CircleMinus />}{t("Remove {n} × {dish}", { n, dish: line.name })}{line.price ? ` (−${num(line.price * n)})` : ""}</Button>
           <Button variant="ghost" onClick={onClose}>{t("Keep it")}</Button>

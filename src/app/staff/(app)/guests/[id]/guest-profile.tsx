@@ -175,7 +175,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
       <Link href="/staff/guests" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" />{t("Customers")}</Link>
 
       {g.deletedAt && (
-        <p className="flex items-center gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-200">
+        <p className="flex items-center gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700">
           <UserX className="size-4 shrink-0" />{t("This customer was removed on {date}. Their stays and orders stay in the books; their details were wiped.", { date: dateTime(g.deletedAt) })}
         </p>
       )}
@@ -185,7 +185,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-tight">{shownName(t, g.fullName)}</h1>
-            {g.vip && <span className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[11px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#f0cf86]"><Crown className="size-3" />VIP</span>}
+            {g.vip && <span className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[11px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-3" />VIP</span>}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             <span className="font-mono">{g.reference}</span> · {t("customer since {date}", { date: g.createdAt.toLocaleDateString(t.intl, { day: "numeric", month: "short", year: "numeric" }) })}
@@ -195,7 +195,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
         {!g.deletedAt && (
           <div className="flex flex-wrap gap-2">
             {g.phone && <a href={`tel:${phone ?? g.phone}`} className={buttonVariants({ variant: "outline" })}><Phone />{g.phone}</a>}
-            {wa && <a href={wa} target="_blank" rel="noopener" className={buttonVariants({ variant: "outline" })}><MessageCircle className="text-emerald-500" />WhatsApp</a>}
+            {wa && <a href={wa} target="_blank" rel="noopener" className={buttonVariants({ variant: "outline" })}><MessageCircle className="text-emerald-700" />WhatsApp</a>}
             {can(user, "reservations.create") && !can(user, "dashboard.manager") && !can(user, "dashboard.owner") && !can(user, "dashboard.admin") && <Link href={`/staff/reservations/new?guest=${g.id}`} className={buttonVariants()}><CalendarPlus />{t("New booking")}</Link>}
           </div>
         )}
@@ -222,25 +222,25 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
       {/* ── Right now ── */}
       {(current || shared || table || openOrders.length > 0 || next || tableBookings.length > 0) ? (
         <section className="overflow-hidden rounded-2xl border border-border/70 bg-card">
-          <h2 className="px-4 pt-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Right now")}</h2>
+          <h2 className="px-4 pt-3 text-xs font-semibold text-muted-foreground">{t("Right now")}</h2>
           {both && (
-            <p className="mx-4 mb-1 mt-2 flex items-center gap-2 rounded-xl bg-violet-500/10 px-3 py-2 text-sm font-medium text-violet-800 dark:text-violet-200">
+            <p className="mx-4 mb-1 mt-2 flex items-center gap-2 rounded-xl bg-violet-500/10 px-3 py-2 text-sm font-medium text-violet-800">
               <BedDouble className="size-4 shrink-0" />{both}
             </p>
           )}
           <ul className="divide-y divide-border/50 text-sm">
             {current && (
-              <NowRow icon={BedDouble} tone="text-emerald-500" title={t("In the hotel · room {room}", { room: rooms(current) || "—" })}
+              <NowRow icon={BedDouble} tone="text-emerald-700" title={t("In the hotel · room {room}", { room: rooms(current) || "—" })}
                 sub={t("Since {from} · leaves {to}", { from: day(current.arrivalDate), to: day(current.departureDate) })}
                 action={canStays ? <Link href={`/staff/reservations/${current.id}#money`} className={buttonVariants({ variant: "outline", size: "sm" })}><Receipt />{t("Current bill")}</Link> : undefined} />
             )}
             {shared && (
-              <NowRow icon={BedDouble} tone="text-emerald-500" title={t("In the hotel · room {room}", { room: shared.rooms || "—" })}
+              <NowRow icon={BedDouble} tone="text-emerald-700" title={t("In the hotel · room {room}", { room: shared.rooms || "—" })}
                 sub={t("Sharing — booked by {name} · {ref}", { name: shownName(t, shared.guestName), ref: shared.reference })}
                 action={canStays ? <Link href={`/staff/reservations/${shared.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("Open")}</Link> : undefined} />
             )}
             {table && (
-              <NowRow icon={Armchair} tone="text-amber-500"
+              <NowRow icon={Armchair} tone="text-amber-700"
                 title={table.guestId !== g.id ? t("At {place} with {name}", { place: t(table.location.name), name: shownName(t, table.guest.fullName) }) : t("At {place}", { place: t(table.location.name) })}
                 sub={[
                   t("Since {time}", { time: time(table.startedAt) }), t.plural(table.guestCount, "{n} person", "{n} people"),
@@ -250,7 +250,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                 action={<Link href="/staff/restaurant/tables" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("Tables")}</Link>} />
             )}
             {openOrders.map((o) => (
-              <NowRow key={o.id} icon={ChefHat} tone="text-rose-500" title={t("Order {no} · {status}", { no: shortNo(o.number), status: t(ORDER_STATUS[o.status] ?? o.status) })}
+              <NowRow key={o.id} icon={ChefHat} tone="text-rose-700" title={t("Order {no} · {status}", { no: shortNo(o.number), status: t(ORDER_STATUS[o.status] ?? o.status) })}
                 sub={[
                   time(o.createdAt), t.plural(o.items.reduce((n, x) => n + x.quantity, 0), "{n} item", "{n} items"),
                   o.location?.name ? t(o.location.name) : o.tableLabel ?? (o.roomNumber ? t("room {room}", { room: o.roomNumber }) : o.type === "TAKEAWAY" ? t("delivery") : t("take out")),
@@ -259,12 +259,12 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                 action={<Link href={`/staff/restaurant/orders/${o.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("Open")}</Link>} />
             ))}
             {!current && next && (
-              <NowRow icon={CalendarClock} tone="text-violet-500" title={fromDbDate(next.arrivalDate) === today ? t("Coming today") : t("Coming {date}", { date: day(next.arrivalDate) })}
+              <NowRow icon={CalendarClock} tone="text-violet-700" title={fromDbDate(next.arrivalDate) === today ? t("Coming today") : t("Coming {date}", { date: day(next.arrivalDate) })}
                 sub={[t.plural(nightsOf(next) || 1, "{n} night", "{n} nights"), rooms(next) ? t("room {room}", { room: rooms(next) }) : null, next.reference].filter(Boolean).join(" · ")}
                 action={canStays ? <Link href={`/staff/reservations/${next.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("Open")}</Link> : undefined} />
             )}
             {tableBookings.map((b) => (
-              <NowRow key={b.id} icon={CalendarClock} tone="text-sky-500" title={t("Table booked · {place}", { place: t(b.location.name) })}
+              <NowRow key={b.id} icon={CalendarClock} tone="text-sky-700" title={t("Table booked · {place}", { place: t(b.location.name) })}
                 sub={`${dateTime(b.reservedFor)} · ${t.plural(b.guestCount, "{n} person", "{n} people")} · ${b.reference}`}
                 action={<Link href="/staff/restaurant/reservations" className={buttonVariants({ variant: "outline", size: "sm" })}>{t("Bookings")}</Link>} />
             ))}
@@ -305,8 +305,8 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                         <div className="text-right leading-tight max-md:order-4 max-md:col-span-2 max-md:text-left">
                           {roomMoney && <p className={cn("text-sm font-medium tabular-nums", done && "text-muted-foreground line-through")}>{formatTZS(r.netAmount)}</p>}
                           {roomMoney && !done && (r.billTo !== "GUEST" ? <p className="text-xs text-muted-foreground">{r.billTo === "GROUP" ? t("Group pays") : t("Company pays")}</p>
-                            : r.balanceAmount > 0 ? <p className="text-xs font-medium text-rose-600 dark:text-rose-400">{t("owes {amount}", { amount: formatTZS(r.balanceAmount) })}</p>
-                            : r.netAmount > 0 ? <p className="text-xs text-emerald-600 dark:text-emerald-400">{t("paid")}</p> : null)}
+                            : r.balanceAmount > 0 ? <p className="text-xs font-medium text-rose-700">{t("owes {amount}", { amount: formatTZS(r.balanceAmount) })}</p>
+                            : r.netAmount > 0 ? <p className="text-xs text-emerald-700">{t("paid")}</p> : null)}
                         </div>
                       </li>
                     );
@@ -331,7 +331,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                     </span>
                     <span className="text-right">
                       <span className="block font-semibold tabular-nums">{formatTZS(m.amount)}</span>
-                      <span className={cn("text-[11px] font-semibold", m.status === "COMPLETED" ? "text-emerald-700 dark:text-emerald-300" : m.status === "PENDING" ? "text-sky-700 dark:text-sky-300" : "text-muted-foreground")}>
+                      <span className={cn("text-[11px] font-semibold", m.status === "COMPLETED" ? "text-emerald-700" : m.status === "PENDING" ? "text-sky-700" : "text-muted-foreground")}>
                         {m.status === "COMPLETED" ? t("Paid") : m.status === "PENDING" ? t("Waiting") : m.status === "FAILED" ? t("Failed") : m.status === "EXPIRED" ? t("Timed out") : t("Cancelled")}
                       </span>
                     </span>
@@ -367,7 +367,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                   ...requests.map((x) => ({
                     key: x.id, at: x.createdAt, icon: ConciergeBell, title: t(REQUEST_TYPE_LABEL[x.type] ?? x.type), sub: x.description,
                     status: x.status === "COMPLETED" ? t("Done") : x.status === "CANCELLED" ? t("Cancelled") : t.ctx("request", "Open"),
-                    tone: x.status === "COMPLETED" ? "text-emerald-600 dark:text-emerald-400" : x.status === "CANCELLED" ? "text-muted-foreground" : "text-amber-600 dark:text-amber-400",
+                    tone: x.status === "COMPLETED" ? "text-emerald-700" : x.status === "CANCELLED" ? "text-muted-foreground" : "text-amber-700",
                   })),
                   ...trips.map((x) => ({ key: x.id, at: x.pickupAt, icon: Car, title: t(TRIP_TYPE_LABEL[x.type]), sub: t("{ref} · to {place}", { ref: x.reference, place: x.destination }), status: t(TRIP_STATUS_META[x.status].label), tone: "text-muted-foreground" })),
                 ].sort((a, b) => +b.at - +a.at).slice(0, 6).map((x) => (
@@ -417,7 +417,7 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
                   <li key={m.id}>
                     <details className="group px-4 py-2.5">
                       <summary className="flex cursor-pointer list-none items-center gap-2.5">
-                        <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg", m.status === "FAILED" ? "bg-rose-500/12 text-rose-600" : "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400")}>
+                        <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg", m.status === "FAILED" ? "bg-rose-500/12 text-rose-700" : "bg-emerald-500/12 text-emerald-700")}>
                           {m.channel === "EMAIL" ? <Mail className="size-3.5" /> : m.channel === "SMS" ? <Smartphone className="size-3.5" /> : <MessageCircle className="size-3.5" />}
                         </span>
                         <span className="min-w-0 flex-1 leading-tight">
@@ -442,10 +442,10 @@ export async function GuestProfile({ id, user }: { id: string; user: CurrentUser
 
 const EVENT_ICON = { booking: CalendarPlus, checkin: LogIn, checkout: LogOut, cancel: CalendarX2, message: MessageCircle, change: Pencil, order: UtensilsCrossed, billing: BedDouble } as const;
 const EVENT_TONE = {
-  booking: "bg-sky-500/15 text-sky-700 dark:text-sky-300", checkin: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-  checkout: "bg-violet-500/15 text-violet-700 dark:text-violet-300", cancel: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
-  message: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", change: "bg-muted text-muted-foreground",
-  order: "bg-amber-500/15 text-amber-700 dark:text-amber-300", billing: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+  booking: "bg-sky-500/15 text-sky-700", checkin: "bg-emerald-500/15 text-emerald-700",
+  checkout: "bg-violet-500/15 text-violet-700", cancel: "bg-rose-500/15 text-rose-700",
+  message: "bg-emerald-500/15 text-emerald-700", change: "bg-muted text-muted-foreground",
+  order: "bg-amber-500/15 text-amber-700", billing: "bg-violet-500/15 text-violet-700",
 } as const;
 
 function NowRow({ icon: Icon, tone, title, sub, action }: { icon: typeof Phone; tone: string; title: string; sub: string; action?: React.ReactNode }) {
@@ -479,7 +479,7 @@ function Figure({ label, value, sub, tone, className }: { label: string; value: 
   return (
     <div className={cn("min-w-0", className)}>
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className={cn("mt-1 truncate text-xl font-semibold tabular-nums", tone === "good" && "text-emerald-600 dark:text-emerald-400", tone === "bad" && "text-rose-600 dark:text-rose-400")}>{value}</p>
+      <p className={cn("mt-1 truncate text-xl font-semibold tabular-nums", tone === "good" && "text-emerald-700", tone === "bad" && "text-rose-700")}>{value}</p>
       {sub && <p className="text-xs text-muted-foreground">{sub}</p>}
     </div>
   );

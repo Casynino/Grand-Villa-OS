@@ -79,7 +79,7 @@ async function Staff({ from, to }: { from: string; to: string }) {
                   <td className="px-3 py-2 pl-4"><span className="font-medium">{r.name}</span><span className="block text-[11px] text-muted-foreground">{t(r.role)} · {t.plural(r.handovers, "{n} handover", "{n} handovers")}</span></td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatTZS(r.recorded)}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(r.declared)}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{r.waiting ? formatTZS(r.waiting) : "—"}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(r.received)}</td>
-                  <td className={cn("px-3 py-2 pr-4 text-right tabular-nums", r.difference && "text-amber-700 dark:text-amber-300")}>{r.difference ? `${r.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(r.difference))}` : "—"}</td>
+                  <td className={cn("px-3 py-2 pr-4 text-right tabular-nums", r.difference && "text-amber-700")}>{r.difference ? `${r.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(r.difference))}` : "—"}</td>
                 </tr>
               ))}
               <tr className="font-semibold"><td className="px-3 py-2 pl-4">{t("Total")}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(sum((r) => r.recorded))}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(sum((r) => r.declared))}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(sum((r) => r.waiting))}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(sum((r) => r.received))}</td><td className="px-3 py-2 pr-4 text-right tabular-nums">{formatTZS(sum((r) => r.difference))}</td></tr>
@@ -108,7 +108,7 @@ async function Handovers({ from, to, range }: { from: string; to: string; range:
                   <td className="px-3 py-2 pl-4"><Link href={`/staff/accountant/handovers/${h.id}`} className="font-medium underline-offset-4 hover:underline">{h.number}</Link><span className="block text-[11px] text-muted-foreground">{t.dateTime(h.submittedAt)}</span></td>
                   <td className="px-3 py-2">{h.submittedBy.fullName}<span className="block text-[11px] text-muted-foreground">{h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")}</span></td>
                   <td className="px-3 py-2 text-right tabular-nums">{formatTZS(h.expected)}</td><td className="px-3 py-2 text-right tabular-nums">{formatTZS(h.declared)}</td>
-                  <td className="px-3 py-2 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[11px] text-amber-700 dark:text-amber-300">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
+                  <td className="px-3 py-2 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[11px] text-amber-700">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
                   <td className="px-3 py-2 pr-4 text-right"><span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></td>
                 </tr>
               ))}

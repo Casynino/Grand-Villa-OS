@@ -11,8 +11,8 @@ import { validPhone } from "@/lib/guest-messages";
  */
 export type Who = { name: string; phone: string; email?: string; known?: boolean; /** Last take-out delivery address. */ address?: string };
 
-const KEY = "vegas-order-customer";
-const EVENT = "vegas-who";
+const KEY = "gvh-order-customer";
+const EVENT = "gvh-who";
 let memory: string | null = null; // private mode: remembered for this visit only
 
 const read = () => { try { return localStorage.getItem(KEY) ?? memory; } catch { return memory; } };

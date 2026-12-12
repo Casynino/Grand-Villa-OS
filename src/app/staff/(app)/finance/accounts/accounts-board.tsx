@@ -53,7 +53,7 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.75_0.13_80/0.14),transparent_60%)]" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Across every account · in the books")}</p>
+            <p className="text-xs font-semibold text-muted-foreground">{t("Across every account · in the books")}</p>
             <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl"><span className="mr-1 text-lg font-medium text-muted-foreground">TZS</span>{n(total)}</p>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Info className="size-3.5" />{t("What the hotel's records add up to — check against the bank statement; it is not read from the bank.")}</p>
           </div>
@@ -76,7 +76,7 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
           const bal = held.get(a.id) ?? 0;
           return (
             <Link key={a.id} href={`/staff/finance/accounts/${a.id}?${q}`}
-              className={cn("group flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-linear-to-br to-card transition hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-lg", look.card, !a.isActive && "opacity-60")}>
+              className={cn("group flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-linear-to-br to-card transition hover:border-foreground/25 hover:shadow-lg", look.card, !a.isActive && "opacity-60")}>
               <div className="flex-1 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
@@ -88,13 +88,13 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
                   </div>
                   <span className="shrink-0 rounded-full border border-border/80 bg-background/60 px-2 py-0.5 text-[11px] font-semibold">{a.currency}</span>
                 </div>
-                <p className={cn("mt-5 text-3xl font-semibold tabular-nums tracking-tight", bal < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(bal)}</p>
+                <p className={cn("mt-5 text-3xl font-semibold tabular-nums tracking-tight", bal < 0 && "text-rose-700")}>{formatTZS(bal)}</p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">{t("In the books")}</p>
                 <p className="mt-4 font-mono text-sm tracking-[0.18em] text-muted-foreground">{a.accountNumber ? spacedNumber(a.accountNumber) : t(KIND_LABEL[a.kind])}</p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-background/30 px-5 py-3 text-xs">
                 <span className="flex items-center gap-3 font-mono tabular-nums">
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400"><ArrowDownLeft className="size-3.5" />{n(a.moneyIn)}</span>
+                  <span className="flex items-center gap-1 text-emerald-700"><ArrowDownLeft className="size-3.5" />{n(a.moneyIn)}</span>
                   {a.moneyOut > 0 && <span className="flex items-center gap-1"><ArrowUpRight className="size-3.5" />{n(a.moneyOut)}</span>}
                 </span>
                 <span className="text-muted-foreground">{t.plural(a.count, "{n} movement", "{n} movements")} · {ago(a.lastAt, new Date(), t)}</span>
@@ -112,13 +112,13 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
                 <li key={c.id} className={cn("rounded-2xl border p-3", c.status === "OPEN" ? "border-rose-500/40 bg-rose-500/[0.05]" : "border-border/70")}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-sm font-semibold">{t(c.account.name)} · <span className={cn(c.difference === 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400")}>{c.difference === 0 ? t("matched") : c.difference > 0 ? t("over {amount}", { amount: formatTZS(Math.abs(c.difference)) }) : t("short {amount}", { amount: formatTZS(Math.abs(c.difference)) })}</span></p>
+                      <p className="text-sm font-semibold">{t(c.account.name)} · <span className={cn(c.difference === 0 ? "text-emerald-700" : "text-rose-700")}>{c.difference === 0 ? t("matched") : c.difference > 0 ? t("over {amount}", { amount: formatTZS(Math.abs(c.difference)) }) : t("short {amount}", { amount: formatTZS(Math.abs(c.difference)) })}</span></p>
                       <p className="text-[11px] text-muted-foreground">{t("Expected {expected} · counted {counted}", { expected: formatTZS(c.expected), counted: formatTZS(c.counted) })} · {c.countedBy.fullName}, {t.dateTime(c.countedAt)}</p>
                       {c.note && <p className="mt-1 text-xs">“{c.note}”</p>}
                       {c.status === "ACCEPTED" && c.difference !== 0 && <p className="mt-1 text-[11px] text-muted-foreground">{t("Accepted by {name}", { name: c.reviewedBy?.fullName ?? "—" })}</p>}
                     </div>
                     {c.status === "OPEN" && canManage && <SettleCountButtons id={c.id} />}
-                    {c.status === "OPEN" && !canManage && <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300">{t("Waiting for Admin")}</span>}
+                    {c.status === "OPEN" && !canManage && <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-700">{t("Waiting for Admin")}</span>}
                   </div>
                 </li>
               ))}

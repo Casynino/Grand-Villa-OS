@@ -533,7 +533,7 @@ describe("the Developer's password: one rule", () => {
   const TABLE: [string, string[]][] = [
     ["Correct-Horse-Battery-9!", []],
     ["a Long Phrase 2 Remember!", []],
-    ["Tz-hotel-Vegas#2026-ok", []],
+    ["Tz-hotel-Grand Villa#2026-ok", []],
     ["Short1!aA", ["it is shorter than 14 characters"]],
     ["Abcdefghijklm1!", []], // exactly 15 — fine
     ["Abcdefghijk1!z", []], // exactly 14 — fine
@@ -596,7 +596,7 @@ describe("the Developer's password: one rule", () => {
     const same = await changePasswordAction(undefined, form({ currentPassword: dev.password, newPassword: dev.email, confirmPassword: dev.email }));
     expect(same.ok).toBe(false);
 
-    const good = "Tz-Vegas-Dev#2026-ok";
+    const good = "Tz-Grand Villa-Dev#2026-ok";
     const ok = await changePasswordAction(undefined, form({ currentPassword: dev.password, newPassword: good, confirmPassword: good }));
     expect(ok.ok).toBe(true);
     expect((await db.user.findUniqueOrThrow({ where: { id: dev.id } })).passwordHash).not.toBe(before);

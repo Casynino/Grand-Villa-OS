@@ -64,7 +64,7 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
     <div className="w-full space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[oklch(0.72_0.11_80)]">{t("Restaurant")}</p>
+          <p className="mb-1 text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}</p>
           <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Order history")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">{t("Every finished, cancelled and declined order — for the record. Open one for its receipt and every step.")}</p>
         </div>
@@ -74,7 +74,7 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex gap-1 rounded-2xl border border-border/60 bg-card p-1">
           {ranges.map(([k, label]) => (
-            <Link key={k} href={href({ range: k })} className={cn("rounded-xl px-3 py-1.5 text-sm font-medium transition", range === k ? "bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-[oklch(0.2_0.03_60)]" : "text-muted-foreground hover:text-foreground")}>{t(label)}</Link>
+            <Link key={k} href={href({ range: k })} className={cn("rounded-xl px-3 py-1.5 text-sm font-medium transition", range === k ? "bg-[#d9c27a] text-[oklch(0.2_0.03_60)]" : "text-muted-foreground hover:text-foreground")}>{t(label)}</Link>
           ))}
         </div>
         <div className="inline-flex gap-1 rounded-2xl border border-border/60 bg-card p-1">
@@ -93,12 +93,12 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
       <div className={cn("grid grid-cols-2 gap-3", seesMoney ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
         {[
           [t("Orders"), String(orders.length), "text-foreground"],
-          [t("Done"), String(done.length), "text-emerald-400"],
-          [t("Cancelled / declined"), `${cancelled.length}${declined.length ? ` · ${t("{n} declined", { n: declined.length })}` : ""}`, "text-rose-400"],
-          ...(seesMoney ? [[t("Sales (done)"), formatTZS(done.reduce((sum, o) => sum + o.total, 0)), "text-[oklch(0.8_0.11_82)]"]] : []),
+          [t("Done"), String(done.length), "text-emerald-700"],
+          [t("Cancelled / declined"), `${cancelled.length}${declined.length ? ` · ${t("{n} declined", { n: declined.length })}` : ""}`, "text-rose-700"],
+          ...(seesMoney ? [[t("Sales (done)"), formatTZS(done.reduce((sum, o) => sum + o.total, 0)), "text-(--staff-gold)"]] : []),
         ].map(([label, value, tone]) => (
           <div key={label} className="rounded-3xl border border-border/60 bg-card p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
+            <p className="text-xs font-semibold text-muted-foreground">{label}</p>
             <p className={cn("mt-1 text-2xl font-semibold tabular-nums", tone)}>{value}</p>
           </div>
         ))}
@@ -111,7 +111,7 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
         </div>
       ) : [...days.entries()].map(([day, list]) => (
         <section key={day}>
-          <h2 className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          <h2 className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
             <span>{dayLabel(t, list[0].businessDate)}</span><span className="tracking-normal">{t.plural(list.length, "{n} order", "{n} orders")}</span>
           </h2>
           <ul className="overflow-hidden rounded-3xl border border-border/60 bg-card">
@@ -119,9 +119,9 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
               const Icon = TYPE_ICON[o.type] ?? UtensilsCrossed;
               const isDeclined = o.status === "CANCELLED" && o.cancelReason?.startsWith(DECLINED);
               const statusBadge = o.status === "CANCELLED"
-                ? { label: isDeclined ? t("Declined") : t("Cancelled"), tone: "bg-rose-500/12 text-rose-300", icon: XCircle }
-                : o.status === "DELIVERED" ? { label: t("Served · to pay"), tone: "bg-amber-500/15 text-amber-300", icon: CheckCircle2 }
-                : { label: t("Completed"), tone: "bg-emerald-500/12 text-emerald-300", icon: CheckCircle2 };
+                ? { label: isDeclined ? t("Declined") : t("Cancelled"), tone: "bg-rose-500/12 text-rose-700", icon: XCircle }
+                : o.status === "DELIVERED" ? { label: t("Served · to pay"), tone: "bg-amber-500/15 text-amber-700", icon: CheckCircle2 }
+                : { label: t("Completed"), tone: "bg-emerald-500/12 text-emerald-700", icon: CheckCircle2 };
               const who = o.status === "CANCELLED" ? o.cancelledBy?.fullName : (o.deliveredBy ?? o.readyBy ?? o.acceptedBy ?? o.createdBy)?.fullName;
               // The tag follows the person shown: the same step, at its own time.
               const doneBy = o.status === "CANCELLED" ? stepDoneBy(marks, t, o.id, o.cancelledAt, { actions: ORDER_CANCELLED, by: who })
@@ -137,14 +137,14 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
                   <div className="min-w-0 flex-1 basis-56 leading-tight">
                     <p className="truncate text-sm font-semibold">{deliveryPlace(o, t)} <span className="font-mono text-[11px] font-normal text-muted-foreground">{short(o.number)}</span></p>
                     <p className="truncate text-xs text-muted-foreground">{o.customerName ?? o.reservation?.guest.fullName ?? t("Walk-in")} · {t.plural(count, "{n} item", "{n} items")}: {o.items.map((i) => `${i.quantity > 1 ? `${i.quantity}× ` : ""}${orderItemName(i, t)}`).join(", ")}</p>
-                    {o.status === "CANCELLED" && o.cancelReason && <p className="mt-0.5 truncate text-xs text-rose-300">{o.cancelReason.replace(`${DECLINED} — `, "")}</p>}
+                    {o.status === "CANCELLED" && o.cancelReason && <p className="mt-0.5 truncate text-xs text-rose-700">{o.cancelReason.replace(`${DECLINED} — `, "")}</p>}
                     {doneBy && <p className="mt-0.5 flex min-w-0 items-center text-xs text-muted-foreground"><span className="truncate">{who?.replace(/\s*\(.*\)/, "")}</span><DoneByDeveloper text={doneBy} /></p>}
                   </div>
                   <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold", statusBadge.tone)}><statusBadge.icon className="size-3.5" />{statusBadge.label}</span>
                   {seesMoney && <span className={cn("w-28 shrink-0 text-right text-sm font-semibold tabular-nums", o.status === "CANCELLED" && "text-muted-foreground line-through")}>{formatTZS(o.total)}</span>}
                   <span className="hidden w-24 shrink-0 truncate text-xs text-muted-foreground xl:inline">{doneBy ? "" : who?.replace(/\s*\(.*\)/, "") ?? "—"}</span>
                   <span className="flex shrink-0 items-center gap-1">
-                    {o.status !== "CANCELLED" && <Link href={`/staff/restaurant-bill?order=${o.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-border/60 px-2.5 text-xs font-semibold text-[oklch(0.8_0.11_82)] hover:bg-muted"><Receipt className="size-3.5" />{t("Receipt")}</Link>}
+                    {o.status !== "CANCELLED" && <Link href={`/staff/restaurant-bill?order=${o.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-border/60 px-2.5 text-xs font-semibold text-(--staff-gold) hover:bg-muted"><Receipt className="size-3.5" />{t("Receipt")}</Link>}
                     <Link href={`/staff/restaurant/orders/${o.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-border/60 px-2.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"><History className="size-3.5" />{t("Steps")}</Link>
                   </span>
                 </li>

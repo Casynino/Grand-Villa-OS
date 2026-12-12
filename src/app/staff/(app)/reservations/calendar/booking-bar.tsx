@@ -36,7 +36,7 @@ export function BookingBar({ className, style, title, info, children }: { classN
             <div className="relative mt-3 -mr-8 -ml-[3.625rem] grid grid-cols-3 gap-2 sm:-ml-[3.875rem]">
               <Mini label={t("Stay")} value={info.nights} />
               <Mini label={t("Bill")} value={n(info.net)} />
-              <Mini label={info.billTo ? t("Paid by") : t("Owes")} value={info.billTo ?? (info.balance > 0 ? n(info.balance) : t("Paid"))} tone={info.billTo ? "text-violet-300" : info.balance > 0 ? "text-rose-300" : "text-emerald-300"} />
+              <Mini label={info.billTo ? t("Paid by") : t("Owes")} value={info.billTo ?? (info.balance > 0 ? n(info.balance) : t("Paid"))} tone={info.billTo ? "text-violet-700" : info.balance > 0 ? "text-rose-700" : "text-emerald-700"} />
             </div>
           </DialogHeader>
           <DialogClose render={<button type="button" aria-label={t("Close")} className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" />}>
@@ -54,14 +54,14 @@ export function BookingBar({ className, style, title, info, children }: { classN
               <Row icon={Hash} label={t("Reference")} value={<span className="font-mono">{info.reference}</span>} />
             </div>
             <div className="grid grid-cols-3 gap-2 text-center">
-              {([[t("Bill"), info.net, ""], [t("Paid"), info.paid, "text-emerald-600 dark:text-emerald-400"], [t("To pay"), Math.max(0, info.balance), info.balance > 0 ? "text-rose-600 dark:text-rose-400" : ""]] as const).map(([k, v, c]) => (
+              {([[t("Bill"), info.net, ""], [t("Paid"), info.paid, "text-emerald-700"], [t("To pay"), Math.max(0, info.balance), info.balance > 0 ? "text-rose-700" : ""]] as const).map(([k, v, c]) => (
                 <div key={k} className="rounded-xl bg-muted/50 px-2 py-2"><p className="text-[10px] text-muted-foreground">{k}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
               ))}
             </div>
             <div className="flex flex-wrap gap-2 border-t border-border/70 pt-4">
               {info.actions.map((a) => (
                 <Link key={a.label} href={a.href} className={cn("inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors",
-                  a.primary ? "bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-[oklch(0.2_0.03_60)] hover:brightness-105" : "border border-border hover:bg-muted")}>
+                  a.primary ? "bg-[#d9c27a] text-[oklch(0.2_0.03_60)] hover:brightness-105" : "border border-border hover:bg-muted")}>
                   {a.label}{!a.primary && <ArrowUpRight className="size-3.5" />}
                 </Link>
               ))}

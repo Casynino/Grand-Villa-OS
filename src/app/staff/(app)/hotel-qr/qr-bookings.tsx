@@ -29,15 +29,15 @@ export type QrList = (typeof QR_LISTS)[number]["key"];
  * booking to pay later said as what it is: not paid, no room held (whoever pays first gets the room).
  */
 function payChip(r: QrBookingRow): { text: string; tone: string; dot: string } {
-  if (r.status === "INQUIRY" && r.paid === 0 && r.paymentStatus !== "PAYMENT_PENDING") return { text: msg("Not paid · room not held"), tone: "bg-orange-500/12 text-orange-800 dark:text-orange-300", dot: "bg-orange-500" };
+  if (r.status === "INQUIRY" && r.paid === 0 && r.paymentStatus !== "PAYMENT_PENDING") return { text: msg("Not paid · room not held"), tone: "bg-orange-500/12 text-orange-800", dot: "bg-orange-500" };
   const online = r.payWay === "ONLINE" || !!r.ntzsReference;
   const map: Record<QrPaymentStatus, { text: string; tone: string; dot: string }> = {
-    PAID: online ? { text: msg("Paid by phone"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", dot: "bg-emerald-500" } : { text: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", dot: "bg-emerald-500" },
-    PARTIALLY_PAID: { text: online ? msg("Part paid online") : msg("Part paid"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300", dot: "bg-sky-500" },
-    PAYMENT_PENDING: { text: msg("Paying now"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300", dot: "bg-sky-500" },
-    PAY_AT_HOTEL: { text: msg("Pay at hotel"), tone: "bg-amber-500/12 text-amber-800 dark:text-amber-300", dot: "bg-amber-500" },
-    PAYMENT_FAILED: { text: msg("Payment failed"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300", dot: "bg-rose-500" },
-    PAYMENT_EXPIRED: { text: msg("Payment timed out"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300", dot: "bg-rose-500" },
+    PAID: online ? { text: msg("Paid by phone"), tone: "bg-emerald-500/12 text-emerald-700", dot: "bg-emerald-500" } : { text: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700", dot: "bg-emerald-500" },
+    PARTIALLY_PAID: { text: online ? msg("Part paid online") : msg("Part paid"), tone: "bg-sky-500/12 text-sky-700", dot: "bg-sky-500" },
+    PAYMENT_PENDING: { text: msg("Paying now"), tone: "bg-sky-500/12 text-sky-700", dot: "bg-sky-500" },
+    PAY_AT_HOTEL: { text: msg("Pay at hotel"), tone: "bg-amber-500/12 text-amber-800", dot: "bg-amber-500" },
+    PAYMENT_FAILED: { text: msg("Payment failed"), tone: "bg-rose-500/12 text-rose-700", dot: "bg-rose-500" },
+    PAYMENT_EXPIRED: { text: msg("Payment timed out"), tone: "bg-rose-500/12 text-rose-700", dot: "bg-rose-500" },
     REFUNDED: { text: msg("Refunded"), tone: "bg-muted text-muted-foreground", dot: "bg-muted-foreground" },
   };
   return map[r.paymentStatus];
@@ -110,7 +110,7 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
             const checkIn = canCheckIn && waiting && r.checkIn <= today;
             const details = !r.detailsSent && waiting;
             return (
-              <li key={r.id} className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card p-3.5 transition-colors hover:border-foreground/20 dark:bg-white/[0.035]">
+              <li key={r.id} className="flex flex-col gap-2 rounded-2xl border border-border/70 bg-card p-3.5 transition-colors hover:border-foreground/20">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <Link href={`/staff/reservations/${r.id}`} className="flex min-w-0 items-center gap-1.5 text-sm font-semibold leading-tight hover:underline">
@@ -138,7 +138,7 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
                 <div className="mt-auto flex flex-wrap items-end justify-between gap-2 border-t border-dashed border-border/70 pt-2">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold tabular-nums">{formatTZS(r.amount)}
-                      {r.paid > 0 && r.balance > 0 && <span className="ml-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">{t("owes {amount}", { amount: formatTZS(r.balance) })}</span>}
+                      {r.paid > 0 && r.balance > 0 && <span className="ml-1.5 text-xs font-medium text-rose-700">{t("owes {amount}", { amount: formatTZS(r.balance) })}</span>}
                     </p>
                     <p className="truncate text-[11px] text-muted-foreground">
                       {r.ntzsReference ? <>{t("NTZS ref")} <span className="font-mono text-foreground/80">{r.ntzsReference}</span></> : r.payWay === "ONLINE" ? t("Paying online (NTZS)") : r.roomHeld ? t("Pays at the hotel") : t("Pays later — whoever pays first gets the room")}
@@ -146,7 +146,7 @@ export async function QrBookings({ rows, list, q, newSince, keep, take, today, m
                   </div>
                   <div className="flex flex-col items-end gap-0.5 text-right">
                     <span className={cn("rounded-full border px-2 py-0.5 text-[10px] font-semibold", status.className)}>{t(status.label)}</span>
-                    {r.holdUntil && <span className="flex items-center gap-1 text-[10px] text-amber-700 dark:text-amber-300"><Clock3 className="size-3" />{t("Held till {date}", { date: t.dateTime(r.holdUntil) })}</span>}
+                    {r.holdUntil && <span className="flex items-center gap-1 text-[10px] text-amber-700"><Clock3 className="size-3" />{t("Held till {date}", { date: t.dateTime(r.holdUntil) })}</span>}
                   </div>
                 </div>
 

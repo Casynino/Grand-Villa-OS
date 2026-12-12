@@ -22,7 +22,7 @@ export function MobileMoneyAttention({ rows }: { rows: AttentionRow[] }) {
   if (!rows.length) return null;
   return (
     <section id="ntzs" className="scroll-mt-24 rounded-3xl border border-amber-500/40 bg-amber-500/[0.06] p-4 sm:p-5">
-      <h2 className="flex items-center gap-2 text-base font-semibold"><AlertTriangle className="size-4 text-amber-600 dark:text-amber-300" />{t("Mobile money to check")} <span className="text-sm font-normal text-muted-foreground">({rows.length})</span></h2>
+      <h2 className="flex items-center gap-2 text-base font-semibold"><AlertTriangle className="size-4 text-amber-700" />{t("Mobile money to check")} <span className="text-sm font-normal text-muted-foreground">({rows.length})</span></h2>
       <p className="mt-0.5 text-xs text-muted-foreground">{t("Mobile money (nTZS) that came in but did not fit the bill. Refund it, record it by hand or put it on the right bill — then say what you did.")}</p>
       <ul className="mt-3 space-y-2">{rows.map((r) => <Row key={r.id} r={r} />)}</ul>
     </section>
@@ -55,7 +55,7 @@ function Row({ r }: { r: AttentionRow }) {
   return (
     <li className="rounded-2xl border border-border/70 bg-card p-3 text-sm">
       <div className="flex flex-wrap items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-500/12 text-sky-600 dark:text-sky-300"><Smartphone className="size-4" /></span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-500/12 text-sky-700"><Smartphone className="size-4" /></span>
         <div className="min-w-0 flex-1 leading-tight">
           <p className="font-semibold">TZS {r.amount.toLocaleString("en-US")} · {whereLabel(t, r.where)}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">{r.note ?? t("Needs checking.")}</p>

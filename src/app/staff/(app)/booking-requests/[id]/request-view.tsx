@@ -75,7 +75,7 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
   const freeRequested = requested?.rooms.length ?? 0;
   const pickup = r.transportRequested ? (r.transportDetails as { flightNumber?: string; arrivalDate?: string; arrivalTime?: string; airport?: string; passengers?: number; notes?: string } | null) : null;
   const waDigits = r.phone.replace(/\D/g, "");
-  // The WhatsApp reply, in the one Vegas format: what they asked for and where it stands — in the customer's language.
+  // The WhatsApp reply, in the one house format: what they asked for and where it stands — in the customer's language.
   const rt = await getTFor(r.guest?.preferredLanguage);
   const english = rt.locale === DEFAULT_LOCALE;
   // Written once per language: whoever sends it chooses (the customer's on top).
@@ -102,7 +102,7 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
       {/* ── Who & what ── */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[oklch(0.55_0.1_75)] dark:text-[#f0cf86]">{t("{source} request · {ref}", { source: t(r.source.name), ref: r.reference })}</p>
+          <p className="text-xs font-semibold text-(--staff-gold)">{t("{source} request · {ref}", { source: t(r.source.name), ref: r.reference })}</p>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
             <h1 className="text-[clamp(1.5rem,2.4vw,2rem)] font-semibold tracking-tight">{r.companyName ?? r.fullName}</h1>
             <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", meta.className)}>{t(meta.label)}</span>
@@ -112,7 +112,7 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
         {editable && <StatusControls id={r.id} status={r.status} />}
       </header>
 
-      {r.status === "REJECTED" && r.rejectionReason && <p className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-200">{t("Rejected — {reason}", { reason: r.rejectionReason })}</p>}
+      {r.status === "REJECTED" && r.rejectionReason && <p className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-700">{t("Rejected — {reason}", { reason: r.rejectionReason })}</p>}
 
       {/* ── The stay, in one strip ── */}
       <section className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border/70 bg-card sm:grid-cols-3 lg:grid-cols-5 [&>div]:border-border/70 [&>div]:p-4 [&>div]:border-b lg:[&>div]:border-b-0 [&>div:not(:last-child)]:border-r">
@@ -153,7 +153,7 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
               </div>
               <div className="flex flex-wrap gap-2">
                 <a href={`tel:${r.phone}`} className={buttonVariants({ size: "sm", variant: "outline" })}><Phone />{r.phone}</a>
-                <WhatsAppIn phone={waDigits} texts={waTexts} locale={rt.locale} className={buttonVariants({ size: "sm", variant: "outline" })}><MessageCircle className="text-emerald-500" />WhatsApp{english ? "" : ` · ${LOCALE_META[rt.locale].short}`}</WhatsAppIn>
+                <WhatsAppIn phone={waDigits} texts={waTexts} locale={rt.locale} className={buttonVariants({ size: "sm", variant: "outline" })}><MessageCircle className="text-emerald-700" />WhatsApp{english ? "" : ` · ${LOCALE_META[rt.locale].short}`}</WhatsAppIn>
                 {r.email && <a href={`mailto:${r.email}?subject=${encodeURIComponent(rt("Your booking request {ref}", { ref: r.reference }))}`} className={buttonVariants({ size: "sm", variant: "outline" })}><Mail />{t("Email")}</a>}
               </div>
             </div>
@@ -165,10 +165,10 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
             )}
             {(r.specialRequests || r.notes || pickup) && (
               <div className="space-y-2 border-t border-border/70 px-4 py-3 text-sm">
-                {r.specialRequests && <p className="flex gap-2"><Quote className="mt-0.5 size-4 shrink-0 text-[oklch(0.62_0.13_78)]" /><span className="italic">{r.specialRequests}</span></p>}
+                {r.specialRequests && <p className="flex gap-2"><Quote className="mt-0.5 size-4 shrink-0 text-(--staff-gold)" /><span className="italic">{r.specialRequests}</span></p>}
                 {r.notes && <p className="text-muted-foreground">{r.notes}</p>}
                 {pickup && (
-                  <p className="flex items-start gap-2"><Plane className="mt-0.5 size-4 shrink-0 text-sky-500" />
+                  <p className="flex items-start gap-2"><Plane className="mt-0.5 size-4 shrink-0 text-sky-700" />
                     <span>
                       {t("Airport pickup")}{pickup.flightNumber && ` · ${t("flight {flight}", { flight: pickup.flightNumber })}`}
                       {pickup.arrivalDate && ` · ${en ? formatBusinessDate(pickup.arrivalDate) : t.date(pickup.arrivalDate)}`}{pickup.arrivalTime && ` ${pickup.arrivalTime}`}
@@ -224,8 +224,8 @@ export async function BookingRequestView({ id, user, inline = false }: { id: str
           {r.reservation ? (
             <Box className="border-emerald-500/40">
               <div className="space-y-3 p-4">
-                <p className="flex items-center gap-2 text-base font-semibold"><CheckCircle2 className="size-5 text-emerald-500" />{t("Reservation made")}</p>
-                <p className="text-sm text-muted-foreground"><span className="font-mono font-semibold text-foreground">{r.reservation.reference}</span> · {t(r.reservation.status.toLowerCase().replace("_", " "))} · {formatTZS(r.reservation.netAmount)}</p>
+                <p className="flex items-center gap-2 text-base font-semibold"><CheckCircle2 className="size-5 text-emerald-700" />{t("Reservation made")}</p>
+                <p className="text-sm text-muted-foreground"><span className="font-mono font-semibold text-foreground">{r.reservation.reference}</span> · {t(r.reservation.status.toLowerCase().replace("_",""))} · {formatTZS(r.reservation.netAmount)}</p>
                 <Link href={`/staff/reservations/${r.reservation.id}`} className={buttonVariants({ className: "w-full" })}>{t("Open reservation")}</Link>
               </div>
             </Box>
@@ -291,7 +291,7 @@ function Fact({ label, value, sub, tone, className }: { label: string; value: st
     <div className={cn("min-w-0", className)}>
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 truncate text-lg font-semibold">{value}</p>
-      {sub && <p className={cn("truncate text-xs", tone === "good" ? "text-emerald-600 dark:text-emerald-400" : tone === "bad" ? "text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>{sub}</p>}
+      {sub && <p className={cn("truncate text-xs", tone === "good" ? "text-emerald-700" : tone === "bad" ? "text-rose-700" : "text-muted-foreground")}>{sub}</p>}
     </div>
   );
 }

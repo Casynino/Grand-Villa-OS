@@ -76,7 +76,7 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
             <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
               {left.orders.length > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-semibold"><HandPlatter className="size-3.5 text-white/60" />{ordersWord}</span>}
               {left.tables.length > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-semibold"><Armchair className="size-3.5 text-white/60" />{tablesWord}</span>}
-              {toPay > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-2.5 py-1 font-semibold tabular-nums text-rose-200">{t("{amount} to pay", { amount: tzs(toPay) })}</span>}
+              {toPay > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-2.5 py-1 font-semibold tabular-nums text-rose-700">{t("{amount} to pay", { amount: tzs(toPay) })}</span>}
             </div>
           )}
         </DialogHeader>
@@ -85,13 +85,13 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
           <div className="max-h-[55vh] space-y-4 overflow-y-auto overscroll-contain px-5 py-4 [scrollbar-width:thin]">
             {left.tables.length > 0 && (
               <section>
-                <p className="mb-1.5 flex items-baseline justify-between gap-2 px-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="mb-1.5 flex items-baseline justify-between gap-2 px-1 text-xs font-semibold text-muted-foreground">
                   <span>{t("Tables · {n}", { n: left.tables.length })}</span><span className="normal-case tracking-normal">{t("A table goes with its orders")}</span>
                 </p>
                 <ul className="divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/70 bg-muted/20">
                   {left.tables.map((tb) => (
                     <li key={tb.locationId} className="flex items-center gap-3 px-3 py-2.5">
-                      <span className="grid h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-[oklch(0.72_0.12_80/0.16)] px-1 text-[11px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[oklch(0.84_0.11_82)]">{placeCode(tb.table) ?? <Armchair className="size-4" />}</span>
+                      <span className="grid h-9 min-w-9 shrink-0 place-items-center rounded-lg bg-[oklch(0.72_0.12_80/0.16)] px-1 text-[11px] font-bold text-[oklch(0.5_0.12_75)]">{placeCode(tb.table) ?? <Armchair className="size-4" />}</span>
                       <span className="min-w-0 flex-1 leading-tight">
                         <span className="block truncate text-sm font-semibold">{t(tb.table)}</span>
                         <span className="block truncate text-[11px] text-muted-foreground">{t("{name} is still at the table", { name: tb.customer })}</span>
@@ -107,7 +107,7 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
             )}
             {orders.length > 0 && (
               <section>
-                <p className="mb-1.5 px-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Orders · {n}", { n: orders.length })}</p>
+                <p className="mb-1.5 px-1 text-xs font-semibold text-muted-foreground">{t("Orders · {n}", { n: orders.length })}</p>
                 <ul className="divide-y divide-border/50 overflow-hidden rounded-2xl border border-border/70 bg-muted/20">
                   {orders.map((o) => {
                     const a = ACCENT[o.status] ?? ACCENT.PENDING;
@@ -118,7 +118,7 @@ export function CloseShiftDialog({ open, onOpenChange, left, onTransfer }: {
                           <span className="block truncate text-sm font-semibold"><span className="font-mono text-[11px] font-normal text-muted-foreground">{shortNo(o.number)}</span> {o.place}</span>
                           <span className="mt-1 flex min-w-0 items-center gap-1.5">
                             <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", a.tile)}>{STATUS_WORD[o.status] ? t(STATUS_WORD[o.status]) : o.status}</span>
-                            {o.due > 0 && <span className="truncate text-[11px] font-semibold tabular-nums text-rose-700 dark:text-rose-300">{t("{amount} to pay", { amount: tzs(o.due) })}</span>}
+                            {o.due > 0 && <span className="truncate text-[11px] font-semibold tabular-nums text-rose-700">{t("{amount} to pay", { amount: tzs(o.due) })}</span>}
                           </span>
                         </span>
                         {transferBtn(() => onTransfer({

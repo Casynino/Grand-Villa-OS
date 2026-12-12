@@ -36,7 +36,7 @@ export function CountView({ items }: { items: InventoryRow[] }) {
   return (
     <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
-        <p className="flex items-center gap-2 text-sm font-semibold"><ClipboardCheck className="size-4 text-[oklch(0.7_0.12_78)]" />{t("Stock count")}<span className="font-normal text-muted-foreground">· {t("type what is on the shelf; blanks stay as they are")}</span></p>
+        <p className="flex items-center gap-2 text-sm font-semibold"><ClipboardCheck className="size-4 text-(--staff-gold)" />{t("Stock count")}<span className="font-normal text-muted-foreground">· {t("type what is on the shelf; blanks stay as they are")}</span></p>
         <p className="text-xs text-muted-foreground">{t("{counted} counted · {different} different", { counted: entered, different: changed.length })}{changed.length ? ` · ${valueDiff >= 0 ? "+" : "−"}${tzs(Math.abs(valueDiff))}` : ""}</p>
       </div>
       <ul className="divide-y divide-border/50">
@@ -50,7 +50,7 @@ export function CountView({ items }: { items: InventoryRow[] }) {
               <input inputMode="decimal" value={l?.counted ?? ""} onChange={(e) => set(i.id, { counted: e.target.value.replace(/[^\d.]/g, "") })} placeholder={t("Counted")} aria-label={t("Counted {item}", { item: i.name })} className={cn(field, "h-9 pr-14 tabular-nums")} />
               <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[11px] text-muted-foreground">{t(unitOf(i.unit).plural)}</span>
             </div>
-            <p className={cn("text-right text-sm font-semibold tabular-nums", diff == null ? "text-muted-foreground/50" : diff === 0 ? "text-emerald-600 dark:text-emerald-400" : diff < 0 ? "text-rose-600 dark:text-rose-400" : "text-sky-600 dark:text-sky-400")}>
+            <p className={cn("text-right text-sm font-semibold tabular-nums", diff == null ? "text-muted-foreground/50" : diff === 0 ? "text-emerald-700" : diff < 0 ? "text-rose-700" : "text-sky-700")}>
               {diff == null ? "—" : diff === 0 ? t("Matches") : `${diff > 0 ? "+" : "−"}${formatQty(Math.abs(diff), i.unit, t)}`}
             </p>
             {diff != null && diff !== 0 && (

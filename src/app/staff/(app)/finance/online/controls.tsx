@@ -21,7 +21,7 @@ export function TestConnection() {
       })} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-medium hover:bg-muted disabled:opacity-60">
         {pending ? <Loader2 className="size-4 animate-spin" /> : <PlugZap className="size-4" />}{t("Test connection")}
       </button>
-      {result && <span className={cn("text-xs font-medium", result.ok ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300")}>{result.text}</span>}
+      {result && <span className={cn("text-xs font-medium", result.ok ? "text-emerald-700" : "text-rose-700")}>{result.text}</span>}
     </div>
   );
 }

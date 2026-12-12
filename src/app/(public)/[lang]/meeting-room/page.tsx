@@ -5,19 +5,13 @@ import { parseImages } from "@/server/services/public-booking";
 import { onlinePayAvailable } from "@/server/services/online-pay";
 import { getSiteContent } from "@/server/services/site-content";
 import { formatTZS } from "@/lib/format";
-import { cn } from "@/lib/utils";
 import { contentVars, telHref, whatsappHref } from "@/components/public/contact";
 import { fill, GALLERY, ILLUSTRATIVE, MEETING_GALLERY_KEYS } from "@/components/public/content";
 import {
-  Accent,
-  Actions,
-  Atmosphere,
-  GlassPanel,
-  HOTEL_COORDS,
+    Actions,
+      HOTEL_COORDS,
   Heading,
-  HudLabel,
-  IllustrativeTag,
-  InfoList,
+      InfoList,
   Lede,
   LinkButton,
   MediaFrame,
@@ -26,8 +20,7 @@ import {
   Section,
   SectionIntro,
   TextLink,
-  containers,
-  rhythm,
+    rhythm,
 } from "@/components/public/kit";
 import { MeetingBooking } from "@/components/public/meeting-booking";
 import { PageHero } from "@/components/public/page-hero";
@@ -50,7 +43,7 @@ const ALT = new Map<string, string>([
   ...GALLERY.map((g) => [g.src, g.alt] as const),
 ]);
 /** The hotel's own boardroom photograph — it leads whenever the room type has no photos of its own. */
-const OWN_PHOTO = "/images/meeting/meeting-01.webp";
+const OWN_PHOTO = "/images/villa/meeting.webp";
 
 /**
  * The Meeting Room as a hotel service ("Meet differently"): the photograph · a second photograph with
@@ -132,82 +125,43 @@ export default async function MeetingRoomPage({ params }: PageProps<"/[lang]/mee
         <Section
           space="sm"
           labelledBy="photos-title"
-          marker={{ index: 1, label: t("The room in photos"), aside: <HudLabel tick={false}>{t("{n} photos", { n: String(more.length).padStart(2, "0") })}</HudLabel> }}
         >
           <h2 id="photos-title" className="sr-only">{t("{name} photos", { name })}</h2>
           <Reveal>
             <Rail label={t("{name} photos", { name })} size="md" desktop={more.length <= 3 ? "grid" : "rail"} cols={3}>
-              {more.map((src, i) => (
-                <MediaFrame key={src} src={src} alt={alt(src)} ratio="4/3" zoom reveal="left" sizes="(min-width: 1024px) 31vw, (min-width: 640px) 44vw, 76vw" caption={t("Fig. {n}", { n: String(i + 1).padStart(2, "0") })} />
+              {more.map((src) => (
+                <MediaFrame key={src} src={src} alt={alt(src)} ratio="4/3" zoom reveal="left" sizes="(min-width: 1024px) 31vw, (min-width: 640px) 44vw, 76vw" />
               ))}
             </Rail>
           </Reveal>
         </Section>
       )}
 
-      {/* Meet differently: the second photograph, with the room's spec sheet floating over it in glass. */}
-      <section data-tone="night" aria-labelledby="room-title" className="relative isolate overflow-hidden bg-night text-pub-fg">
-        <Atmosphere tone="night" atmosphere="calm" pattern="grid" edges="top" className="pub-atmo--hero" />
-        {detail && (
-          <div className="relative -z-10 aspect-[4/5] sm:aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
-            <MediaFrame
-              src={detail}
-              alt={alt(detail)}
-              ratio="fill"
-              sizes="100vw"
-              focal="50% 50%"
-              focalSm="40% 50%"
-              illustrative={false}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--pub-night)_0%,rgb(15_12_9/0.55)_26%,rgb(15_12_9/0)_60%),linear-gradient(to_bottom,rgb(15_12_9/0.7),rgb(15_12_9/0)_18%)] lg:bg-[linear-gradient(to_left,rgb(12_10_7/0.82)_0%,rgb(12_10_7/0.45)_36%,rgb(12_10_7/0.05)_62%),linear-gradient(to_top,var(--pub-night),rgb(12_10_7/0.55)_14%,rgb(12_10_7/0)_40%),linear-gradient(to_bottom,rgb(15_12_9/0.85),rgb(15_12_9/0)_22%)]"
-            />
-            <span aria-hidden="true" className="pub-hud-corners hidden lg:block" style={{ inset: "2rem", "--hud-l": "1.25rem", "--hud-c": "rgb(240 214 160 / 0.5)" } as React.CSSProperties} />
-            {/* Stock photo: the honest tag sits above the scrim, clear of the bracket. */}
-            {detail.includes("/illustrative/") && <IllustrativeTag className="absolute left-4 top-4 z-10 sm:left-8 sm:top-8 lg:left-12 lg:top-12" />}
+      <Section labelledBy="room-title">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {detail && <MediaFrame src={detail} alt={alt(detail)} ratio="4/3" rounded="soft" className="lg:col-span-6" sizes="(min-width: 1024px) 48vw, 100vw" />}
+          <div className="lg:col-span-6">
+            <Heading id="room-title">{t("A quiet room to meet in")}</Heading>
+            <Lede className={rhythm.afterHeading}>
+              {room
+                ? t("For business meetings, workshops and private gatherings — choose your hours and book them online in minutes.")
+                : t("For business meetings, workshops and private gatherings — tell us your date and we will help you plan it.")}
+            </Lede>
+            {spec.length > 0 && <SpecRows rows={spec} className="mt-7" />}
+            {room && <InfoList items={p.why.map((x) => ({ label: f(x.title), icon: x.icon }))} className="mt-6" />}
+            <Actions className="mt-8">
+              {room ? (
+                <LinkButton href="#book">{t("Book the Meeting Room")}</LinkButton>
+              ) : (
+                <LinkButton href={contact.href} {...external}>
+                  {contact.label}
+                  {newTab}
+                </LinkButton>
+              )}
+            </Actions>
           </div>
-        )}
-        <div
-          className={cn(
-            containers.default,
-            "relative pb-16 sm:pb-20 lg:flex lg:min-h-[min(88vh,56rem)] lg:items-center lg:justify-end lg:py-28",
-            detail ? "-mt-36 sm:-mt-44 lg:mt-0" : "pt-16 sm:pt-20",
-          )}
-        >
-          {detail && (
-            <div className="absolute bottom-12 left-8 hidden flex-col gap-3 lg:flex">
-              <HudLabel className="text-white/75">{name}</HudLabel>
-              <HudLabel tick={false} className="text-white/60">{HOTEL_COORDS.label}</HudLabel>
-            </div>
-          )}
-          <Reveal className="w-full lg:max-w-[31rem]">
-            <GlassPanel variant="smoke" padding="lg" rounded="lg" hud spotlight className="w-full">
-              <HudLabel>{t("Spec · {name}", { name })}</HudLabel>
-              <Heading id="room-title" className="mt-5">
-                {t.rich("Meet <accent>differently</accent>", { accent: (x) => <Accent>{x}</Accent> })}
-              </Heading>
-              <Lede className={cn(rhythm.afterHeading, "text-pub-fg/80")}>
-                {room
-                  ? t("For business meetings, workshops and private gatherings — choose your hours and book them online in minutes.")
-                  : t("For business meetings, workshops and private gatherings — tell us your date and we will help you plan it.")}
-              </Lede>
-              {spec.length > 0 && <SpecRows rows={spec} className="mt-7" />}
-              <InfoList items={p.why.map((x) => ({ label: f(x.title), icon: x.icon }))} className="mt-6" />
-              <Actions className="mt-8">
-                {room ? (
-                  <LinkButton href="#book" icon="arrow">{t("Book the Meeting Room")}</LinkButton>
-                ) : (
-                  <LinkButton href={contact.href} icon="arrow" {...external}>
-                    {contact.label}
-                    {newTab}
-                  </LinkButton>
-                )}
-              </Actions>
-            </GlassPanel>
-          </Reveal>
         </div>
-      </section>
+      </Section>
 
       {room && (
         <Section
@@ -216,7 +170,6 @@ export default async function MeetingRoomPage({ params }: PageProps<"/[lang]/mee
           atmosphere="calm"
           pattern="grid"
           labelledBy="book-title"
-          marker={{ index: more.length > 0 ? 2 : 1, label: t("Booking console"), aside: <HudLabel tick={false}>{t("No account needed")}</HudLabel> }}
         >
           <SectionIntro
             eyebrow={t("Book the Meeting Room")}

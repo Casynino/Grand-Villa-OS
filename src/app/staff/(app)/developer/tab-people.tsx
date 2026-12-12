@@ -28,13 +28,13 @@ const ROLE_ICON: Record<string, LucideIcon> = {
 
 function InspectionResult({ r, t }: { r: Inspection; t: T }) {
   if (!r.ok) {
-    return <p role="alert" className="mt-4 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] px-3 py-2 text-sm text-amber-800 dark:text-amber-200">{t(r.problem)}</p>;
+    return <p role="alert" className="mt-4 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] px-3 py-2 text-sm text-amber-800">{t(r.problem)}</p>;
   }
   return (
     <div className="mt-4 space-y-3" aria-live="polite">
       <div className={cn("rounded-2xl border px-4 py-3", r.has ? "border-emerald-500/40 bg-emerald-500/[0.07]" : "border-border bg-muted/40")}>
         <p className="flex items-center gap-2 text-base font-semibold">
-          {r.has ? <CircleCheck className="size-5 shrink-0 text-emerald-600" aria-hidden /> : <ShieldAlert className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
+          {r.has ? <CircleCheck className="size-5 shrink-0 text-emerald-700" aria-hidden /> : <ShieldAlert className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
           {r.has ? t("Yes — {name} can do this", { name: r.person.name }) : t("No — {name} cannot do this", { name: r.person.name })}
         </p>
         <p className="mt-1 break-words text-sm">{t(r.right.description)}</p>
@@ -90,7 +90,7 @@ export function PeopleTab({ t, data, person, right, inspection, when, timezone, 
                   <span className="block text-sm font-semibold">{t(r.name)}</span>
                   {r.description && <span className="block truncate text-xs text-muted-foreground" title={t(r.description)}>{t(r.description)}</span>}
                 </span>
-                <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", r.active > 0 ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>{t("{n} active", { n: r.active })}</span>
+                <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", r.active > 0 ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}>{t("{n} active", { n: r.active })}</span>
                 <span className="w-7 shrink-0 text-right text-xl font-semibold tabular-nums">{r.total}</span>
               </li>
             );
@@ -124,7 +124,7 @@ export function PeopleTab({ t, data, person, right, inspection, when, timezone, 
         </Panel>
         <div className="space-y-4">
           <div className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
-            <ShieldCheck className="mt-0.5 size-5 shrink-0 text-emerald-700 dark:text-emerald-300" aria-hidden />
+            <ShieldCheck className="mt-0.5 size-5 shrink-0 text-emerald-700" aria-hidden />
             <div className="min-w-0 text-sm">
               <p className="font-semibold">{t("Everything you do is on record")}</p>
               <p className="mt-1 leading-relaxed text-muted-foreground">{t("Your name is attached to every action, including when you work as someone else. The records cannot be edited or deleted — not even by you.")}</p>
@@ -134,7 +134,7 @@ export function PeopleTab({ t, data, person, right, inspection, when, timezone, 
             className="flex items-start gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/[0.07] p-4"
             title={t("Touch money (record, approve, pay or withdraw), open accounts, change roles, reset or change passwords, suspend people, or start or close a shift. Everything else you may do as them, and it is all recorded as you. This stops Work as from being used to take over an account.")}
           >
-            <KeyRound className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden />
+            <KeyRound className="mt-0.5 size-5 shrink-0 text-amber-700" aria-hidden />
             <div className="min-w-0 text-sm">
               <p className="font-semibold">{t("What you cannot do while working as someone")}</p>
               <p className="mt-1 leading-relaxed text-muted-foreground">{t("As someone else you cannot touch money, accounts, roles, passwords or shifts.")}</p>

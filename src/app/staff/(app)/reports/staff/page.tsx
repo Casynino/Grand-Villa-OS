@@ -68,20 +68,20 @@ export default async function StaffReportsPage() {
   const so = (label: string, kind: "WEEK" | "MONTH", range: { from: string; to: string }, xs: typeof weekShifts) => {
     const people = new Set(xs.map((x) => x.userId)).size;
     return (
-      <Link href={`/staff/reports/staff/live?kind=${kind}`} className="group relative overflow-hidden rounded-3xl border border-border/70 bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)]">
+      <Link href={`/staff/reports/staff/live?kind=${kind}`} className="group relative overflow-hidden rounded-3xl border border-border/70 bg-card p-5 transition-all">
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[oklch(0.75_0.12_80)]/10 blur-2xl" />
         <div className="relative flex items-start justify-between gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl bg-[oklch(0.75_0.12_80)]/15 text-[oklch(0.6_0.11_78)] dark:text-[#f0cf86]">{kind === "WEEK" ? <CalendarDays className="size-5" /> : <CalendarRange className="size-5" />}</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"><span className="size-1.5 rounded-full bg-emerald-500" />{t("So far")}</span>
+          <span className="grid size-11 place-items-center rounded-2xl bg-[oklch(0.75_0.12_80)]/15 text-(--staff-gold)">{kind === "WEEK" ? <CalendarDays className="size-5" /> : <CalendarRange className="size-5" />}</span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-700"><span className="size-1.5 rounded-full bg-emerald-500" />{t("So far")}</span>
         </div>
-        <p className="relative mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
+        <p className="relative mt-4 text-xs font-semibold text-muted-foreground">{label}</p>
         <p className="relative text-lg font-semibold">{periodLabel(kind, range.from, range.to, t)}</p>
         <div className="relative mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <span><strong className="text-xl font-semibold tabular-nums">{xs.length}</strong> <span className="text-muted-foreground">{xs.length === 1 ? t("shift") : t("shifts")}</span></span>
           <span><strong className="text-xl font-semibold tabular-nums">{dur(minutes(xs, now))}</strong> <span className="text-muted-foreground">{t("on shift")}</span></span>
           {manager && <span><strong className="text-xl font-semibold tabular-nums">{people}</strong> <span className="text-muted-foreground">{people === 1 ? t("person") : t("people")}</span></span>}
         </div>
-        <p className="relative mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[oklch(0.55_0.11_76)] dark:text-[#f0cf86]">{manager ? t("Open the business & team so far") : t("Open my report so far")}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></p>
+        <p className="relative mt-4 inline-flex items-center gap-1 text-sm font-semibold text-(--staff-gold)">{manager ? t("Open the business & team so far") : t("Open my report so far")}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></p>
       </Link>
     );
   };
@@ -104,7 +104,7 @@ export default async function StaffReportsPage() {
             </span>
           </span>
           {manager && (
-            <span className={cn("hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-flex", sent ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : failed ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : "bg-muted text-muted-foreground")}>
+            <span className={cn("hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-flex", sent ? "bg-emerald-500/15 text-emerald-700" : failed ? "bg-rose-500/15 text-rose-700" : "bg-muted text-muted-foreground")}>
               {sent ? <CheckCheck className="size-3" /> : failed ? <AlertTriangle className="size-3" /> : <CircleDashed className={cn("size-3", sending && "animate-spin")} />}
               {sent ? t("Sent to the Boss") : failed ? t("Message failed") : sending ? t("Sending…") : t("Not sent")}
             </span>
@@ -129,7 +129,7 @@ export default async function StaffReportsPage() {
     <div className="w-full space-y-5">
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card px-5 py-5 sm:px-6">
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
-        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{manager ? t("Staff & business reports") : t("My reports")}</p>
+        <p className="text-xs font-semibold text-(--staff-gold)">{manager ? t("Staff & business reports") : t("My reports")}</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">{manager ? t("Every shift, every week, every month") : t("Your work, {name}", { name: first(user.fullName).split(" ")[0] })}</h1>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           {manager
@@ -155,12 +155,12 @@ export default async function StaffReportsPage() {
           <h2 className="mb-3 flex items-center gap-2 text-base font-semibold"><Users className="size-4 text-muted-foreground" />{t("Each person")}<span className="text-sm font-normal text-muted-foreground">· {t("worked in the last 5 weeks")}</span></h2>
           {(["RECEPTION", "RESTAURANT"] as const).filter((k) => byPerson.some((p) => p.department === k)).map((k) => (
           <div key={k} className="mt-3 first:mt-0">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{k === "RECEPTION" ? t("Reception") : t("Restaurant & bar")}</p>
+          <p className="mb-2 text-xs font-semibold text-muted-foreground">{k === "RECEPTION" ? t("Reception") : t("Restaurant & bar")}</p>
           <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
             {byPerson.filter((p) => p.department === k).map((p) => (
               <li key={p.id} className="rounded-2xl border border-border/70 p-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#f0cf86] to-[#b0863a] text-xs font-bold text-[#1b1611]">{first(p.name).split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#e3cd88] to-[#9e883d] text-xs font-bold text-[#1d2a21]">{first(p.name).split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block truncate text-sm font-semibold">{p.name}</span>
                     <span className="block truncate text-xs text-muted-foreground">{t(p.role)} · {t.plural(p.shifts, "{n} shift", "{n} shifts")}{p.last ? ` · ${t("last {date}", { date: dayMonth(businessDateOf(p.last, cfg)) })}` : ""}</span>
@@ -196,7 +196,7 @@ export default async function StaffReportsPage() {
                       <span className="block truncate text-sm font-semibold">{manager ? x.user.fullName : x.department === "RESTAURANT" ? t("Restaurant shift") : t("Reception shift")} <span className="font-normal text-muted-foreground">· {clock(x.startedAt)} → {x.endedAt ? clock(x.endedAt) : ""}</span></span>
                       <span className="block truncate text-xs text-muted-foreground">{d?.headline?.length ? d.headline.slice(0, 3).map((f) => factLine(f, t)).join(" · ") : x.report ? t("No recorded activity") : t("Report not made yet")}</span>
                     </span>
-                    <span className={cn("shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold", x.report ? "bg-[oklch(0.75_0.12_80)]/15 text-[oklch(0.5_0.1_75)] dark:text-[#f0cf86]" : "bg-muted text-muted-foreground")}>{x.report ? t("Report") : t("Shift")}</span>
+                    <span className={cn("shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold", x.report ? "bg-[oklch(0.75_0.12_80)]/15 text-[oklch(0.5_0.1_75)]" : "bg-muted text-muted-foreground")}>{x.report ? t("Report") : t("Shift")}</span>
                   </Link>
                 </li>
               );

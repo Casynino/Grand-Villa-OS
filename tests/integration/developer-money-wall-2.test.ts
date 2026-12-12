@@ -225,7 +225,7 @@ async function plainGroupInput(over: Record<string, unknown> = {}, roomOver: Rec
 
 // ───────────────────────────────────── 1. payment accounts and opening balances ─────────────────────────────────────
 describe("payment accounts, opening balances and the cash books", () => {
-  const newAccount = () => form({ name: "Wall Two Exim Bank", kind: "BANK", accountNumber: "0200", holderName: "VEGAS", acceptsPayments: "on", isActive: "on" });
+  const newAccount = () => form({ name: "Wall Two Exim Bank", kind: "BANK", accountNumber: "0200", holderName: "GRAND VILLA", acceptsPayments: "on", isActive: "on" });
   const opening = async () => form({ accountId: (await db.moneyAccount.findUniqueOrThrow({ where: { code: "NTZS" } })).id, amount: "6500", reason: "Real money in the wallet from before the clean start" });
 
   it("adding or editing a payment account: refused for the Developer (own account, and working as the MD / Finance / the Boss's roles), the MD and the Boss still do it", async () => {

@@ -40,7 +40,7 @@ export function SetupView({ setup, counts, canManage }: { setup: Setup; counts: 
 function Panel({ icon: Icon, title, sub, children }: { icon: typeof Building; title: string; sub: string; children: React.ReactNode }) {
   return (
     <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
-      <p className="flex items-center gap-2 border-b border-border/70 px-4 py-3 text-sm font-semibold"><Icon className="size-4 text-[oklch(0.7_0.12_78)]" />{title}<span className="font-normal text-muted-foreground">· {sub}</span></p>
+      <p className="flex items-center gap-2 border-b border-border/70 px-4 py-3 text-sm font-semibold"><Icon className="size-4 text-(--staff-gold)" />{title}<span className="font-normal text-muted-foreground">· {sub}</span></p>
       <ul className="divide-y divide-border/50">{children}</ul>
     </section>
   );
@@ -125,7 +125,7 @@ function SupplierRow({ s, canEdit }: { s?: Setup["suppliers"][number]; canEdit: 
       {canEdit && <button type="button" aria-label={t("Edit {name}", { name: s.name })} onClick={() => setEdit(true)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"><Pencil className="size-3.5" /></button>}
     </li>
   ) : (
-    <li className="px-4 py-2.5"><button type="button" onClick={() => setEdit(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[oklch(0.6_0.12_78)] dark:text-[oklch(0.8_0.1_82)]"><Plus className="size-4" />{t("Add a supplier")}</button></li>
+    <li className="px-4 py-2.5"><button type="button" onClick={() => setEdit(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--staff-gold)"><Plus className="size-4" />{t("Add a supplier")}</button></li>
   );
   return (
     <li className="space-y-2 px-4 py-2.5">

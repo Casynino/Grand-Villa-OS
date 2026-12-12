@@ -259,7 +259,7 @@ export async function getArrivalsSummary(today: BusinessDate) {
   const translators = new Map(await Promise.all(LOCALES.map(async (l) => [l, await getTFor(l)] as const)));
   const people = expected.map((r) => {
     const t = translators.get(toLocale(r.guest.preferredLanguage) ?? "en")!;
-    // The arrival-day reminder, always in the one Vegas format (owner, 2026-10-06: no old short texts anywhere) — one writer, any language.
+    // The arrival-day reminder, always in the one house format (owner, 2026-10-06: no old short texts anywhere) — one writer, any language.
     const write = (t: T) => {
       const bookingUrl = origin ? langLink(`${origin}/booking/${encodeURIComponent(r.reference)}?token=${encodeURIComponent(r.manageToken)}`, t) : null;
       return r.kind === "MEETING" && r.rooms[0]

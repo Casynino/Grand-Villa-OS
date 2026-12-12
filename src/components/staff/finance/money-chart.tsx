@@ -22,7 +22,7 @@ function Tip({ active, payload, label }: { active?: boolean; payload?: { dataKey
       {([[EARNED, "income", INCOME], [SPENT, "expenses", EXPENSES], [RECEIVED_LABEL, "received", RECEIVED]] as const).map(([name, k, c]) => (
         <p key={k} className="flex items-center justify-between gap-4"><span className="flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: c }} />{t.ctx("finance", name)}</span><span className="font-semibold tabular-nums text-foreground">{tzs(v(k))}</span></p>
       ))}
-      <p className="mt-1 flex justify-between gap-4 border-t border-border pt-1"><span>{t.ctx("finance", "Result")}</span><span className={net >= 0 ? "font-semibold tabular-nums text-emerald-600 dark:text-emerald-400" : "font-semibold tabular-nums text-rose-600 dark:text-rose-400"}>{tzs(net)}</span></p>
+      <p className="mt-1 flex justify-between gap-4 border-t border-border pt-1"><span>{t.ctx("finance", "Result")}</span><span className={net >= 0 ? "font-semibold tabular-nums text-emerald-700" : "font-semibold tabular-nums text-rose-700"}>{tzs(net)}</span></p>
     </div>
   );
 }

@@ -74,7 +74,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-sky-400 to-indigo-600 text-white shadow-[0_10px_24px_-12px_rgb(14_165_233)]"><Inbox className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Online bookings")} · {t(user.roleName)}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Online bookings")} · {t(user.roleName)}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Online bookings")}</h1>
               <p className="text-xs text-muted-foreground">{watching ? t("Requests from the website and WhatsApp — how fast reception answers them and how many become bookings.") : t("Requests from the website and WhatsApp. Nothing here holds a room — call the customer, then confirm to make the booking.")}</p>
             </div>
@@ -87,12 +87,12 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <section className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-3">
           {[
-            { label: t("Received · {month}", { month: monthName }), value: String(stats.total), sub: t("{n} new right now", { n: stats.new }), icon: Inbox, tint: "bg-sky-500/15 text-sky-400" },
-            { label: t("Became bookings"), value: String(stats.converted), sub: stats.conversionRate != null ? t("{pct}% of requests", { pct: Math.round(stats.conversionRate) }) : t("none yet"), icon: CalendarCheck, tint: "bg-emerald-500/15 text-emerald-500", tone: "text-emerald-600 dark:text-emerald-400" },
-            { label: t("Waiting for an answer"), value: String(stats.openNow), sub: t("open, any month"), icon: Hourglass, tint: "bg-amber-500/15 text-amber-400", tone: stats.openNow ? "text-amber-600 dark:text-amber-300" : undefined },
-            { label: t("Average answer time"), value: avgMinutes == null ? "—" : avgMinutes < 60 ? t("{n} min", { n: avgMinutes }) : t("{n} h", { n: Math.round(avgMinutes / 6) / 10 }), sub: t("{n} answered", { n: answered.length }), icon: Timer, tint: "bg-violet-500/15 text-violet-400" },
-            { label: t("Value booked"), value: formatTZS(booked._sum.estimatedNet ?? 0), sub: t("estimated, from requests"), icon: Banknote, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.8_0.11_82)]" },
-            { label: t("Turned down · cancelled"), value: `${stats.rejected} · ${stats.cancelled}`, sub: t("this month"), icon: Ban, tint: "bg-rose-500/15 text-rose-400" },
+            { label: t("Received · {month}", { month: monthName }), value: String(stats.total), sub: t("{n} new right now", { n: stats.new }), icon: Inbox, tint: "bg-sky-500/15 text-sky-700" },
+            { label: t("Became bookings"), value: String(stats.converted), sub: stats.conversionRate != null ? t("{pct}% of requests", { pct: Math.round(stats.conversionRate) }) : t("none yet"), icon: CalendarCheck, tint: "bg-emerald-500/15 text-emerald-700", tone: "text-emerald-700" },
+            { label: t("Waiting for an answer"), value: String(stats.openNow), sub: t("open, any month"), icon: Hourglass, tint: "bg-amber-500/15 text-amber-700", tone: stats.openNow ? "text-amber-700" : undefined },
+            { label: t("Average answer time"), value: avgMinutes == null ? "—" : avgMinutes < 60 ? t("{n} min", { n: avgMinutes }) : t("{n} h", { n: Math.round(avgMinutes / 6) / 10 }), sub: t("{n} answered", { n: answered.length }), icon: Timer, tint: "bg-violet-500/15 text-violet-700" },
+            { label: t("Value booked"), value: formatTZS(booked._sum.estimatedNet ?? 0), sub: t("estimated, from requests"), icon: Banknote, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)" },
+            { label: t("Turned down · cancelled"), value: `${stats.rejected} · ${stats.cancelled}`, sub: t("this month"), icon: Ban, tint: "bg-rose-500/15 text-rose-700" },
           ].map((c) => (
             <div key={c.label} className="min-w-0 bg-card px-4 py-3.5">
               <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
@@ -103,7 +103,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
         </section>
         <section className="grid gap-4 rounded-3xl border border-border/70 bg-card p-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Where they come from")}</p>
+            <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Where they come from")}</p>
             {stats.bySource.length === 0 ? <p className="text-xs text-muted-foreground">{t("No requests this month.")}</p> : (
               <ul className="space-y-2">
                 {[...stats.bySource].sort((a, b) => b.count - a.count).map((x) => (
@@ -116,7 +116,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
             )}
           </div>
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Who answered")}</p>
+            <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Who answered")}</p>
             {stats.byHandler.length === 0 ? <p className="text-xs text-muted-foreground">{t("Nobody has answered one yet this month.")}</p> : (
               <ul className="space-y-1.5">
                 {stats.byHandler.map((x) => (
@@ -148,7 +148,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
                     </div>
                     <div className="flex items-center gap-3 sm:order-last">
                       <div className="flex flex-col items-end gap-1">
-                        <span className="rounded-full bg-orange-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 dark:text-orange-300">{t("Not paid · room not held")}</span>
+                        <span className="rounded-full bg-orange-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800">{t("Not paid · room not held")}</span>
                         <span className="text-xs font-semibold tabular-nums">{formatTZS(b.netAmount)}</span>
                       </div>
                       <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -219,7 +219,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
                   </div>
                   <div className="col-span-2 min-w-0 text-xs text-muted-foreground sm:col-span-1">
                     <p className="flex items-center gap-1.5 truncate"><Src className="size-3.5 shrink-0" aria-hidden="true" />{t(r.source.name)} · <span className="font-mono">{r.reference}</span></p>
-                    <p className="truncate">{isNew ? <span className="font-semibold text-amber-600 dark:text-amber-300">{t("waiting {time}", { time: ago(r.createdAt) })}</span> : t.dateTime(r.createdAt)}{r.assignedTo && ` · ${r.assignedTo.fullName.replace(/\s*\(.*\)/, "")}`}</p>
+                    <p className="truncate">{isNew ? <span className="font-semibold text-amber-700">{t("waiting {time}", { time: ago(r.createdAt) })}</span> : t.dateTime(r.createdAt)}{r.assignedTo && ` · ${r.assignedTo.fullName.replace(/\s*\(.*\)/, "")}`}</p>
                   </div>
                 </Link>
                 {opened && (

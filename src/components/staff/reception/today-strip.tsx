@@ -5,11 +5,11 @@ import { englishT, type T } from "@/i18n/translate";
 
 type Tone = "sky" | "rose" | "emerald" | "violet" | "amber";
 const TONE: Record<Tone, { icon: string; bar: string; glow: string; alert: string; solid: string }> = {
-  sky: { icon: "bg-sky-500/15 text-sky-600 dark:text-sky-300", bar: "bg-sky-500", glow: "from-sky-500/[0.07]", alert: "from-sky-500/[0.16] ring-sky-400/70", solid: "bg-sky-500 text-white" },
-  rose: { icon: "bg-rose-500/15 text-rose-600 dark:text-rose-300", bar: "bg-rose-500", glow: "from-rose-500/[0.07]", alert: "from-rose-500/[0.16] ring-rose-400/70", solid: "bg-rose-500 text-white" },
-  emerald: { icon: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300", bar: "bg-emerald-500", glow: "from-emerald-500/[0.07]", alert: "from-emerald-500/[0.16] ring-emerald-400/70", solid: "bg-emerald-500 text-white" },
-  violet: { icon: "bg-violet-500/15 text-violet-600 dark:text-violet-300", bar: "bg-violet-500", glow: "from-violet-500/[0.07]", alert: "from-violet-500/[0.16] ring-violet-400/70", solid: "bg-violet-500 text-white" },
-  amber: { icon: "bg-amber-500/15 text-amber-700 dark:text-amber-300", bar: "bg-amber-500", glow: "from-amber-500/[0.07]", alert: "from-amber-500/[0.16] ring-amber-400/70", solid: "bg-amber-500 text-black" },
+  sky: { icon: "bg-sky-500/15 text-sky-700", bar: "bg-sky-500", glow: "from-sky-500/[0.07]", alert: "from-sky-500/[0.16] ring-sky-400/70", solid: "bg-sky-500 text-white" },
+  rose: { icon: "bg-rose-500/15 text-rose-700", bar: "bg-rose-500", glow: "from-rose-500/[0.07]", alert: "from-rose-500/[0.16] ring-rose-400/70", solid: "bg-rose-500 text-white" },
+  emerald: { icon: "bg-emerald-500/15 text-emerald-700", bar: "bg-emerald-500", glow: "from-emerald-500/[0.07]", alert: "from-emerald-500/[0.16] ring-emerald-400/70", solid: "bg-emerald-500 text-white" },
+  violet: { icon: "bg-violet-500/15 text-violet-700", bar: "bg-violet-500", glow: "from-violet-500/[0.07]", alert: "from-violet-500/[0.16] ring-violet-400/70", solid: "bg-violet-500 text-white" },
+  amber: { icon: "bg-amber-500/15 text-amber-700", bar: "bg-amber-500", glow: "from-amber-500/[0.07]", alert: "from-amber-500/[0.16] ring-amber-400/70", solid: "bg-amber-500 text-black" },
 };
 
 export interface TodayPart {
@@ -47,7 +47,7 @@ export function TodayStrip({ parts, compact = false, t = englishT }: { parts: To
                 {p.alert ? <BellRing className="origin-top motion-safe:animate-[gvh-bell_1.2s_ease-in-out_infinite]" /> : p.icon}
                 {p.alert && <span className={cn("absolute -right-1 -top-1 size-2.5 rounded-full ring-2 ring-card motion-safe:animate-ping", tone.bar)} />}
               </span>
-              <span className={cn("truncate text-[11px] font-semibold uppercase tracking-[0.08em]", !compact && "sm:text-xs sm:tracking-[0.14em]", p.alert ? "text-foreground" : "text-muted-foreground")}>{p.label}</span>
+              <span className={cn("truncate text-xs font-semibold", !compact && "sm:text-xs sm:tracking-[0.14em]", p.alert ? "text-foreground" : "text-muted-foreground")}>{p.label}</span>
               {/* Small cards: the ringing bell and the glow say it — no room for the badge. */}
               {p.alert
                 ? !compact && <span className={cn("ml-auto hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:inline", tone.solid)}>{t("Tap to open")}</span>

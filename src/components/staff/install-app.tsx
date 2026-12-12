@@ -100,7 +100,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
 
   /** The three steps for this phone and browser: every browser words them a little differently, so each gets its own. */
   const steps = (): StepItem[] => {
-    const open: StepItem = { text: t.rich("Open <b>Vegas Hotel</b> from your home screen.", { b: bold }) };
+    const open: StepItem = { text: t.rich("Open <b>Grand Villa</b> from your home screen.", { b: bold }) };
     if (device.os === "ios") {
       return [
         {
@@ -110,7 +110,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
             : t.rich("Tap <b>Share</b> (address bar or menu).", { b: bold }),
         },
         { icon: SquarePlus, text: t.rich("Tap <b>Add to Home Screen</b>.", { b: bold }) },
-        { text: t.rich("Tap <b>Add</b>, then open <b>Vegas Hotel</b>.", { b: bold }) },
+        { text: t.rich("Tap <b>Add</b>, then open <b>Grand Villa</b>.", { b: bold }) },
       ];
     }
     switch (device.browser) {
@@ -185,7 +185,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
         role="dialog"
         aria-modal="true"
         aria-labelledby="vg-install-title"
-        className="relative w-full max-w-[17.5rem] rounded-2xl border border-white/[0.09] bg-[#15110a]/55 px-4 pb-1.5 pt-3 text-left shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] outline-none backdrop-blur-2xl backdrop-saturate-150"
+        className="relative w-full max-w-[17.5rem] rounded-2xl border border-white/[0.09] bg-[#131c14]/55 px-4 pb-1.5 pt-3 text-left shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] outline-none backdrop-blur-2xl backdrop-saturate-150"
       >
         <div className="flex items-center justify-between gap-3">
           <h2 id="vg-install-title" className="text-[14px] font-medium tracking-tight">{t("Use it like an app")}</h2>

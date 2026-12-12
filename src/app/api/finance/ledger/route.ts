@@ -36,6 +36,6 @@ export async function GET(req: Request) {
     `total,,,,,,,,${totals.income},${totals.expense},${totals.moneyIn},${totals.moneyOut},,net operating result ${totals.net}`,
   ];
   return new Response("﻿" + lines.join("\n"), {
-    headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="vegas-ledger-${from}-to-${to}.csv"`, "Cache-Control": "private, no-store" },
+    headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="grand-villa-ledger-${from}-to-${to}.csv"`, "Cache-Control": "private, no-store" },
   });
 }

@@ -116,9 +116,9 @@ export default async function ControlCentrePage() {
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
         <div className="relative flex min-w-0 items-center gap-3.5 px-4 py-4 sm:px-5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-slate-500 to-slate-800 text-white shadow-[0_10px_24px_-12px_rgb(30_41_59)]"><ShieldCheck className="size-6" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-slate-500 to-slate-800 text-white shadow-[0_10px_24px_-12px_rgb(33_51_36)]"><ShieldCheck className="size-6" /></span>
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Control centre")} · {t(user.roleName)}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{t("Control centre")} · {t(user.roleName)}</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("The system & the business rules")}</h1>
             <p className="text-xs text-muted-foreground">{t("Staff do the work, managers run the day — here the hotel is set up and governed. Every change is recorded.")}</p>
           </div>
@@ -136,12 +136,12 @@ export default async function ControlCentrePage() {
                 {rows.map((r) => (
                   <li key={r.title}>
                     <Link href={r.href} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/40">
-                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl bg-muted [&_svg]:size-4", r.warn && "bg-amber-500/15 text-amber-600")}><r.icon /></span>
+                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl bg-muted [&_svg]:size-4", r.warn && "bg-amber-500/15 text-amber-700")}><r.icon /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-medium">{r.title}</span>
                         <span className="block truncate text-[11px] text-muted-foreground">{r.sub}</span>
                       </span>
-                      {r.stat && <span className={cn("hidden max-w-[45%] truncate text-right text-[11px] tabular-nums sm:block", r.warn ? "font-semibold text-amber-600 dark:text-amber-400" : "text-muted-foreground")}>{r.stat}</span>}
+                      {r.stat && <span className={cn("hidden max-w-[45%] truncate text-right text-[11px] tabular-nums sm:block", r.warn ? "font-semibold text-amber-700" : "text-muted-foreground")}>{r.stat}</span>}
                       <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                     </Link>
                   </li>

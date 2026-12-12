@@ -60,10 +60,10 @@ const noop = () => () => {};
 const tick = (cb: () => void) => { const t = setInterval(cb, 30_000); return () => clearInterval(t); };
 const AREA: Record<string, string> = { INSIDE: msg("Inside"), OUTSIDE: msg("Outside") };
 const STATUS: Record<string, { label: string; tone: string }> = {
-  PENDING: { label: msg("New"), tone: "bg-sky-500/15 text-sky-300" }, ACCEPTED: { label: msg("Accepted"), tone: "bg-amber-500/15 text-amber-300" },
-  PREPARING: { label: msg("Preparing"), tone: "bg-amber-500/15 text-amber-300" }, READY: { label: msg("Ready to serve"), tone: "bg-emerald-500/15 text-emerald-300" },
-  OUT_FOR_DELIVERY: { label: msg("Serving"), tone: "bg-violet-500/15 text-violet-300" }, DELIVERED: { label: msg("Served"), tone: "bg-teal-500/15 text-teal-300" },
-  COMPLETED: { label: msg("Done"), tone: "bg-muted text-muted-foreground" }, COLLECTED: { label: msg("Done"), tone: "bg-muted text-muted-foreground" }, CANCELLED: { label: msg("Cancelled"), tone: "bg-rose-500/12 text-rose-300" },
+  PENDING: { label: msg("New"), tone: "bg-sky-500/15 text-sky-700" }, ACCEPTED: { label: msg("Accepted"), tone: "bg-amber-500/15 text-amber-700" },
+  PREPARING: { label: msg("Preparing"), tone: "bg-amber-500/15 text-amber-700" }, READY: { label: msg("Ready to serve"), tone: "bg-emerald-500/15 text-emerald-700" },
+  OUT_FOR_DELIVERY: { label: msg("Serving"), tone: "bg-violet-500/15 text-violet-700" }, DELIVERED: { label: msg("Served"), tone: "bg-teal-500/15 text-teal-700" },
+  COMPLETED: { label: msg("Done"), tone: "bg-muted text-muted-foreground" }, COLLECTED: { label: msg("Done"), tone: "bg-muted text-muted-foreground" }, CANCELLED: { label: msg("Cancelled"), tone: "bg-rose-500/12 text-rose-700" },
 };
 const ADDABLE = ["PENDING", "ACCEPTED", "PREPARING", "DELIVERED"];
 const clock = (t: T, iso: string) => new Date(iso).toLocaleTimeString(t.intl, { hour: "2-digit", minute: "2-digit" });
@@ -94,13 +94,13 @@ const since = (t: T, iso: string | null, nowMin: number) => {
 type TState = "free" | "reserved" | "seated" | "ordering" | "bill" | "paid" | "blocked";
 const STATE: Record<TState, { label: string; pill: string; dot: string; tile: string; chair: string; table: string; num: string }> = {
   free: { label: msg("Free"), pill: "bg-muted/70 text-muted-foreground", dot: "bg-muted-foreground/50", tile: "border-border/60 bg-card/80 hover:border-foreground/20", chair: "fill-muted-foreground/25 group-hover:fill-muted-foreground/40", table: "fill-white/[0.035] stroke-white/15 group-hover:stroke-white/25", num: "text-foreground/85" },
-  reserved: { label: msg("Reserved"), pill: "bg-violet-500/15 text-violet-300", dot: "bg-violet-400", tile: "border-violet-500/40 bg-linear-to-b from-violet-500/[0.09] to-card/80", chair: "fill-violet-400/55", table: "fill-violet-500/10 stroke-violet-400/55", num: "text-violet-100" },
-  seated: { label: msg("Seated"), pill: "bg-sky-500/15 text-sky-300", dot: "bg-sky-400", tile: "border-sky-500/40 bg-linear-to-b from-sky-500/[0.09] to-card/80", chair: "fill-sky-400/70", table: "fill-sky-500/12 stroke-sky-400/55", num: "text-sky-100" },
-  ordering: { label: msg("Ordering"), pill: "bg-emerald-500/15 text-emerald-300", dot: "bg-emerald-400", tile: "border-emerald-500/40 bg-linear-to-b from-emerald-500/[0.10] to-card/80", chair: "fill-emerald-400/75", table: "fill-emerald-500/15 stroke-emerald-400/60", num: "text-emerald-100" },
-  bill: { label: msg("Bill asked"), pill: "bg-amber-500/15 text-amber-300", dot: "bg-amber-400", tile: "border-amber-500/50 bg-linear-to-b from-amber-500/[0.12] to-card/80", chair: "fill-amber-400/75", table: "fill-amber-500/15 stroke-amber-400/60", num: "text-amber-100" },
-  paid: { label: msg("Paid · clear table"), pill: "bg-teal-500/15 text-teal-300", dot: "bg-teal-400", tile: "border-teal-500/40 bg-linear-to-b from-teal-500/[0.09] to-card/80", chair: "fill-teal-400/70", table: "fill-teal-500/12 stroke-teal-400/55", num: "text-teal-100" },
+  reserved: { label: msg("Reserved"), pill: "bg-violet-500/15 text-violet-700", dot: "bg-violet-400", tile: "border-violet-500/40 bg-linear-to-b from-violet-500/[0.09] to-card/80", chair: "fill-violet-400/55", table: "fill-violet-500/10 stroke-violet-400/55", num: "text-violet-100" },
+  seated: { label: msg("Seated"), pill: "bg-sky-500/15 text-sky-700", dot: "bg-sky-400", tile: "border-sky-500/40 bg-linear-to-b from-sky-500/[0.09] to-card/80", chair: "fill-sky-400/70", table: "fill-sky-500/12 stroke-sky-400/55", num: "text-sky-100" },
+  ordering: { label: msg("Ordering"), pill: "bg-emerald-500/15 text-emerald-700", dot: "bg-emerald-400", tile: "border-emerald-500/40 bg-linear-to-b from-emerald-500/[0.10] to-card/80", chair: "fill-emerald-400/75", table: "fill-emerald-500/15 stroke-emerald-400/60", num: "text-emerald-100" },
+  bill: { label: msg("Bill asked"), pill: "bg-amber-500/15 text-amber-700", dot: "bg-amber-400", tile: "border-amber-500/50 bg-linear-to-b from-amber-500/[0.12] to-card/80", chair: "fill-amber-400/75", table: "fill-amber-500/15 stroke-amber-400/60", num: "text-amber-100" },
+  paid: { label: msg("Paid · clear table"), pill: "bg-teal-500/15 text-teal-700", dot: "bg-teal-400", tile: "border-teal-500/40 bg-linear-to-b from-teal-500/[0.09] to-card/80", chair: "fill-teal-400/70", table: "fill-teal-500/12 stroke-teal-400/55", num: "text-teal-100" },
   // A manager blocked it for now: not available / under maintenance.
-  blocked: { label: msg("Not available"), pill: "bg-amber-500/12 text-amber-300", dot: "bg-amber-500", tile: "border-dashed border-amber-500/40 bg-card/60", chair: "fill-amber-400/20", table: "fill-amber-500/[0.06] stroke-amber-400/40", num: "text-amber-100/70" },
+  blocked: { label: msg("Not available"), pill: "bg-amber-500/12 text-amber-700", dot: "bg-amber-500", tile: "border-dashed border-amber-500/40 bg-card/60", chair: "fill-amber-400/20", table: "fill-amber-500/[0.06] stroke-amber-400/40", num: "text-amber-100/70" },
 };
 function stateOf(p: TablePlace): TState {
   const s = p.session;
@@ -133,13 +133,13 @@ const looseMoney = (orders: SessionOrder[]) => ({ paid: orders.reduce((t, o) => 
 /** The customer's room at the table: a small chip — "Room 305". */
 function RoomChip({ stays, className }: { stays: TableStay[]; className?: string }) {
   const t = useT();
-  return <span className={cn("inline-flex shrink-0 items-center gap-0.5 rounded-full bg-violet-500/15 px-1.5 py-px text-[10.5px] font-semibold text-violet-300", className)}><BedDouble className="size-3" />{t("Room {room}", { room: stayRooms(stays) })}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center gap-0.5 rounded-full bg-violet-500/15 px-1.5 py-px text-[10.5px] font-semibold text-violet-700", className)}><BedDouble className="size-3" />{t("Room {room}", { room: stayRooms(stays) })}</span>;
 }
 /** Who serves the table: "Waiter · Nino" (green when it is you) — or "No waiter yet". `dark` for the table window's header. */
 function WaiterChip({ w, mine, dark, className }: { w: Waiter | null; mine?: boolean; dark?: boolean; className?: string }) {
   const t = useT();
-  const tone = !w ? (dark ? "bg-amber-400/15 text-amber-200 ring-1 ring-amber-300/20" : "bg-amber-500/12 text-amber-300")
-    : mine ? (dark ? "bg-emerald-400/15 text-emerald-200 ring-1 ring-emerald-300/20" : "bg-emerald-500/15 text-emerald-300")
+  const tone = !w ? (dark ? "bg-amber-400/15 text-amber-700 ring-1 ring-amber-300/20" : "bg-amber-500/12 text-amber-700")
+    : mine ? (dark ? "bg-emerald-400/15 text-emerald-700 ring-1 ring-emerald-300/20" : "bg-emerald-500/15 text-emerald-700")
     : dark ? "bg-white/10 text-white/80 ring-1 ring-white/15" : "bg-muted/70 text-foreground/80";
   return (
     <span title={w ? (mine ? t("{name} serves this table (you)", { name: w.name }) : t("{name} serves this table", { name: w.name })) : t("Nobody is serving this table yet")}
@@ -246,18 +246,18 @@ export function TablesBoard({ places, hotel, phone, canManage, canSetUp = canMan
       <header className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-emerald-500/[0.08] blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[oklch(0.85_0.1_84)] to-[oklch(0.68_0.12_76)] text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-14px_oklch(0.7_0.12_80)]"><UtensilsCrossed className="size-5" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[oklch(0.2_0.03_60)]"><UtensilsCrossed className="size-5" /></span>
           <div className="min-w-[11rem] flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[oklch(0.8_0.11_82)]">{t("Restaurant")}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}</p>
             <h1 className="font-display text-[26px] font-semibold leading-tight">{t("Tables")}</h1>
           </div>
           <dl className="flex items-stretch divide-x divide-border/70 rounded-2xl bg-background/40 ring-1 ring-border/60 max-sm:w-full max-sm:[&>div]:flex-1">
             {[
-              { label: t("In use"), value: String(inUse.length), tone: inUse.length ? "text-emerald-300" : "text-muted-foreground/70" },
-              { label: t("Reserved"), value: String(reserved), tone: reserved ? "text-violet-300" : "text-muted-foreground/70" },
+              { label: t("In use"), value: String(inUse.length), tone: inUse.length ? "text-emerald-700" : "text-muted-foreground/70" },
+              { label: t("Reserved"), value: String(reserved), tone: reserved ? "text-violet-700" : "text-muted-foreground/70" },
               { label: t("Free"), value: String(spots.length - inUse.length - reserved - blockedCount), tone: "text-foreground" },
-              ...(blockedCount ? [{ label: t("Blocked"), value: String(blockedCount), tone: "text-amber-300" }] : []),
-              ...(money ? [{ label: can.pay ? t("To collect") : t("Unpaid"), value: toCollect ? `${num(Math.round(toCollect / 1000))}k` : "0", tone: toCollect ? "text-rose-300" : "text-muted-foreground/70" }] : []),
+              ...(blockedCount ? [{ label: t("Blocked"), value: String(blockedCount), tone: "text-amber-700" }] : []),
+              ...(money ? [{ label: can.pay ? t("To collect") : t("Unpaid"), value: toCollect ? `${num(Math.round(toCollect / 1000))}k` : "0", tone: toCollect ? "text-rose-700" : "text-muted-foreground/70" }] : []),
             ].map((x) => (
               <div key={x.label} className="px-2 py-2 text-center sm:px-4">
                 <dd className={cn("text-[22px] font-semibold leading-none tabular-nums", x.tone)}>{x.value}</dd>
@@ -295,7 +295,7 @@ export function TablesBoard({ places, hotel, phone, canManage, canSetUp = canMan
             <div key={area} className="relative flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-card/50">
               <div aria-hidden className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.055)_1px,transparent_0)] [background-size:22px_22px]" />
               <header className="relative flex items-center gap-3 border-b border-border/60 bg-card/70 px-4 py-3">
-                <span className="grid size-9 place-items-center rounded-xl bg-[oklch(0.72_0.12_80/0.14)] text-[oklch(0.84_0.11_82)] ring-1 ring-[oklch(0.72_0.12_80/0.3)]"><AreaIcon className="size-[18px]" /></span>
+                <span className="grid size-9 place-items-center rounded-xl bg-[oklch(0.72_0.12_80/0.14)] text-(--staff-gold) ring-1 ring-[oklch(0.72_0.12_80/0.3)]"><AreaIcon className="size-[18px]" /></span>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold leading-tight">{AREA[area] ? t(AREA[area]) : t("Other places")}</p>
                   <p className="text-[11px] text-muted-foreground">{t.plural(tbls.length, "{n} table", "{n} tables")}{counters.length ? ` · ${counters.length === 1 ? t("the counter") : t("{n} counters", { n: counters.length })}` : ""}</p>
@@ -369,7 +369,7 @@ function TableArt({ n, state, lit }: { n: number | null; state: TState; lit: num
       </svg>
       <span className="absolute inset-0 grid place-items-center">
         <span className="text-center leading-none">
-          <span className={cn("block text-[9px] font-semibold uppercase tracking-[0.24em]", on ? "opacity-80" : "text-muted-foreground/70", on && st.num)}>{t("Table")}</span>
+          <span className={cn("block text-xs font-semibold ", on ? "opacity-80" : "text-muted-foreground/70", on && st.num)}>{t("Table")}</span>
           <span className={cn("mt-0.5 block font-display text-[30px] font-semibold tabular-nums", st.num)}>{n}</span>
         </span>
       </span>
@@ -397,15 +397,15 @@ function TableTile({ c, i, nowMin, meId, onOpen }: { c: TablePlace; i: number; n
   const showWaiter = !!s || (!!waiter && state !== "blocked");
   return (
     <motion.button type="button" onClick={onOpen} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.025 }}
-      className={cn("group relative flex min-h-[188px] flex-col rounded-2xl border p-3 text-left transition hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-22px_rgba(0,0,0,0.95)]", st.tile, !c.qrActive && state === "free" && "opacity-55")}>
+      className={cn("group relative flex min-h-[188px] flex-col rounded-2xl border p-3 text-left transition", st.tile, !c.qrActive && state === "free" && "opacity-55")}>
       <div className="flex items-center justify-between gap-2">
         <span className={cn("inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[10.5px] font-semibold", st.pill)}>
           <span className={cn("size-1.5 shrink-0 rounded-full", st.dot, (state === "bill" || state === "ordering") && "animate-pulse")} />
           <span className="truncate">{pill}</span>
         </span>
         {busy(c) && showMoney && (settled
-          ? <span title={settled} className="min-w-0 truncate text-[11.5px] font-semibold text-violet-300">{settled}</span>
-          : <span className={cn("shrink-0 text-[11.5px] font-semibold tabular-nums", due ? "text-rose-300" : "text-emerald-300")}>{due ? num(due) : t("Paid")}</span>)}
+          ? <span title={settled} className="min-w-0 truncate text-[11.5px] font-semibold text-violet-700">{settled}</span>
+          : <span className={cn("shrink-0 text-[11.5px] font-semibold tabular-nums", due ? "text-rose-700" : "text-emerald-700")}>{due ? num(due) : t("Paid")}</span>)}
       </div>
       <div className="flex flex-1 items-center py-2"><TableArt n={c.number} state={state} lit={s?.guestCount ?? (c.loose.length ? 2 : 0)} /></div>
       {s && s.stays.length > 0 ? (
@@ -432,20 +432,20 @@ function CounterTile({ c, nowMin, onOpen }: { c: TablePlace; nowMin: number; onO
   const crowd = peopleOf(c.loose, t("Customer"));
   return (
     <button type="button" onClick={onOpen}
-      className={cn("group relative flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition hover:-translate-y-0.5",
+      className={cn("group relative flex w-full items-center gap-4 rounded-2xl border p-3 text-left transition",
         on ? "border-emerald-500/40 bg-linear-to-r from-emerald-500/[0.10] to-card/80" : "border-border/60 bg-card/80 hover:border-foreground/20", !c.qrActive && "opacity-55")}>
-      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", on ? "bg-emerald-500/20 text-emerald-200" : "bg-muted text-muted-foreground")}><Store className="size-5" /></span>
+      <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", on ? "bg-emerald-500/20 text-emerald-700" : "bg-muted text-muted-foreground")}><Store className="size-5" /></span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">{t("Counter")}</p>
         <p className="truncate text-[11.5px] text-muted-foreground">{on ? `${people(t, crowd.length)} · ${crowd.slice(0, 3).map((x) => shortName(x.name)).join(", ")}${crowd.length > 3 ? ` +${crowd.length - 3}` : ""}${time ? ` · ${time}` : ""}` : c.qrActive ? t("Free · anyone can sit and order") : t("QR off")}</p>
       </div>
       <div aria-hidden className="hidden flex-1 flex-col gap-1.5 sm:flex">
-        <span className={cn("h-3 rounded-full", on ? "bg-emerald-500/25 ring-1 ring-emerald-400/40" : "bg-white/[0.05] ring-1 ring-white/12")} />
+        <span className={cn("h-3 rounded-full", on ? "bg-emerald-500/25 ring-1 ring-emerald-400/40" : "bg-muted ring-1 ring-border")} />
         <span className="flex justify-around px-3">{Array.from({ length: 6 }, (_, k) => <span key={k} className={cn("size-2.5 rounded-full", on && k < crowd.length ? "bg-emerald-400/75" : "bg-muted-foreground/25")} />)}</span>
       </div>
       <span className="shrink-0 text-right">
-        <span className={cn("block rounded-full px-2 py-0.5 text-[10.5px] font-semibold", on ? "bg-emerald-500/15 text-emerald-300" : "bg-muted/70 text-muted-foreground")}>{on ? t("{n} here", { n: crowd.length }) : t("Free")}</span>
-        {on && c.loose[0].total > 0 && <span className={cn("mt-1 block text-[11.5px] font-semibold tabular-nums", due ? "text-rose-300" : looseMoney(c.loose).onRoom ? "text-violet-300" : "text-emerald-300")}>{due ? num(due) : t(settledWord(looseMoney(c.loose)))}</span>}
+        <span className={cn("block rounded-full px-2 py-0.5 text-[10.5px] font-semibold", on ? "bg-emerald-500/15 text-emerald-700" : "bg-muted/70 text-muted-foreground")}>{on ? t("{n} here", { n: crowd.length }) : t("Free")}</span>
+        {on && c.loose[0].total > 0 && <span className={cn("mt-1 block text-[11.5px] font-semibold tabular-nums", due ? "text-rose-700" : looseMoney(c.loose).onRoom ? "text-violet-700" : "text-emerald-700")}>{due ? num(due) : t(settledWord(looseMoney(c.loose)))}</span>}
       </span>
     </button>
   );
@@ -473,14 +473,14 @@ function TableDialog({ c, places, hotel, phone, canManage, canSetUp, can, accoun
     <Dialog open onOpenChange={(v) => { if (!v) onClose(); }}>
       <DialogContent className="flex max-h-[92svh] flex-col gap-0 overflow-hidden p-0 max-md:overflow-y-auto sm:max-w-4xl">
         {/* Who and where */}
-        <div className="relative shrink-0 overflow-hidden bg-[#15110c] px-5 py-4 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-[#1d2a21] px-5 py-4 text-white">
           <div aria-hidden className={cn("pointer-events-none absolute -right-16 -top-20 size-56 rounded-full blur-3xl", glow)} />
           <div className="relative flex items-center gap-3.5 pr-8">
             <span className={cn("grid size-14 shrink-0 place-items-center rounded-2xl text-lg font-bold tabular-nums ring-1", state === "free" ? "bg-white/10 text-white/80 ring-white/15" : cn(STATE[state as TState].pill, "ring-white/10"))}>
               {c.kind === "TABLE" ? `T${c.number}` : isMain ? <QrCode className="size-6" /> : <Store className="size-6" />}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f0cf86]">
+              <p className="text-xs font-semibold text-(--staff-gold)">
                 {isMain ? t("The restaurant's own QR") : `${c.area ? areaName(t, c.area) : ""} · ${c.kind === "COUNTER" ? t("Counter") : t("Table")} · ${state === "paid" && held.onRoom ? t("{state} · clear table", { state: t(settledWord(held)) }) : t(STATE[state as TState].label)}`}
               </p>
               <DialogTitle className="mt-0.5 truncate text-2xl text-white">{isMain ? t("Restaurant QR") : s ? s.customer.name : title(c, t)}</DialogTitle>
@@ -497,8 +497,8 @@ function TableDialog({ c, places, hotel, phone, canManage, canSetUp, can, accoun
                 <p className="mt-1.5 flex flex-wrap gap-1.5">
                   {showWaiter && <WaiterChip w={waiter} mine={!!meId && waiter?.id === meId} dark className="px-2 py-0.5 text-[11px]" />}
                   {s?.stays.map((x) => (
-                    <span key={x.id} className="inline-flex items-center gap-1 rounded-full bg-violet-400/15 px-2 py-0.5 text-[11px] font-semibold text-violet-200 ring-1 ring-violet-300/20">
-                      <BedDouble className="size-3" />{shortName(x.guestName)} · {t("Room {room}", { room: x.rooms })}{x.foodPayer && <span className="font-normal text-violet-200/70">· {t("{payer} food", { payer: x.foodPayer })}</span>}
+                    <span key={x.id} className="inline-flex items-center gap-1 rounded-full bg-violet-400/15 px-2 py-0.5 text-[11px] font-semibold text-violet-700 ring-1 ring-violet-300/20">
+                      <BedDouble className="size-3" />{shortName(x.guestName)} · {t("Room {room}", { room: x.rooms })}{x.foodPayer && <span className="font-normal text-violet-700">· {t("{payer} food", { payer: x.foodPayer })}</span>}
                     </span>
                   ))}
                 </p>
@@ -507,7 +507,7 @@ function TableDialog({ c, places, hotel, phone, canManage, canSetUp, can, accoun
             {showMoney && busy(c) ? (
               <div className="hidden shrink-0 text-right sm:block">
                 {/* Nothing to pay: paid, or on the room bill — room money is never called paid */}
-                <p className={cn("text-[22px] font-semibold leading-none tabular-nums", dueOf(c) ? "text-rose-200" : held.onRoom && !held.paid ? "text-violet-200" : "text-emerald-200")}>{dueOf(c) ? num(dueOf(c)) : held.onRoom && !held.paid ? t("On the room") : t("Paid")}</p>
+                <p className={cn("text-[22px] font-semibold leading-none tabular-nums", dueOf(c) ? "text-rose-700" : held.onRoom && !held.paid ? "text-violet-700" : "text-emerald-700")}>{dueOf(c) ? num(dueOf(c)) : held.onRoom && !held.paid ? t("On the room") : t("Paid")}</p>
                 <p className="mt-1 text-[11px] text-white/55">{dueOf(c) ? t("TZS to pay") : held.onRoom ? (held.paid ? t("the rest on {bill}", { bill: roomBill(roomsOnBill(s ? s.orders : c.loose), t) }) : roomBill(roomsOnBill(s ? s.orders : c.loose), t)) : t("nothing to pay")}</p>
               </div>
             ) : (
@@ -585,9 +585,9 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
         {/* The customer */}
         <section className="rounded-2xl border border-border/70 bg-muted/15 p-3">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] font-display text-lg font-semibold text-[oklch(0.86_0.1_84)]">{s.customer.name.charAt(0).toUpperCase()}</span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] font-display text-lg font-semibold text-(--staff-gold)">{s.customer.name.charAt(0).toUpperCase()}</span>
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-sm font-semibold">{s.customer.name}{s.reservation && <span className="ml-1.5 rounded-full bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">{s.reservation}</span>}</p>
+              <p className="truncate text-sm font-semibold">{s.customer.name}{s.reservation && <span className="ml-1.5 rounded-full bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-700">{s.reservation}</span>}</p>
               {s.customer.phone ? <a href={`tel:${s.customer.phone}`} className="inline-flex items-center gap-1 text-xs tabular-nums text-muted-foreground hover:text-foreground"><Phone className="size-3" />{s.customer.phone}</a> : <span className="text-xs text-muted-foreground">{t("Session {no}", { no: sessNo(s.number) })}</span>}
             </div>
             <span className="inline-flex items-center gap-1 rounded-xl border border-border px-1 py-0.5">
@@ -599,7 +599,7 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
           {(s.members.length > 1 || can.seat) && (
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-border/50 pt-2.5">
               {s.members.map((x) => (
-                <span key={x.id} className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]", x.primary ? "bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.86_0.1_84)]" : "bg-muted text-foreground/85")}>
+                <span key={x.id} className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px]", x.primary ? "bg-[oklch(0.72_0.12_80/0.16)] text-(--staff-gold)" : "bg-muted text-foreground/85")}>
                   {x.name}{x.primary && <span className="text-[9px] uppercase tracking-wider opacity-70">· {t("pays")}</span>}
                 </span>
               ))}
@@ -607,7 +607,7 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
             </div>
           )}
           {s.billRequestedAt && (
-            <p className={cn("mt-2.5 flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium", s.status === "PAID" ? "bg-teal-500/12 text-teal-200" : "bg-amber-500/12 text-amber-200")}>
+            <p className={cn("mt-2.5 flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium", s.status === "PAID" ? "bg-teal-500/12 text-teal-700" : "bg-amber-500/12 text-amber-700")}>
               <BellRing className="size-3.5" />{s.status === "PAID" ? (m.onRoom ? (m.paid ? t("Paid, the rest on {bill} — clear the table when they leave", { bill: roomBill(rooms, t) }) : t("All on {bill} — clear the table when they leave", { bill: roomBill(rooms, t) })) : t("Paid in full — clear the table when they leave"))
               : m.due ? (can.pay ? t("Bill asked at {time} — record the payment", { time: clock(t, s.billRequestedAt) }) : t("Bill asked at {time} — bring the payment to the Counter", { time: clock(t, s.billRequestedAt) })) : t("Done at {time} — clear the table when they leave", { time: clock(t, s.billRequestedAt) })}
             </p>
@@ -622,9 +622,9 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
           {[
             { k: t("Orders"), v: String(m.orders) }, { k: t("Items"), v: String(m.items) },
             ...(showMoney ? [
-              { k: t("Total"), v: num(m.total) }, { k: t("Paid"), v: num(m.paid), tone: m.paid ? "text-emerald-300" : "" },
-              ...(m.onRoom ? [{ k: onRoomBill(rooms, t), v: num(m.onRoom), tone: "text-violet-300" }] : []),
-              { k: t("To pay"), v: num(m.due), tone: m.due ? "text-rose-300" : "text-emerald-300" },
+              { k: t("Total"), v: num(m.total) }, { k: t("Paid"), v: num(m.paid), tone: m.paid ? "text-emerald-700" : "" },
+              ...(m.onRoom ? [{ k: onRoomBill(rooms, t), v: num(m.onRoom), tone: "text-violet-700" }] : []),
+              { k: t("To pay"), v: num(m.due), tone: m.due ? "text-rose-700" : "text-emerald-700" },
             ] : []),
           ].map((x) => (
             <div key={x.k} className="min-w-0 rounded-xl border border-border/60 bg-muted/10 px-2.5 py-2">
@@ -642,7 +642,7 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
 
         {/* The timeline */}
         <section className="rounded-2xl border border-border/60">
-          <button type="button" onClick={() => setTimeline(!timeline)} className="flex w-full items-center justify-between px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          <button type="button" onClick={() => setTimeline(!timeline)} className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-semibold text-muted-foreground">
             <span className="flex items-center gap-1.5"><Clock className="size-3.5" />{t("Timeline · {n}", { n: s.timeline.length })}</span><span>{timeline ? t("Hide") : t("Show")}</span>
           </button>
           {timeline && <Timeline items={s.timeline} />}
@@ -659,7 +659,7 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
         {/* BILL TO: pay at the restaurant (Take payment) — or the customer's own room */}
         {can.room && m.due > 0 && s.stays.length > 0 && <Pill onClick={() => setCharging("own")} tone="violet" icon={<BedDouble />}>{s.stays.length === 1 ? t("Charge to Room {room}", { room: s.stays[0].rooms }) : t("Charge to a room")}</Pill>}
         {can.room && can.stays && m.due > 0 && s.stays.length === 0 && (
-          <button type="button" onClick={() => setCharging("other")} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-violet-300 transition hover:bg-violet-500/10 hover:text-violet-200"><BedDouble className="size-3.5" />{t("Another guest's room…")}</button>
+          <button type="button" onClick={() => setCharging("other")} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-violet-700 transition hover:bg-violet-500/10 hover:text-violet-700"><BedDouble className="size-3.5" />{t("Another guest's room…")}</button>
         )}
         {can.pay && m.due > 0 && <Pill onClick={() => setPaying(true)} tone="emerald" solid icon={<Wallet />}>{t("Receive payment · {amount}", { amount: num(m.due) })}</Pill>}
         {/* A waiter never takes the payment here: the Restaurant Counter records it */}
@@ -732,11 +732,11 @@ function InCharge({ c, s, can, meId }: { c: TablePlace; s: SessionView; can: Can
   const who = w ? firstName(w.name) : "";
   return (
     <section className={cn("flex flex-wrap items-center gap-3 rounded-2xl border p-3", !w ? "border-amber-500/35 bg-amber-500/[0.07]" : mine ? "border-emerald-500/30 bg-emerald-500/[0.06]" : "border-border/70 bg-muted/10")}>
-      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", !w ? "bg-amber-500/15 text-amber-300" : mine ? "bg-emerald-500/15 text-emerald-300" : "bg-muted text-muted-foreground")}>
+      <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", !w ? "bg-amber-500/15 text-amber-700" : mine ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}>
         {w ? <UserRoundCheck className="size-[18px]" /> : <HandPlatter className="size-[18px]" />}
       </span>
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="flex items-center gap-1.5 text-sm font-semibold">{w ? t("Waiter · {name}", { name: who }) : t("No waiter yet")}{mine && <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">{t("You")}</span>}</p>
+        <p className="flex items-center gap-1.5 text-sm font-semibold">{w ? t("Waiter · {name}", { name: who }) : t("No waiter yet")}{mine && <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">{t("You")}</span>}</p>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {!w ? (device ? t("Nobody is serving this table yet — tap Serve and choose the waiter.") : t("Nobody is serving this table yet — serve it and its orders come to you."))
             : mine ? t("You're serving this table — its orders and the bill are with you.")
@@ -753,11 +753,11 @@ function InCharge({ c, s, can, meId }: { c: TablePlace; s: SessionView; can: Can
 
 type Tone = "gold" | "sky" | "amber" | "emerald" | "teal" | "rose" | "violet";
 const CHIP: Record<Tone, string> = {
-  gold: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.86_0.1_84)]", sky: "bg-sky-500/15 text-sky-300", amber: "bg-amber-500/15 text-amber-300",
-  emerald: "bg-emerald-500/15 text-emerald-300", teal: "bg-teal-500/15 text-teal-300", rose: "bg-rose-500/15 text-rose-300", violet: "bg-violet-500/15 text-violet-300",
+  gold: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)", sky: "bg-sky-500/15 text-sky-700", amber: "bg-amber-500/15 text-amber-700",
+  emerald: "bg-emerald-500/15 text-emerald-700", teal: "bg-teal-500/15 text-teal-700", rose: "bg-rose-500/15 text-rose-700", violet: "bg-violet-500/15 text-violet-700",
 };
 const SOLID: Partial<Record<Tone, string>> = {
-  gold: "bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 shadow-[0_8px_20px_-12px_oklch(0.7_0.12_80)] hover:brightness-105",
+  gold: "bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105",
   emerald: "bg-emerald-600 text-white shadow-[0_8px_20px_-12px_rgba(16,185,129,0.8)] hover:bg-emerald-500",
 };
 /** A slim pill with a round icon chip — the table's actions. */
@@ -793,23 +793,23 @@ function OrderBlock({ o, can, canTakeOff, onTakeOff, stays = [] }: { o: SessionO
         {o.items.map((l, k) => (
           <li key={l.id}>
             {rounds.length > 1 && (k === 0 || o.items[k - 1].round !== l.round) && (
-              <p className="bg-muted/20 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{l.round === 1 ? t("First order") : t("Added · round {n}", { n: l.round })}</p>
+              <p className="bg-muted/20 px-3.5 py-1 text-xs font-semibold text-muted-foreground">{l.round === 1 ? t("First order") : t("Added · round {n}", { n: l.round })}</p>
             )}
             <div className="flex items-center gap-3 px-3.5 py-2">
-              <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-[oklch(0.84_0.11_82)]">{l.qty}×</span>
+              <span className="w-7 shrink-0 text-sm font-semibold tabular-nums text-(--staff-gold)">{l.qty}×</span>
               <span className="min-w-0 flex-1">
                 <span className={cn("block truncate text-sm", cancelled && "line-through")}>{orderItemName(l, t)}</span>
                 {(l.made || l.paid) && (
                   <span className="mt-0.5 flex gap-1.5 text-[10.5px]">
-                    {l.made && <span className="inline-flex items-center gap-0.5 text-emerald-300/90"><Check className="size-3" />{t("Made")}</span>}
-                    {l.paid && <span className="text-sky-300/90">{t("Paid")}</span>}
+                    {l.made && <span className="inline-flex items-center gap-0.5 text-emerald-700"><Check className="size-3" />{t("Made")}</span>}
+                    {l.paid && <span className="text-sky-700">{t("Paid")}</span>}
                   </span>
                 )}
               </span>
               {l.total > 0 && <span className="shrink-0 text-sm tabular-nums text-foreground/90">{num(l.total)}</span>}
               {!["COMPLETED", "COLLECTED", "CANCELLED"].includes(o.status) && canTakeOff(l) ? (
                 <button type="button" onClick={() => onTakeOff(l)} aria-label={t("Remove {dish}", { dish: orderItemName(l, t) })} title={t("Remove from the order")}
-                  className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground/70 transition hover:bg-rose-500/12 hover:text-rose-300"><CircleMinus className="size-4" /></button>
+                  className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground/70 transition hover:bg-rose-500/12 hover:text-rose-700"><CircleMinus className="size-4" /></button>
               ) : can.remove ? <span className="size-8 shrink-0" /> : null}
             </div>
           </li>
@@ -817,12 +817,12 @@ function OrderBlock({ o, can, canTakeOff, onTakeOff, stays = [] }: { o: SessionO
       </ul>
       <footer className="flex flex-wrap items-center gap-1.5 border-t border-border/60 px-3.5 py-2.5">
         <Link href={`/staff/restaurant/orders/${o.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-muted"><History className="size-3.5" />{t("Open")}</Link>
-        {can.add && ADDABLE.includes(o.status) && <Link href={`/staff/restaurant/pos?add=${o.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-sky-500/12 px-2.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20"><Plus className="size-3.5" />{t("Add items")}</Link>}
-        {canChangeBill && <Button size="sm" variant="ghost" className="h-8 text-xs text-violet-300 hover:text-violet-200" aria-expanded={billing} onClick={() => setBilling(!billing)}><BedDouble />{t("Change who pays")}</Button>}
+        {can.add && ADDABLE.includes(o.status) && <Link href={`/staff/restaurant/pos?add=${o.id}`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-sky-500/12 px-2.5 text-xs font-semibold text-sky-700 hover:bg-sky-500/20"><Plus className="size-3.5" />{t("Add items")}</Link>}
+        {canChangeBill && <Button size="sm" variant="ghost" className="h-8 text-xs text-violet-700 hover:text-violet-700" aria-expanded={billing} onClick={() => setBilling(!billing)}><BedDouble />{t("Change who pays")}</Button>}
         {o.total > 0 && !cancelled && (
           <span className="ml-auto text-right text-sm font-semibold tabular-nums">
             {tzs(o.total)}
-            <span className={cn("ml-1.5 text-xs font-medium", o.onRoom ? "text-violet-300" : o.due ? "text-rose-300" : "text-emerald-300")}>· {o.onRoom ? onRoomBill(o.onRoom, t) : o.due ? t("{amount} to pay", { amount: num(o.due) }) : t("paid")}</span>
+            <span className={cn("ml-1.5 text-xs font-medium", o.onRoom ? "text-violet-700" : o.due ? "text-rose-700" : "text-emerald-700")}>· {o.onRoom ? onRoomBill(o.onRoom, t) : o.due ? t("{amount} to pay", { amount: num(o.due) }) : t("paid")}</span>
           </span>
         )}
       </footer>
@@ -842,7 +842,7 @@ export function Timeline({ items }: { items: SessionView["timeline"] }) {
           {/* Put on a room bill / taken off it: the bed, like a payment's dot */}
           <span className="flex w-3.5 shrink-0 justify-center">
             {x.kind === "CHARGED_TO_ROOM" || x.kind === "OFF_ROOM"
-              ? <BedDouble className={cn("mt-[3px] size-3.5", x.kind === "OFF_ROOM" ? "text-sky-300" : "text-violet-300")} />
+              ? <BedDouble className={cn("mt-[3px] size-3.5", x.kind === "OFF_ROOM" ? "text-sky-700" : "text-violet-700")} />
               : <span className={cn("mt-1.5 size-2 rounded-full", tone(x.kind))} />}
           </span>
           <span className="min-w-0 flex-1 leading-snug">{x.text}{x.by && <span className="text-xs text-muted-foreground"> · {x.by}</span>}{x.doneBy && <DoneByDeveloper text={x.doneBy} />}</span>
@@ -918,7 +918,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
           <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{can.decide ? t("Customers scan the table's QR and it becomes theirs — or a waiter seats them.") : t("Customers scan the table's QR and it becomes theirs — or seat them here.")}</p>
           <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
             <span className="inline-flex items-center gap-1 rounded-full bg-muted/70 px-2 py-0.5 text-muted-foreground"><Users className="size-3" />{t.plural(c.doneToday, "{n} customer today", "{n} customers today")}</span>
-            {r && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/12 px-2 py-0.5 text-violet-300"><CalendarClock className="size-3" />{r.holding ? t("Reserved {time}", { time: clock(t, r.at) }) : t("Next {time}", { time: clock(t, r.at) })} · {shortName(r.name)}</span>}
+            {r && <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/12 px-2 py-0.5 text-violet-700"><CalendarClock className="size-3" />{r.holding ? t("Reserved {time}", { time: clock(t, r.at) }) : t("Next {time}", { time: clock(t, r.at) })} · {shortName(r.name)}</span>}
           </div>
         </div>
       </section>
@@ -926,9 +926,9 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
       {/* The reservation that is due (or the next one) */}
       {r && (
         <section className={cn("flex flex-wrap items-center gap-3 rounded-2xl border p-3.5", r.holding ? "border-violet-500/45 bg-violet-500/[0.08]" : "border-border/70 bg-muted/10")}>
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-200"><CalendarClock className="size-5" /></span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-700"><CalendarClock className="size-5" /></span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-violet-300">{r.holding ? t("Reserved now") : t("Next reservation")} · {r.reference}</p>
+            <p className="text-xs font-semibold text-violet-700">{r.holding ? t("Reserved now") : t("Next reservation")} · {r.reference}</p>
             <p className="mt-0.5 truncate text-sm font-semibold">{r.name}</p>
             <p className="text-xs text-muted-foreground">{dayClock(t, r.at)} · {people(t, r.guests)}{r.phone ? ` · ${r.phone}` : ""}</p>
           </div>
@@ -943,7 +943,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
       {can.seat && !can.decide && (
         <section className="rounded-2xl border border-border/70 bg-muted/10 p-3.5 sm:p-4">
           <div className="flex items-start gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.86_0.1_84)]"><UserPlus className="size-[18px]" /></span>
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[oklch(0.72_0.12_80/0.16)] text-(--staff-gold)"><UserPlus className="size-[18px]" /></span>
             <div className="min-w-0">
               <h3 className="text-sm font-semibold">{t("Seat a customer")}</h3>
               <p className="text-xs text-muted-foreground">{t("Their phone number first — we know returning customers. The table is theirs until the bill is paid.")}</p>
@@ -964,7 +964,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
             <KnownCustomerNote phone={phone} lookup={known} className="sm:col-span-2" />
           </div>
           <div className="mt-3">
-            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("How many people?")}</p>
+            <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{t("How many people?")}</p>
             <div className="flex flex-wrap items-center gap-1.5">
               {[1, 2, 3, 4, 5, 6].map((k) => (
                 <button key={k} type="button" onClick={() => setGuests(k)} aria-pressed={guests === k}
@@ -979,7 +979,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
             </div>
           </div>
           <button type="button" disabled={pending || !ready} onClick={() => seat()}
-            className="mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-sm font-semibold text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-16px_oklch(0.7_0.12_80)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-40 disabled:shadow-none">
+            className="mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-40 disabled:shadow-none">
             {pending ? <Loader2 className="size-4 animate-spin" /> : <Users className="size-4" />}
             {ready ? t("Seat {name} · {people}", { name: name.trim().split(/\s+/)[0], people: people(t, guests) }) : t("Seat customer")}
           </button>
@@ -996,13 +996,13 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
       {can.seat && (
         <div className="grid gap-2 sm:grid-cols-2">
           <button type="button" onClick={onReserve} className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-muted/10 p-3 text-left transition hover:border-violet-400/50 hover:bg-violet-500/[0.06]">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-200"><CalendarPlus className="size-[18px]" /></span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-700"><CalendarPlus className="size-[18px]" /></span>
             <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("Reserve this table")}</span><span className="text-xs text-muted-foreground">{t("Book it for later")}</span></span>
             <ChevronRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5" />
           </button>
           {can.take && c.qrActive && (
             <Link href={`/staff/restaurant/pos?table=${c.id}`} className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-muted/10 p-3 transition hover:border-emerald-400/50 hover:bg-emerald-500/[0.06]">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-200"><ShoppingBag className="size-[18px]" /></span>
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-700"><ShoppingBag className="size-[18px]" /></span>
               <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm font-semibold">{t("New order here")}</span><span className="text-xs text-muted-foreground">{t("The first order seats them")}</span></span>
               <ChevronRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5" />
             </Link>
@@ -1014,7 +1014,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
       {/* Who sat here lately */}
       <section>
         <div className="mb-1.5 flex items-center justify-between">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t("Recently at this table")}</h3>
+          <h3 className="text-xs font-semibold text-muted-foreground">{t("Recently at this table")}</h3>
           {recent && recent.length > 0 && <button type="button" onClick={() => onHistory()} className="text-xs text-muted-foreground hover:text-foreground">{t("See all →")}</button>}
         </div>
         {recent === null ? (
@@ -1032,7 +1032,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
                     <span className="text-xs text-muted-foreground">{dayClock(t, x.startedAt)}{x.closedAt ? ` – ${clock(t, x.closedAt)}` : ""} · {people(t, x.guests)}</span>
                   </span>
                   {x.total > 0 && <span className="shrink-0 text-xs font-semibold tabular-nums">{num(x.total)}</span>}
-                  <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", x.status === "CLOSED" ? "bg-emerald-500/12 text-emerald-300" : "bg-muted text-muted-foreground")}>{x.status === "CLOSED" ? t("Done") : t("Left")}</span>
+                  <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", x.status === "CLOSED" ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{x.status === "CLOSED" ? t("Done") : t("Left")}</span>
                 </button>
               </li>
             ))}
@@ -1058,7 +1058,7 @@ function CounterBody({ c, can, accounts }: { c: TablePlace; can: Can; accounts: 
     <div className="space-y-3 p-4 sm:p-5 md:min-h-0 md:flex-1 md:overflow-y-auto">
       {can.decide && <BillDiscount orderIds={c.loose.map((o) => o.id)} due={c.loose.reduce((sum, o) => sum + o.due, 0)} />}
       <p className="flex items-start gap-2.5 rounded-2xl border border-border/60 bg-muted/10 px-3.5 py-2.5 text-xs leading-snug text-muted-foreground">
-        <Store className="mt-px size-4 shrink-0 text-[oklch(0.84_0.11_82)]" />
+        <Store className="mt-px size-4 shrink-0 text-(--staff-gold)" />
         {t("Anyone can sit at the counter. Each customer scans the counter's QR, gives their name and number once, and orders — everyone has their own orders and their own bill.")}
       </p>
       {crowd.length === 0 ? (
@@ -1071,7 +1071,7 @@ function CounterBody({ c, can, accounts }: { c: TablePlace; can: Can; accounts: 
         <PersonCard key={p.key} p={p} n={i + 1} can={can} canTakeOff={canTakeOff} onTakeOff={(order, line) => setTaking({ order, line })} onPay={() => setPaying(p)} />
       ))}
       {can.take && c.qrActive && (
-        <Link href={`/staff/restaurant/pos?table=${c.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
+        <Link href={`/staff/restaurant/pos?table=${c.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
           <ShoppingBag className="size-4" />{crowd.length ? t("New order for someone else") : t("New order here")}
         </Link>
       )}
@@ -1091,7 +1091,7 @@ function PersonCard({ p, n, can, canTakeOff, onTakeOff, onPay }: {
   return (
     <section className="overflow-hidden rounded-2xl border border-border/70 bg-muted/10">
       <div className="flex flex-wrap items-center gap-3 px-3.5 py-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] font-display text-lg font-semibold text-[oklch(0.86_0.1_84)]">{p.name.charAt(0).toUpperCase()}</span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] font-display text-lg font-semibold text-(--staff-gold)">{p.name.charAt(0).toUpperCase()}</span>
         <button type="button" onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left leading-tight">
           <span className="block truncate text-sm font-semibold">{p.name}</span>
           <span className="text-xs text-muted-foreground">{p.phone ? `${p.phone} · ` : ""}{t.plural(p.orders.length, "{n} order", "{n} orders")} · {t.plural(items, "{n} item", "{n} items")} · {t("since {time}", { time: clock(t, p.since) })}</span>
@@ -1099,7 +1099,7 @@ function PersonCard({ p, n, can, canTakeOff, onTakeOff, onPay }: {
         {p.total > 0 && (
           <span className="text-right leading-tight">
             <span className="block text-sm font-semibold tabular-nums">{num(p.total)}</span>
-            <span className={cn("text-[11px]", p.due ? "text-rose-300" : looseMoney(p.orders).onRoom ? "text-violet-300" : "text-emerald-300")}>{p.due ? t("{amount} to pay", { amount: num(p.due) }) : t(settledWord(looseMoney(p.orders)))}</span>
+            <span className={cn("text-[11px]", p.due ? "text-rose-700" : looseMoney(p.orders).onRoom ? "text-violet-700" : "text-emerald-700")}>{p.due ? t("{amount} to pay", { amount: num(p.due) }) : t(settledWord(looseMoney(p.orders)))}</span>
           </span>
         )}
         <div className="flex w-full gap-1.5 sm:w-auto">
@@ -1168,8 +1168,8 @@ function LooseBody({ c, can }: { c: TablePlace; can: Can }) {
         : c.loose.map((o) => <OrderBlock key={o.id} o={o} can={can} canTakeOff={canTakeOff} onTakeOff={(line) => setTaking({ order: o, line })} />)}
       {c.kind !== "MAIN" && (
         <div className="flex gap-2">
-          {c.loose.length > 0 && <Link href={`/staff/restaurant-bill?order=${c.loose[0].id}&scope=table`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[oklch(0.72_0.12_80/0.45)] text-sm font-semibold text-[oklch(0.86_0.1_84)] hover:bg-[oklch(0.72_0.12_80/0.1)]"><Receipt className="size-4" />{t("Bill")}</Link>}
-          {can.take && c.qrActive && <Link href={`/staff/restaurant/pos?table=${c.id}`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ShoppingBag className="size-4" />{t("New order here")}</Link>}
+          {c.loose.length > 0 && <Link href={`/staff/restaurant-bill?order=${c.loose[0].id}&scope=table`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[oklch(0.72_0.12_80/0.45)] text-sm font-semibold text-(--staff-gold) hover:bg-[oklch(0.72_0.12_80/0.1)]"><Receipt className="size-4" />{t("Bill")}</Link>}
+          {can.take && c.qrActive && <Link href={`/staff/restaurant/pos?table=${c.id}`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ShoppingBag className="size-4" />{t("New order here")}</Link>}
         </div>
       )}
       {taking && <TakeOff order={taking.order} line={taking.line} onClose={() => setTaking(null)} />}
@@ -1233,7 +1233,7 @@ function MoveTable({ s, from, places, onClose, onMoved }: { s: SessionView; from
         <div className="space-y-3">
           {areas.map((a) => (
             <div key={a}>
-              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{AREA[a] ? t(AREA[a]) : t("Other")}</p>
+              <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{AREA[a] ? t(AREA[a]) : t("Other")}</p>
               <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
                 {targets.filter((p) => (p.area ?? "") === a).map((p) => {
                   const st = stateOf(p);
@@ -1244,7 +1244,7 @@ function MoveTable({ s, from, places, onClose, onMoved }: { s: SessionView; from
                       className={cn("flex flex-col items-center rounded-xl border px-1 py-2 transition disabled:cursor-not-allowed disabled:opacity-40",
                         sel ? "border-[oklch(0.8_0.11_82)] bg-[oklch(0.72_0.12_80/0.16)] ring-2 ring-[oklch(0.8_0.11_82)]/40" : "border-border hover:bg-muted/50")}>
                       <span className="text-sm font-semibold">T{p.number}</span>
-                      <span className={cn("mt-0.5 text-[10px]", taken ? "text-rose-300" : st === "reserved" ? "text-violet-300" : "text-muted-foreground")}>{taken ? t("In use") : st === "reserved" ? t("Reserved") : t("Free")}</span>
+                      <span className={cn("mt-0.5 text-[10px]", taken ? "text-rose-700" : st === "reserved" ? "text-violet-700" : "text-muted-foreground")}>{taken ? t("In use") : st === "reserved" ? t("Reserved") : t("Free")}</span>
                     </button>
                   );
                 })}
@@ -1333,7 +1333,7 @@ function ClearTable({ s, onClose }: { s: SessionView; onClose: () => void }) {
           {!none && (
             <dl className="grid grid-cols-3 gap-2 text-center">
               {[[msg("Orders"), String(s.money.orders)], [msg("Total"), num(s.money.total)], [msg("To pay"), "0"]].map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-border/60 bg-muted/10 px-2 py-2"><dt className="text-[10.5px] text-muted-foreground">{t(k)}</dt><dd className={cn("font-semibold tabular-nums", k === "To pay" && "text-emerald-300")}>{v}</dd></div>
+                <div key={k} className="rounded-xl border border-border/60 bg-muted/10 px-2 py-2"><dt className="text-[10.5px] text-muted-foreground">{t(k)}</dt><dd className={cn("font-semibold tabular-nums", k === "To pay" && "text-emerald-700")}>{v}</dd></div>
               ))}
             </dl>
           )}
@@ -1425,8 +1425,8 @@ function HistoryDialog({ c, startId, onClose }: { c: TablePlace; startId?: strin
             </DialogHeader>
             {openS.money.total > 0 && (
               <p className="text-sm">
-                {t.rich("Total <b>{total}</b> · paid <paid>{paid}</paid>", { b: (x) => <b className="tabular-nums">{x}</b>, paid: (x) => <b className="tabular-nums text-emerald-300">{x}</b> }, { total: tzs(openS.money.total), paid: tzs(openS.money.paid) })}
-                {openS.money.onRoom > 0 && <> · {t.rich("on {bill} <b>{amount}</b>", { b: (x) => <b className="tabular-nums text-violet-300">{x}</b> }, { bill: roomBill(roomsOnBill(openS.orders), t), amount: tzs(openS.money.onRoom) })}</>}
+                {t.rich("Total <b>{total}</b> · paid <paid>{paid}</paid>", { b: (x) => <b className="tabular-nums">{x}</b>, paid: (x) => <b className="tabular-nums text-emerald-700">{x}</b> }, { total: tzs(openS.money.total), paid: tzs(openS.money.paid) })}
+                {openS.money.onRoom > 0 && <> · {t.rich("on {bill} <b>{amount}</b>", { b: (x) => <b className="tabular-nums text-violet-700">{x}</b> }, { bill: roomBill(roomsOnBill(openS.orders), t), amount: tzs(openS.money.onRoom) })}</>}
               </p>
             )}
             <div className="space-y-2">{openS.orders.map((o) => <OrderBlock key={o.id} o={o} can={{ take: false, add: false, remove: false, void: false, seat: false, pay: false }} canTakeOff={() => false} onTakeOff={() => {}} />)}</div>
@@ -1451,7 +1451,7 @@ function HistoryDialog({ c, startId, onClose }: { c: TablePlace; startId?: strin
                           <span className="text-xs text-muted-foreground">{dayClock(t, r.startedAt)}{r.closedAt ? ` – ${clock(t, r.closedAt)}` : ""} · {people(t, r.guests)}{r.table !== c.name ? ` · ${t("moved to {table}", { table: t(r.table) })}` : ""}</span>
                         </span>
                         {r.total > 0 && <span className="shrink-0 text-xs font-semibold tabular-nums">{num(r.total)}</span>}
-                        <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", r.status === "CLOSED" ? "bg-emerald-500/12 text-emerald-300" : "bg-muted text-muted-foreground")}>{r.status === "CLOSED" ? t("Done") : t("Cancelled")}</span>
+                        <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold", r.status === "CLOSED" ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>{r.status === "CLOSED" ? t("Done") : t("Cancelled")}</span>
                         {loading === r.id && <Loader2 className="size-3.5 animate-spin" />}
                       </button>
                     </li>

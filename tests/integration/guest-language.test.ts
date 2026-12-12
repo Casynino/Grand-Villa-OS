@@ -9,7 +9,7 @@ beforeEach(resetBusinessData);
 
 const ARR = "2026-11-10", DEP = "2026-11-12";
 const NOW = eat("2026-11-01T10:00:00");
-const ORIGIN = "https://vegas.example";
+const ORIGIN = "https://villa.example";
 
 async function booking(fullName: string, phone: string) {
   const mgr = await managerActor();

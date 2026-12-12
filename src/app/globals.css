@@ -9,10 +9,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-inter);
-  --font-display: var(--font-cormorant);
+  --font-heading: var(--font-body);
+  --font-display: var(--font-title);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-ink: var(--ink);
@@ -78,20 +78,20 @@
 }
 
 :root {
-  --canvas: oklch(0.965 0.008 85);
+  --canvas: oklch(0.965 0.007 103);
   --background: oklch(0.985 0.003 85);
-  --foreground: oklch(0.18 0.015 265);
+  --foreground: oklch(0.2 0.015 150);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.22 0.02 265);
+  --primary: oklch(0.31 0.04 152);
   --primary-foreground: oklch(0.985 0 0);
-  --gold: oklch(0.72 0.12 80);
-  --gold-foreground: oklch(0.18 0.02 265);
-  --ink: oklch(0.16 0.02 265);
+  --gold: oklch(0.705 0.11 93);
+  --gold-foreground: oklch(0.2 0.02 150);
+  --ink: oklch(0.26 0.032 152);
   --success: oklch(0.6 0.15 150);
-  --warning: oklch(0.75 0.15 75);
+  --warning: oklch(0.735 0.138 93);
   --info: oklch(0.6 0.15 250);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -119,48 +119,7 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-  /* Staff night mode: warm "lobby at night" — charcoal with bronze, never blue-black. */
-  color-scheme: dark;
-  --canvas: oklch(0.145 0.008 70);
-  --background: oklch(0.17 0.009 70);
-  --foreground: oklch(0.95 0.01 85);
-  --card: oklch(0.195 0.011 70);
-  --card-foreground: oklch(0.95 0.01 85);
-  --popover: oklch(0.21 0.012 70);
-  --popover-foreground: oklch(0.95 0.01 85);
-  --primary: oklch(0.8 0.11 82);
-  --primary-foreground: oklch(0.18 0.02 70);
-  --gold: oklch(0.8 0.115 82);
-  --gold-foreground: oklch(0.18 0.02 70);
-  --ink: oklch(0.16 0.02 70);
-  --success: oklch(0.7 0.15 150);
-  --warning: oklch(0.8 0.15 75);
-  --info: oklch(0.7 0.13 250);
-  --secondary: oklch(0.25 0.012 70);
-  --secondary-foreground: oklch(0.95 0.01 85);
-  --muted: oklch(0.245 0.012 70);
-  --muted-foreground: oklch(0.7 0.015 80);
-  --accent: oklch(0.26 0.014 70);
-  --accent-foreground: oklch(0.95 0.01 85);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0.02 85 / 9%);
-  --input: oklch(1 0.02 85 / 14%);
-  --ring: oklch(0.8 0.11 82 / 60%);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.195 0.011 70);
-  --sidebar-foreground: oklch(0.95 0.01 85);
-  --sidebar-primary: oklch(0.8 0.11 82);
-  --sidebar-primary-foreground: oklch(0.18 0.02 70);
-  --sidebar-accent: oklch(0.26 0.014 70);
-  --sidebar-accent-foreground: oklch(0.95 0.01 85);
-  --sidebar-border: oklch(1 0 0 / 9%);
-  --sidebar-ring: oklch(0.8 0.11 82 / 60%);
-}
+
 
 @layer base {
   * {
@@ -320,7 +279,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 30px 80px -30px rgb(0 0 0 / 0.75);
 }
 .gvh-glass-dark {
-  background: linear-gradient(150deg, rgb(28 23 17 / 0.78), rgb(16 13 10 / 0.62));
+  background: linear-gradient(150deg, rgb(26 35 27 / 0.78), rgb(16 23 17 / 0.62));
   -webkit-backdrop-filter: blur(22px) saturate(130%);
   backdrop-filter: blur(22px) saturate(130%);
   border: 1px solid rgb(255 255 255 / 0.1);
@@ -391,53 +350,32 @@
 
 /* ─────────────── Public website: light / dark theme tokens ─────────────── */
 :root {
-  --pub-paper: #f5efe4;
-  --pub-paper-deep: #ece5d8;
+  --pub-paper: #f7f4ec;
+  --pub-paper-deep: #ebe7d9;
   --pub-panel: #ffffff;
-  --pub-tone: #15120e;
-  --pub-accent-ink: #6a521e;
+  --pub-tone: #23281d;
+  --pub-accent-ink: #6b5a1f;
 }
 :root[data-pub-theme="dark"] {
-  /* Paper/deep are a warmer, lighter espresso than night (#0f0c09), so the bands keep their rhythm. */
-  --pub-paper: #201a14;
-  --pub-paper-deep: #261f18;
-  --pub-panel: #2c251d;
-  --pub-tone: #f2ebdf;
-  --pub-accent-ink: #dcbd72;
+  /* Paper/deep are a warmer, lighter espresso than night (#0f1610), so the bands keep their rhythm. */
+  --pub-paper: #18211b;
+  --pub-paper-deep: #1d2821;
+  --pub-panel: #243029;
+  --pub-tone: #eeede1;
+  --pub-accent-ink: #d0bb75;
   color-scheme: dark;
 }
-/* Dark mode: light "paper" sections become night glass with a lit top edge and faint star-grid. */
-:root[data-pub-theme="dark"] .bg-paper { background-color: rgb(19 17 14 / 0.5); }
-:root[data-pub-theme="dark"] .bg-paper-deep { background-color: rgb(26 22 18 / 0.75); }
-:root[data-pub-theme="dark"] .bg-panel { background-color: rgb(29 25 20 / 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-:root[data-pub-theme="dark"] .bg-paper {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0),
-    radial-gradient(ellipse 60% 40% at 80% 0%, oklch(0.72 0.12 80 / 0.1), transparent 70%);
-  background-size: 28px 28px, 100% 100%;
-}
-@keyframes gvh-dash { to { stroke-dashoffset: -12; } }
-/* HUD panels over bright photography: same glass, a touch more smoke for legibility. */
-.gvh-glass.gvh-hud {
-  background: linear-gradient(140deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.03) 60%), rgb(13 11 8 / 0.38);
-}
 
-/* Night sky: full-width dark sections (and the footer) are slightly see-through
-   so the fixed night-sky backdrop (.pub-backdrop) shows behind them. Cards and tiles stay solid.
-   Older pages only — kit sections ([data-tone]) are opaque. */
-section:is([class~="bg-[#15120e]"], [class~="bg-[#0d0b08]"], [class~="bg-[#110e0b]"], [class~="bg-[#140f0a]"], [class~="bg-[#1a1510]"], [class~="bg-[#100d0a]"]),
-footer:is([class~="bg-[#100d0a]"], [class~="bg-[#15120e]"]) {
-  background-color: rgb(13 11 8 / 0.42);
-}
+@keyframes gvh-dash { to { stroke-dashoffset: -12; } }
 
 /* ─────────────── Public website: design system & site shell (src/components/public/kit) ───────────────
    Everything below is public-only: new --pub-* tokens, the .pub-site layout wrapper, [data-tone]
    sections, the fixed header and the reveal-on-scroll state. Staff, QR ordering, /pay and invoices
    never render these class names or attributes. Usage guide: src/components/public/kit/index.ts. */
 :root {
-  --pub-night: #0f0c09;
-  --pub-night-raised: #18130e;
-  --pub-on-night: #f3ece0;
+  --pub-night: #1d2a21;
+  --pub-night-raised: #26352b;
+  --pub-on-night: #f4f1e6;
   --pub-header-h: 4rem;
   /* Tone-aware ink (defaults = paper; [data-tone] sections redefine them). */
   --pub-fg: var(--pub-tone);
@@ -450,15 +388,14 @@ footer:is([class~="bg-[#100d0a]"], [class~="bg-[#15120e]"]) {
   --pub-field: var(--pub-panel);
   --pub-error-theme: #b42318;
   --pub-error: var(--pub-error-theme);
-  --pub-glow: oklch(0.72 0.12 80 / 0.1);
-  --pub-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Ccircle cx='123.1' cy='57.3' r='1.1' fill='%23f4efe6' fill-opacity='0.28'/%3E%3Ccircle cx='35.8' cy='221.5' r='0.9' fill='%23f0cf86' fill-opacity='0.38'/%3E%3Ccircle cx='158.9' cy='91.5' r='0.9' fill='%23f4efe6' fill-opacity='0.5'/%3E%3Ccircle cx='47.0' cy='84.8' r='1.1' fill='%23f0cf86' fill-opacity='0.6'/%3E%3Ccircle cx='222.5' cy='18.8' r='0.6' fill='%23f4efe6' fill-opacity='0.28'/%3E%3Ccircle cx='110.1' cy='54.8' r='0.5' fill='%23f4efe6' fill-opacity='0.59'/%3E%3Ccircle cx='259.2' cy='39.2' r='0.9' fill='%23f4efe6' fill-opacity='0.63'/%3E%3Ccircle cx='208.1' cy='23.9' r='0.5' fill='%23f4efe6' fill-opacity='0.62'/%3E%3Ccircle cx='202.1' cy='295.3' r='0.8' fill='%23f4efe6' fill-opacity='0.6'/%3E%3Ccircle cx='113.9' cy='301.9' r='1.1' fill='%23f0cf86' fill-opacity='0.72'/%3E%3Ccircle cx='114.1' cy='188.1' r='0.7' fill='%23f0cf86' fill-opacity='0.69'/%3E%3Ccircle cx='372.5' cy='44.9' r='0.8' fill='%23f4efe6' fill-opacity='0.35'/%3E%3Ccircle cx='354.6' cy='160.2' r='1.1' fill='%23f4efe6' fill-opacity='0.3'/%3E%3Ccircle cx='299.9' cy='311.0' r='0.7' fill='%23f4efe6' fill-opacity='0.67'/%3E%3Ccircle cx='220.4' cy='173.4' r='1.3' fill='%23f0cf86' fill-opacity='0.31'/%3E%3Ccircle cx='264.9' cy='24.7' r='1.1' fill='%23f4efe6' fill-opacity='0.67'/%3E%3Ccircle cx='377.4' cy='312.3' r='0.7' fill='%23f4efe6' fill-opacity='0.68'/%3E%3Ccircle cx='131.9' cy='357.4' r='0.7' fill='%23f0cf86' fill-opacity='0.35'/%3E%3Ccircle cx='22.4' cy='291.9' r='0.6' fill='%23f4efe6' fill-opacity='0.69'/%3E%3Ccircle cx='348.4' cy='188.7' r='0.6' fill='%23f4efe6' fill-opacity='0.52'/%3E%3Ccircle cx='335.7' cy='311.3' r='1.3' fill='%23f4efe6' fill-opacity='0.58'/%3E%3Ccircle cx='374.9' cy='259.4' r='0.8' fill='%23f0cf86' fill-opacity='0.82'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='610' height='610'%3E%3Ccircle cx='413.0' cy='478.8' r='0.9' fill='%23f0cf86' fill-opacity='0.32'/%3E%3Ccircle cx='211.8' cy='322.8' r='0.9' fill='%23f4efe6' fill-opacity='0.34'/%3E%3Ccircle cx='158.9' cy='199.7' r='0.7' fill='%23f4efe6' fill-opacity='0.75'/%3E%3Ccircle cx='547.3' cy='13.9' r='0.9' fill='%23f0cf86' fill-opacity='0.37'/%3E%3Ccircle cx='123.6' cy='330.9' r='0.8' fill='%23f0cf86' fill-opacity='0.77'/%3E%3Ccircle cx='60.1' cy='10.2' r='0.9' fill='%23f4efe6' fill-opacity='0.69'/%3E%3Ccircle cx='241.6' cy='401.6' r='0.7' fill='%23f4efe6' fill-opacity='0.59'/%3E%3Ccircle cx='96.7' cy='388.6' r='0.8' fill='%23f4efe6' fill-opacity='0.39'/%3E%3Ccircle cx='446.1' cy='488.9' r='0.8' fill='%23f0cf86' fill-opacity='0.36'/%3E%3Ccircle cx='300.9' cy='333.8' r='0.8' fill='%23f4efe6' fill-opacity='0.25'/%3E%3Ccircle cx='292.7' cy='73.1' r='0.8' fill='%23f4efe6' fill-opacity='0.74'/%3E%3Ccircle cx='261.3' cy='330.6' r='0.6' fill='%23f4efe6' fill-opacity='0.78'/%3E%3Ccircle cx='15.8' cy='229.7' r='0.5' fill='%23f4efe6' fill-opacity='0.66'/%3E%3Ccircle cx='570.6' cy='290.1' r='0.8' fill='%23f4efe6' fill-opacity='0.49'/%3E%3Ccircle cx='281.2' cy='183.7' r='1.1' fill='%23f0cf86' fill-opacity='0.71'/%3E%3Ccircle cx='189.9' cy='588.7' r='0.8' fill='%23f0cf86' fill-opacity='0.31'/%3E%3Ccircle cx='308.5' cy='400.4' r='0.5' fill='%23f4efe6' fill-opacity='0.36'/%3E%3Ccircle cx='46.0' cy='77.1' r='0.8' fill='%23f4efe6' fill-opacity='0.42'/%3E%3Ccircle cx='68.5' cy='378.4' r='1.1' fill='%23f4efe6' fill-opacity='0.74'/%3E%3Ccircle cx='577.1' cy='93.5' r='0.8' fill='%23f4efe6' fill-opacity='0.62'/%3E%3Ccircle cx='388.6' cy='24.0' r='0.9' fill='%23f4efe6' fill-opacity='0.6'/%3E%3Ccircle cx='128.5' cy='310.6' r='0.5' fill='%23f4efe6' fill-opacity='0.26'/%3E%3Ccircle cx='521.8' cy='39.1' r='0.7' fill='%23f4efe6' fill-opacity='0.56'/%3E%3Ccircle cx='82.9' cy='197.3' r='0.9' fill='%23f4efe6' fill-opacity='0.73'/%3E%3Ccircle cx='437.2' cy='450.1' r='0.7' fill='%23f4efe6' fill-opacity='0.63'/%3E%3Ccircle cx='174.1' cy='307.9' r='0.8' fill='%23f4efe6' fill-opacity='0.75'/%3E%3C/svg%3E");
+  --pub-glow: oklch(0.705 0.11 93 / 0.1);
 }
 @media (min-width: 1024px) {
-  :root { --pub-header-h: 5rem; }
+  :root { --pub-header-h: 5.25rem; }
 }
 :root[data-pub-theme="dark"] { --pub-error-theme: #f2a093; }
 /* Overscroll (iOS rubber band) shows the night tone instead of a white flash. */
-html:has(.pub-site) { background-color: var(--pub-night); }
+html:has(.pub-site) { background-color: var(--pub-paper); }
 
 /* Section tones. Zero specificity, so a page can still override with utilities. */
 :where([data-tone="paper"], [data-tone="deep"]) {
@@ -471,96 +408,31 @@ html:has(.pub-site) { background-color: var(--pub-night); }
   --pub-raised: var(--pub-panel);
   --pub-field: var(--pub-panel);
   --pub-error: var(--pub-error-theme);
-  --pub-glow: oklch(0.72 0.12 80 / 0.1);
+  --pub-glow: oklch(0.705 0.11 93 / 0.1);
 }
 :where([data-tone="deep"]) { --pub-surface: var(--pub-paper-deep); }
 :where([data-tone="night"]) {
   --pub-fg: var(--pub-on-night);
-  --pub-muted: rgb(243 236 224 / 0.7);
-  --pub-faint: rgb(243 236 224 / 0.48);
+  --pub-muted: rgb(239 238 226 / 0.7);
+  --pub-faint: rgb(239 238 226 / 0.48);
   --pub-line: rgb(255 255 255 / 0.12);
-  --pub-eyebrow: var(--gold);
+  --pub-eyebrow: #d8c078;
   --pub-surface: var(--pub-night);
   --pub-raised: var(--pub-night-raised);
   --pub-field: rgb(255 255 255 / 0.05);
   --pub-error: #f2a093;
-  --pub-glow: oklch(0.72 0.12 80 / 0.16);
+  --pub-glow: oklch(0.705 0.11 93 / 0.16);
   color-scheme: dark;
-}
-
-/* Static night sky behind the whole public site (replaces the animated canvas): two soft lights
-   and a fine star dust, painted once. Shows only through translucent sections and overscroll. */
-.pub-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  background-color: var(--pub-night);
-  background-image:
-    radial-gradient(70rem 42rem at 88% -12%, oklch(0.72 0.12 80 / 0.12), transparent 62%),
-    radial-gradient(60rem 46rem at -8% 108%, rgb(48 78 150 / 0.12), transparent 60%);
-}
-.pub-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-  background-image: var(--pub-stars);
-  background-size: 380px 380px, 610px 610px;
-}
-
-/* Section atmosphere: soft gold light from the top / bottom edge, or the night sky (stars + light). */
-.pub-glow-top::before,
-.pub-glow-bottom::before,
-.pub-sky::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.pub-glow-top::before { top: 0; height: min(40rem, 80%); background: radial-gradient(60% 100% at 72% 0%, var(--pub-glow), transparent 72%); }
-.pub-glow-bottom::before { bottom: 0; height: min(40rem, 80%); background: radial-gradient(60% 100% at 28% 100%, var(--pub-glow), transparent 72%); }
-.pub-sky::before {
-  inset-block: 0;
-  background-image: radial-gradient(55% 60% at 78% 0%, var(--pub-glow), transparent 70%), var(--pub-stars);
-  background-size: 100% 100%, 380px 380px, 610px 610px;
-  opacity: 0.75;
-  /* Stars only in the upper sky, fading out before the content below. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 85%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 85%);
 }
 
 /* Fixed site header: a soft scrim over hero photos at the top, smoked glass once the page scrolls
    (or always, when a page starts on a light block and marks it data-pub-header="solid"). */
-.pub-header {
-  background-image: linear-gradient(to bottom, rgb(11 9 6 / 0.6), rgb(11 9 6 / 0));
-  /* border-box: the scrim must not repeat into the 1px transparent border (it drew a dark line). */
-  background-origin: border-box;
-  background-repeat: no-repeat;
-  border-bottom: 1px solid transparent;
-  transition: background-color 400ms var(--ease-pub), border-color 400ms var(--ease-pub), box-shadow 400ms var(--ease-pub);
-}
-.pub-header[data-scrolled="true"],
-.pub-site:has([data-pub-header="solid"]) .pub-header {
-  /* Lacquered espresso: opaque enough that a cream band underneath never turns it taupe. */
-  background-color: rgb(18 14 10 / 0.88);
-  /* Glass: a faint top sheen and a warm lift towards the hairline. */
-  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.045), transparent 55%, rgb(227 189 106 / 0.035));
-  border-bottom-color: transparent;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 40px -30px rgb(0 0 0 / 0.9);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
-}
+
 @media (max-width: 639.98px) {
   /* A page with its own fixed bottom bar (room CTA, menu basket) marks it data-pub-bottom-bar:
      keep the footer's last line clear of it. Only the attribute counts (a closed sheet or dialog
      that happens to be fixed at bottom-0 is not a bar). */
   .pub-site:has([data-pub-bottom-bar]) .pub-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pub-header { transition: none; }
 }
 
 /* ── Buttons (kit/button.tsx): slim, quiet, tone-aware. Owner 2026-10-05: no big yellow blocks.
@@ -569,43 +441,45 @@ html:has(.pub-site) { background-color: var(--pub-night); }
    champagne text, a soft inner highlight and a faint gold glow on hover. ── */
 .pub-site,
 :where([data-tone="paper"], [data-tone="deep"]) {
-  --btn-bg: #1e1710;
-  --btn-bg-hover: #2a2017;
-  --btn-fg: #fbf6ec;
-  --btn-fg-hover: #ffffff;
-  --btn-edge: rgb(201 160 82 / 0.7);
-  --btn-edge-hover: rgb(214 176 98 / 0.95);
-  --btn-hi: inset 0 1px 0 rgb(255 255 255 / 0.09);
-  --btn-glow: 0 10px 24px -14px rgb(40 26 8 / 0.7);
+  --btn-bg: #23392b;
+  --btn-bg-hover: #2f4a39;
+  --btn-fg: #f7f4ec;
 }
 :where([data-tone="night"]),
-.pub-header,
-[data-glass="dock"],
 [data-pub-theme="dark"] .pub-site,
 :where([data-pub-theme="dark"] [data-tone="paper"], [data-pub-theme="dark"] [data-tone="deep"]) {
-  --btn-bg: rgb(255 255 255 / 0.03);
-  --btn-bg-hover: rgb(227 189 106 / 0.09);
-  --btn-fg: #efd8a4;
-  --btn-fg-hover: #fff4dc;
-  --btn-edge: rgb(227 189 106 / 0.6);
-  --btn-edge-hover: rgb(240 212 150 / 0.95);
-  --btn-hi: inset 0 1px 0 rgb(255 255 255 / 0.07);
-  --btn-glow: 0 0 0 3px rgb(227 189 106 / 0.07), 0 8px 26px -12px rgb(227 189 106 / 0.5);
+  --btn-bg: #f1ecdc;
+  --btn-bg-hover: #ffffff;
+  --btn-fg: #1d2a21;
 }
 @layer components {
-  .pub-btn-primary {
-    background-color: var(--btn-bg);
-    color: var(--btn-fg);
-    border: 1px solid var(--btn-edge);
-    box-shadow: var(--btn-hi);
-  }
-  .pub-btn-primary:hover {
-    background-color: var(--btn-bg-hover);
-    color: var(--btn-fg-hover);
-    border-color: var(--btn-edge-hover);
-    box-shadow: var(--btn-hi), var(--btn-glow);
-  }
+  .pub-btn-primary { background-color: var(--btn-bg); color: var(--btn-fg); }
+  .pub-btn-primary:hover { background-color: var(--btn-bg-hover); }
 }
+
+/* Header: a plain sheet of paper across the top, with a hairline once the page moves. */
+.pub-header {
+  --foreground: var(--pub-tone);
+  --muted-foreground: color-mix(in oklab, var(--pub-tone) 70%, transparent);
+  background-color: var(--pub-paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease-out;
+}
+.pub-header[data-scrolled="true"] { border-bottom-color: var(--pub-line); }
+
+/* Panels: solid surfaces with a fine border. */
+.pub-glass {
+  isolation: isolate;
+  background: var(--pub-night-raised);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+.pub-glass[data-glass="paper"] { background: var(--pub-panel); border-color: var(--pub-line); }
+
+/* The villa's arch, taken from the crest: round head, straight sides. */
+.pub-arch { border-radius: 999rem 999rem 0.375rem 0.375rem; overflow: hidden; }
+
+/* Marcellus has one weight; never let the browser fake a bold. */
+.font-display { font-synthesis: none; }
 
 /* Reveal on scroll, once (Reveal / StaggerItem). Only blocks that start below the fold are hidden,
    and only by JS — without JS, or with reduced motion, everything is simply there. */
@@ -630,477 +504,101 @@ html:has(.pub-site) { background-color: var(--pub-night); }
 }
 
 /* Viewfinder corners over a photo (MediaFrame corners) — the one quiet "futuristic" mark. */
-.pub-corners::after {
-  content: "";
-  position: absolute;
-  inset: 0.75rem;
-  z-index: 2;
-  pointer-events: none;
-  --c: rgb(240 214 160 / 0.75);
-  --l: 0.875rem;
-  background:
-    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
-}
 
-/* ─────────────── Public website: atmosphere system (kit/atmosphere.tsx · kit/hud.tsx · kit/motion) ───────────────
-   Every kit Section (and PageIntro, page heroes, the footer) paints a quiet, living background instead of a flat
-   colour: soft light (aurora on night, window light on paper), fine technical line work (blueprint grid on night,
-   topographic contours on paper), film grain, a diagonal light beam and a soft dissolve from the band above.
-   Everything is static paint (gradients + tiny SVG data URIs); the lights drift slowly ONLY while the band is on
-   screen ([data-live], set by PubRuntime) and only with motion allowed. Public-only names: .pub-atmo*, .pub-hud*,
-   .pub-glass, .pub-marquee*, .pub-shine, [data-spotlight], [data-rv-mask]. */
 .pub-site {
   /* Seamless 1200×900 contour tile (a static file, so only the public site fetches it). */
-  --pub-contours: url("/atmo/contours.svg");
   --pub-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.4 -1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --pub-marks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M80.5 73v15M73 80.5h15' stroke='%23000'/%3E%3Ccircle cx='80.5' cy='80.5' r='2.5' fill='none' stroke='%23000'/%3E%3C/svg%3E");
   --pub-reticle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23000'%3E%3Ccircle cx='200' cy='200' r='199' stroke-width='.8'/%3E%3Ccircle cx='200' cy='200' r='150' stroke-dasharray='1 5'/%3E%3Ccircle cx='200' cy='200' r='96' stroke-width='.8'/%3E%3Ccircle cx='200' cy='200' r='3'/%3E%3Cpath d='M399 200L384 200M398.2 217.3L394.3 217M396 234.6L392 233.9M392.2 251.5L383.5 249.2M387 268.1L383.2 266.7M380.4 284.1L376.7 282.4M372.3 299.5L364.5 295M363 314.1L359.7 311.8M352.4 327.9L349.4 325.3M340.7 340.7L330.1 330.1M327.9 352.4L325.3 349.4M314.1 363L311.8 359.7M299.5 372.3L295 364.5M284.1 380.4L282.4 376.7M268.1 387L266.7 383.2M251.5 392.2L249.2 383.5M234.6 396L233.9 392M217.3 398.2L217 394.3M200 399L200 384M182.7 398.2L183 394.3M165.4 396L166.1 392M148.5 392.2L150.8 383.5M131.9 387L133.3 383.2M115.9 380.4L117.6 376.7M100.5 372.3L105 364.5M85.9 363L88.2 359.7M72.1 352.4L74.7 349.4M59.3 340.7L69.9 330.1M47.6 327.9L50.6 325.3M37 314.1L40.3 311.8M27.7 299.5L35.5 295M19.6 284.1L23.3 282.4M13 268.1L16.8 266.7M7.8 251.5L16.5 249.2M4 234.6L8 233.9M1.8 217.3L5.7 217M1 200L16 200M1.8 182.7L5.7 183M4 165.4L8 166.1M7.8 148.5L16.5 150.8M13 131.9L16.8 133.3M19.6 115.9L23.3 117.6M27.7 100.5L35.5 105M37 85.9L40.3 88.2M47.6 72.1L50.6 74.7M59.3 59.3L69.9 69.9M72.1 47.6L74.7 50.6M85.9 37L88.2 40.3M100.5 27.7L105 35.5M115.9 19.6L117.6 23.3M131.9 13L133.3 16.8M148.5 7.8L150.8 16.5M165.4 4L166.1 8M182.7 1.8L183 5.7M200 1L200 16M217.3 1.8L217 5.7M234.6 4L233.9 8M251.5 7.8L249.2 16.5M268.1 13L266.7 16.8M284.1 19.6L282.4 23.3M299.5 27.7L295 35.5M314.1 37L311.8 40.3M327.9 47.6L325.3 50.6M340.7 59.3L330.1 69.9M352.4 72.1L349.4 74.7M363 85.9L359.7 88.2M372.3 100.5L364.5 105M380.4 115.9L376.7 117.6M387 131.9L383.2 133.3M392.2 148.5L383.5 150.8M396 165.4L392 166.1M398.2 182.7L394.3 183' stroke-width='.8'/%3E%3Cpath d='M200 0v40M200 360v40M0 200h40M360 200h40M200 150v-14M200 250v14M150 200h-14M250 200h14' stroke-width='.8'/%3E%3C/svg%3E");
   --atmo-seam-h: clamp(6rem, 12vw, 11rem);
 }
-/* Atmosphere colours per tone (light theme paper/deep, dark theme paper/deep, night). */
 :where([data-tone="paper"], [data-tone="deep"]) {
-  --atmo-a: rgb(255 252 243 / 0.95);
-  --atmo-b: oklch(0.84 0.09 82 / 0.34);
-  --atmo-c: oklch(0.86 0.05 52 / 0.4);
-  --atmo-line: rgb(146 108 40 / 0.24);
-  --atmo-line-soft: rgb(146 108 40 / 0.075);
-  --atmo-mark: rgb(146 108 40 / 0.42);
-  --atmo-grain-c: rgb(70 48 14 / 0.042);
-  --atmo-beam: rgb(255 253 246 / 0.62);
-  --atmo-shade: rgb(122 90 40 / 0.07);
+  --atmo-a: rgb(253 253 244 / 0.95);
+  --atmo-b: oklch(0.825 0.083 93 / 0.34);
+  --atmo-c: oklch(0.86 0.045 103 / 0.4);
+  --atmo-line: rgb(129 110 43 / 0.24);
+  --atmo-line-soft: rgb(129 110 43 / 0.075);
+  --atmo-mark: rgb(129 110 43 / 0.42);
+  --atmo-grain-c: rgb(58 53 24 / 0.042);
+  --atmo-beam: rgb(254 253 247 / 0.62);
+  --atmo-shade: rgb(106 91 40 / 0.07);
 }
 :where([data-tone="deep"]) {
-  --atmo-a: rgb(255 250 240 / 0.8);
-  --atmo-shade: rgb(110 80 34 / 0.09);
+  --atmo-a: rgb(252 251 241 / 0.8);
+  --atmo-shade: rgb(95 81 34 / 0.09);
 }
 :where([data-pub-theme="dark"] [data-tone="paper"], [data-pub-theme="dark"] [data-tone="deep"]) {
-  --atmo-a: oklch(0.74 0.12 80 / 0.16);
+  --atmo-a: oklch(0.725 0.11 93 / 0.16);
   --atmo-b: oklch(0.52 0.065 205 / 0.14);
-  --atmo-c: oklch(0.66 0.13 60 / 0.1);
-  --atmo-line: rgb(227 189 106 / 0.16);
-  --atmo-line-soft: rgb(227 189 106 / 0.05);
-  --atmo-mark: rgb(227 189 106 / 0.3);
-  --atmo-grain-c: rgb(255 240 210 / 0.03);
-  --atmo-beam: rgb(255 228 180 / 0.04);
+  --atmo-c: oklch(0.645 0.12 93 / 0.1);
+  --atmo-line: rgb(212 188 110 / 0.16);
+  --atmo-line-soft: rgb(212 188 110 / 0.05);
+  --atmo-mark: rgb(212 188 110 / 0.3);
+  --atmo-grain-c: rgb(246 243 214 / 0.03);
+  --atmo-beam: rgb(246 231 184 / 0.04);
   --atmo-shade: rgb(0 0 0 / 0.18);
 }
 :where([data-tone="night"]) {
-  --atmo-a: oklch(0.75 0.13 78 / 0.22);
+  --atmo-a: oklch(0.735 0.12 93 / 0.22);
   --atmo-b: oklch(0.5 0.075 205 / 0.22);
-  --atmo-c: oklch(0.66 0.14 56 / 0.15);
-  --atmo-line: rgb(227 189 106 / 0.09);
-  --atmo-line-soft: rgb(227 189 106 / 0.035);
-  --atmo-mark: rgb(227 189 106 / 0.22);
-  --atmo-grain-c: rgb(255 240 210 / 0.035);
-  --atmo-beam: rgb(255 226 170 / 0.055);
+  --atmo-c: oklch(0.645 0.129 93 / 0.15);
+  --atmo-line: rgb(212 188 110 / 0.09);
+  --atmo-line-soft: rgb(212 188 110 / 0.035);
+  --atmo-mark: rgb(212 188 110 / 0.22);
+  --atmo-grain-c: rgb(246 243 214 / 0.035);
+  --atmo-beam: rgb(246 229 175 / 0.055);
   --atmo-shade: rgb(0 0 0 / 0.28);
 }
 
-.pub-atmo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-  /* Layered paper: the band deepens a touch towards its foot. */
-  background-image: linear-gradient(to bottom, transparent 35%, var(--atmo-shade));
-}
-.pub-atmo > * { position: absolute; }
 /* Film grain (static): a noise tile used as a mask, so its colour follows the tone. */
-.pub-atmo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--atmo-grain-c);
-  -webkit-mask-image: var(--pub-grain);
-  mask-image: var(--pub-grain);
-  -webkit-mask-size: 220px 220px;
-  mask-size: 220px 220px;
-}
 
 /* Light: up to three large soft lights (gold / deep teal / amber on night; window light, gold haze, warm blush on paper). */
-.pub-atmo__light {
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--c), color-mix(in oklab, var(--c) 55%, transparent) 40%, color-mix(in oklab, var(--c) 18%, transparent) 70%, transparent);
-}
+
 /* Sizes are capped: an animated light is a GPU layer, so two moving lights per band, the third still. */
-.pub-atmo__light[data-l="1"] { --c: var(--atmo-a); --s: clamp(24rem, 62vw, 54rem); --x: var(--l1x, 84%); --y: var(--l1y, 6%); }
-.pub-atmo__light[data-l="2"] { --c: var(--atmo-b); --s: clamp(20rem, 48vw, 44rem); --x: var(--l2x, 4%); --y: var(--l2y, 80%); }
-.pub-atmo__light[data-l="3"] { --c: var(--atmo-c); --s: clamp(16rem, 40vw, 38rem); --x: var(--l3x, 46%); --y: var(--l3y, 110%); }
 
 /* Line work, faded towards the edges (focal point varies per band). */
-.pub-atmo__lines {
-  inset: 0;
-  /* Sized in lengths (not %), so tall bands get patches of line work, not wallpaper.
-     (Chrome rejects min()/clamp() that mix % and lengths in a gradient size.) */
-  --m1: radial-gradient(ellipse clamp(22rem, 72vw, 72rem) clamp(22rem, 52vw, 46rem) at var(--fx, 76%) var(--fy, 22%), #000 0%, rgb(0 0 0 / 0.62) 42%, transparent 80%);
-  --m2: radial-gradient(ellipse clamp(14rem, 36vw, 36rem) clamp(12rem, 26vw, 26rem) at calc(100% - var(--fx, 76%)) calc(100% - var(--fy, 22%)), rgb(0 0 0 / 0.75) 0%, transparent 78%);
-  -webkit-mask-image: var(--m1), var(--m2);
-  mask-image: var(--m1), var(--m2);
-  /* Tall bands (long lists): the two patches recur down the band (tiles of up to 90rem / 66rem,
-     out of step with each other); short bands get one tile = the band. */
-  -webkit-mask-size: 100% min(100%, 90rem), 100% min(100%, 66rem);
-  mask-size: 100% min(100%, 90rem), 100% min(100%, 66rem);
-  -webkit-mask-repeat: repeat-y;
-  mask-repeat: repeat-y;
-}
-.pub-atmo[data-level="calm"] .pub-atmo__lines { opacity: 0.7; }
-/* Blueprint: 1px major grid every 160px, a finer 32px grid, and a cross-hair at the major crossings —
-   only around the band's focal point (a survey mark, not wallpaper). */
-.pub-atmo__lines[data-p="grid"] {
-  background-image:
-    linear-gradient(var(--atmo-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--atmo-line) 1px, transparent 1px),
-    linear-gradient(var(--atmo-line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--atmo-line-soft) 1px, transparent 1px);
-  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
-  background-position: center;
-}
-.pub-atmo__lines[data-p="grid"]::after,
-.pub-atmo__lines[data-p="contour"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.pub-atmo__lines[data-p="grid"]::after {
-  background-color: var(--atmo-mark);
-  -webkit-mask-image: var(--pub-marks), radial-gradient(36rem 24rem at var(--fx, 76%) var(--fy, 22%), #000, transparent 75%);
-  mask-image: var(--pub-marks), radial-gradient(36rem 24rem at var(--fx, 76%) var(--fy, 22%), #000, transparent 75%);
-  -webkit-mask-size: 160px 160px, 100% 100%;
-  mask-size: 160px 160px, 100% 100%;
-  -webkit-mask-repeat: repeat, no-repeat;
-  mask-repeat: repeat, no-repeat;
-  -webkit-mask-position: calc(50% + 80px) calc(50% + 80px), 0 0;
-  mask-position: calc(50% + 80px) calc(50% + 80px), 0 0;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-/* Topographic contours: a seamless 1200×900 tile of iso-lines. */
-.pub-atmo__lines[data-p="contour"]::after {
-  background-color: var(--atmo-line);
-  -webkit-mask-image: var(--pub-contours);
-  mask-image: var(--pub-contours);
-  -webkit-mask-size: 1200px auto;
-  mask-size: 1200px auto;
-  -webkit-mask-position: var(--cpos, 0 0);
-  mask-position: var(--cpos, 0 0);
-}
-/* Night bands vary their line work by position (when the page left the pattern on "auto"):
-   blueprint grid → survey rings around the focal point → a night map of contours. Neighbouring
-   dark bands never repeat the same lattice. */
-[data-tone="night"]:nth-of-type(3n + 2) > .pub-atmo .pub-atmo__lines[data-p="grid"][data-auto] {
-  background-image:
-    repeating-radial-gradient(circle at var(--fx, 20%) var(--fy, 28%), transparent 0 95px, var(--atmo-line) 95px 96px),
-    linear-gradient(var(--atmo-line-soft), var(--atmo-line-soft)),
-    linear-gradient(var(--atmo-line-soft), var(--atmo-line-soft));
-  background-size: 100% 100%, 100% 1px, 1px 100%;
-  background-position: 0 0, 0 var(--fy, 28%), var(--fx, 20%) 0;
-  background-repeat: no-repeat;
-}
-[data-tone="night"]:nth-of-type(3n + 2) > .pub-atmo .pub-atmo__lines[data-p="grid"][data-auto]::after { display: none; }
-[data-tone="night"]:nth-of-type(3n) > .pub-atmo .pub-atmo__lines[data-p="grid"][data-auto] { background-image: none; }
-[data-tone="night"]:nth-of-type(3n) > .pub-atmo .pub-atmo__lines[data-p="grid"][data-auto]::after {
-  background-color: rgb(227 189 106 / 0.13);
-  -webkit-mask-image: var(--pub-contours);
-  mask-image: var(--pub-contours);
-  -webkit-mask-size: 1200px auto;
-  mask-size: 1200px auto;
-  -webkit-mask-repeat: repeat;
-  mask-repeat: repeat;
-  -webkit-mask-position: var(--cpos, 0 0);
-  mask-position: var(--cpos, 0 0);
-  -webkit-mask-composite: source-over;
-  mask-composite: add;
-}
-@media (max-width: 639.98px) {
-  .pub-atmo__lines[data-p="contour"]::after,
-  [data-tone="night"]:nth-of-type(3n) > .pub-atmo .pub-atmo__lines[data-p="grid"][data-auto]::after { -webkit-mask-size: 860px auto; mask-size: 860px auto; }
-  /* Phones: the line work fills the screen (one big patch), not a corner. */
-  .pub-atmo__lines {
-    --m1: radial-gradient(ellipse 36rem 32rem at var(--fx, 76%) var(--fy, 22%), #000, rgb(0 0 0 / 0.6) 45%, transparent 82%);
-  }
-  :where([data-tone="paper"]) { --atmo-line: rgb(146 108 40 / 0.3); }
-}
 
 /* A soft diagonal light beam (two parallel bands, like light through a tall window). */
-.pub-atmo__beam {
-  top: -12rem;
-  height: min(190%, 150rem);
-  left: var(--bx, 64%);
-  width: clamp(9rem, 24vw, 24rem);
-  rotate: 26deg;
-  background: linear-gradient(90deg, transparent, var(--atmo-beam) 30%, color-mix(in oklab, var(--atmo-beam) 45%, transparent) 55%, transparent 60%, transparent 76%, color-mix(in oklab, var(--atmo-beam) 70%, transparent) 82%, transparent 90%);
-}
-/* Survey reticle (rich bands): fine rings and degree ticks opposite the line work — the "satellite"
-   mark. It turns very slowly on desktop while the band is on screen. */
-.pub-atmo__reticle {
-  left: calc(100% - var(--fx, 76%));
-  top: calc(100% - var(--fy, 22%));
-  width: clamp(16rem, 34vw, 30rem);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background-color: var(--atmo-mark);
-  opacity: 0.55;
-  -webkit-mask: var(--pub-reticle) center / contain no-repeat;
-  mask: var(--pub-reticle) center / contain no-repeat;
-}
+
 /* Star dust (night bands that ask for it). */
-.pub-atmo__stars {
-  inset: 0;
-  background-image: var(--pub-stars);
-  background-size: 380px 380px, 610px 610px;
-  opacity: 0.7;
-  -webkit-mask-image: radial-gradient(ellipse 95% 70% at var(--fx, 76%) 0%, #000, transparent 78%);
-  mask-image: radial-gradient(ellipse 95% 70% at var(--fx, 76%) 0%, #000, transparent 78%);
-}
-/* HUD ruler in the left margin (rich night bands, desktop). */
-.pub-atmo__ruler { display: none; }
-@media (min-width: 1024px) {
-  .pub-atmo__ruler {
-    display: block;
-    top: 14%;
-    bottom: 14%;
-    left: 0.375rem;
-    width: 11px;
-    background:
-      repeating-linear-gradient(to bottom, var(--atmo-mark) 0 1px, transparent 1px 12px) right top / 5px 100% no-repeat,
-      repeating-linear-gradient(to bottom, var(--atmo-mark) 0 1px, transparent 1px 72px) right top / 11px 100% no-repeat,
-      linear-gradient(var(--atmo-line), var(--atmo-line)) right top / 1px 100% no-repeat;
-    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-    mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  }
-}
+
 /* Band joins. Night ↔ paper/deep: a crisp edge marked by a gold "horizon" hairline with a warm light
    spilling into the night band (never a cream mist: paper mixed into espresso reads as grey fog).
    Paper ↔ deep: the lower band starts in the upper band's colour and fades into its own. Night ↔ night:
    the shared edge fades to the plain night base on both sides (no step where the lights are cut).
    Works when the bands are siblings. */
-.pub-atmo__seam {
-  --e: var(--atmo-prev, transparent);
-  inset-inline: 0;
-  top: 0;
-  height: var(--atmo-seam-h);
-  background:
-    radial-gradient(60% 100% at 50% 0%, rgb(227 189 106 / calc(0.12 * var(--atmo-horizon, 0))), rgb(227 189 106 / calc(0.035 * var(--atmo-horizon, 0))) 45%, transparent 78%),
-    linear-gradient(to bottom, var(--e), color-mix(in oklab, var(--e) 55%, transparent) 35%, transparent);
-}
-.pub-atmo__seam[data-edge="bottom"] {
-  top: auto;
-  bottom: 0;
-  background: radial-gradient(60% 100% at 50% 100%, rgb(227 189 106 / calc(0.12 * var(--atmo-horizon-b, 0))), rgb(227 189 106 / calc(0.035 * var(--atmo-horizon-b, 0))) 45%, transparent 78%);
-}
-.pub-atmo__seam::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(80rem, 94%);
-  height: 2.75rem;
-  translate: -50% 0;
-  opacity: var(--atmo-horizon, 0);
-  background:
-    linear-gradient(90deg, transparent, rgb(200 160 80 / 0.5) 22%, rgb(236 202 132 / 0.95) 50%, rgb(200 160 80 / 0.5) 78%, transparent) top / 100% 1px no-repeat,
-    radial-gradient(42% 100% at 50% 0%, rgb(240 210 150 / 0.2), transparent) top / 100% 100% no-repeat;
-}
-.pub-atmo__seam[data-edge="bottom"]::after {
-  top: auto;
-  bottom: 0;
-  opacity: var(--atmo-horizon-b, 0);
-  background:
-    linear-gradient(90deg, transparent, rgb(200 160 80 / 0.5) 22%, rgb(236 202 132 / 0.95) 50%, rgb(200 160 80 / 0.5) 78%, transparent) bottom / 100% 1px no-repeat,
-    radial-gradient(42% 100% at 50% 100%, rgb(240 210 150 / 0.2), transparent) bottom / 100% 100% no-repeat;
-}
-[data-tone="paper"] + [data-tone="deep"] > .pub-atmo { --atmo-prev: var(--pub-paper); }
-[data-tone="deep"] + [data-tone="paper"] > .pub-atmo { --atmo-prev: var(--pub-paper-deep); }
-:is([data-tone="paper"], [data-tone="deep"]) + [data-tone="night"] > .pub-atmo { --atmo-horizon: 1; }
-[data-tone="night"]:has(+ :is([data-tone="paper"], [data-tone="deep"])) > .pub-atmo { --atmo-horizon-b: 1; }
+
 /* No darker foot where the next band continues in a light tone (paper ↔ deep), or in night. */
-:is([data-tone="paper"], [data-tone="deep"]):has(+ :is([data-tone="paper"], [data-tone="deep"])) > .pub-atmo,
-[data-tone="night"]:has(+ [data-tone="night"]) > .pub-atmo { background-image: none; }
-[data-tone="night"]:has(+ [data-tone="night"]) > .pub-atmo {
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
-}
-[data-tone="night"] + [data-tone="night"] > .pub-atmo {
-  -webkit-mask-image: linear-gradient(transparent, #000 9rem);
-  mask-image: linear-gradient(transparent, #000 9rem);
-}
-[data-tone="night"] + [data-tone="night"]:has(+ [data-tone="night"]) > .pub-atmo {
-  -webkit-mask-image: linear-gradient(transparent, #000 9rem, #000 calc(100% - 9rem), transparent);
-  mask-image: linear-gradient(transparent, #000 9rem, #000 calc(100% - 9rem), transparent);
-}
+
 /* The page's last band meets the footer (also night): no darker foot, its light fades out; the
    footer opens with the gold horizon. */
-#main > [data-tone]:last-child > .pub-atmo,
-#main > :last-child:not([data-tone]) > [data-tone]:last-child > .pub-atmo { background-image: none; }
-#main > [data-tone="night"]:last-child > .pub-atmo,
-#main > :last-child:not([data-tone]) > [data-tone="night"]:last-child > .pub-atmo {
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 9rem), transparent);
-}
-.pub-footer > .pub-atmo { --atmo-horizon: 1; }
+
 /* Over photography (heroes) the foot stays clean: titles sit there. */
-.pub-atmo[data-edges="top"] .pub-atmo__seam[data-edge="bottom"] { display: none; }
 
 /* Each band composes its light differently (by position among its siblings), so no two neighbours look alike. */
-[data-tone]:nth-of-type(3n + 2) > .pub-atmo {
-  --l1x: 10%; --l1y: 4%; --l2x: 94%; --l2y: 64%; --l3x: 38%; --l3y: -8%;
-  --bx: 14%; --fx: 20%; --fy: 28%; --cpos: 340px -120px;
-}
-[data-tone]:nth-of-type(3n) > .pub-atmo {
-  --l1x: 66%; --l1y: 98%; --l2x: 16%; --l2y: 8%; --l3x: 98%; --l3y: 28%;
-  --bx: 76%; --fx: 72%; --fy: 78%; --cpos: -260px 210px;
-}
 
 /* Living light: a very slow drift, only while the band is on screen. */
-@keyframes pub-light-a {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-9%, 6%, 0) scale(1.14); }
-  100% { transform: translate3d(7%, -5%, 0) scale(0.92); }
-}
-@keyframes pub-light-b {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(10%, -7%, 0) scale(0.9); }
-  100% { transform: translate3d(-7%, 8%, 0) scale(1.1); }
-}
-@keyframes pub-turn { to { transform: rotate(360deg); } }
-@keyframes pub-beam {
-  from { transform: translate3d(-6%, 0, 0); opacity: 0.7; }
-  to { transform: translate3d(8%, 0, 0); opacity: 1; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pub-atmo[data-live][data-motion] .pub-atmo__light[data-l="1"] { animation: pub-light-a 24s ease-in-out infinite alternate; }
-  .pub-atmo[data-live][data-motion] .pub-atmo__light[data-l="2"] { animation: pub-light-b 30s ease-in-out infinite alternate; }
-}
+
 /* A band carrying a glass panel keeps its lights still: drifting light under a backdrop blur makes the
    GPU re-blur the panel every frame. The band keeps its (static) light and line work. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-tone]:has(.pub-glass:not([data-glass="dock"])) > .pub-atmo .pub-atmo__light[data-l] { animation: none; }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .pub-atmo[data-live][data-motion] .pub-atmo__beam { animation: pub-beam 22s ease-in-out infinite alternate; }
-  .pub-atmo[data-live][data-motion] .pub-atmo__reticle { animation: pub-turn 240s linear infinite; }
-}
 
-/* ── HUD details ── */
 /* Thin gold corner brackets around media or panels (HudFrame, GlassPanel hud, heroes).
    --hud-o: offset outside the box (negative = inside); --hud-l: arm length; --hud-c: colour. */
 /* Position defaults live in the components layer so utilities (absolute, fixed…) still win. */
 @layer components {
   .pub-hud-frame, .pub-glass, [data-spotlight] { position: relative; }
 }
-.pub-hud-corners {
-  position: absolute;
-  inset: calc(var(--hud-o, 0.75rem) * -1);
-  z-index: 2;
-  pointer-events: none;
-  --c: var(--hud-c, rgb(227 189 106 / 0.8));
-  --l: var(--hud-l, 1rem);
-  background:
-    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
-}
-:is([data-tone="paper"], [data-tone="deep"]) > .pub-hud-corners,
-:is([data-tone="paper"], [data-tone="deep"]) :not([data-tone="night"]) > .pub-hud-corners { --c: var(--hud-c, color-mix(in oklab, var(--pub-eyebrow) 75%, transparent)); }
+
 /* Photo heroes: a viewfinder inset in the frame, the blueprint grid rising under the title, and one
    fine light that scans down the photo when the page opens. */
-.pub-atmo.pub-atmo--hero { --fx: 18%; --fy: 92%; }
-.pub-atmo--hero .pub-atmo__lines {
-  --m1: radial-gradient(ellipse clamp(20rem, 60vw, 56rem) clamp(12rem, 22vw, 24rem) at 16% 100%, #000, rgb(0 0 0 / 0.5) 45%, transparent 80%);
-  --m2: linear-gradient(transparent, transparent);
-}
-.pub-hero-scan { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
-@keyframes pub-hero-scan {
-  0% { transform: translateY(-100%); opacity: 0; }
-  10% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pub-hero-scan {
-    background: linear-gradient(to bottom, transparent 70%, rgb(227 189 106 / 0.06) 94%, rgb(244 216 150 / 0.55) 99.6%, transparent);
-    animation: pub-hero-scan 2.2s var(--ease-pub) 0.25s both;
-  }
-}
+
 /* LIVE dot: a tiny ring that breathes (opacity/scale only — negligible cost). */
-@keyframes pub-ping {
-  0% { transform: scale(1); opacity: 0.7; }
-  80%, 100% { transform: scale(2.6); opacity: 0; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pub-live-dot::after { animation: pub-ping 2.4s var(--ease-pub) infinite; }
-}
+
 /* Section index hairline: draws in as it enters (scroll-driven where supported, static otherwise). */
-@keyframes pub-draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .pub-draw-x {
-      transform-origin: left;
-      animation: pub-draw-x linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 35%;
-    }
-  }
-}
 
 /* ── Glass (GlassPanel): frosted panel floating over photography, 1px light edge, inner highlight. ── */
-.pub-glass {
-  isolation: isolate;
-  background: linear-gradient(155deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0.06)), rgb(14 11 8 / 0.46);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.15);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 30px 70px -32px rgb(0 0 0 / 0.75);
-}
-.pub-glass[data-glass="dock"] {
-  background: linear-gradient(155deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 50%, rgb(255 255 255 / 0.05)), rgb(16 13 10 / 0.8);
-  border-color: rgb(255 255 255 / 0.12);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 44px -14px rgb(0 0 0 / 0.7);
-}
-.pub-glass[data-glass="dense"] {
-  background: linear-gradient(155deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 46%, rgb(255 255 255 / 0.03)), rgb(14 11 8 / 0.8);
-}
-.pub-glass[data-glass="clear"] { background: linear-gradient(155deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04) 50%, rgb(255 255 255 / 0.08)), rgb(14 11 8 / 0.2); }
-.pub-glass[data-glass="paper"] {
-  background: linear-gradient(155deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.5) 55%, rgb(255 255 255 / 0.62));
-  border-color: rgb(255 255 255 / 0.85);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 28px 60px -34px rgb(60 40 10 / 0.45);
-}
-:root[data-pub-theme="dark"] .pub-glass[data-glass="paper"] {
-  background: linear-gradient(155deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02) 50%, rgb(255 255 255 / 0.04)), rgb(20 17 13 / 0.62);
-  border-color: rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 30px 70px -32px rgb(0 0 0 / 0.8);
-}
+
 /* Gold hairline along the top edge (::after — ::before belongs to the spotlight). */
-.pub-glass::after {
-  content: "";
-  position: absolute;
-  inset-inline: 12%;
-  top: -1px;
-  height: 1px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(240 214 160 / 0.75), transparent);
-}
 
 /* ── Cursor spotlight (data-spotlight; pointer tracked by PubRuntime, fine pointers only). ── */
 [data-spotlight]::before {
@@ -1112,11 +610,11 @@ html:has(.pub-site) { background-color: var(--pub-night); }
   pointer-events: none;
   opacity: 0;
   transition: opacity 450ms var(--ease-pub);
-  background: radial-gradient(var(--spot-r, 22rem) circle at var(--mx, 50%) var(--my, 50%), var(--spot-c, rgb(240 210 150 / 0.14)), transparent 62%);
+  background: radial-gradient(var(--spot-r, 22rem) circle at var(--mx, 50%) var(--my, 50%), var(--spot-c, rgb(226 209 151 / 0.14)), transparent 62%);
 }
 [data-spotlight="border"]::before {
   padding: 1px;
-  background: radial-gradient(var(--spot-r, 16rem) circle at var(--mx, 50%) var(--my, 50%), var(--spot-c, rgb(240 210 150 / 0.85)), transparent 65%);
+  background: radial-gradient(var(--spot-r, 16rem) circle at var(--mx, 50%) var(--my, 50%), var(--spot-c, rgb(226 209 151 / 0.85)), transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1124,29 +622,8 @@ html:has(.pub-site) { background-color: var(--pub-night); }
 [data-spotlight][data-spot-on]::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { [data-spotlight]::before { transition: none; } }
 
-/* ── Primary button shine: a highlight sweeps across once on hover. ── */
-.pub-shine { isolation: isolate; overflow: hidden; }
-.pub-shine::before {
-  content: "";
-  position: absolute;
-  inset: -1px auto -1px 0;
-  width: 45%;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.6) 50%, transparent);
-  transform: translateX(-120%) skewX(-18deg);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .pub-shine:hover::before,
-  .pub-shine:focus-visible::before { transform: translateX(330%) skewX(-18deg); transition: transform 900ms var(--ease-pub); }
-}
-
 /* ── Mask reveal (MaskReveal / MediaFrame reveal): a clip-path wipe as it enters, a scan line, a settle. ── */
-@keyframes pub-scan {
-  0% { transform: translateY(-2rem); opacity: 0; }
-  12% { opacity: 1; }
-  100% { transform: translateY(var(--scan-h, 100vh)); opacity: 0; }
-}
+
 @media (prefers-reduced-motion: no-preference) {
   /* The wipe clips the CHILD: the observed element keeps its full box (IntersectionObserver measures a
      target's own clip-path, so clipping the element itself would never "enter"), and no sliver shows. */
@@ -1171,114 +648,20 @@ html:has(.pub-site) { background-color: var(--pub-night); }
     height: 2rem;
     z-index: 4;
     pointer-events: none;
-    background: linear-gradient(to bottom, transparent, rgb(240 214 160 / 0.22) 85%, rgb(255 236 196 / 0.9) 96%, transparent);
+    background: linear-gradient(to bottom, transparent, rgb(228 212 160 / 0.22) 85%, rgb(250 238 200 / 0.9) 96%, transparent);
     animation: pub-scan 1.25s var(--ease-pub) both;
     animation-delay: calc(min(var(--reveal-i, 0), 6) * 70ms);
   }
 }
 
-/* ── Marquee: a slow outline-serif band; runs only while on screen. ── */
-@keyframes pub-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
-.pub-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.pub-marquee__track { display: flex; width: max-content; }
-.pub-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--outline-c, color-mix(in oklab, var(--pub-eyebrow) 70%, transparent));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pub-marquee[data-live] .pub-marquee__track { animation: pub-marquee var(--marquee-d, 60s) linear infinite; }
-  .pub-marquee[data-dir="right"][data-live] .pub-marquee__track { animation-direction: reverse; }
-}
-
 /* ── Header: gold hairline once scrolled + a reading-progress line (scroll-driven, no JS). ── */
-.pub-header::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1px;
-  height: 1px;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent, rgb(227 189 106 / 0.5) 22%, rgb(227 189 106 / 0.5) 78%, transparent);
-  transition: opacity 400ms var(--ease-pub);
-}
-.pub-header[data-scrolled="true"]::after,
-.pub-site:has([data-pub-header="solid"]) .pub-header::after { opacity: 1; }
-.pub-header__progress { display: none; }
-@keyframes pub-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .pub-header__progress {
-      display: block;
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 1px;
-      z-index: 1;
-      pointer-events: none;
-      transform-origin: left;
-      background: linear-gradient(90deg, rgb(227 189 106 / 0.2), rgb(244 216 150));
-      opacity: 0;
-      transition: opacity 400ms var(--ease-pub);
-      animation: pub-progress linear both;
-      animation-timeline: scroll(root);
-    }
-    .pub-header[data-scrolled="true"] .pub-header__progress { opacity: 1; }
-  }
-}
 
-/* ── Footer wordmark: the hotel's name as a huge, faint outline. ── */
-.pub-wordmark {
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 0.78;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(227 189 106 / 0.24);
-  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-  mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
-}
-
-/* The footer's reticle would cross the outline wordmark. */
-.pub-footer .pub-atmo__reticle { display: none; }
-
-/* ── Photo grade (MediaFrame by default, hero slides, gallery): tames saturated listing-photo colours
-   (electric blue throws, teal curtains, yellow walls) into the gold/espresso palette. Static: a CSS
-   filter on the image plus one soft-light veil. The lightbox stays ungraded (guests see the true photo). ── */
 /* In the components layer, so a filter utility on a particular image (saturate-*, grayscale…) still wins. */
-@layer components {
-  .pub-grade { filter: saturate(0.55) contrast(1.08) brightness(0.93) sepia(0.14); }
-  /* Dusk: for a bright daylight street photo inside a night band. */
-  .pub-grade.pub-grade--dusk { filter: saturate(0.55) contrast(1.06) brightness(0.8) sepia(0.24); }
-  .pub-grade-veil {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(120% 110% at 50% 42%, transparent 55%, rgb(10 7 3 / 0.3)),
-      linear-gradient(180deg, rgb(255 220 160 / 0.08), rgb(24 14 4 / 0.24));
-    mix-blend-mode: soft-light;
-  }
-  /* An amber tint in "color" mode: whites turn cream, electric blues and teals fall towards bronze. */
-  .pub-grade-tint {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: rgb(176 128 62 / 0.3);
-    mix-blend-mode: color;
-  }
-}
 
 /* Ordering pages: the dish showcase's story bars and the sliding strip of dishes. */
 @keyframes gvh-fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-@keyframes gvh-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 @keyframes gvh-pop {
   0% { transform: scale(1); }
@@ -1288,15 +671,15 @@ html:has(.pub-site) { background-color: var(--pub-night); }
 
 /* The restaurant ordering app (every QR, the public menu): warm cream, white cards, espresso ink, one gold accent. */
 .vr {
-  --vr-bg: #f6f1e9;
-  --vr-card: #fffdf9;
-  --vr-ink: #1d1712;
-  --vr-muted: #6f6457;
-  --vr-line: #e8dfd1;
-  --vr-gold: #d4a345;
-  --vr-gold-ink: #8a6420;
-  --vr-gold-soft: #f5ead2;
-  --vr-dark: #1d1712;
+  --vr-bg: #f3f2ea;
+  --vr-card: #fefdfa;
+  --vr-ink: #1b231c;
+  --vr-muted: #5f6657;
+  --vr-line: #e2e1d3;
+  --vr-gold: #c0a54b;
+  --vr-gold-ink: #796623;
+  --vr-gold-soft: #eeecd5;
+  --vr-dark: #1b231c;
   color-scheme: light;
 }
 
@@ -1324,10 +707,10 @@ html:has(.pub-site) { background-color: var(--pub-night); }
    The staff app runs edge to edge (viewport-fit=cover, src/lib/staff-viewport.ts). In the home-screen app on an iPhone the page runs under the
    status bar (black-translucent, white clock): this strip is that bar's own colour, so a page scrolling under it never collides with the clock.
    It has no height in a normal browser tab, where the browser draws its own bar. A phone turned sideways keeps the page clear of the notch. */
-.staff-status-strip { position: fixed; inset: 0 0 auto 0; z-index: 100; height: env(safe-area-inset-top, 0px); background: #0c0a07; pointer-events: none; }
+.staff-status-strip { position: fixed; inset: 0 0 auto 0; z-index: 100; height: env(safe-area-inset-top, 0px); background: #1d2a21; pointer-events: none; }
 @media print { .staff-status-strip { display: none; } }
 #staff-root { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-/* Pop-ups, menus and toasts are drawn outside #staff-root (in <body>), so the app-like touch rules are keyed on <html data-staff> (set by StaffDarkMode):
+/* Pop-ups, menus and toasts are drawn outside #staff-root (in <body>), so the app-like touch rules are keyed on <html data-staff> (set by StaffRoot):
    a double tap never zooms there either, a pop-up's scroll never carries on into the page behind it, and a long press on a button / tab / menu row does
    not select text or open the iPhone's link menu, as in an app. Fields and text stay selectable. */
 html[data-staff] { touch-action: manipulation; }
@@ -1381,50 +764,69 @@ html[data-staff] { scroll-padding-top: env(safe-area-inset-top, 0px); }
   min-height: 1.5em;
 }
 
-/* ───────── Glass sidebar (owner, 2026-11-08): the Target Express / Swift Cargo panel, copied in the hotel's own warm gold — a tall, very
-   round, frosted panel with a soft light at the top and a warm glow at the bottom; the open page is a thin gold bar with a gold
-   icon; the pages of a group hang off a thin branch line. Folds to an icon rail on a computer; the phone's drawer is the same panel. ───────── */
+/* ───────── Staff side menu: a solid villa-green panel on the left edge. The open page is a filled row with a gold icon. ───────── */
 .glass-panel {
-  --glass-line: rgba(255, 244, 224, 0.16);
-  --glass-text-dim: rgba(255, 244, 224, 0.5);
-  --glass-strong: #f6efe3;
-  --glass-text: #c5b9a5;
-  --glass-soft: #a39682;
-  --glass-icon: #8c7f6b;
-  --glass-gold: oklch(0.82 0.12 82);
+  --glass-line: rgb(240 236 220 / 0.14);
+  --glass-strong: #f7f3ea;
+  --glass-text: #d3d8cb;
+  --glass-soft: #a3ae9f;
+  --glass-gold: #d9c27a;
   position: relative;
-  border-radius: 2.25rem;
-  border: 1px solid rgba(255, 244, 224, 0.14);
-  background:
-    radial-gradient(120% 45% at 50% 0%, rgba(255, 244, 224, 0.1), transparent 70%),
-    radial-gradient(120% 50% at 50% 100%, rgba(217, 166, 70, 0.24), rgba(170, 96, 40, 0.07) 55%, transparent 80%),
-    rgba(27, 22, 18, 0.66);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
-  backdrop-filter: blur(26px) saturate(150%);
-  box-shadow: 0 26px 70px -26px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 244, 224, 0.13), inset 0 -1px 0 rgba(255, 244, 224, 0.04);
+  background: #1d2a21;
   color: var(--glass-text);
 }
-/* the phone's drawer lies over a dark backdrop, not the page: thicker glass so it reads clean */
-.glass-panel.glass-drawer { background-color: rgba(27, 22, 18, 0.94); }
 .glass-panel .g-strong { color: var(--glass-strong); }
 .glass-panel .g-text { color: var(--glass-text); }
-.glass-panel .g-soft { color: var(--glass-soft); }
-.glass-panel .g-icon { color: var(--glass-icon); }
+.glass-panel :is(.g-soft, .g-icon, .g-dim) { color: var(--glass-soft); }
 .glass-panel .g-gold { color: var(--glass-gold); }
-.glass-panel .g-dim { color: var(--glass-text-dim); }
 .glass-panel .g-hover:hover { color: var(--glass-strong); }
 .glass-panel .g-input::placeholder { color: var(--glass-soft); }
-/* the open page: no shape at all, only a thin gold bar on its left (the icon turns gold in the markup) */
-.glass-active { background: transparent; }
-.glass-active::before { content: ""; position: absolute; left: 0; top: 50%; height: 1.15rem; width: 3px; transform: translateY(-50%); border-radius: 3px; background: oklch(0.76 0.13 82); }
-.glass-row { transition: color 0.15s ease; }
-/* the search: a plain line, no box */
-.glass-field { background: transparent; box-shadow: inset 0 -1px 0 var(--glass-line); }
-.glass-kbd { background: transparent; box-shadow: none; }
-/* the round fold button, its label and the names beside the rail */
-.glass-chip { background: #261f19; color: #f1e8d8; }
-/* a group's pages hang off a thin line with a curved elbow at each one, like branches */
-.glass-tree { position: relative; border-left: 1px solid var(--glass-line); }
-.glass-tree > li { position: relative; }
-.glass-tree > li::before { content: ""; position: absolute; left: -1.05rem; top: 50%; width: 0.8rem; height: 0.8rem; border-left: 1px solid var(--glass-line); border-bottom: 1px solid var(--glass-line); border-bottom-left-radius: 0.65rem; transform: translateY(-88%); pointer-events: none; }
-.glass-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--glass-line), transparent); }
+.glass-active { background: #31443a; }
+.glass-row { transition: background-color 0.15s ease, color 0.15s ease; }
+.glass-row:hover { background: #26372c; }
+.glass-field { background: #26372c; border-radius: var(--radius-md, 0.4rem); }
+.glass-kbd { background: #31443a; }
+/* the fold button, its label and the names beside the rail */
+.glass-chip { background: #31443a; color: #f7f3ea; }
+.glass-tree { border-left: 1px solid var(--glass-line); }
+.glass-divider { height: 1px; background: var(--glass-line); }
+
+/* The staff workspace: ivory paper, white cards with a fine edge, small corners. Keyed on <html data-staff> too, for pop-ups drawn outside the shell. */
+.staff-ui, html[data-staff] {
+  --radius: 0.4rem;
+  --canvas: #f5f2ea;
+  --background: #fbf9f4;
+  --foreground: #1d2a21;
+  --card: #fff;
+  --card-foreground: #1d2a21;
+  --popover: #fff;
+  --popover-foreground: #1d2a21;
+  --primary: #1d2a21;
+  --primary-foreground: #f7f3ea;
+  --ink: #1d2a21;
+  --gold: #a98a3a;
+  --gold-foreground: #fff;
+  --secondary: #efebe0;
+  --secondary-foreground: #1d2a21;
+  --muted: #f1ede3;
+  --muted-foreground: #5f675d;
+  --accent: #efebe0;
+  --accent-foreground: #1d2a21;
+  --border: #e2dccd;
+  --input: #d5cdba;
+  --ring: #a98a3a;
+  color-scheme: light;
+}
+html[data-staff] body { background: var(--canvas); }
+.staff-ui, html[data-staff] { --staff-gold: #7d6a29; }
+/* A dark green band (pop-up heads, record heads): the same coloured words turn pale so they read on it. */
+.text-white:is([class*="bg-[#1d2a21]"], [class*="bg-[#0"], [class*="from-[#1"], [class*="from-[#0"]) {
+  --staff-gold: #e3cd88;
+  --color-emerald-700: var(--color-emerald-300);
+  --color-sky-700: var(--color-sky-300);
+  --color-rose-700: var(--color-rose-300);
+  --color-amber-700: var(--color-amber-300);
+  --color-violet-700: var(--color-violet-300);
+  --color-fuchsia-700: var(--color-fuchsia-300);
+  --color-teal-700: var(--color-teal-300);
+}

@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     return new Response(reportCsv(report), {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="vegas-${r}-${from}${to !== from ? `-to-${to}` : ""}.csv"`,
+        "Content-Disposition": `attachment; filename="grand-villa-${r}-${from}${to !== from ? `-to-${to}` : ""}.csv"`,
         "Cache-Control": "private, no-store",
       },
     });
@@ -78,7 +78,7 @@ export async function GET(req: Request) {
   return new Response(lines.join("\n"), {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="vegas-report-${from}-to-${to}.csv"`,
+      "Content-Disposition": `attachment; filename="grand-villa-report-${from}-to-${to}.csv"`,
       "Cache-Control": "private, no-store",
     },
   });

@@ -86,7 +86,7 @@ export default async function MeetingRoomPage() {
         </div>
         <span className="text-right text-sm tabular-nums">
           {formatTZS(r.netAmount)}
-          <span className={cn("block text-[11px]", owes ? "font-semibold text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>
+          <span className={cn("block text-[11px]", owes ? "font-semibold text-rose-700" : "text-muted-foreground")}>
             {owes ? t("owes {amount}", { amount: formatTZS(r.balanceAmount) }) : b.status === "CANCELLED" ? t("cancelled") : b.status === "NO_SHOW" ? t("no-show") : t("paid")}
           </span>
         </span>
@@ -110,7 +110,7 @@ export default async function MeetingRoomPage() {
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-emerald-400 to-teal-600 text-white shadow-[0_10px_24px_-12px_rgb(16_185_129)]"><Presentation className="size-6" /></span>
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Meeting room · {role}", { role: t(user.roleName) })}</p>
+              <p className="text-xs font-semibold text-(--staff-gold)">{t("Meeting room · {role}", { role: t(user.roleName) })}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Meeting room")}</h1>
               <p className="text-xs text-muted-foreground">{t("Booked by time · kept apart from guest-room occupancy")}</p>
             </div>
@@ -128,12 +128,12 @@ export default async function MeetingRoomPage() {
             { label: t("Bills still owed"), value: owedMonth, color: "#f43f5e" },
           ]}
           cells={[
-            { label: t("Hours used"), icon: <Hourglass />, tint: "bg-emerald-500/15 text-emerald-500", value: t("{h} h", { h: stats.bookedHours }), sub: t("of {h} open hours", { h: stats.openHours }) },
-            { label: t("Utilisation"), icon: <Timer />, tint: "bg-sky-500/15 text-sky-400", value: `${Math.round(stats.utilisation)}%`, bar: stats.utilisation, sub: t("08:00–20:00 days") },
-            { label: t("Average booking"), icon: <Tag />, tint: "bg-violet-500/15 text-violet-400", value: stats.bookings ? formatTZS(Math.round(stats.revenue / stats.bookings)) : t("None yet"), sub: t("income per booking") },
-            { label: t("Completed"), icon: <Users />, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.8_0.11_82)]", value: t("{done} of {total}", { done: stats.completed, total: stats.bookings }), sub: t("{n} still to come", { n: stats.upcoming }) },
-            { label: t("Cancelled · no-shows"), icon: <Ban />, tint: "bg-rose-500/15 text-rose-400", value: `${stats.cancelled} · ${stats.noShows}`, sub: t("this month") },
-            { label: t("Owed now"), icon: <Wallet />, tint: "bg-amber-500/15 text-amber-400", value: formatTZS(owedNow._sum.balanceAmount ?? 0), tone: owedNow._count ? "warn" : undefined, sub: t.plural(owedNow._count, "{n} meeting · all dates", "{n} meetings · all dates") },
+            { label: t("Hours used"), icon: <Hourglass />, tint: "bg-emerald-500/15 text-emerald-700", value: t("{h} h", { h: stats.bookedHours }), sub: t("of {h} open hours", { h: stats.openHours }) },
+            { label: t("Utilisation"), icon: <Timer />, tint: "bg-sky-500/15 text-sky-700", value: `${Math.round(stats.utilisation)}%`, bar: stats.utilisation, sub: t("08:00–20:00 days") },
+            { label: t("Average booking"), icon: <Tag />, tint: "bg-violet-500/15 text-violet-700", value: stats.bookings ? formatTZS(Math.round(stats.revenue / stats.bookings)) : t("None yet"), sub: t("income per booking") },
+            { label: t("Completed"), icon: <Users />, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)", value: t("{done} of {total}", { done: stats.completed, total: stats.bookings }), sub: t("{n} still to come", { n: stats.upcoming }) },
+            { label: t("Cancelled · no-shows"), icon: <Ban />, tint: "bg-rose-500/15 text-rose-700", value: `${stats.cancelled} · ${stats.noShows}`, sub: t("this month") },
+            { label: t("Owed now"), icon: <Wallet />, tint: "bg-amber-500/15 text-amber-700", value: formatTZS(owedNow._sum.balanceAmount ?? 0), tone: owedNow._count ? "warn" : undefined, sub: t.plural(owedNow._count, "{n} meeting · all dates", "{n} meetings · all dates") },
           ]} />
 
         {/* Now, next, and the last 14 days */}
@@ -169,7 +169,7 @@ export default async function MeetingRoomPage() {
             );
           })}
           <section className={BOX}>
-            <p className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
               <span className="flex items-center gap-1.5"><Clock className="size-3.5" />{t("Last 14 days · hours booked")}</span>
               <span className="normal-case tracking-normal tabular-nums">{t("{h} h", { h: Math.round(last14.reduce((n, x) => n + x.h, 0) * 10) / 10 })}</span>
             </p>

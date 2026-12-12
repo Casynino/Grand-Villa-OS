@@ -35,9 +35,9 @@ const DOT: Record<string, string> = {
 /** A coloured note in the dialog: the manager's note, a correction, a rejection. */
 function Notice({ tone, icon: I, title, children }: { tone: "rose" | "orange" | "sky" | "muted"; icon: React.ElementType; title: string; children?: React.ReactNode }) {
   const c = {
-    rose: "border-rose-500/40 bg-rose-500/[0.08] [&_svg]:text-rose-500 [&_b]:text-rose-700 dark:[&_b]:text-rose-300",
-    orange: "border-orange-500/40 bg-orange-500/[0.08] [&_svg]:text-orange-500 [&_b]:text-orange-700 dark:[&_b]:text-orange-300",
-    sky: "border-sky-500/30 bg-sky-500/[0.06] [&_svg]:text-sky-500 [&_b]:text-sky-700 dark:[&_b]:text-sky-300",
+    rose: "border-rose-500/40 bg-rose-500/[0.08] [&_svg]:text-rose-700 [&_b]:text-rose-700",
+    orange: "border-orange-500/40 bg-orange-500/[0.08] [&_svg]:text-orange-700 [&_b]:text-orange-700",
+    sky: "border-sky-500/30 bg-sky-500/[0.06] [&_svg]:text-sky-700 [&_b]:text-sky-700",
     muted: "border-border/70 bg-muted/30 [&_svg]:text-muted-foreground",
   }[tone];
   return (
@@ -55,7 +55,7 @@ export function Timeline({ events, simple }: { events: StockEventView[]; simple?
   if (!events.length) return null;
   return (
     <section>
-      <h3 className="flex items-center gap-2 text-sm font-semibold"><History className="size-4 text-amber-500" />{t("History")}</h3>
+      <h3 className="flex items-center gap-2 text-sm font-semibold"><History className="size-4 text-amber-700" />{t("History")}</h3>
       <ol className="mt-2 space-y-2.5 border-l border-border/70 pl-4">
         {events.map((e) => (
           <li key={e.id} className="relative">
@@ -135,7 +135,7 @@ export function RequestDialog({ r, me, groups, pics, hotel, today, options, onCl
     actions.push(<Button key="edit" variant="outline" className="h-11" disabled={pending} onClick={() => setMode("edit")}><Pencil />{t.ctx("stock", "Change")}</Button>);
   }
   if (["SUBMITTED", "SENT_BACK", "APPROVED"].includes(r.status) && me.reviewer) {
-    actions.push(<Button key="reject" variant="ghost" className="ml-auto h-11 text-rose-600 hover:text-rose-500 dark:text-rose-400 dark:hover:text-rose-300" disabled={pending} onClick={() => setAsking("reject")}><X />{t("Reject")}</Button>);
+    actions.push(<Button key="reject" variant="ghost" className="ml-auto h-11 text-rose-700 hover:text-rose-700" disabled={pending} onClick={() => setAsking("reject")}><X />{t("Reject")}</Button>);
   }
   if (["SUBMITTED", "SENT_BACK"].includes(r.status) && mine) {
     actions.push(<Button key="cancel" variant="ghost" className={cn("h-11 text-muted-foreground", !me.reviewer && "ml-auto")} disabled={pending} onClick={() => setAsking("cancel")}><Ban />{t("Cancel request")}</Button>);
@@ -180,12 +180,12 @@ export function RequestDialog({ r, me, groups, pics, hotel, today, options, onCl
         {/* The content has no padding (p-0): the band starts at the edge without the usual pull-out; mb-4 keeps the body off it. */}
         <DialogHeader icon={<ClipboardList />} eyebrow={t("Purchase request")} tone="amber" className="mx-0 mt-0 mb-4">
           {/* `dark`: on the dark band the status and urgent chips take their night-mode colours. */}
-          <DialogTitle className="dark flex flex-wrap items-center gap-2">
+          <DialogTitle className="flex flex-wrap items-center gap-2">
             <span className="font-mono">{r.number}</span><StatusChip status={r.status} simple={!me.reviewer && !me.buyer} />
-            {(r.urgent || r.priority === "HIGH") && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-600 dark:text-rose-300"><Flame className="size-3" />{r.urgent ? t("Urgent") : t("High")}</span>}
+            {(r.urgent || r.priority === "HIGH") && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700"><Flame className="size-3" />{r.urgent ? t("Urgent") : t("High")}</span>}
           </DialogTitle>
           <DialogDescription className="flex flex-wrap items-center gap-x-1.5">
-            <DeptIcon code={r.department} className="size-3.5" />{t(r.departmentName)} · {t("asked by {name}", { name: person(r.by) })}{r.byDoneBy ? <DoneByDeveloper text={r.byDoneBy} className="ml-0 text-violet-300" /> : null} · {when(r.at, t)}
+            <DeptIcon code={r.department} className="size-3.5" />{t(r.departmentName)} · {t("asked by {name}", { name: person(r.by) })}{r.byDoneBy ? <DoneByDeveloper text={r.byDoneBy} className="ml-0 text-violet-700" /> : null} · {when(r.at, t)}
             {r.neededBy && <> · {t("needed by {date}", { date: t.date(r.neededBy) })}</>}
           </DialogDescription>
         </DialogHeader>

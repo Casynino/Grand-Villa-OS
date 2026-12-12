@@ -92,7 +92,7 @@ const catalog: Catalog = {
   "Welcome to {hotel}! You’re checked in.": "欢迎入住{hotel}！您已办理入住。",
   "YOUR STAY": "您的住宿",
   "WI-FI": "Wi-Fi",
-  "EXPLORE VEGAS": "探索 VEGAS",
+  "EXPLORE THE HOTEL": "探索酒店",
   "See our menu, order food & drinks to your room, ask for anything and see your bill:": "查看菜单、点餐送至房间、提出任何需求并查看账单：",
   "Need anything during your stay? Call or WhatsApp Reception:": "住宿期间有任何需要？请致电或通过 WhatsApp 联系前台：",
   "Enjoy your stay at {hotel}!": "祝您在{hotel}入住愉快！",

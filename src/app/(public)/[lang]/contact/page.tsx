@@ -16,10 +16,8 @@ import {
   EditorialSplit,
   Eyebrow,
   GlassPanel,
-  HOTEL_COORDS,
-  Heading,
-  HudLabel,
-  InfoList,
+    Heading,
+    InfoList,
   LinkButton,
   Reveal,
   Section,
@@ -32,7 +30,6 @@ import { ClosingBand } from "@/components/public/closing-band";
 import { PageHero } from "@/components/public/page-hero";
 import { ChannelCards } from "@/components/public/services/channel-cards";
 import type { Channel } from "@/components/public/services/channel-list";
-import { MapConsole } from "@/components/public/services/map-console";
 import { MAP_LINK_URL } from "@/components/public/site-config";
 import { sendContactMessage } from "./actions";
 import { getT, pageLocale } from "@/i18n/server";
@@ -48,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 }
 
 /** The map is centred on the hotel's own listing, so the console's reticle sits on the hotel's pin. */
-const mapEmbed = (hotelName: string) => `https://www.google.com/maps?q=${encodeURIComponent(`${hotelName}, Mwenge, Dar es Salaam`)}&output=embed`;
+const mapEmbed = (hotelName: string) => `https://www.google.com/maps?q=${encodeURIComponent(`${hotelName}, Makumbusho, Dar es Salaam`)}&output=embed`;
 
 /**
  * Contact, calmly: the lobby photograph with the direct lines (call, WhatsApp, email — only what is set
@@ -110,47 +107,26 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
       {/* 01 · Write to us: the form in a glass console, beside the hours and the hotel's local time. */}
       <Section
         labelledBy="message-title"
-        marker={{ index: 1, label: t("Write to us"), aside: <HudLabel tick={false}>{t("We reply by phone, WhatsApp or email")}</HudLabel> }}
       >
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
             <SectionIntro
-              eyebrow={t("Send a message")}
               id="message-title"
-              title={t.rich("Call, message <accent>or write</accent>", { accent: (x) => <Accent>{x}</Accent> })}
+              title={settings.phone || settings.whatsapp ? t("Call, message or write") : t("Write to us")}
               lede={p.formIntro}
             />
-            <dl className={cn("mt-9 grid border-y border-pub-line sm:mt-10", settings.receptionHours && "grid-cols-2")}>
-              <div className="min-w-0 py-4 pr-4">
-                <dt>
-                  <HudLabel live>{t("Local time")}</HudLabel>
-                </dt>
-                <dd className="mt-2.5 font-display text-[2rem] leading-none text-pub-fg tabular-nums">
-                  <LocalTime initial={now} />
-                </dd>
-              </div>
-              {settings.receptionHours && (
-                <div className="min-w-0 border-l border-pub-line py-4 pl-4">
-                  <dt>
-                    <HudLabel>{t("Reception")}</HudLabel>
-                  </dt>
-                  <dd className="mt-2.5 font-display text-[2rem] leading-none text-pub-fg">{t(settings.receptionHours)}</dd>
-                </div>
-              )}
-            </dl>
-            <p className={cn(typeScale.small, "mt-5 text-pub-muted")}>
+            {(settings.phone || settings.whatsapp) && <p className={cn(typeScale.small, "mt-5 text-pub-muted")}>
               {settings.receptionHours
                 ? t("Reception is open {hours}. A call or a WhatsApp is the quickest way to reach us.", { hours: t(settings.receptionHours) })
                 : t("A call or a WhatsApp is the quickest way to reach us.")}
-            </p>
+            </p>}
           </div>
 
           <div id="message" className="min-w-0 scroll-mt-header lg:col-span-7 lg:col-start-6">
             <Reveal>
-              <GlassPanel variant="paper" padding="lg" rounded="lg" hud>
+              <GlassPanel variant="paper" padding="lg" rounded="lg">
                 <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-pub-line pb-5">
                   <Heading as="h3" size="subheading">{p.formTitle}</Heading>
-                  <HudLabel tick={false}>{HOTEL_COORDS.label}</HudLabel>
                 </div>
                 <ContactForm action={sendContactMessage} defaultSubject={subject} />
               </GlassPanel>
@@ -163,18 +139,18 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
       <Section
         pattern="grid"
         labelledBy="find-title"
-        marker={{ index: 2, label: t("Find us"), aside: <HudLabel tick={false}>{HOTEL_COORDS.label}</HudLabel> }}
       >
         <Reveal>
           <EditorialSplit
             layout="media-wide"
             media={
-              <MapConsole
+              <iframe
                 src={mapEmbed(settings.hotelName)}
-                title={t("Map showing {hotel} near Makumbusho, Mwenge, Dar es Salaam", { hotel: settings.hotelName })}
-                name={settings.hotelName}
-                coords={HOTEL_COORDS.label}
-                place="Makumbusho · Mwenge"
+                title={t("Map showing {hotel} near Makumbusho, Dar es Salaam", { hotel: settings.hotelName })}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="aspect-[4/3] w-full rounded-[0.375rem] border-0 bg-pub-fg/[0.06] sm:aspect-[16/10]"
               />
             }
           >
@@ -198,7 +174,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 { label: t("Check-in"), value: t("From {time}", { time: w.checkInTime }) },
                 { label: t("Check-out"), value: t("By {time}", { time: w.checkoutTime }) },
                 ...(settings.receptionHours ? [{ label: t("Reception"), value: t(settings.receptionHours) }] : []),
-                { label: t("Airport"), value: f(t("About {airportKm} km")) },
+                ...(c.facts.airportKm > 0 ? [{ label: t("Airport"), value: f(t("About {airportKm} km")) }] : []),
               ]}
             />
             <Actions className={rhythm.beforeActions}>
@@ -211,9 +187,8 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
       </Section>
 
       {/* What next: the closing moment over reception and its world clocks. */}
-      <ClosingBand image="/images/lobby/lobby-03.webp" focal="50% 35%" labelledBy="contact-cta">
+      <ClosingBand image="/images/hotel/reception.webp" focal="50% 35%" labelledBy="contact-cta">
         <SectionIntro
-            align="center"
             eyebrow={t("Book direct")}
             id="contact-cta"
             title={t.rich("Ready to stay <accent>with us?</accent>", { accent: (x) => <Accent>{x}</Accent> })}

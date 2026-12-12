@@ -69,7 +69,7 @@ export function CheckInWizard({ reservation: r, guest: initial }: { reservation:
     <div className="w-full space-y-4">
       <Link href="/staff/check-in" className={buttonVariants({ variant: "ghost", size: "sm" })}><ArrowLeft /> {t("Find another booking")}</Link>
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[oklch(0.55_0.1_75)]">{t("Check in")} · {r.reference} · {t(r.source)}</p>
+        <p className="text-xs font-semibold text-(--staff-gold)">{t("Check in")} · {r.reference} · {t(r.source)}</p>
         <h1 className="text-2xl font-semibold">{guest.fullName}</h1>
       </div>
 

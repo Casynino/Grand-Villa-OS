@@ -2,17 +2,20 @@ import type { HotelSettings } from "@/generated/prisma/client";
 import type { T } from "@/i18n/translate";
 import type { AppStatus } from "./restaurant-app";
 
-/** The restaurant's name ("Vegas Restaurant") and whether it is taking orders, from the hotel settings. */
+/** The hotel's name without the word Hotel ("The Grand Villa"), for the names of its places. */
+export const houseName = (hotelName: string) => hotelName.replace(/\s+hotels?$/i, "").trim() || hotelName;
+
+/** The restaurant's name ("The Grand Villa Restaurant") and whether it is taking orders, from the hotel settings. */
 export function restaurantShell(s: HotelSettings): { brand: { name: string; hotel: string; languages: readonly string[] }; status: AppStatus } {
   return {
-    brand: { name: `${s.hotelName.split(/\s+/)[0]} Restaurant`, hotel: s.hotelName, languages: s.enabledLanguages },
+    brand: { name: `${houseName(s.hotelName)} Restaurant`, hotel: s.hotelName, languages: s.enabledLanguages },
     status: { open: s.publicOrderingEnabled, kitchenHours: s.restaurantHours || null, barHours: s.barHours || null, prepMinutes: s.orderPrepMinutes },
   };
 }
 
-/** The restaurant's name in the reader's language: "Vegas Restaurant" → "Vegas 餐厅"; any other name as it is. */
+/** The restaurant's name in the reader's language: "The Grand Villa Restaurant" → "The Grand Villa 餐厅"; any other name as it is. */
 export function restaurantName(name: string, t: T) {
-  const m = /^(\S+) Restaurant$/.exec(name);
+  const m = /^(.+) Restaurant$/.exec(name);
   return m ? t("{hotel} Restaurant", { hotel: m[1] }) : name;
 }
 

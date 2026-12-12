@@ -54,10 +54,10 @@ export function ShareBook({ file, title, canShare, url, downloadUrl }: { file: s
         <>
           <button type="button" onClick={share} disabled={state === "busy"} className={button}><Share2 className="size-4" aria-hidden />{state === "busy" ? t("Preparing…") : t("Share")}</button>
           <a href={`https://wa.me/?text=${encodeURIComponent(`${message}\n${url}`)}`} target="_blank" rel="noopener noreferrer" className={button}>{t("WhatsApp")}</a>
-          <button type="button" onClick={copy} className={button}>{state === "copied" ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Link2 className="size-4" aria-hidden />}{state === "copied" ? t("Link copied") : t("Copy link")}</button>
+          <button type="button" onClick={copy} className={button}>{state === "copied" ? <Check className="size-4 text-emerald-700" aria-hidden /> : <Link2 className="size-4" aria-hidden />}{state === "copied" ? t("Link copied") : t("Copy link")}</button>
         </>
       )}
-      {state === "failed" && <span role="status" className="text-xs text-rose-600 dark:text-rose-400">{t("It could not be shared. Use Download.")}</span>}
+      {state === "failed" && <span role="status" className="text-xs text-rose-700">{t("It could not be shared. Use Download.")}</span>}
     </div>
   );
 }

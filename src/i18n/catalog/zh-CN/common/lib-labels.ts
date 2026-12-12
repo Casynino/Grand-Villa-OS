@@ -255,7 +255,7 @@ const catalog: Catalog = {
   "Mobile money (phone)": "手机支付",
   "Security & insurance": "安保与保险",
   "Security company (Co-operative Defense)": "安保公司（Co-operative Defense）",
-  "Hotel insurance": "Vegas 保险",
+  "Hotel insurance": "酒店保险",
   "Fire extinguisher service": "灭火器维护",
   "Government, taxes & licences": "政府、税费与执照",
   "Monthly compulsory payment": "每月强制缴费",

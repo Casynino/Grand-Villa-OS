@@ -21,7 +21,7 @@ export const input = "block h-12 w-full rounded-2xl border border-(--vr-line) bg
 export const darkButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-dark) font-semibold text-white transition hover:bg-black disabled:opacity-45";
 export const lightButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-card) font-medium ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold) disabled:opacity-45";
 /** The one gold button of a screen (See rooms · Pay now / Send booking). */
-export const goldButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-gold) font-semibold text-(--vr-ink) shadow-[0_14px_30px_-14px_rgba(212,163,69,0.8)] transition hover:brightness-105 active:brightness-95 disabled:opacity-50 disabled:shadow-none";
+export const goldButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-gold) font-semibold text-(--vr-ink) shadow-[0_14px_30px_-14px_rgba(192,165,75,0.8)] transition hover:brightness-105 active:brightness-95 disabled:opacity-50 disabled:shadow-none";
 
 /**
  * The phone's Back closes an overlay (a room's sheet, the photo viewer) instead of leaving the step: `opened()` when it
@@ -94,7 +94,7 @@ export function Photo({ src, alt, sizes, eager, className, imgClassName }: {
   const blur = blurFor(src);
   const fade = !eager && !("placeholder" in blur);
   return (
-    <span className={cn("absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#efe5d4,#e2d3ba)]", className)}>
+    <span className={cn("absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#e9e7d6,#d9d6bd)]", className)}>
       <Image src={src} alt={alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} {...blur}
         onLoad={fade ? () => setLoaded(true) : undefined}
         className={cn("object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none", !fade || loaded ? "opacity-100" : "opacity-0", imgClassName)} />
@@ -223,7 +223,7 @@ export type CtaProps = {
 function CtaButton({ label, onClick, disabled, pending, icon, wide, gold }: CtaProps & { wide?: boolean }) {
   return (
     <button type="button" onClick={onClick} disabled={disabled || pending}
-      className={cn(gold ? goldButton : cn(darkButton, "shadow-[0_14px_30px_-18px_rgba(29,23,18,0.9)]"), "h-[52px] min-w-0 px-6 text-[15px]", wide ? "w-full" : "flex-1")}>
+      className={cn(gold ? goldButton : cn(darkButton, "shadow-[0_14px_30px_-18px_rgba(27,35,28,0.9)]"), "h-[52px] min-w-0 px-6 text-[15px]", wide ? "w-full" : "flex-1")}>
       {pending ? <Loader2 className="size-4 animate-spin" /> : null}
       <span className="truncate">{label}</span>
       {!pending && (icon ?? <ArrowRight className={cn("size-4 shrink-0", gold ? "text-(--vr-ink)" : "text-(--vr-gold)")} />)}
@@ -278,7 +278,7 @@ export function StaySummary({ photo, title, sub, rows, total }: {
 }) {
   const t = useT();
   return (
-    <section aria-label={t("Your stay")} className={cn(card, "overflow-hidden shadow-[0_24px_50px_-40px_rgba(29,23,18,0.55)]")}>
+    <section aria-label={t("Your stay")} className={cn(card, "overflow-hidden shadow-[0_24px_50px_-40px_rgba(27,35,28,0.55)]")}>
       {photo && <div className="relative aspect-[16/9]"><Photo src={photo} alt="" sizes="360px" eager /></div>}
       <div className="p-5">
         <p className={caps}>{t("Your stay")}</p>
@@ -360,7 +360,7 @@ export function Sheet({ open, onClose, label, footer, children, wide }: {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1d1712]/60 backdrop-blur-[2px] sm:items-center sm:p-6"
+        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1b231c]/60 backdrop-blur-[2px] sm:items-center sm:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}
             drag={reduce ? false : "y"} dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.7 }}

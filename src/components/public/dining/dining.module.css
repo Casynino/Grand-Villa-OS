@@ -18,7 +18,7 @@
   inset-inline: 0;
   top: 0;
   height: 32%;
-  background: linear-gradient(to bottom, transparent, rgb(240 214 160 / 0.95) 70%, transparent);
+  background: linear-gradient(to bottom, transparent, rgb(228 212 160 / 0.95) 70%, transparent);
   transform: translateY(-110%);
 }
 @keyframes travel {
@@ -61,7 +61,7 @@
   inset-inline: 0;
   top: 0;
   height: 3rem;
-  background: linear-gradient(to bottom, transparent, rgb(240 214 160 / 0.16) 80%, rgb(255 236 196 / 0.75) 97%, transparent);
+  background: linear-gradient(to bottom, transparent, rgb(228 212 160 / 0.16) 80%, rgb(250 238 200 / 0.75) 97%, transparent);
   opacity: 0;
   transform: translateY(-3rem);
 }
@@ -79,7 +79,7 @@
   inset: 0.625rem;
   z-index: 3;
   pointer-events: none;
-  --c: rgb(240 214 160 / 0.9);
+  --c: rgb(228 212 160 / 0.9);
   --l: 0.875rem;
   background:
     linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
@@ -105,7 +105,7 @@
 
 /* The menu's glass section bar: the active chip carries a soft gold glow under its rule. */
 .chipGlow::after {
-  box-shadow: 0 0 12px rgb(227 189 106 / 0.75);
+  box-shadow: 0 0 12px rgb(212 188 110 / 0.75);
 }
 
 /* Hero photo: a very slow breath (scale + drift) while on screen. */

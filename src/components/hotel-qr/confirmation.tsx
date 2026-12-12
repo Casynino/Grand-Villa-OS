@@ -366,30 +366,30 @@ function PrintSheet({ b, title, payment }: { b: QrConfirmation; title: string; p
     ...(b.specialRequest ? [[t("Your request"), b.specialRequest] as [string, string]] : []),
   ];
   return (
-    <article className="hidden font-sans text-[#1b1611] [print-color-adjust:exact] print:block">
-      <header className="flex items-center justify-between border-b-2 border-[#1b1611] pb-4">
+    <article className="hidden font-sans text-[#1a211b] [print-color-adjust:exact] print:block">
+      <header className="flex items-center justify-between border-b-2 border-[#1a211b] pb-4">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full bg-[#1d1712]" />
+          <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full bg-[#1b231c]" />
           <div>
             <p className="font-display text-[24px] font-semibold leading-none">{b.hotel.name}</p>
-            <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#6f6457]">{t("Booking confirmation")}</p>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-[#5f6657]">{t("Booking confirmation")}</p>
           </div>
         </div>
-        <p className="text-right text-[12px] text-[#6f6457]">{b.hotel.phone}<br />{b.hotel.whatsapp && b.hotel.whatsapp !== b.hotel.phone ? `WhatsApp ${b.hotel.whatsapp}` : ""}</p>
+        <p className="text-right text-[12px] text-[#5f6657]">{b.hotel.phone}<br />{b.hotel.whatsapp && b.hotel.whatsapp !== b.hotel.phone ? `WhatsApp ${b.hotel.whatsapp}` : ""}</p>
       </header>
       <h1 className="mt-6 font-display text-[30px] font-semibold">{title}</h1>
       <table className="mt-4 w-full border-collapse text-[13px]">
         <tbody>
           {rows.map(([k, v]) => (
-            <tr key={k} className="border-b border-[#e8dfd1]">
-              <th className="w-[38%] py-2.5 pr-4 text-left font-normal text-[#6f6457]">{k}</th>
+            <tr key={k} className="border-b border-[#e2e1d3]">
+              <th className="w-[38%] py-2.5 pr-4 text-left font-normal text-[#5f6657]">{k}</th>
               <td className="py-2.5 font-semibold">{v}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="mt-6 text-[12px] text-[#6f6457]">{t("Please show this booking reference at reception when you arrive. We look forward to welcoming you.")}</p>
+      <p className="mt-6 text-[12px] text-[#5f6657]">{t("Please show this booking reference at reception when you arrive. We look forward to welcoming you.")}</p>
     </article>
   );
 }

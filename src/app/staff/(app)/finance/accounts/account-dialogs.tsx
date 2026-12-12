@@ -99,7 +99,7 @@ export function CashCountButton({ account }: { account: Account }) {
                 <div className="space-y-1.5"><Label htmlFor="cc-amt">{t("Counted (TZS)")}</Label>
                   <Input id="cc-amt" name="counted" type="number" min={0} step={500} value={counted} onChange={(ev) => setCounted(ev.target.value)} className="h-11 text-lg font-semibold tabular-nums" autoFocus /><FieldError message={e?.counted} /></div>
                 {diff !== null && (
-                  <p className={cn("rounded-xl px-3 py-2 text-sm font-semibold", diff === 0 ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-rose-500/10 text-rose-700 dark:text-rose-300")}>
+                  <p className={cn("rounded-xl px-3 py-2 text-sm font-semibold", diff === 0 ? "bg-emerald-500/10 text-emerald-700" : "bg-rose-500/10 text-rose-700")}>
                     {diff === 0 ? t("Matches exactly") : diff > 0 ? t("Over by {amount}", { amount: formatTZS(Math.abs(diff)) }) : t("Short by {amount}", { amount: formatTZS(Math.abs(diff)) })}
                   </p>
                 )}

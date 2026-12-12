@@ -148,14 +148,14 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/staf
                     <td className="px-4 py-2.5">
                       <Link href={`/staff/procurement/${r.id}`} className="font-medium underline-offset-4 hover:underline">{r.orderNumber ?? r.number}</Link>
                       <span className="block max-w-[16rem] truncate text-[11px] text-muted-foreground">{r.title ?? r.number}{r.orderNumber ? ` · ${r.number}` : ""}</span>
-                      {(r.urgent || r.priority === "HIGH") && <span className="mt-0.5 inline-block rounded-full bg-rose-500/12 px-1.5 text-[10px] font-medium text-rose-700 dark:text-rose-300">{t(PRIORITY[r.priority] ?? r.priority)}</span>}
+                      {(r.urgent || r.priority === "HIGH") && <span className="mt-0.5 inline-block rounded-full bg-rose-500/12 px-1.5 text-[10px] font-medium text-rose-700">{t(PRIORITY[r.priority] ?? r.priority)}</span>}
                     </td>
                     <td className="px-2 py-2.5">{t(r.department)}<span className="block text-[11px] text-muted-foreground">{r.requester}</span></td>
                     <td className="px-2 py-2.5">{r.supplier ?? <span className="text-muted-foreground">{r.quotes ? t.plural(r.quotes, "{n} quotation", "{n} quotations") : "—"}</span>}</td>
                     <td className="px-2 py-2.5 text-right tabular-nums">{r.approvedBudget != null ? formatTZS(r.approvedBudget) : r.estimatedTotal != null ? <span title={t("The person's estimate")} className="text-muted-foreground">~{formatTZS(r.estimatedTotal)}</span> : "—"}</td>
                     <td className="px-2 py-2.5 text-right tabular-nums">
                       {tab === "quote" || tab === "authorize" || tab === "order" ? (r.quoted != null ? formatTZS(r.quoted) : "—") : r.orderTotal != null ? formatTZS(r.orderTotal) : "—"}
-                      {r.expectedDeliveryOn && tab === "delivery" && <span className={cn("block text-[11px]", r.late ? "font-medium text-rose-700 dark:text-rose-300" : "text-muted-foreground")}>{r.late ? t("late — was due {date}", { date: t.date(r.expectedDeliveryOn) }) : t("due {date}", { date: t.date(r.expectedDeliveryOn) })}</span>}
+                      {r.expectedDeliveryOn && tab === "delivery" && <span className={cn("block text-[11px]", r.late ? "font-medium text-rose-700" : "text-muted-foreground")}>{r.late ? t("late — was due {date}", { date: t.date(r.expectedDeliveryOn) }) : t("due {date}", { date: t.date(r.expectedDeliveryOn) })}</span>}
                     </td>
                     {finance && <td className="px-2 py-2.5 text-right tabular-nums">{r.owed ? formatTZS(r.owed) : "—"}</td>}
                     <td className="px-4 py-2.5 text-right">
@@ -191,7 +191,7 @@ function Tile({ label, value, sub, tone }: { label: string; value: string; sub?:
   return (
     <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5">
       <dt className="text-[11px] text-muted-foreground">{label}</dt>
-      <dd className={cn("text-base font-semibold tabular-nums", tone === "warn" && "text-amber-700 dark:text-amber-300")}>{value}</dd>
+      <dd className={cn("text-base font-semibold tabular-nums", tone === "warn" && "text-amber-700")}>{value}</dd>
       {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );

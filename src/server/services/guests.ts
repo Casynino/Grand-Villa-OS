@@ -89,7 +89,7 @@ export async function setGuestLanguage(id: string, language: Locale | null, acto
   return { changed: true };
 }
 
-/** Normalise Tanzanian/international numbers: "0710 223 344" → "+255710223344". */
+/** Normalise Tanzanian/international numbers: "0700 111 222" → "+255700111222". */
 export function normalizePhone(value?: string | null): string | null {
   if (!value) return null;
   const digits = value.replace(/[^\d+]/g, "");

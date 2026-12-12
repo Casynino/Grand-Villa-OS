@@ -42,7 +42,7 @@ export const workAsLabel = (developerName: string, targetName: string, targetRol
  * set of rights itself carries this invisible mark: the money wall inside the services keeps seeing a Developer. A copy of the set loses
  * it, which is why refuseDeveloper() ALSO asks the request itself (workAsOfRequest) — the mark is the quick check, the request the sure one.
  */
-export const WORKING_AS_DEVELOPER = Symbol.for("vegas.workingAsDeveloper");
+export const WORKING_AS_DEVELOPER = Symbol.for("gvh.workingAsDeveloper");
 export function markWorkingAs<S extends Set<string>>(rights: S): S {
   Object.defineProperty(rights, WORKING_AS_DEVELOPER, { value: true, enumerable: false });
   return rights;

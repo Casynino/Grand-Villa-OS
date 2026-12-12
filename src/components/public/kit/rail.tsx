@@ -127,8 +127,8 @@ export function Rail({
 
       {items.length > 1 && edges.scrollable && (
         <div className={cn("mt-6 flex items-center gap-4 sm:gap-5", grid && "lg:hidden")}>
-          <span aria-hidden="true" className="shrink-0 font-mono text-[10px] font-medium tabular-nums tracking-[0.2em] text-pub-muted sm:text-[11px]">
-            <span className="text-pub-eyebrow">{String(active + 1).padStart(2, "0")}</span> / {String(items.length).padStart(2, "0")}
+          <span aria-hidden="true" className="shrink-0 tabular-nums text-[13px] font-medium tabular-nums text-pub-muted sm:text-[13px]">
+            <span className="text-pub-eyebrow">{active + 1}</span> / {items.length}
           </span>
           {/* Owner, 2026-10-05: "hard to know you can scroll" — say it, until the first swipe. */}
           {edges.start && (
@@ -139,7 +139,7 @@ export function Rail({
           <span aria-hidden="true" className="relative h-px flex-1 overflow-hidden bg-pub-line">
             <span
               ref={barRef}
-              className="absolute inset-y-0 bg-gold shadow-[0_0_10px_1px_rgb(227_189_106/0.55)] transition-[left,width] duration-200 ease-out motion-reduce:transition-none"
+              className="absolute inset-y-0 bg-gold shadow-[0_0_10px_1px_rgb(212_188_110/0.55)] transition-[left,width] duration-200 ease-out motion-reduce:transition-none"
               style={{ width: "12%", left: "0%" }}
             />
           </span>

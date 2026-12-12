@@ -28,11 +28,11 @@ export async function ChannelCards({ channels, className }: { channels: Channel[
             data-spotlight="border"
             className="pub-glass group flex min-h-16 items-center gap-4 rounded-[0.875rem] px-4 py-3 text-pub-fg transition-[translate,background-color] duration-300 ease-pub hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-5 sm:py-4"
           >
-            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/45 text-gold shadow-[0_0_20px_-6px_rgb(227_189_106/0.6)]">
+            <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/45 text-gold shadow-[0_0_20px_-6px_rgb(212_188_110/0.6)]">
               <c.icon className="size-[18px]" strokeWidth={1.5} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-mono text-[10px] font-medium uppercase leading-none tracking-[0.2em] text-white/65">{c.label}</span>
+              <span className="block tabular-nums text-[13px] font-medium leading-none text-white/65">{c.label}</span>
               <span className="mt-1.5 block font-display text-[1.25rem] leading-tight text-white [overflow-wrap:break-word] sm:text-[1.375rem]">
                 {/* An email address may wrap after the "@", never mid-word. */}
                 {c.value.includes("@") ? (

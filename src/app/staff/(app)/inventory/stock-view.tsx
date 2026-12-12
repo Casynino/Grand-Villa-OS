@@ -47,7 +47,7 @@ export function StockView({ items, perms, setup, showDepartment }: { items: Inve
       </div>
       {groups.length === 0 ? <p className="px-4 py-10 text-center text-sm text-muted-foreground">{items.length ? t("Nothing matches.") : t("No stock items here yet.")}</p> : groups.map(([cat, rows]) => (
         <div key={cat}>
-          <p className="flex items-center justify-between gap-3 bg-muted/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <p className="flex items-center justify-between gap-3 bg-muted/40 px-4 py-1.5 text-xs font-semibold text-muted-foreground">
             <span>{t(cat)} · {rows.length}</span><span className="tabular-nums normal-case tracking-normal">{tzs(rows.reduce((sum, r) => sum + r.value, 0))}</span>
           </p>
           <ul className="divide-y divide-border/50">
@@ -72,7 +72,7 @@ export function StockView({ items, perms, setup, showDepartment }: { items: Inve
                         </span>
                       </span>
                       <span className="shrink-0 text-right">
-                        <span className={cn("block text-sm font-semibold tabular-nums", i.level === "OUT" && "text-rose-600 dark:text-rose-400", i.level === "LOW" && "text-amber-600 dark:text-amber-400")}>{formatQty(i.quantity, i.unit, t)}</span>
+                        <span className={cn("block text-sm font-semibold tabular-nums", i.level === "OUT" && "text-rose-700", i.level === "LOW" && "text-amber-700")}>{formatQty(i.quantity, i.unit, t)}</span>
                         <span className="block text-[11px] tabular-nums text-muted-foreground">{tzs(i.value)}</span>
                       </span>
                     </button>
@@ -119,7 +119,7 @@ export function ReceivePicker({ items, perms, setup }: { items: InventoryRow[]; 
   const item = picked ? items.find((i) => i.id === picked) : null;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ArrowDownToLine className="size-4" />{t("Receive stock")}</button>
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#d9c27a] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ArrowDownToLine className="size-4" />{t("Receive stock")}</button>
       {open && !item && (
         <Dialog open onOpenChange={(o) => !o && setOpen(false)}>
           <DialogContent className="max-h-[calc(100svh-1.5rem)] overflow-y-auto sm:max-w-md">

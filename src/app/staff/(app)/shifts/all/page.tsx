@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 const DEPT = {
-  RECEPTION: { icon: ConciergeBell, tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
-  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700 dark:text-orange-300" },
+  RECEPTION: { icon: ConciergeBell, tone: "bg-sky-500/12 text-sky-700" },
+  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700" },
 } as const;
 
 /**
@@ -76,25 +76,25 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
 
   return (
     <div className="w-full space-y-5">
-      <header className="relative overflow-hidden rounded-3xl bg-[#15110c] text-white ring-1 ring-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-[oklch(0.75_0.13_80)]/20 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[0.07] text-[#f0cf86] ring-1 ring-white/10"><History className="size-6" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[0.07] text-(--staff-gold) ring-1 ring-white/10"><History className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#f0cf86]">{t("People")}</p>
+            <p className="text-xs font-semibold text-(--staff-gold)">{t("People")}</p>
             <h1 className="font-display text-[28px] font-semibold leading-tight">{manager ? t("Staff shifts") : t("My shifts")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{manager ? t("Who is working now, and every shift that ended — with the report made automatically for each.") : t("Your shifts and the report made when each one ended.")}</p>
           </div>
         </div>
         <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
           {[
-            { label: t("On shift now"), value: open.length, sub: open.length ? open.map((o) => o.user.fullName.split(" ")[0]).slice(0, 3).join(", ") : t("nobody"), tone: open.length ? "text-emerald-300" : "text-white/50" },
+            { label: t("On shift now"), value: open.length, sub: open.length ? open.map((o) => o.user.fullName.split(" ")[0]).slice(0, 3).join(", ") : t("nobody"), tone: open.length ? "text-emerald-700" : "text-white/50" },
             { label: t("Ended today"), value: endedToday.length, sub: t("hotel day 04:00 → 04:00"), tone: "text-white" },
-            { label: t("Reports sent"), value: sent, sub: `${t("to the Boss")} · ${day ? t.date(day) : t("last {n} days", { n: days })}`, tone: "text-[#f0cf86]" },
-            { label: t("Messages failed"), value: failed, sub: failed ? t("tried again automatically") : t("none"), tone: failed ? "text-rose-300" : "text-white/50" },
+            { label: t("Reports sent"), value: sent, sub: `${t("to the Boss")} · ${day ? t.date(day) : t("last {n} days", { n: days })}`, tone: "text-(--staff-gold)" },
+            { label: t("Messages failed"), value: failed, sub: failed ? t("tried again automatically") : t("none"), tone: failed ? "text-rose-700" : "text-white/50" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#15110c] px-5 py-3">
-              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/50">{x.label}</dt>
+            <div key={x.label} className="bg-[#1d2a21] px-5 py-3">
+              <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
               <p className="truncate text-[11px] text-white/40">{x.sub}</p>
             </div>
@@ -171,19 +171,19 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
                     <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">{r.user.fullName}<span className="text-[11px] font-normal text-muted-foreground">{t(r.user.role.name)}</span></p>
                     <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11.5px] text-muted-foreground">
                       <span className="tabular-nums">{clock(r.startedAt)} → {clock(r.endedAt!)}</span><span>·</span><span className="font-medium text-foreground/80">{shiftDuration(minutes(r.startedAt, r.endedAt!))}</span><span>·</span><span>{t(shiftLabel(r.startedAt, s.timezone))}</span>
-                      {byManager && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-1.5 font-semibold text-amber-700 dark:text-amber-300"><ShieldAlert className="size-3" />{t("closed by {name}", { name: r.closedBy?.fullName.split(" ")[0] ?? t("a manager") })}</span>}
+                      {byManager && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-1.5 font-semibold text-amber-700"><ShieldAlert className="size-3" />{t("closed by {name}", { name: r.closedBy?.fullName.split(" ")[0] ?? t("a manager") })}</span>}
                     </p>
                   </div>
                   {manager && (
                     <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
-                      st === "SENT" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : st === "FAILED" ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-muted text-muted-foreground")}>
+                      st === "SENT" ? "bg-emerald-500/15 text-emerald-700" : st === "FAILED" ? "bg-rose-500/15 text-rose-700" : "bg-muted text-muted-foreground")}>
                       {st === "SENT" ? <CheckCheck className="size-3" /> : st === "FAILED" ? <AlertTriangle className="size-3" /> : <CircleDashed className="size-3" />}
                       {st === "SENT" ? t("Sent to the Boss") : st === "FAILED" ? t("Message failed") : st === "MISSING" ? t("Report being made") : st === "OFF" ? t("Not sent — sending was off") : t("Not sent yet")}
                     </span>
                   )}
                   <span className="flex gap-1.5">
                     <Link href={`/staff/shifts/${r.id}`} className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-muted">{t("Shift")}</Link>
-                    <Link href={`/staff/shifts/${r.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>
+                    <Link href={`/staff/shifts/${r.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#d9c27a] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>
                   </span>
                 </li>
               );

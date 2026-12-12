@@ -159,9 +159,9 @@ export default async function SettingsPage() {
                       {sentDoneBy.has(m.id) ? (
                         <span className="flex min-w-0 items-center text-xs text-muted-foreground"><span className="min-w-0 truncate">{t.dateTime(m.createdAt, s.timezone)} · {m.sentBy?.fullName ?? t("Automatic")} · {t(CHANNEL_LABEL[m.channel] ?? m.channel.toLowerCase())}{m.to ? ` · ${m.to}` : ""}</span><DoneByDeveloper text={sentDoneBy.get(m.id)!} /></span>
                       ) : <span className="block truncate text-xs text-muted-foreground">{t.dateTime(m.createdAt, s.timezone)} · {m.sentBy?.fullName ?? t("Automatic")} · {t(CHANNEL_LABEL[m.channel] ?? m.channel.toLowerCase())}{m.to ? ` · ${m.to}` : ""}</span>}
-                      {m.status === "FAILED" && m.error && <span className="block truncate text-xs text-rose-700 dark:text-rose-300">{m.error}</span>}
+                      {m.status === "FAILED" && m.error && <span className="block truncate text-xs text-rose-700">{m.error}</span>}
                     </span>
-                    <span className={m.status === "FAILED" ? "self-center rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300" : "self-center rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"}>
+                    <span className={m.status === "FAILED" ? "self-center rounded-full bg-rose-500/12 px-2 py-0.5 text-[11px] font-semibold text-rose-700" : "self-center rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"}>
                       {m.status === "FAILED" ? t("Failed") : t("Sent")}
                     </span>
                   </li>

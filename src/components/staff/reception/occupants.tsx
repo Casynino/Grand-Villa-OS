@@ -41,7 +41,7 @@ export function Occupants({ reservationId, occupants, canEdit }: { reservationId
           <li key={o.id} className="flex items-center gap-2 rounded-xl bg-muted/50 px-3 py-2 text-sm">
             <span className="min-w-0 flex-1 truncate font-medium">{o.fullName}</span>
             <span className="truncate text-xs text-muted-foreground">{[o.phone, o.nationality].filter(Boolean).join(" · ")}</span>
-            {canEdit && <button type="button" aria-label={t("Remove {name}", { name: o.fullName })} disabled={pending} onClick={() => remove(o)} className="grid size-6 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-rose-600"><X className="size-3.5" /></button>}
+            {canEdit && <button type="button" aria-label={t("Remove {name}", { name: o.fullName })} disabled={pending} onClick={() => remove(o)} className="grid size-6 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-rose-700"><X className="size-3.5" /></button>}
           </li>
         ))}
       </ul>

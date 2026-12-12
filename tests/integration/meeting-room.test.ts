@@ -12,8 +12,8 @@ import { businessDateOf } from "@/lib/time/business-date";
 import { overnightStay } from "@/lib/time/stay";
 import { eat, managerActor, resetBusinessData, roomType } from "../support/helpers";
 
-const DAY = "2026-12-10";
-const NOW = eat("2026-12-01T10:00:00");
+const DAY = "2027-03-10";
+const NOW = eat("2027-03-01T10:00:00");
 const at = (hm: string) => eat(`${DAY}T${hm}:00`);
 
 beforeEach(async () => {
@@ -42,7 +42,7 @@ describe("Meeting Room 102 — room inventory booked by time", () => {
     expect(t.rooms.map((r) => r.number)).toEqual(["102"]);
     expect(t.rooms[0]).toMatchObject({ isActive: true, status: "AVAILABLE" });
     // Overnight searches never offer it; guest-room occupancy still counts 31 rooms.
-    const night = overnightStay({ arrivalDate: DAY, departureDate: "2026-12-11" });
+    const night = overnightStay({ arrivalDate: DAY, departureDate: "2027-03-11" });
     expect((await findAvailableRooms({ stay: night })).some((r) => r.number === "102")).toBe(false);
     expect((await occupancy({ from: DAY, to: DAY })).sellableNights).toBe(31);
   });
@@ -64,7 +64,7 @@ describe("Meeting Room 102 — room inventory booked by time", () => {
     const t = await meetingType();
     const dd = await roomType("DOUBLE_DELUXE");
     const mgr = await managerActor();
-    await expect(createReservation({ sourceCode: "PHONE", guest: { fullName: "X" }, stay: { kind: "overnight", arrivalDate: DAY, departureDate: "2026-12-11" }, rooms: [{ roomTypeId: t.id, adults: 2, children: 0 }] }, mgr, NOW)).rejects.toThrow(/booked by time/);
+    await expect(createReservation({ sourceCode: "PHONE", guest: { fullName: "X" }, stay: { kind: "overnight", arrivalDate: DAY, departureDate: "2027-03-11" }, rooms: [{ roomTypeId: t.id, adults: 2, children: 0 }] }, mgr, NOW)).rejects.toThrow(/booked by time/);
     await expect(createReservation({ sourceCode: "PHONE", guest: { fullName: "X" }, stay: { kind: "meeting", startAt: at("09:00"), endAt: at("11:00") }, rooms: [{ roomTypeId: dd.id, adults: 2, children: 0 }] }, mgr, NOW)).rejects.toThrow(/guest room/);
     await expect(bookMeeting("09:00", "11:00", { attendees: t.maxAdults + 1 })).rejects.toThrow(/holds up to/);
     await expect(bookMeeting("13:00", "12:00")).rejects.toThrow(/end after it starts/);

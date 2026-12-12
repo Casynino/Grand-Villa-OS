@@ -12,11 +12,11 @@ export type AttentionTone = "rose" | "amber" | "gold" | "sky" | "slate";
 export interface AttentionRow { tone: AttentionTone; icon: ReactNode; title: string; detail?: string; meta?: string; href: string; group?: string }
 
 const TONE: Record<AttentionTone, { bar: string; icon: string }> = {
-  rose: { bar: "bg-rose-500", icon: "text-rose-500" },
-  amber: { bar: "bg-amber-500", icon: "text-amber-500" },
-  gold: { bar: "bg-[oklch(0.72_0.12_80)]", icon: "text-[oklch(0.62_0.12_80)] dark:text-[oklch(0.78_0.12_80)]" },
-  sky: { bar: "bg-sky-500", icon: "text-sky-500" },
-  slate: { bar: "bg-slate-400", icon: "text-slate-500 dark:text-slate-400" },
+  rose: { bar: "bg-rose-500", icon: "text-rose-700" },
+  amber: { bar: "bg-amber-500", icon: "text-amber-700" },
+  gold: { bar: "bg-[oklch(0.72_0.12_80)]", icon: "text-(--staff-gold)" },
+  sky: { bar: "bg-sky-500", icon: "text-sky-700" },
+  slate: { bar: "bg-slate-400", icon: "text-slate-500" },
 };
 
 /**
@@ -61,7 +61,7 @@ export function AttentionList({ items, show = 3 }: { items: AttentionRow[]; show
                     <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-foreground sm:line-clamp-1">{a.title}</span>
                     {(a.detail || a.meta) && (
                       <span className="block truncate text-[11px] leading-tight text-muted-foreground">
-                        {a.meta && <span className="font-medium text-foreground/80 sm:hidden">{a.meta}{a.detail ? " · " : ""}</span>}
+                        {a.meta && <span className="font-medium text-foreground/80 sm:hidden">{a.meta}{a.detail ?" · " : ""}</span>}
                         {a.detail}
                       </span>
                     )}

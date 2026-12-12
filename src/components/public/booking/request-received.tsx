@@ -94,7 +94,6 @@ export async function RequestReceived({ request, settings }: { request: Customer
           <section aria-labelledby="next-title" className="min-w-0 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
             {status.tone === "warn" ? (
               <div data-tone="night" className={cn(fx.night, "relative p-5 text-pub-fg sm:p-7 lg:sticky lg:top-24", printInk)}>
-                <span aria-hidden="true" className="pub-hud-corners print:hidden" style={{ "--hud-o": "-0.625rem", "--hud-l": "0.875rem" } as React.CSSProperties} />
                 <h2 id="next-title" className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Another date?")}</h2>
                 <p className="mt-4 text-[14px] leading-relaxed text-pub-muted">
                   {request.meeting ? t("See when the Meeting Room is free and book it online.") : t("See which rooms are free on other dates and book online.")}
@@ -105,7 +104,6 @@ export async function RequestReceived({ request, settings }: { request: Customer
               </div>
             ) : (
               <div data-tone="night" className={cn(fx.night, "relative p-5 text-pub-fg sm:p-7 lg:sticky lg:top-24", printInk, "print:border print:border-pub-line")}>
-                <span aria-hidden="true" className="pub-hud-corners print:hidden" style={{ "--hud-o": "-0.625rem", "--hud-l": "0.875rem" } as React.CSSProperties} />
                 <h2 id="next-title" className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("What happens next")}</h2>
                 <ol className="mt-6 space-y-5">
                   {steps.map(([title, b], i) => (
@@ -114,7 +112,7 @@ export async function RequestReceived({ request, settings }: { request: Customer
                         aria-hidden="true"
                         className={cn(
                           "grid size-7 shrink-0 place-items-center rounded-full border text-[12px] font-semibold tabular-nums",
-                          i === 0 || confirmed ? "border-gold bg-gold text-[#16110a]" : "border-pub-line text-pub-muted",
+                          i === 0 || confirmed ? "border-gold bg-gold text-[#131d14]" : "border-pub-line text-pub-muted",
                         )}
                       >
                         {i + 1}
