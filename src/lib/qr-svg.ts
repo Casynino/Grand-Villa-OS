@@ -4,7 +4,7 @@ import QRCode from "qrcode";
  * A QR code as SVG, made synchronously (works in the browser and on the server).
  * Level H by default: the logo placed in the middle never stops it scanning.
  */
-export function qrSvg(text: string, color = "#0a1b0e", level: "M" | "H" = "H") {
+export function qrSvg(text: string, color = "#0a0e19", level: "M" | "H" = "H") {
   const { modules } = QRCode.create(text, { errorCorrectionLevel: level });
   const n = modules.size;
   let d = "";

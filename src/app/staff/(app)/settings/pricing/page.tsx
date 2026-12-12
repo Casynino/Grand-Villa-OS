@@ -104,7 +104,7 @@ export default async function PricingPage() {
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
         <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[oklch(0.2_0.03_60)]"><Tags className="size-6" /></span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[oklch(0.2_0.03_60)]"><Tags className="size-6" /></span>
             <div className="min-w-0">
               <p className="text-xs font-semibold text-(--staff-gold)">{t("Pricing · tonight {date}", { date: t.shortDate(today) })}</p>
               <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Room pricing")}</h1>

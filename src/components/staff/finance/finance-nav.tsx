@@ -58,7 +58,7 @@ export async function FinanceTabs({ active, limited, actions }: {
   const bar = (
     <nav aria-label={t("Finance")} className="-mx-1 min-w-0 flex-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
       {/* As wide as the cards below; the tabs share the width (and scroll on a phone) */}
-      <div className="flex w-full min-w-max items-center gap-0.5 rounded-2xl border border-border/70 bg-card p-1 shadow-[0_1px_2px_rgba(29,40,30,0.04)]">
+      <div className="flex w-full min-w-max items-center gap-0.5 rounded-2xl border border-border/70 bg-card p-1 shadow-[0_1px_2px_rgba(21,28,45,0.04)]">
         {tabs.map((tab) => (
           <Link key={tab.href} href={tab.href} aria-current={active === tab.href ? "page" : undefined}
             className={cn("flex-1 rounded-xl px-3 py-1.5 text-center text-[13px] font-medium whitespace-nowrap transition-colors",

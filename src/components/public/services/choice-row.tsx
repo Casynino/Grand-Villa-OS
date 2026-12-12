@@ -35,9 +35,9 @@ export function ChoiceRow({
   return (
     <div
       className={cn(
-        "rounded-[0.75rem] border transition-[border-color,background-color,box-shadow] duration-300 motion-reduce:transition-none",
+        "rounded-[3px] border transition-[border-color,background-color,box-shadow] duration-300 motion-reduce:transition-none",
         on
-          ? "border-gold/70 bg-gold/[0.08] shadow-[inset_0_1px_0_rgb(246_243_214/0.1),0_0_30px_-12px_rgb(212_188_110/0.75)]"
+          ? "border-gold/70 bg-gold/[0.08] shadow-[inset_0_1px_0_rgb(237_233_223/0.1),0_0_30px_-12px_rgb(230_175_92/0.75)]"
           : "border-pub-line bg-pub-fg/[0.02] hover:border-pub-fg/30",
         className,
       )}
@@ -46,14 +46,14 @@ export function ChoiceRow({
         type="button"
         onClick={onSelect}
         {...state}
-        className="flex min-h-14 w-full items-start gap-4 rounded-[0.75rem] px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="flex min-h-14 w-full items-start gap-4 rounded-[3px] px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
         {icon && (
           <span
             aria-hidden="true"
             className={cn(
               "grid size-10 shrink-0 place-items-center rounded-full transition-colors duration-200 motion-reduce:transition-none",
-              on ? "bg-gold text-[#131d14] shadow-[0_0_18px_-4px_rgb(212_188_110/0.8)]" : "bg-pub-fg/[0.06] text-pub-eyebrow ring-1 ring-pub-eyebrow/25",
+              on ? "bg-gold text-[#0d1321]" : "bg-pub-fg/[0.06] text-pub-eyebrow ring-1 ring-pub-eyebrow/25",
             )}
           >
             {icon}
@@ -68,7 +68,7 @@ export function ChoiceRow({
           aria-hidden="true"
           className={cn(
             "mt-1 grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-200 motion-reduce:transition-none",
-            on ? "border-gold bg-gold text-[#131d14]" : "border-pub-fg/25",
+            on ? "border-gold bg-gold text-[#0d1321]" : "border-pub-fg/25",
           )}
         >
           {on && <Check className="size-3" strokeWidth={3} />}

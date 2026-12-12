@@ -64,7 +64,7 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
       <Link href="/staff/corporate" className={buttonVariants({ variant: "ghost", size: "sm" })}><ArrowLeft /> {t("Companies")}</Link>
 
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-2xl bg-[#1d2a21] p-6 text-white sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl bg-[#141c2f] p-6 text-white sm:p-8">
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-(--staff-gold)">{t("Company account")}</p>
@@ -101,12 +101,12 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
         <div className="relative mt-7 grid gap-px overflow-hidden rounded-2xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
           <Figure label={t("Owes now")} value={formatTZS(acct.balance)} note={acct.overdueAmount > 0 ? t("{amount} overdue", { amount: formatTZS(acct.overdueAmount) }) : acct.unpaidCount ? t.plural(acct.unpaidCount, "{n} unpaid invoice", "{n} unpaid invoices") : t("All invoices paid")} gold warn={acct.overdueAmount > 0} />
           <Figure label={t("Not invoiced yet")} value={formatTZS(acct.unbilled + acct.draftTotal)} note={acct.draftTotal ? t("{amount} waiting on a draft invoice", { amount: formatTZS(acct.draftTotal) }) : t("Stays in progress or coming")} />
-          <div className="bg-[#1d2a21]/70 px-5 py-4">
+          <div className="bg-[#141c2f]/70 px-5 py-4">
             <p className="text-xs text-white/45">{t("Credit")}</p>
             {c.creditLimit == null ? <p className="mt-1 text-lg font-semibold">{t("No limit")}</p> : (
               <>
                 <p className={cn("mt-1 text-lg font-semibold tabular-nums", (acct.available ?? 0) < 0 && "text-rose-700")}>{formatTZS(acct.available ?? 0)} <span className="text-xs font-normal text-white/45">{t("left")}</span></p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className={cn("h-full rounded-full", limitUsed >= 90 ? "bg-rose-400" : limitUsed >= 70 ? "bg-amber-300" : "bg-[#e3cd88]")} style={{ width: `${limitUsed}%` }} /></div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className={cn("h-full rounded-full", limitUsed >= 90 ? "bg-rose-400" : limitUsed >= 70 ? "bg-amber-300" : "bg-[#f3c278]")} style={{ width: `${limitUsed}%` }} /></div>
                 <p className="mt-1 text-[11px] text-white/45">{t("of {amount} limit", { amount: formatTZS(c.creditLimit) })}</p>
               </>
             )}
@@ -204,7 +204,7 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
 
 function Figure({ label, value, note, gold, warn }: { label: string; value: string; note: string; gold?: boolean; warn?: boolean }) {
   return (
-    <div className={cn("bg-[#1d2a21]/70 px-5 py-4", gold && "bg-[#baa24f]/15")}>
+    <div className={cn("bg-[#141c2f]/70 px-5 py-4", gold && "bg-[#cd933c]/15")}>
       <p className="text-xs text-white/45">{label}</p>
       <p className={cn("mt-1 text-lg font-semibold tabular-nums", gold && "text-2xl text-(--staff-gold)")}>{value}</p>
       <p className={cn("mt-0.5 text-[11px]", warn ? "font-medium text-rose-700" : "text-white/45")}>{note}</p>

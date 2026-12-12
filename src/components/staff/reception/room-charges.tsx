@@ -178,7 +178,7 @@ export function ChargeComposer({ reservationId, roomLabel, recent, methods, canP
           return (
             <button key={ct.code} type="button" onClick={() => pickType(ct.code)} aria-pressed={on}
               className={cn("flex flex-col items-center gap-1.5 rounded-2xl border px-1 py-2.5 text-[11px] font-semibold transition-all",
-                on ? "border-foreground/70 bg-card shadow-[0_8px_20px_-14px_rgba(29,40,30,0.6)]" : "border-border/70 bg-card/60 text-muted-foreground hover:bg-card")}>
+                on ? "border-foreground/70 bg-card shadow-[0_8px_20px_-14px_rgba(21,28,45,0.6)]" : "border-border/70 bg-card/60 text-muted-foreground hover:bg-card")}>
               <span className={cn("grid size-9 place-items-center rounded-xl [&_svg]:size-[18px]", TONE[ct.code])}><I /></span>
               {t(ct.label)}
             </button>

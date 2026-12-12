@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#18211b" }, { color: "#f7f4ec" }],
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#111725" }, { color: "#f4f2ef" }],
 };
 
 /**
@@ -70,7 +70,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
       <div lang={LOCALE_META[locale].html} className="pub-site relative isolate flex min-h-svh flex-1 flex-col bg-[var(--pub-paper)] text-tone">
         <a
           href="#main"
-          className="sr-only z-50 rounded-[3px] bg-night px-5 py-2.5 text-sm font-medium text-[#f7f4ec] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-[3px] bg-night px-5 py-2.5 text-sm font-medium text-[#f4f2ef] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           {t("Skip to content")}
         </a>

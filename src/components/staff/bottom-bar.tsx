@@ -61,7 +61,7 @@ export function StaffBottomBar({ home, sidebar, requests, canBook, user, console
           </SheetTrigger>
           {/* The drawer is only a frame — the green panel inside it is the side menu, with its own round close button. */}
           <SheetContent side="left" showCloseButton={false} initialFocus={false}
-            className="flex h-[100dvh] flex-col gap-0 border-0 bg-[#1d2a21] pl-[env(safe-area-inset-left)] pr-0 pt-[env(safe-area-inset-top)] text-foreground shadow-none data-[side=left]:w-[16.5rem] data-[side=left]:max-w-[84vw] data-[side=left]:sm:w-[19rem]">
+            className="flex h-[100dvh] flex-col gap-0 border-0 bg-[#141c2f] pl-[env(safe-area-inset-left)] pr-0 pt-[env(safe-area-inset-top)] text-foreground shadow-none data-[side=left]:w-[16.5rem] data-[side=left]:max-w-[84vw] data-[side=left]:sm:w-[19rem]">
             <SheetTitle className="sr-only">{t("Staff navigation")}</SheetTitle>
             {user.developer && user.workAs && <p className="mx-0 mb-2 rounded-xl bg-fuchsia-700 px-2.5 py-1.5 text-xs font-extrabold text-white">{t("DEVELOPER MODE — you are working as {name} ({role})", { name: user.name, role: t(user.role) })}</p>}
             <div className="min-h-0 flex-1"><GlassSidebar mode="sheet" sidebar={sidebar} onNavigate={() => setOpen(false)} onClose={() => setOpen(false)} /></div>

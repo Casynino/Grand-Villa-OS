@@ -167,7 +167,7 @@ export function GuestStep({
                   onChange={(e) => setPhone(e.target.value)} {...invalid("phone")} className={cn(field.input, "pl-11 pr-11 tabular-nums")} />
                 <span className="absolute right-4 top-1/2 -translate-y-1/2">
                   {guest.step === "checking" ? <LoaderCircle className="size-4 animate-spin text-pub-faint" aria-hidden="true" />
-                    : ready ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#131d14]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
+                    : ready ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#0d1321]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
                 </span>
               </span>
               {guest.step === "phone" && <p className={field.hint}>{t("e.g. 0712 345 678, or +44 7700 900123 from abroad.")}</p>}
@@ -176,8 +176,8 @@ export function GuestStep({
 
             {/* Known: greeted, nothing to type. New: the name. */}
             {known ? (
-              <div role="status" className="flex items-center gap-3 rounded-[0.75rem] border border-pub-line bg-pub-fg/[0.03] p-3 sm:col-span-2">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#151d16] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
+              <div role="status" className="flex items-center gap-3 rounded-[3px] border border-pub-line bg-pub-fg/[0.03] p-3 sm:col-span-2">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
                 <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{guest.knownName}</span></span>
                 <button type="button" onClick={guest.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>
               </div>
@@ -236,7 +236,7 @@ export function GuestStep({
                       <div role="radiogroup" aria-labelledby="pickup-q" className="inline-flex shrink-0 self-start rounded-full border border-pub-line p-1 sm:self-auto">
                         {[{ v: false, l: msg("No thanks") }, { v: true, l: msg("Yes please") }].map((o) => (
                           <button key={o.l} type="button" role="radio" aria-checked={wantPickup === o.v} onClick={() => setWantPickup(o.v)}
-                            className={cn("inline-flex h-10 items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+                            className={cn("inline-flex h-10 items-center rounded-[3px] px-4 text-[13px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
                               wantPickup === o.v ? "bg-pub-fg text-[var(--pub-surface)]" : "text-pub-muted hover:text-pub-fg")}>
                             {t(o.l)}
                           </button>
@@ -309,7 +309,7 @@ export function GuestStep({
             {online && (
               <div className="mt-6">
                 <p id="pay-way" className={cn(typeScale.eyebrow, "text-gold")}>{t("How would you like to pay?")}</p>
-                <div role="radiogroup" aria-labelledby="pay-way" className="mt-3 overflow-hidden rounded-[0.875rem] border border-pub-line">
+                <div role="radiogroup" aria-labelledby="pay-way" className="mt-3 overflow-hidden rounded-[3px] border border-pub-line">
                   <WayRow on={way === "now"} onSelect={() => setWay("now")} icon={<Smartphone className="size-[18px]" strokeWidth={1.6} aria-hidden="true" />}
                     title={t("Pay now")} sub={<NetworkMarks label={null} compact dark />}>
                     <div className="space-y-4">
@@ -369,7 +369,7 @@ function WayRow({ on, onSelect, icon, title, sub, children }: {
           <span className="block text-[15px] font-medium text-pub-fg">{title}</span>
           <span className="mt-1.5 block text-[12px] text-pub-muted">{sub}</span>
         </span>
-        <span aria-hidden="true" className={cn("grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-200", on ? "border-gold bg-gold text-[#131d14]" : "border-pub-faint")}>
+        <span aria-hidden="true" className={cn("grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-200", on ? "border-gold bg-gold text-[#0d1321]" : "border-pub-faint")}>
           {on && <Check className="size-3" strokeWidth={3} />}
         </span>
       </button>

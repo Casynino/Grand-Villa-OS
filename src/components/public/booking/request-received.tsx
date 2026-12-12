@@ -112,7 +112,7 @@ export async function RequestReceived({ request, settings }: { request: Customer
                         aria-hidden="true"
                         className={cn(
                           "grid size-7 shrink-0 place-items-center rounded-full border text-[12px] font-semibold tabular-nums",
-                          i === 0 || confirmed ? "border-gold bg-gold text-[#131d14]" : "border-pub-line text-pub-muted",
+                          i === 0 || confirmed ? "border-gold bg-gold text-[#0d1321]" : "border-pub-line text-pub-muted",
                         )}
                       >
                         {i + 1}

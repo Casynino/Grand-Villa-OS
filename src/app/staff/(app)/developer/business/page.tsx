@@ -72,7 +72,7 @@ export default async function DeveloperBusinessPage({ searchParams }: PageProps<
         description={t("A look at the business data — stays, money, restaurant, stores and customers — in plain tables.")}
       />
 
-      <aside className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(29,40,30,0.03)]">
+      <aside className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(21,28,45,0.03)]">
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground" aria-hidden="true"><Eye className="size-4" /></span>
         <div className="min-w-0">
           <h2 className="text-sm font-semibold">{t("Look, don't touch")}</h2>

@@ -116,7 +116,7 @@ export default async function ControlCentrePage() {
       <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
         <div className="relative flex min-w-0 items-center gap-3.5 px-4 py-4 sm:px-5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-slate-500 to-slate-800 text-white shadow-[0_10px_24px_-12px_rgb(33_51_36)]"><ShieldCheck className="size-6" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-slate-500 to-slate-800 text-white shadow-[0_10px_24px_-12px_rgb(22_33_57)]"><ShieldCheck className="size-6" /></span>
           <div className="min-w-0">
             <p className="text-xs font-semibold text-(--staff-gold)">{t("Control centre")} · {t(user.roleName)}</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("The system & the business rules")}</h1>

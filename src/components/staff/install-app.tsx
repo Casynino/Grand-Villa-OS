@@ -185,7 +185,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
         role="dialog"
         aria-modal="true"
         aria-labelledby="vg-install-title"
-        className="relative w-full max-w-[17.5rem] rounded-2xl border border-white/[0.09] bg-[#131c14]/55 px-4 pb-1.5 pt-3 text-left shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] outline-none backdrop-blur-2xl backdrop-saturate-150"
+        className="relative w-full max-w-[17.5rem] rounded-2xl border border-white/[0.09] bg-[#0d131f]/55 px-4 pb-1.5 pt-3 text-left shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] outline-none backdrop-blur-2xl backdrop-saturate-150"
       >
         <div className="flex items-center justify-between gap-3">
           <h2 id="vg-install-title" className="text-[14px] font-medium tracking-tight">{t("Use it like an app")}</h2>

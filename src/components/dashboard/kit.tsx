@@ -19,7 +19,7 @@ import { PHONE_MAX, PHONE_TILE, PhoneTileFace, phoneColumns } from "./phone-tile
 
 export type Tone = "gold" | "violet" | "emerald" | "sky" | "rose" | "amber" | "slate";
 const TONES: Record<Tone, { tile: string; chip: string; stroke: string; fill: string }> = {
-  gold: { tile: "from-[oklch(0.97_0.035_85)] border-[oklch(0.9_0.05_85)]", chip: "bg-[oklch(0.72_0.12_80)]", stroke: "oklch(0.645 0.11 93)", fill: "oklch(0.705 0.11 93 / 0.18)" },
+  gold: { tile: "from-[oklch(0.97_0.035_85)] border-[oklch(0.9_0.05_85)]", chip: "bg-[oklch(0.72_0.12_80)]", stroke: "oklch(0.645 0.11 74)", fill: "oklch(0.705 0.11 74 / 0.18)" },
   violet: { tile: "from-violet-50 border-violet-100", chip: "bg-violet-500", stroke: "#8b5cf6", fill: "rgb(139 92 246 / 0.15)" },
   emerald: { tile: "from-emerald-50 border-emerald-100", chip: "bg-emerald-500", stroke: "#10b981", fill: "rgb(16 185 129 / 0.15)" },
   sky: { tile: "from-sky-50 border-sky-100", chip: "bg-sky-500", stroke: "#0ea5e9", fill: "rgb(14 165 233 / 0.15)" },
@@ -140,7 +140,7 @@ export function MonthCalendar({ month, today, arrivals, departures, href, t = en
           const a = arrivals[d] ?? 0, dep = departures[d] ?? 0, isToday = d === today, past = d < today;
           const inner = (
             <span className={cn("relative flex aspect-square flex-col items-center justify-center rounded-xl text-xs font-medium transition-colors",
-              isToday ? "bg-[#1d2a21] text-white" : past ? "text-muted-foreground/50" : "text-foreground/80 hover:bg-muted")}>
+              isToday ? "bg-[#141c2f] text-white" : past ? "text-muted-foreground/50" : "text-foreground/80 hover:bg-muted")}>
               {Number(d.slice(8))}
               {(a > 0 || dep > 0) && (
                 <span className="absolute bottom-1 flex gap-0.5">
@@ -178,12 +178,12 @@ export function HeroBanner({ eyebrow, title, subtitle, chips, actions, extra, as
   image?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden rounded-2xl bg-[#1d2a21] text-white shadow-[0_24px_60px_-30px_rgba(15,44,21,0.75)]">
+    <section className="relative isolate overflow-hidden rounded-2xl bg-[#141c2f] text-white shadow-[0_24px_60px_-30px_rgba(16,23,40,0.75)]">
       {/* photo: right half on desktop, soft full background on phones */}
       <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-full sm:w-[55%]">
         <Image src={image} alt="" fill sizes="(min-width: 640px) 55vw, 100vw" className="object-cover object-center opacity-45 sm:opacity-90" priority />
-        <div className="absolute inset-0 bg-linear-to-r from-[#1d2a21] via-[#1d2a21]/75 to-[#1d2a21]/10 sm:via-[#1d2a21]/55" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#1d2a21]/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#141c2f] via-[#141c2f]/75 to-[#141c2f]/10 sm:via-[#141c2f]/55" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#141c2f]/80 via-transparent to-transparent" />
       </div>
 
       <div className={cn("relative", aside && "flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-7 sm:py-6")}>
@@ -207,7 +207,7 @@ export function HeroBanner({ eyebrow, title, subtitle, chips, actions, extra, as
           <div className="mt-5 flex flex-wrap gap-2.5">
             {actions.map((a) => (
               <Link key={a.href} href={a.href} className={cn("inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-transform [&_svg]:size-4",
-                a.primary ? "bg-linear-to-r from-[#e5d08e] to-[#e5d08e] text-[#1d2a21]" : "border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/15")}>
+                a.primary ? "bg-linear-to-r from-[#f4c57f] to-[#f4c57f] text-[#141c2f]" : "border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/15")}>
                 {a.icon}{a.label}
               </Link>
             ))}

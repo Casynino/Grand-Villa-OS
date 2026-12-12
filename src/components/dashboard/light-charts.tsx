@@ -50,7 +50,7 @@ export function AreaTrend({ data, color = "#8b5cf6", unit = "money", height = 24
   );
 }
 
-export const DONUT = ["#8b5cf6", "#0ea5e9", "#10b981", "oklch(0.705 0.11 93)", "#f43f5e", "#94a3b8"];
+export const DONUT = ["#8b5cf6", "#0ea5e9", "#10b981", "oklch(0.705 0.11 74)", "#f43f5e", "#94a3b8"];
 
 export function Donut({ data, center, format = "money", colors = DONUT }: { data: { name: string; value: number }[]; center: { label: string; value: string }; format?: "money" | "count"; colors?: string[] }) {
   const t = useT();

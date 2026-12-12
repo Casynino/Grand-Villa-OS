@@ -25,7 +25,7 @@ export function KitchenMenu({ sections }: { sections: OrderMenuSection[] }) {
     .filter((s) => s.items.length);
   return (
     <div className="space-y-4">
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#1a2e1d] via-[#19221a] to-[#172119] p-5 text-white">
+      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#131c31] via-[#121826] to-[#101625] p-5 text-white">
         <p className="flex items-center gap-2 text-xs font-semibold text-amber-700"><BookOpen className="size-4" />{t("Kitchen & bar")}</p>
         <h1 className="mt-1 font-display text-3xl font-semibold">{t("Our menu")}</h1>
         <p className="mt-1 text-sm text-white/70">{t.rich("Run out of something? Tap <b>Sold out</b> — customers and waiters can't order it until you tap <b>Available</b> again.", { b: (c) => <strong className="text-white">{c}</strong> })}</p>

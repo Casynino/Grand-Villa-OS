@@ -42,7 +42,7 @@ export function PayOnlineCard({ due, phone, live, held, action, tone = "night", 
   const toneProps = night ? toneAttr("night") : {};
   // A quiet panel with a gold hairline along its top edge (the site's HUD signature).
   const shell = cn(
-    "relative rounded-[0.875rem] border border-pub-line text-pub-fg before:pointer-events-none before:absolute before:inset-x-[12%] before:-top-px before:h-px before:bg-linear-to-r before:from-transparent before:via-gold/70 before:to-transparent",
+    "relative rounded-[3px] border border-pub-line text-pub-fg before:pointer-events-none before:absolute before:inset-x-[12%] before:-top-px before:h-px before:bg-linear-to-r before:from-transparent before:via-gold/70 before:to-transparent",
     night ? "bg-night-raised bg-[linear-gradient(160deg,rgb(255_255_255/0.05),transparent_45%)]" : "bg-pub-fg/[0.03]",
     className,
   );
@@ -104,7 +104,7 @@ export function PayOnlineCard({ due, phone, live, held, action, tone = "night", 
         />
       </label>
       {error && (
-        <p role="alert" className="rounded-[0.625rem] border border-pub-error/30 bg-pub-error/[0.08] px-3 py-2.5 text-sm leading-snug text-pub-error">
+        <p role="alert" className="rounded-[3px] border border-pub-error/30 bg-pub-error/[0.08] px-3 py-2.5 text-sm leading-snug text-pub-error">
           {error}
         </p>
       )}

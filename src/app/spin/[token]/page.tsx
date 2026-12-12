@@ -54,7 +54,7 @@ export default async function SpinPage({ params }: { params: Promise<{ token: st
           </p>
         )}
         {phone && (
-          <a href={telHref(phone)} className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white/[0.07] px-5 text-[13px] font-semibold ring-1 ring-white/20 transition hover:bg-white/[0.13]">
+          <a href={telHref(phone)} className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-[3px] bg-white/[0.07] px-5 text-[13px] font-semibold ring-1 ring-white/20 transition hover:bg-white/[0.13]">
             <Phone className="size-3.5 text-(--vr-gold)" />{t("Call reception · {phone}", { phone })}
           </a>
         )}

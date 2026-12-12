@@ -96,12 +96,12 @@ export default async function RoomPage({ params }: PageProps<"/staff/rooms/[id]"
       <Link href="/staff/rooms" className={buttonVariants({ variant: "ghost", size: "sm" })}><ArrowLeft /> {t("Rooms")}</Link>
 
       {/* ── Header ── */}
-      <section className="relative isolate overflow-hidden rounded-3xl bg-[#0d1b10] text-white shadow-[0_30px_60px_-35px_rgba(0,0,0,0.9)]">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-[#0b101b] text-white shadow-[0_30px_60px_-35px_rgba(0,0,0,0.9)]">
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-45" />
         )}
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0b160d] via-[#0b160d]/85 to-[#0b160d]/30" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#090d17] via-[#090d17]/85 to-[#090d17]/30" />
         <div className="flex flex-wrap items-end justify-between gap-5 p-6 sm:p-8">
           <div>
             <p className="text-xs font-semibold text-(--staff-gold)">{c.meeting ? t("Meeting room") : t("Room")}</p>

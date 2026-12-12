@@ -117,7 +117,7 @@ export const DEPT = {
   roomService: { label: msg("Room service fees"), color: "#f43f5e" },
   meeting: { label: msg("Meeting room"), color: "#10b981" },
   transport: { label: msg("Transport"), color: "#64748b" },
-  other: { label: msg("Other & extras"), color: "#baa24f" },
+  other: { label: msg("Other & extras"), color: "#cd933c" },
 } as const;
 type DeptKey = keyof typeof DEPT;
 const DEPT_KEYS = Object.keys(DEPT) as DeptKey[];
@@ -302,7 +302,7 @@ async function methodTotals(r: Range) {
   const total = new Map<string, number>();
   for (const p of pays) total.set(p.methodId, (total.get(p.methodId) ?? 0) + (p.kind === "REFUND" ? -1 : 1) * (p._sum.amount ?? 0));
   for (const s of sales) total.set(s.paymentMethodId, (total.get(s.paymentMethodId) ?? 0) + (s._sum.amount ?? 0));
-  const palette = ["#10b981", "#0ea5e9", "#8b5cf6", "#f59e0b", "#f43f5e", "#64748b", "#baa24f"];
+  const palette = ["#10b981", "#0ea5e9", "#8b5cf6", "#f59e0b", "#f43f5e", "#64748b", "#cd933c"];
   const all = [...total.values()].reduce((a, b) => a + b, 0);
   return [...total.entries()].filter(([, v]) => v !== 0).sort((a, b) => b[1] - a[1]).map(([id, v], i) => ({ label: name.get(id) ?? msg("Other"), value: v, color: palette[i % palette.length], sub: `${pct(v, all)}%` }));
 }
@@ -418,7 +418,7 @@ async function restaurant(r: Range, c: Ctx): Promise<Body> {
       { label: msg("Room service fees"), value: fees, color: DEPT.roomService.color, sub: P(rs.length, msg("{n} room service order"), msg("{n} room service orders")) },
     ] },
     { kind: "bars", title: msg("By kind of order"), money: true, half: true, items: group((o) => o.type, (k) => TYPE_LABEL[k] ?? k, ["#f59e0b", "#f43f5e", "#0ea5e9", "#10b981"]), empty: msg("No orders.") },
-    { kind: "bars", title: msg("Where the orders came from"), money: true, half: true, items: group((o) => o.source, (k) => ORDER_SOURCE[k] ?? k, ["#8b5cf6", "#0ea5e9", "#10b981", "#f59e0b", "#f43f5e", "#64748b", "#baa24f"]), empty: msg("No orders.") },
+    { kind: "bars", title: msg("Where the orders came from"), money: true, half: true, items: group((o) => o.source, (k) => ORDER_SOURCE[k] ?? k, ["#8b5cf6", "#0ea5e9", "#10b981", "#f59e0b", "#f43f5e", "#64748b", "#cd933c"]), empty: msg("No orders.") },
     { kind: "bars", title: msg("How they are paid"), money: true, half: true, items: group(settle, (k) => k, ["#10b981", "#8b5cf6", "#f43f5e"]).map((x) => ({ ...x, color: x.label === "Paid" ? "#10b981" : x.label === "On room bills" ? "#8b5cf6" : "#f43f5e" })), empty: msg("No orders.") },
     {
       kind: "columns", title: msg("Busy hours"), subtitle: c.days > 1 ? msg("Sales by the hour the order was placed — all days together") : msg("Sales by the hour the order was placed"), money: true, empty: msg("No orders in this period."),
@@ -789,7 +789,7 @@ async function staff(r: Range, c: Ctx): Promise<Body> {
   const actions = sum(active, (p) => p.actions);
   const money = sum(active, (p) => p.money);
   const top = active[0];
-  const colors: Record<string, string> = { Management: "#baa24f", "Front office": "#8b5cf6", Restaurant: "#f59e0b", Transport: "#64748b" };
+  const colors: Record<string, string> = { Management: "#cd933c", "Front office": "#8b5cf6", Restaurant: "#f59e0b", Transport: "#64748b" };
   return {
     figures: [
       { label: msg("Staff active"), value: num(active.length), raw: active.length, sub: L(msg("of {n} on the team"), { n: people.length }) },
@@ -888,7 +888,7 @@ async function expenses(r: Range, c: Ctx): Promise<Body> {
     db.expense.findMany({ where: { businessDate: dbr(r), status: { not: "VOIDED" } }, orderBy: { spentAt: "desc" },
       select: { number: true, amount: true, spentAt: true, description: true, payee: true, status: true, category: { select: { name: true } }, paymentMethod: { select: { name: true } }, createdBy: { select: { fullName: true } } } }),
   ]);
-  const palette = ["#f43f5e", "#f59e0b", "#8b5cf6", "#0ea5e9", "#10b981", "#64748b", "#baa24f", "#ec4899"];
+  const palette = ["#f43f5e", "#f59e0b", "#8b5cf6", "#0ea5e9", "#10b981", "#64748b", "#cd933c", "#ec4899"];
   const STATUS: Record<string, string> = { RECORDED: msg("Recorded"), PENDING_APPROVAL: msg("Waiting approval"), APPROVED: msg("Approved"), REJECTED: msg("Rejected"), CORRECTION_REQUESTED: msg("To correct") };
   const top = ex.byCategory[0];
   return {

@@ -26,7 +26,7 @@ export function NetworkMarks({ className, label, dark = false, center = false, c
   const shown = label === undefined ? t("Works with") : label;
   return (
     <div className={cn("@container flex min-w-0 flex-nowrap items-center gap-1.5", center && "justify-center", className)}>
-      {shown && <span className={cn("mr-0.5 shrink-0 whitespace-nowrap text-[11.5px] font-medium", dark ? "text-white/55" : "text-[#7a8172]")}>{shown}</span>}
+      {shown && <span className={cn("mr-0.5 shrink-0 whitespace-nowrap text-[11.5px] font-medium", dark ? "text-white/55" : "text-[#6c7487]")}>{shown}</span>}
       <ul className={cn("flex min-w-0 flex-nowrap items-center", compact ? "gap-[3px]" : "gap-1")} aria-label={t("Mobile-money networks")}>
         {NETWORK_MARKS.map((m) => (
           <li key={m.key} title={m.label} aria-label={m.label}

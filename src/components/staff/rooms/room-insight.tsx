@@ -45,7 +45,7 @@ function Head({ number, title, dot, status, subtitle, minis }: {
 }) {
   const t = useT();
   return (
-    <div className="relative overflow-hidden bg-[#1d2a21] px-5 py-5 text-white">
+    <div className="relative overflow-hidden bg-[#141c2f] px-5 py-5 text-white">
       <DialogClose render={<button type="button" aria-label={t("Close")} className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" />}>
         <span aria-hidden className="text-lg leading-none">×</span>
       </DialogClose>

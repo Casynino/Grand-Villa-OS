@@ -24,8 +24,8 @@ const payPhoneOk = (p: string) => /^(?:\+?255|0)?[67]\d{8}$/.test(p.replace(/[\s
  * Put data-tone="paper" on the dialog with it.
  */
 export const SHEET =
-  "m-auto w-full overflow-hidden border-0 bg-pub-raised p-0 text-pub-fg shadow-[0_40px_120px_-30px_rgb(0_0_0/0.75)] backdrop:bg-[#0c130d]/75 backdrop:backdrop-blur-[3px] " +
-  "max-sm:mb-0 max-sm:mt-auto max-sm:max-w-none max-sm:rounded-t-[1.25rem] sm:rounded-[1.25rem] " +
+  "m-auto w-full overflow-hidden border-0 bg-pub-raised p-0 text-pub-fg shadow-[0_40px_120px_-30px_rgb(0_0_0/0.75)] backdrop:bg-[#080c15]/75 backdrop:backdrop-blur-[3px] " +
+  "max-sm:mb-0 max-sm:mt-auto max-sm:max-w-none max-sm:rounded-t-[10px] sm:rounded-[3px] " +
   "open:animate-in open:fade-in-0 max-sm:open:slide-in-from-bottom-10 sm:open:zoom-in-95 motion-reduce:open:animate-none";
 
 /** The round close button of a sheet. */
@@ -44,7 +44,7 @@ const KINDS: { v: Kind; label: string; hint: string; icon: typeof UtensilsCrosse
 /** One side of a two-way choice (Eat here / Take out, Pay after / Pay now): a hairline tile, gold when chosen. */
 const choice = (on: boolean) =>
   cn(
-    "relative flex min-h-[4.25rem] flex-col items-start justify-center gap-1 rounded-[0.75rem] border px-3.5 py-3 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+    "relative flex min-h-[4.25rem] flex-col items-start justify-center gap-1 rounded-[3px] border px-3.5 py-3 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
     on ? "border-gold bg-gold/[0.08] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-pub-line hover:border-pub-fg/40",
   );
 
@@ -115,10 +115,10 @@ export function BasketPill({ order, onOpen }: { order: MenuOrder; onOpen: () => 
         <motion.div initial={{ y: 90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 90, opacity: 0 }} transition={{ type: "spring", stiffness: 320, damping: 30 }}
           data-pub-bottom-bar="" className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <button type="button" onClick={onOpen}
-            className="mx-auto flex h-14 w-full max-w-md items-center gap-3 rounded-full border border-gold/35 bg-[#0f1610]/95 py-1.5 pl-1.5 pr-5 text-[#efeee2] shadow-[0_24px_60px_-18px_rgb(0_0_0/0.85)] backdrop-blur-md transition-[border-color,box-shadow] duration-300 hover:border-gold/70 hover:shadow-[0_24px_60px_-18px_rgb(0_0_0/0.85),0_0_32px_-8px_oklch(0.72_0.12_80/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
+            className="mx-auto flex h-14 w-full max-w-md items-center gap-3 rounded-full border border-gold/35 bg-[#0a0f19]/95 py-1.5 pl-1.5 pr-5 text-[#ebeae6] shadow-[0_24px_60px_-18px_rgb(0_0_0/0.85)] backdrop-blur-md transition-[border-color,box-shadow] duration-300 hover:border-gold/70 hover:shadow-[0_24px_60px_-18px_rgb(0_0_0/0.85),0_0_32px_-8px_oklch(0.72_0.12_80/0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
             <span className="relative grid size-11 shrink-0 place-items-center rounded-full border border-gold/50 text-gold">
               <ShoppingBag className="size-[1.125rem]" strokeWidth={1.8} aria-hidden="true" />
-              <span key={order.count} className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-[#efeee2] text-[13px] font-bold text-[#131d14] ring-2 ring-[#0f1610] motion-safe:animate-[gvh-pop_0.3s_ease-out]">{order.count}</span>
+              <span key={order.count} className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-[#ebeae6] text-[13px] font-bold text-[#0d1321] ring-2 ring-[#0a0f19] motion-safe:animate-[gvh-pop_0.3s_ease-out]">{order.count}</span>
             </span>
             <span className="min-w-0 flex-1 text-left leading-tight">
               <span className={cn(typeScale.cta, "block")}>{t("View your order")}</span>
@@ -211,8 +211,8 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
                 <li key={l.id} className="flex items-center gap-3.5 border-b border-pub-line py-3">
                   {l.image
                     // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={l.image} alt="" className="size-12 shrink-0 rounded-[0.375rem] object-cover" />
-                    : <span className="grid size-12 shrink-0 place-items-center rounded-[0.375rem] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
+                    ? <img src={l.image} alt="" className="size-12 shrink-0 rounded-[3px] object-cover" />
+                    : <span className="grid size-12 shrink-0 place-items-center rounded-[3px] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="line-clamp-2 font-display text-[1.125rem] leading-tight">{l.name}</span>
                     <span className="mt-0.5 block text-xs tabular-nums text-pub-muted">{t("{price} each · {total}", { price: `TZS ${n(l.price)}`, total: `TZS ${n(l.price * l.qty)}` })}</span>
@@ -231,8 +231,8 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
           <div>
             <p className={field.label}>{t("Ordering as")}</p>
             {who ? (
-              <div className="flex items-center gap-3 rounded-[0.75rem] border border-pub-line p-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#151d16] font-display text-lg text-gold">{who.name.charAt(0).toUpperCase()}</span>
+              <div className="flex items-center gap-3 rounded-[3px] border border-pub-line p-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{who.name.charAt(0).toUpperCase()}</span>
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate font-medium">{who.name}</span>
                   <span className="text-sm tabular-nums text-pub-muted">{phoneLabel(who.phone)}</span>
@@ -240,8 +240,8 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
                 <button type="button" onClick={order.askWho} className={buttonClass({ variant: "secondary", size: "sm", className: "px-4" })}>{t("Change")}</button>
               </div>
             ) : (
-              <button type="button" onClick={order.askWho} className="flex w-full items-center gap-3 rounded-[0.75rem] border border-dashed border-pub-fg/30 p-3 text-left transition-colors duration-200 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#151d16] text-gold"><UserRound className="size-5" strokeWidth={1.6} aria-hidden="true" /></span>
+              <button type="button" onClick={order.askWho} className="flex w-full items-center gap-3 rounded-[3px] border border-dashed border-pub-fg/30 p-3 text-left transition-colors duration-200 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] text-gold"><UserRound className="size-5" strokeWidth={1.6} aria-hidden="true" /></span>
                 <span className="font-medium">{t("Add your name and number")}</span>
               </button>
             )}
@@ -302,7 +302,7 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
               )}
             </div>
           ) : takeOut ? (
-            <p role="note" className="rounded-[0.75rem] border border-gold/40 bg-gold/[0.08] px-4 py-3 text-sm leading-relaxed">{t("Take out is paid first by mobile money, which is not available right now — choose Eat here, or call us.")}</p>
+            <p role="note" className="rounded-[3px] border border-gold/40 bg-gold/[0.08] px-4 py-3 text-sm leading-relaxed">{t("Take out is paid first by mobile money, which is not available right now — choose Eat here, or call us.")}</p>
           ) : null}
 
           {/* Requests to tick (the kitchen reads them in its own language), then their own words — kept as typed. */}
@@ -317,7 +317,7 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
             <p className="flex items-start gap-3"><Smartphone className="mt-0.5 size-4 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" />{takeOut ? t("Paid first by mobile money — once it is paid, your order starts and we bring it to you.") : payNow ? t("Paid now by mobile money — your order starts as soon as it is paid.") : t("Pay after your meal. Order more any time.")}</p>
             <p className="flex items-start gap-3"><BedDouble className="mt-0.5 size-4 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" />{t("Staying with us? Scan the QR card in your room to order to your room bill.")}</p>
           </div>
-          {error && <p role="alert" className="rounded-[0.75rem] border border-pub-error/30 bg-pub-error/[0.08] px-4 py-3 text-sm text-pub-error">{error} {t("Your order was not sent — please try again.")}</p>}
+          {error && <p role="alert" className="rounded-[3px] border border-pub-error/30 bg-pub-error/[0.08] px-4 py-3 text-sm text-pub-error">{error} {t("Your order was not sent — please try again.")}</p>}
         </div>
 
         <footer className="border-t border-pub-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-7">
@@ -378,14 +378,14 @@ function WhoForm({ order, onClose }: { order: MenuOrder; onClose: () => void }) 
           <input value={f.phone} onChange={(e) => f.setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="0712 345 678" autoFocus className={cn(field.input, "pl-11 pr-11 tabular-nums")} />
           <span className="absolute right-4 top-1/2 -translate-y-1/2">
             {f.step === "checking" ? <Loader2 className="size-4 animate-spin text-pub-faint" aria-hidden="true" />
-              : f.step === "known" || f.step === "new" ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#131d14]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
+              : f.step === "known" || f.step === "new" ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#0d1321]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
           </span>
         </span>
       </label>
 
       {f.step === "known" && (
-        <div className="mt-3 flex items-center gap-3 rounded-[0.75rem] border border-pub-line bg-pub-fg/[0.03] p-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#151d16] font-display text-lg text-gold">{f.knownName!.charAt(0).toUpperCase()}</span>
+        <div className="mt-3 flex items-center gap-3 rounded-[3px] border border-pub-line bg-pub-fg/[0.03] p-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{f.knownName!.charAt(0).toUpperCase()}</span>
           <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{f.knownName}</span></span>
           <button type="button" onClick={f.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>
         </div>
@@ -399,8 +399,8 @@ function WhoForm({ order, onClose }: { order: MenuOrder; onClose: () => void }) 
         <p className="mt-5 flex items-center gap-3 text-sm text-pub-muted">
           {item.image
             // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={item.image} alt="" className="size-10 shrink-0 rounded-[0.375rem] object-cover" />
-            : <span className="grid size-10 shrink-0 place-items-center rounded-[0.375rem] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
+            ? <img src={item.image} alt="" className="size-10 shrink-0 rounded-[3px] object-cover" />
+            : <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
           <span>{t.rich("Then <b>{name}</b> goes in your order.", { b: (c) => <strong className="font-medium text-pub-fg">{c}</strong> }, { name: item.name })}</span>
         </p>
       )}

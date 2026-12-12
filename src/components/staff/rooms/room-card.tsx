@@ -39,7 +39,7 @@ export function RoomTile({ number, type, state, guest, detail, overdue, pay, onC
   const Icon = overdue ? Clock : m.icon;
   return (
     <button type="button" onClick={onClick} title={`${t("Room {room}", { room: number })} · ${t(m.label)}${overdue ? ` · ${t("Checkout overdue")}` : ""}`}
-      className={cn("group relative flex h-full w-full flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-65% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(29,40,30,0.05)] transition-all duration-150",
+      className={cn("group relative flex h-full w-full flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-65% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
         "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         m.tint, m.border, m.hover)}>
       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", overdue ? "bg-red-500" : m.dot)} />

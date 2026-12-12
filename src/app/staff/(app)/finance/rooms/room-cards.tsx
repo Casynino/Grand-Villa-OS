@@ -131,7 +131,7 @@ function Tile({ r, best, onOpen }: { r: RoomRow; best: number; onOpen: () => voi
   const sold = r.nights + r.shortTime;
   return (
     <button type="button" onClick={onOpen} title={`${t("Room {room}", { room: r.number })} · ${t(m.label)}`}
-      className={cn("group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(29,40,30,0.05)] transition-all duration-150",
+      className={cn("group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
         "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50", m.tint, m.hover)}>
       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", m.dot)} />
       <span className="flex items-center justify-between gap-1.5">

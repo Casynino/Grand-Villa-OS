@@ -332,7 +332,7 @@ function RoomPanel({ room, perms, overdue, onDone, today, methods, menu, recent,
       {watching && <InsightHeader room={room} overdue={overdue} data={insight} />}
       {/* Photo header (the room page shows its own) */}
       {!onPage && !watching && (
-      <div className="relative h-44 overflow-hidden bg-[#1d2a21] sm:h-52">
+      <div className="relative h-44 overflow-hidden bg-[#141c2f] sm:h-52">
         {room.roomType.photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={room.roomType.photo} alt="" className="absolute inset-0 size-full object-cover opacity-80" />
@@ -857,7 +857,7 @@ function MeetingRoomPanel({ room, perms, today, methods, menu, recent, qr, onPag
     <>
       {watching && <MeetingInsightHeader room={room} status={status} data={insight} />}
       {!onPage && !watching && (
-      <div className="relative h-40 overflow-hidden bg-[#1d2a21]">
+      <div className="relative h-40 overflow-hidden bg-[#141c2f]">
         {room.roomType.photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={room.roomType.photo} alt="" className="absolute inset-0 size-full object-cover opacity-75" />

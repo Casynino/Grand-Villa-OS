@@ -93,7 +93,7 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
   return (
     <div className="w-full space-y-5">
       {/* The day at a glance */}
-      <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-[#141c2f] text-white ring-1 ring-white/10">
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-violet-500/25 text-violet-100 ring-1 ring-violet-300/30"><CalendarClock className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
@@ -101,7 +101,7 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
             <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Table reservations")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{q ? t("Found for “{q}”", { q }) : label} · {coming.length ? `${t("{n} coming", { n: coming.length })}, ${t("{n} people", { n: coming.reduce((sum, r) => sum + r.guests, 0) })}` : t("nobody coming yet")}</p>
           </div>
-          <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-[#d9c27a] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>
+          <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-[#eab669] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>
         </div>
         <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
           {[
@@ -110,7 +110,7 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
             { label: t("Seated"), value: seated, sub: t("already at their table"), tone: "text-emerald-700" },
             { label: t("Cancelled · no-show"), value: gone, sub: t("kept on record"), tone: gone ? "text-rose-700" : "text-white/50" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#1d2a21] px-5 py-3">
+            <div key={x.label} className="bg-[#141c2f] px-5 py-3">
               <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
               <p className="text-[11px] text-white/40">{x.sub}</p>

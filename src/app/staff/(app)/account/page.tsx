@@ -38,7 +38,7 @@ export default async function AccountPage() {
   return (
     <div className="w-full space-y-6">
       {/* Profile header */}
-      <section className="relative isolate overflow-hidden rounded-2xl bg-linear-to-br from-[#1d2a21] via-[#202f22] to-[#223e27] p-5 text-white shadow-[0_24px_60px_-30px_rgba(15,44,21,0.75)] sm:p-7">
+      <section className="relative isolate overflow-hidden rounded-2xl bg-linear-to-br from-[#141c2f] via-[#161f35] to-[#1a2642] p-5 text-white shadow-[0_24px_60px_-30px_rgba(16,23,40,0.75)] sm:p-7">
         <div aria-hidden className="absolute -right-16 -top-24 -z-10 size-72 rounded-full bg-[radial-gradient(circle,oklch(0.78_0.13_80/0.35),transparent_65%)]" />
         <div className="flex flex-wrap items-center gap-4 sm:gap-5">
           <Initials name={user.fullName} className="size-16 text-xl ring-4 ring-white/10 sm:size-20 sm:text-2xl" />

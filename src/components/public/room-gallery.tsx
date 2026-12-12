@@ -74,9 +74,9 @@ export function RoomGallery({ images, roomName, from = 0 }: { images: LightboxIm
               i === mosaic.length - 1 && more > 0 ? (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[rgb(13_20_14/0.45)] transition-colors duration-500 group-hover:bg-[rgb(13_20_14/0.3)] motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[rgb(9_13_23/0.45)] transition-colors duration-500 group-hover:bg-[rgb(9_13_23/0.3)] motion-reduce:transition-none"
                 >
-                  <span className="pub-glass rounded-full px-4 py-2 text-[13px] font-medium text-white">{t("+ {n} more", { n: more })}</span>
+                  <span className="pub-glass rounded-[3px] px-4 py-2 text-[13px] font-medium text-white">{t("+ {n} more", { n: more })}</span>
                 </span>
               ) : undefined,
             ),

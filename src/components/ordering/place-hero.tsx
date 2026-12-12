@@ -3,7 +3,7 @@ import { ArrowUpRight, Globe } from "lucide-react";
 import type { OrderMenuSection } from "./menu-picker";
 import { useT } from "@/i18n/client";
 
-const GOLD = "#d4bc6e";
+const GOLD = "#e6af5c";
 export type HeroPhoto = { src: string; name: string; price: number };
 /** A dish or drink for the moving showcase / sliding strip: its photo, name, price — and its id so a tap adds it. */
 export type ShowcasePick = HeroPhoto & { id: string; drink: boolean; category: string };
@@ -58,20 +58,20 @@ export function PlaceHero({ hotel, eyebrow, title, accent, line, chips, media, b
     <header className="relative">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#051508] ring-1 ring-[#d4bc6e]/60">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#051508] ring-1 ring-[#e6af5c]/60">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-192.png" alt="" className="size-8 rounded-full" />
           </span>
           <span className="truncate text-[11px] font-semibold  text-white/90 sm:tracking-[0.26em]">{hotel}</span>
         </Link>
-        <Link href="/" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/85 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/10"><Globe className="size-3.5" />{t("Our website")}<ArrowUpRight className="hidden size-3.5 sm:block" /></Link>
+        <Link href="/" className="inline-flex shrink-0 items-center gap-1.5 rounded-[3px] bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-white/85 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/10"><Globe className="size-3.5" />{t("Our website")}<ArrowUpRight className="hidden size-3.5 sm:block" /></Link>
       </div>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 pb-8 pt-5 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 lg:pb-14 lg:pt-10">
         <div className="min-w-0">{media}</div>
         <div className="min-w-0 lg:order-first">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#d4bc6e]/40 bg-[#d4bc6e]/10 px-3 py-1 text-[11px] font-semibold " style={{ color: GOLD }}>
-            <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#d4bc6e] opacity-60 motion-reduce:hidden" /><span className="relative inline-flex size-1.5 rounded-full bg-[#d4bc6e]" /></span>
+          <span className="inline-flex items-center gap-2 rounded-[3px] border border-[#e6af5c]/40 bg-[#e6af5c]/10 px-3 py-1 text-[11px] font-semibold " style={{ color: GOLD }}>
+            <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#e6af5c] opacity-60 motion-reduce:hidden" /><span className="relative inline-flex size-1.5 rounded-full bg-[#e6af5c]" /></span>
             {eyebrow}
           </span>
           <h1 className="mt-3 font-display text-[56px] leading-[0.92] tracking-tight text-white sm:text-[76px] lg:text-[96px]">{title}</h1>
@@ -89,7 +89,7 @@ export function PlaceHero({ hotel, eyebrow, title, accent, line, chips, media, b
 /** A small fact under the title: an icon and a few words ("Kitchen · 7am–11pm"). */
 export function HeroChip({ icon: Icon, children }: { icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-white/85 ring-1 ring-white/12">
+    <span className="inline-flex items-center gap-1.5 rounded-[3px] bg-white/[0.06] px-3 py-1.5 text-white/85 ring-1 ring-white/12">
       <Icon className="size-3.5" style={{ color: GOLD }} />{children}
     </span>
   );

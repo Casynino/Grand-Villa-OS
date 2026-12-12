@@ -19,11 +19,11 @@ export type Printable = { id: string; kind: "room" | "meeting" | "public" | "tab
 /** A card as a sharp JPEG, whatever size it is shown at (≈1240 px wide ≈ A6 at 300 dpi). The background colour is the
  * card's own paper colour. */
 export function snapQrCard(node: HTMLElement) {
-  return toJpeg(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), quality: 0.95, cacheBust: true, backgroundColor: "#fbf8f0" });
+  return toJpeg(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), quality: 0.95, cacheBust: true, backgroundColor: "#f8f6f3" });
 }
 /** The same card as a PNG (sharp edges for print shops and social media). */
 export function snapQrCardPng(node: HTMLElement) {
-  return toPng(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), cacheBust: true, backgroundColor: "#fbf8f0" });
+  return toPng(node, { pixelRatio: 1240 / Math.max(1, node.offsetWidth), cacheBust: true, backgroundColor: "#f8f6f3" });
 }
 export function saveFile(href: string, name: string) {
   const a = document.createElement("a");
@@ -77,7 +77,7 @@ export function QrPrintCard({ card, hotel }: { card: Printable; hotel: string; p
   const c = cardCopy(card);
   const needsCode = card.kind === "room" || card.kind === "spin";
   return (
-    <article id={`qr-${card.id}`} className="@container relative flex aspect-[105/148] w-full flex-col overflow-hidden bg-[#fbf8f0] text-left text-[#1d2a21] ring-1 ring-[#1d2a21]/15 [print-color-adjust:exact] print:ring-0">
+    <article id={`qr-${card.id}`} className="@container relative flex aspect-[105/148] w-full flex-col overflow-hidden bg-[#f8f6f3] text-left text-[#141c2f] ring-1 ring-[#141c2f]/15 [print-color-adjust:exact] print:ring-0">
       <div className="flex items-center gap-[2.4cqw] px-[8cqw] pt-[7cqw]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/logo-192.png" alt="" className="size-[11cqw] rounded-full" />
@@ -85,20 +85,20 @@ export function QrPrintCard({ card, hotel }: { card: Printable; hotel: string; p
       </div>
 
       <div className="px-[8cqw] pt-[6cqw]">
-        {c.eyebrow && <p className="mb-[1cqw] text-[3cqw] font-semibold text-[#6b5c22]">{c.eyebrow}</p>}
+        {c.eyebrow && <p className="mb-[1cqw] text-[3cqw] font-semibold text-[#784b15]">{c.eyebrow}</p>}
         <p className="font-display font-semibold leading-[1] lining-nums [overflow-wrap:anywhere]" style={{ fontSize: `${titleSize(c.title)}cqw` }}>{c.title}</p>
       </div>
 
-      <div className="relative mx-[8cqw] mt-[5cqw] w-[62cqw] bg-white p-[3cqw] ring-[0.3cqw] ring-[#1d2a21]">
-        <span className="block aspect-square w-full [&_path[stroke]]:stroke-[#111812] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: card.qr }} />
+      <div className="relative mx-[8cqw] mt-[5cqw] w-[62cqw] bg-white p-[3cqw] ring-[0.3cqw] ring-[#141c2f]">
+        <span className="block aspect-square w-full [&_path[stroke]]:stroke-[#0c111b] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: card.qr }} />
         <span className="absolute left-1/2 top-1/2 grid size-[11cqw] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white p-[0.8cqw]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-192.png" alt="" className="size-full rounded-full" />
         </span>
       </div>
 
-      <div className="mt-auto bg-[#1d2a21] px-[8cqw] pb-[5.5cqw] pt-[4.5cqw] text-white">
-        <p className="font-display text-[6cqw] font-semibold leading-none text-[#e3d08a]">{c.call}</p>
+      <div className="mt-auto bg-[#141c2f] px-[8cqw] pb-[5.5cqw] pt-[4.5cqw] text-white">
+        <p className="font-display text-[6cqw] font-semibold leading-none text-[#f3c37a]">{c.call}</p>
         <p className="mt-[1.8cqw] text-[2.9cqw] leading-snug text-white/85">
           {t("Open your phone camera and point it here")}{needsCode ? `. ${t("Have your 4-digit stay code ready.")}` : ""}
         </p>

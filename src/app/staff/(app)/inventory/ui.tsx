@@ -33,7 +33,7 @@ export function Chip({ on, onClick, children, tone = "gold", className }: { on: 
 export function GoldButton({ pending, disabled, onClick, children, className, type = "button" }: { pending?: boolean; disabled?: boolean; onClick?: () => void; children: React.ReactNode; className?: string; type?: "button" | "submit" }) {
   return (
     <button type={type} disabled={disabled || pending} onClick={onClick}
-      className={cn("inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#d9c27a] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] shadow-sm transition hover:brightness-105 disabled:opacity-50", className)}>
+      className={cn("inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#eab669] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] shadow-sm transition hover:brightness-105 disabled:opacity-50", className)}>
       {pending && <Loader2 className="size-4 animate-spin" />}{children}
     </button>
   );

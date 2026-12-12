@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 import { MediaFrame } from "./kit/media-frame";
-import { containers, measure, typeScale } from "./kit/tokens";
+import { containers, measure, motionCls, typeScale } from "./kit/tokens";
 
 /**
- * Opening of an inner page: words on villa green at the left, the picture under the villa's arch at the right.
- * Phones read words first, then a wide picture with a rounded head. The picture is the page's LCP.
+ * Opening of an inner page: one photograph of the house, edge to edge, with the page's name set large on its foot.
+ * The header lies clear on the picture (data-hero). The picture is the page's LCP.
  */
 export function PageHero({
   kicker,
@@ -45,30 +45,18 @@ export function PageHero({
   id?: string;
 }) {
   return (
-    <section data-tone="night" aria-labelledby={id} className={cn("relative isolate overflow-hidden bg-night pt-header text-pub-fg", className)}>
-      <div className={cn(containers.wide, "grid gap-9 pt-9 sm:pt-12 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-14")}>
-        <div className={cn("min-w-0 lg:col-span-7 lg:self-center lg:pb-16 xl:col-span-6", size === "lg" && "lg:pb-24")}>
-          <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{kicker}</p>
-          <h1 id={id} className={cn("mt-3 max-w-3xl sm:mt-4", typeScale.title)}>
-            {title}
-          </h1>
-          {intro && <div className={cn("mt-4 text-pub-muted sm:mt-5", typeScale.lede, measure.lede)}>{intro}</div>}
-          {children}
-          {meta !== false && meta !== undefined && <p className="mt-6 text-sm text-pub-muted">{meta}</p>}
-        </div>
-        <div className="min-w-0 lg:col-span-5 xl:col-start-8">
-          <div className="pub-arch relative mx-auto aspect-[5/4] max-w-xl rounded-b-none sm:aspect-[4/3] lg:aspect-[5/5] lg:max-w-none">
-            <MediaFrame
-              src={mobileImage ?? image}
-              alt={imageAlt}
-              ratio="fill"
-              sizes="(min-width: 1024px) 42vw, 100vw"
-              preload
-              focal={focal}
-              focalSm={focalSm}
-              illustrative={illustrative}
-              tagClassName="left-1/2 top-auto bottom-3 -translate-x-1/2"
-            />
+    <section data-tone="night" data-hero aria-labelledby={id} className={cn("relative isolate flex flex-col justify-end overflow-hidden bg-night text-pub-fg", size === "lg" ? "min-h-[max(34rem,94svh)]" : "min-h-[max(30rem,78svh)]", className)}>
+      {mobileImage && <MediaFrame src={mobileImage} alt={imageAlt} ratio="fill" sizes="100vw" preload focal={focal} illustrative={illustrative} className="sm:hidden" tagClassName="top-[calc(var(--pub-header-h)+0.5rem)]" />}
+      <MediaFrame src={image} alt={imageAlt} ratio="fill" sizes="100vw" preload={!mobileImage} focal={focal} focalSm={focalSm} illustrative={illustrative} className={mobileImage && "max-sm:hidden"} imgClassName={motionCls.settle} tagClassName="top-[calc(var(--pub-header-h)+0.5rem)]" />
+      <div aria-hidden="true" className="pic-shade absolute inset-0" />
+      <div className={cn(containers.wide, "relative pb-9 pt-[calc(var(--pub-header-h)+6rem)] sm:pb-12 lg:pb-16")}>
+        <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{kicker}</p>
+        <div className="mt-3 grid gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
+          <h1 id={id} className={cn("lg:col-span-7", typeScale.title)}>{title}</h1>
+          <div className="lg:col-span-5 lg:pb-1.5">
+            {intro && <div className={cn("text-white/85", typeScale.lede, measure.lede)}>{intro}</div>}
+            {children}
+            {meta !== false && meta !== undefined && <p className="mt-4 text-sm text-white/75">{meta}</p>}
           </div>
         </div>
       </div>

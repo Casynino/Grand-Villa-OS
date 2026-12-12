@@ -73,7 +73,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/staff/re
         <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
         <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[#1d2a21]"><FileClock className="size-6" /></span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[#141c2f]"><FileClock className="size-6" /></span>
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-(--staff-gold)">{t("Reports")} · {t(user.roleName)}</p>
               <h1 className="truncate text-lg font-semibold leading-tight tracking-tight sm:text-xl">{shown.title}</h1>

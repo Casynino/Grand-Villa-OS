@@ -19,7 +19,7 @@ export type StatusTone = "ok" | "muted" | "warn";
 
 /** Printing a night block: dark ink on white paper (browsers drop backgrounds when printing). */
 export const printInk =
-  "print:bg-none print:bg-transparent print:shadow-none print:ring-0 print:[--pub-fg:#151d16] print:[--pub-muted:#4e5348] print:[--pub-faint:#7a8172] print:[--pub-line:#d5d4c7] print:[--pub-eyebrow:#6c5b1f]";
+  "print:bg-none print:bg-transparent print:shadow-none print:ring-0 print:[--pub-fg:#0f1420] print:[--pub-muted:#454a56] print:[--pub-faint:#6c7487] print:[--pub-line:#c9ccd3] print:[--pub-eyebrow:#794b12]";
 
 /** The status line: a dot and plain words, gold when all is well, the error tone when not. */
 export async function StatusPill({ label, tone, className }: { label: string; tone: StatusTone; className?: string }) {
@@ -27,7 +27,7 @@ export async function StatusPill({ label, tone, className }: { label: string; to
   return (
     <p
       className={cn(
-        "inline-flex w-fit max-w-full items-center gap-2.5 rounded-full border px-4 py-2 text-[13px] leading-snug",
+        "inline-flex w-fit max-w-full items-center gap-2.5 rounded-[3px] border px-4 py-2 text-[13px] leading-snug",
         tone === "ok" && "border-gold/45 text-pub-fg",
         tone === "muted" && "border-pub-line text-pub-muted",
         tone === "warn" && "border-pub-error/50 text-pub-error",

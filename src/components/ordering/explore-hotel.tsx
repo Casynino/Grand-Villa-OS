@@ -29,15 +29,15 @@ export function ExploreHotel({ hotel }: { hotel: string }) {
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
         {EXPLORE.map((e) => (
           <Link key={e.href} href={e.href}
-            className="group relative flex min-h-[132px] flex-col justify-end overflow-hidden rounded-md border border-white/10 bg-linear-to-br from-white/[0.09] to-white/[0.02] p-3.5 transition hover:border-[#d4bc6e]/60">
+            className="group relative flex min-h-[132px] flex-col justify-end overflow-hidden rounded-md border border-white/10 bg-linear-to-br from-white/[0.09] to-white/[0.02] p-3.5 transition hover:border-[#e6af5c]/60">
             {"image" in e ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={e.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105" />
-                <span className="absolute inset-0 bg-linear-to-t from-[#0a1b0e] via-[#0a1b0e]/40 to-transparent" />
+                <span className="absolute inset-0 bg-linear-to-t from-[#0a0e19] via-[#0a0e19]/40 to-transparent" />
               </>
             ) : (
-              <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-[#d4bc6e]/15 ring-1 ring-[#d4bc6e]/40"><e.icon className="size-5" style={{ color: GOLD }} /></span>
+              <span className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-[#e6af5c]/15 ring-1 ring-[#e6af5c]/40"><e.icon className="size-5" style={{ color: GOLD }} /></span>
             )}
             <span className="relative">
               <span className="flex items-center gap-1 text-[15px] font-semibold">{t(e.title)}<ArrowUpRight className="size-3.5 opacity-60 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" /></span>
@@ -46,7 +46,7 @@ export function ExploreHotel({ hotel }: { hotel: string }) {
           </Link>
         ))}
       </div>
-      <Link href="/book" className="mt-3 flex items-center justify-between gap-3 rounded-md p-4 text-[#0f2012]" style={{ background: GOLD_GRADIENT }}>
+      <Link href="/book" className="mt-3 flex items-center justify-between gap-3 rounded-md p-4 text-[#0d1220]" style={{ background: GOLD_GRADIENT }}>
         <span className="flex items-center gap-3">
           <CalendarCheck className="size-6 shrink-0" />
           <span className="leading-tight"><span className="block font-semibold">{t("Book your next stay")}</span><span className="text-[12px] opacity-80">{t("Best rates when you book with us directly")}</span></span>
@@ -62,7 +62,7 @@ export function NightSky() {
   return (
     <>
       {/* Warm candle-light from above, a deep blue evening below, a soft grain — never flat, never striped. */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-8%,rgba(212,188,110,0.2),transparent_60%),radial-gradient(circle_at_0%_100%,rgba(56,97,210,0.24),transparent_50%),radial-gradient(circle_at_100%_55%,rgba(156,128,19,0.13),transparent_42%)]" />
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_-8%,rgba(230,175,92,0.2),transparent_60%),radial-gradient(circle_at_0%_100%,rgba(56,97,210,0.24),transparent_50%),radial-gradient(circle_at_100%_55%,rgba(156,128,19,0.13),transparent_42%)]" />
       <div aria-hidden className="pointer-events-none fixed inset-0 opacity-[0.07] mix-blend-overlay [background-image:url('data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22160%22%3E%3Cfilter%20id=%22n%22%3E%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.9%22%20numOctaves=%222%22%20stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect%20width=%22100%25%22%20height=%22100%25%22%20filter=%22url(%23n)%22/%3E%3C/svg%3E')]" />
     </>
   );

@@ -96,7 +96,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
 
       {/* One chapter per room type, alternating night and paper (siblings, so the bands dissolve). */}
       {rooms.map((r, i) => (
-        <RoomChapter key={r.slug} room={r} tone={i % 2 === 0 ? "night" : "paper"} reverse={i % 2 === 1} />
+        <RoomChapter key={r.slug} room={r} reverse={i % 2 === 1} />
       ))}
 
       {/* What every room includes, as a spec plate on drafting paper. */}

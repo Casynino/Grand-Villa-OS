@@ -82,7 +82,7 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   /** The big gold Start button (the Start-shift page). */
   big?: boolean;
 }) {
-  const darkPrimary = "h-7 gap-1.5 rounded-lg border-0 bg-linear-to-r from-[#e5d08e] to-[#d9a646] px-2.5 text-[11px] font-semibold text-[#1d2a21] hover:opacity-95 [&_svg]:size-3.5";
+  const darkPrimary = "h-7 gap-1.5 rounded-lg border-0 bg-linear-to-r from-[#f4c57f] to-[#efa330] px-2.5 text-[11px] font-semibold text-[#141c2f] hover:opacity-95 [&_svg]:size-3.5";
   const darkOutline = "h-7 gap-1.5 rounded-lg border border-white/25 bg-white/10 px-2.5 text-[11px] font-semibold text-white hover:bg-white/15 hover:text-white [&_svg]:size-3.5";
   const router = useRouter();
   const t = useT();
@@ -140,7 +140,7 @@ export function ShiftControlsView({ myShiftOpen, otherOpenBy, scheduledName, isS
   return (
     <>
       {toggle ?? (
-        <Button className={big ? "h-12 gap-2 rounded-2xl border-0 bg-[#d9c27a] px-7 text-base font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 [&_svg]:size-5" : onDark ? darkPrimary : undefined}
+        <Button className={big ? "h-12 gap-2 rounded-2xl border-0 bg-[#eab669] px-7 text-base font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105 [&_svg]:size-5" : onDark ? darkPrimary : undefined}
           onClick={startIt} disabled={pending}>
           {pending ? <Loader2 className="animate-spin" /> : <LogIn />} {t("Start my shift")}
         </Button>

@@ -50,7 +50,7 @@ export default async function CorporatePage() {
                 <Link key={c.id} href={`/staff/corporate/${c.id}`}
                   className={cn("group rounded-3xl border border-border/70 bg-card p-5 transition-all", c.status !== "ACTIVE" && "opacity-70")}>
                   <div className="flex items-start gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#1d2a21] font-display text-lg font-semibold text-(--staff-gold)">{c.companyName.trim()[0]?.toUpperCase()}</span>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#141c2f] font-display text-lg font-semibold text-(--staff-gold)">{c.companyName.trim()[0]?.toUpperCase()}</span>
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-2 truncate font-semibold">{c.companyName}{c.kind !== "COMPANY" && <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{t(ACCOUNT_WORD[c.kind].title)}</span>}</p>
                       <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">{c.contactPerson ?? t("No contact")}{c.phone && <><Phone className="ml-1 size-3" />{c.phone}</>}</p>
@@ -85,7 +85,7 @@ export default async function CorporatePage() {
 
 function Tile({ label, value, note, dark, warn }: { label: string; value: string; note: string; dark?: boolean; warn?: boolean }) {
   return (
-    <div className={cn("rounded-3xl border px-5 py-4", dark ? "border-transparent bg-[#1d2a21] text-white" : "border-border/70 bg-card")}>
+    <div className={cn("rounded-3xl border px-5 py-4", dark ? "border-transparent bg-[#141c2f] text-white" : "border-border/70 bg-card")}>
       <p className={cn("text-xs", dark ? "text-white/55" : "text-muted-foreground")}>{label}</p>
       <p className={cn("mt-0.5 text-2xl font-semibold tabular-nums", dark && "text-(--staff-gold)", warn && "text-rose-700")}>{value}</p>
       <p className={cn("text-[11px]", dark ? "text-white/45" : "text-muted-foreground")}>{note}</p>

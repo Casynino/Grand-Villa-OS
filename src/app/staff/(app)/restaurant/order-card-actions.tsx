@@ -93,7 +93,7 @@ export function OrderCardActions({ id, number, total, next, nextLabel, unpaid, c
           {canCancel && <IconAction tip={t("Cancel {number}", { number })} onClick={() => setDialog("cancel")}
             className="bg-muted text-muted-foreground ring-1 ring-inset ring-border hover:bg-rose-500/12 hover:text-rose-700"><Ban /></IconAction>}
           {unpaid && pay && <IconAction tip={t("Take payment · {total}", { total })} onClick={() => setDialog("pay")}
-            className="bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Wallet /></IconAction>}
+            className="bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Wallet /></IconAction>}
           {next && <Button size="sm" className="h-8 rounded-lg text-xs" disabled={pending} onClick={go}>{pending && <Loader2 className="animate-spin" />}{nextLabel}</Button>}
         </div>
       ) : (

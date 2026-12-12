@@ -1,12 +1,11 @@
 import { cn } from "@/lib/utils";
 import { MediaFrame } from "../kit/media-frame";
-import { containers, measure, typeScale } from "../kit/tokens";
+import { containers, measure, motionCls, typeScale } from "../kit/tokens";
 
 type Photo = { src: string; alt: string };
 
 /**
- * Opening of the dining pages (restaurant, bar, menu): words on villa green, the picture under the villa's arch.
- * `panel` (opening hours and the like) sits under the words; `nav` is the strip of links along the foot.
+ * Opening of the dining pages (restaurant, bar): the photograph edge to edge, the words on its foot, opening hours beside them.
  * `size="compact"` drops the picture for a page whose job starts right below (the menu).
  */
 export function DiningHero({
@@ -50,36 +49,25 @@ export function DiningHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section data-tone="night" aria-labelledby={id} className="relative isolate overflow-hidden bg-night pt-header text-pub-fg">
-      <div className={cn(containers.wide, "grid gap-9 lg:grid-cols-12 lg:items-end lg:gap-10", size === "md" ? "pt-9 sm:pt-12 lg:pt-14" : "py-9 sm:py-12 lg:py-14")}>
-        <div className={cn("min-w-0 lg:col-span-7 lg:self-center", size === "md" && "lg:pb-16")}>
+    <section data-tone="night" data-hero={size === "md" ? "" : undefined} aria-labelledby={id} className={cn("relative isolate flex flex-col justify-end overflow-hidden bg-night text-pub-fg", size === "md" ? "min-h-[max(34rem,88svh)]" : "pt-header")}>
+      {size === "md" && (
+        <>
+          {imageTall && <MediaFrame src={imageTall.src} alt={alt ?? imageTall.alt} ratio="fill" sizes="100vw" preload focal={focal} illustrative={illustrative} className="sm:hidden" />}
+          <MediaFrame src={image.src} alt={alt ?? image.alt} ratio="fill" sizes="100vw" preload={!imageTall} focal={focal} focalSm={focalWide} illustrative={illustrative} className={imageTall && "max-sm:hidden"} imgClassName={motionCls.settle} />
+          <div aria-hidden="true" className="pic-shade absolute inset-0" />
+        </>
+      )}
+      <div className={cn(containers.wide, "relative grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end", size === "md" ? "pb-9 pt-[calc(var(--pub-header-h)+8rem)] sm:pb-12 lg:pb-14" : "py-8 sm:py-10 lg:py-12")}>
+        <div className="min-w-0 lg:col-span-8">
           {meta && <div className="mb-4">{meta}</div>}
           <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{kicker}</p>
-          <h1 id={id} className={cn("mt-3 max-w-3xl sm:mt-4", typeScale.title)}>
-            {title}
-          </h1>
-          {intro && <div className={cn("mt-4 text-pub-muted sm:mt-5", typeScale.lede, measure.lede)}>{intro}</div>}
+          <h1 id={id} className={cn("mt-3", typeScale.title)}>{title}</h1>
+          {intro && <div className={cn("mt-4 text-white/85 sm:mt-5", typeScale.lede, measure.lede)}>{intro}</div>}
           {children}
-          {panel && <div className="mt-8 hidden max-w-md lg:block">{panel}</div>}
         </div>
-        {size === "md" && (
-          <div className="min-w-0 lg:col-span-5 xl:col-start-8">
-            <div className="pub-arch relative mx-auto aspect-[5/4] max-w-xl rounded-b-none lg:aspect-square lg:max-w-none">
-              <MediaFrame
-                src={(imageTall ?? image).src}
-                alt={alt ?? image.alt}
-                ratio="fill"
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                preload
-                focal={focal}
-                focalSm={focalWide}
-                illustrative={illustrative}
-              />
-            </div>
-          </div>
-        )}
+        {panel && <div className="hidden lg:col-span-4 lg:block">{panel}</div>}
       </div>
-      {nav}
+      {nav && <div className="relative">{nav}</div>}
     </section>
   );
 }

@@ -90,7 +90,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
         {o.status !== "CANCELLED" && <Link href={`/staff/restaurant-bill?order=${o.id}`} className={buttonVariants({ size: "sm" })}><Printer />{["COMPLETED", "COLLECTED"].includes(o.status) ? t("Print / download receipt") : t("Print / download bill")}</Link>}
       </div>
 
-      <section className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#1a2e1d] via-[#19221a] to-[#172119] p-5 text-white sm:p-6">
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-linear-to-r from-[#131c31] via-[#121826] to-[#101625] p-5 text-white sm:p-6">
         <p className="font-mono text-xs text-white/60">{t("ORDER #{no} · {number}", { no: o.number.replace(/^ORD-\d{4}-0*/, ""), number: o.number })}</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -105,7 +105,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
               </p>
             )}
           </div>
-          <span className={cn("rounded-full px-3 py-1 text-sm font-bold", o.status === "CANCELLED" ? "bg-rose-500/25 text-rose-100" : ["COMPLETED", "COLLECTED"].includes(o.status) ? "bg-white/15" : "bg-amber-400 text-[#0f2012]")}>{t(STATUS_LABEL[o.status])}</span>
+          <span className={cn("rounded-full px-3 py-1 text-sm font-bold", o.status === "CANCELLED" ? "bg-rose-500/25 text-rose-100" : ["COMPLETED", "COLLECTED"].includes(o.status) ? "bg-white/15" : "bg-amber-400 text-[#0d1220]")}>{t(STATUS_LABEL[o.status])}</span>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           {[[t("Created"), `${time(t, o.createdAt)} · ${day(t, o.createdAt)}`], [t("Waited to accept"), gap(t, o.createdAt, o.acceptedAt)], [t("Preparation"), gap(t, o.acceptedAt, o.readyAt)], [t("Serving"), gap(t, o.readyAt, o.deliveredAt)]].map(([k, v]) => (

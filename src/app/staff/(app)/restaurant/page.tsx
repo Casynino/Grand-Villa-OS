@@ -75,7 +75,7 @@ export default async function RestaurantPortalPage() {
   const qrUrl = mainQr ? `${origin}/t/${mainQr.qrToken}` : null;
   const restaurantQr = mainQr && qrUrl ? {
     id: mainQr.id, url: qrUrl, active: mainQr.qrActive, hotel: settings.hotelName, phone: settings.phone,
-    qr: await QRCode.toString(qrUrl, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0a1b0e", light: "#00000000" } }),
+    qr: await QRCode.toString(qrUrl, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0a0e19", light: "#00000000" } }),
   } : null;
   // Only the room and the name reach the screen — never the guest's phone or balance.
   const rooms = guests.map((g) => ({ id: g.id, label: t("Room {room} — {name}", { room: g.rooms, name: g.name }) }));

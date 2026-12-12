@@ -96,7 +96,7 @@ export function NoWaiterYet({ orders, now, canTake, watch }: { orders: PortalOrd
               <span suppressHydrationWarning className="hidden w-16 shrink-0 text-right text-xs tabular-nums text-muted-foreground sm:block">{age(o, now, t)}</span>
               {canTake && (
                 <button type="button" disabled={!!busy} onClick={() => void take(o)}
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#d9c27a] px-3 text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 active:scale-[0.97] disabled:opacity-60">
+                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#eab669] px-3 text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 active:scale-[0.97] disabled:opacity-60">
                   {busy === o.id ? <Loader2 className="size-3.5 animate-spin" /> : <UserRoundCheck className="size-3.5" />}{t("Serve")}
                 </button>
               )}
@@ -159,7 +159,7 @@ export function Assignments({ orders, now }: { orders: PortalOrder[]; now: numbe
                     ? <span className="grid size-7 shrink-0 place-items-center rounded-full bg-amber-500/15 text-amber-700"><UserRoundSearch className="size-3.5" /></span>
                     : <Initials name={first(g.name)} className="size-7 text-[10px]" />}
                   <span className={cn("min-w-0 flex-1 truncate text-sm font-semibold", isNone && "text-amber-800")}>{isNone ? t(g.name) : t("Waiter · {name}", { name: first(g.name) })}</span>
-                  <span className={cn("min-w-6 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums", isNone ? "bg-amber-400 text-[#1d2a21]" : "bg-muted text-muted-foreground")}>{g.orders.length}</span>
+                  <span className={cn("min-w-6 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 tabular-nums", isNone ? "bg-amber-400 text-[#141c2f]" : "bg-muted text-muted-foreground")}>{g.orders.length}</span>
                   <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", shut && "-rotate-90")} />
                 </button>
                 {!shut && (

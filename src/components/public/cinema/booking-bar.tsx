@@ -166,7 +166,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
             id={`${id}-gp`}
             role="group"
             aria-label={t("Guests")}
-            className="absolute bottom-full left-0 z-30 mb-3 w-72 rounded-md border border-pub-line bg-pub-raised p-4 text-pub-fg shadow-[0_16px_40px_-16px_rgb(29_42_33/0.35)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
+            className="absolute bottom-full left-0 z-30 mb-3 w-72 rounded-md border border-pub-line bg-pub-raised p-4 text-pub-fg shadow-[0_16px_40px_-16px_rgb(20_28_47/0.35)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
           >
             <Stepper label={t("Adults")} fewer={t("Fewer adults")} more={t("More adults")} value={s.adults} onChange={s.setAdults} min={LIMITS.adults[0]} max={LIMITS.adults[1]} />
             <Stepper label={t("Children")} fewer={t("Fewer children")} more={t("More children")} value={s.kids} onChange={s.setKids} min={LIMITS.children[0]} max={LIMITS.children[1]} />

@@ -419,7 +419,7 @@ export default async function ReservationPage({ params, searchParams }: PageProp
                 return (
                   <div key={rr.id} className="rounded-2xl border border-border/70 p-4">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#1d2a21] text-lg font-bold tabular-nums text-(--staff-gold)">{rr.room.number}</span>
+                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#141c2f] text-lg font-bold tabular-nums text-(--staff-gold)">{rr.room.number}</span>
                       <div className="min-w-0 flex-1">
                         <p className="flex flex-wrap items-center gap-2 font-semibold">{t(rr.roomType.name)}<Badge variant="outline" className={rs.className}>{t(meeting ? MEETING_STATUS_LABEL[rr.status] : rs.label)}</Badge></p>
                         <p className="text-sm text-muted-foreground">

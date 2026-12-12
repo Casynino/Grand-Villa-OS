@@ -22,7 +22,7 @@ export async function DiningNav({ active }: { active: DiningPlace }) {
   return (
     <nav
       aria-label={t("Dining")}
-      className="relative border-t border-white/12 bg-[linear-gradient(to_bottom,rgb(14_21_15/0.42),rgb(14_21_15/0.78))] backdrop-blur-md"
+      className="relative border-t border-white/12 bg-[linear-gradient(to_bottom,rgb(10_14_24/0.42),rgb(10_14_24/0.78))] backdrop-blur-md"
     >
       <span aria-hidden="true" className="absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-gold/55 to-transparent" />
       <ul className={cn(containers.wide, "grid grid-cols-3")}>

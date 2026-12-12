@@ -245,7 +245,7 @@ export function TablesBoard({ places, hotel, phone, canManage, canSetUp = canMan
       {/* The top: one tidy card */}
       <header className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="relative flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[oklch(0.2_0.03_60)]"><UtensilsCrossed className="size-5" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[oklch(0.2_0.03_60)]"><UtensilsCrossed className="size-5" /></span>
           <div className="min-w-[11rem] flex-1">
             <p className="text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}</p>
             <h1 className="font-display text-[26px] font-semibold leading-tight">{t("Tables")}</h1>
@@ -471,7 +471,7 @@ function TableDialog({ c, places, hotel, phone, canManage, canSetUp, can, accoun
     <Dialog open onOpenChange={(v) => { if (!v) onClose(); }}>
       <DialogContent className="flex max-h-[92svh] flex-col gap-0 overflow-hidden p-0 max-md:overflow-y-auto sm:max-w-4xl">
         {/* Who and where */}
-        <div className="relative shrink-0 overflow-hidden bg-[#1d2a21] px-5 py-4 text-white">
+        <div className="relative shrink-0 overflow-hidden bg-[#141c2f] px-5 py-4 text-white">
           <div className="relative flex items-center gap-3.5 pr-8">
             <span className={cn("grid size-14 shrink-0 place-items-center rounded-2xl text-lg font-bold tabular-nums ring-1", state === "free" ? "bg-white/10 text-white/80 ring-white/15" : cn(STATE[state as TState].pill, "ring-white/10"))}>
               {c.kind === "TABLE" ? `T${c.number}` : isMain ? <QrCode className="size-6" /> : <Store className="size-6" />}
@@ -754,7 +754,7 @@ const CHIP: Record<Tone, string> = {
   emerald: "bg-emerald-500/15 text-emerald-700", teal: "bg-teal-500/15 text-teal-700", rose: "bg-rose-500/15 text-rose-700", violet: "bg-violet-500/15 text-violet-700",
 };
 const SOLID: Partial<Record<Tone, string>> = {
-  gold: "bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105",
+  gold: "bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105",
   emerald: "bg-emerald-600 text-white shadow-[0_8px_20px_-12px_rgba(16,185,129,0.8)] hover:bg-emerald-500",
 };
 /** A slim pill with a round icon chip — the table's actions. */
@@ -976,7 +976,7 @@ function FreeBody({ c, can, onReserve, onHistory }: { c: TablePlace; can: Can; o
             </div>
           </div>
           <button type="button" disabled={pending || !ready} onClick={() => seat()}
-            className="mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-40 disabled:shadow-none">
+            className="mt-3.5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-40 disabled:shadow-none">
             {pending ? <Loader2 className="size-4 animate-spin" /> : <Users className="size-4" />}
             {ready ? t("Seat {name} · {people}", { name: name.trim().split(/\s+/)[0], people: people(t, guests) }) : t("Seat customer")}
           </button>
@@ -1068,7 +1068,7 @@ function CounterBody({ c, can, accounts }: { c: TablePlace; can: Can; accounts: 
         <PersonCard key={p.key} p={p} n={i + 1} can={can} canTakeOff={canTakeOff} onTakeOff={(order, line) => setTaking({ order, line })} onPay={() => setPaying(p)} />
       ))}
       {can.take && c.qrActive && (
-        <Link href={`/staff/restaurant/pos?table=${c.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
+        <Link href={`/staff/restaurant/pos?table=${c.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
           <ShoppingBag className="size-4" />{crowd.length ? t("New order for someone else") : t("New order here")}
         </Link>
       )}
@@ -1166,7 +1166,7 @@ function LooseBody({ c, can }: { c: TablePlace; can: Can }) {
       {c.kind !== "MAIN" && (
         <div className="flex gap-2">
           {c.loose.length > 0 && <Link href={`/staff/restaurant-bill?order=${c.loose[0].id}&scope=table`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[oklch(0.72_0.12_80/0.45)] text-sm font-semibold text-(--staff-gold) hover:bg-[oklch(0.72_0.12_80/0.1)]"><Receipt className="size-4" />{t("Bill")}</Link>}
-          {can.take && c.qrActive && <Link href={`/staff/restaurant/pos?table=${c.id}`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ShoppingBag className="size-4" />{t("New order here")}</Link>}
+          {can.take && c.qrActive && <Link href={`/staff/restaurant/pos?table=${c.id}`} className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ShoppingBag className="size-4" />{t("New order here")}</Link>}
         </div>
       )}
       {taking && <TakeOff order={taking.order} line={taking.line} onClose={() => setTaking(null)} />}

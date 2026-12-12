@@ -174,13 +174,13 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                       aria-pressed={on}
                       onClick={() => setWhen((w) => ({ ...w, start: a, end: b }))}
                       className={cn(
-                        "relative flex min-h-14 flex-col items-start justify-center gap-1 rounded-[0.625rem] border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+                        "relative flex min-h-14 flex-col items-start justify-center gap-1 rounded-[3px] border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
                         on
-                          ? "border-gold/70 bg-gold/[0.1] shadow-[inset_0_1px_0_rgb(246_243_214/0.12),0_0_26px_-10px_rgb(212_188_110/0.8)]"
+                          ? "border-gold/70 bg-gold/[0.1] shadow-[inset_0_1px_0_rgb(237_233_223/0.12),0_0_26px_-10px_rgb(230_175_92/0.8)]"
                           : "border-pub-line bg-pub-fg/[0.025] hover:border-pub-fg/30",
                       )}
                     >
-                      {on && <span aria-hidden="true" className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-gold shadow-[0_0_8px_1px_rgb(212_188_110/0.7)]" />}
+                      {on && <span aria-hidden="true" className="absolute right-2.5 top-2.5 size-1.5 rounded-full bg-gold" />}
                       <span className="text-[13px] font-medium leading-tight text-pub-fg">{t(label)}</span>
                       <span className="tabular-nums text-[13px] tabular-nums leading-tight text-pub-muted">{a}–{b}</span>
                     </button>
@@ -201,7 +201,7 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
 
               <div aria-live="polite">
                 {fresh && (
-                  <div className={cn("relative mt-5 overflow-hidden rounded-[0.75rem] border p-4 pl-5", fresh.available ? "border-emerald-400/30 bg-emerald-400/[0.06]" : "border-pub-error/35 bg-pub-error/[0.06]")}>
+                  <div className={cn("relative mt-5 overflow-hidden rounded-[3px] border p-4 pl-5", fresh.available ? "border-emerald-400/30 bg-emerald-400/[0.06]" : "border-pub-error/35 bg-pub-error/[0.06]")}>
                     <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-[3px]", fresh.available ? "bg-emerald-400/80" : "bg-pub-error/80")} />
                     <p className="flex items-start gap-2.5 font-medium leading-snug text-pub-fg">
                       {fresh.available
@@ -231,13 +231,13 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                       <input className={cn(field.input, "pr-11 tabular-nums")} value={phone} onChange={(e) => { setPhoneTyped(true); setF((x) => ({ ...x, phone: e.target.value })); }} inputMode="tel" autoComplete="tel" placeholder="0712 345 678" aria-invalid={!!errors.phone} aria-required="true" />
                       <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2">
                         {guest.step === "checking" ? <LoaderCircle className="size-4 animate-spin text-pub-faint" aria-hidden="true" />
-                          : guest.step === "known" || guest.step === "new" ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#131d14]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
+                          : guest.step === "known" || guest.step === "new" ? <span className="grid size-5 place-items-center rounded-full bg-gold text-[#0d1321]"><Check className="size-3" strokeWidth={3} aria-hidden="true" /></span> : null}
                       </span>
                     </span>
                   </Field>
                   {known ? (
-                    <div role="status" className="flex items-center gap-3 self-end rounded-[0.75rem] border border-pub-line bg-pub-fg/[0.03] p-3">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#151d16] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
+                    <div role="status" className="flex items-center gap-3 self-end rounded-[3px] border border-pub-line bg-pub-fg/[0.03] p-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
                       <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{guest.knownName}</span></span>
                       <button type="button" onClick={guest.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>
                     </div>

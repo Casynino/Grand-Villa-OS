@@ -76,7 +76,7 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
 
   return (
     <div className="w-full space-y-5">
-      <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-[#141c2f] text-white ring-1 ring-white/10">
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[0.07] text-(--staff-gold) ring-1 ring-white/10"><History className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
@@ -92,7 +92,7 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
             { label: t("Reports sent"), value: sent, sub: `${t("to the Boss")} · ${day ? t.date(day) : t("last {n} days", { n: days })}`, tone: "text-(--staff-gold)" },
             { label: t("Messages failed"), value: failed, sub: failed ? t("tried again automatically") : t("none"), tone: failed ? "text-rose-700" : "text-white/50" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#1d2a21] px-5 py-3">
+            <div key={x.label} className="bg-[#141c2f] px-5 py-3">
               <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
               <p className="truncate text-[11px] text-white/40">{x.sub}</p>
@@ -182,7 +182,7 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
                   )}
                   <span className="flex gap-1.5">
                     <Link href={`/staff/shifts/${r.id}`} className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-muted">{t("Shift")}</Link>
-                    <Link href={`/staff/shifts/${r.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#d9c27a] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>
+                    <Link href={`/staff/shifts/${r.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#eab669] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>
                   </span>
                 </li>
               );

@@ -35,7 +35,7 @@ export async function DishRail({ dishes, label, className }: { dishes: Dish[]; l
               <PriceTag amount={d.price} unit={null} from={d.from} size="sm" />
               <span
                 aria-hidden="true"
-                className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-sm transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-[#131d14] motion-reduce:transition-none"
+                className="grid size-10 shrink-0 place-items-center rounded-full border border-white/25 bg-black/30 text-white backdrop-blur-sm transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-[#0d1321] motion-reduce:transition-none"
               >
                 <ArrowUpRight className="size-4" strokeWidth={1.6} />
               </span>

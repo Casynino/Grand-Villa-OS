@@ -28,7 +28,7 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
   const done = status === "COMPLETED";
   const dept = t(deptName);
   return (
-    <div id={id} className="mx-auto w-full max-w-[680px] overflow-hidden rounded-2xl bg-white font-sans text-[#1d2a21] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)] [print-color-adjust:exact]">
+    <div id={id} className="mx-auto w-full max-w-[680px] overflow-hidden rounded-2xl bg-white font-sans text-[#141c2f] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)] [print-color-adjust:exact]">
       <FolioHeader hotel={{ name: hotel, address: null, phone: null, whatsapp: null, email: null }} sub={t("Stock request · {department}", { department: dept })}
         label={number ? t.ctx("stock", "Request") : t.ctx("stock", "New request")} number={number ?? t("Draft")} when={when(at, t)} />
       <FolioDetails items={[
@@ -38,7 +38,7 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
       <section className="px-5 py-5 sm:px-8">
         <table className="w-full text-[13.5px]">
           <thead>
-            <tr className="border-b-2 border-[#1d2a21] text-left text-xs text-black/50">
+            <tr className="border-b-2 border-[#141c2f] text-left text-xs text-black/50">
               <th className="w-10 pb-2 font-semibold">{t("No.")}</th><th className="pb-2 font-semibold">{t("Item")}</th><th className="pb-2 text-right font-semibold">{t("Quantity")}</th>
             </tr>
           </thead>
@@ -46,11 +46,11 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
             {lines.map((l, n) => {
               const pic = pics.get(l.name);
               return (
-                <tr key={`${l.name}-${n}`} className="border-b border-[#eae9dc] odd:bg-[#f9f9f3]">
+                <tr key={`${l.name}-${n}`} className="border-b border-[#e6e4e0] odd:bg-[#f7f7f5]">
                   <td className="py-2.5 pl-1 tabular-nums text-black/40">{String(n + 1).padStart(2, "0")}</td>
                   <td className="py-2.5">
                     <span className="flex items-center gap-2.5">
-                      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#efeee1] text-[14px] leading-none">{pic?.emoji ?? "📦"}</span>
+                      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#ebe9e5] text-[14px] leading-none">{pic?.emoji ?? "📦"}</span>
                       <span className="font-medium">{t(l.name)}</span>
                     </span>
                   </td>
@@ -60,20 +60,20 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
             })}
           </tbody>
         </table>
-        <div className="mt-4 flex items-center justify-between rounded-xl bg-[#1d2a21] px-4 py-3 text-white">
-          <span className="text-xs font-semibold text-[#c8b36c]">{t("Items to buy")}</span>
+        <div className="mt-4 flex items-center justify-between rounded-xl bg-[#141c2f] px-4 py-3 text-white">
+          <span className="text-xs font-semibold text-[#d8a65c]">{t("Items to buy")}</span>
           <span className="text-[20px] font-bold leading-none tabular-nums">{lines.length}</span>
         </div>
         {(reason || note) && (
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {reason && (
-              <div className="rounded-xl border border-[#eae9dc] bg-[#f9f9f3] px-4 py-3">
+              <div className="rounded-xl border border-[#e6e4e0] bg-[#f7f7f5] px-4 py-3">
                 <p className="text-xs font-semibold text-black/45">{t("What it is for")}</p>
                 <p className="mt-0.5 text-[13px]">{reason}</p>
               </div>
             )}
             {note && (
-              <div className="rounded-xl border border-[#eae9dc] bg-[#f9f9f3] px-4 py-3">
+              <div className="rounded-xl border border-[#e6e4e0] bg-[#f7f7f5] px-4 py-3">
                 <p className="text-xs font-semibold text-black/45">{t("Note")}</p>
                 <p className="mt-0.5 text-[13px]">{note}</p>
               </div>
@@ -92,7 +92,7 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
           </div>
         </div>
       </section>
-      <footer className="border-t border-[#eae9dc] px-5 py-3 text-center text-xs font-semibold text-black/40 sm:px-8">{hotel} · {t("{department} stock", { department: dept })}</footer>
+      <footer className="border-t border-[#e6e4e0] px-5 py-3 text-center text-xs font-semibold text-black/40 sm:px-8">{hotel} · {t("{department} stock", { department: dept })}</footer>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export async function ResultsSkeleton({ rows = 3 }: { rows?: number }) {
       <div className="mt-6 space-y-5 sm:mt-8 sm:space-y-6">
         {Array.from({ length: rows }, (_, i) => (
           <div key={i} className={cn(fx.card, "relative grid gap-5 p-3 sm:gap-6 sm:p-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8 lg:p-5")}>
-            <div className={cn(shimmer, "aspect-[16/9] rounded-[0.375rem] sm:aspect-[3/2] lg:aspect-[4/3]")} />
+            <div className={cn(shimmer, "aspect-[16/9] rounded-[3px] sm:aspect-[3/2] lg:aspect-[4/3]")} />
             <div className="flex flex-col gap-4 px-1.5 pb-1.5 md:py-2">
               <div className={cn(shimmer, "h-8 w-1/2 rounded-sm")} />
               <div className={cn(shimmer, "h-3 w-2/3 rounded-sm")} />

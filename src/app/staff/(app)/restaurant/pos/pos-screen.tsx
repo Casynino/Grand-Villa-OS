@@ -268,7 +268,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                 return (
                   <button key={c.id} type="button" onClick={() => setCat(c.id)} aria-pressed={on}
                     className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-full border pl-1.5 pr-3.5 text-sm font-medium transition",
-                      on ? "border-transparent bg-[#d9c27a] text-[oklch(0.2_0.03_60)]" : "border-border/70 bg-card text-foreground/85 hover:bg-muted/60")}>
+                      on ? "border-transparent bg-[#eab669] text-[oklch(0.2_0.03_60)]" : "border-border/70 bg-card text-foreground/85 hover:bg-muted/60")}>
                     <span className={cn("grid size-7 place-items-center rounded-full", on ? "bg-black/10" : "bg-muted text-muted-foreground")}><Icon className="size-3.5" /></span>
                     {t(c.name)}<span className={cn("text-[11px] tabular-nums", on ? "text-black/55" : "text-muted-foreground")}>{c.n}</span>
                   </button>
@@ -297,7 +297,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                       <AnimatePresence>
                         {qty > 0 && (
                           <motion.span key={qty} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ type: "spring", stiffness: 520, damping: 22 }}
-                            className="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-[oklch(0.8_0.11_82)] text-xs font-bold text-[#1d2a21] shadow-lg">{qty}</motion.span>
+                            className="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-[oklch(0.8_0.11_82)] text-xs font-bold text-[#141c2f] shadow-lg">{qty}</motion.span>
                         )}
                       </AnimatePresence>
                     </div>
@@ -310,7 +310,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                     <span className="whitespace-nowrap text-[13px] font-bold tabular-nums">{formatTZS(i.price)}</span>
                     {!i.isAvailable ? null : qty ? <Stepper small qty={qty} onMinus={() => add(i.id, -1)} onPlus={() => add(i.id, 1)} /> : (
                       <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={() => add(i.id, 1)} aria-label={t("Add {dish}", { dish: t(i.name) })}
-                        className="grid size-8 place-items-center rounded-full bg-[#d9c27a] text-[oklch(0.2_0.03_60)] transition hover:brightness-105"><Plus className="size-4" /></motion.button>
+                        className="grid size-8 place-items-center rounded-full bg-[#eab669] text-[oklch(0.2_0.03_60)] transition hover:brightness-105"><Plus className="size-4" /></motion.button>
                     )}
                   </div>
                 </motion.article>
@@ -550,7 +550,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
             </dl>
             <motion.button type="button" whileTap={{ scale: 0.98 }} disabled={!ready || pending} onClick={() => void send()}
               className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold transition [&_svg]:size-4",
-                ready ? "bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105" : "bg-muted text-muted-foreground")}>
+                ready ? "bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105" : "bg-muted text-muted-foreground")}>
               {pending ? <Loader2 className="animate-spin" /> : joining ? <Plus /> : <ChefHat />}{lines.length ? joining ? t("Add to {order} · {total}", { order: shortNo(joining.number), total: formatTZS(total) }) : t("Send to kitchen · {total}", { total: formatTZS(total) }) : t("Add items to the order")}
             </motion.button>
             {lines.length > 0 && !ready && <p className="text-center text-[11px] text-muted-foreground">{needsGuest && !guest ? (hotelOnly ? t("Pick the hotel guest's room first — reception orders are for guests staying here.") : t("Choose the guest's room first.")) : roomByStay && !stay ? (ownStays.length ? (settlement === "ROOM" ? t("Tap the customer's room to charge it.") : t("Tap the customer's room — the food goes there.")) : noRoom) : !phoneOk ? t("Add the customer's phone — every order needs one.") : viaPhone ? t("Enter the customer's phone number to send the payment request.") : t("Choose the account the money goes into.")}</p>}
@@ -580,7 +580,7 @@ export function PosScreen({ menu, guests, accounts, fee, canPay, roomBills, veri
                 </>
               ) : <p className="text-center text-xs text-muted-foreground">{sent.added ? t("The kitchen has the new items — the bill shows everything.") : sent.settlement === "ROOM" ? t("On the room bill — paid at check-out.") : sent.settlement === "PAY_NOW" ? t("Paid.") : t("Not paid yet — print the bill for the customer when they are ready to pay.")}</p>}
               <div className="grid gap-2">
-                <Link href={`/staff/restaurant-bill?order=${sent.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Printer className="size-4" />{t("Print / download bill")}</Link>
+                <Link href={`/staff/restaurant-bill?order=${sent.id}`} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105"><Printer className="size-4" />{t("Print / download bill")}</Link>
                 {sent.again && <Button variant="outline" className="h-11" onClick={() => setSent(null)}><Plus />{t("Add more for {place}", { place: sent.place })}</Button>}
                 <Button variant="ghost" className="h-10" onClick={() => { reset(); setSent(null); }}>{t("New order")}</Button>
               </div>
@@ -737,7 +737,7 @@ function LineCard({ o, index, perms, role, now, onOpen }: { o: PortalOrder; inde
       initial={{ opacity: 0, y: 14, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.92 }}
       transition={{ type: "spring", stiffness: 360, damping: 30, delay: Math.min(index, 8) * 0.035 }}
       whileHover={{ y: -3 }}
-      className="group relative flex w-72 shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border/60 bg-card p-3 shadow-[0_1px_2px_rgba(29,40,30,0.06)] transition-shadow">
+      className="group relative flex w-72 shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border/60 bg-card p-3 shadow-[0_1px_2px_rgba(21,28,45,0.06)] transition-shadow">
       {/* A soft glow in the status colour, top right */}
       <span aria-hidden className={cn("pointer-events-none absolute -right-10 -top-12 size-28 rounded-full opacity-60 blur-2xl transition-opacity group-hover:opacity-90", STAGE_GLOW[stage])} />
 
@@ -790,7 +790,7 @@ function LineCard({ o, index, perms, role, now, onOpen }: { o: PortalOrder; inde
       <div className="relative mt-3 flex items-center gap-1.5">
         {step && step !== "open" ? (
           <motion.button type="button" disabled={pending} onClick={() => run(step.status)} whileTap={{ scale: 0.96 }}
-            className="relative flex h-8 flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-[#d9c27a] text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-60 [&_svg]:size-3.5">
+            className="relative flex h-8 flex-1 items-center justify-center gap-1.5 overflow-hidden rounded-lg bg-[#eab669] text-xs font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-60 [&_svg]:size-3.5">
             {/* a light sweep across the gold on hover */}
             <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/35 opacity-0 transition-all duration-700 group-hover:left-full group-hover:opacity-100" />
             {pending ? <Loader2 className="animate-spin" /> : step.icon}{t(step.label)}

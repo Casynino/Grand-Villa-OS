@@ -27,7 +27,7 @@ export default async function SharedShiftReportPage({ params }: PageProps<"/shif
   const when = (x: Date) => t.dateTime(x, s.timezone);
   if (!r) notFound();
   const shell = (children: React.ReactNode) => (
-    <main className="min-h-svh bg-[#e8e7dc] px-3 py-5 text-[#1e251e] sm:px-6 sm:py-8 print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e5e3df] px-3 py-5 text-[#171c29] sm:px-6 sm:py-8 print:bg-white print:p-0">
       <style>{"@media print { @page { size: A4; margin: 8mm; } html, body { background: #fff !important; } }"}</style>
       <div className="mx-auto max-w-[1100px] space-y-4">{children}</div>
     </main>
@@ -35,10 +35,10 @@ export default async function SharedShiftReportPage({ params }: PageProps<"/shif
   if (r.expired) {
     return shell(
       <section className="mx-auto mt-10 max-w-md rounded-3xl bg-white p-6 text-center shadow-sm">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#baa24f]/15 text-[#7d6a29]"><Clock className="size-7" /></span>
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#cd933c]/15 text-[#8c591a]"><Clock className="size-7" /></span>
         <h1 className="mt-3 font-display text-2xl font-semibold">{t("This link has expired")}</h1>
-        <p className="mt-1 text-sm text-[#61675b]">{t("For privacy, report links work for a limited time. The report is kept — open it in the staff app.")}</p>
-        <Link href={`/staff/shifts/${r.shiftId}/report`} className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-[#151c15] px-4 text-sm font-semibold text-white"><LogIn className="size-4" />{t("Open in the staff app")}</Link>
+        <p className="mt-1 text-sm text-[#565d6c]">{t("For privacy, report links work for a limited time. The report is kept — open it in the staff app.")}</p>
+        <Link href={`/staff/shifts/${r.shiftId}/report`} className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-[#0f141f] px-4 text-sm font-semibold text-white"><LogIn className="size-4" />{t("Open in the staff app")}</Link>
       </section>,
     );
   }
@@ -52,11 +52,11 @@ export default async function SharedShiftReportPage({ params }: PageProps<"/shif
   const day = t.date(d.shift.businessDate);
   return shell(
     <>
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#151c15] px-4 py-3 text-white print:hidden sm:px-5">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#0f141f] px-4 py-3 text-white print:hidden sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
           <Image src="/brand/logo-192.png" alt="" width={36} height={36} className="rounded-xl" />
           <div className="min-w-0 leading-tight">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e3cd88]">{s.hotelName} · {t("Shift report")}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f3c278]">{s.hotelName} · {t("Shift report")}</p>
             <p className="truncate text-sm font-semibold">{d.person.name} · {day}</p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default async function SharedShiftReportPage({ params }: PageProps<"/shif
       </div>
       <ShiftReportPaper d={d} hotel={hotel} number={`SR-${date}-${r.shiftId.slice(-5).toUpperCase()}-v${r.version}`} timezone={s.timezone}
         preparedBy={r.automatic ? t("System · automatic shift report") : r.generatedBy} preparedAt={`${when(r.generatedAt)}${r.version > 1 ? ` · ${t("version {n}", { n: r.version })}` : ""}`} />
-      <p className="text-center text-[11px] text-[#7c8373] print:hidden">{t("Private link · works until {time}", { time: when(r.shareExpiresAt) })}</p>
+      <p className="text-center text-[11px] text-[#6d7689] print:hidden">{t("Private link · works until {time}", { time: when(r.shareExpiresAt) })}</p>
     </>,
   );
 }

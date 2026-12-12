@@ -298,7 +298,7 @@ function TripCard({ trip, onClose, drivers, vehicles, accounts, staying, perms }
   return (
     <div>
       {/* ── The ticket: who, from where to where, when ── */}
-      <div className="relative overflow-hidden bg-[#1d2a21] px-5 pb-5 pt-5 text-white">
+      <div className="relative overflow-hidden bg-[#141c2f] px-5 pb-5 pt-5 text-white">
         <DialogHeader className="relative text-left">
           <div className="flex items-start gap-3 pr-8">
             <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", tripTone(trip.type))}><TripIcon type={trip.type} className="size-5" /></span>

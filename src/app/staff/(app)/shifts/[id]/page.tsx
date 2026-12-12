@@ -96,7 +96,7 @@ export default async function ShiftPage({ params }: { params: Promise<{ id: stri
             <Link href={back.href} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-sm font-medium hover:bg-muted"><ArrowLeft className="size-4" />{back.label}</Link>
             {/* The report made when the shift ended (the same document the boss gets). */}
             {!s.open && (
-              <Link href={`/staff/shifts/${s.id}/report`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#d9c27a] px-2.5 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-4" />{t("Shift report")}</Link>
+              <Link href={`/staff/shifts/${s.id}/report`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#eab669] px-2.5 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-4" />{t("Shift report")}</Link>
             )}
             {s.open && manage && (restaurant
               ? <CloseWaiterShift shiftId={s.id} name={s.person.name} waiterId={s.person.id} left={left} />

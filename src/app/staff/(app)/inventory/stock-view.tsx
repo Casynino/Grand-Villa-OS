@@ -119,7 +119,7 @@ export function ReceivePicker({ items, perms, setup }: { items: InventoryRow[]; 
   const item = picked ? items.find((i) => i.id === picked) : null;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#d9c27a] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ArrowDownToLine className="size-4" />{t("Receive stock")}</button>
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#eab669] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><ArrowDownToLine className="size-4" />{t("Receive stock")}</button>
       {open && !item && (
         <Dialog open onOpenChange={(o) => !o && setOpen(false)}>
           <DialogContent className="max-h-[calc(100svh-1.5rem)] overflow-y-auto sm:max-w-md">

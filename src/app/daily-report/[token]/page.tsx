@@ -45,14 +45,14 @@ export default async function SharedDailyReportPage({ params }: { params: Promis
     contact: [s.phone, s.email, s.website].filter(Boolean).join("  ·  "),
   };
   return (
-    <main className="min-h-svh bg-[#e8e7dc] px-3 py-5 text-[#1e251e] sm:px-6 sm:py-8 print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e5e3df] px-3 py-5 text-[#171c29] sm:px-6 sm:py-8 print:bg-white print:p-0">
       <style>{"@media print { @page { size: A4; margin: 8mm; } html, body { background: #fff !important; } }"}</style>
       <div className="mx-auto max-w-[1100px] space-y-4">
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#151c15] px-4 py-3 text-white print:hidden sm:px-5">
+        <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-[#0f141f] px-4 py-3 text-white print:hidden sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <Image src="/brand/logo-192.png" alt="" width={36} height={36} className="rounded-xl" />
             <div className="min-w-0 leading-tight">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e3cd88]">{s.hotelName} · {t("Daily business report")}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f3c278]">{s.hotelName} · {t("Daily business report")}</p>
               <p className="truncate text-sm font-semibold">{weekday} · {t.shortDate(date)}</p>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default async function SharedDailyReportPage({ params }: { params: Promis
         </header>
         {rooms && !rooms.revokedAt && (
           <p className="px-1 text-xs print:hidden">
-            <a href={`/room-report/${rooms.shareToken}`} className="font-semibold text-[#7d6a29] underline underline-offset-2">{t("Daily Room Report for this day")} →</a>
+            <a href={`/room-report/${rooms.shareToken}`} className="font-semibold text-[#8c591a] underline underline-offset-2">{t("Daily Room Report for this day")} →</a>
           </p>
         )}
         {doc ? (
@@ -72,7 +72,7 @@ export default async function SharedDailyReportPage({ params }: { params: Promis
             {text.replace(/\*/g, "").split("\n").map((line, i) => <p key={i} className={line === "" ? "h-3" : "break-words"}>{line}</p>)}
           </article>
         )}
-        <p className="text-center text-[11px] text-[#7c8373] print:hidden">{t("Private link — anyone who has it can open this report without signing in.")}</p>
+        <p className="text-center text-[11px] text-[#6d7689] print:hidden">{t("Private link — anyone who has it can open this report without signing in.")}</p>
       </div>
     </main>
   );

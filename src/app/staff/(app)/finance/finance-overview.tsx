@@ -18,7 +18,7 @@ import { FinanceTabs, PeriodPicker, periodLabel } from "@/components/staff/finan
 import { MoneyChart, type MoneyPoint } from "@/components/staff/finance/money-chart";
 
 /** One colour per income stream — the same in the ring, the bars and the legend. */
-const STREAM = ["#8b5cf6", "#0ea5e9", "#10b981", "#c2a84f", "#f43f5e", "#94a3b8", "#f97316"];
+const STREAM = ["#8b5cf6", "#0ea5e9", "#10b981", "#d6983b", "#f43f5e", "#94a3b8", "#f97316"];
 const money = (v: number) => formatTZS(v).replace("TZS ", "");
 const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 100) : 0);
 /** "29 Sept" / "9月29日" — a day and month, in the reader's language. */

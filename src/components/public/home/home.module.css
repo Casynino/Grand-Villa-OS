@@ -23,15 +23,15 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(70% 60% at 72% 30%, rgb(235 215 151 / 0.22), transparent 70%),
-    linear-gradient(180deg, rgb(19 44 23 / 0.25), rgb(11 18 12 / 0.1) 40%, rgb(15 34 18 / 0.35));
+    radial-gradient(70% 60% at 72% 30%, rgb(246 204 140 / 0.22), transparent 70%),
+    linear-gradient(180deg, rgb(17 25 43 / 0.25), rgb(8 11 20 / 0.1) 40%, rgb(13 19 34 / 0.35));
   mix-blend-mode: soft-light;
 }
 .vignette {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(130% 95% at 55% 42%, transparent 52%, rgb(8 15 9 / 0.55) 100%);
+  background: radial-gradient(130% 95% at 55% 42%, transparent 52%, rgb(6 9 16 / 0.55) 100%);
 }
 
 /* The hotel name catches a band of light once, on load (fill stays the ink colour). */
@@ -41,7 +41,7 @@
     currentColor 0%,
     currentColor 43%,
     rgb(246 229 173) 48.5%,
-    rgb(251 249 232) 50%,
+    rgb(245 243 238) 50%,
     rgb(246 229 173) 51.5%,
     currentColor 57%,
     currentColor 100%
@@ -69,8 +69,8 @@
   height: 9px;
   pointer-events: none;
   background:
-    repeating-linear-gradient(90deg, rgb(228 212 160 / 0.42) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
-    repeating-linear-gradient(90deg, rgb(228 212 160 / 0.6) 0 1px, transparent 1px 96px) left bottom / 100% 9px no-repeat;
+    repeating-linear-gradient(90deg, rgb(240 203 148 / 0.42) 0 1px, transparent 1px 12px) left bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, rgb(240 203 148 / 0.6) 0 1px, transparent 1px 96px) left bottom / 100% 9px no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
 }
@@ -81,10 +81,10 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(228 212 160 / 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(228 212 160 / 0.1) 1px, transparent 1px),
-    linear-gradient(rgb(228 212 160 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(228 212 160 / 0.04) 1px, transparent 1px);
+    linear-gradient(rgb(240 203 148 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 203 148 / 0.1) 1px, transparent 1px),
+    linear-gradient(rgb(240 203 148 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 203 148 / 0.04) 1px, transparent 1px);
   background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
   background-position: -1px -1px;
 }
@@ -93,8 +93,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(80% 70% at 50% 45%, rgb(29 51 32), transparent 75%),
-    linear-gradient(160deg, #151c15, #0d140e);
+    radial-gradient(80% 70% at 50% 45%, rgb(21 31 55), transparent 75%),
+    linear-gradient(160deg, #0f141f, #090d17);
 }
 /* The scan line's soft halo and its little readout chips. */
 .scan {
@@ -105,7 +105,7 @@
   translate: -50% 0;
   pointer-events: none;
   background: linear-gradient(to bottom, transparent, rgb(248 233 185) 12%, rgb(250 238 200) 50%, rgb(248 233 185) 88%, transparent);
-  box-shadow: 0 0 22px 4px rgb(212 188 110 / 0.45), 0 0 2px 0 rgb(246 243 214);
+  box-shadow: 0 0 22px 4px rgb(230 175 92 / 0.45), 0 0 2px 0 rgb(237 233 223);
 }
 .scan::before {
   content: "";
@@ -114,7 +114,7 @@
   bottom: 0;
   right: 0;
   width: 7rem;
-  background: linear-gradient(to left, rgb(223 200 123 / 0.14), transparent);
+  background: linear-gradient(to left, rgb(241 187 105 / 0.14), transparent);
 }
 
 /* ───────────────────────── Room spec panel ───────────────────────── */
@@ -125,11 +125,11 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(13 20 14 / 0) 30%, rgb(13 20 14 / 0.5) 72%, rgb(13 20 14 / 0.72)),
-    linear-gradient(to top, rgb(13 20 14 / 0.55), transparent 45%);
+    linear-gradient(90deg, rgb(9 13 23 / 0) 30%, rgb(9 13 23 / 0.5) 72%, rgb(9 13 23 / 0.72)),
+    linear-gradient(to top, rgb(9 13 23 / 0.55), transparent 45%);
 }
 @media (max-width: 1023.98px) {
-  .specShade { background: linear-gradient(to top, rgb(13 20 14 / 0.9), rgb(13 20 14 / 0.62) 42%, rgb(13 20 14 / 0.12) 70%, transparent 82%); }
+  .specShade { background: linear-gradient(to top, rgb(9 13 23 / 0.9), rgb(9 13 23 / 0.62) 42%, rgb(9 13 23 / 0.12) 70%, transparent 82%); }
 }
 
 /* ───────────────────────── Dining depth ───────────────────────── */
@@ -138,7 +138,7 @@
   position: absolute;
   pointer-events: none;
   border-radius: 50%;
-  background: radial-gradient(closest-side, oklch(0.745 0.12 93 / 0.55), oklch(0.685 0.12 93 / 0.22) 55%, transparent);
+  background: radial-gradient(closest-side, oklch(0.745 0.12 74 / 0.55), oklch(0.685 0.12 74 / 0.22) 55%, transparent);
 }
 @keyframes breathe {
   0%, 100% { opacity: 0.75; transform: scale(0.94); }
@@ -160,7 +160,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(160deg, rgb(10 14 16 / 0.55), rgb(15 22 16 / 0.35));
+  background: linear-gradient(160deg, rgb(10 14 16 / 0.55), rgb(10 15 25 / 0.35));
   mix-blend-mode: multiply;
 }
 .satGrid {
@@ -168,8 +168,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgb(228 212 160 / 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(228 212 160 / 0.16) 1px, transparent 1px);
+    linear-gradient(rgb(240 203 148 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(240 203 148 / 0.16) 1px, transparent 1px);
   background-size: 80px 80px;
   background-position: center;
   -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
@@ -184,16 +184,16 @@
   inset: -18%;
   pointer-events: none;
   background:
-    radial-gradient(38% 26% at 30% 34%, oklch(0.765 0.12 93 / 0.34), transparent 70%),
+    radial-gradient(38% 26% at 30% 34%, oklch(0.765 0.12 74 / 0.34), transparent 70%),
     radial-gradient(34% 22% at 70% 56%, oklch(0.55 0.085 200 / 0.34), transparent 70%),
-    radial-gradient(30% 20% at 50% 80%, oklch(0.665 0.129 93 / 0.26), transparent 70%);
+    radial-gradient(30% 20% at 50% 80%, oklch(0.665 0.129 74 / 0.26), transparent 70%);
 }
 .aurora::after {
   content: "";
   position: absolute;
   inset: 12%;
   border-radius: 50%;
-  background: conic-gradient(from 210deg, transparent, oklch(0.805 0.101 93 / 0.12) 12%, transparent 26%, oklch(0.58 0.08 200 / 0.12) 44%, transparent 60%, oklch(0.735 0.11 93 / 0.1) 78%, transparent);
+  background: conic-gradient(from 210deg, transparent, oklch(0.805 0.101 74 / 0.12) 12%, transparent 26%, oklch(0.58 0.08 200 / 0.12) 44%, transparent 60%, oklch(0.735 0.11 74 / 0.1) 78%, transparent);
 }
 @keyframes aurora {
   0% { transform: translate3d(-4%, 2%, 0) rotate(-3deg) scale(1); }
@@ -206,7 +206,7 @@
 
 /* ───────────────────────── Gallery HUD ───────────────────────── */
 
-.shot { --c: rgb(228 212 160 / 0.5); }
+.shot { --c: rgb(240 203 148 / 0.5); }
 .shot .brackets {
   position: absolute;
   inset: 0.625rem;

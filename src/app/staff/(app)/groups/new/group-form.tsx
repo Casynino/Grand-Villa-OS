@@ -609,9 +609,9 @@ export function GroupForm(props: {
 
       {/* Summary — the same ticket as a single booking */}
       <aside className="lg:sticky lg:top-20 lg:self-start">
-        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_22px_48px_-24px_rgba(29,40,30,0.45)]">
+        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(21,28,45,0.03),0_22px_48px_-24px_rgba(21,28,45,0.45)]">
           {/* Dates */}
-          <div className="relative overflow-hidden bg-[#1d2a21] px-5 pb-5 pt-4 text-white">
+          <div className="relative overflow-hidden bg-[#141c2f] px-5 pb-5 pt-4 text-white">
             <div className="relative flex items-center justify-between">
               <p className="text-xs font-semibold text-(--staff-gold)">{t("Group booking")}</p>
               <span className="text-xs font-medium text-white/40">The Grand Villa</span>

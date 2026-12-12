@@ -302,7 +302,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
       <div className="relative grid items-center gap-x-6 gap-y-4 px-4 py-4 sm:px-5 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
         <div className="flex min-w-0 items-center gap-3.5">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#d9c27a] text-[#1d2a21] [&_svg]:size-6"><ChefHat /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#eab669] text-[#141c2f] [&_svg]:size-6"><ChefHat /></span>
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-(--staff-gold)">{t("Restaurant & Bar · {name}", { name })}</p>
             <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{role === "desk" ? t("Hotel guests' orders") : t("Restaurant & bar overview")}</h1>
@@ -395,7 +395,7 @@ export function RestaurantPortal({ role, perms, meId, takesCharge, name, greetin
                 className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition",
                   payFilter === k ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.72_0.12_80/0.14)] text-foreground" : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground")}>
                 {t(label)}
-                <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", k === "confirm" && n ? "bg-amber-400 text-[#1d2a21]" : k === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
+                <span className={cn("min-w-5 rounded-full px-1.5 text-[10px] leading-4 tabular-nums", k === "confirm" && n ? "bg-amber-400 text-[#141c2f]" : k === "unpaid" && n ? "bg-rose-500/80 text-white" : "bg-muted text-muted-foreground")}>{n}</span>
               </button>
             ))}
           </div>

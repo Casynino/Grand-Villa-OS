@@ -204,7 +204,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
         </div>
       </section>
 
-      <section className="min-w-0 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_12px_32px_-18px_rgba(29,40,30,0.18)]">
+      <section className="min-w-0 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(21,28,45,0.03),0_12px_32px_-18px_rgba(21,28,45,0.18)]">
         {/* Toolbar */}
         <div className="flex flex-wrap items-center gap-2 border-b border-border/70 px-3 py-2.5 sm:px-4">
           <div className="flex items-center rounded-xl border border-border/70 p-0.5">
@@ -317,7 +317,7 @@ export default async function RoomCalendarPage({ searchParams }: PageProps<"/sta
                         const endLine = b.clipR ? 2 + 2 * days : 3 + 2 * b.end;
                         const span = endLine - startLine; // in half-days
                         const wide = span * (days > 14 ? 1 : 1.6) >= 5;
-                        const cls = cn("relative z-10 my-1 flex min-w-0 items-center gap-1.5 overflow-hidden border-l-[3px] px-1.5 shadow-[0_1px_2px_rgba(29,40,30,0.08)] transition-[box-shadow,transform] hover:z-20 hover:shadow-md",
+                        const cls = cn("relative z-10 my-1 flex min-w-0 items-center gap-1.5 overflow-hidden border-l-[3px] px-1.5 shadow-[0_1px_2px_rgba(21,28,45,0.08)] transition-[box-shadow,transform] hover:z-20 hover:shadow-md",
                           BAR[b.tone].cls, b.clipL ? "rounded-l-none border-l-0" : "rounded-l-lg", b.clipR ? "rounded-r-none" : "rounded-r-lg");
                         const inner = (
                           <>

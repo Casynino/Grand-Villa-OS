@@ -44,7 +44,7 @@ export function BookingProgress({ current, last, className }: { current: 1 | 2 |
                     "relative grid size-7 shrink-0 place-items-center rounded-full border tabular-nums text-[13px] font-medium tabular-nums sm:size-8 sm:text-[13px]",
                     done && "border-pub-eyebrow/70 bg-pub-eyebrow/10 text-pub-eyebrow",
                     active &&
-                      "border-pub-eyebrow bg-pub-eyebrow/12 text-pub-fg shadow-[0_0_0_4px_color-mix(in_oklab,var(--pub-eyebrow)_14%,transparent),0_0_22px_-4px_color-mix(in_oklab,var(--pub-eyebrow)_55%,transparent)]",
+                      "border-pub-eyebrow bg-pub-eyebrow/12 text-pub-fg",
                     !done && !active && "border-pub-line text-pub-muted",
                   )}
                 >

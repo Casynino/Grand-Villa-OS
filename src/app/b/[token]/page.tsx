@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ...shareCard("book", t("Book your stay — The Grand Villa Hotel"), t("Pick your dates and pay by mobile money — your room in Makumbusho, Dar es Salaam in a minute."), locale === "zh-CN" ? "zh_CN" : undefined),
   };
 }
-export const viewport: Viewport = { themeColor: "#1b231c" };
+export const viewport: Viewport = { themeColor: "#141a27" };
 export const dynamic = "force-dynamic";
 
 /**

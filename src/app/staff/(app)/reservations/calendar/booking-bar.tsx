@@ -61,7 +61,7 @@ export function BookingBar({ className, style, title, info, children }: { classN
             <div className="flex flex-wrap gap-2 border-t border-border/70 pt-4">
               {info.actions.map((a) => (
                 <Link key={a.label} href={a.href} className={cn("inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors",
-                  a.primary ? "bg-[#d9c27a] text-[oklch(0.2_0.03_60)] hover:brightness-105" : "border border-border hover:bg-muted")}>
+                  a.primary ? "bg-[#eab669] text-[oklch(0.2_0.03_60)] hover:brightness-105" : "border border-border hover:bg-muted")}>
                   {a.label}{!a.primary && <ArrowUpRight className="size-3.5" />}
                 </Link>
               ))}

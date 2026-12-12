@@ -172,7 +172,7 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
                   <span className="mt-1 block truncate text-[11.5px]  text-white/55">{t("Your booking")}</span>
                 </span>
               </span>
-              <Link href={`/b/${token}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-white/80 ring-1 ring-white/15 transition hover:bg-white/10">
+              <Link href={`/b/${token}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[3px] px-3 text-[13px] font-medium text-white/80 ring-1 ring-white/15 transition hover:bg-white/10">
                 <Plus className="size-4 text-(--vr-gold)" />{t("Book another")}
               </Link>
             </header>
@@ -365,30 +365,30 @@ function PrintSheet({ b, title, payment }: { b: QrConfirmation; title: string; p
     ...(b.specialRequest ? [[t("Your request"), b.specialRequest] as [string, string]] : []),
   ];
   return (
-    <article className="hidden font-sans text-[#1a211b] [print-color-adjust:exact] print:block">
-      <header className="flex items-center justify-between border-b-2 border-[#1a211b] pb-4">
+    <article className="hidden font-sans text-[#131925] [print-color-adjust:exact] print:block">
+      <header className="flex items-center justify-between border-b-2 border-[#131925] pb-4">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full bg-[#1b231c]" />
+          <img src="/brand/logo-192.png" alt="" className="size-12 rounded-full bg-[#141a27]" />
           <div>
             <p className="font-display text-[24px] font-semibold leading-none">{b.hotel.name}</p>
-            <p className="mt-1 text-[11px]  text-[#5f6657]">{t("Booking confirmation")}</p>
+            <p className="mt-1 text-[11px]  text-[#545a69]">{t("Booking confirmation")}</p>
           </div>
         </div>
-        <p className="text-right text-[12px] text-[#5f6657]">{b.hotel.phone}<br />{b.hotel.whatsapp && b.hotel.whatsapp !== b.hotel.phone ? `WhatsApp ${b.hotel.whatsapp}` : ""}</p>
+        <p className="text-right text-[12px] text-[#545a69]">{b.hotel.phone}<br />{b.hotel.whatsapp && b.hotel.whatsapp !== b.hotel.phone ? `WhatsApp ${b.hotel.whatsapp}` : ""}</p>
       </header>
       <h1 className="mt-6 font-display text-[30px] font-semibold">{title}</h1>
       <table className="mt-4 w-full border-collapse text-[13px]">
         <tbody>
           {rows.map(([k, v]) => (
-            <tr key={k} className="border-b border-[#e2e1d3]">
-              <th className="w-[38%] py-2.5 pr-4 text-left font-normal text-[#5f6657]">{k}</th>
+            <tr key={k} className="border-b border-[#dedcd7]">
+              <th className="w-[38%] py-2.5 pr-4 text-left font-normal text-[#545a69]">{k}</th>
               <td className="py-2.5 font-semibold">{v}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="mt-6 text-[12px] text-[#5f6657]">{t("Please show this booking reference at reception when you arrive. We look forward to welcoming you.")}</p>
+      <p className="mt-6 text-[12px] text-[#545a69]">{t("Please show this booking reference at reception when you arrive. We look forward to welcoming you.")}</p>
     </article>
   );
 }

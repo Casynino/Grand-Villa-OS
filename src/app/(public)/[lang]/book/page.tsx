@@ -274,7 +274,6 @@ async function Shell({ title, lede, top, step, children }: { title: string; lede
         lede={lede}
         space="sm"
         id="book-title"
-        meta={step > 0 ? <>{t("Booking console · step {step} / 03", { step: String(step).padStart(2, "0") })}</> : undefined}
       >
         {top}
       </PageIntro>

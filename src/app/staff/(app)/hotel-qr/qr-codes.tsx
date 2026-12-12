@@ -114,7 +114,7 @@ export function QrCodes({ codes, hotel, phone, canManage, bookingOn }: {
       ) : (
         <ul className="grid gap-4 xl:grid-cols-2">
           {codes.map((c) => (
-            <li key={c.id} className="@container rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(29,40,30,0.03),0_12px_32px_-18px_rgba(29,40,30,0.18)]">
+            <li key={c.id} className="@container rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(21,28,45,0.03),0_12px_32px_-18px_rgba(21,28,45,0.18)]">
               <div className="flex flex-col gap-4 @[34rem]:flex-row">
                 <div className="relative mx-auto w-full max-w-[230px] shrink-0 @[34rem]:mx-0 @[34rem]:w-[210px]">
                   <QrPrintCard card={printable(c)} hotel={hotel} phone={phone} />
@@ -260,7 +260,7 @@ export function ShowToGuestButton({ code, hotel }: { code: Pick<QrCodeView, "qr"
   return (
     <>
       <button type="button" onClick={() => setOpen(true)}
-        className="inline-flex h-11 items-center gap-2 rounded-xl bg-linear-to-r from-[#e5d08e] to-[#d9a646] px-4 text-sm font-semibold text-[#1d2a21] shadow-[0_10px_24px_-10px_#d9a646] transition-transform">
+        className="inline-flex h-11 items-center gap-2 rounded-xl bg-linear-to-r from-[#f4c57f] to-[#efa330] px-4 text-sm font-semibold text-[#141c2f] shadow-[0_10px_24px_-10px_#efa330] transition-transform">
         <Maximize2 className="size-4" />{t("Show to guest")}
       </button>
       {open && <GuestView code={code} hotel={hotel} onClose={() => setOpen(false)} />}
@@ -297,21 +297,21 @@ export function GuestView({ code, hotel, onClose }: { code: Pick<QrCodeView, "qr
 
   return createPortal(
     <div ref={ref} role="dialog" aria-modal="true" aria-label={t("Scan to book your stay")}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center-safe overflow-y-auto bg-[#0b120c] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,calc(env(safe-area-inset-top)+1rem))] text-center text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(212,188,110,0.2),transparent_50%),radial-gradient(circle_at_10%_95%,rgba(56,97,210,0.3),transparent_45%)]" />
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center-safe overflow-y-auto bg-[#080b14] px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,calc(env(safe-area-inset-top)+1rem))] text-center text-white">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(230,175,92,0.2),transparent_50%),radial-gradient(circle_at_10%_95%,rgba(56,97,210,0.3),transparent_45%)]" />
       <button type="button" onClick={close} className="absolute right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] inline-flex h-10 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-medium text-white backdrop-blur hover:bg-white/15">
         <X className="size-4" />{t("Close")}
       </button>
       <div className="relative flex items-center gap-2.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-192.png" alt="" className="size-10 rounded-full ring-1 ring-[#d4bc6e]/70" />
+        <img src="/brand/logo-192.png" alt="" className="size-10 rounded-full ring-1 ring-[#e6af5c]/70" />
         <span className="text-xs font-semibold text-white/85">{hotel}</span>
       </div>
       <p className="relative mt-5 font-display text-[clamp(2rem,6vw,3.5rem)] font-semibold leading-none">{t("Scan to book")}</p>
       <p className="relative mt-1 font-display text-[clamp(1.4rem,4vw,2.4rem)] italic leading-none text-(--staff-gold)">{t("your stay with us")}</p>
-      <div className="relative mt-7 rounded-2xl bg-white p-[clamp(0.9rem,2.4vmin,1.6rem)] shadow-[0_0_0_2px_rgba(212,188,110,0.6),0_30px_80px_-30px_rgba(212,188,110,0.7)]">
+      <div className="relative mt-7 rounded-2xl bg-white p-[clamp(0.9rem,2.4vmin,1.6rem)] shadow-[0_0_0_2px_rgba(230,175,92,0.6),0_30px_80px_-30px_rgba(230,175,92,0.7)]">
         <span className="block size-[min(78vw,58svh)] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: code.qr }} />
-        <span className="absolute left-1/2 top-1/2 grid size-[min(17vw,12.5svh)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-white p-1.5 shadow-[0_0_0_1px_rgba(10,27,14,0.08)]">
+        <span className="absolute left-1/2 top-1/2 grid size-[min(17vw,12.5svh)] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-white p-1.5 shadow-[0_0_0_1px_rgba(10,14,25,0.08)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-192.png" alt="" className="size-full rounded-xl" />
         </span>

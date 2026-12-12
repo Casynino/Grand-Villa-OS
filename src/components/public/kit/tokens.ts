@@ -10,20 +10,20 @@
  * text-pub-muted or stronger.
  */
 
-/** Typography — Marcellus (display) for titles and prices, Mulish for everything else. */
+/** Typography — one family (Mona Sans): wide cut for titles and prices, normal for reading. */
 export const typeScale = {
   /** The one big moment: home hero, a closing "book" moment. Max one or two per page. */
-  display: "font-display text-[clamp(2.5rem,1.6rem+3.9vw,4.75rem)] leading-[1.04] tracking-[-0.01em] text-balance",
+  display: "font-display text-[clamp(2.375rem,1.1rem+5.6vw,6.5rem)] leading-[0.96] tracking-[-0.045em] text-balance",
   /** Page title (H1) of inner pages and page intros. */
-  title: "font-display text-[clamp(2.125rem,1.5rem+2.6vw,3.5rem)] leading-[1.08] tracking-[-0.01em] text-balance",
+  title: "font-display text-[clamp(2.125rem,1.15rem+4.2vw,5rem)] leading-[0.98] tracking-[-0.042em] text-balance",
   /** Section heading (H2). */
-  heading: "font-display text-[clamp(1.75rem,1.35rem+1.7vw,2.75rem)] leading-[1.14] tracking-[-0.005em] text-balance",
+  heading: "font-display text-[clamp(1.75rem,1.2rem+2.4vw,3.5rem)] leading-[1.03] tracking-[-0.038em] text-balance",
   /** A featured item's name: the home's lead room, a /rooms row, a story over a photo. */
-  feature: "font-display text-[clamp(1.75rem,1.25rem+1.6vw,2.625rem)] leading-[1.08] tracking-[-0.005em] text-balance",
+  feature: "font-display text-[clamp(1.75rem,1.2rem+2.2vw,3.25rem)] leading-[1] tracking-[-0.038em] text-balance",
   /** Item title (H3): a room type, a venue, a service. */
-  subheading: "font-display text-[clamp(1.375rem,1.15rem+0.8vw,1.875rem)] leading-[1.15]",
+  subheading: "font-display text-[clamp(1.25rem,1.1rem+0.7vw,1.75rem)] leading-[1.12] tracking-[-0.028em]",
   /** A name inside a list: a dish, a drinks shelf, a step, a service row, a choice. */
-  item: "font-display text-[clamp(1.25rem,1.15rem+0.45vw,1.5rem)] leading-[1.2]",
+  item: "font-display text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] leading-[1.25] tracking-[-0.02em]",
   /** One or two sentences under a heading. */
   lede: "text-[clamp(1rem,0.95rem+0.25vw,1.125rem)] leading-[1.65] text-pretty",
   body: "text-[15px] leading-[1.7] text-pretty sm:text-base",
@@ -35,7 +35,7 @@ export const typeScale = {
   /** Buttons and text links. */
   cta: "text-[13px] font-medium tracking-[0.01em] sm:text-sm",
   /** Amounts (pair with a size). */
-  price: "font-display lining-nums tabular-nums",
+  price: "font-display lining-nums tabular-nums tracking-[-0.035em]",
 } as const;
 
 export type TypeStyle = keyof typeof typeScale;
@@ -49,8 +49,8 @@ export const measure = {
 
 /** Page width. Phones always get 16px side gutters (px-4), tablets/desktop 32px. */
 export const containers = {
-  default: "mx-auto w-full max-w-7xl px-4 sm:px-8",
-  wide: "mx-auto w-full max-w-[90rem] px-4 sm:px-8",
+  default: "mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-12",
+  wide: "mx-auto w-full max-w-[100rem] px-4 sm:px-8 lg:px-12",
   narrow: "mx-auto w-full max-w-3xl px-4 sm:px-8",
 } as const;
 
@@ -119,9 +119,9 @@ export const motionCls = {
 export const field = {
   label: "mb-2 block text-sm font-semibold text-pub-fg",
   input:
-    "block h-12 w-full rounded-[4px] border border-pub-line bg-pub-field px-4 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error aria-invalid:ring-pub-error/20 disabled:opacity-60 motion-reduce:transition-none",
+    "block h-12 w-full rounded-[2px] border border-pub-line bg-pub-field px-4 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error aria-invalid:ring-pub-error/20 disabled:opacity-60 motion-reduce:transition-none",
   textarea:
-    "block min-h-28 w-full rounded-[4px] border border-pub-line bg-pub-field px-4 py-3 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error disabled:opacity-60 motion-reduce:transition-none",
+    "block min-h-28 w-full rounded-[2px] border border-pub-line bg-pub-field px-4 py-3 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error disabled:opacity-60 motion-reduce:transition-none",
   error: "mt-1.5 text-sm text-pub-error",
   hint: "mt-1.5 text-[13px] text-pub-muted",
 } as const;
@@ -131,7 +131,7 @@ export const field = {
  * for marketing content, which sits directly on the section.
  */
 export const surface = {
-  panel: "rounded-md border border-pub-line bg-pub-raised p-5 sm:p-7",
+  panel: "rounded-[3px] border border-pub-line bg-pub-raised p-5 sm:p-7",
   hairline: "border-t border-pub-line",
 } as const;
 

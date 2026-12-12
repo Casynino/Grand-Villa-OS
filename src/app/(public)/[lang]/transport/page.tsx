@@ -152,7 +152,7 @@ export default async function TransportPage({ params, searchParams }: PageProps<
       </Section>
 
       {/* What next, when the trip is today: the closing moment at the hotel's own gate (where the driver brings you). */}
-      <ClosingBand image="/images/villa/arrival.webp" focal="62% 50%" labelledBy="today-title">
+      <ClosingBand image="/images/hotel/street.webp" focal="50% 60%" labelledBy="today-title">
         {s.receptionHours && <HudLabel className="mb-5">{t("Reception · {hours}", { hours: t(s.receptionHours) })}</HudLabel>}
         <Heading id="today-title" className="max-w-xl">
           {t.rich("Travelling <accent>today?</accent>", { accent: (x) => <Accent>{x}</Accent> })}

@@ -20,7 +20,7 @@ export type ListHotel = { name: string; address: string; contact: string };
 export type ListStamp = { number: string | null; by: string | null };
 export const LIST_PAPER_ID = "daily-list";
 
-const INK = "#111111", MUTED = "#3d403a", BAND = "#e8e7e3";
+const INK = "#111111", MUTED = "#2e3546", BAND = "#e7e6e4";
 const cell = "border px-1.5 py-1 align-middle";
 const line = { borderColor: INK } as const;
 

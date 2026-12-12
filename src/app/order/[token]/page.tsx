@@ -105,14 +105,14 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
         </div>
 
         {/* Where it is */}
-        <section className="mt-6 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(27,35,28,0.7)] ring-1 ring-(--vr-line)">
+        <section className="mt-6 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(20,26,39,0.7)] ring-1 ring-(--vr-line)">
           <div className={cn("px-5 pb-5 pt-6 text-center", cancelled ? "bg-rose-50" : "bg-(--vr-dark) text-white")}>
             <span className={cn("mx-auto grid size-14 place-items-center rounded-full", cancelled ? "bg-rose-100 text-rose-700" : "bg-(--vr-gold) text-(--vr-ink)")}>
               {cancelled ? <XCircle className="size-7" /> : current >= 4 ? <PartyPopper className="size-7" /> : current >= 2 ? <Check className="size-7" /> : current >= 1 ? <ChefHat className="size-7" /> : <ReceiptText className="size-7" />}
             </span>
             <h1 className="mt-3 font-display text-[34px] font-semibold leading-none">{headline[0]}</h1>
             <p className={cn("mt-2 text-sm", cancelled ? "text-rose-800" : "text-white/75")}>{headline[1]}</p>
-            <p className={cn("mt-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold", cancelled ? "bg-white text-rose-800" : "bg-white/10 text-white/85")}>
+            <p className={cn("mt-3 inline-flex items-center gap-2 rounded-[3px] px-3 py-1 text-xs font-semibold", cancelled ? "bg-white text-rose-800" : "bg-white/10 text-white/85")}>
               {t("Order #{number} · {place}", { number: o.number.replace(/^ORD-\d{4}-0*/, ""), place })}
             </p>
             {delivery && !cancelled && (

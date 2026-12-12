@@ -56,7 +56,7 @@ export async function AvailabilityResults({
     }
     return (
       <div className={cn(fx.card, "relative mx-auto max-w-2xl px-5 py-10 text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 sm:px-10 sm:py-12")}>
-        <span className="mx-auto grid size-16 place-items-center rounded-full border border-pub-eyebrow/35 text-pub-eyebrow shadow-[0_0_0_8px_color-mix(in_oklab,var(--pub-eyebrow)_7%,transparent)]">
+        <span className="mx-auto grid size-16 place-items-center rounded-full border border-pub-eyebrow/35 text-pub-eyebrow">
           <CalendarSearch className="size-7" strokeWidth={1.2} aria-hidden="true" />
         </span>
         <h2 className={cn("mt-5", typeScale.subheading)}>{t("A full house on these dates")}</h2>
@@ -205,7 +205,7 @@ function AvailabilityRow({
             zoom
           />
         ) : (
-          <div className="aspect-[16/9] rounded-[0.375rem] bg-pub-fg/[0.06] sm:aspect-[3/2] lg:aspect-[4/3]" />
+          <div className="aspect-[16/9] rounded-[3px] bg-pub-fg/[0.06] sm:aspect-[3/2] lg:aspect-[4/3]" />
         )}
       </Link>
 

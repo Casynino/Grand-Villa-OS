@@ -32,7 +32,7 @@ function WaiterCard({ w, href, t }: { w: WaiterRow; href: string; t: T }) {
   const moves = w.transfers;
   return (
     <Link href={href} className={cn(
-      "group flex min-w-0 flex-col gap-4 rounded-3xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(29,40,30,0.04)] transition hover:border-[oklch(0.72_0.11_80)]/50 sm:p-5",
+      "group flex min-w-0 flex-col gap-4 rounded-3xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(21,28,45,0.04)] transition hover:border-[oklch(0.72_0.11_80)]/50 sm:p-5",
       idle && "opacity-80",
     )}>
       {/* Who, and whether they are on shift now */}

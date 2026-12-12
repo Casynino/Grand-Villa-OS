@@ -88,7 +88,7 @@ export function ReportActions({ fileName, csv, share, target = "report", downloa
 
   // Its own text colour: these buttons also sit in the dark header of a shared report link, where the text is white.
   const btn = "inline-flex h-9 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-border/70 bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted disabled:opacity-60 sm:flex-none";
-  const main = "border-transparent bg-[#d9c27a] text-[oklch(0.2_0.03_60)] hover:brightness-105 hover:bg-transparent";
+  const main = "border-transparent bg-[#eab669] text-[oklch(0.2_0.03_60)] hover:brightness-105 hover:bg-transparent";
   const printBtn = <button key="print" type="button" onClick={() => window.print()} className={cn(btn, !download && main)}><Printer className="size-3.5" />{t("Print")}</button>;
   const pdfBtn = <button key="pdf" type="button" onClick={pdf} disabled={busy} className={cn(btn, download && main)}>{busy ? <Loader2 className="size-3.5 animate-spin" /> : <FileDown className="size-3.5" />}{download ? t("Download PDF") : "PDF"}</button>;
   return (

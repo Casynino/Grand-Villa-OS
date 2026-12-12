@@ -129,19 +129,19 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   return (
     <>
       <RoomCard photos={info.photos} title={info.room ? place : info.types || info.hotel} onPhotos={setViewing}>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/90">
+        <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/90">
           <span className={cn("size-1.5 rounded-full", state ? state.dot : inHouse ? "bg-emerald-400" : "bg-white/40")} />{state ? t(state.label) : inHouse ? t("Staying now") : out ? t("Checked out") : t("Your stay")}
         </p>
-        <h1 className="mt-2.5 font-display text-[23px] leading-[1.08] lining-nums sm:text-[30px]">
+        <h1 className="mt-2.5 font-display text-[34px] leading-[1] tracking-[-0.04em] lining-nums sm:text-[52px]">
           {hello}<br /><span className="text-(--vr-gold)">{name}</span>
         </h1>
-        {where && <p className="mt-1.5 text-[12.5px] font-medium text-white/90 sm:text-[13.5px]">{where}</p>}
-        <p className="mt-0.5 text-[11px] leading-snug text-white/55 sm:text-[12px]">{when}</p>
+        {where && <p className="mt-3 text-[15px] font-medium text-white/90">{where}</p>}
+        <p className="mt-1 text-[13px] leading-snug text-white/75 sm:text-[12px]">{when}</p>
 
-        <div className="mt-3">
+        <div className="mt-5">
           {"href" in primary
-            ? <Link href={primary.href!} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{primary.label}</span></Link>
-            : <button type="button" onClick={primary.onClick} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{primary.label}</span></button>}
+            ? <Link href={primary.href!} className={goldButton}><span className={goldDot}><ArrowRight className="size-4" /></span><span className="truncate">{primary.label}</span></Link>
+            : <button type="button" onClick={primary.onClick} className={goldButton}><span className={goldDot}><ArrowRight className="size-4" /></span><span className="truncate">{primary.label}</span></button>}
         </div>
       </RoomCard>
 
@@ -392,7 +392,7 @@ function WifiPanel({ info }: { info: StayInfo }) {
           {qr && (
             <div className="flex flex-col items-center gap-2 pb-2 pt-1">
               <div className="size-44 rounded-md bg-white p-3 ring-1 ring-(--vr-line)" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
-                dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#141b15", "M") }} />
+                dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#0f131e", "M") }} />
               <p className="text-center text-[12.5px] text-(--vr-muted)">{t("Point the other phone's camera at it to join.")}</p>
             </div>
           )}

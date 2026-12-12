@@ -91,7 +91,7 @@ export function useLightbox(images: LightboxImage[]) {
       onKeyDown={onKeyDown}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       aria-label={t("Photo viewer")}
-      className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-transparent p-0 text-white backdrop:bg-[#0c130d]/95 backdrop:backdrop-blur-sm"
+      className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-transparent p-0 text-white backdrop:bg-[#080c15]/95 backdrop:backdrop-blur-sm"
     >
       {current && (
         <div className="flex h-full w-full flex-col pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>

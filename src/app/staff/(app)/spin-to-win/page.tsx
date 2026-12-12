@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-const svg = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0a1b0e", light: "#00000000" } });
+const svg = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0a0e19", light: "#00000000" } });
 
 /**
  * Spin to Win for staff: the switch and the numbers, which menu items are gifts, every room's own card, and what was

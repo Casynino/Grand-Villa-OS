@@ -88,7 +88,7 @@ function DialogContent({
 
 /** The colour of a dialog's top band: its soft glow and its icon tile. */
 const HERO_TONE = {
-  gold: { glow: "bg-[oklch(0.75_0.13_80)]/20", tile: "bg-[#d9c27a] text-[oklch(0.2_0.03_60)]" },
+  gold: { glow: "bg-[oklch(0.75_0.13_80)]/20", tile: "bg-[#eab669] text-[oklch(0.2_0.03_60)]" },
   violet: { glow: "bg-violet-500/20", tile: "bg-violet-500/20 text-violet-700 ring-1 ring-violet-400/30" },
   emerald: { glow: "bg-emerald-500/18", tile: "bg-emerald-500/18 text-emerald-700 ring-1 ring-emerald-400/30" },
   sky: { glow: "bg-sky-500/20", tile: "bg-sky-500/18 text-sky-700 ring-1 ring-sky-400/30" },
@@ -130,7 +130,7 @@ function DialogHeader({
       data-slot="dialog-header"
       data-hero=""
       className={cn(
-        "relative -mx-4 -mt-4 overflow-hidden rounded-t-xl bg-[#1d2a21] px-5 py-4 text-white max-sm:rounded-t-3xl",
+        "relative -mx-4 -mt-4 overflow-hidden rounded-t-xl bg-[#141c2f] px-5 py-4 text-white max-sm:rounded-t-3xl",
         "[&_[data-slot=dialog-title]]:text-xl [&_[data-slot=dialog-title]]:leading-tight [&_[data-slot=dialog-title]]:text-white sm:[&_[data-slot=dialog-title]]:text-2xl",
         "[&_[data-slot=dialog-description]]:text-xs [&_[data-slot=dialog-description]]:text-white/60",
         className

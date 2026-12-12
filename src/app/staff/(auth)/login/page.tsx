@@ -15,6 +15,7 @@ import { LoginForm } from "./login-form";
 import { STAFF_PAINT } from "@/lib/staff-viewport";
 import { INSTALL_WORDS } from "@/components/staff/install-words";
 import { LoginInstall } from "./login-install";
+import { LoginScene } from "./login-scene";
 
 export async function generateMetadata(): Promise<Metadata> {
   await guestLocale();
@@ -23,11 +24,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The words the sign-in form shows — the browser gets only these here (the staff app's strings come after sign-in). */
-const FORM_WORDS = [msg("Email"), msg("name@example.com"), msg("Password"), msg("Hide password"), msg("Show password"), msg("Signing in…"), msg("Sign in"), ...INSTALL_WORDS];
+const FORM_WORDS = [msg("Email"), msg("name@example.com"), msg("Password"), msg("Hide password"), msg("Show password"), msg("Signing in…"), msg("Sign in"), msg("Close"), ...INSTALL_WORDS];
 
 /**
- * The staff door: the hotel's own building on one side, a plain paper page with the form on the other. One form for every role; the
- * right dashboard opens after sign-in. On a phone the photograph sits on top and the form is right below it — nothing to open first.
+ * The staff door: the hotel's front door at night, moving, and one button. The form opens over it (a sheet on a phone). One form for
+ * every role; the right dashboard opens after sign-in.
  */
 export default async function LoginPage() {
   await guestLocale();
@@ -36,51 +37,51 @@ export default async function LoginPage() {
   // Before sign-in: the visitor's own language choice on this device, else a Chinese phone → Chinese, else English.
   const t = await getT();
   const formWords = t.locale === DEFAULT_LOCALE ? null : Object.fromEntries(FORM_WORDS.map((w) => [w, t(w)]));
-  const focus = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6d2f]";
+  const focus = "rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffbe6b]";
 
   return (
-    <div className="grid min-h-svh flex-1 bg-[#f7f3ea] text-[#1d2a21] [color-scheme:light] lg:grid-cols-[minmax(0,1.15fr)_minmax(26rem,1fr)]">
-      {/* the browser's own bars (top and bottom of a phone) take the staff app's colour */}
+    <div className="relative isolate flex min-h-svh flex-1 flex-col text-white [color-scheme:light]">
+      {/* the browser's own bars (top and bottom of a phone) take the night's colour; without JS the form simply stands open */}
       <style>{STAFF_PAINT}</style>
-      <div className="relative h-[30svh] min-h-44 overflow-hidden bg-[#1d2a21] lg:h-auto">
-        <Image src="/images/hotel/entrance.webp" alt="" fill priority sizes="(min-width: 1024px) 54vw, 100vw" className="object-cover object-[50%_30%]" />
-      </div>
+      <noscript><style>{".login-panel{visibility:visible!important;opacity:1!important;translate:none!important}.login-welcome{display:none!important}"}</style></noscript>
+      <header className="flex items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6 lg:px-12">
+        <Link href="/" className={`flex items-center gap-2.5 ${focus}`}>
+          <Image src="/brand/logo-192.png" alt="" width={48} height={48} loading="eager" className="size-10 lg:size-12" />
+          <span className="font-display text-[0.95rem] leading-[1.08] tracking-[-0.03em] lg:text-[1.05rem]">{settings.hotelName}</span>
+        </Link>
+        <Link href="/" className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white/85 hover:text-white ${focus}`}>
+          <ArrowLeft className="size-4" aria-hidden="true" /> {t("Website")}
+        </Link>
+      </header>
 
-      <div className="flex flex-col px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 sm:px-12 lg:py-10">
-        <header className="flex items-center justify-between gap-4">
-          <Link href="/" className={`flex items-center gap-3 ${focus}`}>
-            <Image src="/brand/logo-192.png" alt="" width={48} height={48} className="size-11" />
-            <span className="font-display text-lg leading-tight">{settings.hotelName}</span>
-          </Link>
-          <Link href="/" className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#1d2a21]/75 hover:text-[#1d2a21] ${focus}`}>
-            <ArrowLeft className="size-4" aria-hidden="true" /> {t("Website")}
-          </Link>
-        </header>
-
-        <main className="my-auto w-full max-w-[25rem] self-center py-9">
-          <h1 className="font-display text-[2rem] leading-tight sm:text-4xl">{t("Welcome back.")}</h1>
-          <p className="mt-2 text-[15px] leading-relaxed text-[#1d2a21]/70">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
-          <div className="mt-7">
-            <I18nProvider locale={t.locale} catalog={formWords}>
-              <LoginForm />
-              <LoginInstall />
-            </I18nProvider>
+      <I18nProvider locale={t.locale} catalog={formWords}>
+        <LoginScene
+          welcome={
+            <>
+              <h1 className="font-display text-[clamp(2.5rem,1.4rem+4.6vw,5.5rem)] leading-[0.96] tracking-[-0.045em]">{t("Welcome back.")}</h1>
+              <p className="mt-3 max-w-[26rem] text-balance text-[15px] [@media(max-height:30rem)]:hidden leading-relaxed text-white/85 sm:text-base">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
+            </>
+          }
+        >
+          <div className="mt-6">
+            <LoginForm />
+            <LoginInstall />
           </div>
-          <p className="mt-6 border-t border-[#1d2a21]/12 pt-4 text-sm leading-relaxed text-[#1d2a21]/65">{t("Forgot your password? Ask the hotel administrator.")}</p>
-        </main>
+          <p className="mt-5 border-t border-[#10172a]/12 pt-4 text-sm leading-relaxed text-[#10172a]/70">{t("Forgot your password? Ask the hotel administrator.")}</p>
+        </LoginScene>
+      </I18nProvider>
 
-        <footer className="flex flex-wrap items-center justify-between gap-x-6 text-[13px] text-[#1d2a21]/65">
-          <p>{addressLines(settings).join(" · ")}</p>
-          {/* Who made the system — one quiet line to Nino's page and work (only here, on the sign-in page). */}
-          <p className="flex items-center gap-x-1.5">
-            <span>{t("Hotel Management System")}</span>
-            <a href={NINO_URL} target="_blank" rel="noopener noreferrer" aria-label={`${t("Hotel Management System")} by Nino`} className={`inline-flex min-h-11 items-center gap-1 hover:text-[#1d2a21] ${focus}`}>
-              by <span className="font-semibold">Nino</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-          </p>
-        </footer>
-      </div>
+      <footer className="flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/75 sm:justify-between sm:px-8 sm:pb-5 lg:px-12">
+        <p className="hidden sm:block">{addressLines(settings).join(" · ")}</p>
+        {/* Who made the system — one quiet line to Nino's page and work (only here, on the sign-in page). */}
+        <p className="flex items-center gap-x-1.5">
+          <span>{t("Hotel Management System")}</span>
+          <a href={NINO_URL} target="_blank" rel="noopener noreferrer" aria-label={`${t("Hotel Management System")} by Nino`} className={`inline-flex min-h-11 items-center gap-1 hover:text-white ${focus}`}>
+            by <span className="font-semibold">Nino</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }

@@ -97,7 +97,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
     : { due: t("Amount due"), total: t("Invoice total"), to: t("Invoice to"), details: t("Invoice details"), no: t("Invoice no."), tag: t("GROUP INVOICE"), stamp: t("Proforma") };
   const payRef = statement ? inv.group?.reference ?? inv.number : inv.number;
   const qr = verifyUrl
-    ? await QRCode.toString(verifyUrl, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#1d2a21", light: "#00000000" } })
+    ? await QRCode.toString(verifyUrl, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#141c2f", light: "#00000000" } })
     : null;
   const stamp = proforma ? { label: w.stamp, cls: "border-amber-300 text-amber-200" } : { ...STAMP[inv.status], label: t(STAMP[inv.status].label) };
   const dead = inv.status === "VOID" || inv.status === "CANCELLED";
@@ -151,9 +151,9 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
   let row = 0;
 
   return (
-    <article id="invoice-doc" className="invoice-sheet group/doc relative mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl bg-white text-[#1e251e] shadow-[0_2px_6px_rgba(29,40,30,0.05),0_40px_80px_-40px_rgba(29,40,30,0.55)] print:max-w-none print:rounded-none print:shadow-none" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
+    <article id="invoice-doc" className="invoice-sheet group/doc relative mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl bg-white text-[#171c29] shadow-[0_2px_6px_rgba(21,28,45,0.05),0_40px_80px_-40px_rgba(21,28,45,0.55)] print:max-w-none print:rounded-none print:shadow-none" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
       {/* Header */}
-      <header data-break className="relative overflow-hidden bg-[#1d2a21] px-8 pb-8 pt-7 text-white sm:px-10">
+      <header data-break className="relative overflow-hidden bg-[#141c2f] px-8 pb-8 pt-7 text-white sm:px-10">
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="flex min-w-0 items-center gap-4">
             <span className="grid size-16 place-items-center rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
@@ -161,7 +161,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             </span>
             <div className="leading-tight">
               <p className="font-display text-2xl font-semibold tracking-tight">{s.hotelName}</p>
-              {s.tagline && <p className="mt-0.5 text-xs text-[#e3cd88]/80">{t(s.tagline)}</p>}
+              {s.tagline && <p className="mt-0.5 text-xs text-[#f3c278]/80">{t(s.tagline)}</p>}
               <p className="mt-2 max-w-sm text-[11px] leading-relaxed text-white/55">
                 {[s.postalAddress, s.addressLine, s.city, s.country].filter(Boolean).join(", ")}
                 <br />{[s.phone, s.email, s.website].filter(Boolean).join("  ·  ")}
@@ -169,7 +169,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             </div>
           </div>
           <div className="text-right">
-            <p className="text-xs font-semibold text-[#e3cd88]">{proforma ? (title != null ? t(title) : t("Proforma invoice")) : inv.group ? (inv.group.final ? t("Final group invoice") : t("Group invoice")) : t("Invoice")}</p>
+            <p className="text-xs font-semibold text-[#f3c278]">{proforma ? (title != null ? t(title) : t("Proforma invoice")) : inv.group ? (inv.group.final ? t("Final group invoice") : t("Group invoice")) : t("Invoice")}</p>
             <p className="mt-1 font-mono text-2xl font-semibold tracking-tight">{inv.number}</p>
             <p className="mt-1 text-[11px] text-white/50">{proforma ? t("Prepared {date} · not a tax invoice", { date: day(inv.issueDate, t) }) : inv.issueDate ? t("Issued {date}", { date: day(inv.issueDate, t) }) : t("Not issued yet")}</p>
             <span className={cn("mt-3 inline-block -rotate-6 rounded-lg border-[3px] px-3 py-0.5 font-mono text-base font-bold uppercase tracking-[0.22em]", stamp.cls)}>
@@ -183,44 +183,44 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             [t("Due date"), inv.dueDate ? day(inv.dueDate, t) : inv.terms != null ? termsLabel(inv.terms, t) : "—"],
             [w.total, `${s.currency} ${n(inv.net)}`],
           ].map(([k, v], i) => (
-            <div key={k} className={cn("bg-[#1d2a21]/60 px-3 py-3", i === 0 && "bg-[#baa24f]/15")}>
+            <div key={k} className={cn("bg-[#141c2f]/60 px-3 py-3", i === 0 && "bg-[#cd933c]/15")}>
               <p className="text-xs text-white/45">{k}</p>
-              <p className={cn("mt-0.5 font-semibold tabular-nums", i === 0 ? "text-lg text-[#e3cd88]" : "text-sm")}>{v}</p>
+              <p className={cn("mt-0.5 font-semibold tabular-nums", i === 0 ? "text-lg text-[#f3c278]" : "text-sm")}>{v}</p>
             </div>
           ))}
         </div>
       </header>
-      <div className="h-1 bg-gradient-to-r from-[#7d6a29] via-[#e3cd88] to-[#7d6a29]" />
+      <div className="h-1 bg-gradient-to-r from-[#8c591a] via-[#f3c278] to-[#8c591a]" />
 
       <div className="space-y-8 px-8 py-8 sm:px-10">
         {/* Who & what */}
         <section data-break className="grid gap-4 sm:grid-cols-2 group-data-[paper=true]/doc:grid-cols-2">
-          <div className="rounded-2xl border border-[#e3e1cd] bg-[#f9f9f3] p-5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#8d7938]"><Building2 className="size-3.5" />{w.to}</p>
+          <div className="rounded-2xl border border-[#e7dbc9] bg-[#f7f7f5] p-5">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#9c6829]"><Building2 className="size-3.5" />{w.to}</p>
             <p className="mt-2 text-lg font-semibold leading-snug">{inv.billTo.name}</p>
-            {inv.billTo.attn && <p className="text-sm text-[#4f5449]">{t("Attn: {name}", { name: inv.billTo.attn })}</p>}
+            {inv.billTo.attn && <p className="text-sm text-[#464b57]">{t("Attn: {name}", { name: inv.billTo.attn })}</p>}
             {inv.billTo.person && (
-              <p className="mt-1 text-sm text-[#4f5449]">
-                {t.rich("Contact person: <b>{name}</b>", { b: (c) => <strong className="text-[#1e251e]">{c}</strong> }, { name: inv.billTo.person.name })}
+              <p className="mt-1 text-sm text-[#464b57]">
+                {t.rich("Contact person: <b>{name}</b>", { b: (c) => <strong className="text-[#171c29]">{c}</strong> }, { name: inv.billTo.person.name })}
                 {(inv.billTo.person.phone || inv.billTo.person.email) && <span className="block text-xs">{[inv.billTo.person.phone, inv.billTo.person.email].filter(Boolean).join("  ·  ")}</span>}
               </p>
             )}
-            {inv.billTo.lines.map((l) => <p key={l} className="text-sm text-[#4f5449]">{l}</p>)}
-            {inv.billTo.tax && <p className="mt-2 text-xs text-[#7c8276]">{inv.billTo.tax}</p>}
-            {inv.billTo.contact && <p className="text-xs text-[#7c8276]">{inv.billTo.contact}</p>}
-            {inv.billTo.note && <p className="mt-2 text-xs italic text-[#7c8276]">{inv.billTo.note}</p>}
-            {inv.group && <p className="mt-3 rounded-lg bg-[#edecda] px-2.5 py-1.5 text-xs font-semibold text-[#605222]">{inv.group.name.toUpperCase()} — {w.tag} · {inv.group.reference}</p>}
+            {inv.billTo.lines.map((l) => <p key={l} className="text-sm text-[#464b57]">{l}</p>)}
+            {inv.billTo.tax && <p className="mt-2 text-xs text-[#6e778a]">{inv.billTo.tax}</p>}
+            {inv.billTo.contact && <p className="text-xs text-[#6e778a]">{inv.billTo.contact}</p>}
+            {inv.billTo.note && <p className="mt-2 text-xs italic text-[#6e778a]">{inv.billTo.note}</p>}
+            {inv.group && <p className="mt-3 rounded-lg bg-[#e7e5e0] px-2.5 py-1.5 text-xs font-semibold text-[#605222]">{inv.group.name.toUpperCase()} — {w.tag} · {inv.group.reference}</p>}
           </div>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-2xl border border-[#e3e1cd] p-5 text-sm">
-            <p className="col-span-2 text-xs font-semibold text-[#8d7938]">{w.details}</p>
-            <dt className="text-[#7c8276]">{w.no}</dt><dd className="text-right font-mono font-semibold">{inv.number}</dd>
-            <dt className="text-[#7c8276]">{t("Issue date")}</dt><dd className="text-right">{day(inv.issueDate, t)}</dd>
-            <dt className="text-[#7c8276]">{t("Due date")}</dt><dd className="text-right font-semibold">{day(inv.dueDate, t)}</dd>
-            {inv.terms != null && <><dt className="text-[#7c8276]">{t("Terms")}</dt><dd className="text-right">{termsLabel(inv.terms, t)}</dd></>}
-            {folioMode && firstDay && <><dt className="text-[#7c8276]">{t("Stay")}</dt><dd className="text-right">{range(firstDay, lastDay, t)}</dd></>}
-            {folioMode && <><dt className="text-[#7c8276]">{t("Rooms · guests")}</dt><dd className="text-right font-semibold">{t.plural(folios.length, "{n} room", "{n} rooms")} · {t.plural(people, "{n} guest", "{n} guests")}</dd></>}
-            {inv.bookings.length > 0 && !folioMode && <><dt className="text-[#7c8276]">{inv.bookings.length > 1 ? t("Bookings") : t("Booking")}</dt><dd className="text-right font-mono text-xs leading-5">{inv.bookings.join(", ")}</dd></>}
-            <dt className="text-[#7c8276]">{t("Currency")}</dt><dd className="text-right">{s.currency}</dd>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 rounded-2xl border border-[#e7dbc9] p-5 text-sm">
+            <p className="col-span-2 text-xs font-semibold text-[#9c6829]">{w.details}</p>
+            <dt className="text-[#6e778a]">{w.no}</dt><dd className="text-right font-mono font-semibold">{inv.number}</dd>
+            <dt className="text-[#6e778a]">{t("Issue date")}</dt><dd className="text-right">{day(inv.issueDate, t)}</dd>
+            <dt className="text-[#6e778a]">{t("Due date")}</dt><dd className="text-right font-semibold">{day(inv.dueDate, t)}</dd>
+            {inv.terms != null && <><dt className="text-[#6e778a]">{t("Terms")}</dt><dd className="text-right">{termsLabel(inv.terms, t)}</dd></>}
+            {folioMode && firstDay && <><dt className="text-[#6e778a]">{t("Stay")}</dt><dd className="text-right">{range(firstDay, lastDay, t)}</dd></>}
+            {folioMode && <><dt className="text-[#6e778a]">{t("Rooms · guests")}</dt><dd className="text-right font-semibold">{t.plural(folios.length, "{n} room", "{n} rooms")} · {t.plural(people, "{n} guest", "{n} guests")}</dd></>}
+            {inv.bookings.length > 0 && !folioMode && <><dt className="text-[#6e778a]">{inv.bookings.length > 1 ? t("Bookings") : t("Booking")}</dt><dd className="text-right font-mono text-xs leading-5">{inv.bookings.join(", ")}</dd></>}
+            <dt className="text-[#6e778a]">{t("Currency")}</dt><dd className="text-right">{s.currency}</dd>
           </dl>
         </section>
 
@@ -228,10 +228,10 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
         {folioMode && (
           <section data-break className="space-y-5">
             <div className="break-inside-avoid">
-              <p className="mb-2 text-xs font-semibold text-[#8d7938]">{t("Room breakdown")}</p>
+              <p className="mb-2 text-xs font-semibold text-[#9c6829]">{t("Room breakdown")}</p>
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b-2 border-[#1d2a21] text-left text-xs text-[#7c8276]">
+                  <tr className="border-b-2 border-[#141c2f] text-left text-xs text-[#6e778a]">
                     <th className="py-2 font-semibold">{t("Room")}</th><th className="py-2 font-semibold">{t("Guest")}</th><th className="hidden py-2 font-semibold sm:table-cell group-data-[paper=true]/doc:table-cell">{t("Room type")}</th>
                     <th className="py-2 text-right font-semibold">{t("Nights")}</th><th className="hidden py-2 text-right font-semibold sm:table-cell group-data-[paper=true]/doc:table-cell">{t("Rate")}</th>
                     {roomDiscount > 0 && <th className="py-2 text-right font-semibold">{t("Discount")}</th>}
@@ -243,9 +243,9 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                     const stay = i.reservationId ? inv.stays?.[i.reservationId] : undefined;
                     const short = i.description.endsWith("short time");
                     return (
-                      <tr data-break key={i.id} className="border-b border-[#eae9dc] align-top">
+                      <tr data-break key={i.id} className="border-b border-[#e6e4e0] align-top">
                         <td className="py-2 font-semibold">{i.roomNumber ?? "—"}</td>
-                        <td className="py-2">{i.guestName ?? "—"}{stay?.others.length ? <span className="block text-xs text-[#7c8276]">{t("with {names}", { names: stay.others.join(", ") })}</span> : null}</td>
+                        <td className="py-2">{i.guestName ?? "—"}{stay?.others.length ? <span className="block text-xs text-[#6e778a]">{t("with {names}", { names: stay.others.join(", ") })}</span> : null}</td>
                         <td className="hidden py-2 sm:table-cell group-data-[paper=true]/doc:table-cell">{t(i.description.split(" · ")[0])}</td>
                         <td className="py-2 text-right">{short ? t("short time") : i.quantity}</td>
                         <td className="hidden py-2 text-right sm:table-cell group-data-[paper=true]/doc:table-cell">{n(i.unitAmount)}</td>
@@ -255,21 +255,21 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                     );
                   })}
                 </tbody>
-                <tfoot><tr className="font-semibold tabular-nums"><td colSpan={roomDiscount > 0 ? 6 : 5} className="py-2 text-right text-[#7c8276] max-sm:hidden group-data-[paper=true]/doc:table-cell">{t("Rooms")}</td><td className="py-2 text-right sm:hidden group-data-[paper=true]/doc:hidden" colSpan={roomDiscount > 0 ? 4 : 3}>{t("Rooms")}</td><td className="py-2 text-right">{n(roomLines.reduce((t, i) => t + i.netAmount, 0))}</td></tr></tfoot>
+                <tfoot><tr className="font-semibold tabular-nums"><td colSpan={roomDiscount > 0 ? 6 : 5} className="py-2 text-right text-[#6e778a] max-sm:hidden group-data-[paper=true]/doc:table-cell">{t("Rooms")}</td><td className="py-2 text-right sm:hidden group-data-[paper=true]/doc:hidden" colSpan={roomDiscount > 0 ? 4 : 3}>{t("Rooms")}</td><td className="py-2 text-right">{n(roomLines.reduce((t, i) => t + i.netAmount, 0))}</td></tr></tfoot>
               </table>
             </div>
 
             {extraDepts.length > 0 && (
               <div className="space-y-3">
-                <p className="text-xs font-semibold text-[#8d7938]">{t("Additional charges")}</p>
+                <p className="text-xs font-semibold text-[#9c6829]">{t("Additional charges")}</p>
                 {extraDepts.map(({ d, items }) => (
-                  <div key={d} className="break-inside-avoid overflow-hidden rounded-2xl border border-[#e3e1cd]">
-                    <p className="flex justify-between bg-[#f2f1e4] px-4 py-2 text-sm font-semibold"><span>{t(DEPT_LABEL[d])}</span><span className="tabular-nums">{n(items.reduce((t, i) => t + i.netAmount, 0))}</span></p>
+                  <div key={d} className="break-inside-avoid overflow-hidden rounded-2xl border border-[#e7dbc9]">
+                    <p className="flex justify-between bg-[#eeece8] px-4 py-2 text-sm font-semibold"><span>{t(DEPT_LABEL[d])}</span><span className="tabular-nums">{n(items.reduce((t, i) => t + i.netAmount, 0))}</span></p>
                     <table className="w-full text-sm"><tbody className="tabular-nums">
                       {items.map((i) => (
-                        <tr data-break key={i.id} className="border-t border-[#eae9dc] align-top">
-                          <td className="px-4 py-1.5">{i.date && <span className="text-xs text-[#7c8276]">{shortDay(i.date, t)} · </span>}{d === "MEETING" ? i.description : i.description}</td>
-                          <td className="px-2 py-1.5 text-xs text-[#4f5449]">{i.roomNumber ? t("Room {number}", { number: i.roomNumber }) : ""}{i.guestName ? `${i.roomNumber ? " · " : ""}${i.guestName}` : ""}</td>
+                        <tr data-break key={i.id} className="border-t border-[#e6e4e0] align-top">
+                          <td className="px-4 py-1.5">{i.date && <span className="text-xs text-[#6e778a]">{shortDay(i.date, t)} · </span>}{d === "MEETING" ? i.description : i.description}</td>
+                          <td className="px-2 py-1.5 text-xs text-[#464b57]">{i.roomNumber ? t("Room {number}", { number: i.roomNumber }) : ""}{i.guestName ? `${i.roomNumber ? " · " : ""}${i.guestName}` : ""}</td>
                           <td className="w-28 px-4 py-1.5 text-right font-semibold">{n(i.netAmount)}</td>
                         </tr>
                       ))}
@@ -280,13 +280,13 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             )}
 
             {adjLines.length > 0 && (
-              <div className="break-inside-avoid overflow-hidden rounded-2xl border border-[#e3e1cd]">
-                <p className="flex justify-between bg-[#f2f1e4] px-4 py-2 text-sm font-semibold"><span>{t("Adjustments")}</span><span className="tabular-nums">{adjustments < 0 ? "− " : ""}{n(Math.abs(adjustments))}</span></p>
+              <div className="break-inside-avoid overflow-hidden rounded-2xl border border-[#e7dbc9]">
+                <p className="flex justify-between bg-[#eeece8] px-4 py-2 text-sm font-semibold"><span>{t("Adjustments")}</span><span className="tabular-nums">{adjustments < 0 ? "− " : ""}{n(Math.abs(adjustments))}</span></p>
                 <table className="w-full text-sm"><tbody className="tabular-nums">
                   {adjLines.map((i) => (
-                    <tr data-break key={i.id} className="border-t border-[#eae9dc]">
+                    <tr data-break key={i.id} className="border-t border-[#e6e4e0]">
                       <td className="px-4 py-1.5">{i.description}</td>
-                      <td className="px-2 py-1.5 text-xs text-[#4f5449]">{i.roomNumber ? t("Room {number}", { number: i.roomNumber }) : ""}{i.guestName ? ` · ${i.guestName}` : ""}</td>
+                      <td className="px-2 py-1.5 text-xs text-[#464b57]">{i.roomNumber ? t("Room {number}", { number: i.roomNumber }) : ""}{i.guestName ? ` · ${i.guestName}` : ""}</td>
                       <td className="w-28 px-4 py-1.5 text-right font-semibold">{i.netAmount < 0 ? "− " : ""}{n(Math.abs(i.netAmount))}</td>
                     </tr>
                   ))}
@@ -295,20 +295,20 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             )}
 
             {loose.length > 0 && (
-              <div className="break-inside-avoid overflow-hidden rounded-2xl border border-[#e3e1cd]">
-                <p className="bg-[#f2f1e4] px-4 py-2 text-sm font-semibold">{t("Other items")}</p>
+              <div className="break-inside-avoid overflow-hidden rounded-2xl border border-[#e7dbc9]">
+                <p className="bg-[#eeece8] px-4 py-2 text-sm font-semibold">{t("Other items")}</p>
                 <table className="w-full text-sm"><tbody>
-                  {loose.map((i) => <tr data-break key={i.id} className="border-t border-[#eae9dc]"><td className="px-4 py-1.5">{i.description}{i.quantity > 1 && ` · ${i.quantity} × ${n(i.unitAmount)}`}</td><td className="w-28 px-4 py-1.5 text-right font-semibold tabular-nums">{n(i.netAmount)}</td></tr>)}
+                  {loose.map((i) => <tr data-break key={i.id} className="border-t border-[#e6e4e0]"><td className="px-4 py-1.5">{i.description}{i.quantity > 1 && ` · ${i.quantity} × ${n(i.unitAmount)}`}</td><td className="w-28 px-4 py-1.5 text-right font-semibold tabular-nums">{n(i.netAmount)}</td></tr>)}
                 </tbody></table>
               </div>
             )}
 
             {folios.length > 1 && (
-              <div className="break-inside-avoid overflow-x-auto rounded-2xl border border-[#e3e1cd]">
-                <p className="px-4 pt-3 text-xs font-semibold text-[#8d7938]">{t("Summary by room")}</p>
+              <div className="break-inside-avoid overflow-x-auto rounded-2xl border border-[#e7dbc9]">
+                <p className="px-4 pt-3 text-xs font-semibold text-[#9c6829]">{t("Summary by room")}</p>
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-[#1d2a21] text-left text-xs text-[#7c8276]">
+                    <tr className="border-b border-[#141c2f] text-left text-xs text-[#6e778a]">
                       <th className="px-4 py-2 font-semibold">{t("Room · guest")}</th>
                       {usedDepts.map((d) => <th key={d} className="px-2 py-2 text-right font-semibold">{t(DEPT_SHORT[d])}</th>)}
                       {inv.discount > 0 && <th className="px-2 py-2 text-right font-semibold">{t("Discount")}</th>}
@@ -317,7 +317,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                   </thead>
                   <tbody className="tabular-nums">
                     {folios.map((f) => (
-                      <tr data-break key={f.key} className="border-b border-[#eae9dc]">
+                      <tr data-break key={f.key} className="border-b border-[#e6e4e0]">
                         <td className="px-4 py-1.5"><span className="font-semibold">{f.room ?? "—"}</span> · {f.guest}</td>
                         {usedDepts.map((d) => { const v = f.depts.find((x) => x.d === d)?.items.reduce((t, i) => t + i.netAmount + i.discountAmount, 0) ?? 0; return <td key={d} className="px-2 py-1.5 text-right">{v ? n(v) : "—"}</td>; })}
                         {inv.discount > 0 && <td className="px-2 py-1.5 text-right text-emerald-700">{f.discount ? `− ${n(f.discount)}` : "—"}</td>}
@@ -326,7 +326,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                     ))}
                   </tbody>
                   <tfoot className="tabular-nums">
-                    <tr className="bg-[#f2f1e4] font-semibold">
+                    <tr className="bg-[#eeece8] font-semibold">
                       <td className="px-4 py-2">{t.plural(folios.length, "{n} room", "{n} rooms")}</td>
                       {usedDepts.map((d) => <td key={d} className="px-2 py-2 text-right">{n(folios.reduce((t, f) => t + (f.depts.find((x) => x.d === d)?.items.reduce((s2, i) => s2 + i.netAmount + i.discountAmount, 0) ?? 0), 0))}</td>)}
                       {inv.discount > 0 && <td className="px-2 py-2 text-right text-emerald-700">− {n(folios.reduce((t, f) => t + f.discount, 0))}</td>}
@@ -343,7 +343,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
         {!folioMode && <section>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b-2 border-[#1d2a21] text-left text-xs text-[#7c8276]">
+              <tr className="border-b-2 border-[#141c2f] text-left text-xs text-[#6e778a]">
                 <th className="w-8 py-2.5 font-semibold">#</th>
                 <th className="py-2.5 font-semibold">{t("Description")}</th>
                 <th className="py-2.5 text-right font-semibold">{t("Qty")}</th>
@@ -355,16 +355,16 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
             {groups.map((g) => (
               <tbody data-break key={g.key} className="break-inside-avoid">
                 {g.head && (
-                  <tr className="bg-[#f2f1e4]">
+                  <tr className="bg-[#eeece8]">
                     <td colSpan={6} className="px-2 py-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[13px] font-semibold">
                           {g.head.guestName}
-                          {g.head.roomNumber && <span className="font-normal text-[#4f5449]"> · {t("Room {number}", { number: g.head.roomNumber })}</span>}
-                          {stayRange(g.items, t) && <span className="font-normal text-[#4f5449]"> · {stayRange(g.items, t)}</span>}
+                          {g.head.roomNumber && <span className="font-normal text-[#464b57]"> · {t("Room {number}", { number: g.head.roomNumber })}</span>}
+                          {stayRange(g.items, t) && <span className="font-normal text-[#464b57]"> · {stayRange(g.items, t)}</span>}
                         </span>
                         <span className="flex items-center gap-3 text-xs">
-                          {g.head.reference && <span className="font-mono text-[#7c8276]">{g.head.reference}</span>}
+                          {g.head.reference && <span className="font-mono text-[#6e778a]">{g.head.reference}</span>}
                           {g.items.length > 1 && <span className="font-semibold tabular-nums">{n(groupTotal(g.items))}</span>}
                         </span>
                       </div>
@@ -372,11 +372,11 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                   </tr>
                 )}
                 {g.items.map((i) => (
-                  <tr data-break key={i.id} className="border-b border-[#eae9dc] align-top">
-                    <td className="py-2.5 text-xs tabular-nums text-[#959b8f]">{String(++row).padStart(2, "0")}</td>
+                  <tr data-break key={i.id} className="border-b border-[#e6e4e0] align-top">
+                    <td className="py-2.5 text-xs tabular-nums text-[#8990a1]">{String(++row).padStart(2, "0")}</td>
                     <td className="py-2.5 pr-3">
                       {i.description}
-                      {!g.head && i.from && <span className="block text-xs text-[#7c8276]">{range(i.from, i.to, t)}</span>}
+                      {!g.head && i.from && <span className="block text-xs text-[#6e778a]">{range(i.from, i.to, t)}</span>}
                     </td>
                     <td className="py-2.5 text-right tabular-nums">{i.quantity}</td>
                     <td className="py-2.5 text-right tabular-nums">{n(i.unitAmount)}</td>
@@ -387,18 +387,18 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
               </tbody>
             ))}
           </table>
-          {inv.items.length === 0 && <p className="py-6 text-center text-sm text-[#7c8276]">{t("No lines yet.")}</p>}
+          {inv.items.length === 0 && <p className="py-6 text-center text-sm text-[#6e778a]">{t("No lines yet.")}</p>}
         </section>}
 
         {/* Pay into + totals */}
         <section data-break className="grid gap-6 sm:grid-cols-[1fr_300px] group-data-[paper=true]/doc:grid-cols-[1fr_300px]">
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-[#8d7938]">{t("Pay into")}</p>
+            <p className="text-xs font-semibold text-[#9c6829]">{t("Pay into")}</p>
             {hasBank || hasMobile ? (
               <div className="grid gap-3 sm:grid-cols-2 group-data-[paper=true]/doc:grid-cols-2">
                 {hasBank && (
-                  <div className="rounded-2xl border border-[#e3e1cd] p-4">
-                    <p className="flex items-center gap-2 text-sm font-semibold"><span className="grid size-7 place-items-center rounded-lg bg-[#1d2a21] text-[#e3cd88]"><Landmark className="size-3.5" /></span>{s.bankName}</p>
+                  <div className="rounded-2xl border border-[#e7dbc9] p-4">
+                    <p className="flex items-center gap-2 text-sm font-semibold"><span className="grid size-7 place-items-center rounded-lg bg-[#141c2f] text-[#f3c278]"><Landmark className="size-3.5" /></span>{s.bankName}</p>
                     <dl className="mt-3 space-y-1 text-xs">
                       {s.bankAccountName && <PayRow k={t("Account name")} v={s.bankAccountName} />}
                       <PayRow k={t("Account no.")} v={s.bankAccountNumber!} mono />
@@ -408,7 +408,7 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                   </div>
                 )}
                 {hasMobile && (
-                  <div className="rounded-2xl border border-[#e3e1cd] p-4">
+                  <div className="rounded-2xl border border-[#e7dbc9] p-4">
                     <p className="flex items-center gap-2 text-sm font-semibold"><span className="grid size-7 place-items-center rounded-lg bg-emerald-700 text-white"><Smartphone className="size-3.5" /></span>{s.mobileMoneyName || t("Mobile money")}</p>
                     <dl className="mt-3 space-y-1 text-xs">
                       <PayRow k={t("Number")} v={s.mobileMoneyNumber!} mono />
@@ -418,26 +418,26 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
                 )}
               </div>
             ) : (
-              <p className="rounded-2xl border border-dashed border-[#e3e1cd] p-4 text-xs text-[#7c8276]">{t("Pay at reception, or contact us on {phone} for payment details.", { phone: s.phone ?? t("the hotel number") })}</p>
+              <p className="rounded-2xl border border-dashed border-[#e7dbc9] p-4 text-xs text-[#6e778a]">{t("Pay at reception, or contact us on {phone} for payment details.", { phone: s.phone ?? t("the hotel number") })}</p>
             )}
-            <p className="text-xs text-[#7c8276]">{t.rich("Please use <b>{reference}</b> as the payment reference.", { b: (c) => <strong className="font-mono text-[#1e251e]">{c}</strong> }, { reference: payRef })}</p>
+            <p className="text-xs text-[#6e778a]">{t.rich("Please use <b>{reference}</b> as the payment reference.", { b: (c) => <strong className="font-mono text-[#171c29]">{c}</strong> }, { reference: payRef })}</p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-[#e3e1cd]">
+          <div className="overflow-hidden rounded-2xl border border-[#e7dbc9]">
             <dl className="space-y-1.5 p-4 text-sm">
               {(folioMode ? deptTotals.length > 1 : (inv.byKind?.length ?? 0) > 1) && (
-                <div className="mb-1.5 space-y-1 border-b border-[#eae9dc] pb-1.5 text-xs">
-                  {(folioMode ? deptTotals : inv.byKind!).map((k) => <div key={k.label} className="flex justify-between"><dt className="text-[#7c8276]">{t(k.label)}</dt><dd className="tabular-nums">{n(k.amount)}</dd></div>)}
+                <div className="mb-1.5 space-y-1 border-b border-[#e6e4e0] pb-1.5 text-xs">
+                  {(folioMode ? deptTotals : inv.byKind!).map((k) => <div key={k.label} className="flex justify-between"><dt className="text-[#6e778a]">{t(k.label)}</dt><dd className="tabular-nums">{n(k.amount)}</dd></div>)}
                 </div>
               )}
-              <div className="flex justify-between"><dt className="text-[#7c8276]">{t("Subtotal")}</dt><dd className="tabular-nums">{n(folioMode ? subtotal : inv.gross)}</dd></div>
-              {(folioMode ? discounts : inv.discount) > 0 && <div className="flex justify-between"><dt className="text-[#7c8276]">{t("Discounts")}</dt><dd className="tabular-nums text-emerald-700">− {n(folioMode ? discounts : inv.discount)}</dd></div>}
-              {folioMode && adjustments !== 0 && <div className="flex justify-between"><dt className="text-[#7c8276]">{t("Adjustments")}</dt><dd className="tabular-nums">{adjustments < 0 ? "− " : "+ "}{n(Math.abs(adjustments))}</dd></div>}
-              <div className="flex justify-between border-t border-[#eae9dc] pt-1.5 font-semibold"><dt>{folioMode ? t("Final total") : t("Total")}</dt><dd className="tabular-nums">{n(inv.net)}</dd></div>
-              {tax && <div className="flex justify-between text-xs"><dt className="text-[#7c8276]">{t("incl. {tax} {rate}%", { tax: tax.name, rate: tax.rate })}</dt><dd className="tabular-nums text-[#7c8276]">{n(tax.amount)}</dd></div>}
-              <div className="flex justify-between"><dt className="text-[#7c8276]">{folioMode ? t("Payments already received") : t("Paid")}</dt><dd className="tabular-nums">{inv.paid ? `− ${n(inv.paid)}` : "0"}</dd></div>
+              <div className="flex justify-between"><dt className="text-[#6e778a]">{t("Subtotal")}</dt><dd className="tabular-nums">{n(folioMode ? subtotal : inv.gross)}</dd></div>
+              {(folioMode ? discounts : inv.discount) > 0 && <div className="flex justify-between"><dt className="text-[#6e778a]">{t("Discounts")}</dt><dd className="tabular-nums text-emerald-700">− {n(folioMode ? discounts : inv.discount)}</dd></div>}
+              {folioMode && adjustments !== 0 && <div className="flex justify-between"><dt className="text-[#6e778a]">{t("Adjustments")}</dt><dd className="tabular-nums">{adjustments < 0 ? "− " : "+ "}{n(Math.abs(adjustments))}</dd></div>}
+              <div className="flex justify-between border-t border-[#e6e4e0] pt-1.5 font-semibold"><dt>{folioMode ? t("Final total") : t("Total")}</dt><dd className="tabular-nums">{n(inv.net)}</dd></div>
+              {tax && <div className="flex justify-between text-xs"><dt className="text-[#6e778a]">{t("incl. {tax} {rate}%", { tax: tax.name, rate: tax.rate })}</dt><dd className="tabular-nums text-[#6e778a]">{n(tax.amount)}</dd></div>}
+              <div className="flex justify-between"><dt className="text-[#6e778a]">{folioMode ? t("Payments already received") : t("Paid")}</dt><dd className="tabular-nums">{inv.paid ? `− ${n(inv.paid)}` : "0"}</dd></div>
             </dl>
-            <div className={cn("flex items-end justify-between gap-2 px-4 py-4", dead ? "bg-zinc-100 text-zinc-500" : inv.balance <= 0 ? "bg-emerald-700 text-white" : "bg-[#1d2a21] text-white")}>
+            <div className={cn("flex items-end justify-between gap-2 px-4 py-4", dead ? "bg-zinc-100 text-zinc-500" : inv.balance <= 0 ? "bg-emerald-700 text-white" : "bg-[#141c2f] text-white")}>
               <span className="text-xs font-semibold opacity-70">{dead ? t("Not payable") : inv.balance <= 0 ? t("Paid in full") : folioMode && !statement ? t("Outstanding balance") : w.due}</span>
               <span className="text-right leading-none">
                 <span className="mr-1 text-xs opacity-60">{s.currency}</span>
@@ -448,38 +448,38 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
         </section>
 
         {inv.payments.length > 0 && (
-          <section data-break className="rounded-2xl bg-[#f9f9f3] p-4 text-xs">
-            <p className="mb-2 text-xs font-semibold text-[#8d7938]">{t("Payments received")}</p>
+          <section data-break className="rounded-2xl bg-[#f7f7f5] p-4 text-xs">
+            <p className="mb-2 text-xs font-semibold text-[#9c6829]">{t("Payments received")}</p>
             <ul className="space-y-1">
               {inv.payments.map((p) => (
                 <li key={p.id} className="flex justify-between gap-3">
-                  <span className="text-[#4f5449]">{t.dateTime(p.at)} · {t(p.method)}{p.reference ? ` · ${p.reference}` : ""}</span>
+                  <span className="text-[#464b57]">{t.dateTime(p.at)} · {t(p.method)}{p.reference ? ` · ${p.reference}` : ""}</span>
                   <span className="font-semibold tabular-nums">{p.refund ? "−" : ""}{n(p.amount)}</span>
                 </li>
               ))}
             </ul>
           </section>
         )}
-        {inv.notes && <p className="text-sm text-[#4f5449]">{inv.notes}</p>}
+        {inv.notes && <p className="text-sm text-[#464b57]">{inv.notes}</p>}
         {inv.cancelReason && <p className="rounded-xl bg-rose-50 px-4 py-2.5 text-sm text-rose-700">{inv.status === "VOID" ? t("Void: {reason}", { reason: inv.cancelReason }) : t("Cancelled: {reason}", { reason: inv.cancelReason })}</p>}
 
         {/* Footer */}
-        <footer data-break className="grid items-end gap-6 border-t border-[#eae9dc] pt-6 sm:grid-cols-[1fr_auto] group-data-[paper=true]/doc:grid-cols-[1fr_auto]">
-          <div className="space-y-2 text-xs text-[#7c8276]">
-            <p className="text-xs font-semibold text-[#8d7938]">{t("Terms")}</p>
+        <footer data-break className="grid items-end gap-6 border-t border-[#e6e4e0] pt-6 sm:grid-cols-[1fr_auto] group-data-[paper=true]/doc:grid-cols-[1fr_auto]">
+          <div className="space-y-2 text-xs text-[#6e778a]">
+            <p className="text-xs font-semibold text-[#9c6829]">{t("Terms")}</p>
             <p className="max-w-lg leading-relaxed">
               {statement ? t("This statement lists the charges so far, room by room. The final group invoice follows when every room has checked out. Questions: {contact}.", { contact: [s.phone, s.email].filter(Boolean).join(" · ") })
                 : s.invoiceTerms || (inv.dueDate
                   ? t("Payment is due by {date}. Please quote the invoice number with your payment. Questions about this invoice: {contact}.", { date: day(inv.dueDate, t), contact: [s.phone, s.email].filter(Boolean).join(" · ") })
                   : t("Payment is due on receipt. Please quote the invoice number with your payment. Questions about this invoice: {contact}.", { contact: [s.phone, s.email].filter(Boolean).join(" · ") }))}
             </p>
-            <p className="pt-2 font-display text-base text-[#1e251e]">{t("Thank you for choosing {hotel}.", { hotel: s.hotelName })}</p>
+            <p className="pt-2 font-display text-base text-[#171c29]">{t("Thank you for choosing {hotel}.", { hotel: s.hotelName })}</p>
           </div>
           {qr && (
-            <div className="flex items-center gap-3 rounded-2xl border border-[#e3e1cd] p-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-[#e7dbc9] p-3">
               <span className="block size-[84px] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
-              <span className="max-w-[7.5rem] text-[11px] leading-snug text-[#7c8276]">
-                <ScanLine className="mb-1 size-4 text-[#8d7938]" />{t("Scan to check this invoice is genuine and see what is still owed.")}
+              <span className="max-w-[7.5rem] text-[11px] leading-snug text-[#6e778a]">
+                <ScanLine className="mb-1 size-4 text-[#9c6829]" />{t("Scan to check this invoice is genuine and see what is still owed.")}
               </span>
             </div>
           )}
@@ -490,5 +490,5 @@ export async function InvoiceDocument({ inv, s, verifyUrl, proforma = false, tit
 }
 
 function PayRow({ k, v, mono }: { k: string; v: string; mono?: boolean }) {
-  return <div className="flex justify-between gap-3"><dt className="text-[#7c8276]">{k}</dt><dd className={cn("text-right font-medium", mono && "font-mono")}>{v}</dd></div>;
+  return <div className="flex justify-between gap-3"><dt className="text-[#6e778a]">{k}</dt><dd className={cn("text-right font-medium", mono && "font-mono")}>{v}</dd></div>;
 }

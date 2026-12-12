@@ -313,7 +313,7 @@ function ShiftCard({ h, showWho, clock, t }: { h: ShiftHistoryRow; showWho: bool
         </div>
         <span className="flex gap-1.5">
           <Link href={`/staff/shifts/${h.id}`} className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-muted">{t("Shift")}</Link>
-          {!h.open && <Link href={`/staff/shifts/${h.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#d9c27a] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>}
+          {!h.open && <Link href={`/staff/shifts/${h.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#eab669] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>}
         </span>
       </div>
       {(h.closedBy || h.replacement) && (

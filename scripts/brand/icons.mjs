@@ -3,7 +3,7 @@
 import sharp from "sharp";
 import { readdirSync } from "node:fs";
 const [, , rgb, mask] = process.argv;
-const GREEN = "#1d2a21";
+const GREEN = "#141c2f";
 const alpha = await sharp(mask).greyscale().raw().toBuffer();
 const { info } = await sharp(rgb).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const W = info.width, H = info.height;
@@ -20,8 +20,8 @@ const cut = async ([y0, y1], color) => {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = (y * w + x) * 4; px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = alpha[(y + y0) * W + x + x0]; }
   return sharp(px, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
 };
-const crest = await cut(blocks[0], "#b89b45"), crestLight = await cut(blocks[0], "#d8c078");
-const words = await cut([blocks[1][0], blocks[2][1]], "#f6f2e6");
+const crest = await cut(blocks[0], "#cc8e31"), crestLight = await cut(blocks[0], "#e9b567");
+const words = await cut([blocks[1][0], blocks[2][1]], "#f1efeb");
 const square = (img, size, bg, part) => sharp({ create: { width: size, height: size, channels: 4, background: bg } }).composite([{ input: img.r, gravity: "centre" }]).png();
 const fit = async (img, size) => ({ r: await sharp(img).resize(Math.round(size), Math.round(size), { fit: "inside" }).png().toBuffer() });
 const none = { r: 0, g: 0, b: 0, alpha: 0 };

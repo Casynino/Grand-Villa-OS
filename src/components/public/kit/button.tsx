@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Buttons: solid villa green on paper, ivory on green, square-cornered, 44px tall.
+ * Buttons: midnight on paper, a lit window on night, square-cornered, 44px tall.
  * One primary per section; secondary is an outline; glass is the outline over a picture; text is a quiet link with an arrow.
  */
 export type ButtonVariant = "primary" | "secondary" | "glass" | "text";
@@ -18,10 +18,10 @@ const BASE =
 const SLOP = "after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-['']";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: cn("pub-btn-primary rounded-[3px]", SLOP),
-  secondary: cn("rounded-[3px] border border-pub-fg/20 text-pub-fg hover:border-pub-fg/45 hover:bg-pub-fg/[0.04]", SLOP),
+  primary: cn("pub-btn-primary rounded-[2px]", SLOP),
+  secondary: cn("rounded-[2px] border border-pub-fg/20 text-pub-fg hover:border-pub-fg/45 hover:bg-pub-fg/[0.04]", SLOP),
   glass: cn(
-    "rounded-[3px] border border-white/30 bg-black/20 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-sm hover:border-white/60 hover:bg-black/30",
+    "rounded-[2px] border border-white/30 bg-black/20 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-sm hover:border-white/60 hover:bg-black/30",
     SLOP,
   ),
   text: "min-h-11 rounded-sm px-0 text-[13px] text-pub-fg hover:text-pub-eyebrow sm:text-sm",

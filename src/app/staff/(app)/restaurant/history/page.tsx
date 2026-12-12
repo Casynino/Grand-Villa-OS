@@ -74,7 +74,7 @@ export default async function OrderHistoryListPage({ searchParams }: PageProps<"
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex gap-1 rounded-2xl border border-border/60 bg-card p-1">
           {ranges.map(([k, label]) => (
-            <Link key={k} href={href({ range: k })} className={cn("rounded-xl px-3 py-1.5 text-sm font-medium transition", range === k ? "bg-[#d9c27a] text-[oklch(0.2_0.03_60)]" : "text-muted-foreground hover:text-foreground")}>{t(label)}</Link>
+            <Link key={k} href={href({ range: k })} className={cn("rounded-xl px-3 py-1.5 text-sm font-medium transition", range === k ? "bg-[#eab669] text-[oklch(0.2_0.03_60)]" : "text-muted-foreground hover:text-foreground")}>{t(label)}</Link>
           ))}
         </div>
         <div className="inline-flex gap-1 rounded-2xl border border-border/60 bg-card p-1">

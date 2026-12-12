@@ -14,26 +14,31 @@ import { useT } from "@/i18n/client";
  * its small building blocks.
  */
 
-export const card = "rounded-lg bg-(--vr-card) ring-1 ring-(--vr-line)";
+export const card = "max-sm:-mx-4 border-y border-(--vr-line) bg-(--vr-card) sm:border";
 export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
 export const sectionTitle = "font-display text-[24px] font-semibold leading-none lg:text-[28px]";
-/** The one gold button of the card — the restaurant banner's pill: a dark dot with the arrow, then the words. */
+/** The one gold button of the card — the words, then the arrow. */
 export const goldButton =
-  "inline-flex max-w-full items-center gap-2 rounded-full bg-(--vr-gold) py-1 pl-1 pr-3.5 text-[13px] font-semibold text-(--vr-ink) shadow-[0_10px_24px_-14px_rgba(192,165,75,0.8)] transition hover:brightness-105 active:scale-[0.99] motion-reduce:active:scale-100";
-export const goldDot = "grid size-7 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)";
+  "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-[2px] bg-(--vr-gold) px-5 text-[15px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
+export const goldDot = "order-last shrink-0";
 
-/** The banner every state of the page opens with: the room's photo, and the words on solid green beside it (under it on a phone). Tap the photo to see them all. */
+/** The opening every state of the page has: the room's photo to the screen's edge, the words on its dark foot. Tap the photo to see them all. */
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
   return (
-    <section aria-label={title} className="mt-3 grid overflow-hidden rounded-lg bg-(--vr-dark) text-white sm:mt-4 sm:grid-cols-[1fr_1.1fr]">
+    <section aria-label={title} className={cn("vr-open", photos[0] && "min-h-[min(34rem,66svh)] md:min-h-[min(38rem,68svh)]")}>
       {photos[0] && (
-        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative h-40 overflow-hidden sm:order-last sm:h-auto sm:min-h-64">
-          <Photo src={photos[0]} alt={title} eager sizes="(min-width:640px) 560px, 100vw" />
-          {photos.length > 1 && <span aria-hidden className="absolute bottom-2 right-2 rounded-sm bg-black/65 px-2 py-0.5 text-[11.5px] font-medium tabular-nums">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
-        </button>
+        <>
+          <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="absolute inset-x-0 top-0 bottom-[34%] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold) md:bottom-0">
+            <Photo src={photos[0]} alt={title} eager sizes="100vw" />
+          </button>
+          <span aria-hidden="true" className="vr-shade" />
+          {photos.length > 1 && <span aria-hidden className="pointer-events-none absolute right-4 top-4 bg-[#0b1224]/75 px-2.5 py-1 text-[12px] font-medium tabular-nums sm:right-8">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
+        </>
       )}
-      <div className="p-4 sm:p-6 lg:px-8 lg:py-7">{children}</div>
+      <div className="pointer-events-none relative mx-auto w-full max-w-[1560px] px-4 pb-6 pt-6 sm:px-6 sm:pb-10 lg:px-8 xl:px-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_form]:pointer-events-auto">
+        <div className="max-w-md">{children}</div>
+      </div>
     </section>
   );
 }
@@ -42,7 +47,7 @@ export function RoomCard({ photos, title, onPhotos, children }: { photos: string
 export function QuickLink({ icon: Icon, label, onClick, href, external }: {
   icon: typeof Phone; label: string; onClick?: () => void; href?: string; external?: boolean;
 }) {
-  const cls = "flex min-h-12 min-w-0 items-center justify-center gap-2 px-2 text-[13px] font-medium text-(--vr-ink)/80 transition hover:text-(--vr-ink)";
+  const cls = "flex min-h-14 min-w-0 items-center justify-center gap-2 px-2 text-[14px] font-medium text-(--vr-ink)/80 transition hover:text-(--vr-ink)";
   const inner = <><Icon className="size-[17px] shrink-0 text-(--vr-gold-ink)" /><span className="truncate">{label}</span></>;
   if (href) return <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener" } : {})}>{inner}</a>;
   return <button type="button" onClick={onClick} className={cls}>{inner}</button>;
@@ -52,7 +57,7 @@ export function QuickLink({ icon: Icon, label, onClick, href, external }: {
 export function QuickRow({ children }: { children: React.ReactNode }) {
   const t = useT();
   return (
-    <nav aria-label={t("Quick links")} className="mt-2.5 grid grid-flow-col auto-cols-fr divide-x divide-(--vr-line) rounded-md bg-(--vr-card) ring-1 ring-(--vr-line) lg:max-w-xl">
+    <nav aria-label={t("Quick links")} className="grid grid-flow-col auto-cols-fr divide-x divide-(--vr-line) border-b border-(--vr-line) bg-(--vr-card) max-sm:-mx-4 sm:border-x lg:max-w-xl">
       {children}
     </nav>
   );
@@ -71,14 +76,14 @@ export function BottomSheet({ open, onClose, label, children }: { open: boolean;
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1b231c]/55 backdrop-blur-[2px] sm:items-center sm:p-6"
+        <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-[#141a27]/55 backdrop-blur-[2px] sm:items-center sm:p-6"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div ref={panel} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}
             drag={reduce ? false : "y"} dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.7 }}
             onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 600) onClose(); }}
             initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className="vr relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-lg">
+            className="vr relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[10px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-lg">
             <div onPointerDown={(e) => drag.start(e)} className="flex cursor-grab touch-none justify-center pb-1 pt-2.5 sm:hidden" aria-hidden>
               <span className="h-1.5 w-10 rounded-full bg-(--vr-line)" />
             </div>
@@ -187,7 +192,7 @@ function Viewer({ photos, start, title, onClose }: { photos: string[]; start: nu
     return () => window.removeEventListener("keydown", k);
   }, [photos.length]);
   return (
-    <motion.div ref={box} role="dialog" aria-modal="true" aria-label={t("{title} — photos", { title })} className="fixed inset-0 z-[70] flex flex-col bg-[#0d140e] text-white"
+    <motion.div ref={box} role="dialog" aria-modal="true" aria-label={t("{title} — photos", { title })} className="fixed inset-0 z-[70] flex flex-col bg-[#090d17] text-white"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-[max(0.9rem,env(safe-area-inset-top))] sm:px-6">
         <p className="min-w-0 truncate font-display text-[20px] lining-nums">{title} <span className="ml-2 font-sans text-[12px] text-white/55">{i + 1} / {photos.length}</span></p>

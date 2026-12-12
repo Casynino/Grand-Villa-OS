@@ -11,7 +11,7 @@ import type { LoginState } from "./actions";
  * account the person has — the server finds that out from the account itself.
  */
 const field =
-  "h-12 w-full rounded-[3px] border border-[#1d2a21]/25 bg-white px-3.5 text-[16px] text-[#1d2a21] placeholder:text-[#1d2a21]/45 outline-none transition-colors focus:border-[#1d2a21] focus-visible:ring-2 focus-visible:ring-[#8a6d2f]/45";
+  "h-12 w-full rounded-[2px] border border-[#10172a]/25 bg-white px-3.5 text-[16px] text-[#10172a] placeholder:text-[#10172a]/45 outline-none transition-colors focus:border-[#10172a] focus-visible:ring-2 focus-visible:ring-[#9a631f]/45";
 
 export function LoginFormView({ state, pending, action }: {
   state: LoginState;
@@ -32,16 +32,16 @@ export function LoginFormView({ state, pending, action }: {
         <div className="relative">
           <input id="password" name="password" type={show ? "text" : "password"} autoComplete="current-password" required className={`${field} pr-12`} />
           <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? t("Hide password") : t("Show password")}
-            className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-[3px] text-[#1d2a21]/60 hover:text-[#1d2a21] focus-visible:outline-2 focus-visible:outline-[#8a6d2f]">
+            className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-[2px] text-[#10172a]/60 hover:text-[#10172a] focus-visible:outline-2 focus-visible:outline-[#9a631f]">
             {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>
         </div>
       </div>
       {state?.error && (
-        <p role="alert" className="rounded-[3px] border border-red-800/25 bg-red-50 px-3 py-2.5 text-sm text-red-900">{state.error}</p>
+        <p role="alert" className="rounded-[2px] border border-red-800/25 bg-red-50 px-3 py-2.5 text-sm text-red-900">{state.error}</p>
       )}
       <button type="submit" disabled={pending}
-        className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-[#1d2a21] text-[15px] font-semibold text-[#f7f3ea] transition-colors hover:bg-[#2c3d31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6d2f] disabled:opacity-60">
+        className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[2px] bg-[#10172a] text-[15px] font-semibold text-[#f3f2ee] transition-colors hover:bg-[#202b44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9a631f] disabled:opacity-60">
         {pending ? <Loader2 className="size-4 animate-spin" /> : null}
         {pending ? t("Signing in…") : t("Sign in")}
       </button>

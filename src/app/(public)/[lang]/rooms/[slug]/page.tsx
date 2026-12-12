@@ -15,6 +15,7 @@ import {
   SectionIntro, TextLink, containers, measure, rhythm, typeScale,
 } from "@/components/public/kit";
 import { RoomCard } from "@/components/public/room-card";
+import { roomLook } from "@/components/public/room-look";
 import { RoomDetails } from "@/components/public/room-details";
 import { RoomGallery } from "@/components/public/room-gallery";
 import { RoomSpecSheet } from "@/components/public/room-spec";
@@ -100,16 +101,16 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
   return (
     <>
       {/* The room: its name, price and facts on paper, with its first photograph. */}
-      <section data-tone="paper" aria-labelledby="room-title" className="bg-[var(--pub-paper)] pt-header text-pub-fg">
-        <div className={cn(containers.wide, "grid gap-8 pb-12 pt-6 sm:pt-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16")}>
-          <div className="min-w-0 lg:col-span-7">
+      <section {...roomLook(room.slug)} aria-labelledby="room-title" className="relative pt-header text-pub-fg">
+        <div className="grid lg:min-h-[calc(100svh-var(--pub-header-h))] lg:grid-cols-12">
+          <div className="relative min-h-[62vw] min-w-0 sm:min-h-[50vw] lg:col-span-7 lg:min-h-0">
             {hero && (
               <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">
-                <MediaFrame src={hero.src} alt={hero.alt} ratio="3/2" rounded="soft" sizes="(min-width: 1024px) 56vw, 100vw" preload />
+                <MediaFrame src={hero.src} alt={hero.alt} ratio="fill" sizes="(min-width: 1024px) 58vw, 100vw" preload />
               </ViewTransition>
             )}
           </div>
-          <div className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 px-4 pb-12 pt-7 sm:px-8 lg:col-span-5 lg:self-end lg:px-12 lg:pb-14">
             <Link
               href="/rooms"
               className="-ml-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm px-1 text-sm font-semibold text-pub-eyebrow transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-gold"
@@ -253,11 +254,15 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
           labelledBy="other-rooms"
         >
           <SectionIntro align="split" title={t("Other rooms")} id="other-rooms" actions={<TextLink href="/rooms">{t("All rooms")}</TextLink>} />
+          {others.length === 1 ? (
+            <div className={rhythm.afterIntro}><RoomCard room={others[0]} variant="row" t={t} /></div>
+          ) : (
           <Rail label={t("Other room types")} desktop="grid" cols={3} className={rhythm.afterIntro}>
             {others.map((r) => (
               <RoomCard key={r.slug} room={r} t={t} />
             ))}
           </Rail>
+          )}
         </Section>
       )}
 

@@ -173,7 +173,7 @@ export async function SiteFooter({ settings, blurb = DEFAULT_CONTENT.pages.foote
             </p>
             {/* Who made the site — one quiet line to Nino's page and work. */}
             <a href={NINO_URL} target="_blank" rel="noopener noreferrer" className={cn(focus, "group inline-flex min-h-11 items-center gap-1 text-xs text-white/65 transition-colors hover:text-white")}>
-              {t.rich("Developed by <b>Nino</b>", { b: (c) => <span className="font-semibold text-white/75 transition-colors group-hover:text-[#d1ba71]">{c}</span> })}
+              {t.rich("Developed by <b>Nino</b>", { b: (c) => <span className="font-semibold text-white/75 transition-colors group-hover:text-[#e2ae60]">{c}</span> })}
               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
             </a>
           </div>

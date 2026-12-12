@@ -24,7 +24,7 @@ export default async function OrderReceiptPage({ params }: PageProps<"/order/[to
   if (!found) notFound();
   const { bill, id } = found;
   return (
-    <main className="min-h-svh bg-[#e7e7e2] px-3 py-6 sm:px-4 text-[#1a211b] print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e6e5e3] px-3 py-6 sm:px-4 text-[#131925] print:bg-white print:p-0">
       <style>{`@media print { @page { margin: 6mm; } body { background: #fff !important; } }`}</style>
       <div className="mx-auto max-w-[680px] space-y-4">
         <div className="flex items-center justify-between gap-2 print:hidden">

@@ -150,7 +150,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
-                className="aspect-[4/3] w-full rounded-[0.375rem] border-0 bg-pub-fg/[0.06] sm:aspect-[16/10]"
+                className="aspect-[4/3] w-full rounded-[3px] border-0 bg-pub-fg/[0.06] sm:aspect-[16/10]"
               />
             }
           >
@@ -187,7 +187,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
       </Section>
 
       {/* What next: the closing moment over reception and its world clocks. */}
-      <ClosingBand image="/images/hotel/reception.webp" focal="50% 35%" labelledBy="contact-cta">
+      <ClosingBand image="/images/hotel/amber-window.webp" focal="50% 55%" labelledBy="contact-cta">
         <SectionIntro
             eyebrow={t("Book direct")}
             id="contact-cta"

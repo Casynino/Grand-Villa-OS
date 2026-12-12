@@ -18,7 +18,7 @@ export function MainBanner({ ready, fresh, serving, time, aside }: {
   const bold = (c: React.ReactNode) => <strong className="font-semibold text-white">{c}</strong>;
   const dot = (c: React.ReactNode) => <span className="mx-1.5 text-white/35">{c}</span>;
   return (
-    <section aria-label={t("The Grand Villa Restaurant & Bar")} className="grid overflow-hidden rounded-lg bg-[#1d2a21] text-[#f7f3ea] md:grid-cols-[minmax(0,1fr)_18rem]">
+    <section aria-label={t("The Grand Villa Restaurant & Bar")} className="grid overflow-hidden rounded-lg bg-[#141c2f] text-[#f3f2ee] md:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 py-5 sm:px-7">
         <div className="min-w-0">
           <h1 className="font-display text-2xl leading-tight sm:text-[1.75rem]">{t("The Grand Villa Restaurant & Bar")}</h1>

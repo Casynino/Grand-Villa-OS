@@ -380,7 +380,7 @@ export function StayWorkspace({ s, methods, perms, recent, menu = null, menuPayN
       {/* Header */}
       <header className="overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
-          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#1d2a21] text-center text-(--staff-gold)">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#141c2f] text-center text-(--staff-gold)">
             <span className="text-[9px] font-semibold uppercase leading-none opacity-70">{t("Room")}<span className="block text-base leading-tight">{roomsLabel}</span></span>
           </span>
           <Initials name={s.guest} className="size-10 text-xs" />

@@ -144,7 +144,7 @@ function Entry({ row, t, timezone }: { row: AuditRow; t: T; timezone: string }) 
 
 export function DeveloperAuditList({ rows, t, timezone }: { rows: AuditRow[]; t: T; timezone: string }) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03)]">
+    <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(21,28,45,0.03)]">
       <ul className="divide-y">
         {rows.map((r) => <Entry key={r.id} row={r} t={t} timezone={timezone} />)}
       </ul>

@@ -129,7 +129,7 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
       <div className="relative">
       {/* Smoked glass (night ink) in both themes: it reads the same over the light kitchen and the dark bar bands. */}
       <nav aria-label={t("Menu sections")} data-tone="night"
-        className="sticky top-16 z-30 border-b border-white/10 bg-[linear-gradient(to_bottom,rgb(20_27_20/0.8),rgb(13_20_14/0.86))] text-pub-fg shadow-[0_18px_40px_-26px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150">
+        className="sticky top-16 z-30 border-b border-white/10 bg-[linear-gradient(to_bottom,rgb(15_19_30/0.8),rgb(9_13_23/0.86))] text-pub-fg shadow-[0_18px_40px_-26px_rgb(0_0_0/0.7)] backdrop-blur-xl backdrop-saturate-150">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-linear-to-r from-transparent via-gold/50 to-transparent" />
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center px-4 sm:px-8 md:flex-nowrap md:gap-6">
           <div ref={chipsRef}
@@ -215,8 +215,8 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
                 <div data-tone="night" className={cn("relative isolate", tones.night)}>
                   <Atmosphere tone="night" atmosphere="calm" aurora />
                   {/* The page's next band (room service) is deep paper: the gold horizon at the foot with a warm light rising from it, as between kit bands. */}
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[clamp(6rem,12vw,11rem)] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(212_188_110/0.12),rgb(212_188_110/0.035)_45%,transparent_78%)]" />
-                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[min(80rem,94%)] -translate-x-1/2 bg-linear-to-r from-transparent via-[rgb(221_201_134/0.95)] to-transparent" />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[clamp(6rem,12vw,11rem)] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(230_175_92/0.12),rgb(230_175_92/0.035)_45%,transparent_78%)]" />
+                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[min(80rem,94%)] -translate-x-1/2 bg-linear-to-r from-transparent via-[rgb(236_189_119/0.95)] to-transparent" />
                   {bar.map((s, j) => band(s, kitchen.length + j, "night", false))}
                 </div>
               )}
@@ -253,7 +253,7 @@ function Photo({ entry, sizes, className, decorative, eager }: { entry: MenuEntr
   const t = useT();
   if (!entry.image) {
     return (
-      <span className={cn("grid size-full place-items-center bg-[#1b221c] text-gold/55", className)}>
+      <span className={cn("grid size-full place-items-center bg-[#141926] text-gold/55", className)}>
         <UtensilsCrossed className="size-5" strokeWidth={1.3} aria-hidden="true" />
       </span>
     );
@@ -284,7 +284,7 @@ function ChooseControl({ entry, inOrder, onOpen }: { entry: MenuEntry; inOrder: 
       aria-label={inOrder ? t("Choose a size of {name} — {n} in your order", { name: entry.name, n: inOrder }) : t("Choose a size of {name}", { name: entry.name })}
       className={buttonClass({ variant: "secondary", size: "sm", className: "shrink-0 gap-2 px-4" })}>
       {t("Choose")}
-      {inOrder > 0 && <span className="grid size-5 place-items-center rounded-full bg-gold text-[13px] font-bold tracking-normal text-[#131d14]">{inOrder}</span>}
+      {inOrder > 0 && <span className="grid size-5 place-items-center rounded-full bg-gold text-[13px] font-bold tracking-normal text-[#0d1321]">{inOrder}</span>}
     </button>
   );
 }
@@ -301,11 +301,11 @@ function FoodList({ section, onOpen, order }: { section: MenuSection; onOpen: (k
       {withPreview && preview && (
         <figure className="sticky top-[9rem] hidden lg:col-span-5 lg:block">
           <HudFrame offset="sm" label={`${pad(previewAt + 1)} / ${pad(section.entries.length)}`} labelEnd={t("Select a dish for details")}>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[0.375rem] bg-[#1b221c]">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[3px] bg-[#141926]">
             <span key={preview.key} className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
               <Photo entry={preview} sizes="(min-width: 1280px) 500px, 40vw" />
             </span>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(13_20_14/0.86)_0%,rgb(13_20_14/0.3)_42%,rgb(13_20_14/0)_68%)]" />
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(9_13_23/0.86)_0%,rgb(9_13_23/0.3)_42%,rgb(9_13_23/0)_68%)]" />
             {preview.image?.stock && <StockTag className="absolute left-3 top-3" />}
             <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
               <span className="min-w-0">
@@ -332,9 +332,9 @@ function FoodList({ section, onOpen, order }: { section: MenuSection; onOpen: (k
               {withPreview && <span aria-hidden="true" className={cn("pointer-events-none absolute inset-y-0 left-0 hidden w-px bg-linear-to-b from-transparent via-gold to-transparent transition-opacity duration-300 motion-reduce:transition-none lg:block", focus === e.key ? "opacity-100" : "opacity-0")} />}
               <div className="flex flex-col py-4 sm:flex-row sm:items-center sm:gap-6 sm:py-5 lg:px-4">
                 <button type="button" onClick={() => onOpen(e.key)} onMouseEnter={() => setFocus(e.key)} onFocus={() => setFocus(e.key)} aria-haspopup="dialog"
-                  className={cn("group flex min-w-0 flex-1 items-start gap-4 rounded-[0.375rem] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:items-center sm:gap-5",
+                  className={cn("group flex min-w-0 flex-1 items-start gap-4 rounded-[3px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:items-center sm:gap-5",
                     !available(e) && "opacity-60")}>
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[0.375rem] bg-[#1b221c] sm:size-[4.5rem]">
+                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[3px] bg-[#141926] sm:size-[4.5rem]">
                     <Photo entry={e} decorative sizes="72px" className="transition-transform duration-500 ease-pub group-hover:scale-105 motion-reduce:transition-none" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -377,9 +377,9 @@ function DrinkList({ section, onOpen, order }: { section: MenuSection; onOpen: (
               inOrder > 0 && "before:absolute before:inset-y-3.5 before:-left-3 before:w-0.5 before:rounded-full before:bg-gold sm:before:-left-4")}>
             <div className="flex items-center gap-3 py-3.5 sm:gap-4">
               <button type="button" onClick={() => onOpen(e.key)} aria-haspopup="dialog"
-                className={cn("group flex min-w-0 flex-1 items-center gap-4 rounded-[0.375rem] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
+                className={cn("group flex min-w-0 flex-1 items-center gap-4 rounded-[3px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
                   !available(e) && "opacity-60")}>
-                <span className="relative hidden size-14 shrink-0 overflow-hidden rounded-[0.375rem] bg-[#1b221c] sm:block">
+                <span className="relative hidden size-14 shrink-0 overflow-hidden rounded-[3px] bg-[#141926] sm:block">
                   <Photo entry={e} decorative sizes="56px" className="transition-transform duration-500 ease-pub group-hover:scale-105 motion-reduce:transition-none" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -442,7 +442,7 @@ function DishCard({ entry, section, roomServiceFee, whatsappOrder, order, onRevi
       className={cn(SHEET, "max-w-[40rem]")}>
       {entry && section && (
         <div className="flex max-h-[92dvh] flex-col">
-          <div className="relative aspect-[16/11] shrink-0 bg-[#1b221c] sm:aspect-[4/3]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <div className="relative aspect-[16/11] shrink-0 bg-[#141926] sm:aspect-[4/3]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             <span key={entry.key} className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
               <Photo entry={entry} sizes="(min-width: 640px) 640px, 100vw" eager />
             </span>

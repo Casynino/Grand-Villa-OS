@@ -64,7 +64,7 @@ export function StepLegend({
       {step && (
         <span
           aria-hidden="true"
-          className="mr-3 inline-grid size-8 -translate-y-0.5 place-items-center rounded-full border border-pub-eyebrow/45 align-middle tabular-nums text-[13px] font-medium text-pub-eyebrow shadow-[0_0_18px_-6px_rgb(212_188_110/0.6)]"
+          className="mr-3 inline-grid size-8 -translate-y-0.5 place-items-center rounded-full border border-pub-eyebrow/45 align-middle tabular-nums text-[13px] font-medium text-pub-eyebrow"
         >
           {step}
         </span>

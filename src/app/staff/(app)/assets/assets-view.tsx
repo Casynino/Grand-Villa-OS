@@ -60,7 +60,7 @@ export function AssetsView({ assets, opts, perms }: { assets: AssetRow[]; opts: 
             <button key={k} type="button" onClick={() => setStatus(k)} aria-pressed={status === k} className={cn("h-9 shrink-0 rounded-xl px-3 text-xs font-semibold transition-colors", status === k ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{l}</button>
           ))}
         </div>
-        {perms.manage && <button type="button" onClick={() => setAdding(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#d9c27a] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><Plus className="size-4" />{t("New asset")}</button>}
+        {perms.manage && <button type="button" onClick={() => setAdding(true)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#eab669] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><Plus className="size-4" />{t("New asset")}</button>}
       </div>
       {groups.length === 0 ? <p className="px-4 py-12 text-center text-sm text-muted-foreground">{assets.length ? t("Nothing matches.") : t("No assets recorded yet — add the beds, TVs, air conditioners, kitchen equipment…")}</p> : groups.map(([cat, rows]) => (
         <div key={cat}>

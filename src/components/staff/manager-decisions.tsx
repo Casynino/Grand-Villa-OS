@@ -107,7 +107,7 @@ export function BillDiscount({ sessionId, orderIds, due }: { sessionId?: string 
           <input inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value.replace(/[^\d]/g, ""))} placeholder={byPct ? t("e.g. 10") : t("e.g. 5000")} className={field} />
           <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Why? e.g. late food, regular customer")} className={field} />
           <button type="button" disabled={pending || off <= 0 || off > due || reason.trim().length < 3} onClick={go}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] transition hover:brightness-105 disabled:opacity-50">
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] transition hover:brightness-105 disabled:opacity-50">
             {pending && <Loader2 className="size-4 animate-spin" />}{t("Give TZS {amount} off · leaves TZS {left}", { amount: n(off), left: n(Math.max(0, due - off)) })}
           </button>
         </div>
@@ -362,7 +362,7 @@ function GoldConfirm({ pending, disabled, onClick, children, danger }: { pending
   return (
     <button type="button" disabled={pending || disabled} onClick={onClick}
       className={cn("inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold transition hover:brightness-105 disabled:opacity-50",
-        danger ? "bg-rose-600 text-white" : "bg-[#d9c27a] text-[oklch(0.2_0.03_60)]")}>
+        danger ? "bg-rose-600 text-white" : "bg-[#eab669] text-[oklch(0.2_0.03_60)]")}>
       {pending && <Loader2 className="size-4 animate-spin" />}{children}
     </button>
   );

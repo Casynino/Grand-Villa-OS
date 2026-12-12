@@ -31,7 +31,10 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
           className="flex min-w-0 items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
           <Image src="/brand/logo-192.png" alt="" width={56} height={56} loading="eager" className="size-10 shrink-0 lg:size-12" />
-          <span className="truncate font-display text-[1.05rem] leading-none text-pub-fg min-[390px]:text-[1.2rem] lg:text-[1.4rem]">{settings.hotelName}</span>
+          <span className="font-display text-[0.95rem] leading-[1.08] tracking-[-0.03em] text-pub-fg lg:text-[1.05rem]">
+            {settings.hotelName.replace(/ Hotel$/, "")}
+            {/ Hotel$/.test(settings.hotelName) && <span className="block">Hotel</span>}
+          </span>
         </Link>
 
         <nav aria-label={t("Main")} className="hidden lg:block">
@@ -49,9 +52,9 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
         <div className="flex items-center justify-end gap-1.5 min-[360px]:gap-2 sm:gap-3">
           <ThemeToggle compact className="hidden xl:inline-grid" />
           <LanguageSwitch variant="text" tone="light" className="hidden text-[13px] xl:inline-flex" languages={settings.enabledLanguages} />
-          <LanguageSwitch variant="toggle" tone="light" className="xl:hidden max-[359px]:hidden" languages={settings.enabledLanguages} />
+          <LanguageSwitch variant="toggle" tone="light" className="hidden sm:inline-flex xl:hidden" languages={settings.enabledLanguages} />
           <StaffLink iconOnly labels={{ signedIn: msg("Staff dashboard"), signedOut: msg("Staff login") }}
-            className="h-10 w-9 justify-center rounded-sm text-pub-muted transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none [&_svg]:size-[19px]" />
+            className="hidden h-10 w-9 justify-center sm:inline-flex rounded-sm text-pub-muted transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none [&_svg]:size-[19px]" />
           <Link href="/book" className={buttonClass({ size: "sm", className: "max-[359px]:px-3" })}>
             {t("Book now")}
           </Link>

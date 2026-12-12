@@ -40,7 +40,7 @@ export default async function BookLoading() {
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="space-y-2">
                   <div className={cn(shimmer, "h-2.5 w-16 rounded-sm")} />
-                  <div className={cn(shimmer, "h-12 rounded-[0.625rem]")} />
+                  <div className={cn(shimmer, "h-12 rounded-[3px]")} />
                 </div>
               ))}
               <div className={cn(shimmer, "col-span-2 h-10 rounded-full sm:col-start-3")} />

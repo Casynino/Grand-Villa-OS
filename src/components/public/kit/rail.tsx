@@ -139,7 +139,7 @@ export function Rail({
           <span aria-hidden="true" className="relative h-px flex-1 overflow-hidden bg-pub-line">
             <span
               ref={barRef}
-              className="absolute inset-y-0 bg-gold shadow-[0_0_10px_1px_rgb(212_188_110/0.55)] transition-[left,width] duration-200 ease-out motion-reduce:transition-none"
+              className="absolute inset-y-0 bg-gold transition-[left,width] duration-200 ease-out motion-reduce:transition-none"
               style={{ width: "12%", left: "0%" }}
             />
           </span>

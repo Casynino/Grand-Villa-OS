@@ -55,7 +55,7 @@ export default async function WelcomeCardPage({ params }: PageProps<"/staff/rese
   ]);
   // "Done by Developer": a message the Developer sent while working as someone says so, next to the sender (a failed lookup shows no tag).
   const sentDoneBy = await messageDoneBy(t, sent);
-  const qr = await QRCode.toString(`${link}#menu`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#1d2a21", light: "#00000000" } });
+  const qr = await QRCode.toString(`${link}#menu`, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#141c2f", light: "#00000000" } });
 
   const first = r.guest.fullName.trim().split(/\s+/)[0];
   const short = r.rooms.length > 0 && r.rooms.every((x) => x.isDayUse);
@@ -132,22 +132,22 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
     ...(has("AIRPORT_TRANSFER") ? [{ label: t("Airport transfer"), value: t("Book at reception") }] : []),
   ];
 
-  const label = "text-[11px] font-semibold text-[#6b5c22]";
+  const label = "text-[11px] font-semibold text-[#784b15]";
 
   return (
     <div className="overflow-x-auto pb-2 print:overflow-visible print:pb-0">
       <article id="welcome-card" lang={t.locale === "zh-CN" ? "zh-CN" : "en"}
-        className="relative mx-auto w-[640px] bg-[#fbf8f0] text-[#1d2a21] ring-1 ring-[#1d2a21]/10 [print-color-adjust:exact] print:ring-0">
+        className="relative mx-auto w-[640px] bg-[#f8f6f3] text-[#141c2f] ring-1 ring-[#141c2f]/10 [print-color-adjust:exact] print:ring-0">
         <header className="flex items-center justify-between px-9 pb-6 pt-8">
           <div className="flex items-center gap-3.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo-192.png" alt="" className="size-14 rounded-full" />
             <div className="leading-tight">
               <p className="font-display text-[21px] font-semibold">{s.hotelName}</p>
-              <p className="text-[12px] text-[#1d2a21]/65">{[s.addressLine, s.city].filter(Boolean).join(", ")}</p>
+              <p className="text-[12px] text-[#141c2f]/65">{[s.addressLine, s.city].filter(Boolean).join(", ")}</p>
             </div>
           </div>
-          <p className="text-right text-[11px] leading-tight text-[#1d2a21]/65">{t("Booking")}<br /><span className="font-mono text-[13px] font-semibold text-[#1d2a21]">{r.reference}</span></p>
+          <p className="text-right text-[11px] leading-tight text-[#141c2f]/65">{t("Booking")}<br /><span className="font-mono text-[13px] font-semibold text-[#141c2f]">{r.reference}</span></p>
         </header>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -155,34 +155,34 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
 
         <div className="px-9 pb-8 pt-7">
           <h1 className="font-display text-[38px] font-semibold leading-none">{t("Karibu, {name}", { name: first })}</h1>
-          <p className="mt-2 max-w-[440px] text-[13.5px] leading-relaxed text-[#1d2a21]/75">{t("We are delighted to have you with us. Everything you need for a wonderful stay is right here.")}</p>
+          <p className="mt-2 max-w-[440px] text-[13.5px] leading-relaxed text-[#141c2f]/75">{t("We are delighted to have you with us. Everything you need for a wonderful stay is right here.")}</p>
 
           {/* The stay: one ruled row, like the hotel's registration card */}
-          <div className="mt-6 grid grid-cols-[1.1fr_1fr_1fr] divide-x divide-[#1d2a21]/15 border-y border-[#1d2a21]/25 py-4">
+          <div className="mt-6 grid grid-cols-[1.1fr_1fr_1fr] divide-x divide-[#141c2f]/15 border-y border-[#141c2f]/25 py-4">
             <div className="pr-5">
               <p className={label}>{roomNumbers.length > 1 ? t("Rooms") : t("Your room")}</p>
               <p className={`mt-1 break-words font-display font-semibold leading-none lining-nums ${roomNumbers.join(" · ").length > 6 ? "text-[26px]" : "text-[42px]"}`}>{roomNumbers.join(" · ") || "—"}</p>
-              <p className="mt-1.5 text-[12px] text-[#1d2a21]/70">{roomTypes}</p>
+              <p className="mt-1.5 text-[12px] text-[#141c2f]/70">{roomTypes}</p>
             </div>
             <DateCell t={t} label={short ? t("From") : t("Check-in")} date={arrival}
               time={short ? t.time(r.rooms[0].startAt) : t("from {time}", { time: formatMinutesLabel(s.standardCheckInMinutes) })} />
             <DateCell t={t} label={short ? t("Until") : t("Check-out")} date={short ? arrival : departure}
               time={short ? t.time(r.rooms[0].endAt) : t("by {time}", { time: formatMinutesLabel(s.checkoutMinutes) })} />
           </div>
-          <p className="mt-3 text-[12.5px] text-[#1d2a21]/75">
+          <p className="mt-3 text-[12.5px] text-[#141c2f]/75">
             {[short ? t("Short stay") : t.plural(nights, "{n} night", "{n} nights"), t.plural(r.adults, "{n} adult", "{n} adults"),
               r.children ? t.plural(r.children, "{n} child", "{n} children") : null, breakfast ? t("Breakfast included") : null].filter(Boolean).join(" · ")}
           </p>
 
           {/* Order from the room: the guest's own QR, and the code for the card in the room */}
-          <div className="mt-6 flex gap-6 bg-[#1d2a21] p-6 text-white">
+          <div className="mt-6 flex gap-6 bg-[#141c2f] p-6 text-white">
             <span className="block size-[124px] shrink-0 bg-white p-2.5 [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
             <div className="min-w-0 flex-1">
               <p className="font-display text-[24px] font-semibold leading-tight">{t("Menu & room service")}</p>
               <p className="mt-1.5 text-[12.5px] leading-snug text-white/80">{t("See our dishes and drinks and order straight to Room {room} — it goes on your room bill. Your booking details are there too.", { room: roomNumbers.join(", ") })}</p>
               {code && (
                 <p className="mt-3 flex items-center gap-3 border-t border-white/20 pt-3 text-[12.5px] leading-snug text-white/80">
-                  <span className="font-mono text-[24px] font-semibold tracking-[0.16em] text-[#e3d08a]">{code}</span>
+                  <span className="font-mono text-[24px] font-semibold tracking-[0.16em] text-[#f3c37a]">{code}</span>
                   {t("Your stay code — type it when you scan the QR card in your room.")}
                 </p>
               )}
@@ -190,7 +190,7 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
           </div>
 
           {has("WIFI") && (
-            <p className="mt-6 flex items-baseline justify-between gap-4 border-b border-[#1d2a21]/15 pb-3 text-[13px]">
+            <p className="mt-6 flex items-baseline justify-between gap-4 border-b border-[#141c2f]/15 pb-3 text-[13px]">
               <span className={label}>{t("Wi-Fi")}</span>
               {s.wifiNetwork
                 ? <span><strong className="font-semibold">{s.wifiNetwork}</strong> · <span className="font-mono">{s.wifiPassword || t("No password")}</span></span>
@@ -200,13 +200,13 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
 
           <dl className="mt-5 grid grid-cols-2 gap-x-8">
             {serviceTiles.map((tile) => (
-              <div key={tile.label} className="flex items-baseline justify-between gap-3 border-b border-[#1d2a21]/15 py-2.5 text-[13px]">
-                <dt className="font-semibold">{tile.label}</dt><dd className="text-right text-[12px] text-[#1d2a21]/70">{tile.value}</dd>
+              <div key={tile.label} className="flex items-baseline justify-between gap-3 border-b border-[#141c2f]/15 py-2.5 text-[13px]">
+                <dt className="font-semibold">{tile.label}</dt><dd className="text-right text-[12px] text-[#141c2f]/70">{tile.value}</dd>
               </div>
             ))}
           </dl>
 
-          <p className="mt-6 text-[12.5px] text-[#1d2a21]/80">
+          <p className="mt-6 text-[12.5px] text-[#141c2f]/80">
             {phone ? `${t("Reception")}: ${phone}` : t("Need anything? Ask at reception.")}{whatsapp && whatsapp !== phone ? ` · WhatsApp: ${whatsapp}` : ""}
           </p>
         </div>
@@ -218,9 +218,9 @@ function WelcomeCard({ t, r, s, has, short, breakfast, arrival, departure, night
 function DateCell({ t, label, date, time }: { t: T; label: string; date: string; time: string }) {
   return (
     <div className="px-5">
-      <p className="text-[11px] font-semibold text-[#6b5c22]">{label}</p>
+      <p className="text-[11px] font-semibold text-[#784b15]">{label}</p>
       <p className="mt-1 font-display text-[22px] font-semibold leading-tight lining-nums">{day(date, { day: "numeric", month: "short" }, t.intl)}</p>
-      <p className="text-[12px] text-[#1d2a21]/70">{day(date, { weekday: "long" }, t.intl)}<br />{time}</p>
+      <p className="text-[12px] text-[#141c2f]/70">{day(date, { weekday: "long" }, t.intl)}<br />{time}</p>
     </div>
   );
 }

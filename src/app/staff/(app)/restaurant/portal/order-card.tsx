@@ -348,7 +348,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
       <TextCustomer o={o} icon />
       {unpaid && o.status !== "CANCELLED" && perms.pay
         ? <IconAction tip={online ? t("Confirm online payment · {amount}", { amount: tzs(due) }) : t("Take payment · {amount}", { amount: tzs(due) })} onClick={() => { setPayFocus(true); setSheet(true); }}
-            className="bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">{online ? <ShieldCheck /> : <Wallet />}</IconAction>
+            className="bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">{online ? <ShieldCheck /> : <Wallet />}</IconAction>
         : toConfirm.length > 0 && perms.confirm
           ? <IconAction tip={t("Confirm the waiter's payment")} onClick={() => { setPayFocus(true); setSheet(true); }}
               className="bg-amber-500/15 text-amber-700 ring-1 ring-inset ring-amber-400/45 hover:bg-amber-500/25"><ShieldCheck /></IconAction>
@@ -405,7 +405,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
   else if (o.status === "PENDING" && canPrep) action = (
     <div className="flex gap-2">
       <motion.button type="button" whileTap={{ scale: 0.97 }} disabled={pending} onClick={() => step("PREPARING")}
-        className="group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full pl-1 pr-3.5 text-[12.5px] font-semibold transition disabled:opacity-60 bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
+        className="group flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full pl-1 pr-3.5 text-[12.5px] font-semibold transition disabled:opacity-60 bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105">
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-black/10 [&_svg]:size-3.5">{pending ? <Loader2 className="animate-spin" /> : <Check strokeWidth={2.75} />}</span>
         <span className="flex-1 text-left">{t("Accept")}</span>
         <ArrowRight className="size-3.5 shrink-0 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -493,7 +493,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
       <BroughtBySelect value={broughtBy} onChange={setBroughtBy} prefill={o.assignedTo?.id} className="mt-3.5" />
       <div className="mt-3.5 flex items-center gap-3">
         <motion.button type="button" whileTap={{ scale: 0.98 }} disabled={pending || !account} onClick={() => record(payingNow)}
-          className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
+          className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl px-3 bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
           {pending ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <Wallet className="size-4 shrink-0" />}<span className="truncate">{t("Mark as paid · {amount}", { amount: tzs(payingNow ? o.total ?? 0 : due) })}{picked ? ` · ${t(picked.name)}` : ""}</span>
         </motion.button>
         {payingNow && <button type="button" onClick={() => setPayingNow(false)} className="shrink-0 px-2 text-sm font-medium text-muted-foreground hover:text-foreground">{t("Leave it")}</button>}
@@ -521,7 +521,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
       initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }}
       transition={{ type: "spring", stiffness: 420, damping: 34 }} className="scroll-mt-28 [&:target>article]:border-[oklch(0.75_0.12_80)] [&:target>article]:ring-4 [&:target>article]:ring-[oklch(0.75_0.12_80/0.3)]">
       {!sheetOnly && <article draggable={!!drag} onDragStart={(e) => { e.dataTransfer.effectAllowed = "move"; drag?.onStart(); }} onDragEnd={() => drag?.onEnd()}
-        className={cn("rounded-xl border bg-card p-3 shadow-[0_1px_2px_rgba(29,40,30,0.06)] transition-all duration-150",
+        className={cn("rounded-xl border bg-card p-3 shadow-[0_1px_2px_rgba(21,28,45,0.06)] transition-all duration-150",
           fresh ? "border-[oklch(0.75_0.12_80)] ring-4 ring-[oklch(0.75_0.12_80/0.25)]" : "border-border/60", drag && "cursor-grab active:cursor-grabbing")}>
         <header role="button" tabIndex={0} title={t("Open the order")} onClick={() => setSheet(true)} onKeyDown={(e) => { if (e.key === "Enter") setSheet(true); }}
           className="-m-1 flex cursor-pointer items-start gap-2.5 rounded-lg p-1 transition hover:bg-muted/40">
@@ -756,7 +756,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
                         {!reversed && ((perms.confirm && !p.confirmedAt) || perms.cancelLate) && (
                           <div className="mt-2.5 flex gap-2 pl-12">
                             {perms.confirm && !p.confirmedAt && (
-                              <button type="button" disabled={pending} onClick={() => confirmPay(p.id)} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-400 px-3 text-xs font-semibold text-[#1d2a21] hover:brightness-105 disabled:opacity-60"><ShieldCheck className="size-3.5" />{t("Confirm — money received")}</button>
+                              <button type="button" disabled={pending} onClick={() => confirmPay(p.id)} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-amber-400 px-3 text-xs font-semibold text-[#141c2f] hover:brightness-105 disabled:opacity-60"><ShieldCheck className="size-3.5" />{t("Confirm — money received")}</button>
                             )}
                             {perms.cancelLate && (
                               <button type="button" onClick={() => { setReverseWhy(""); setReversing(p); }} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:bg-rose-500/10 hover:text-rose-700"><Undo2 className="size-3.5" />{t("Reverse")}</button>
@@ -1034,7 +1034,7 @@ export function OrderCard({ o, perms, now, fresh, accounts, rooms, drag, roomy, 
           <div className="space-y-2 border-t border-border/60 bg-muted/25 px-5 py-4">
             {perms.pay && (
               <motion.button type="button" whileTap={{ scale: 0.98 }} disabled={pending || !account} onClick={() => step("DELIVERED", { accountId: account, reference: reference || undefined, handedOverById: broughtBy || null })}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#d9c27a] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] px-3 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105 disabled:opacity-60">
                 {pending ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <CheckCheck className="size-4 shrink-0" />}
                 <span className="truncate">{o.total != null ? t("Paid {amount}", { amount: tzs(due) }) : t("Paid")}{picked ? ` · ${t(picked.name)}` : ""} — {t("served")}</span>
               </motion.button>
@@ -1119,7 +1119,7 @@ function ProofViewer({ proof, place, open, onOpenChange }: { proof: NonNullable<
           <img src={proof.url} alt={t("Payment screenshot")} className="mx-auto max-h-[70svh] w-full object-contain" />
         </div>
         <div className="flex gap-2 px-5 py-3.5">
-          <a href={`${proof.url}?download=1`} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#d9c27a] text-sm font-semibold text-[oklch(0.2_0.03_60)]"><Download className="size-4" />{t("Download")}</a>
+          <a href={`${proof.url}?download=1`} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#eab669] text-sm font-semibold text-[oklch(0.2_0.03_60)]"><Download className="size-4" />{t("Download")}</a>
           <a href={proof.url} target="_blank" rel="noopener" className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm font-medium hover:bg-muted"><Eye className="size-4" />{t("Full size")}</a>
         </div>
       </DialogContent>
@@ -1169,7 +1169,7 @@ function Primary({ pending, disabled, onClick, icon, children }: { pending: bool
   return (
     <motion.button type="button" whileTap={disabled ? undefined : { scale: 0.97 }} disabled={pending || disabled} onClick={onClick}
       className={cn("group flex h-9 w-full items-center gap-2 rounded-full pl-1 pr-3.5 text-[12.5px] font-semibold transition",
-        disabled ? "cursor-not-allowed border border-dashed border-border/80 bg-muted/25 text-muted-foreground" : "bg-[#d9c27a] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105")}>
+        disabled ? "cursor-not-allowed border border-dashed border-border/80 bg-muted/25 text-muted-foreground" : "bg-[#eab669] text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 hover:brightness-105")}>
       <span className={cn("grid size-7 shrink-0 place-items-center rounded-full [&_svg]:size-3.5", disabled ? "bg-muted" : "bg-black/10")}>{pending ? <Loader2 className="animate-spin" /> : icon}</span>
       <span className="min-w-0 flex-1 truncate text-left">{children}</span>
       {!disabled && <ArrowRight className="size-3.5 shrink-0 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" />}

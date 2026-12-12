@@ -64,7 +64,7 @@ export function NewRequestDialog({ guests, staff, reservationId, compact, hero }
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size={compact ? "sm" : "default"} variant={compact ? "outline" : "default"}
-        className={cn(hero && "h-11 rounded-xl bg-[#d9c27a] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105")} />}>
+        className={cn(hero && "h-11 rounded-xl bg-[#eab669] px-5 text-[oklch(0.2_0.03_60)] hover:brightness-105")} />}>
         <Plus /> {hero ? t("Log a request") : t("Guest request")}
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">

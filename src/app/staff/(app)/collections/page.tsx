@@ -565,7 +565,7 @@ function Stat({ icon: Icon, tone, label, value, sub, href }: { icon: typeof Wall
 }
 
 /** The accounts' colours, one each in the order the summary lists them (several accounts never share one). */
-const ACCOUNT_TONES = ["oklch(0.785 0.11 93)", "oklch(0.72 0.12 230)", "oklch(0.74 0.13 160)", "oklch(0.7 0.13 300)", "oklch(0.72 0.14 25)", "oklch(0.78 0.1 120)", "oklch(0.72 0.08 200)", "oklch(0.75 0.12 340)"];
+const ACCOUNT_TONES = ["oklch(0.785 0.11 74)", "oklch(0.72 0.12 230)", "oklch(0.74 0.13 160)", "oklch(0.7 0.13 300)", "oklch(0.72 0.14 25)", "oklch(0.78 0.1 120)", "oklch(0.72 0.08 200)", "oklch(0.75 0.12 340)"];
 
 /** One guest who paid by mobile money before arriving: who, the booking and room, when it was paid — and Check in. */
 async function AwaitingLine({ a, checkIn }: { a: Awaited<ReturnType<typeof paidOnlineAwaitingCheckIn>>["rows"][number]; checkIn: boolean }) {

@@ -67,7 +67,7 @@ export function HealthCard({ t, h }: { t: T; h: HealthReport }) {
   const tr = h.trend;
 
   return (
-    <section aria-labelledby="health-title" className="rounded-3xl border border-border/70 bg-card p-5 shadow-[0_2px_4px_rgba(29,40,30,0.03),0_12px_32px_-18px_rgba(29,40,30,0.18)] sm:p-7">
+    <section aria-labelledby="health-title" className="rounded-3xl border border-border/70 bg-card p-5 shadow-[0_2px_4px_rgba(21,28,45,0.03),0_12px_32px_-18px_rgba(21,28,45,0.18)] sm:p-7">
       <div className="flex items-center gap-5 sm:gap-7">
         <div className="shrink-0 text-center" title={rule}>
           <Ring score={h.score} label={t("out of 100")} outOf={t("out of 100")} />

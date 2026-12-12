@@ -13,7 +13,7 @@ const KINDS = {
 type Kind = keyof typeof KINDS;
 
 const W = 1200, H = 630, ARCH_W = 420, ARCH_H = 540;
-const GOLD = "#d8c078", INK = "#f4f1e6", GREEN = "#1d2a21";
+const GOLD = "#e9b567", INK = "#f0eeea", GREEN = "#141c2f";
 
 /** A photo from the site, as a JPEG data URI cut to the card's photo side (Satori does not read WebP). */
 async function photoUri(origin: string, path: string, w: number, h: number) {
@@ -82,9 +82,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ kind: string }>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontFamily: serifFamily, fontSize: 76, lineHeight: 1.08 }}>{k.title}</div>
-            <div style={{ display: "flex", marginTop: 24, fontSize: 27, lineHeight: 1.4, color: "rgba(244,241,230,0.8)", maxWidth: 560 }}>{k.line}</div>
+            <div style={{ display: "flex", marginTop: 24, fontSize: 27, lineHeight: 1.4, color: "rgba(240,238,234,0.8)", maxWidth: 560 }}>{k.line}</div>
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "rgba(244,241,230,0.7)" }}>Makumbusho, Dar es Salaam</div>
+          <div style={{ display: "flex", fontSize: 22, color: "rgba(240,238,234,0.7)" }}>Makumbusho, Dar es Salaam</div>
         </div>
       </div>
     ),

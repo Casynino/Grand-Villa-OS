@@ -24,7 +24,7 @@ export default async function GuestThankYouPage({ params }: PageProps<"/thanks/[
   const [note, s] = await Promise.all([thankYouByToken(token), getSettings()]);
   if (!note) notFound();
   return (
-    <main className="min-h-svh bg-[#e8e7dc] px-3 py-6 sm:px-6 sm:py-10 print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e5e3df] px-3 py-6 sm:px-6 sm:py-10 print:bg-white print:p-0">
       <ThankYouDocument note={note.snapshot as unknown as StaySnapshot} s={s} preparedAt={note.createdAt} />
       <div className="mx-auto mt-5 flex max-w-[860px] justify-center print:hidden"><GuestPrintButton /></div>
     </main>

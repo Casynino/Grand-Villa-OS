@@ -160,7 +160,7 @@ export default async function StaffReportsPage() {
             {byPerson.filter((p) => p.department === k).map((p) => (
               <li key={p.id} className="rounded-2xl border border-border/70 p-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#e3cd88] to-[#9e883d] text-xs font-bold text-[#1d2a21]">{first(p.name).split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#f3c278] to-[#af742c] text-xs font-bold text-[#141c2f]">{first(p.name).split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase()}</span>
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block truncate text-sm font-semibold">{p.name}</span>
                     <span className="block truncate text-xs text-muted-foreground">{t(p.role)} · {t.plural(p.shifts, "{n} shift", "{n} shifts")}{p.last ? ` · ${t("last {date}", { date: dayMonth(businessDateOf(p.last, cfg)) })}` : ""}</span>

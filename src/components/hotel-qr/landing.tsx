@@ -194,7 +194,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
         {floating && !closed && (
           <motion.div initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }} transition={{ type: "spring", stiffness: 380, damping: 34 }}
             className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
-            <button type="button" onClick={onSee} className={cn(darkButton, "mx-auto flex h-14 w-full max-w-md justify-between pl-5 pr-4 shadow-[0_16px_40px_-14px_rgba(27,35,28,0.85)]")}>
+            <button type="button" onClick={onSee} className={cn(darkButton, "mx-auto flex h-14 w-full max-w-md justify-between pl-5 pr-4 shadow-[0_16px_40px_-14px_rgba(20,26,39,0.85)]")}>
               <span className="min-w-0 text-left leading-tight">
                 <span className="block text-[14.5px]">{t("See rooms")}</span>
                 <span className="block truncate text-[11.5px] font-normal text-white/60">{datesText(stay, t)} · {t.plural(stay.adults + stay.children, "{n} guest", "{n} guests")}</span>
@@ -212,7 +212,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
 }
 
 /**
- * Phones: the places to explore as small round photos under the opening — a tap glides to that part of the page.
+ * Phones: the places to explore as a strip of photos under the opening — a tap glides to that part of the page.
  * (Computers see the whole page at a glance.)
  */
 function ExploreStrip({ places }: { places: { id: string; label: string; src?: string }[] }) {
@@ -224,15 +224,14 @@ function ExploreStrip({ places }: { places: { id: string; label: string; src?: s
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
   return (
-    <nav aria-label={t("Explore")} className="pt-6 lg:hidden">
-      <ul className="grid gap-2 sm:flex sm:gap-8" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}>
+    <nav aria-label={t("Explore")} className="-mx-4 sm:-mx-6 lg:hidden">
+      <ul className="grid gap-0.5 pt-0.5" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}>
         {shown.map((p) => (
-          <li key={p.id} className="flex justify-center">
-            <button type="button" onClick={() => glide(p.id)} className="group flex w-full flex-col items-center gap-1.5 text-center sm:w-[64px]">
-              <span className="relative size-[56px] overflow-hidden rounded-full bg-(--vr-line) ring-[1.5px] ring-(--vr-gold)/55 ring-offset-2 ring-offset-(--vr-bg) sm:size-[64px]">
-                <Photo src={p.src} alt="" sizes="64px" imgClassName="transition-[opacity,scale] duration-500 group-active:scale-110" />
-              </span>
-              <span className="text-[11.5px] font-medium leading-tight text-(--vr-ink)/80">{p.label}</span>
+          <li key={p.id}>
+            <button type="button" onClick={() => glide(p.id)} className="group relative block aspect-[3/4] w-full overflow-hidden bg-(--vr-line) text-left sm:aspect-[4/3]">
+              <Photo src={p.src} alt="" sizes="(min-width:640px) 25vw, 100px" />
+              <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#070c1c]/85 to-transparent to-65%" />
+              <span className="absolute inset-x-0 bottom-0 p-2.5 text-[13px] font-semibold leading-tight text-white">{p.label}</span>
             </button>
           </li>
         ))}
@@ -363,23 +362,23 @@ function Food({ food }: { food: QrExplore["food"] }) {
             {food.dishes.map((d, k) => (
               <button key={d.key} type="button" onClick={() => view(photos, k)} aria-label={t("{name}, {price} — see the photo", { name: t(d.name), price: tzs(d.price) })}
                 className="group w-[46%] shrink-0 snap-start text-left sm:w-[30%] lg:w-[calc((100%-36px)/4)]">
-                <span className="relative block aspect-square overflow-hidden rounded-lg bg-white/5">
+                <span className="relative block aspect-[4/5] overflow-hidden bg-white/5">
                   <Image src={d.image} alt={t(d.name)} fill sizes="(min-width:1024px) 300px, (min-width:640px) 30vw, 46vw"
                     className="object-cover transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
                 </span>
                 <span className="mt-2.5 line-clamp-2 block text-[14.5px] font-semibold leading-snug">{t(d.name)}</span>
-                <span className="mt-0.5 block text-[12.5px] tabular-nums text-white/60">{price(d)}</span>
+                <span className="mt-0.5 block text-[14px] tabular-nums text-white/80">{price(d)}</span>
               </button>
             ))}
           </Rail>
         </Reveal>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <a href={food.menuHref} target="_blank" rel="noopener"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold ring-1 ring-white/25 transition hover:bg-white/10 sm:w-auto">
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] px-6 text-[14.5px] font-semibold ring-1 ring-white/25 transition hover:bg-white/10 sm:w-auto">
             {t("See the full menu")}<ArrowUpRight className="size-4 text-(--vr-gold)" /><span className="sr-only"> {t("(opens in a new tab)")}</span>
           </a>
           {food.credits.length > 0 && (
-            <details className="group max-w-xl text-[11.5px] text-white/45">
+            <details className="group max-w-xl text-[11.5px] text-white/70">
               <summary className="cursor-pointer list-none leading-relaxed [&::-webkit-details-marker]:hidden">
                 {t("Photos are illustrative — served the house way.")} <span className="underline underline-offset-4 group-open:text-white/70">{t("Photo credits")}</span>
               </summary>

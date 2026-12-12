@@ -117,7 +117,7 @@ export function GroupRooms({ g, perms, today }: { g: GroupView; perms: Perms; to
                   <td className="px-4 py-3"><input type="checkbox" aria-label={t("Tick room {room}", { room: r.room?.number })} checked={picked.has(r.id)} onChange={() => toggle(r.id)} /></td>
                   <td className="px-2 py-3">
                     <Link href={`/staff/reservations/${r.id}`} className="inline-flex items-center gap-2 font-semibold hover:underline">
-                      <span className="grid size-9 place-items-center rounded-xl bg-[#1d2a21] text-sm font-bold tabular-nums text-(--staff-gold)">{r.room?.number ?? "—"}</span>
+                      <span className="grid size-9 place-items-center rounded-xl bg-[#141c2f] text-sm font-bold tabular-nums text-(--staff-gold)">{r.room?.number ?? "—"}</span>
                     </Link>
                     <p className="mt-1 text-[11px] text-muted-foreground">{r.room?.type ? t(r.room.type) : null}</p>
                   </td>

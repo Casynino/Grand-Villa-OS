@@ -119,7 +119,7 @@ function YouStrip({ t, id, when }: { t: T; id: SettingsData["identity"]; when: (
   const ses = id.session;
   const timeHint = ses ? (ses.endsBecause === "idle" ? t("Signs out at {time} unless you keep working (after {n} minutes without use).", { time: when(ses.endsAt), n: ses.idleMinutes }) : t("Signs out at {time} at the latest ({n} hours after signing in).", { time: when(ses.endsAt), n: ses.limitHours })) : undefined;
   return (
-    <section aria-label={t("Your session")} className="rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-[0_1px_2px_rgba(29,40,30,0.04)] sm:px-5">
+    <section aria-label={t("Your session")} className="rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-[0_1px_2px_rgba(21,28,45,0.04)] sm:px-5">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
         <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
           <span className="font-semibold">{t("You: {name}", { name: id.name })}</span>

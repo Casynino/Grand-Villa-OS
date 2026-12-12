@@ -145,7 +145,7 @@ function TransferBody({ onOpenChange, title, what, exceptId, anyone = false, onT
         </div>
         <Textarea id="transfer-reason" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("Or say why…")} className="resize-none" />
         <button type="button" disabled={pending || !ready} onClick={submit}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#d9c27a] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100">
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#eab669] px-4 text-sm font-semibold text-[oklch(0.2_0.03_60)] ring-1 ring-inset ring-white/30 transition hover:brightness-105 disabled:opacity-50 disabled:hover:brightness-100">
           {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRightLeft className="size-4" />}
           {chosen ? t("Transfer to {name}", { name: first(chosen.name) }) : t("Pick who takes it")}
         </button>

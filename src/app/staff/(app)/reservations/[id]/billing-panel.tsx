@@ -46,7 +46,7 @@ export function BillingPanel(p: {
   return (
     <div className="space-y-3 text-sm">
       <div className="flex items-start gap-3">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl", p.company ? "bg-[#1d2a21] text-(--staff-gold)" : "bg-muted text-muted-foreground")}><Building2 className="size-4" /></span>
+        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl", p.company ? "bg-[#141c2f] text-(--staff-gold)" : "bg-muted text-muted-foreground")}><Building2 className="size-4" /></span>
         <div className="min-w-0 flex-1">
           {p.company && p.billTo !== "GUEST" ? (
             <>

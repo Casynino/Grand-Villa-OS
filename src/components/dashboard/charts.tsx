@@ -12,8 +12,8 @@ import { useT } from "@/i18n/client";
  * and a screen-reader table.
  */
 export const SERIES = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181"] as const;
-const GRID = "#e2dccd";
-const AXIS = "#5f675d";
+const GRID = "#e6dac9";
+const AXIS = "#575e6d";
 
 const tzs = (v: number) => `TZS ${Math.round(v).toLocaleString("en-TZ")}`;
 const compact = (v: number) =>
@@ -26,7 +26,7 @@ function TooltipBox({ active, payload, label, money = true, percent = false }: {
   const t = useT();
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-white/15 bg-[#1d2a21]/95 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">
+    <div className="rounded-lg border border-white/15 bg-[#141c2f]/95 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">
       {label && <p className="mb-1 font-medium text-white/70">{/^\d{4}-/.test(label) ? shortDate(label, t.intl) : label}</p>}
       {payload.map((p) => (
         <p key={p.name} className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function RevenueTrend({ data }: { data: { date: string; rooms: number; ot
             <CartesianGrid stroke={GRID} vertical={false} />
             <XAxis dataKey="date" tickFormatter={(d: string) => shortDate(d, t.intl)} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} />
             <YAxis tickFormatter={compact} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={44} />
-            <Tooltip content={<TooltipBox />} cursor={{ stroke: "#a3ae9f" }} />
+            <Tooltip content={<TooltipBox />} cursor={{ stroke: "#9da3b0" }} />
             <Area type="monotone" dataKey="rooms" name={t("Rooms")} stackId="1" stroke={SERIES[0]} strokeWidth={2} fill="url(#rev-0)" />
             <Area type="monotone" dataKey="other" name={t("Other streams")} stackId="1" stroke={SERIES[1]} strokeWidth={2} fill="url(#rev-1)" />
           </AreaChart>
@@ -95,7 +95,7 @@ export function OccupancyTrend({ data }: { data: { date: string; occupancy: numb
             <CartesianGrid stroke={GRID} vertical={false} />
             <XAxis dataKey="date" tickFormatter={(d: string) => shortDate(d, t.intl)} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} />
             <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={40} />
-            <Tooltip content={<TooltipBox percent />} cursor={{ stroke: "#a3ae9f" }} />
+            <Tooltip content={<TooltipBox percent />} cursor={{ stroke: "#9da3b0" }} />
             <Line type="monotone" dataKey="occupancy" name={t("Occupancy")} stroke={SERIES[2]} strokeWidth={2} dot={{ r: 3, fill: SERIES[2], stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 5 }} />
           </LineChart>
         </ResponsiveContainer>
@@ -117,7 +117,7 @@ export function RevenueMix({ data }: { data: { name: string; value: number }[] }
             <Tooltip content={<TooltipBox />} />
             <Pie data={shown.length ? shown : [{ name: t("No revenue"), value: 1 }]} dataKey="value" nameKey="name" innerRadius="68%" outerRadius="100%" paddingAngle={shown.length > 1 ? 2 : 0} stroke="none">
               {(shown.length ? shown : [{ name: "none" }]).map((d) => (
-                <Cell key={d.name} fill={shown.length ? SERIES[data.findIndex((x) => x.name === d.name) % SERIES.length] : "#efebe0"} />
+                <Cell key={d.name} fill={shown.length ? SERIES[data.findIndex((x) => x.name === d.name) % SERIES.length] : "#ebe9e4"} />
               ))}
             </Pie>
           </PieChart>
@@ -170,8 +170,8 @@ export function SourceBars({ data }: { data: { name: string; roomNights: number;
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 12, left: 8, bottom: 0 }} barCategoryGap={8}>
           <CartesianGrid stroke={GRID} horizontal={false} />
           <XAxis type="number" tickFormatter={compact} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
-          <YAxis type="category" dataKey="name" stroke={AXIS} tick={{ fontSize: 11, fill: "#1d2a21" }} tickLine={false} axisLine={false} width={90} />
-          <Tooltip content={<TooltipBox />} cursor={{ fill: "#f1ede3" }} />
+          <YAxis type="category" dataKey="name" stroke={AXIS} tick={{ fontSize: 11, fill: "#141c2f" }} tickLine={false} axisLine={false} width={90} />
+          <Tooltip content={<TooltipBox />} cursor={{ fill: "#edebe7" }} />
           <Bar dataKey="net" name={t("Net room revenue")} fill={SERIES[0]} radius={[0, 4, 4, 0]} maxBarSize={18} />
         </BarChart>
       </ResponsiveContainer>

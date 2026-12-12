@@ -75,7 +75,7 @@ export default async function RequestsPage() {
   return (
     <div className="w-full space-y-5">
       <LiveRefresh every={10} active />
-      <header className="relative overflow-hidden rounded-3xl bg-[#1d2a21] text-white ring-1 ring-white/10">
+      <header className="relative overflow-hidden rounded-3xl bg-[#141c2f] text-white ring-1 ring-white/10">
         <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-500/20 text-sky-100 ring-1 ring-sky-300/30"><ConciergeBell className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
@@ -92,7 +92,7 @@ export default async function RequestsPage() {
             { label: t("On it"), value: onIt.length, sub: t("being handled now"), tone: onIt.length ? "text-amber-700" : "text-white/50" },
             { label: t("Done today"), value: done.length, sub: t("finished"), tone: "text-emerald-700" },
           ].map((x) => (
-            <div key={x.label} className="bg-[#1d2a21] px-5 py-3">
+            <div key={x.label} className="bg-[#141c2f] px-5 py-3">
               <dt className="text-xs font-semibold text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
               <p className="text-[11px] text-white/40">{x.sub}</p>

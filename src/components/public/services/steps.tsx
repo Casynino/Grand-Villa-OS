@@ -30,7 +30,7 @@ export async function Steps({
         <span aria-hidden="true" className="absolute left-0 right-0 top-[0.6875rem] hidden h-px bg-linear-to-r from-pub-eyebrow/70 via-pub-line to-transparent md:block" />
         {items.map((s, i) => (
           <li key={s.title} className="relative grid grid-cols-[1.375rem_minmax(0,1fr)] gap-x-4 md:block">
-            <span aria-hidden="true" className="relative z-[1] grid size-[1.375rem] place-items-center rounded-full border border-pub-eyebrow/60 bg-night shadow-[0_0_16px_-4px_rgb(212_188_110/0.7)]">
+            <span aria-hidden="true" className="relative z-[1] grid size-[1.375rem] place-items-center rounded-full border border-pub-eyebrow/60 bg-night">
               <span className="size-1.5 rounded-full bg-gold" />
             </span>
             <div className="min-w-0 md:mt-6 md:pr-6">

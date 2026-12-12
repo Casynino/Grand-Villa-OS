@@ -83,7 +83,7 @@ export default async function VerifyInvoicePage({ params }: PageProps<"/[lang]/v
               <HudLabel>{t("Invoice")}</HudLabel>
               <h2 id="invoice-number" className="mt-2.5 tabular-nums text-xl font-semibold text-pub-fg [overflow-wrap:anywhere]">{inv.number}</h2>
             </div>
-            <span className={cn("shrink-0 rounded-full border px-3 py-1.5 text-[12px] font-semibold", state.cls)}>{state.label}</span>
+            <span className={cn("shrink-0 rounded-[3px] border px-3 py-1.5 text-[12px] font-semibold", state.cls)}>{state.label}</span>
           </header>
           <InfoList
             variant="rows"

@@ -616,7 +616,7 @@ export function BookingForm(props: {
                     <div key={rt.id} className={cn("grid gap-3 p-3.5 md:grid-cols-[13.5rem_1fr] md:items-center", full && "bg-muted/20")}>
                       {/* Type */}
                       <div className="flex items-center gap-3">
-                        <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#1d2a21] ring-1 ring-border/70">
+                        <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-[#141c2f] ring-1 ring-border/70">
                           {rt.photo && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={rt.photo} alt="" className={cn("size-full object-cover", full && "opacity-50 grayscale")} />
@@ -837,9 +837,9 @@ export function BookingForm(props: {
 
       {/* The ticket */}
       <aside className="lg:sticky lg:top-20 lg:self-start">
-        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_22px_48px_-24px_rgba(29,40,30,0.45)]">
+        <div className="overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(21,28,45,0.03),0_22px_48px_-24px_rgba(21,28,45,0.45)]">
           {/* Dates */}
-          <div className="relative overflow-hidden bg-[#1d2a21] px-5 pb-5 pt-4 text-white">
+          <div className="relative overflow-hidden bg-[#141c2f] px-5 pb-5 pt-4 text-white">
             <div className="relative flex items-center justify-between">
               <p className="text-xs font-semibold text-(--staff-gold)">{MODES.find((x) => x.m === mode)!.label}</p>
               <span className="text-xs font-medium text-white/40">The Grand Villa</span>
@@ -1101,7 +1101,7 @@ function TicketDate({ label, date, time, right }: { label: string; date: string;
 function Step({ n, title, done, optional, aside, children }: { n: number; title: string; done: boolean; optional?: boolean; aside?: React.ReactNode; children: React.ReactNode }) {
   const t = useT();
   return (
-    <section className="rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(29,40,30,0.03)] sm:p-5">
+    <section className="rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(21,28,45,0.03)] sm:p-5">
       <div className="mb-4 flex items-center gap-2.5">
         <span className={cn("grid size-7 place-items-center rounded-full text-xs font-bold", done ? "bg-emerald-500 text-white" : "bg-foreground text-background")}>{done ? <Check className="size-3.5" /> : n}</span>
         <h2 className="text-base font-semibold">{title}</h2>
@@ -1115,7 +1115,7 @@ function Step({ n, title, done, optional, aside, children }: { n: number; title:
 
 function RoomBadge({ number }: { number: string | null }) {
   return (
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#1d2a21] text-sm font-bold tabular-nums text-(--staff-gold)">
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#141c2f] text-sm font-bold tabular-nums text-(--staff-gold)">
       {number ?? <BedDouble className="size-4" />}
     </span>
   );

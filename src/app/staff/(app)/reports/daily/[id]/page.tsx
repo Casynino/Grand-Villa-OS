@@ -232,7 +232,7 @@ function ReportView({ d, t }: { d: DailyReportData; t: T }) {
           { label: t("Rooms"), value: d.revenue.roomNet, color: "#8b5cf6" },
           { label: t("Restaurant"), value: d.revenue.restaurant, color: "#f59e0b" },
           { label: t("Bar"), value: d.revenue.bar, color: "#0ea5e9" },
-          { label: t("Other"), value: other, color: "#baa24f" },
+          { label: t("Other"), value: other, color: "#cd933c" },
         ]}
         cells={[
           { label: t("Money received"), icon: <Banknote />, tint: "bg-emerald-500/15 text-emerald-700", value: formatTZS(d.money.collected), tone: "good", sub: t("all accounts") },

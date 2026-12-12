@@ -63,7 +63,7 @@ export function CompanyPaymentButton({ companyId, open: invoices, methods }: { c
 
   return (
     <Dialog open={show} onOpenChange={setShow}>
-      <DialogTrigger render={<Button disabled={owed === 0} className="bg-[#e3cd88] text-[#1d2a21] hover:bg-[#efdea8]" />}><Banknote />{t("Record payment")}</DialogTrigger>
+      <DialogTrigger render={<Button disabled={owed === 0} className="bg-[#f3c278] text-[#141c2f] hover:bg-[#f8d49f]" />}><Banknote />{t("Record payment")}</DialogTrigger>
       <DialogContent className="max-h-[92svh] overflow-y-auto sm:max-w-lg">
         <DialogHeader icon={<Banknote />} eyebrow={t("Corporate")} tone="emerald"><DialogTitle>{t("Company payment")}</DialogTitle><DialogDescription>{t("The company owes {amount}. The money goes to the oldest invoices first — or tick the invoices it is for.", { amount: formatTZS(owed) })}</DialogDescription></DialogHeader>
         <div className="space-y-4">

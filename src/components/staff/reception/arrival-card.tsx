@@ -291,7 +291,7 @@ export function ArrivalCard({ a, today, canAssign, canOverride, canEditDates = f
   }
 
   return (
-    <article id="workspace" className="scroll-mt-24 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(29,40,30,0.03),0_12px_32px_-18px_rgba(29,40,30,0.18)]">
+    <article id="workspace" className="scroll-mt-24 overflow-hidden rounded-3xl border border-border/70 bg-card shadow-[0_2px_4px_rgba(21,28,45,0.03),0_12px_32px_-18px_rgba(21,28,45,0.18)]">
       {/* Header */}
       <header className="flex flex-wrap items-center gap-3 border-b border-border/70 px-4 py-4 sm:px-6">
         <Initials name={a.guest.fullName} className="size-12 text-sm" />

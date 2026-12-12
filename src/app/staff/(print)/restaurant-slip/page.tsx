@@ -36,7 +36,7 @@ export default async function OrderSlipPage({ searchParams }: PageProps<"/staff/
   const newest = o.round > 1 ? o.items.filter((i) => i.round === o.round) : [];
 
   return (
-    <main className="min-h-svh bg-[#e7e7e2] px-3 py-6 font-sans text-black print:bg-white print:p-0">
+    <main className="min-h-svh bg-[#e6e5e3] px-3 py-6 font-sans text-black print:bg-white print:p-0">
       <style>{`@media print { @page { size: 80mm auto; margin: 3mm; } body { background: #fff !important; } }`}</style>
       <div className="mx-auto max-w-[340px] space-y-3">
         <div className="flex items-center justify-between gap-2 print:hidden">

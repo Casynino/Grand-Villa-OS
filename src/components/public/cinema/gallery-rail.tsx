@@ -28,7 +28,7 @@ export function GalleryRail({ images, label }: { images: LightboxImage[]; label:
             onClick={() => open(i)}
             className={cn("group block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold")}
           >
-            <span className="relative block aspect-[4/5] overflow-hidden rounded-[0.375rem] bg-[var(--pub-paper-deep)]">
+            <span className="relative block aspect-[4/5] overflow-hidden  bg-[var(--pub-paper-deep)]">
               <Image
                 src={img.src}
                 alt=""

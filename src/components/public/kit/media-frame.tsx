@@ -25,16 +25,16 @@ export function IllustrativeTag({ className }: { className?: string }) {
   );
 }
 
-const ROUNDED = { none: "", soft: "rounded-[0.375rem]", lg: "rounded-md" } as const;
+const ROUNDED = { none: "", soft: "", lg: "" } as const;
 
 const OVERLAY = {
   none: "",
   /** Readable text at the bottom of a photo. */
-  bottom: "bg-[linear-gradient(to_top,rgb(13_20_14/0.88)_0%,rgb(13_20_14/0.45)_40%,rgb(13_20_14/0)_72%)]",
+  bottom: "bg-[linear-gradient(to_top,rgb(9_13_23/0.88)_0%,rgb(9_13_23/0.45)_40%,rgb(9_13_23/0)_72%)]",
   /** Text anywhere over a bright photo. */
-  full: "bg-[rgb(13_20_14/0.42)]",
+  full: "bg-[rgb(9_13_23/0.42)]",
   /** Hero: bottom-weighted, with a light scrim at the top for the header. */
-  hero: "bg-[linear-gradient(to_top,rgb(13_20_14/0.92)_0%,rgb(13_20_14/0.72)_38%,rgb(13_20_14/0.4)_70%,rgb(13_20_14/0.55)_100%)]",
+  hero: "bg-[linear-gradient(to_top,rgb(9_13_23/0.92)_0%,rgb(9_13_23/0.72)_38%,rgb(9_13_23/0.4)_70%,rgb(9_13_23/0.55)_100%)]",
 } as const;
 
 export type MediaOverlay = keyof typeof OVERLAY;
@@ -129,7 +129,7 @@ export function MediaFrame({
     <div
       style={style}
       className={cn(
-        "group/media isolate overflow-hidden bg-[#d9d6c6]",
+        "group/media isolate overflow-hidden bg-[#cacdd5]",
         isFill ? "absolute inset-0" : "relative aspect-[var(--ar)] sm:aspect-[var(--ar-sm)] lg:aspect-[var(--ar-lg)]",
         ROUNDED[rounded],
         !caption && !revealDir && className,

@@ -70,7 +70,7 @@ function ReportPanel({ t, title, subtitle, rows, pick, yesterday, now, timezone,
   const shown = rows.slice(0, 3);
   const earlier = rows.slice(3);
   return (
-    <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(29,40,30,0.04)]">
+    <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(21,28,45,0.04)]">
       <header className="flex items-center gap-3 px-5 py-4 sm:px-6">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,#c084fc,#7c3aed)] text-white shadow-sm" aria-hidden><FileText className="size-5" /></span>
         <div className="min-w-0 flex-1">

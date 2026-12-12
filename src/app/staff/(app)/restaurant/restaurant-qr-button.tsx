@@ -44,7 +44,7 @@ export function RestaurantQrButton({ qr }: { qr: RestaurantQr }) {
     <>
       <button type="button" onClick={() => setOpen(true)}
         className="group inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[oklch(0.72_0.12_80/0.45)] bg-card pl-1 pr-3 text-xs font-medium text-foreground/90 sm:h-9 sm:gap-2 sm:pl-1.5 sm:pr-3.5 sm:text-sm transition-colors hover:bg-[oklch(0.72_0.12_80/0.08)] hover:text-foreground">
-        <span className="grid size-6 place-items-center rounded-full bg-[#d9c27a] text-[oklch(0.2_0.03_60)] transition-transform group-hover:scale-105 sm:size-7"><QrCode className="size-3.5" /></span>
+        <span className="grid size-6 place-items-center rounded-full bg-[#eab669] text-[oklch(0.2_0.03_60)] transition-transform group-hover:scale-105 sm:size-7"><QrCode className="size-3.5" /></span>
         {t("Restaurant QR")}
       </button>
 

@@ -11,8 +11,8 @@ import { containers, typeScale } from "./kit/tokens";
 export const container = containers.default;
 
 /** Warm dark background (espresso) and its raised surface. */
-export const espresso = "bg-[#151d16]";
-export const espressoRaised = "bg-[#1d261e]";
+export const espresso = "bg-[#0f1420]";
+export const espressoRaised = "bg-[#151c2a]";
 /** Cream contrast band. */
 export const cream = "bg-paper";
 /** Deep gold that passes WCAG AA as text on cream/white. */
@@ -25,10 +25,10 @@ const pillBase =
   // shine sweep on hover
   "before:pointer-events-none before:absolute before:inset-y-0 before:-left-[60%] before:w-[40%] before:skew-x-[-20deg] before:bg-white/35 before:opacity-0 before:transition-[left,opacity] before:duration-700 hover:before:left-[130%] hover:before:opacity-100 motion-reduce:before:hidden";
 
-export const pillGold = `${pillBase} bg-gold text-[#152017] shadow-[0_10px_30px_-10px_oklch(0.72_0.12_80/0.7)] hover:shadow-[0_14px_40px_-8px_oklch(0.72_0.12_80/0.85)] focus-visible:ring-offset-[#151d16]`;
-export const pillGlass = `${pillBase} border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-gold/70 hover:bg-white/15 focus-visible:ring-offset-[#151d16]`;
+export const pillGold = `${pillBase} bg-gold text-[#0e1524] shadow-[0_10px_30px_-10px_oklch(0.72_0.12_80/0.7)] hover:shadow-[0_14px_40px_-8px_oklch(0.72_0.12_80/0.85)] focus-visible:ring-offset-[#0f1420]`;
+export const pillGlass = `${pillBase} border border-white/25 bg-white/10 text-white backdrop-blur-md hover:border-gold/70 hover:bg-white/15 focus-visible:ring-offset-[#0f1420]`;
 export const pillDark = `${pillBase} bg-tone text-paper hover:opacity-90 focus-visible:ring-offset-paper`;
-export const pillOutline = `${pillBase} border border-tone/25 text-tone hover:border-tone hover:bg-[#151d16] hover:text-white focus-visible:ring-offset-white`;
+export const pillOutline = `${pillBase} border border-tone/25 text-tone hover:border-tone hover:bg-[#0f1420] hover:text-white focus-visible:ring-offset-white`;
 
 /** Sizes: text-only pill vs pill with a circular arrow badge. */
 export const pillPad = "px-6 py-3";

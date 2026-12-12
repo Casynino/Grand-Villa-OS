@@ -156,7 +156,7 @@ export function MobileNav({
               >
                 {/* Book now: plain gold words and an arrow — no box (owner, 2026-10-06). */}
                 <Link href="/book" onClick={close}
-                  className="group inline-flex min-h-12 items-center gap-2.5 rounded-sm font-display text-[1.7rem] leading-none text-pub-eyebrow transition-colors duration-200 hover:text-[#e4d4a0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none">
+                  className="group inline-flex min-h-12 items-center gap-2.5 rounded-sm font-display text-[1.7rem] leading-none text-pub-eyebrow transition-colors duration-200 hover:text-[#f0cb94] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none">
                   {t("Book now")}
                   <ArrowRight className="size-5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={1.5} aria-hidden="true" />
                 </Link>

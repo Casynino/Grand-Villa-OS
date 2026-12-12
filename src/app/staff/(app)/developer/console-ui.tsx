@@ -41,7 +41,7 @@ export const dayLabel = (t: T, date: string): string => new Date(`${date}T00:00:
 export const PALETTE = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#8466e0", "#1aa3b8", "#8aa02a", "#7d8aa0"] as const;
 const ROLE_COLOUR: Record<string, string> = {
   OWNER: "#d55181", ADMIN: "#8466e0", MANAGER: "#3987e5", FINANCE: "#199e70", ACCOUNTANT: "#8aa02a", RECEPTIONIST: "#c98500",
-  RESTAURANT: "#d95926", RESTAURANT_SCREEN: "#1aa3b8", KITCHEN: "#b5651d", DRIVER: "#7d8aa0", DEVELOPER: "#87917c",
+  RESTAURANT: "#d95926", RESTAURANT_SCREEN: "#1aa3b8", KITCHEN: "#b5651d", DRIVER: "#7d8aa0", DEVELOPER: "#798194",
 };
 export function roleColours(codes: string[]): Record<string, string> {
   const out: Record<string, string> = {};
@@ -120,7 +120,7 @@ export function StatBlock({ label, value, caption, tag, tagTone = "slate", note,
   icon?: LucideIcon;
 }) {
   return (
-    <div title={note} className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-3.5 shadow-[0_1px_2px_rgba(29,40,30,0.04)] sm:p-5">
+    <div title={note} className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-3.5 shadow-[0_1px_2px_rgba(21,28,45,0.04)] sm:p-5">
       <div className="flex items-start justify-between gap-2 sm:gap-3">
         <p className="text-xs font-semibold text-muted-foreground sm:text-[11px]">{label}</p>
         {Icon && <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl sm:size-10", ICON_BOX[tagTone])} aria-hidden><Icon className="size-4 sm:size-[18px]" /></span>}

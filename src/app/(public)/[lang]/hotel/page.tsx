@@ -260,7 +260,7 @@ export default async function HotelPage({ params }: PageProps<"/[lang]/hotel">) 
       </Section>
 
       {/* What next: the closing moment over the hotel's own facade. */}
-      <ClosingBand image="/images/hotel/entrance.webp" focal="50% 45%" labelledBy="hotel-cta">
+      <ClosingBand image="/images/hotel/lounge-bed.webp" focal="50% 60%" labelledBy="hotel-cta">
         <Eyebrow>{t("Book direct")}</Eyebrow>
         <Display as="h2" id="hotel-cta" className={cn(rhythm.afterEyebrow, "max-w-2xl")}>
           {t.rich("Your room <accent>is waiting.</accent>", { accent: (chunks) => <Accent>{chunks}</Accent> })}

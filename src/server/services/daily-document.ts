@@ -171,7 +171,7 @@ export async function buildDailyDocument(date: BusinessDate, d: DailyReportData)
     {
       kind: "bars", title: msg("Income · received · owed"), subtitle: msg("Three different things — never added together"), money: true, half: true, noTotal: true,
       items: [
-        { label: msg("Income today"), value: d.revenue.total, color: "#baa24f" },
+        { label: msg("Income today"), value: d.revenue.total, color: "#cd933c" },
         { label: msg("Money received today"), value: d.money.collected, color: "#10b981" },
         { label: msg("Still owed (all dates)"), value: d.money.outstanding, color: "#f43f5e" },
       ],

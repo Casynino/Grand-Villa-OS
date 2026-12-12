@@ -356,7 +356,7 @@ export default async function ReservationsPage({ searchParams }: PageProps<"/sta
                           : r.netAmount > 0 ? { text: t("Paid in full"), cls: "text-emerald-700" } : { text: t("Nothing to pay"), cls: "text-muted-foreground" };
                   const urgent = c.bar === "bg-rose-500";
                   return (
-                    <li key={r.id} className={cn("group/card relative flex flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 shadow-[0_1px_2px_rgba(29,40,30,0.05)] transition-all duration-150",
+                    <li key={r.id} className={cn("group/card relative flex flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
                       urgent ? "border-rose-500/25 hover:border-rose-500/60" : "border-slate-200 hover:border-foreground/20", c.tint)}>
                       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", c.bar)} />
                       <div className="flex items-center justify-between gap-2">
