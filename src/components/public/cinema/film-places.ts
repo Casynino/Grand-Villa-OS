@@ -8,7 +8,7 @@ export const FILM_PLACES: Record<FilmKey, { l: Spot; p: Spot }> = {
   reception: { l: { x: 0.6172, y: 0.7721, w: 0.0804, h: 0.0865 }, p: { x: 0.4568, y: 0.7131, w: 0.1671, h: 0.0557 } },
 };
 
-/** Every other window on the front of the house (floor, column). A click opens a room of that kind; only the four places above have a flight. */
+/** Every other window on the front of the house (floor, column). A click pushes the camera in on that window and opens a room of that kind; the four places above have a filmed flight. */
 export const FILM_WINDOWS: { id: string; key: FilmKey; l: Spot; p: Spot }[] = [
   { id: "w10", key: "standard", l: { x: 0.4914, y: 0.6296, w: 0.0265, h: 0.0567 }, p: { x: 0.1845, y: 0.6196, w: 0.0588, h: 0.0372 } },
   { id: "w11", key: "standard", l: { x: 0.5719, y: 0.6361, w: 0.0298, h: 0.0601 }, p: { x: 0.3606, y: 0.6250, w: 0.0638, h: 0.0386 } },

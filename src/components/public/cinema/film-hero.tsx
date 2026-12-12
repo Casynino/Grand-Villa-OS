@@ -49,7 +49,9 @@ export function FilmHero({ places, labelledBy, children, footer }: {
   const [going, setGoing] = useState<FilmKey | null>(null);
   const [inside, setInside] = useState<FilmKey | null>(null);
   const [view, setView] = useState(0);
-  const away = going !== null || inside !== null;
+  // A window without a filmed flight: the camera pushes in on it (the set scales up around that window), then we are inside.
+  const [push, setPush] = useState<{ x: number; y: number } | null>(null);
+  const away = going !== null || inside !== null || push !== null;
 
   // The film starts after the page has settled; the still is already on screen.
   useEffect(() => {
@@ -121,13 +123,23 @@ export function FilmHero({ places, labelledBy, children, footer }: {
     e.preventDefault();
     enter(key, e.currentTarget);
   };
+  const pushIn = (key: FilmKey, at: { x: number; y: number }, from: HTMLElement) => {
+    opener.current = from;
+    root.current?.scrollIntoView({ block: "start", behavior: moving ? "smooth" : "auto" });
+    setView(0);
+    setLit(null);
+    if (!moving || !shape) return land(key);
+    setPush({ x: at.x, y: at.y });
+    window.setTimeout(() => land(key), 1250);
+    window.setTimeout(() => setPush(null), 2100); // back to the street, unseen behind the room
+  };
   const warm = (key: FilmKey) => { setLit(key); if (moving) setReady(key); };
   const here = places.find((p) => p.key === inside);
 
   return (
     <section ref={root} aria-labelledby={labelledBy} data-tone="night" data-hero className="film relative isolate h-svh min-h-[36rem] overflow-hidden bg-night text-pub-fg">
       {/* The set: one box that always covers the screen, so the marks stay on their windows. */}
-      <div aria-hidden={away} inert={away} className="film-box absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+      <div aria-hidden={away} inert={away} data-push={push !== null} style={push ? { transformOrigin: `${push.x * 100}% ${push.y * 100}%` } : undefined} className="film-box absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <picture>
           <source media="(max-aspect-ratio: 1/1)" srcSet="/film/home-p.webp" width={810} height={1440} />
           { }
@@ -148,13 +160,13 @@ export function FilmHero({ places, labelledBy, children, footer }: {
             </Link>
           );
         })}
-        {/* Every other window opens a room of its kind too (a straight cut: only the four places have a flight). */}
+        {/* Every other window opens a room of its kind too: the camera pushes in on that window. */}
         {FILM_WINDOWS.map((w) => {
           const p = places.find((x) => x.key === w.key);
           if (!p) return null;
           return (
             <Link key={w.id} href={p.action.href} tabIndex={-1} aria-hidden="true"
-              onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); opener.current = e.currentTarget; setView(0); setLit(null); land(w.key); }}
+              onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); pushIn(w.key, shape === "p" ? w.p : w.l, e.currentTarget); }}
               style={{ "--x": w.l.x, "--y": w.l.y, "--w": w.l.w, "--h": w.l.h, "--px": w.p.x, "--py": w.p.y, "--pw": w.p.w, "--ph": w.p.h } as React.CSSProperties}
               className="film-mark film-mark-quiet">
               <span className="film-mark-name">{p.name}</span>

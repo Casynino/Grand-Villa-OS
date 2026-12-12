@@ -868,10 +868,11 @@ html[data-staff] body { background: var(--canvas); }
 .film { container-type: size; }
 .film-box { --ratio: 1.77778; width: max(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); }
 @media (max-aspect-ratio: 1/1) { .film-box { --ratio: 0.5625; } }
+.film-box[data-push="true"] { scale: 15; filter: brightness(1.25); transition: scale 1.5s cubic-bezier(0.7, 0, 0.25, 1), filter 1.5s ease-in; }
 .film-mark {
   position: absolute; left: calc((var(--x) - var(--w) / 2) * 100%); top: calc((var(--y) - var(--h) / 2) * 100%);
   width: calc(var(--w) * 100%); height: calc(var(--h) * 100%);
-  border-radius: 2px; transition: background-color 220ms ease-out, box-shadow 260ms ease-out;
+  border-radius: 2px; outline: none; transition: background-color 220ms ease-out, box-shadow 260ms ease-out;
 }
 .film-mark::before { content: ""; position: absolute; inset: -10px; }
 /* No boxes drawn on the picture: a window only warms up under the pointer. The four places with a flight carry a small breathing dot. */
