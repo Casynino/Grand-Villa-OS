@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useT } from "@/i18n/client";
 
 /**
@@ -54,8 +54,9 @@ export function LoginScene({ children, welcome }: { children: React.ReactNode; w
         <div data-open={open} inert={open} className="login-welcome flex flex-col items-center">
           {welcome}
           <button ref={opener} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}
-            className="mt-5 inline-flex h-11 min-w-36 items-center justify-center rounded-[6px] bg-[#ffbe6b] px-7 text-[15px] font-semibold text-[#10172a] transition-colors duration-200 hover:bg-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            className="group mt-6 inline-flex h-12 items-center gap-3 rounded-full bg-[#ffbe6b] pl-6 pr-1.5 text-[15px] font-semibold text-[#10172a] transition-colors duration-200 hover:bg-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             {t("Sign in")}
+            <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-[#10172a] text-[#ffbe6b] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"><ArrowRight className="size-4" strokeWidth={2} /></span>
           </button>
         </div>
       </main>

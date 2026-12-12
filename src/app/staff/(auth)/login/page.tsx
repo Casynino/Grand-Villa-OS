@@ -57,7 +57,12 @@ export default async function LoginPage() {
         <LoginScene
           welcome={
             <>
-              <h1 className="font-display text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.02] tracking-[-0.04em]">{t("Welcome back.")}</h1>
+              <p aria-hidden="true" className="flex items-center gap-4 text-[11px] font-medium tracking-[0.42em] text-[#ffc979] before:h-px before:w-10 before:bg-[#ffc979]/60 after:h-px after:w-10 after:bg-[#ffc979]/60"><span className="pl-[0.42em]">KARIBU</span></p>
+              {/* The last word in the lamp's amber (English); languages written without spaces stay one colour. */}
+              <h1 className="mt-4 font-display text-[clamp(2.25rem,1.5rem+3vw,4.25rem)] leading-[1.02] tracking-[-0.04em]">
+                {(() => { const w = t("Welcome back"); const i = w.lastIndexOf(" "); return i < 0 ? w : <>{w.slice(0, i)} <span className="text-[#ffbe6b]">{w.slice(i + 1)}</span></>; })()}
+              </h1>
+              <p className="mt-3 text-[15px] text-white/85 sm:text-base [@media(max-height:30rem)]:hidden">{t("Your hotel is open. Step inside.")}</p>
               <p className="sr-only">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
             </>
           }

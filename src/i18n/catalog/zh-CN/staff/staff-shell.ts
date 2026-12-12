@@ -19,6 +19,8 @@ const catalog: Catalog = {
   "Website": "网站",
   "Back to site": "返回网站",
   "Welcome back.": "欢迎回来。",
+  "Welcome back": "欢迎回来",
+  "Your hotel is open. Step inside.": "酒店已开门，请进。",
   "Every arrival starts at reception.": "每一次抵达，都从前台开始。",
   "Every room ready on time.": "每一间客房，都准时备好。",
   "Every guest leaves wanting to return.": "每一位客人，离开时都想再来。",
