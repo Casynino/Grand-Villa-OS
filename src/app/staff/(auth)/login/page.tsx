@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The words the sign-in form shows — the browser gets only these here (the staff app's strings come after sign-in). */
-const FORM_WORDS = [msg("Email"), msg("name@example.com"), msg("Password"), msg("Hide password"), msg("Show password"), msg("Signing in…"), msg("Sign in"), msg("Close"), ...INSTALL_WORDS];
+const FORM_WORDS = [msg("Email"), msg("name@example.com"), msg("Password"), msg("Hide password"), msg("Show password"), msg("Signing in…"), msg("Sign in"), msg("Close"), msg("Back"), msg("Standard Room"), msg("Premium Room"), msg("Restaurant"), msg("Reception"), ...INSTALL_WORDS];
 
 /**
  * The staff door: the hotel's front door at night, moving, and one button. The form opens over it (a sheet on a phone). One form for
@@ -43,7 +43,7 @@ export default async function LoginPage() {
       {/* the browser's own bars (top and bottom of a phone) take the night's colour; without JS the form simply stands open */}
       <style>{STAFF_PAINT}</style>
       <noscript><style>{".login-panel{visibility:visible!important;opacity:1!important;translate:none!important}.login-welcome{display:none!important}"}</style></noscript>
-      <header className="flex items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6 lg:px-12">
+      <header className="relative z-[1] flex items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6 lg:px-12">
         <Link href="/" className={`flex items-center gap-2.5 ${focus}`}>
           <Image src="/brand/logo-192.png" alt="" width={48} height={48} loading="eager" className="size-10 lg:size-12" />
           <span className="font-display text-[0.95rem] leading-[1.08] tracking-[-0.03em] lg:text-[1.05rem]">{settings.hotelName}</span>
@@ -75,11 +75,11 @@ export default async function LoginPage() {
         </LoginScene>
       </I18nProvider>
 
-      <footer className="flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/70 sm:justify-end sm:px-8 sm:pb-5 lg:px-12">
+      <footer className="pointer-events-none relative z-[1] flex flex-wrap items-center justify-center gap-x-6 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[13px] text-white/70 sm:justify-end sm:px-8 sm:pb-5 lg:px-12">
         {/* Who made the system — one quiet line to Nino's page and work (only here, on the sign-in page). */}
         <p className="flex items-center gap-x-1.5">
           <span>{t("Hotel Management System")}</span>
-          <a href={NINO_URL} target="_blank" rel="noopener noreferrer" aria-label={`${t("Hotel Management System")} by Nino`} className={`inline-flex min-h-11 items-center gap-1 hover:text-white ${focus}`}>
+          <a href={NINO_URL} target="_blank" rel="noopener noreferrer" aria-label={`${t("Hotel Management System")} by Nino`} className={`pointer-events-auto inline-flex min-h-11 items-center gap-1 hover:text-white ${focus}`}>
             by <span className="font-semibold">Nino</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>

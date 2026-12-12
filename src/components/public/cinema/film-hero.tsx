@@ -212,10 +212,13 @@ export function FilmHero({ places, labelledBy, children, footer }: {
             </div>
           ))}
           <div aria-hidden="true" className="film-shade absolute inset-0" />
-          <div className={cn(containers.wide, "absolute inset-x-0 bottom-0 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pb-12")}>
-            <button ref={back} type="button" onClick={leave} className={cn("inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white/85 hover:text-white", motionCls.hover, focusRing)}>
-              <ArrowLeft className="size-4" strokeWidth={1.8} aria-hidden="true" /> {t("Step back outside")}
+          {/* The way back is always in sight: a white pill under the header. */}
+          <div className={cn(containers.wide, "absolute inset-x-0 top-[calc(var(--pub-header-h)+0.75rem)] lg:top-[calc(var(--pub-header-h)+1.25rem)]")}>
+            <button ref={back} type="button" onClick={leave} className={cn("inline-flex h-12 items-center gap-2.5 rounded-full bg-white pl-4 pr-6 text-[15px] font-semibold text-[#10172a] shadow-[0_6px_24px_rgb(0_0_0/0.35)] hover:bg-[#ffd08f]", motionCls.hover, focusRing)}>
+              <ArrowLeft className="size-5" strokeWidth={2} aria-hidden="true" /> {t("Step back outside")}
             </button>
+          </div>
+          <div className={cn(containers.wide, "absolute inset-x-0 bottom-0 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pb-12")}>
             <div className="mt-2 grid gap-5 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <p className={cn(typeScale.display, "text-white")}>{here.name}</p>
