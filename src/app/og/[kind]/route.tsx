@@ -3,17 +3,17 @@ import sharp from "sharp";
 
 /**
  * The link cards: the picture WhatsApp, Facebook and others show when someone shares a link to the hotel. One 1200×630
- * card per kind: villa green with the crest, one title and one line, and a picture under the villa's arch.
+ * card per kind: night ink with the crest, one title and one line, and a photo filling the right side edge to edge.
  */
 const KINDS = {
-  hotel: { title: "A villa to come home to.", line: "22 rooms, a restaurant and a bar in Makumbusho, Dar es Salaam.", photo: "/images/hotel/building.webp" },
+  hotel: { title: "A villa to come home to.", line: "22 rooms, a restaurant and a bar in Makumbusho, Dar es Salaam.", photo: "/film/home-l.jpg" },
   book: { title: "Book your stay.", line: "Choose your dates and see live rooms and prices.", photo: "/images/hotel/blue-bed.webp" },
   menu: { title: "Our menu.", line: "Swahili, Indian and international dishes. Eat here or order.", photo: "/images/menu/house/breakfast.webp" },
 } as const;
 type Kind = keyof typeof KINDS;
 
-const W = 1200, H = 630, ARCH_W = 420, ARCH_H = 540;
-const GOLD = "#e9b567", INK = "#f0eeea", GREEN = "#141c2f";
+const W = 1200, H = 630, PHOTO_W = 560;
+const GOLD = "#ffbe6b", INK = "#f5f4f1", NIGHT = "#0b1224";
 
 /** A photo from the site, as a JPEG data URI cut to the card's photo side (Satori does not read WebP). */
 async function photoUri(origin: string, path: string, w: number, h: number) {
@@ -33,7 +33,7 @@ async function logoUri(origin: string) {
   } catch { return null; }
 }
 
-/** The site's own fonts (Marcellus, Mulish), only the letters this card uses; none — the default font. */
+/** The site's own fonts (Mona Sans), only the letters this card uses; none — the default font. */
 async function googleFont(family: string, weight: number, text: string) {
   try {
     const css = await (await fetch(`https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`, { cache: "force-cache" })).text();
@@ -50,39 +50,39 @@ export async function GET(req: Request, ctx: { params: Promise<{ kind: string }>
   const k = KINDS[kind];
   const origin = new URL(req.url).origin;
 
-  const serifText = `The Grand Villa Hotel${k.title}`;
-  const sansText = `${k.line}Makumbusho, Dar es Salaam`;
-  const [photo, logo, serif, sans] = await Promise.all([
-    photoUri(origin, k.photo, ARCH_W, ARCH_H),
+  const titleText = `The Grand Villa Hotel${k.title}`;
+  const lineText = `${k.line}Makumbusho, Dar es Salaam`;
+  const [photo, logo, title, sans] = await Promise.all([
+    photoUri(origin, k.photo, PHOTO_W, H),
     logoUri(origin),
-    googleFont("Marcellus", 400, serifText),
-    googleFont("Mulish", 500, sansText),
+    googleFont("Mona Sans", 600, titleText),
+    googleFont("Mona Sans", 400, lineText),
   ]);
   const fonts = [
-    ...(serif ? [{ name: "Marcellus", data: serif, weight: 400 as const, style: "normal" as const }] : []),
-    ...(sans ? [{ name: "Mulish", data: sans, weight: 500 as const, style: "normal" as const }] : []),
+    ...(title ? [{ name: "Title", data: title, weight: 400 as const, style: "normal" as const }] : []),
+    ...(sans ? [{ name: "Text", data: sans, weight: 400 as const, style: "normal" as const }] : []),
   ];
-  const serifFamily = serif ? "Marcellus" : "serif";
-  const sansFamily = sans ? "Mulish" : "sans-serif";
+  const titleFamily = title ? "Title" : "sans-serif";
+  const textFamily = sans ? "Text" : "sans-serif";
 
   const png = new ImageResponse(
     (
-      <div style={{ width: W, height: H, display: "flex", position: "relative", background: GREEN, fontFamily: sansFamily, color: INK }}>
+      <div style={{ width: W, height: H, display: "flex", position: "relative", background: NIGHT, fontFamily: textFamily, color: INK }}>
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- an image inside a generated picture
-          <img src={photo} width={ARCH_W} height={ARCH_H} style={{ position: "absolute", right: 70, bottom: 0, width: ARCH_W, height: ARCH_H, objectFit: "cover", borderTopLeftRadius: ARCH_W / 2, borderTopRightRadius: ARCH_W / 2 }} />
+          <img src={photo} width={PHOTO_W} height={H} style={{ position: "absolute", right: 0, top: 0, width: PHOTO_W, height: H, objectFit: "cover" }} />
         )}
-        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", width: 680, height: H, padding: "58px 0 60px 72px" }}>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", width: 600, height: H, padding: "58px 0 60px 64px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             {logo && (
               // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- an image inside a generated picture
               <img src={logo} width={92} height={92} style={{ width: 92, height: 92 }} />
             )}
-            <div style={{ display: "flex", fontFamily: serifFamily, fontSize: 34, color: GOLD }}>The Grand Villa Hotel</div>
+            <div style={{ display: "flex", fontFamily: titleFamily, fontSize: 34, color: GOLD }}>The Grand Villa Hotel</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontFamily: serifFamily, fontSize: 76, lineHeight: 1.08 }}>{k.title}</div>
-            <div style={{ display: "flex", marginTop: 24, fontSize: 27, lineHeight: 1.4, color: "rgba(240,238,234,0.8)", maxWidth: 560 }}>{k.line}</div>
+            <div style={{ display: "flex", fontFamily: titleFamily, fontSize: 66, lineHeight: 1.04, letterSpacing: "-0.04em" }}>{k.title}</div>
+            <div style={{ display: "flex", marginTop: 24, fontSize: 27, lineHeight: 1.4, color: "rgba(240,238,234,0.8)", maxWidth: 480 }}>{k.line}</div>
           </div>
           <div style={{ display: "flex", fontSize: 22, color: "rgba(240,238,234,0.7)" }}>Makumbusho, Dar es Salaam</div>
         </div>

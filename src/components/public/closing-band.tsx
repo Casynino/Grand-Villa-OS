@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils";
 import { MediaFrame } from "./kit/media-frame";
-import { containers } from "./kit/tokens";
 import { Reveal } from "./reveal";
 
-/** A page's closing "book" moment: the picture edge to edge, the words large on its foot, running into the footer. */
+/** A page's closing "book" moment: a framed picture with the words on it, inside the page width. */
 export function ClosingBand({
   image,
   focal = "50% 50%",
@@ -22,14 +21,16 @@ export function ClosingBand({
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={labelledBy} data-tone="night" className={cn("relative isolate flex min-h-[max(30rem,82svh)] flex-col justify-end overflow-hidden bg-night text-pub-fg", className)}>
-      <MediaFrame src={image} alt="" ratio="fill" focal={focal} sizes="100vw" parallax={5} />
-      <div aria-hidden="true" className="closing-shade absolute inset-0" />
-      <div className={cn(containers.wide, "relative pb-14 pt-40 sm:pb-20 lg:pb-24")}>
-        <Reveal className="flex flex-col items-start">
-          {children}
-          {meta && <p className="mt-8 text-sm text-white/75">{meta}</p>}
-        </Reveal>
+    <section aria-labelledby={labelledBy} data-tone="night" className={cn("px-5 pb-12 pt-4 text-pub-fg sm:px-8 lg:pb-20", className)}>
+      <div className="relative isolate mx-auto flex min-h-[22rem] max-w-[73rem] flex-col justify-end overflow-hidden rounded-[4px] lg:min-h-[26rem]">
+        <MediaFrame src={image} alt="" ratio="fill" focal={focal} sizes="(min-width: 1280px) 73rem, 100vw" />
+        <div aria-hidden="true" className="band-shade absolute inset-0" />
+        <div className="relative max-w-2xl p-7 sm:p-10 lg:p-14 [&_h2]:text-[clamp(1.75rem,1.25rem+2vw,2.875rem)] [&_h2]:leading-[1.04]">
+          <Reveal className="flex flex-col items-start">
+            {children}
+            {meta && <p className="mt-6 text-sm text-white/75">{meta}</p>}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

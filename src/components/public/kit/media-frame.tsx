@@ -25,7 +25,7 @@ export function IllustrativeTag({ className }: { className?: string }) {
   );
 }
 
-const ROUNDED = { none: "", soft: "", lg: "" } as const;
+const ROUNDED = { none: "", soft: "rounded-[4px]", lg: "rounded-[4px]" } as const;
 
 const OVERLAY = {
   none: "",

@@ -101,16 +101,16 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
   return (
     <>
       {/* The room: its name, price and facts on paper, with its first photograph. */}
-      <section {...roomLook(room.slug)} aria-labelledby="room-title" className="relative pt-header text-pub-fg">
-        <div className="grid lg:min-h-[calc(100svh-var(--pub-header-h))] lg:grid-cols-12">
-          <div className="relative min-h-[62vw] min-w-0 sm:min-h-[50vw] lg:col-span-7 lg:min-h-0">
+      <section aria-labelledby="room-title" className={cn(containers.page, "relative pb-6 pt-[calc(var(--pub-header-h)+1.25rem)] lg:pt-[calc(var(--pub-header-h)+2.5rem)]")}>
+        <div className="grid overflow-hidden rounded-[4px] lg:grid-cols-12">
+          <div className="relative aspect-[3/2] min-w-0 lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
             {hero && (
               <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">
-                <MediaFrame src={hero.src} alt={hero.alt} ratio="fill" sizes="(min-width: 1024px) 58vw, 100vw" preload />
+                <MediaFrame src={hero.src} alt={hero.alt} ratio="fill" sizes="(min-width: 1024px) 44rem, 100vw" preload />
               </ViewTransition>
             )}
           </div>
-          <div className="min-w-0 px-4 pb-12 pt-7 sm:px-8 lg:col-span-5 lg:self-end lg:px-12 lg:pb-14">
+          <div {...roomLook(room.slug)} className="flex min-w-0 flex-col justify-end p-6 text-pub-fg sm:p-8 lg:col-span-5 lg:p-10">
             <Link
               href="/rooms"
               className="-ml-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm px-1 text-sm font-semibold text-pub-eyebrow transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-gold"

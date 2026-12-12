@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { englishT, type T } from "@/i18n/translate";
 import { cn } from "@/lib/utils";
-import { InfoList, LinkButton, MediaFrame, PriceTag, TextLink, typeScale } from "./kit";
+import { InfoList, LinkButton, MediaFrame, PriceTag, TextLink, containers, typeScale } from "./kit";
 import { roomLook } from "./room-look";
 import { promoText, type RoomCardData } from "./room-card";
 
@@ -30,19 +30,19 @@ export async function RoomChapter({ room, reverse = false }: { room: RoomCardDat
   const facts = [guestsLine(room, t), room.bedType ? t(room.bedType) : "", room.sizeSqm ? `${room.sizeSqm} m²` : "", includes].filter(Boolean);
 
   return (
-    <section id={`type-${room.slug}`} {...roomLook(room.slug)} aria-labelledby={titleId} className="relative scroll-mt-header text-pub-fg">
-      <article className="grid lg:min-h-[max(34rem,86svh)] lg:grid-cols-12">
-        <Link href={href} tabIndex={-1} aria-hidden="true" className={cn("relative block min-h-[66vw] min-w-0 sm:min-h-[50vw] lg:col-span-8 lg:min-h-0", reverse && "lg:order-2")}>
+    <section id={`type-${room.slug}`} aria-labelledby={titleId} className={cn(containers.page, "relative scroll-mt-header py-4 sm:py-5")}>
+      <article className="grid overflow-hidden rounded-[4px] lg:grid-cols-12">
+        <Link href={href} tabIndex={-1} aria-hidden="true" className={cn("relative block aspect-[3/2] min-w-0 lg:col-span-7 lg:aspect-auto lg:min-h-[26rem]", reverse && "lg:order-2")}>
           {room.image && (
             <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">
-              <MediaFrame src={room.image} alt="" ratio="fill" sizes="(min-width: 1024px) 67vw, 100vw" zoom />
+              <MediaFrame src={room.image} alt="" ratio="fill" sizes="(min-width: 1024px) 44rem, 100vw" zoom />
             </ViewTransition>
           )}
         </Link>
-        <div className="flex min-w-0 flex-col px-4 pb-12 pt-8 sm:px-8 lg:col-span-4 lg:justify-between lg:gap-10 lg:px-10 lg:py-12">
+        <div {...roomLook(room.slug)} className="flex min-w-0 flex-col p-6 text-pub-fg sm:p-8 lg:col-span-5 lg:justify-between lg:gap-8 lg:p-10">
           <div>
             <h2 id={titleId} className={typeScale.heading}>{name}</h2>
-            {room.shortDescription && <p className={cn(typeScale.lede, "mt-4 max-w-[30rem] text-pub-muted")}>{t(room.shortDescription)}</p>}
+            {room.shortDescription && <p className={cn(typeScale.body, "mt-3 max-w-[30rem] text-pub-muted")}>{t(room.shortDescription)}</p>}
             <InfoList items={facts.map((label) => ({ label }))} className="mt-4" />
           </div>
           <div>

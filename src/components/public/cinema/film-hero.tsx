@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MousePointerClick } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
 import { buttonClass } from "../kit/button";
 import { containers, focusRing, motionCls, typeScale } from "../kit/tokens";
-import { FILM_PLACES, type FilmKey } from "./film-places";
+import { FILM_PLACES, FILM_WINDOWS, type FilmKey } from "./film-places";
 
 export interface FilmPlace {
   key: FilmKey;
@@ -148,6 +148,19 @@ export function FilmHero({ places, labelledBy, children, footer }: {
             </Link>
           );
         })}
+        {/* Every other window opens a room of its kind too (a straight cut: only the four places have a flight). */}
+        {FILM_WINDOWS.map((w) => {
+          const p = places.find((x) => x.key === w.key);
+          if (!p) return null;
+          return (
+            <Link key={w.id} href={p.action.href} tabIndex={-1} aria-hidden="true"
+              onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); opener.current = e.currentTarget; setView(0); setLit(null); land(w.key); }}
+              style={{ "--x": w.l.x, "--y": w.l.y, "--w": w.l.w, "--h": w.l.h, "--px": w.p.x, "--py": w.p.y, "--pw": w.p.w, "--ph": w.p.h } as React.CSSProperties}
+              className="film-mark film-mark-quiet">
+              <span className="film-mark-name">{p.name}</span>
+            </Link>
+          );
+        })}
       </div>
 
       {ready && shape && (
@@ -159,15 +172,16 @@ export function FilmHero({ places, labelledBy, children, footer }: {
       {/* Outside: the words, the places, the booking bar. */}
       <div aria-hidden={away} inert={away} className={cn("film-words pointer-events-none absolute inset-0 flex flex-col transition-opacity duration-500 motion-reduce:transition-none", away && "opacity-0")}>
         <div className={cn(containers.wide, "flex min-h-0 flex-1 flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-header lg:pb-10")}>
-          <div className="pointer-events-auto mt-4 max-w-[46rem] sm:mt-8 lg:mt-auto lg:w-[49%]">{children}</div>
-          <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mb-8 lg:mt-10 lg:w-[42%]">
+          <div className="pointer-events-auto mt-4 max-w-[46rem] sm:mt-8 lg:mt-auto lg:w-[49%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2.25rem]">{children}</div>
+          <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mb-8 lg:mt-10 lg:w-[42%] max-lg:landscape:w-[44%]">
+            <p className="mb-3 flex items-center gap-2 text-[13px] font-medium text-[#ffc979]"><MousePointerClick aria-hidden="true" className="size-4" strokeWidth={1.8} />{t("Tap a window to look inside")}</p>
             <ul className="grid grid-cols-2 border-t border-white/25 ">
               {places.map((p, i) => (
                 <li key={p.key} className={cn("border-white/20 odd:border-r", i < 2 && "border-b")}>
                   <Link href={p.action.href} onClick={go(p.key)} onPointerEnter={() => warm(p.key)} onPointerLeave={() => setLit(null)} onFocus={() => warm(p.key)} onBlur={() => setLit(null)}
-                    className={cn("group/place flex min-h-15 flex-col justify-center py-2.5 lg:min-h-18", i % 2 === 1 && "pl-4 lg:pl-6", motionCls.hover, focusRing)}>
+                    className={cn("group/place flex min-h-12 flex-col justify-center py-2 sm:min-h-15 sm:py-2.5 lg:min-h-18", i % 2 === 1 && "pl-4 lg:pl-6", motionCls.hover, focusRing)}>
                     <span className="font-display text-[0.95rem] leading-tight tracking-[-0.02em] text-white transition-colors duration-200 group-hover/place:text-[#ffc979] lg:text-lg">{p.name}</span>
-                    <span className="mt-1 truncate text-[13px] text-white/70">{p.price ?? t("Look inside")}</span>
+                    <span className="mt-1 truncate text-[13px] text-white/70 max-sm:hidden">{p.price ?? t("Look inside")}</span>
                   </Link>
                 </li>
               ))}

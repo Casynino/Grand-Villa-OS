@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { InstagramIcon, TikTokIcon, socialHandle } from "@/components/public/social-icons";
@@ -13,7 +14,6 @@ import { LocalTime } from "@/components/public/cinema/local-time";
 import {
   Accent,
   Actions,
-  EditorialSplit,
   Eyebrow,
   GlassPanel,
     Heading,
@@ -23,7 +23,9 @@ import {
   Section,
   SectionIntro,
   TextLink,
+  containers,
   rhythm,
+  surface,
   typeScale,
 } from "@/components/public/kit";
 import { ClosingBand } from "@/components/public/closing-band";
@@ -94,7 +96,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
           <>
             <ChannelCards channels={channels} className="mt-7 sm:mt-8 lg:max-w-[54rem]" />
             <Actions className="mt-5 sm:mt-6">
-              <TextLink href="#message" className="text-white">{t("Write to us")}</TextLink>
+              <TextLink href="#message">{t("Write to us")}</TextLink>
             </Actions>
           </>
         ) : (
@@ -104,12 +106,9 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
         )}
       </PageHero>
 
-      {/* 01 · Write to us: the form in a glass console, beside the hours and the hotel's local time. */}
-      <Section
-        labelledBy="message-title"
-      >
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
-          <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+      {/* 01 · Write to us, with where to find the hotel beside the form. The street photo shows until the map has loaded. */}
+      <section className={cn(containers.page, "grid gap-10 pb-16 pt-4 lg:grid-cols-12 lg:gap-14 lg:pb-24")}>
+        <div id="message" aria-labelledby="message-title" className={cn(surface.panel, "min-w-0 scroll-mt-header lg:col-span-7 lg:p-10")}>
             <SectionIntro
               id="message-title"
               title={settings.phone || settings.whatsapp ? t("Call, message or write") : t("Write to us")}
@@ -120,40 +119,9 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 ? t("Reception is open {hours}. A call or a WhatsApp is the quickest way to reach us.", { hours: t(settings.receptionHours) })
                 : t("A call or a WhatsApp is the quickest way to reach us.")}
             </p>}
-          </div>
-
-          <div id="message" className="min-w-0 scroll-mt-header lg:col-span-7 lg:col-start-6">
-            <Reveal>
-              <GlassPanel variant="paper" padding="lg" rounded="lg">
-                <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-pub-line pb-5">
-                  <Heading as="h3" size="subheading">{p.formTitle}</Heading>
-                </div>
-                <ContactForm action={sendContactMessage} defaultSubject={subject} />
-              </GlassPanel>
-            </Reveal>
-          </div>
+            <div className="mt-8"><ContactForm action={sendContactMessage} defaultSubject={subject} /></div>
         </div>
-      </Section>
-
-      {/* 02 · Find us: the map as a HUD console, with the address, the hours and the way there. */}
-      <Section
-        pattern="grid"
-        labelledBy="find-title"
-      >
-        <Reveal>
-          <EditorialSplit
-            layout="media-wide"
-            media={
-              <iframe
-                src={mapEmbed(settings.hotelName)}
-                title={t("Map showing {hotel} near Makumbusho, Dar es Salaam", { hotel: settings.hotelName })}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="aspect-[4/3] w-full rounded-[3px] border-0 bg-pub-fg/[0.06] sm:aspect-[16/10]"
-              />
-            }
-          >
+        <div aria-labelledby="find-title" className="min-w-0 lg:col-span-5">
             <Eyebrow>{t("Find us")}</Eyebrow>
             <Heading id="find-title" className={rhythm.afterEyebrow}>
               {c.home.location.title}
@@ -182,9 +150,19 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 {t("Get directions")}<span className="sr-only"> {t("(opens Google Maps)")}</span>
               </LinkButton>
             </Actions>
-          </EditorialSplit>
-        </Reveal>
-      </Section>
+          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[4px]">
+            <Image src="/images/hotel/street.webp" alt="" fill sizes="(min-width: 1024px) 30rem, 100vw" className="object-cover" />
+            <iframe
+            src={mapEmbed(settings.hotelName)}
+            title={t("Map showing {hotel} near Makumbusho, Dar es Salaam", { hotel: settings.hotelName })}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+          </div>
+        </div>
+      </section>
 
       {/* What next: the closing moment over reception and its world clocks. */}
       <ClosingBand image="/images/hotel/amber-window.webp" focal="50% 55%" labelledBy="contact-cta">

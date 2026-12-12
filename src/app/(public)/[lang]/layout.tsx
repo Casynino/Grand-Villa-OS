@@ -67,7 +67,8 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
   return (
     <I18nProvider locale={locale} catalog={catalog}>
     <MotionProvider>
-      <div lang={LOCALE_META[locale].html} className="pub-site relative isolate flex min-h-svh flex-1 flex-col bg-[var(--pub-paper)] text-tone">
+      <div lang={LOCALE_META[locale].html} className="pub-site relative isolate flex min-h-svh flex-1 flex-col text-tone">
+        <div aria-hidden="true" className="pub-sky"><i /><i /><b /><b /></div>
         <a
           href="#main"
           className="sr-only z-50 rounded-[3px] bg-night px-5 py-2.5 text-sm font-medium text-[#f4f2ef] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

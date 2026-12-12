@@ -107,6 +107,7 @@ export async function buildSet(portrait) {
     const g = new THREE.Group(); g.position.set(h.x, G + h.y, -0.1); scene.add(g);
     const key = h.ground && !h.plain ? "restaurant" : h.f ? target(h.f, h.c) : null;
     if (key) { windowUnit(g, h.w, h.h, { open: true }); await roomBehind(key, h.x, G + h.y, h.w, h.h); continue; }
+    if (h.f) anchors[`w${h.f}${h.c}`] = { x: h.x, y: G + h.y + h.h / 2, mark: G + h.y + h.h / 2, z: 0, w: h.w, h: h.h }; // every other window can be clicked too (no flight of its own)
     windowUnit(g, h.w, h.h, { lit: h.plain || rnd() > 0.34, power: rr(0.9, 1.9), tint: pick(["#ffb765", "#ffc47c", "#ffae55"]), curtain: pick(["amber", "amber", "red", "sheer", "blue"]), draw: rr(0.2, 0.46), blink: rnd() > 0.6 ? [rr(0.05, 0.4), rr(0.5, 0.95)] : null });
   }
   for (const side of [1, -1]) for (const h of holesSide) {

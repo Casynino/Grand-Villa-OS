@@ -31,7 +31,7 @@ export function ExperienceTile({
       <MediaFrame
         src={image.src}
         alt={image.alt}
-        ratio="4/5"
+        ratio="4/3"
         focal={focal}
         rounded="soft"
         sizes="(min-width: 1024px) 22vw, (min-width: 640px) 44vw, 76vw"

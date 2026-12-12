@@ -876,6 +876,7 @@ html[data-staff] body { background: var(--canvas); }
 }
 .film-mark::before { content: ""; position: absolute; inset: -14px; }
 .film-mark:hover, .film-mark[data-lit="true"] { outline-color: #ffbe6b; outline-offset: 9px; background-color: rgb(255 190 107 / 0.28); }
+.film-mark-quiet { outline: 1px solid rgb(255 255 255 / 0.4); outline-offset: 2px; }
 .film-mark-name {
   position: absolute; left: 50%; bottom: calc(100% + 13px); translate: -50% 4px; opacity: 0; white-space: nowrap; pointer-events: none;
   background: #ffbe6b; color: #10172a; font-size: 13px; font-weight: 650; line-height: 1; padding: 7px 10px;
@@ -917,3 +918,30 @@ body:has(.vr-open) { overflow-x: clip; }
 .login-panel[data-open="true"] { opacity: 1; visibility: visible; translate: none; transition-delay: 0s; }
 @media (min-width: 640px) { .login-panel { inset: 50% auto auto 50%; width: 26rem; margin-left: -13rem; padding: 2rem; translate: 0 calc(-50% + 2rem); } .login-panel[data-open="true"] { translate: 0 -50%; } }
 @media (prefers-reduced-motion: reduce) { .login-welcome, .login-panel { transition: none; } }
+
+/* The sky behind every public page: the dusk of the opening film, clouds that drift across it, stars that twinkle and the
+   city's amber glow at the foot. Fixed, so pages scroll over it; the clouds are one tinted picture each, moved by transform only.
+   By day (the light theme) the same clouds are white on a pale morning sky. Still with reduced motion. */
+.pub-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
+  --sky: linear-gradient(180deg, #f7f4ef 0%, #eef1f6 42%, #e6ecf5 70%, #f4e8da 100%);
+  --sky-glow: rgb(240 170 90 / 0.22); --sky-cloud-a: rgb(255 255 255 / 0.95); --sky-cloud-b: rgb(255 255 255 / 0.7); --sky-stars: 0;
+  background: radial-gradient(95% 42% at 50% 112%, var(--sky-glow), transparent 72%), var(--sky); }
+[data-pub-theme="dark"] .pub-sky {
+  --sky: linear-gradient(180deg, #050a18 0%, #0a1330 36%, #141d48 68%, #2a2452 100%);
+  --sky-glow: rgb(255 168 88 / 0.3); --sky-cloud-a: rgb(132 156 226 / 0.27); --sky-cloud-b: rgb(232 164 150 / 0.17); --sky-stars: 1; }
+.pub-sky i { position: absolute; left: 0; width: 200%; mask-repeat: repeat-x; mask-size: 50% 100%; will-change: transform; }
+.pub-sky i:nth-child(1) { top: 4%; height: 46%; background-color: var(--sky-cloud-a); mask-image: url(/sky/clouds-a.webp); animation: sky-drift 170s linear infinite; }
+.pub-sky i:nth-child(2) { top: 38%; height: 58%; background-color: var(--sky-cloud-b); mask-image: url(/sky/clouds-b.webp); animation: sky-drift 110s linear infinite reverse; }
+.pub-sky b { position: absolute; inset: 0; opacity: var(--sky-stars);
+  background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 31% 9%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 47% 27%, #ffe2b8 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 78% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 91% 8%, #cfe0ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 41%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 56% 47%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 84% 52%, #ffe2b8 50%, transparent 51%), radial-gradient(1px 1px at 6% 63%, #fff 50%, transparent 51%);
+  background-size: 37rem 31rem; animation: sky-twinkle 7s ease-in-out infinite alternate; }
+.pub-sky b + b { background-size: 29rem 43rem; background-position: 11rem 7rem; animation-duration: 11s; animation-delay: -4s; }
+@keyframes sky-drift { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes sky-twinkle { from { opacity: calc(var(--sky-stars) * 0.35); } to { opacity: calc(var(--sky-stars) * 0.9); } }
+@media (prefers-reduced-motion: reduce) { .pub-sky i, .pub-sky b { animation: none; } }
+.tile { container-type: inline-size; }
+.tile-word { font-size: calc(158cqw / var(--n)); line-height: 0.82; letter-spacing: -0.06em; font-weight: 700; white-space: nowrap; }
+.band-shade { background: linear-gradient(to right, rgb(7 12 28 / 0.9) 0%, rgb(7 12 28 / 0.62) 52%, rgb(7 12 28 / 0.22) 100%); }
+@media (max-width: 639.98px) { .band-shade { background: linear-gradient(to top, rgb(7 12 28 / 0.94) 0%, rgb(7 12 28 / 0.7) 55%, rgb(7 12 28 / 0.3) 100%); } }

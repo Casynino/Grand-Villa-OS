@@ -26,6 +26,15 @@ npm run dev                     # http://localhost:3000  ·  staff: /staff
   welcome message. It is different for every stay and stops working at check-out. It is derived from `SESSION_SECRET`: changing that secret
   changes every code.
 
+## Design
+One look for the public site, the guest phone pages and the staff system: night ink, paper, the amber of the lit windows, and the hotel's own
+curtain blue, orange and deep red. One typeface (Mona Sans, wide for titles). Corners are 2–4 px; no glows, gradients or pill shapes.
+- **Public site**: tokens `--pub-*` in `src/app/globals.css`, parts in `src/components/public/kit`. Each room type has its own colour in
+  `src/components/public/room-look.ts`. The opening film is made in `scripts/film` (see its README).
+- **Guest pages** (room QR, menu, bill): `.vr` in `globals.css`.
+- **Staff**: `.staff-ui, html[data-staff]` in `globals.css` redefines the named Tailwind scales as the house palette, so `emerald` is always paid or
+  ready, `rose` owes or late, `amber` waiting, `sky`/`blue` booked or information. Change a colour there, not on a page. Page titles use `.staff-title`.
+
 ## Core rules (single source of truth)
 | Rule | Where |
 |---|---|

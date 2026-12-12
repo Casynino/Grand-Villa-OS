@@ -15,11 +15,11 @@ export const typeScale = {
   /** The one big moment: home hero, a closing "book" moment. Max one or two per page. */
   display: "font-display text-[clamp(2.375rem,1.1rem+5.6vw,6.5rem)] leading-[0.96] tracking-[-0.045em] text-balance",
   /** Page title (H1) of inner pages and page intros. */
-  title: "font-display text-[clamp(2.125rem,1.15rem+4.2vw,5rem)] leading-[0.98] tracking-[-0.042em] text-balance",
+  title: "font-display text-[clamp(2rem,1.3rem+2.9vw,3.75rem)] leading-[1] tracking-[-0.042em] text-balance",
   /** Section heading (H2). */
-  heading: "font-display text-[clamp(1.75rem,1.2rem+2.4vw,3.5rem)] leading-[1.03] tracking-[-0.038em] text-balance",
+  heading: "font-display text-[clamp(1.625rem,1.25rem+1.5vw,2.5rem)] leading-[1.08] tracking-[-0.038em] text-balance",
   /** A featured item's name: the home's lead room, a /rooms row, a story over a photo. */
-  feature: "font-display text-[clamp(1.75rem,1.2rem+2.2vw,3.25rem)] leading-[1] tracking-[-0.038em] text-balance",
+  feature: "font-display text-[clamp(1.5rem,1.2rem+1.3vw,2.25rem)] leading-[1.08] tracking-[-0.038em] text-balance",
   /** Item title (H3): a room type, a venue, a service. */
   subheading: "font-display text-[clamp(1.25rem,1.1rem+0.7vw,1.75rem)] leading-[1.12] tracking-[-0.028em]",
   /** A name inside a list: a dish, a drinks shelf, a step, a service row, a choice. */
@@ -47,11 +47,13 @@ export const measure = {
   heading: "max-w-3xl",
 } as const;
 
-/** Page width. Phones always get 16px side gutters (px-4), tablets/desktop 32px. */
+/** Page width: one reading width for every page (76rem), 20px gutters on phones, 32px from tablets. Nothing runs edge to edge. */
 export const containers = {
-  default: "mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-12",
-  wide: "mx-auto w-full max-w-[100rem] px-4 sm:px-8 lg:px-12",
+  default: "mx-auto w-full max-w-[76rem] px-5 sm:px-8",
+  wide: "mx-auto w-full max-w-[76rem] px-5 sm:px-8",
   narrow: "mx-auto w-full max-w-3xl px-4 sm:px-8",
+  /** The reading width of the home page and of framed blocks: everything sits inside it, nothing runs edge to edge. */
+  page: "mx-auto w-full max-w-[76rem] px-5 sm:px-8",
 } as const;
 
 export type ContainerWidth = keyof typeof containers;
@@ -90,9 +92,9 @@ export const rhythm = {
 
 /** Section tones. "night" stays dark in both themes; paper/deep follow light/dark. */
 export const tones = {
-  // Not `bg-paper`: that class has an older translucent dark-mode override; kit sections stay opaque.
-  paper: "bg-[var(--pub-paper)] text-pub-fg",
-  deep: "bg-[var(--pub-paper-deep)] text-pub-fg",
+  // Paper is clear: the sky behind the site (.pub-sky) shows through. Deep lays a thin veil over it.
+  paper: "text-pub-fg",
+  deep: "bg-[color-mix(in_oklab,var(--pub-tone)_5%,transparent)] text-pub-fg",
   night: "bg-night text-pub-fg",
   none: "text-pub-fg",
 } as const;

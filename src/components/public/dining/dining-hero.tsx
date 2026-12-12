@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
-import { MediaFrame } from "../kit/media-frame";
-import { containers, measure, motionCls, typeScale } from "../kit/tokens";
+import { containers, measure, typeScale } from "../kit/tokens";
+import { HeroPicture } from "../page-hero";
 
 type Photo = { src: string; alt: string };
 
 /**
- * Opening of the dining pages (restaurant, bar): the photograph edge to edge, the words on its foot, opening hours beside them.
+ * Opening of the dining pages (restaurant, bar): the words beside a framed photograph, opening hours under them.
  * `size="compact"` drops the picture for a page whose job starts right below (the menu).
  */
 export function DiningHero({
@@ -48,24 +48,23 @@ export function DiningHero({
   id?: string;
   children?: React.ReactNode;
 }) {
+  const pic = size === "md";
   return (
-    <section data-tone="night" data-hero={size === "md" ? "" : undefined} aria-labelledby={id} className={cn("relative isolate flex flex-col justify-end overflow-hidden bg-night text-pub-fg", size === "md" ? "min-h-[max(34rem,88svh)]" : "pt-header")}>
-      {size === "md" && (
-        <>
-          {imageTall && <MediaFrame src={imageTall.src} alt={alt ?? imageTall.alt} ratio="fill" sizes="100vw" preload focal={focal} illustrative={illustrative} className="sm:hidden" />}
-          <MediaFrame src={image.src} alt={alt ?? image.alt} ratio="fill" sizes="100vw" preload={!imageTall} focal={focal} focalSm={focalWide} illustrative={illustrative} className={imageTall && "max-sm:hidden"} imgClassName={motionCls.settle} />
-          <div aria-hidden="true" className="pic-shade absolute inset-0" />
-        </>
-      )}
-      <div className={cn(containers.wide, "relative grid gap-x-12 gap-y-6 lg:grid-cols-12 lg:items-end", size === "md" ? "pb-9 pt-[calc(var(--pub-header-h)+8rem)] sm:pb-12 lg:pb-14" : "py-8 sm:py-10 lg:py-12")}>
-        <div className="min-w-0 lg:col-span-8">
+    <section data-tone="paper" aria-labelledby={id} className="relative text-pub-fg">
+      <div className={cn(containers.page, "grid gap-x-14 gap-y-8 lg:grid-cols-12 lg:items-center", pic ? "pb-10 pt-[calc(var(--pub-header-h)+1.75rem)] sm:pb-12 lg:pb-16 lg:pt-[calc(var(--pub-header-h)+3.5rem)]" : "pb-8 pt-[calc(var(--pub-header-h)+1.75rem)] sm:pb-10 lg:items-end lg:pt-[calc(var(--pub-header-h)+2.5rem)]")}>
+        <div className={cn("min-w-0", pic ? "lg:col-span-5" : "lg:col-span-8")}>
           {meta && <div className="mb-4">{meta}</div>}
           <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{kicker}</p>
           <h1 id={id} className={cn("mt-3", typeScale.title)}>{title}</h1>
-          {intro && <div className={cn("mt-4 text-white/85 sm:mt-5", typeScale.lede, measure.lede)}>{intro}</div>}
+          {intro && <div className={cn("mt-4 text-pub-muted sm:mt-5", typeScale.lede, measure.lede)}>{intro}</div>}
           {children}
+          {pic && panel && <div className="mt-8 hidden lg:block">{panel}</div>}
         </div>
-        {panel && <div className="hidden lg:col-span-4 lg:block">{panel}</div>}
+        {pic ? (
+          <HeroPicture image={image.src} mobileImage={imageTall?.src} alt={alt ?? image.alt} focal={focal} focalSm={focalWide} illustrative={illustrative} tall className="lg:col-span-7" />
+        ) : (
+          panel && <div className="hidden lg:col-span-4 lg:block">{panel}</div>
+        )}
       </div>
       {nav && <div className="relative">{nav}</div>}
     </section>

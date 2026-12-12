@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getSiteContent } from "@/server/services/site-content";
-import { Actions, Heading, LinkButton, TextLink } from "@/components/public/kit";
+import { Actions, Heading, LinkButton, TextLink, containers } from "@/components/public/kit";
+import { cn } from "@/lib/utils";
 import { ClosingBand } from "@/components/public/closing-band";
 import { Mosaic } from "@/components/public/home/mosaic";
 import { PageHero } from "@/components/public/page-hero";
@@ -24,7 +25,7 @@ export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery
   return (
     <>
       <PageHero id="gallery-title" kicker={p.kicker} title={p.title} image={p.image.src} imageAlt={p.image.alt} intro={<p>{p.intro}</p>} />
-      <section data-tone="night" aria-labelledby="gallery-title" className="bg-night pt-1 text-pub-fg sm:pt-1.5">
+      <section aria-labelledby="gallery-title" className={cn(containers.page, "pb-14 lg:pb-20")}>
         <Mosaic label={t("Photographs of the hotel")} images={c.gallery.map((g) => ({ src: g.src, alt: g.alt, width: g.width ?? 1920, height: g.height ?? 1280 }))} />
       </section>
       <ClosingBand image="/images/hotel/palm-front.webp" labelledBy="gallery-cta">
