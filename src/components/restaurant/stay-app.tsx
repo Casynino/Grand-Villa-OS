@@ -179,19 +179,21 @@ export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   // once paid, "Paid" and the same page is the receipt to download.
   return (
     <Link href={info.billHref} className="mt-3 flex items-center gap-3 rounded-[18px] bg-(--vr-card) p-3 pr-3.5 shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)] transition hover:shadow-[0_14px_34px_-22px_rgba(11,18,36,0.6)]">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-[18px]" /></span>
+      {/* While something is owed the receipt icon blinks — no extra shapes (owner, 2026-12-18). Still for reduced motion. */}
+      <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)">
+        {owed && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-(--vr-gold)/45 motion-safe:animate-ping [animation-duration:1.6s]" />}
+        <Receipt className="relative size-[18px]" />
+      </span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="flex items-center gap-1 text-[12px] text-(--vr-muted)">{owed ? t("To pay") : paid ? t("Paid in full") : t("Your bill")}<ChevronRight className="size-3.5" /></span>
         <span className={cn("block truncate text-[17px] font-semibold tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? m!.balance : m?.total ?? 0)}</span>
       </span>
       {owed ? (
-        <span className="relative inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13.5px] font-semibold text-(--vr-ink) shadow-[0_10px_22px_-12px_rgba(255,160,60,0.95)]">
-          {/* A soft blinking ring: there is something to pay (owner, 2026-12-18). Still for reduced motion. */}
-          <span aria-hidden className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-(--vr-gold)/70 motion-safe:animate-ping [animation-duration:1.8s]" />
+        <span className="inline-flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-(--vr-gold-ink)">
           {info.pay?.live ? <><Loader2 className="size-4 animate-spin motion-reduce:animate-none" />{t("On its way")}</> : <>{t("Pay now")}<ArrowRight className="size-4" /></>}
         </span>
       ) : paid ? (
-        <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-4 text-[13px] font-semibold text-emerald-700 ring-1 ring-emerald-200"><Check className="size-4" />{t("View receipt")}</span>
+        <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-emerald-700"><Check className="size-4" />{t("View receipt")}</span>
       ) : null}
     </Link>
   );
