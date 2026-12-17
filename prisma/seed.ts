@@ -84,7 +84,12 @@ const REVENUE_CATEGORIES = [
 
 
 async function main() {
-  await db.hotelSettings.upsert({ where: { id: 1 }, update: {}, create: { id: 1, spinEnabled: true, receptionHours: null } });
+  await db.hotelSettings.upsert({ where: { id: 1 }, update: {}, create: {
+    id: 1, spinEnabled: true, receptionHours: null,
+    // Reception's two lines (client, 2026-12-17): both take WhatsApp; the first is shown for calls, the second for WhatsApp.
+    // The manager's line (0677808005) is for staff only and is not put on the website.
+    phone: "+255 677 808 002", whatsapp: "+255 656 167 740",
+  } });
 
   const known = new Set((await db.permission.findMany({ select: { code: true } })).map((p) => p.code));
   const newPermissionCodes = new Set(Object.keys(PERMISSIONS).filter((c) => !known.has(c)));
