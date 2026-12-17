@@ -203,6 +203,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
 
   const recommended = menu.recommended.map((k) => byKey.get(k)?.e).filter((e): e is RestaurantEntry => !!e);
   const orderingOn = canOrder;
+  const pick = top ? null : ([...menu.sections.filter((x) => !x.drink && x.slug !== "breakfast").flatMap((x) => x.entries), ...recommended].find((e) => e.cut && orderable(e)) ?? recommended.find((e) => e.image) ?? null);
 
   return (
     <main className={cn("vr relative min-h-svh overflow-x-clip bg-(--vr-bg) pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-(--vr-ink) lg:pb-16")}>
@@ -235,7 +236,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
       </header>
 
       <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:px-10">
-        {top ?? <Banner status={status} place={place} dishes={[...recommended, ...menu.sections.flatMap((x) => x.entries)].filter((e) => e.cut || e.image).slice(0, 40)} />}
+        {top ?? <Hello status={status} place={place} name={who?.name ?? null} />}
         {!top && place.kind === "room" && <RoomBar place={place} />}
         {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
         {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-xl bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}
@@ -280,6 +281,8 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
                 </div>
               </nav>
             )}
+
+            {!needle && pick && <OfferCard e={pick} orderingOn={orderingOn} onOpen={() => setOpenKey(pick.key)} />}
 
             {/* Recommended */}
             {!needle && recommended.length > 0 && (
@@ -395,30 +398,45 @@ function SectionIcon({ slug, drink, className }: { slug: string; drink: boolean;
   return <Icon className={className} strokeWidth={1.7} aria-hidden />;
 }
 
-function Banner({ status, place, dishes }: { status: AppStatus; place: AppPlace; dishes: RestaurantEntry[] }) {
+/** The top of the menu: a hello and one line, no card — the way a good food app opens. */
+function Hello({ status, place, name }: { status: AppStatus; place: AppPlace; name: string | null }) {
   const t = useT();
-  const hero = dishes.find((e) => e.cut) ?? dishes.find((e) => e.image) ?? null;
-  const toMenu = () => document.getElementById("menu-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
-    <section className="relative mt-2 overflow-hidden rounded-[22px] bg-(--vr-dark) text-white shadow-[0_22px_44px_-26px_rgba(11,18,36,0.9)]">
+    <section className="pt-2">
+      <p className="flex flex-wrap items-center gap-x-1.5 text-[13.5px] text-(--vr-muted)">
+        <span className="font-medium text-(--vr-ink)">{name ? t("Hi, {name}", { name: name.split(" ")[0] }) : t("Welcome")}</span>
+        <span aria-hidden>·</span>
+        <span>{placeLine(place, t)}</span>
+        <span aria-hidden>·</span>
+        <span className="inline-flex items-center gap-1"><span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-500" : "bg-(--vr-muted)/50")} />{status.open ? t("Open now") : t("Closed for orders")}</span>
+      </p>
+      <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[38px]">{t("Good food.")}<br /><span className="text-(--vr-gold-ink)">{t("Good moments.")}</span></h1>
+    </section>
+  );
+}
+
+/** One dish the kitchen is proud of, as a dark card under the categories: words and a gold button left, the dish right. */
+function OfferCard({ e, orderingOn, onOpen }: { e: RestaurantEntry; orderingOn: boolean; onOpen: () => void }) {
+  const t = useT();
+  const words = e.name.split(" ");
+  const last = words.length > 1 ? words.pop() : null;
+  return (
+    <section className="relative mt-4 overflow-hidden rounded-[22px] bg-(--vr-dark) text-white shadow-[0_22px_44px_-26px_rgba(11,18,36,0.9)]">
       <span aria-hidden className="absolute -right-10 -top-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(255,170,70,0.35),transparent_65%)]" />
-      <div className="relative grid min-h-[178px] grid-cols-[1fr_44%] items-center sm:min-h-[210px]">
+      <div className="relative grid min-h-[168px] grid-cols-[1fr_46%] items-center sm:min-h-[200px]">
         <div className="py-5 pl-5 pr-1">
-          <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/75">
-            <span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />
-            {status.open ? t("Open now") : t("Closed for orders")}{status.prepMinutes ? ` · ${t("~{n} min", { n: status.prepMinutes })}` : ""}
-          </p>
-          <h1 className="mt-2 font-display text-[23px] font-semibold leading-[1.08] sm:text-[28px]">{t("Good food.")}<br /><span className="text-(--vr-gold)">{t("Good moments.")}</span></h1>
-          <p className="mt-2 flex items-center gap-1.5 truncate text-[12px] text-white/70"><PlaceIcon place={place} className="size-3.5 shrink-0 text-(--vr-gold)" />{placeLine(place, t)}</p>
-          <button type="button" onClick={toMenu} className="mt-3.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13px] font-semibold text-(--vr-ink) shadow-[0_8px_20px_-8px_rgba(255,170,70,0.9)] transition hover:brightness-105">
-            {t("See the menu")}<ArrowRight className="size-3.5" />
+          <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/75"><ChefHat className="size-3.5 text-(--vr-gold)" />{t("Chef's pick")}</p>
+          <h2 className="mt-1.5 line-clamp-3 font-display text-[21px] font-semibold leading-[1.1] sm:text-[26px]">{words.join(" ")}{last && <> <span className="text-(--vr-gold)">{last}</span></>}</h2>
+          <p className="mt-1 text-[12.5px] tabular-nums text-white/70">{e.options.length > 1 ? t("from {price}", { price: tzs(fromPrice(e)) }) : tzs(fromPrice(e))}</p>
+          <button type="button" onClick={onOpen} className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13px] font-semibold text-(--vr-ink) shadow-[0_8px_20px_-8px_rgba(255,170,70,0.9)] transition hover:brightness-105">
+            {orderingOn ? t("Order now") : t("View")}<ArrowRight className="size-3.5" />
           </button>
         </div>
-        <div className="relative h-full min-h-[178px]">
-          {hero?.cut
-            ? <Image src={hero.cut} alt="" fill preload sizes="200px" className="scale-[1.12] object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,0.55)]" />
-            : hero?.image && <Image src={hero.image} alt="" fill preload sizes="200px" className="object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]" />}
-        </div>
+        <button type="button" onClick={onOpen} aria-label={t("{name} — details", { name: e.name })} className="relative h-full min-h-[168px]">
+          {e.cut
+            ? <Image src={e.cut} alt="" fill preload sizes="200px" className="scale-[1.12] object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,0.55)]" />
+            : e.image && <Image src={e.image} alt="" fill preload sizes="200px" className="object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]" />}
+        </button>
       </div>
     </section>
   );
