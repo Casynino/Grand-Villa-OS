@@ -94,6 +94,7 @@ async function main() {
     // Reception's two lines (client, 2026-12-17): both take WhatsApp; the first is shown for calls, the second for WhatsApp.
     // The manager's line (0677808005) is for staff only and is not put on the website.
     phone: "+255 677 808 002", whatsapp: "+255 656 167 740",
+    email: "info@thegrandvillahotels.co.tz",
   } });
 
   const known = new Set((await db.permission.findMany({ select: { code: true } })).map((p) => p.code));
