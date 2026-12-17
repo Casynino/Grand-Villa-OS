@@ -64,12 +64,17 @@ const PAYMENT_METHODS = [
   ["CASH", "Cash"], ["BANK", "Bank transfer"], ["MOBILE_MONEY", "Mobile money"], ["CARD", "Card"], ["OTHER", "Other"],
 ] as const;
 
-/** Where money is kept. The hotel's own bank and Lipa numbers are typed in Staff → Finance → Accounts (none are known yet). */
+/**
+ * Where money is kept. The hotel takes cash, its two Lipa numbers and nTZS (client, 2026-12-17, from the Lipa stands at
+ * reception). It has no bank account or card machine for guests yet, so those two are kept but do not take payments;
+ * the administrator switches them on in Staff → Finance → Accounts when the hotel has them.
+ */
 const MONEY_ACCOUNTS: { code: string; name: string; kind: "CASH" | "BANK" | "MOBILE_MONEY" | "CARD" | "PETTY_CASH" | "OTHER"; number?: string; holder?: string; payments?: boolean; expenses?: boolean }[] = [
   { code: "CASH_DRAWER", name: "Cash", kind: "CASH" },
-  { code: "MOBILE_MONEY", name: "Mobile money", kind: "MOBILE_MONEY" },
-  { code: "BANK", name: "Bank account", kind: "BANK" },
-  { code: "CARD", name: "Card terminal", kind: "CARD", expenses: false },
+  { code: "MOBILE_MONEY", name: "Lipa Tigo Pesa", kind: "MOBILE_MONEY", number: "16725745", holder: "GRAND VILLA MAKUMBUSHO" },
+  { code: "LIPA_MPESA", name: "Lipa M-Pesa", kind: "MOBILE_MONEY", number: "54938000", holder: "GRAND VILLA HOTEL MAKUMBUSHO" },
+  { code: "BANK", name: "Bank account", kind: "BANK", payments: false },
+  { code: "CARD", name: "Card terminal", kind: "CARD", payments: false, expenses: false },
   { code: "PETTY_CASH", name: "Petty cash", kind: "PETTY_CASH", payments: false },
   { code: "OTHER", name: "Other", kind: "OTHER" },
 ];
@@ -173,7 +178,7 @@ async function main() {
   const accountId = new Map((await db.moneyAccount.findMany({ select: { id: true, code: true } })).map((a) => [a.code, a.id]));
   for (const [i, [c, name]] of PAYMENT_METHODS.entries()) {
     const acct = accountId.get(METHOD_ACCOUNT[c]) ?? null;
-    const m = await db.paymentMethod.upsert({ where: { code: c }, update: {}, create: { code: c, name, sortOrder: i, accountId: acct } });
+    const m = await db.paymentMethod.upsert({ where: { code: c }, update: {}, create: { code: c, name, sortOrder: i, accountId: acct, isActive: c !== "BANK" && c !== "CARD" } });
     if (!m.accountId && acct) await db.paymentMethod.update({ where: { id: m.id }, data: { accountId: acct } });
   }
   // Restaurant & bar menu (create only — prices and items are edited in the app afterwards).
