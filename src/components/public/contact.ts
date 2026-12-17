@@ -2,8 +2,10 @@ import type { HotelSettings } from "@/generated/prisma/client";
 import { formatMinutes } from "@/lib/time/business-date";
 import { DEFAULT_CONTENT } from "./content";
 
+/** The hotel's phone may hold two numbers ("+255 677 808 002 / +255 656 167 740"): a call button rings the first. */
 export function telHref(phone: string): string {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const first = phone.split(/\s*(?:[/,;]|\bor\b)\s*/)[0] ?? phone;
+  return `tel:${first.replace(/[^\d+]/g, "")}`;
 }
 
 export function whatsappHref(number: string, text?: string): string {

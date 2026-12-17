@@ -92,9 +92,9 @@ const REVENUE_CATEGORIES = [
 async function main() {
   await db.hotelSettings.upsert({ where: { id: 1 }, update: {}, create: {
     id: 1, spinEnabled: true, receptionHours: null,
-    // Contacts (client, 2026-12-17): reception 0677808002 and 0656167740 for calls; the hotel's WhatsApp is the manager's
-    // line, 0677808005. One call number fits here: reception's first line.
-    phone: "+255 677 808 002", whatsapp: "+255 677 808 005",
+    // Contacts (client, 2026-12-17): reception's two lines for calls (a call button rings the first); the hotel's WhatsApp
+    // is the manager's line, 0677808005.
+    phone: "+255 677 808 002 / +255 656 167 740", whatsapp: "+255 677 808 005",
     email: "info@thegrandvillahotels.co.tz",
   } });
 
