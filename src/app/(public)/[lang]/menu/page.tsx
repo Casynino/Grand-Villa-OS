@@ -5,11 +5,9 @@ import { publicMenu } from "@/server/services/restaurant";
 import { onlinePayAvailable } from "@/server/services/online-pay";
 import { mediaUrl } from "@/server/services/media";
 import { getSiteContent } from "@/server/services/site-content";
-import { cn } from "@/lib/utils";
 import { MenuBrowser } from "@/components/public/menu-browser";
 import { telHref, whatsappHref } from "@/components/public/contact";
-import { TextLink, typeScale } from "@/components/public/kit";
-import { PageTop } from "@/components/public/page-top";
+import { TextLink } from "@/components/public/kit";
 import { DiningStrip } from "@/components/public/dining/dining-strip";
 import { diningHours } from "@/components/public/dining/facts";
 import { buildMenuSections, menuPhotoCredits } from "@/components/public/dining/menu-data";
@@ -43,9 +41,7 @@ export default async function MenuPage({ params, searchParams }: PageProps<"/[la
   const sections = buildMenuSections(cats, mediaUrl);
   return (
     <div data-house="dining" data-tone="paper">
-      <PageTop id="menu-title" title={t("The menu")} className="max-lg:bg-[var(--pub-paper)] max-lg:pb-2 max-lg:pt-[calc(var(--pub-header-h)+1.25rem)] lg:pb-12">
-        <p className={cn(typeScale.lede, "text-pub-muted max-lg:hidden")}>{t("Choose a section, add what you like, and send your order from here.")}</p>
-      </PageTop>
+      <h1 className="sr-only">{t("The menu")}</h1>
       <MenuBrowser sections={sections} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} initialItem={typeof item === "string" ? item : null} online={await onlinePayAvailable("restaurant", s)} />
       <DiningStrip
         hours={diningHours(s)}

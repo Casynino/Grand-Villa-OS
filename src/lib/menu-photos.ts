@@ -178,3 +178,7 @@ export const SUPPLIED_MENU_PHOTOS: Record<string, SuppliedPhoto> = {
 
 /** Credit lookup by the photo's public path. */
 export const MENU_PHOTO_BY_FILE = new Map(Object.values(MENU_PHOTOS).map((p) => [p.file, p]));
+
+const CUTOUTS = new Set([...Object.values(MENU_PHOTOS), ...Object.values(SUPPLIED_MENU_PHOTOS)].map((p) => p.file));
+/** The same photo with only the food left (transparent around it), made for every photo of the menu set; none for a photo uploaded in the app. */
+export const menuCutout = (file: string) => (CUTOUTS.has(file) ? file.replace("/images/menu/", "/images/menu/cut/").replace(/(cut\/\w+)\/(?=[^/]+$)/, "$1-") : null);

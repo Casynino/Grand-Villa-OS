@@ -1,5 +1,5 @@
 import type { publicMenu } from "@/server/services/restaurant";
-import { MENU_PHOTO_BY_FILE, MENU_PHOTOS, type MenuPhoto } from "@/lib/menu-photos";
+import { MENU_PHOTO_BY_FILE, MENU_PHOTOS, menuCutout, type MenuPhoto } from "@/lib/menu-photos";
 import type { MenuEntry, MenuSection } from "../menu-browser";
 
 /**
@@ -35,7 +35,7 @@ export function buildMenuSections(cats: PublicMenu, urlOf: (m: { id: string; url
       const img = i.image?.isActive ? urlOf(i.image) : stock?.file ?? null;
       entries.push({
         key: `${c.slug}-${slug(base)}`, name: base, description: i.description, subcategory: i.subcategory,
-        image: img ? { src: img, alt: i.image?.altText || stock?.alt || base, stock: isStockPhoto(img) } : null, sizes: [size],
+        image: img ? { src: img, alt: i.image?.altText || stock?.alt || base, stock: isStockPhoto(img), cut: menuCutout(img) } : null, sizes: [size],
       });
     }
     return { id: c.id, slug: c.slug, name: c.name, description: c.description, kind: c.type === "DRINK" ? "DRINK" : "FOOD", bar: c.revenueKind === "BAR", entries };

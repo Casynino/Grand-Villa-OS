@@ -22,7 +22,7 @@ const catalog: Catalog = {
   "From TZS <b>{amount}</b>": "TZS <b>{amount}</b> 起",
   "drink": "款饮品",
   "drinks": "款饮品",
-  "Photos are illustrative — dishes and drinks are served the house way.": "图片仅供参考 — 菜品和饮品以本店实际出品为准。",
+  "Photos are illustrative, some cropped or cut out — dishes and drinks are served the house way.": "图片仅供参考，部分经裁剪或抠图 — 菜品和饮品以本店实际出品为准。",
   "Photo credits": "图片来源",
 
   // Room service band

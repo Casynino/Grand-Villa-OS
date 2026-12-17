@@ -27,7 +27,7 @@ export async function PhotoCredits({
     <details className={cn("group text-xs text-pub-muted", bare && className)}>
       <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-sm font-medium leading-relaxed text-pub-muted transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
         <span>
-          {t("Photos are illustrative — dishes and drinks are served the house way.")}{" "}
+          {t("Photos are illustrative, some cropped or cut out — dishes and drinks are served the house way.")}{" "}
           <span className="underline decoration-pub-line underline-offset-4 group-open:decoration-gold">{t("Photo credits")}</span>
         </span>
       </summary>

@@ -1043,3 +1043,7 @@ body:has(.vr-open) { overflow-x: clip; }
 :root[data-pub-theme="dark"]:has(.pub-site):not(:has([data-hero])) .tone-night { background: none; }
 @keyframes lamp { to { transform: translate3d(-9rem, 5rem, 0) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { :root:has(.pub-site) .pub-sky i { animation: none !important; } }
+
+/* The menu table (menu-table.tsx): steam over a hot dish, and the ring of light where it lands. */
+@keyframes menu-steam { 0% { opacity: 0; transform: translateY(0) scaleX(0.7); } 25% { opacity: 0.5; } 100% { opacity: 0; transform: translateY(-5.5rem) translateX(0.6rem) scaleX(1.5); } }
+@keyframes menu-land { 0%, 55% { opacity: 0; transform: scale(0.55); } 65% { opacity: 1; } 100% { opacity: 0; transform: scale(1.22); } }
