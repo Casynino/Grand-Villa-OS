@@ -18,10 +18,10 @@ import { historyDepth, telHref } from "./lib";
 export const card = "rounded-2xl bg-(--vr-card) ring-1 ring-(--vr-line)";
 export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
 export const input = "block h-12 w-full rounded-xl border border-(--vr-line) bg-white px-4 text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px] aria-invalid:border-rose-400";
-export const darkButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-(--vr-dark) font-semibold text-white transition hover:bg-black disabled:opacity-45";
-export const lightButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-(--vr-card) font-medium ring-1 ring-(--vr-ink)/25 transition hover:ring-(--vr-ink) disabled:opacity-45";
+export const darkButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-dark) font-semibold text-white transition hover:bg-black disabled:opacity-45";
+export const lightButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-card) font-medium ring-1 ring-(--vr-line) transition hover:ring-(--vr-ink) disabled:opacity-45";
 /** The one gold button of a screen (See rooms · Pay now / Send booking). */
-export const goldButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-(--vr-gold) font-semibold text-(--vr-ink) transition hover:brightness-105 active:brightness-95 disabled:opacity-50";
+export const goldButton = "inline-flex items-center justify-center gap-2 rounded-full bg-(--vr-gold) font-semibold text-(--vr-ink) transition hover:brightness-105 active:brightness-95 disabled:opacity-50";
 
 /**
  * The phone's Back closes an overlay (a room's sheet, the photo viewer) instead of leaving the step: `opened()` when it
