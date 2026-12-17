@@ -128,9 +128,9 @@ export function LoginScene({ children, welcome }: { children: React.ReactNode; w
         <div data-open={open || push !== null} inert={open || away} className="login-welcome pointer-events-auto flex flex-col items-center">
           {welcome}
           <button ref={opener} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}
-            className="group mt-6 inline-flex h-12 items-center gap-3 rounded-full bg-[#ffbe6b] pl-6 pr-1.5 text-[15px] font-semibold text-[#10172a] transition-colors duration-200 hover:bg-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            className="group mt-6 inline-flex min-h-12 items-center gap-3 border-b-2 border-[#ffbe6b] px-1 text-[17px] font-semibold text-white transition-colors duration-200 hover:text-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             {t("Sign in")}
-            <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-[#10172a] text-[#ffbe6b] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"><ArrowRight className="size-4" strokeWidth={2} /></span>
+            <ArrowRight className="size-[18px] text-[#ffbe6b] transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
       </main>

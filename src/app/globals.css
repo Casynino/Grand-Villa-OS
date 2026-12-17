@@ -910,7 +910,9 @@ html[data-staff].dark {
 /* Upright screens (Nino, 2026-12-17, from a real iPhone): the film is fitted to what is really visible between the browser's bars and stands on
    the bottom edge — the whole house, its door, the road and the cars — with the film's own night sky carried on above it. */
 @media (max-aspect-ratio: 1/1) {
-  .film { height: 100svh; background-color: #04113a; }
+  .film { height: 100svh; }
+  /* Only the layer that holds the picture: the windows layer over it must stay see-through. */
+  .film:has(picture) { background-color: #04113a; }
   .film-box { --ratio: 0.5625; width: 100cqw; top: auto; bottom: 0; translate: -50% 0; }
   /* A flight grows to the full screen on its way in, so it lands edge to edge on the photograph. */
   .film-box[data-flying] { transition: width 1.9s cubic-bezier(0.5, 0, 0.3, 1), opacity 200ms; }
