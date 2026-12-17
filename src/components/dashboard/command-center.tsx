@@ -13,33 +13,38 @@ const ago = (m: number, t: T) => (m < 60 ? t("{n} min", { n: m }) : m < 1440 ? (
 const STAGE: Record<string, string> = { PENDING: msg("New"), PREPARING: msg("Cooking"), READY: msg("Ready"), OUT_FOR_DELIVERY: msg("Serving") };
 
 /**
- * Management's live view, under the home's "Needs your attention" card: every department right now
- * (front desk, housekeeping, restaurant stages with their longest wait, tables, payments,
- * maintenance, stores) and what each member of staff has done today. Refreshes every minute.
+ * Management's live view: one line for each department — its name, and in a word or a number how it is. A quiet department stays quiet;
+ * the details (and amber) appear only when something is going on there. Refreshes every minute.
  */
 export async function LiveBoard({ data, time }: { data: CommandCenterData; time: string }) {
   const t = await getT();
   const { decisions, board } = data;
-  const fd = board.frontDesk, hk = board.housekeeping;
-  const tiles: { key: string; label: string; icon: LucideIcon; href: string; value: string; sub: string; warn?: boolean; body?: React.ReactNode }[] = [
-    { key: "fd", label: t("Front desk"), icon: ConciergeBell, href: "/staff/reservations", value: `${fd.inHouse}`, sub: fd.overdue ? t("in the hotel · {arriving} arriving · {overdue} overdue", { arriving: fd.arriving, overdue: fd.overdue }) : t("in the hotel · {arriving} arriving", { arriving: fd.arriving }), warn: fd.overdue > 0 || !fd.onDesk,
-      body: <p className="truncate text-[11px] text-muted-foreground">{board.frontDesk.onDesk ? <>{t("On desk:")} {board.frontDesk.onDeskShiftId
-        ? <Link href={`/staff/shifts/${board.frontDesk.onDeskShiftId}`} className="relative z-10 font-medium text-foreground underline-offset-2 hover:underline">{board.frontDesk.onDesk}</Link>
-        : <span className="font-medium text-foreground">{board.frontDesk.onDesk}</span>}</> : <span className="font-medium text-amber-600 dark:text-amber-400">{t("Nobody on shift")}</span>}</p> },
-    { key: "hk", label: t("Housekeeping"), icon: BrushCleaning, href: "/staff/rooms", value: `${hk.dirty + hk.cleaning}`, sub: t("to clean · {n} ready", { n: hk.ready }), warn: hk.longestDirty >= 45 || hk.longestCleaning >= 40,
-      body: <p className="truncate text-[11px] text-muted-foreground max-sm:hidden">{t("{n} cleaning", { n: hk.cleaning })}{hk.longestCleaning ? ` (${ago(hk.longestCleaning, t)})` : ""} · {t("{n} waiting", { n: hk.dirty })}{hk.longestDirty ? ` (${ago(hk.longestDirty, t)})` : ""}</p> },
-    { key: "rs", label: t("Restaurant"), icon: UtensilsCrossed, href: "/staff/restaurant", value: `${board.restaurant.reduce((sum, s) => sum + s.count, 0)}`, sub: t("orders running"), warn: decisions.some((d) => d.area === "Restaurant"),
-      body: (
-        <div className="grid grid-cols-4 gap-1 text-center">
-          {board.restaurant.map((s) => (
-            <span key={s.status} className="min-w-0"><span className="block text-sm font-semibold tabular-nums">{s.count}</span><span className="block truncate text-[9px] uppercase tracking-wide text-muted-foreground">{STAGE[s.status] && t.ctx("kitchen", STAGE[s.status])}</span>{s.count > 0 && <span className="block text-[10px] tabular-nums text-muted-foreground">{ago(s.oldest, t)}</span>}</span>
-          ))}
-        </div>
-      ) },
-    { key: "tb", label: t("Tables"), icon: Armchair, href: "/staff/restaurant/tables", value: `${board.tables.seated}`, sub: t("of {total} seated · {bill} asking to pay", { total: board.tables.total, bill: board.tables.bill }), warn: decisions.some((d) => d.area === "Tables") },
-    { key: "py", label: t("Payments"), icon: HandCoins, href: "/staff/restaurant", value: `${board.payments.toConfirm}`, sub: board.payments.toConfirm ? t("{amount} to confirm · {time}", { amount: formatTZS(board.payments.toConfirmAmount), time: ago(board.payments.oldest, t) }) : t("nothing waiting for reception"), warn: board.payments.oldest >= 60 },
-    { key: "mt", label: t("Maintenance"), icon: Wrench, href: "/staff/rooms", value: `${board.maintenance.rooms + board.maintenance.assets}`, sub: `${t.plural(board.maintenance.rooms, "{n} room", "{n} rooms")} · ${t.plural(board.maintenance.assets, "{n} asset", "{n} assets")}` },
-    { key: "st", label: t("Stores"), icon: Boxes, href: "/staff/inventory", value: `${board.stores.out + board.stores.low}`, sub: board.stores.waste ? t("{out} out · {low} low · {waste} waste to approve", { out: board.stores.out, low: board.stores.low, waste: board.stores.waste }) : t("{out} out · {low} low", { out: board.stores.out, low: board.stores.low }), warn: board.stores.out > 0 },
+  const fd = board.frontDesk, hk = board.housekeeping, pay = board.payments, tb = board.tables, st = board.stores;
+  const toClean = hk.dirty + hk.cleaning;
+  const orders = board.restaurant.reduce((sum, s) => sum + s.count, 0);
+  const broken = board.maintenance.rooms + board.maintenance.assets;
+  const short = st.out + st.low;
+  const longest = Math.max(0, ...board.restaurant.map((s) => (s.count > 0 ? s.oldest : 0)));
+  const onDesk = !fd.onDesk ? t("Nobody on shift") : fd.onDeskShiftId
+    ? <Link href={`/staff/shifts/${fd.onDeskShiftId}`} className="relative z-10 underline-offset-2 hover:underline">{fd.onDesk}</Link> : fd.onDesk;
+  const rows: { key: string; label: string; icon: LucideIcon; href: string; state: React.ReactNode; busy: boolean; detail?: React.ReactNode; warn?: boolean }[] = [
+    { key: "fd", label: t("Front desk"), icon: ConciergeBell, href: "/staff/reservations", busy: true, warn: fd.overdue > 0 || !fd.onDesk,
+      state: fd.overdue ? t("{n} overdue", { n: fd.overdue }) : onDesk, detail: fd.overdue ? onDesk : null },
+    { key: "hk", label: t("Housekeeping"), icon: BrushCleaning, href: "/staff/rooms", busy: toClean > 0, warn: hk.longestDirty >= 45 || hk.longestCleaning >= 40,
+      state: toClean ? t("{n} to clean", { n: toClean }) : t("All clean"),
+      detail: toClean ? [hk.cleaning > 0 && t("{n} cleaning", { n: hk.cleaning }), hk.dirty > 0 && t("{n} waiting", { n: hk.dirty }), ago(Math.max(hk.longestDirty, hk.longestCleaning), t)].filter(Boolean).join(" · ") : null },
+    { key: "rs", label: t("Restaurant"), icon: UtensilsCrossed, href: "/staff/restaurant", busy: orders > 0, warn: decisions.some((d) => d.area === "Restaurant"),
+      state: orders ? t.plural(orders, "{n} order", "{n} orders") : t("No orders"),
+      detail: orders ? [...board.restaurant.filter((s) => s.count > 0 && STAGE[s.status]).map((s) => `${s.count} ${t.ctx("kitchen", STAGE[s.status]).toLowerCase()}`), ago(longest, t)].join(" · ") : null },
+    { key: "tb", label: t("Tables"), icon: Armchair, href: "/staff/restaurant/tables", busy: tb.seated > 0, warn: decisions.some((d) => d.area === "Tables"),
+      state: t("{n} of {total} seated", { n: tb.seated, total: tb.total }), detail: tb.bill ? t("{n} asking to pay", { n: tb.bill }) : null },
+    { key: "py", label: t("Payments"), icon: HandCoins, href: "/staff/restaurant", busy: pay.toConfirm > 0, warn: pay.oldest >= 60,
+      state: pay.toConfirm ? t("{n} to confirm", { n: pay.toConfirm }) : t("Nothing waiting"), detail: pay.toConfirm ? `${formatTZS(pay.toConfirmAmount)} · ${ago(pay.oldest, t)}` : null },
+    { key: "mt", label: t("Maintenance"), icon: Wrench, href: "/staff/rooms", busy: broken > 0,
+      state: broken ? t("{n} to fix", { n: broken }) : t("All working"),
+      detail: broken ? `${t.plural(board.maintenance.rooms, "{n} room", "{n} rooms")} · ${t.plural(board.maintenance.assets, "{n} asset", "{n} assets")}` : null },
+    { key: "st", label: t("Stores"), icon: Boxes, href: "/staff/inventory", busy: short > 0 || st.waste > 0, warn: st.out > 0,
+      state: short ? t("{out} out · {low} low", { out: st.out, low: st.low }) : t("All in stock"), detail: st.waste ? t("{n} waste to approve", { n: st.waste }) : null },
   ];
 
   return (
@@ -49,16 +54,19 @@ export async function LiveBoard({ data, time }: { data: CommandCenterData; time:
         <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("Hotel right now")}</h2>
         <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />{t("Live · {time}", { time })}</p>
       </div>
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/60 xl:grid-cols-4">
-        {tiles.map((tile) => (
-          // The whole tile opens its page (a stretched link), so a link inside it — the front desk's shift — stays its own.
-          <div key={tile.key} className={cn("relative min-w-0 space-y-1 bg-card p-3.5 transition-colors hover:bg-muted/30 sm:space-y-1.5 sm:px-4 sm:py-3", tile.key === "rs" && "col-span-2",)}>
-            <p className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"><tile.icon className={cn("size-3.5", tile.warn ? "text-amber-500" : "")} /><Link href={tile.href} className="after:absolute after:inset-0">{tile.label}</Link>{tile.warn && <span className="size-1.5 rounded-full bg-amber-500" />}</p>
-            <p className="flex items-baseline gap-1.5"><span className="text-lg font-semibold tabular-nums sm:text-xl">{tile.value}</span><span className="line-clamp-2 min-w-0 text-[11px] leading-tight text-muted-foreground sm:line-clamp-1">{tile.sub}</span></p>
-            {tile.body}
-          </div>
+      <ul className="rounded-2xl border border-border/70 bg-card px-4 sm:px-5 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:grid-rows-4 lg:gap-x-12">
+        {rows.map((r) => (
+          // The whole line opens its page (a stretched link), so a link inside it — the front desk's shift — stays its own.
+          <li key={r.key} className="relative flex min-h-13 items-center gap-3 border-b border-border/50 py-2.5 last:border-0 lg:nth-4:border-0">
+            <r.icon className={cn("size-4 shrink-0", r.warn ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground")} aria-hidden="true" />
+            <Link href={r.href} className="shrink-0 text-sm after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring">{r.label}</Link>
+            <div className="ml-auto min-w-0 text-right">
+              <p className={cn("text-sm tabular-nums", r.warn ? "font-medium text-amber-600 dark:text-amber-400" : r.busy ? "font-medium text-foreground" : "text-muted-foreground")}>{r.state}</p>
+              {r.detail && <p className="mt-0.5 text-xs leading-snug tabular-nums text-muted-foreground">{r.detail}</p>}
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -75,7 +83,7 @@ export async function StaffToday({ data, today }: { data: CommandCenterData; tod
     <div>
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("Staff today")}</h2>
-        <Link href="/staff/activity" className="text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline">{t("All activity →")}</Link>
+        <Link href="/staff/activity" className="text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-gold">{t("All activity →")}</Link>
       </div>
       {activity.length === 0 ? <p className="rounded-2xl border border-border/70 bg-card px-4 py-5 text-sm text-muted-foreground">{t("Nobody has recorded any work yet today.")}</p> : (
         <div className="grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/60 sm:grid-cols-2 xl:grid-cols-4">

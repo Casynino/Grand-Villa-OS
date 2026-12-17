@@ -323,10 +323,10 @@ export async function OwnerOverview({ searchParams, basePath }: {
       <div id="business" className="scroll-mt-28">
         <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{periodKey === "today" ? t("The business · pick a period") : t("Money · {period}", { period: periodLabel })}</h2>
-          <nav aria-label={t("Period")} className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] sm:rounded-full sm:border sm:border-border sm:bg-card sm:p-1">
+          <nav aria-label={t("Period")} className="grid w-full grid-cols-5 gap-1 rounded-xl bg-muted p-1 sm:flex sm:w-max">
             {PERIODS.map((p) => (
               <Link key={p.key} href={`${basePath}?period=${p.key}`} aria-current={periodKey === p.key ? "page" : undefined}
-                className={cn("shrink-0 rounded-full px-3 py-2 text-xs font-medium transition-colors sm:py-1.5", periodKey === p.key ? "bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground sm:bg-transparent")}>
+                className={cn("truncate rounded-lg py-2.5 text-center text-[11px] font-medium transition-colors sm:px-3 sm:py-1.5 sm:text-xs", periodKey === p.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>
                 {t(p.label)}
               </Link>
             ))}
