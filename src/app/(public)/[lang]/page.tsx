@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { shareCard } from "@/lib/share-card";
 import { getSettings } from "@/server/settings";
 import { bookingWindow, listPublicRoomTypes, parseImages, publicStats, tonightAvailability, websitePricer } from "@/server/services/public-booking";
@@ -15,14 +17,16 @@ import { HotelJsonLd } from "@/components/public/hotel-jsonld";
 import { MAP_LINK_URL } from "@/components/public/site-config";
 import {
   Actions, Display, Heading, InfoList, Lede, LinkButton, MediaFrame, TextLink, containers, focusRing,
-  measure, rhythm, typeScale,
+  rhythm, typeScale,
 } from "@/components/public/kit";
 import { BookingSheet, HeroBookingBar } from "@/components/public/cinema/booking-bar";
 import { FilmHero, type FilmPlace } from "@/components/public/cinema/film-hero";
 import { Mosaic } from "@/components/public/home/mosaic";
-import { Cutout } from "@/components/public/home/stage";
-import { ClosingBand } from "@/components/public/closing-band";
-import { buildMenuSections, kitchenDishes } from "@/components/public/dining/menu-data";
+import { Drift, StepLine } from "@/components/public/home/drift";
+import { MovingRow } from "@/components/public/home/moving-row";
+import { ScrollWords } from "@/components/public/home/scroll-words";
+import { Reveal } from "@/components/public/reveal";
+import { buildMenuSections, popularDishes } from "@/components/public/dining/menu-data";
 import { RoomStages, type HomeRoom } from "@/components/public/home/room-rows";
 import { altZh } from "@/components/public/content.zh-CN";
 import { getT, pageLocale } from "@/i18n/server";
@@ -38,20 +42,26 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   };
 }
 
-/** The small numbered name above each block of the home page. */
-function Marker({ n, children }: { n: string; children: React.ReactNode }) {
+// The opening is a night picture, so the browser's own bars are night too (HeaderShell changes them once the page moves on).
+export const viewport: Viewport = { themeColor: "#050d22", viewportFit: "cover" };
+
+/** The name of a block, with its "see all" link on the same line. */
+function BlockHead({ id, title, href, link, className }: { id: string; title: string; href?: string; link?: string; className?: string }) {
   return (
-    <p className="flex items-center gap-3 text-[13px] font-medium text-pub-eyebrow">
-      <span className="tabular-nums text-pub-muted">{n}</span>
-      <span aria-hidden="true" className="h-px w-8 bg-pub-eyebrow/60" />
-      {children}
-    </p>
+    <div className={cn("flex items-end justify-between gap-6", className)}>
+      <Heading id={id} className="max-w-[20ch]">{title}</Heading>
+      {href && link && <TextLink href={href} className="shrink-0 -mb-2.5">{link}</TextLink>}
+    </div>
   );
 }
 
+/** One picture for each step of a stay. */
+const STEP_PHOTOS = ["blue-bed", "reception-hall", "plate", "amber-desk"];
+const FRAME = "overflow-hidden rounded-[14px]";
+
 /**
- * Home: the film of the house with its places to step into, the two kinds of room as stages, the kitchen, how a stay works, where the
- * hotel is, and an invitation to book. Everything that looks live is live: prices, rooms free tonight, dishes.
+ * Home: the film of the house with its windows to step into, a few words, the rooms as a pile of cards, the dishes people know in a row
+ * that moves with the scroll, how a stay works, the photographs, where the hotel is, and an invitation to book. Everything that looks live is live: prices, rooms free tonight, dishes.
  */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   await pageLocale(params);
@@ -103,12 +113,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   };
 
   const sections = buildMenuSections(cats, mediaUrl);
-  const dishes = kitchenDishes(cats, sections, 5);
+  const dishes = popularDishes(cats, sections, 8);
   const dishCount = sections.filter((x) => x.kind === "FOOD").reduce((n, x) => n + x.entries.length, 0);
 
   // The hotel's own photographs, once staff have uploaded some (the drawings never pose as a gallery here).
   // One of each part of the house in turn, so the wall is never eight beds in a row.
-  const shown = c.gallery.filter((g) => !g.src.startsWith("/images/villa/"));
+  const shown = c.gallery.filter((g) => !g.src.startsWith("/images/villa/") && !/\/(bathroom|shower|safe|towels)\b/.test(g.src) && g.src !== h.intro.insetImage.src && g.src !== h.intro.mainImage.src);
   const parts = [...new Set(shown.map((g) => g.category))].map((k) => shown.filter((g) => g.category === k));
   const photos = Array.from({ length: shown.length }, (_, i) => parts.flatMap((l) => l[i] ?? [])).flat().slice(0, 8).map((g) => ({ src: g.src, alt: g.alt, width: g.width ?? 1920, height: g.height ?? 1280 }));
   const meetingPhoto = (meeting ? parseImages(meeting.images)[0] : undefined) ?? ILLUSTRATIVE.meetingRoom.src;
@@ -140,7 +150,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     },
   ];
 
-  const band = "relative py-16 sm:py-20 lg:py-24";
+  const band = "relative py-12 sm:py-16 lg:py-24";
 
   const paused = (
     <div id="availability" className="mt-8 max-w-md scroll-mt-header">
@@ -166,56 +176,47 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         places={places}
         footer={bw.enabled ? <div id="availability" className="scroll-mt-header"><HeroBookingBar {...search} /></div> : undefined}
       >
-        <Display id="hero-title" className="lg:text-[clamp(3rem,5.1vw,6rem)]">
-          {f(h.hero.title)} {f(h.hero.titleAccent)}
+        <Display id="hero-title" className="text-[clamp(2.25rem,9.6vw,4.5rem)] leading-[1.04] lg:text-[clamp(3rem,4.4vw,5rem)]">
+          <span className="block">{f(h.hero.title)}</span> <span className="block text-[#ffc979]">{f(h.hero.titleAccent)}</span>
         </Display>
-        <p className="mt-4 max-w-[30rem] text-[15px] leading-relaxed text-white/85 max-sm:hidden sm:mt-6 sm:text-lg">{f(h.hero.intro)}</p>
+        <p className="mt-5 max-w-[27rem] text-[17px] leading-relaxed text-white/85 max-lg:hidden">{f(h.hero.intro)}</p>
         {bw.enabled ? <BookingSheet label={h.hero.primaryCta.label || t("Check availability")} className="mt-5 lg:hidden" {...search} /> : paused}
       </FilmHero>
 
       <div data-tone="paper" className="text-pub-fg">
-        <section aria-labelledby="house-title" className={band}>
-          <div className={cn(containers.page, "grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16")}>
-            <div className="lg:col-span-5">
-              <Marker n="01">{t("The hotel")}</Marker>
-              <Heading id="house-title" className="mt-5">{f(h.intro.title)} {f(h.intro.titleAccent)}</Heading>
-              <div className="mt-6 space-y-4">
-                {h.intro.paragraphs.map((p) => <p key={p} className={cn(typeScale.body, "text-pub-muted")}>{f(p)}</p>)}
+        <section aria-labelledby="house-title" className="relative pb-12 pt-16 sm:pb-16 sm:pt-24 lg:pb-24 lg:pt-32">
+          <div className={containers.page}>
+            <ScrollWords id="house-title" text={f(h.intro.title)} accent={f(h.intro.titleAccent)} className="max-w-[17ch] text-[clamp(1.75rem,7.6vw,3.75rem)] leading-[1.1] tracking-[-0.035em]" />
+            <div className="mt-10 grid grid-cols-12 gap-3 sm:gap-5 lg:mt-16 lg:gap-8">
+              <Drift by={26} className="col-span-7 lg:col-span-5">
+                <MediaFrame src={h.intro.insetImage.src} alt={h.intro.insetImage.alt} ratio="4/5" focal="50% 60%" sizes="(min-width: 1024px) 30rem, 58vw" className={FRAME} />
+              </Drift>
+              <Drift by={-22} className="col-span-5 self-end lg:col-span-3">
+                <MediaFrame src={h.intro.mainImage.src} alt={h.intro.mainImage.alt} ratio="3/4" focal="60% 50%" sizes="(min-width: 1024px) 18rem, 40vw" className={FRAME} />
+              </Drift>
+              <div className="col-span-12 mt-7 self-end lg:col-span-4 lg:mt-0 lg:pl-4">
+                <p className={cn(typeScale.body, "text-pub-muted")}>{f(h.intro.paragraphs[1] ?? h.intro.paragraphs[0] ?? "")}</p>
+                <dl className="mt-6 flex gap-8 sm:gap-12 lg:gap-8">
+                  {[
+                    { k: t("Rooms"), v: String(stats.rooms) },
+                    { k: t("Check-in"), v: bw.checkInTime },
+                    { k: t("Check-out"), v: bw.checkoutTime },
+                  ].map((x) => (
+                    <div key={x.k} className="flex flex-col-reverse">
+                      <dt className="mt-1 text-[13px] text-pub-muted">{x.k}</dt>
+                      <dd className="font-display text-[1.5rem] leading-none tabular-nums tracking-[-0.03em]">{x.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Actions className="mt-5"><TextLink href="/hotel">{t("About the hotel")}</TextLink></Actions>
               </div>
-              <dl className="mt-8 grid grid-cols-3 border-y border-pub-line">
-                {[
-                  { k: t("Rooms"), v: String(stats.rooms) },
-                  { k: t("Check-in"), v: t("From {time}", { time: bw.checkInTime }) },
-                  { k: t("Check-out"), v: t("By {time}", { time: bw.checkoutTime }) },
-                ].map((x, i) => (
-                  <div key={x.k} className={cn("py-4", i > 0 && "border-l border-pub-line pl-4 sm:pl-5")}>
-                    <dt className="text-[13px] text-pub-muted">{x.k}</dt>
-                    <dd className="font-display mt-1 text-lg tracking-[-0.02em] sm:text-xl">{x.v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Actions className={rhythm.beforeActions}><TextLink href="/hotel">{t("About the hotel")}</TextLink></Actions>
-            </div>
-            <div className="relative lg:col-span-7">
-              <div aria-hidden="true" className="absolute -top-3 right-0 h-20 w-20 translate-x-3 border-r border-t border-pub-eyebrow/70 max-sm:hidden" />
-              <MediaFrame src={h.intro.insetImage.src} alt={h.intro.insetImage.alt} ratio="4/5" ratioSm="5/6" focal="50% 60%" sizes="(min-width: 1024px) 30rem, 76vw" className="ml-auto w-[76%] overflow-hidden rounded-[4px] sm:w-[70%]" />
-              <MediaFrame src={h.intro.mainImage.src} alt={h.intro.mainImage.alt} ratio="4/3" focal="60% 50%" sizes="(min-width: 1024px) 20rem, 48vw" className="absolute! bottom-8 left-0 w-[48%] overflow-hidden rounded-[4px] outline outline-[6px] outline-[var(--pub-paper)] sm:bottom-12 sm:w-[44%]" />
             </div>
           </div>
         </section>
 
         <section id="rooms" aria-labelledby="rooms-title" className={cn(band, "scroll-mt-header")}>
           <div className={containers.page}>
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-5 lg:mb-12">
-              <div>
-                <Marker n="02">{t("Rooms")}</Marker>
-                <Heading id="rooms-title" className="mt-5 max-w-[18ch]">{h.rooms.title}</Heading>
-              </div>
-              <div className="max-w-sm">
-                <p className={cn(typeScale.body, "text-pub-muted")}>{f(h.rooms.intro)}</p>
-                <TextLink href="/rooms" className="mt-2">{t("Compare all rooms")}</TextLink>
-              </div>
-            </div>
+            <BlockHead id="rooms-title" title={t("Rooms")} href="/rooms" link={t("See all")} className="mb-5 lg:mb-8" />
             {rooms.length > 0 ? (
               <RoomStages rooms={rooms} />
             ) : (
@@ -229,57 +230,60 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* The kitchen, a panel in the deep red of its own walls. */}
-        <section id="dining" aria-labelledby="dining-title" className={cn(band, "scroll-mt-header")}>
-          <div className={containers.page}>
-            <div data-tone="night" className="relative isolate grid overflow-hidden rounded-[4px] bg-[#4a0f1e] text-pub-fg lg:grid-cols-12">
-              <div className="relative z-10 p-6 sm:p-10 lg:col-span-6 lg:p-14">
-                <Marker n="03">{t("Restaurant")}</Marker>
-                <Heading id="dining-title" className="mt-5">{h.restaurant.title} {h.restaurant.titleAccent}</Heading>
-                <p className={cn(typeScale.body, "mt-4 max-w-[28rem] text-white/85")}>{f(h.restaurant.body)}</p>
-                <ul className="mt-7 border-t border-white/25">
-                  {dishes.map((d) => (
-                    <li key={d.key} className="border-b border-white/25">
-                      <Link href={`/menu?item=${d.key}`} className={cn("flex min-h-12 items-baseline justify-between gap-5 py-3 transition-colors duration-200 hover:text-pub-eyebrow", focusRing)}>
-                        <span className="font-display text-[1.0625rem] tracking-[-0.02em]">{t(d.name)}</span>
-                        <span className="shrink-0 text-sm tabular-nums text-white/80">{d.from ? t("From {price}", { price: formatTZS(d.price) }) : formatTZS(d.price)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Actions className={rhythm.beforeActions}>
-                  <LinkButton href="/menu">{dishCount > 0 ? t("See all {n} dishes", { n: dishCount }) : t("Explore the menu")}</LinkButton>
-                  <TextLink href={h.bar.cta.href}>{h.bar.cta.label}</TextLink>
-                </Actions>
-              </div>
-              <div className="relative lg:col-span-6">
-                <Cutout src="/images/cut/plate.webp" width={1500} height={1242} sizes="(min-width: 1024px) 42rem, 100vw" from={0.97} to={1.03} drift={2} className="plate -mb-2 ml-auto w-[96%] lg:absolute lg:-right-[6%] lg:bottom-0 lg:mb-0 lg:w-[112%]" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="stay-title" className={band}>
-          <div className={containers.page}>
-            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
-              <div>
-                <Marker n="04">{t("Your stay")}</Marker>
-                <Heading id="stay-title" className="mt-5 max-w-[18ch]">{h.experience.title}</Heading>
-              </div>
-              <p className={cn(typeScale.body, "max-w-sm text-pub-muted")}>{h.experience.intro}</p>
-            </div>
-            <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
-              <MediaFrame src="/images/hotel/amber-view.webp" alt={alt(photo("/images/hotel/amber-view.webp").alt)} ratio="16/10" ratioLg="4/5" sizes="(min-width: 1024px) 24rem, 100vw" className="overflow-hidden rounded-[4px] lg:col-span-4" />
-              <ol className="grid content-start border-t border-pub-line sm:grid-cols-2 lg:col-span-8">
-                {h.experience.features.map((x, i) => (
-                  <li key={x.title} className={cn("border-b border-pub-line py-7 sm:py-9", i % 2 === 0 ? "sm:pr-8" : "sm:border-l sm:pl-8")}>
-                    <span aria-hidden="true" className="font-display text-[2rem] leading-none tabular-nums tracking-[-0.04em] text-pub-eyebrow">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className={cn(typeScale.item, "mt-5")}>{x.title}</h3>
-                    <p className="mt-2 max-w-[26rem] text-[15px] leading-relaxed text-pub-muted">{f(x.body)}</p>
+        {/* Food sells itself with pictures: the row travels past while the page is scrolled. */}
+        {dishes.length > 0 && (
+          <section id="dining" aria-labelledby="dining-title" className={cn(band, "scroll-mt-header")}>
+            <div className={containers.page}>
+              <MovingRow label={t("Popular dishes")} intro={<BlockHead id="dining-title" title={t("Popular dishes")} href="/menu" link={t("Full menu")} />}>
+                {dishes.map((d) => (
+                  <li key={d.key} className="dish-card shrink-0">
+                    <Link href={`/menu?item=${d.key}`} className={cn("group block rounded-[14px]", focusRing)}>
+                      <span className="relative block aspect-[4/5] overflow-hidden rounded-[14px] bg-pub-raised">
+                        <Image src={d.image.src} alt={t(d.image.alt)} fill sizes="(min-width: 1024px) 20rem, 60vw" className="object-cover transition-transform duration-700 ease-pub group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                      </span>
+                      <span className="mt-3 block font-display text-[1.0625rem] leading-tight tracking-[-0.02em]">{t(d.name)}</span>
+                      <span className="mt-1 block text-sm tabular-nums text-pub-muted">{d.from ? t("From {price}", { price: formatTZS(d.price) }) : formatTZS(d.price)}</span>
+                    </Link>
                   </li>
                 ))}
-              </ol>
+                <li className="dish-card shrink-0">
+                  <Link href="/menu" className={cn("group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[14px] p-5 text-white", focusRing)}>
+                    <Image src="/images/hotel/restaurant.webp" alt="" fill sizes="(min-width: 1024px) 20rem, 60vw" className="object-cover transition-transform duration-700 ease-pub group-hover:scale-[1.05] motion-reduce:transition-none" />
+                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(7_12_28/0.9),rgb(7_12_28/0.35))]" />
+                    <span className="relative font-display text-[1.25rem] leading-tight tracking-[-0.025em]">{dishCount > 0 ? t("See all {n} dishes", { n: dishCount }) : t("Explore the menu")}</span>
+                    <ArrowRight aria-hidden="true" className="relative mt-3 size-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={1.6} />
+                  </Link>
+                </li>
+              </MovingRow>
             </div>
+          </section>
+        )}
+
+        <section aria-labelledby="stay-title" className={band}>
+          <div className={cn(containers.page, "lg:grid lg:grid-cols-12 lg:gap-16")}>
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-[calc(var(--pub-header-h)+3rem)]">
+                <Heading id="stay-title" className="max-w-[16ch]">{h.experience.title}</Heading>
+                <p className={cn(typeScale.body, "mt-3 max-w-sm text-pub-muted")}>{h.experience.intro}</p>
+                <MediaFrame src="/images/hotel/amber-view.webp" alt={alt(photo("/images/hotel/amber-view.webp").alt)} ratio="4/3" sizes="28rem" className={cn(FRAME, "mt-8 max-lg:hidden")} />
+              </div>
+            </div>
+            <StepLine className="mt-7 lg:col-span-7 lg:mt-0">
+              {h.experience.features.map((x, i) => (
+                <li key={x.title} className="relative pl-8 sm:pl-12">
+                  <span aria-hidden="true" className="absolute left-0 top-1/2 size-[15px] -translate-y-1/2 rounded-full border-[4px] border-pub-eyebrow bg-[var(--pub-paper)]" />
+                  <Reveal className="flex items-center gap-4 rounded-[14px] border border-pub-line bg-pub-raised p-3 sm:gap-6 sm:p-4">
+                    <span className="relative block size-[5.25rem] shrink-0 overflow-hidden rounded-[10px] sm:size-32">
+                      <Image src={`/images/hotel/${STEP_PHOTOS[i % STEP_PHOTOS.length]}.webp`} alt="" fill sizes="8rem" className="object-cover" />
+                    </span>
+                    <span className="min-w-0 pr-1">
+                      <h3 className={typeScale.item}>{x.title}</h3>
+                      <p className="mt-1 text-sm leading-snug text-pub-muted sm:mt-2 sm:text-[15px] sm:leading-relaxed">{f(x.body)}</p>
+                    </span>
+                  </Reveal>
+                </li>
+              ))}
+            </StepLine>
           </div>
         </section>
 
@@ -309,55 +313,40 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         {photos.length > 2 && (
           <section aria-labelledby="gallery-title" className={band}>
             <div className={containers.page}>
-              <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mb-10">
-                <div>
-                  <Marker n="05">{t("Gallery")}</Marker>
-                  <Heading id="gallery-title" className="mt-5">{h.gallery.title}</Heading>
-                </div>
-                <TextLink href="/gallery">{t("Open the gallery")}</TextLink>
-              </div>
+              <BlockHead id="gallery-title" title={t("Gallery")} href="/gallery" link={t("See all")} className="mb-5 lg:mb-8" />
               <Mosaic images={photos} label={t("Photographs of the hotel")} />
             </div>
           </section>
         )}
 
         <section aria-labelledby="location-title" className={band}>
-          <div className={cn(containers.page, "grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16")}>
-            <div className="relative lg:col-span-6">
-              <div aria-hidden="true" className="absolute -bottom-3 left-0 h-20 w-20 -translate-x-3 border-b border-l border-pub-eyebrow/70 max-sm:hidden" />
-              <MediaFrame src={ILLUSTRATIVE.darCityAerial.src} alt={alt(ILLUSTRATIVE.darCityAerial.alt)} ratio="4/3" sizes="(min-width: 1024px) 36rem, 100vw" className="overflow-hidden rounded-[4px]" />
-            </div>
-            <div className="lg:col-span-6">
-              <Marker n="06">{t("Find us")}</Marker>
-              <Heading id="location-title" className="mt-5 max-w-[16ch]">{f(h.location.title)}</Heading>
-              {h.location.points.map((p) => (
-                <p key={p.title} className={cn(typeScale.body, measure.body, "mt-4 text-pub-muted")}>{f(p.body)}</p>
-              ))}
-              <div className="mt-8 max-w-[34rem] border-t border-pub-line pt-6">
-                <h3 className={typeScale.item}>{h.arrival.title}</h3>
-                <p className={cn(typeScale.body, "mt-2 text-pub-muted")}>{f(h.arrival.body)}</p>
+          <div className={containers.page}>
+            <div data-tone="night" className={cn(FRAME, "relative isolate flex min-h-[27rem] flex-col justify-end text-pub-fg lg:min-h-[32rem]")}>
+              <MediaFrame src={ILLUSTRATIVE.darCityAerial.src} alt={alt(ILLUSTRATIVE.darCityAerial.alt)} ratio="fill" parallax={6} sizes="(min-width: 1280px) 73rem, 100vw" />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(7_12_28/0.94)_0%,rgb(7_12_28/0.66)_42%,rgb(7_12_28/0.05)_80%)]" />
+              <div className="relative p-5 sm:p-10 lg:p-14">
+                <Heading id="location-title" className="max-w-[16ch]">{f(h.location.title)}</Heading>
+                <p className={cn(typeScale.body, "mt-3 max-w-[30rem] text-white/80")}>{f(h.arrival.body)}</p>
+                <Actions className="mt-5">
+                  <LinkButton href={MAP_LINK_URL} target="_blank" rel="noopener noreferrer">
+                    {t("Directions")}<span className="sr-only"> {t("(opens Google Maps in a new tab)")}</span>
+                  </LinkButton>
+                  <TextLink href={h.arrival.cta.href}>{h.arrival.cta.label}</TextLink>
+                </Actions>
               </div>
-              <Actions className={rhythm.beforeActions}>
-                <LinkButton href={MAP_LINK_URL} target="_blank" rel="noopener noreferrer">
-                  {t("Directions")}<span className="sr-only"> {t("(opens Google Maps in a new tab)")}</span>
-                </LinkButton>
-                <TextLink href={h.arrival.cta.href}>{h.arrival.cta.label}</TextLink>
-              </Actions>
             </div>
           </div>
         </section>
       </div>
 
-      <ClosingBand image={h.cta.image.src} labelledBy="cta-title">
-        <Display as="h2" id="cta-title">
-          {h.cta.title} {h.cta.titleAccent}
-        </Display>
-        <Lede className={rhythm.afterHeading}>{f(h.cta.body)}</Lede>
-        <Actions className={rhythm.beforeActions}>
-          <LinkButton href="/book">{t("Book your stay")}</LinkButton>
-          <TextLink href="/contact">{t("Contact the hotel")}</TextLink>
-        </Actions>
-      </ClosingBand>
+      {/* The last word, on the sky itself. */}
+      <section aria-labelledby="cta-title" data-tone="paper" className="px-5 pb-20 pt-10 text-center text-pub-fg sm:pb-28 sm:pt-16 lg:pb-36">
+        <Reveal className="flex flex-col items-center">
+          <Heading id="cta-title" className="text-[clamp(1.875rem,1.4rem+2.6vw,3.5rem)]">{h.cta.title} {h.cta.titleAccent}</Heading>
+          <p className={cn(typeScale.body, "mt-3 max-w-[24rem] text-pub-muted")}>{f(h.cta.body)}</p>
+          <LinkButton href="/book" size="lg" className="mt-6">{t("Book your stay")}</LinkButton>
+        </Reveal>
+      </section>
     </>
   );
 }

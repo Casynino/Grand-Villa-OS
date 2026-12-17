@@ -14,7 +14,7 @@ import { WorkAsPill } from "./work-as-pill";
  *   the full-width bar was too much; owner, 2026-11-05: a strip at the top of the phone was wrong — it belongs down at the bottom, like before). On a phone it
  *   floats just above the bottom tab bar and the page keeps room for it (see stripVars), so it never covers the last lines. The time left is in its tooltip.
  * - Everyone sees their own real name and role: beside the picture in the top bar from `xl`, the name alone at `lg` (the role is in the
- *   tooltip and in the side menu's account card), and in the bottom bar's Menu on a tablet or a phone. While a Developer works as
+ *   tooltip and in the side menu's account card), and in the phone's menu on a tablet or a phone. While a Developer works as
  *   someone, those show the PERSON being worked as.
  *
  * All of it is drawn on the server from the session (the account's role and the work-as record in the database, read on every request)
@@ -80,7 +80,7 @@ export function IdentityBanner({ identity, t, stopWorkAs, now }: {
  * Name and role beside the picture in the top bar. It never squeezes the date and the search:
  *  - from `xl` (wide screens): the name and the role, two short lines;
  *  - at `lg` (laptop, with the side menu open): the name only — the role is in the tooltip and in the side menu's account card;
- *  - below `lg` (tablet and phone): hidden — the bottom bar's Menu shows the name and the role.
+ *  - below `lg` (tablet and phone): hidden — the phone's menu shows the name and the role.
  * A Developer's role line is tinted with the strip's colour, so the two are never mistaken for an ordinary account's.
  */
 /** The role as it is written under a name: the Developer in its own console is just "Developer"; everyone else (and a Developer working as someone) their role. */
@@ -99,7 +99,7 @@ export function IdentityChip({ identity, t, className }: { identity: Identity; t
 
 /**
  * The same name and role as a small card in the side menu (laptop width only — from `xl` the top bar already shows both, and
- * below `lg` the side menu is not there: the bottom bar's Menu has its own account card). `children` is the picture.
+ * below `lg` the side menu is not there: the phone's menu has its own account card). `children` is the picture.
  * While a Developer works as someone the card shows that person and is not a link (their account page is theirs).
  */
 export function IdentityCard({ identity, t, className, children }: { identity: Identity; t: T; className?: string; children?: ReactNode }) {

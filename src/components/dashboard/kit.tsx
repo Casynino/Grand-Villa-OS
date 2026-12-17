@@ -276,7 +276,7 @@ export function SectionLabel({ title, href, linkLabel, count, t = englishT }: { 
       <h2 className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title}
         {count !== undefined && <span className={cn("rounded-full px-2 py-0.5 text-[11px] tracking-normal", count > 0 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700")}>{count}</span>}
       </h2>
-      {href && <Link href={href} className="text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline">{linkLabel ?? t("View all")} →</Link>}
+      {href && <Link href={href} className="-my-2.5 shrink-0 py-2.5 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-gold">{linkLabel ?? t("View all")} →</Link>}
     </div>
   );
 }
@@ -324,7 +324,7 @@ export function RoomsGlance({ total, parts, footer, href, title, unit, center, f
               <circle key={p.label} cx="55" cy="55" r={r} fill="none" stroke={p.color} strokeWidth="11" strokeDasharray={`${Math.max(0, lens[i] - 2)} ${c}`} strokeDashoffset={-offsets[i]} />
             ))}
           </svg>
-          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mt-1 text-[9px] font-medium uppercase leading-none tracking-[0.14em] text-white/55">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[10px] leading-none tabular-nums text-white/40">{center.sub}</p>}</div></div>
+          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mx-auto mt-1 max-w-[5.5rem] text-[0.5625rem] font-medium uppercase leading-none tracking-[0.08em] text-white/60">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[0.625rem] leading-none tabular-nums text-white/50">{center.sub}</p>}</div></div>
         </div>
         <ul className={cn("min-w-0 space-y-2 text-sm", format ? "w-full" : "flex-1")}>
           {parts.map((p) => (

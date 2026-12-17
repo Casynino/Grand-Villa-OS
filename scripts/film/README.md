@@ -17,3 +17,5 @@ THREE=/tmp/three/node_modules/three node scripts/film/render.mjs home landscape 
 `-l` is landscape, `-p` portrait (phones). `--still <0..1>` writes one picture instead of a film: use it for the covers.
 Rule for every video: the first frame is the cover (never a fade from black), the cover is embedded in the MP4 as `attached_pic`, and the loops
 keep their cover beside them as `.jpg` and `.webp`.
+
+The wet road is a mirror camera in `studio.js` (redrawn every 6th pass to keep renders quick). The `home` shot shifts the lens (`shift` in `scene.js`) so the building stands straight and fills the frame; after changing any camera, take the printed window positions from `setup` into `src/components/public/cinema/film-places.ts`.

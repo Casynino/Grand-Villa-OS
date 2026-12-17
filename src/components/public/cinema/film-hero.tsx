@@ -137,7 +137,7 @@ export function FilmHero({ places, labelledBy, children, footer }: {
   const here = places.find((p) => p.key === inside);
 
   return (
-    <section ref={root} aria-labelledby={labelledBy} data-tone="night" data-hero className="film relative isolate h-svh min-h-[36rem] overflow-hidden bg-night text-pub-fg">
+    <section ref={root} aria-labelledby={labelledBy} data-tone="night" data-hero className="film relative isolate h-svh min-h-[34rem] overflow-hidden supports-[height:100lvh]:h-lvh bg-night text-pub-fg">
       {/* The set: one box that always covers the screen, so the marks stay on their windows. */}
       <div aria-hidden={away} inert={away} data-push={push !== null} style={push ? { transformOrigin: `${push.x * 100}% ${push.y * 100}%` } : undefined} className="film-box absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <picture>
@@ -181,20 +181,17 @@ export function FilmHero({ places, labelledBy, children, footer }: {
         </div>
       )}
 
-      {/* Outside: the words, the places, the booking bar. */}
-      <div aria-hidden={away} inert={away} className={cn("film-words pointer-events-none absolute inset-0 flex flex-col transition-opacity duration-500 motion-reduce:transition-none", away && "opacity-0")}>
-        <div className={cn(containers.wide, "flex min-h-0 flex-1 flex-col pb-[max(1rem,env(safe-area-inset-bottom))] pt-header lg:pb-10")}>
-          <div className="pointer-events-auto mt-4 max-w-[46rem] sm:mt-8 lg:mt-auto lg:w-[49%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2.25rem]">{children}</div>
-          <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mb-8 lg:mt-10 lg:w-[42%] max-lg:landscape:w-[44%]">
-            <p className="mb-3 flex items-center gap-3 pl-1 text-[13px] font-medium text-[#ffc979]"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
-            <ul className="grid grid-cols-2 border-t border-white/25 ">
-              {places.map((p, i) => (
-                <li key={p.key} className={cn("border-white/20 odd:border-r", i < 2 && "border-b")}>
+      {/* Outside: a few words in the sky, the hint, and (on computers) the places and the booking bar. Laid out on the part of the screen that is always visible. */}
+      <div aria-hidden={away} inert={away} className={cn("film-words pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", away && "opacity-0")}>
+        <div className={cn(containers.wide, "flex h-svh min-h-[34rem] flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-header lg:pb-10")}>
+          <div className="pointer-events-auto mt-[4.5svh] max-w-[40rem] lg:mt-auto lg:w-[46%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2.25rem]">{children}</div>
+          <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mb-8 lg:mt-9 lg:w-[46%]">
+            <p className="flex items-center justify-center gap-3 text-[13px] font-medium text-white/90 lg:justify-start lg:pl-1"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
+            <ul className="flex gap-x-7 max-lg:sr-only lg:mt-3">
+              {places.map((p) => (
+                <li key={p.key}>
                   <Link href={p.action.href} onClick={go(p.key)} onPointerEnter={() => warm(p.key)} onPointerLeave={() => setLit(null)} onFocus={() => warm(p.key)} onBlur={() => setLit(null)}
-                    className={cn("group/place flex min-h-12 flex-col justify-center py-2 sm:min-h-15 sm:py-2.5 lg:min-h-18", i % 2 === 1 && "pl-4 lg:pl-6", motionCls.hover, focusRing)}>
-                    <span className="font-display text-[0.95rem] leading-tight tracking-[-0.02em] text-white transition-colors duration-200 group-hover/place:text-[#ffc979] lg:text-lg">{p.name}</span>
-                    <span className="mt-1 truncate text-[13px] text-white/70 max-sm:hidden">{p.price ?? t("Look inside")}</span>
-                  </Link>
+                    className={cn("inline-flex min-h-11 items-center text-[15px] font-medium text-white underline decoration-white/35 underline-offset-[6px] hover:text-[#ffc979] hover:decoration-current", motionCls.hover, focusRing)}>{p.name}</Link>
                 </li>
               ))}
             </ul>
@@ -218,10 +215,10 @@ export function FilmHero({ places, labelledBy, children, footer }: {
               <ArrowLeft className="size-5" strokeWidth={2} aria-hidden="true" /> {t("Step back outside")}
             </button>
           </div>
-          <div className={cn(containers.wide, "absolute inset-x-0 bottom-0 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pb-12")}>
+          <div className={cn(containers.wide, "absolute inset-x-0 bottom-[calc(100%-100svh)] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pb-12")}>
             <div className="mt-2 grid gap-5 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <p className={cn(typeScale.display, "text-white")}>{here.name}</p>
+                <p className={cn(typeScale.title, "text-white")}>{here.name}</p>
                 <p className="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-white/85 sm:text-lg">{here.line}</p>
                 {here.price && <p className={cn(typeScale.price, "mt-3 text-xl text-[#ffc979] sm:text-2xl")}>{here.price}</p>}
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -233,7 +230,7 @@ export function FilmHero({ places, labelledBy, children, footer }: {
                 <ul className="flex gap-2 lg:col-span-5 lg:justify-end">
                   {here.views.map((v, i) => (
                     <li key={v.src} className="min-w-0 flex-1 lg:max-w-32">
-                      <button type="button" aria-label={v.alt} aria-pressed={i === view} onClick={() => setView(i)} className={cn("relative block aspect-[4/3] w-full overflow-hidden outline-2 outline-offset-2 outline-transparent aria-pressed:outline-[#ffbe6b] hover:outline-white/60 focus-visible:outline-white", motionCls.hover)}>
+                      <button type="button" aria-label={v.alt} aria-pressed={i === view} onClick={() => setView(i)} className={cn("relative block aspect-[4/3] w-full overflow-hidden rounded-[8px] outline-2 outline-offset-2 outline-transparent aria-pressed:outline-[#ffbe6b] hover:outline-white/60 focus-visible:outline-white", motionCls.hover)}>
                         <Image src={v.src} alt="" fill sizes="130px" className="object-cover" />
                       </button>
                     </li>

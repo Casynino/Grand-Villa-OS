@@ -145,7 +145,7 @@ export default async function IncomePage({ searchParams }: PageProps<"/staff/pay
         <PeriodPicker current={p.key} from={p.from} to={p.to} keep={Object.fromEntries(Object.entries(keep).filter(([k]) => !["period", "from", "to"].includes(k)))} />
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 max-sm:[&>*:last-child:nth-child(even)]:col-span-2 sm:grid-cols-3 lg:grid-cols-5">
         <div className="relative overflow-hidden rounded-3xl border border-[oklch(0.75_0.13_80)]/40 bg-linear-to-br from-[oklch(0.75_0.13_80)]/[0.14] to-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Income received")}</p>

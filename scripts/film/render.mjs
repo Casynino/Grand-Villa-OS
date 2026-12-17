@@ -21,7 +21,7 @@ const ev$ = (e) => new Promise((r) => { const i = ++id; wait.set(i, r); ws.send(
 ws.send(JSON.stringify({ id: ++id, method: "Runtime.enable" }));
 try {
   for (let i = 0; i < 60 && !(await ev$("typeof window.setup==='function'")); i++) await new Promise((r) => setTimeout(r, 250));
-  const anchors = await ev$(`setup(${W},${H})`); console.log(JSON.stringify(anchors));
+  const anchors = await ev$(`setup(${W},${H},"${shot}")`); console.log(JSON.stringify(anchors));
   const t0 = Date.now();
   if (still !== null) await ev$(`frame({shot:"${shot}",t:${still},n:${n},ev:${ev}})`);
   else {

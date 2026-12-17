@@ -1,58 +1,48 @@
 import Link from "next/link";
 import { getT } from "@/i18n/server";
 import { cn } from "@/lib/utils";
-import { MediaFrame, TextLink, buttonClass, focusRing, typeScale } from "../kit";
+import { TextLink, buttonClass, focusRing, typeScale } from "../kit";
 import { PriceTag } from "../kit/price-tag";
 import { roomFacts, type RoomCardData } from "../room-card";
+import { RoomPhotos } from "./room-photos";
 
 export type HomeRoom = RoomCardData & {
   /** Rooms of this kind free tonight; null when online booking is paused. */
   tonightFree: number | null;
-  /** The hotel's photographs of this kind of room: the first is the big one, the rest sit under it. */
+  /** The hotel's photographs of this kind of room. */
   photos: { src: string; alt: string }[];
 };
 
-/** The kinds of room side by side: the room's own photographs (one large, three small), then name, facts, price and booking. */
+/** The kinds of room as a small pile of cards: each one stays under the header while the next slides up over it. */
 export async function RoomStages({ rooms }: { rooms: HomeRoom[] }) {
   const t = await getT();
   return (
-    <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
-      {rooms.map((r) => {
-        const [main, ...rest] = r.photos;
-        return (
-          <li key={r.slug} id={`stage-${r.slug}`} className="flex min-w-0 flex-col">
-            <Link href={`/rooms/${r.slug}`} aria-label={t("{name} photos", { name: r.name })} className={cn("group/room block", focusRing)}>
-              <div className="relative overflow-hidden rounded-[4px]">
-                {main && <MediaFrame src={main.src} alt={main.alt} ratio="4/3" ratioSm="16/11" zoom sizes="(min-width: 768px) 36rem, 92vw" />}
-                {r.tonightFree !== null && (
-                  <p className="absolute left-3 top-3 rounded-[3px] bg-[#0b1226]/80 px-2.5 py-1.5 text-[12px] font-semibold text-white sm:left-4 sm:top-4">{r.tonightFree > 0 ? t.plural(r.tonightFree, "{n} free tonight", "{n} free tonight") : t("Fully booked tonight")}</p>
-                )}
-              </div>
-              {rest.length > 0 && (
-                <div className="mt-2 grid grid-cols-3 gap-2">
-                  {rest.slice(0, 3).map((ph) => (
-                    <MediaFrame key={ph.src} src={ph.src} alt={ph.alt} ratio="4/3" sizes="(min-width: 768px) 12rem, 30vw" className="overflow-hidden rounded-[4px]" />
-                  ))}
-                </div>
-              )}
-            </Link>
-            <div className="mt-5 flex items-start justify-between gap-6">
-              <div className="min-w-0">
-                <h3 className={typeScale.subheading}>
-                  <Link href={`/rooms/${r.slug}`} className={cn("hover:underline hover:decoration-1 hover:underline-offset-4", focusRing)}>{r.name}</Link>
-                </h3>
-                <p className="mt-1.5 text-sm text-pub-muted">{roomFacts(r, t).map((f) => f.label).join(" · ")}</p>
-              </div>
-              <PriceTag amount={r.net} was={r.baseRate > r.net ? r.baseRate : undefined} className="shrink-0" />
+    <ul className="grid gap-5 lg:gap-8">
+      {rooms.map((r, i) => (
+        <li key={r.slug} id={`stage-${r.slug}`} style={{ "--i": i } as React.CSSProperties} className="room-card grid overflow-hidden rounded-[14px] border border-pub-line bg-pub-raised lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          <RoomPhotos photos={r.photos} label={t("{name} photos", { name: r.name })} className="h-[min(25rem,46svh)] lg:h-[min(34rem,66svh)]" />
+          <div className="flex flex-col p-5 sm:p-7 lg:justify-end lg:p-10">
+            {r.tonightFree !== null && (
+              <p className={cn("flex items-center gap-2 text-[13px] font-medium", r.tonightFree > 0 ? "text-[#1b7a4b] [[data-pub-theme=dark]_&]:text-[#86d9ab]" : "text-pub-muted")}>
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                {r.tonightFree > 0 ? t.plural(r.tonightFree, "{n} free tonight", "{n} free tonight") : t("Fully booked tonight")}
+              </p>
+            )}
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 lg:mt-4 lg:block">
+              <h3 className={cn(typeScale.subheading, "whitespace-nowrap max-sm:text-[1.1875rem] lg:text-[2rem]")}>
+                <Link href={`/rooms/${r.slug}`} className={cn("hover:underline hover:decoration-1 hover:underline-offset-4", focusRing)}>{r.name}</Link>
+              </h3>
+              <PriceTag size="sm" amount={r.net} was={r.baseRate > r.net ? r.baseRate : undefined} className="shrink-0 max-sm:[&>span:nth-child(2)]:text-[1.1875rem] lg:mt-4" />
             </div>
-            {r.shortDescription && <p className={cn(typeScale.body, "mt-3 max-w-[34rem] text-pub-muted")}>{r.shortDescription}</p>}
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p className="mt-1.5 text-sm text-pub-muted lg:mt-4">{roomFacts(r, t).map((f) => f.label).join(" · ")}</p>
+            {r.shortDescription && <p className={cn(typeScale.body, "mt-3 max-w-[30rem] text-pub-muted max-sm:hidden")}>{r.shortDescription}</p>}
+            <div className="mt-4 flex items-center gap-6 lg:mt-7">
               <Link href={`/book?type=${r.slug}`} className={buttonClass({})}>{t("Book this room")}<span className="sr-only">{t(": {name}", { name: r.name })}</span></Link>
               <TextLink href={`/rooms/${r.slug}`}>{t("Room details")}<span className="sr-only">{t(": {name}", { name: r.name })}</span></TextLink>
             </div>
-          </li>
-        );
-      })}
+          </div>
+        </li>
+      ))}
     </ul>
   );
 }

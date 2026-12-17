@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { ActiveTabInView } from "./active-tab-in-view";
 import { addDays, isBusinessDate, presetRange, type BusinessDate, type PeriodPreset } from "@/lib/time/business-date";
 import { getT } from "@/i18n/server";
 import { msg } from "@/i18n/msg";
@@ -56,21 +57,22 @@ export async function FinanceTabs({ active, limited, actions }: {
       ...(tab.href === "/staff/expenses" && purchases ? [{ href: "/staff/procurement", label: msg("Purchases") }] : []),
     ]);
   const bar = (
-    <nav aria-label={t("Finance")} className="-mx-1 min-w-0 flex-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+    <nav aria-label={t("Finance")} className="-mx-1 min-w-0 flex-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] max-md:basis-full">
       {/* As wide as the cards below; the tabs share the width (and scroll on a phone) */}
       <div className="flex w-full min-w-max items-center gap-0.5 rounded-2xl border border-border/70 bg-card p-1 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         {tabs.map((tab) => (
           <Link key={tab.href} href={tab.href} aria-current={active === tab.href ? "page" : undefined}
-            className={cn("flex-1 rounded-xl px-3 py-1.5 text-center text-[13px] font-medium whitespace-nowrap transition-colors",
+            className={cn("flex-1 rounded-xl px-3 py-2 text-center text-[13px] sm:py-1.5 font-medium whitespace-nowrap transition-colors",
               active === tab.href ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
             {t(tab.label)}
           </Link>
         ))}
       </div>
+      <ActiveTabInView active={active} />
     </nav>
   );
   if (!actions) return bar;
-  return <div className="flex flex-wrap items-center gap-2">{bar}<div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div></div>;
+  return <div className="flex flex-wrap items-center gap-2">{bar}<div className="flex flex-wrap items-center gap-2 max-md:w-full max-md:[&_a]:min-h-10 max-md:[&_button]:min-h-10 max-md:[&>*]:flex-1 md:shrink-0">{actions}</div></div>;
 }
 
 export const PERIODS: { key: PeriodPreset | "custom"; label: string }[] = [
@@ -116,7 +118,7 @@ export async function PeriodPicker({ current, from, to, keep = {}, allTime, dayO
         <div className="flex gap-1 rounded-xl bg-muted p-1">
           {periods.map((p) => (
             <Link key={p.key} href={qs({ period: p.key })}
-              className={cn("rounded-lg px-3 py-1.5 text-xs font-medium", current === p.key ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t(p.label)}</Link>
+              className={cn("rounded-lg px-3 py-2 text-xs font-medium sm:py-1.5", current === p.key ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t(p.label)}</Link>
           ))}
         </div>
         <form className="flex items-center gap-1.5 text-xs">
@@ -134,7 +136,7 @@ export async function PeriodPicker({ current, from, to, keep = {}, allTime, dayO
       <div className="flex w-max gap-1 rounded-xl bg-muted p-1">
         {periods.map((p) => (
           <Link key={p.key} href={qs({ period: p.key })}
-            className={cn("rounded-lg px-3 py-1.5 text-xs font-medium", current === p.key ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t(p.label)}</Link>
+            className={cn("rounded-lg px-3 py-2 text-xs font-medium sm:py-1.5", current === p.key ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t(p.label)}</Link>
         ))}
       </div>
       </div>

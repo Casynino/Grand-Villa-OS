@@ -2,14 +2,37 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, CalendarDays, Home, Inbox, Menu, ScrollText, Search, ShieldCheck } from "lucide-react";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Armchair, Banknote, BarChart3, BedDouble, Boxes, CalendarDays, CirclePlus, ClipboardCheck, ClipboardList, Clock, History, Home, Inbox, Receipt, ScrollText, Search,
+  ShieldCheck, Wallet,
+} from "lucide-react";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { GlassSidebar, type SidebarProps } from "./glass-sidebar";
 import { usePhoneMenu } from "./phone-menu";
 import { useT } from "@/i18n/client";
+import { msg } from "@/i18n/msg";
 
-/** Phone navigation: a flat bottom tab bar (Home · Find · Bookings · Requests · Menu). */
+/**
+ * The last places of the bar, filled from the pages this person really has in their own menu (already cut to their rights), first match first.
+ * The menu itself opens from the burger at the top only, never from down here (Nino, 2026-12-17).
+ */
+const MORE = [
+  { href: "/staff/rooms", icon: BedDouble, label: msg("Rooms") },
+  { href: "/staff/restaurant/pos", icon: CirclePlus, label: msg("Sell") },
+  { href: "/staff/restaurant/tables", icon: Armchair, label: msg("Tables") },
+  { href: "/staff/restaurant/history", icon: History, label: msg("History") },
+  { href: "/staff/finance", icon: Wallet, label: msg("Finance") },
+  { href: "/staff/payments", icon: Banknote, label: msg("Income") },
+  { href: "/staff/expenses", icon: Receipt, label: msg("Expenses") },
+  { href: "/staff/procurement", icon: ClipboardCheck, label: msg("Procurement") },
+  { href: "/staff/stock-requests", icon: ClipboardList, label: msg("Purchases") },
+  { href: "/staff/inventory", icon: Boxes, label: msg("Inventory") },
+  { href: "/staff/shifts/all", icon: Clock, label: msg("Shifts") },
+] as const;
+const PLACES = 5;
+
+/** Phone navigation: a flat bottom tab bar (Home · Find · Bookings · Online · Rooms, or the person's own pages). */
 export function StaffBottomBar({ home, sidebar, requests, canBook, user, console: consoleMode = false }: {
   home: string; requests: number; canBook: boolean;
   /** The side menu, drawn in the drawer. */
@@ -27,7 +50,8 @@ export function StaffBottomBar({ home, sidebar, requests, canBook, user, console
   const pathname = usePathname();
   const { open, setOpen } = usePhoneMenu();
   const t = useT();
-  const tabs = consoleMode
+  const mine = new Set(sidebar.sections.flatMap((s) => s.items.map((i) => i.href)));
+  const base = consoleMode
     ? [
       { href: home, label: t("Home"), icon: Home, exact: true },
       { href: "/staff/developer/audit", label: t.ctx("nav", "Audit"), icon: ScrollText },
@@ -39,15 +63,21 @@ export function StaffBottomBar({ home, sidebar, requests, canBook, user, console
       { href: "/staff/search", label: t("Find"), icon: Search },
       ...(canBook ? [{ href: "/staff/reservations", label: t("Bookings"), icon: CalendarDays }, { href: "/staff/booking-requests", label: t.ctx("nav", "Online"), icon: Inbox, badge: requests }] : []),
     ];
+  const tabs = consoleMode ? base : [
+    ...base,
+    ...MORE.filter((m) => m.href !== home && mine.has(m.href)).slice(0, PLACES - base.length).map((m) => ({ href: m.href, label: t.ctx("nav", m.label), icon: m.icon })),
+  ];
+  // Only the closest page is lit (Find, Tables… sit under other pages' addresses).
+  const here = tabs.filter((x) => ("exact" in x ? pathname === x.href : pathname === x.href || pathname.startsWith(`${x.href}/`))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const tab = "relative flex flex-1 flex-col items-center gap-1 pb-1 pt-2.5 text-[11px] font-medium";
   return (
     <nav aria-label={t("Quick navigation")} className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur-xl lg:hidden">
       <div className="flex">
         {tabs.map((tb) => {
-          const active = "exact" in tb ? pathname === tb.href : pathname.startsWith(tb.href);
+          const active = tb.href === here;
           const I = tb.icon;
           return (
-            <Link key={tb.href} href={tb.href} aria-current={active ? "page" : undefined} className={cn(tab, active ? "text-[oklch(0.55_0.11_75)]" : "text-muted-foreground")}>
+            <Link key={tb.href} href={tb.href} aria-current={active ? "page" : undefined} className={cn(tab, active ? "text-[oklch(0.55_0.11_75)] dark:text-gold" : "text-muted-foreground")}>
               {active && <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-[oklch(0.72_0.12_80)]" />}
               <I className="size-5" />
               {tb.label}
@@ -56,9 +86,6 @@ export function StaffBottomBar({ home, sidebar, requests, canBook, user, console
           );
         })}
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger render={<button type="button" className={cn(tab, "text-muted-foreground")} />}>
-            <Menu className="size-5" />{t("Menu")}
-          </SheetTrigger>
           {/* The drawer is only a frame (as in the owner's Target console): the glass panel inside it is the side menu, with its own round close button. */}
           <SheetContent side="left" showCloseButton={false} initialFocus={false}
             className="flex h-[100dvh] flex-col gap-0 border-0 bg-transparent pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-0 pt-[max(0.75rem,env(safe-area-inset-top))] text-foreground shadow-none data-[side=left]:w-[16.5rem] data-[side=left]:max-w-[84vw] data-[side=left]:sm:w-[19rem]">

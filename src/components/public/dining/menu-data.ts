@@ -81,6 +81,17 @@ export function kitchenDishes(cats: PublicMenu, sections: MenuSection[], max = 6
   }));
 }
 
+/** The dishes most people know, in the order the home page shows them (until a manager marks "Recommended" ones). */
+const WELL_KNOWN = ["beef-pilau", "half-chicken", "beef-skewers", "chicken-masala", "beef-burger", "beef-pizza", "continental-breakfast", "beef-wrap", "chicken-sandwich", "t-bone-steak"];
+
+/** Picture dishes for the home page: the manager's picks first, then the well-known ones that are on the menu and available now. Stock photographs are left out. */
+export function popularDishes(cats: PublicMenu, sections: MenuSection[], max = 8): Dish[] {
+  const all = kitchenDishes(cats, sections, 200).filter((d) => !d.stock);
+  const featured = new Set(cats.flatMap((c) => c.items).filter((i) => i.isFeatured).map((i) => i.name));
+  const rank = (d: Dish) => { if (featured.has(d.name)) return -1; const i = WELL_KNOWN.findIndex((k) => d.key.endsWith(`-${k}`)); return i < 0 ? 99 : i; };
+  return all.map((d, i) => ({ d, i })).sort((a, b) => rank(a.d) - rank(b.d) || a.i - b.i).slice(0, max).map((x) => x.d);
+}
+
 export type DrinkShelf = { slug: string; name: string; description: string | null; count: number; from: number; bar: boolean };
 
 /** The drinks list for /bar: every drinks section with how many drinks and the lowest price — bar sections first. */

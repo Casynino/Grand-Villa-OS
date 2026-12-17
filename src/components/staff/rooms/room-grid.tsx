@@ -167,12 +167,12 @@ export function RoomGrid({ rooms, perms, today, methods = [], menu = null, recen
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div role="group" aria-label={t("Filter rooms")} className="-mx-1 flex max-w-full gap-0.5 overflow-x-auto rounded-2xl border border-border/70 bg-muted/30 p-1 [scrollbar-width:none]">
           <button type="button" onClick={() => setFilter(null)} aria-pressed={!filter}
-            className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors", !filter ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
+            className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors sm:py-1.5", !filter ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
             {t("All")}<span className={cn("rounded-full px-1.5 text-[10px] tabular-nums", !filter ? "bg-background/20" : "bg-card")}>{rooms.length}</span>
           </button>
           {FILTERS.filter((f) => counts[f.key] || filter === f.key).map((f) => (
             <button key={f.key} type="button" onClick={() => setFilter(filter === f.key ? null : f.key)} aria-pressed={filter === f.key}
-              className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
+              className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors sm:py-1.5",
                 filter === f.key ? "bg-card text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:bg-card hover:text-foreground")}>
               <span className={cn("size-2 rounded-full", CARD_META[f.key].dot)} />{t(f.label)}<span className="rounded-full bg-card px-1.5 text-[10px] tabular-nums">{counts[f.key]}</span>
             </button>

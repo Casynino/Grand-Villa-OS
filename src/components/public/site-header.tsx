@@ -29,10 +29,10 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
           aria-label={t("{hotel} — home", { hotel: settings.hotelName })}
           className="flex min-w-0 items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
-          <Image src="/brand/logo-192.png" alt="" width={56} height={56} loading="eager" className="size-10 shrink-0 lg:size-12" />
+          <Image src="/brand/logo-192.png" alt="" width={56} height={56} loading="eager" className="size-9 shrink-0 lg:size-12" />
           <span className="font-display text-[0.95rem] leading-[1.08] tracking-[-0.03em] text-pub-fg lg:text-[1.05rem]">
             {settings.hotelName.replace(/ Hotel$/, "")}
-            {/ Hotel$/.test(settings.hotelName) && <span className="block">Hotel</span>}
+            {/ Hotel$/.test(settings.hotelName) && <span className="max-lg:hidden"> <br />Hotel</span>}
           </span>
         </Link>
 
@@ -54,7 +54,7 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
           <LanguageSwitch variant="toggle" tone="light" className="hidden sm:inline-flex xl:hidden" languages={settings.enabledLanguages} />
           <StaffLink iconOnly labels={{ signedIn: msg("Staff dashboard"), signedOut: msg("Staff login") }}
             className="hidden h-10 w-9 justify-center sm:inline-flex rounded-sm text-pub-muted transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none [&_svg]:size-[19px]" />
-          <Link href="/book" className="inline-flex min-h-11 items-center rounded-sm px-2 text-[15px] font-semibold text-pub-eyebrow underline-offset-[6px] transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
+          <Link href="/book" className="pub-book inline-flex min-h-11 items-center rounded-sm px-2 text-[15px] font-semibold text-pub-eyebrow underline-offset-[6px] transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
             {t("Book now")}
           </Link>
           <MobileNav hidden={hidden} hotelName={settings.hotelName} phone={settings.phone} whatsapp={settings.whatsapp} className="lg:hidden" />

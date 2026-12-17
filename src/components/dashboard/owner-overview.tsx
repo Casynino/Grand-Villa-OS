@@ -24,6 +24,7 @@ import { change, dailyMoney, meetingRoomStats, occupancy, outstanding, previousR
 import { addDays, diffDays, isBusinessDate, presetRange, toDbDate, type PeriodPreset } from "@/lib/time/business-date";
 import { formatTZS } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { PhoneFold } from "@/components/staff/phone-fold";
 import { friendlyAction } from "@/lib/activity-words";
 import { lineWho } from "@/lib/audit-line-who";
 import { DoneByDeveloper } from "@/components/staff/done-by-developer";
@@ -267,7 +268,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
                 sub: plToday.expenseSummary.pending.count ? t.plural(plToday.expenseSummary.pending.count, "{n} expense to approve", "{n} expenses to approve") : t("nothing to approve"), tone: plToday.expenseSummary.pending.count ? "warn" : undefined, href: "/staff/expenses?status=PENDING_APPROVAL" },
             ]} />
         </div>
-        <div className="mt-4"><RoomsOnHome today={today} rooms={allRooms} discountMax={discountLimit(user.permissions, await getSettings())} checkIn={can(user, "reservations.check_in")} checkOut={can(user, "reservations.check_out")} /></div>
+        <PhoneFold className="mt-3 md:mt-4" icon={<BedDouble />} title={t("Every room right now")} detail={t.plural(rooms.total, "{n} room", "{n} rooms")}><RoomsOnHome today={today} rooms={allRooms} discountMax={discountLimit(user.permissions, await getSettings())} checkIn={can(user, "reservations.check_in")} checkOut={can(user, "reservations.check_out")} /></PhoneFold>
       </div>
 
       {/* ── Tables today: the restaurant floor, like the rooms ── */}
@@ -315,7 +316,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
           <nav aria-label={t("Period")} className="-mx-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none] sm:rounded-full sm:border sm:border-border sm:bg-card sm:p-1">
             {PERIODS.map((p) => (
               <Link key={p.key} href={`${basePath}?period=${p.key}`} aria-current={periodKey === p.key ? "page" : undefined}
-                className={cn("shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors", periodKey === p.key ? "bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground sm:bg-transparent")}>
+                className={cn("shrink-0 rounded-full px-3 py-2 text-xs font-medium transition-colors sm:py-1.5", periodKey === p.key ? "bg-foreground text-background" : "bg-card text-muted-foreground hover:text-foreground sm:bg-transparent")}>
                 {t(p.label)}
               </Link>
             ))}
@@ -345,10 +346,10 @@ export async function OwnerOverview({ searchParams, basePath }: {
 
       {/* ── The money, analysed: what stands out, where the money is, the cash outlook, how the hotel is doing (for those who may see the figures) ── */}
       {canAnalyse && (
-        <section className="space-y-6">
-          <MoneyAnalysisHeading p={analysisPeriod} />
+        <PhoneFold id="analysis" icon={<FileChartColumn />} title={t("The money, analysed")} detail={t("What stands out, where the money is, what is owed and when, how the hotel is doing")}><section className="space-y-6">
+          <div className="max-md:hidden"><MoneyAnalysisHeading p={analysisPeriod} /></div>
           <Suspense fallback={<PartSkeleton label={t("Loading…")} height="h-96" />}><MoneyAnalysis perms={user.permissions} p={analysisPeriod} today={today} /></Suspense>
-        </section>
+        </section></PhoneFold>
       )}
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -456,7 +457,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
       {/* The business in detail — the same picture as Finance → Overview, for the period chosen above */}
       <div id="detail" className="scroll-mt-28">
         <SectionLabel title={t("The business in detail")} href={`/staff/finance?${periodKey === "custom" ? `from=${range.from}&to=${range.to}` : `period=${periodKey}`}`} linkLabel={t("Finance")} t={t} />
-        <BusinessDetail p={{ key: periodKey, from: range.from, to: range.to }} today={today} />
+        <PhoneFold id="detail" icon={<CircleDollarSign />} title={t("All the charts")} detail={periodLabel}><BusinessDetail p={{ key: periodKey, from: range.from, to: range.to }} today={today} /></PhoneFold>
       </div>
 
       {/* At the bottom: the guests staying who still owe (reception collects it) */}

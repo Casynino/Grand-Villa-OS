@@ -37,6 +37,8 @@ export function RoomTile({ number, type, state, guest, detail, overdue, pay, onC
   const t = useT();
   const m = CARD_META[state];
   const Icon = overdue ? Clock : m.icon;
+  // Nothing to say beyond "Available": on a phone the second line is left out.
+  const idle = state === "AVAILABLE" && !guest;
   return (
     <button type="button" onClick={onClick} title={`${t("Room {room}", { room: number })} · ${t(m.label)}${overdue ? ` · ${t("Checkout overdue")}` : ""}`}
       className={cn("group relative flex h-full w-full flex-col overflow-hidden rounded-xl border bg-card bg-linear-to-br to-transparent to-65% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all duration-150",
@@ -46,16 +48,17 @@ export function RoomTile({ number, type, state, guest, detail, overdue, pay, onC
       <span className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1">
         <span className="shrink-0 text-lg font-semibold leading-none tracking-tight tabular-nums">{number}</span>
         {/* The state word may be long ("Needs cleaning") in a narrow tile: it shortens with … instead of spilling out of the tile. */}
-        <span className={cn("inline-flex min-w-0 max-w-full items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none", m.badge)}>
+        <span aria-hidden className={cn("size-2 shrink-0 rounded-full sm:hidden", overdue ? "bg-red-500" : m.dot)} />
+        <span className={cn("inline-flex min-w-0 max-w-full items-center gap-1 rounded-full px-1.5 max-sm:hidden py-0.5 text-[9px] font-semibold leading-none", m.badge)}>
           <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", m.dot)} /><span className="truncate">{t(m.label)}</span>
         </span>
       </span>
-      <span className="mt-1 truncate text-[10px] text-muted-foreground">{type}</span>
+      <span className="mt-1.5 truncate text-[11px] text-muted-foreground sm:mt-1 sm:text-[10px]">{type}</span>
       <span className={cn("mt-2 truncate text-xs", guest ? "font-medium" : "text-muted-foreground")}>
         {guest ?? t(m.label)}
       </span>
-      <span className={cn("flex min-w-0 items-center gap-1 text-[10px]", overdue ? "font-medium text-red-600 dark:text-red-400" : "text-muted-foreground")}>
-        <Icon className="size-3 shrink-0 opacity-70" /><span className="truncate">{detail ?? t(m.label)}</span>
+      <span className={cn("flex min-w-0 items-center gap-1 text-[11px] sm:text-[10px]", idle && "max-sm:hidden", overdue ? "font-medium text-red-600 dark:text-red-400" : "text-muted-foreground")}>
+        <Icon className="size-3 shrink-0 opacity-70 max-sm:hidden" /><span className="truncate">{detail ?? t(m.label)}</span>
       </span>
       {pay && <span className={cn("mt-2 text-[13px] font-bold leading-tight", pay.text)}>{pay.label}</span>}
     </button>
@@ -72,4 +75,4 @@ export function RoomFlow({ children }: { children: React.ReactNode }) {
 }
 
 /** Class for each tile inside a RoomFlow: shares the row evenly and grows to fill any gap. */
-export const FLOOR_ITEM = "min-w-0 grow basis-[calc((100%-(var(--per)-1)*0.625rem)/var(--per))]";
+export const FLOOR_ITEM = "min-w-0 sm:grow basis-[calc((100%-(var(--per)-1)*0.625rem)/var(--per))]";
