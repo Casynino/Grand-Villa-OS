@@ -47,7 +47,7 @@ export function TableSessionCard({ table, placeLabel }: { table: GuestTable; pla
   const settled = asked && !m.due && m.orders.length > 0;
   return (
     <>
-      <section className="mt-2.5 overflow-hidden rounded-xl bg-(--vr-card) ring-1 ring-(--vr-line)">
+      <section className="mt-3 overflow-hidden rounded-[18px] bg-(--vr-card) shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
         <div className="flex items-center gap-3 px-3.5 py-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{m.name.charAt(0).toUpperCase()}</span>
           <div className="min-w-0 flex-1 leading-tight">
@@ -76,8 +76,8 @@ export function TableSessionCard({ table, placeLabel }: { table: GuestTable; pla
           </p>
         )}
         {m.due > 0 && (table.pay?.live || table.pay?.offered) && <PayBillOnline due={m.due} live={table.pay.live} />}
-        <div className="grid grid-cols-2 gap-px border-t border-(--vr-line) bg-(--vr-line)">
-          <button type="button" onClick={() => setBill(true)} className="flex h-11 items-center justify-center gap-1.5 bg-(--vr-card) text-[13px] font-semibold transition hover:bg-(--vr-bg)">
+        <div className="grid grid-cols-2 gap-2 px-3.5 pb-3.5">
+          <button type="button" onClick={() => setBill(true)} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-bg) text-[13px] font-semibold transition hover:bg-(--vr-line)">
             <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
           </button>
           <DoneButton disabled={asked} />
@@ -179,8 +179,8 @@ function DoneButton({ disabled }: { disabled: boolean }) {
   return (
     <>
       <button type="button" disabled={disabled} onClick={() => setAsking(true)}
-        className="flex h-11 items-center justify-center gap-1.5 bg-(--vr-card) text-[13px] font-semibold transition hover:bg-(--vr-bg) disabled:text-(--vr-muted)">
-        {disabled ? <><Check className="size-4 text-emerald-600" />{t("Bill asked")}</> : <><Hand className="size-4 text-(--vr-gold-ink)" />{t("I'm done")}</>}
+        className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-[13px] font-semibold text-white transition hover:bg-black disabled:bg-(--vr-bg) disabled:text-(--vr-muted)">
+        {disabled ? <><Check className="size-4 text-emerald-600" />{t("Bill asked")}</> : <><Hand className="size-4 text-(--vr-gold)" />{t("I'm done")}</>}
       </button>
       <AnimatePresence>
         {asking && (

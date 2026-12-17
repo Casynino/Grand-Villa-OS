@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRight, BedDouble, Check, ChefHat, ChevronLeft, ChevronRight, Clock, Flame, Loader2, Minus, Phone, Plus, Receipt, Search, ShoppingBag, Store, Trash2, UtensilsCrossed, Wine, X,
+  ArrowRight, BedDouble, Check, ChefHat, ChevronLeft, ChevronRight, Flame, Loader2, Minus, Phone, Plus, Receipt, Search, ShoppingBag, Store, Trash2, UtensilsCrossed, Wine, X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { identifyAtTableAction, startAtTableAction } from "@/app/t/[token]/actions";
@@ -398,27 +398,19 @@ function Banner({ status, place, dishes }: { status: AppStatus; place: AppPlace;
   const hours = [status.kitchenHours && t("Kitchen {hours}", { hours: status.kitchenHours }), status.barHours && t("Bar {hours}", { hours: status.barHours })].filter(Boolean).join(" · ");
   const [first] = dishes;
   return (
-    <section className="mt-3 overflow-hidden rounded-[20px] bg-(--vr-dark) text-white shadow-[0_24px_50px_-30px_rgba(11,18,36,0.8)]">
-      {first?.image && (
-        <div className="relative aspect-[16/8] w-full sm:aspect-[16/6]">
-          <Image src={first.image} alt="" fill preload sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" />
-          <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-(--vr-dark) to-transparent" />
-          <p className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-medium backdrop-blur-sm">
-            <span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />
-            {status.open ? t("Open now") : t("Closed for orders")}
-            {status.prepMinutes ? <span className="text-white/70">· {t("~{n} min", { n: status.prepMinutes })}</span> : null}
-          </p>
+    <section className="relative mt-3 overflow-hidden rounded-[18px] bg-(--vr-dark) text-white">
+      <div className={cn("relative w-full", first?.image ? "aspect-[16/7] sm:aspect-[16/5]" : "h-28")}>
+        {first?.image && <Image src={first.image} alt="" fill preload sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" />}
+        <span aria-hidden className="absolute inset-0 bg-linear-to-t from-(--vr-dark)/90 via-(--vr-dark)/35 to-transparent" />
+        <p className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 text-[11.5px] font-medium backdrop-blur-sm">
+          <span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />
+          {status.open ? t("Open now") : t("Closed for orders")}
+          {status.prepMinutes ? <span className="text-white/70">· {t("~{n} min", { n: status.prepMinutes })}</span> : null}
+        </p>
+        <div className="absolute inset-x-0 bottom-0 px-4 pb-3">
+          <h1 className="flex items-center gap-1.5 text-[16px] font-semibold leading-tight"><PlaceIcon place={place} className="size-4 shrink-0 text-(--vr-gold)" />{placeLine(place, t)}</h1>
+          <p className="mt-0.5 truncate text-[12px] text-white/70">{[placeNote(place, t), hours].filter(Boolean).join(" · ")}</p>
         </div>
-      )}
-      <div className="px-5 pb-5 pt-3">
-        {!first?.image && (
-          <p className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/85">
-            <span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />{status.open ? t("Open now") : t("Closed for orders")}
-          </p>
-        )}
-        <h1 className="font-display text-[21px] font-semibold leading-tight">{t("Good food.")} {t("Good drinks.")} <span className="text-(--vr-gold)">{t("Good moments.")}</span></h1>
-        <p className="mt-2 flex items-center gap-2 text-[14px] font-medium"><PlaceIcon place={place} className="size-4 text-(--vr-gold)" />{placeLine(place, t)}</p>
-        <p className="mt-0.5 text-[12.5px] leading-snug text-white/65">{[placeNote(place, t), hours].filter(Boolean).join(" · ")}</p>
       </div>
     </section>
   );
