@@ -12,8 +12,6 @@ import { msg } from "@/i18n/msg";
 import { getT, guestLocale } from "@/i18n/server";
 import { LoginForm } from "./login-form";
 import { STAFF_PAINT } from "@/lib/staff-viewport";
-import { INSTALL_WORDS } from "@/components/staff/install-words";
-import { LoginInstall } from "./login-install";
 import { LoginScene } from "./login-scene";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /** The words the sign-in form shows — the browser gets only these here (the staff app's strings come after sign-in). */
-const FORM_WORDS = [msg("Email"), msg("name@example.com"), msg("Password"), msg("Hide password"), msg("Show password"), msg("Signing in…"), msg("Sign in"), msg("Close"), msg("Back"), msg("Standard Room"), msg("Premium Room"), msg("Restaurant"), msg("Reception"), ...INSTALL_WORDS];
+const FORM_WORDS = [msg("Email"), msg("name@example.com"), msg("Password"), msg("Hide password"), msg("Show password"), msg("Signing in…"), msg("Sign in"), msg("Close"), msg("Back"), msg("Standard Room"), msg("Premium Room"), msg("Restaurant"), msg("Reception")];
 
 /**
  * The staff door: the hotel's front door at night, moving, and one button. The form opens over it (a sheet on a phone). One form for
@@ -62,7 +60,6 @@ export default async function LoginPage() {
               <p className="sr-only">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
             </>
           }
-          install={<LoginInstall />}
         >
           <div className="mt-2">
             <LoginForm />

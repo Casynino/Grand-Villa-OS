@@ -41,8 +41,7 @@ const catalog: Catalog = {
   "Incorrect email or password.": "邮箱或密码错误。",
   "Please sign in again.": "请重新登录。",
 
-  // The full-screen app: how to put it on the home screen (install-app.tsx, words listed in install-words.ts)
-  "Get the full-screen app": "获取全屏应用",
+  // The full-screen app: how to put it on the home screen (install-app.tsx)
   "Get the app": "获取应用",
   "Use it like an app": "像应用一样使用",
   "Install the app": "安装应用",

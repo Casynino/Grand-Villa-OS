@@ -20,7 +20,7 @@ const ROOMS: Record<FilmKey, { name: string; photos: string[] }> = {
  * "Sign in" button. The form is always in the page (password managers fill it), it only waits out of sight until asked for.
  * Reduced motion, data saver or a slow line: the first frame stands still.
  */
-export function LoginScene({ children, welcome, install }: { children: React.ReactNode; welcome: React.ReactNode; install: React.ReactNode }) {
+export function LoginScene({ children, welcome }: { children: React.ReactNode; welcome: React.ReactNode }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [film, setFilm] = useState<"l" | "p" | null>(null);
@@ -132,7 +132,6 @@ export function LoginScene({ children, welcome, install }: { children: React.Rea
             {t("Sign in")}
             <ArrowRight className="size-[18px] text-[#ffbe6b] transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={2} aria-hidden="true" />
           </button>
-          {install}
         </div>
       </main>
 

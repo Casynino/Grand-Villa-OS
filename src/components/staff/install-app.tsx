@@ -11,9 +11,9 @@ import { detectDevice, type Device } from "@/lib/phone-browser";
  * itself must push people to install, as in Super Drive). A website in a browser tab always keeps the browser's own bars and no page can hide
  * them; the only full-screen version is the one put on the home screen. So a phone that has not done that gets a card: ONE TAP on Android
  * (Chrome's own Install button, shown when the browser offers it) and the shortest steps for the browser at hand anywhere else.
- * The card opens by itself after sign-in on every new visit until the app is installed, any time from "Get the full-screen app" on the sign-in
- * page, and from "Get the app" in the account menu. Nothing shows once the app is installed, or on a computer.
- * Copied from Super Drive (src/components/InstallApp.tsx), in the staff app's own dark look. Every word it shows is listed in install-words.ts.
+ * The card opens by itself after sign-in on every new visit until the app is installed,
+ * and any time from "Get the app" in the account menu. Nothing shows once the app is installed, or on a computer.
+ * Copied from Super Drive (src/components/InstallApp.tsx), in the staff app's own dark look.
  */
 
 type InstallEvent = Event & {
@@ -267,18 +267,4 @@ export function InstallPrompt() {
     }
   }, []);
   return <InstallSheet open={open} onClose={close} />;
-}
-
-/** A button that opens the card. Draws nothing on a computer or once the app is installed. `render` lets the caller style it. */
-export function InstallButton({ render }: { render: (open: () => void) => ReactNode }) {
-  const { ready, phone, installed } = useInstall();
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
-  if (!ready || !phone || installed) return null;
-  return (
-    <>
-      {render(() => setOpen(true))}
-      <InstallSheet open={open} onClose={close} />
-    </>
-  );
 }

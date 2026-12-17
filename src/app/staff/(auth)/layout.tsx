@@ -7,8 +7,8 @@ export const metadata = STAFF_APP_METADATA;
 
 /**
  * Before signing in: the language of this device (the person's choice, else a Chinese phone → Chinese).
- * The pass-through service worker starts here too (owner, 2026-11-09), so Android Chrome can offer its one-tap "Install app" from the
- * sign-in page itself — "Get the full-screen app" — and not only after the person has signed in.
+ * The pass-through service worker starts here too (owner, 2026-11-09), so Android Chrome has its one-tap "Install app" ready
+ * for the card that opens after sign-in. The sign-in page itself says nothing about it (owner, 2026-12-17).
  */
 export default function SignInLayout({ children }: { children: React.ReactNode }) {
   return (
