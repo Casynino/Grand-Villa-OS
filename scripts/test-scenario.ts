@@ -264,7 +264,7 @@ async function money() {
   // Never in the future: today's entries are placed before "now".
   const at = (daysAgo: number, hour: number) => new Date(Math.min(zonedInstant(addDays(today, -daysAgo), hour * 60, TZ).getTime(), Date.now() - (daysAgo + 1) * 10 * 60_000));
   const acct = async (code: string) => (await db.moneyAccount.findUnique({ where: { code } }) ?? await db.moneyAccount.findFirstOrThrow({ where: { isActive: true }, orderBy: { sortOrder: "asc" } })).id;
-  const [cash, lipa, mpesa, crdb, nmb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "BANK", "NMB_BANK"].map(acct));
+  const [cash, lipa, mpesa, crdb, nmb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "MOBILE_MONEY", "LIPA_MPESA"].map(acct));
 
   // ── Room payments (bookings for the coming weeks, paid now; dated over the last week) ──
   const used = await db.guest.findMany({ where: { phone: { startsWith: PHONE_PREFIX } }, select: { phone: true } });
@@ -307,7 +307,6 @@ async function money() {
   }
 
   // ── The cash banked into CRDB ──
-  await postMovement({ kind: "TRANSFER", amount: 150_000, accountId: cash, toAccountId: crdb, description: "Banked the cash takings", notes: TAG }, staffActor);
 
   console.log(`\nPractice money added through every payment account (last 7 hotel days up to ${today}).`);
   console.log("Open Finance → Payment accounts. Remove it all later with:  npm run test-data:clear\n");
@@ -330,7 +329,7 @@ async function world() {
   const staffActor = { userId: u.id, label: u.fullName, permissions: me.permissions!, roleCode: u.role.code };
   const today = await businessToday();
   const acct = async (code: string) => (await db.moneyAccount.findUnique({ where: { code } }) ?? await db.moneyAccount.findFirstOrThrow({ where: { isActive: true }, orderBy: { sortOrder: "asc" } })).id;
-  const [cash, lipa, mpesa, crdb, nmb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "BANK", "NMB_BANK"].map(acct));
+  const [cash, lipa, mpesa, crdb, nmb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "MOBILE_MONEY", "LIPA_MPESA"].map(acct));
   const used = await db.guest.findMany({ where: { phone: { startsWith: PHONE_PREFIX } }, select: { phone: true } });
   let n = Math.max(80, ...used.map((g) => Number(g.phone!.slice(PHONE_PREFIX.length)) || 0)) + 1;
   const made: string[] = [];
@@ -432,8 +431,9 @@ async function world() {
   for (const [r, type, priority, description] of reqs) if (r) await createServiceRequest({ reservationId: r.id, type, priority, description }, staffActor);
   const peter = await db.reservation.findFirst({ where: { guest: { fullName: "Peter Kim (test)" } }, select: { id: true } });
   const neema = await db.reservation.findFirst({ where: { guest: { fullName: "Neema Paul (test)" } }, select: { id: true } });
-  if (peter) await requestTransportForReservation({ reservationId: peter.id, flightNumber: "KQ 482", arrivalDate: today, arrivalTime: "14:10", passengers: 1, notes: "Practice pickup (test)" });
-  if (neema) await requestTransportForReservation({ reservationId: neema.id, flightNumber: "ET 815", arrivalDate: addDays(today, 3), arrivalTime: "13:25", passengers: 2, notes: "Practice pickup (test)" });
+  // Airport pickup may be switched off at this hotel: the pickups are then left out.
+  if (peter) await requestTransportForReservation({ reservationId: peter.id, flightNumber: "KQ 482", arrivalDate: today, arrivalTime: "14:10", passengers: 1, notes: "Practice pickup (test)" }).catch(() => null);
+  if (neema) await requestTransportForReservation({ reservationId: neema.id, flightNumber: "ET 815", arrivalDate: addDays(today, 3), arrivalTime: "13:25", passengers: 2, notes: "Practice pickup (test)" }).catch(() => null);
   await addHandoverNote(staffActor, { kind: "SHIFT", isImportant: true, body: "Generator service on Monday 09:00 — tell in-house guests about a short power cut (test)" });
   await addHandoverNote(staffActor, { kind: "GUEST", isImportant: false, body: "Guest in the Executive Suite asked for a late checkout tomorrow — agreed until 13:00 (test)" });
 

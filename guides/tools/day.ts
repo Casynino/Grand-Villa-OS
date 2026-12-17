@@ -22,7 +22,7 @@ const TZ = "Africa/Dar_es_Salaam";
 async function main() {
   const url = process.env.DATABASE_URL ?? "";
   if (!/@(localhost|127\.0\.0\.1)[:/]/.test(url) || !/\/grand_villa_guides(\?|$)/.test(url)) throw new Error("This only runs on the guide database on this computer.");
-  if (await db.serviceRequest.count()) { console.log("The practice day is already finished."); return; }
+  if (await db.expense.count({ where: { notes: "Practice day" } })) { console.log("The practice day is already finished."); return; }
 
   const u = await db.user.findFirstOrThrow({ where: { email: "neema@grandvilla.test" }, include: { role: { include: { permissions: { include: { permission: true } } } } } });
   const me = { userId: u.id, label: u.fullName, permissions: new Set(u.role.permissions.map((p) => p.permission.code)), roleCode: u.role.code };
@@ -30,17 +30,17 @@ async function main() {
   const owner = { userId: boss.id, label: boss.fullName, permissions: new Set(boss.role.permissions.map((p) => p.permission.code)), roleCode: boss.role.code };
   const today = await businessToday();
   const acct = async (code: string) => (await db.moneyAccount.findUniqueOrThrow({ where: { code } })).id;
-  const [cash, lipa, mpesa, crdb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "BANK"].map(acct));
+  const [cash, lipa, mpesa, crdb] = await Promise.all(["CASH_DRAWER", "MOBILE_MONEY", "LIPA_MPESA", "MOBILE_MONEY"].map(acct));
   const I = (id: string, quantity = 1) => ({ menuItemId: id, quantity });
 
   // The last week in the restaurant and bar, all served and paid.
   const past: [number, number, string, string, { menuItemId: string; quantity: number }[]][] = [
-    [6, 20, "Table 1", mpesa, [I("mi_local_favorites_samaki_choma_grilled_fish", 2), I("mi_beers_serengeti_lite", 4)]],
-    [5, 13, "Table 3", cash, [I("mi_local_favorites_wali_chicken_curry", 3), I("mi_sides_drinks_fresh_assorted_juices", 3)]],
-    [4, 21, "Bar counter", cash, [I("mi_beers_castle_lager", 6), I("mi_starters_soups_bbq_or_spicy_chicken_wings", 2)]],
-    [3, 19, "Table 5", lipa, [I("mi_main_courses_spaghetti_bolognese", 2), I("mi_wines_drostdyhof_red_750ml")]],
-    [2, 12, "Table 2", mpesa, [I("mi_main_courses_chicken_rice_bowl", 2), I("mi_sides_drinks_fresh_fruit_smoothies", 2)]],
-    [1, 22, "Bar counter", cash, [I("mi_spirits_konyagi_250ml", 2), I("mi_beers_safari", 4)]],
+    [6, 20, "Table 1", mpesa, [I("mi_from_the_fish_market_whole_fish", 2), I("mi_local_beers_serengeti_lemon", 4)]],
+    [5, 13, "Table 3", cash, [I("mi_indian_chicken_pilau", 3), I("mi_soft_energy_drinks_azam_juice", 3)]],
+    [4, 21, "Bar counter", cash, [I("mi_local_beers_safari_big", 6), I("mi_swahili_kitchen_chips_mayai", 2)]],
+    [3, 19, "Table 5", lipa, [I("mi_meat_t_bone_steak", 2), I("mi_wine_lions_hill_red_750ml")]],
+    [2, 12, "Table 2", mpesa, [I("mi_pizza_chicken_pizza", 2), I("mi_soft_energy_drinks_ceres_juice", 2)]],
+    [1, 22, "Bar counter", cash, [I("mi_brandy_hennessy_200ml", 2), I("mi_imported_beers_heineken", 4)]],
   ];
   for (const [daysAgo, hour, table, accountId, items] of past) {
     const at = zonedInstant(addDays(today, -daysAgo), hour * 60, TZ);
@@ -65,8 +65,9 @@ async function main() {
   for (const [r, type, priority, description] of reqs) if (r) await createServiceRequest({ reservationId: r.id, type, priority, description }, me);
   const booked = (name: string) => db.reservation.findFirst({ where: { guest: { fullName: `${name} (test)` } }, select: { id: true } });
   const [peter, neema] = await Promise.all([booked("Peter Kim"), booked("Neema Paul")]);
-  if (peter) await requestTransportForReservation({ reservationId: peter.id, flightNumber: "KQ 482", arrivalDate: today, arrivalTime: "14:10", passengers: 1, notes: "Arrives from Nairobi" });
-  if (neema) await requestTransportForReservation({ reservationId: neema.id, flightNumber: "ET 815", arrivalDate: addDays(today, 3), arrivalTime: "13:25", passengers: 2, notes: "Two suitcases and a child seat" });
+  // Airport pickup may be switched off at this hotel: the pickups are then left out.
+  if (peter) await requestTransportForReservation({ reservationId: peter.id, flightNumber: "KQ 482", arrivalDate: today, arrivalTime: "14:10", passengers: 1, notes: "Arrives from Nairobi" }).catch(() => null);
+  if (neema) await requestTransportForReservation({ reservationId: neema.id, flightNumber: "ET 815", arrivalDate: addDays(today, 3), arrivalTime: "13:25", passengers: 2, notes: "Two suitcases and a child seat" }).catch(() => null);
   await addHandoverNote(me, { kind: "SHIFT", isImportant: true, body: "Generator service on Monday 09:00 — tell in-house guests about a short power cut" });
   await addHandoverNote(me, { kind: "GUEST", isImportant: false, body: "Guest in the Executive Suite asked for a late check-out tomorrow — agreed until 13:00" });
 
