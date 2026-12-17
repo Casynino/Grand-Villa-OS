@@ -129,19 +129,19 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   return (
     <>
       <RoomCard photos={info.photos} title={info.room ? place : info.types || info.hotel} onPhotos={setViewing}>
-        <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/90">
+        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70">
           <span className={cn("size-1.5 rounded-full", state ? state.dot : inHouse ? "bg-emerald-400" : "bg-white/40")} />{state ? t(state.label) : inHouse ? t("Staying now") : out ? t("Checked out") : t("Your stay")}
         </p>
-        <h1 className="mt-1.5 font-display text-[22px] font-semibold leading-tight tracking-[-0.01em] lining-nums sm:text-[26px]">
+        <h1 className="mt-1 text-[17px] font-semibold leading-tight lining-nums">
           {hello} <span className="text-(--vr-gold)">{name}</span>
         </h1>
-        {where && <p className="mt-3 text-[15px] font-medium text-white/90">{where}</p>}
-        <p className="mt-1 text-[13px] leading-snug text-white/75 sm:text-[12px]">{when}</p>
+        {where && <p className="mt-1 text-[13px] font-medium text-white/85">{where}</p>}
+        <p className="mt-0.5 text-[12px] leading-snug text-white/60">{when}</p>
 
-        <div className="mt-5">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           {"href" in primary
-            ? <Link href={primary.href!} className={goldButton}><span className={goldDot}><ArrowRight className="size-4" /></span><span className="truncate">{primary.label}</span></Link>
-            : <button type="button" onClick={primary.onClick} className={goldButton}><span className={goldDot}><ArrowRight className="size-4" /></span><span className="truncate">{primary.label}</span></button>}
+            ? <Link href={primary.href!} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{primary.label}</span></Link>
+            : <button type="button" onClick={primary.onClick} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{primary.label}</span></button>}
         </div>
       </RoomCard>
 

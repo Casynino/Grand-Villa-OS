@@ -19,21 +19,21 @@ export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
 export const sectionTitle = "font-display text-[20px] font-semibold leading-none lg:text-[24px]";
 /** The one gold button of the card — the words, then the arrow. */
 export const goldButton =
-  "inline-flex min-h-11 w-full max-w-full items-center justify-center gap-2 rounded-full bg-(--vr-gold) px-5 text-[14.5px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
+  "inline-flex h-9 max-w-full items-center justify-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
 export const goldDot = "order-last shrink-0";
 
 /** The opening every state of the page has: a rounded card — the room's photo on top (tap it to see them all), the words on a night-blue foot. */
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
   return (
-    <section aria-label={title} className="mx-auto mt-3 w-full max-w-xl overflow-hidden rounded-[20px] bg-(--vr-dark) text-white shadow-[0_24px_50px_-30px_rgba(11,18,36,0.8)]">
+    <section aria-label={title} className="mx-auto mt-3 w-full max-w-xl overflow-hidden rounded-[18px] bg-(--vr-dark) text-white">
       {photos[0] && (
-        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative block aspect-[16/10] w-full overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold)">
+        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative block aspect-[16/8] w-full overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold)">
           <Photo src={photos[0]} alt={title} eager sizes="(min-width: 640px) 576px, 100vw" />
           {photos.length > 1 && <span aria-hidden className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11.5px] font-medium tabular-nums backdrop-blur-sm">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
         </button>
       )}
-      <div className="px-5 pb-5 pt-4">{children}</div>
+      <div className="px-4 pb-4 pt-3">{children}</div>
     </section>
   );
 }
