@@ -79,16 +79,18 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
   const paid = v.status === "PAID";
   const waiting = v.status === "PENDING";
   return (
-    <section className="mt-2 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_18px_40px_-28px_rgba(0,0,0,0.5)] ring-1 ring-(--vr-line)">
-      <div className={cn("px-5 pb-5 pt-6 text-center", paid ? "bg-emerald-50" : waiting ? "" : "bg-rose-50/60")}>
-        <span className={cn("mx-auto grid size-16 place-items-center rounded-full", paid ? "bg-emerald-500 text-white" : waiting ? "bg-(--vr-gold-soft) text-(--vr-gold-ink)" : "bg-rose-100 text-rose-600")}>
-          {paid ? <Check className="size-8" strokeWidth={3} /> : waiting ? <Smartphone className="size-7" /> : <X className="size-8" />}
-        </span>
-        <h1 className="mt-4 font-display text-[26px] font-semibold leading-tight">
+    <section className="mt-2 overflow-hidden rounded-2xl bg-(--vr-card) shadow-[0_18px_40px_-28px_rgba(0,0,0,0.5)] ring-1 ring-(--vr-line)">
+      {/* The top: night blue like the hotel, the state as a small mark, the amount large. */}
+      <div className="relative bg-(--vr-dark) px-5 py-5 text-white">
+        <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--vr-gold)_30%,var(--vr-gold)_70%,transparent)] opacity-60" />
+        <p className={cn("inline-flex items-center gap-2 text-[13px] font-medium", paid ? "text-emerald-300" : waiting ? "text-(--vr-gold)" : "text-rose-300")}>
+          <span className={cn("grid size-5 place-items-center rounded-full", paid ? "bg-emerald-500 text-white" : waiting ? "bg-(--vr-gold) text-(--vr-ink)" : "bg-rose-500 text-white")}>
+            {paid ? <Check className="size-3" strokeWidth={3.5} /> : waiting ? <Smartphone className="size-3" /> : <X className="size-3" strokeWidth={3} />}
+          </span>
           {paid ? t("Payment successful") : waiting ? t("Approve on your phone") : t("Payment not completed")}
-        </h1>
-        <p className="mt-1 text-[28px] font-bold tabular-nums">{tzs(v.amount)}</p>
-        <p className="text-sm text-(--vr-muted)">{t(v.what)}</p>
+        </p>
+        <p className="mt-3 font-display text-[34px] font-semibold leading-none tabular-nums">{tzs(v.amount)}</p>
+        <p className="mt-1.5 text-[13px] text-white/60">{t(v.what)}</p>
       </div>
 
       <div className="space-y-4 px-5 py-5">
@@ -106,7 +108,7 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
         {paid && (
           <>
             {v.message && <p className="rounded-xl bg-amber-50 px-3 py-2 text-center text-[13px] text-amber-800">{words(v.message, t)}</p>}
-            <dl className="divide-y divide-(--vr-line) rounded-md ring-1 ring-(--vr-line)">
+            <dl className="divide-y divide-(--vr-line)">
               <Row k={t("Amount")} v={tzs(v.amount)} />
               <Row k={t("For")} v={t(v.what)} />
               <Row k={t("Paid")} v={v.paidAt ? new Date(v.paidAt).toLocaleString(t.intl, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"} />
@@ -114,8 +116,8 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
               <Row k={t("Method")} v={t("Mobile money · online")} />
             </dl>
             <div className="grid gap-2">
-              {v.back && <Link href={v.back.href} className="flex h-12 items-center justify-center rounded-full bg-(--vr-dark) text-[15px] font-semibold text-white">{t(v.back.label)}</Link>}
-              {v.receipt && <Link href={v.receipt} className="flex h-11 items-center justify-center gap-2 rounded-full ring-1 ring-(--vr-line) text-[14px] font-medium"><Receipt className="size-4" />{t("Receipt")}</Link>}
+              {v.back && <Link href={v.back.href} className="flex h-12 items-center justify-center rounded-xl bg-(--vr-dark) text-[15px] font-semibold text-white">{t(v.back.label)}</Link>}
+              {v.receipt && <Link href={v.receipt} className="flex h-11 items-center justify-center gap-2 rounded-xl ring-1 ring-(--vr-line) text-[14px] font-medium"><Receipt className="size-4" />{t("Receipt")}</Link>}
             </div>
           </>
         )}
@@ -124,7 +126,7 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
             <p className="text-center text-[14px] text-(--vr-muted)">{v.message ? words(v.message, t) : null}{v.sent ? `${t.locale === "zh-CN" ? "" : " "}${t("If you approved it and money left your account, it shows here by itself — otherwise try again.")}` : ""}</p>
             {/* Nothing ever reached the phone: there is nothing to check. */}
             {v.sent && (
-              <button type="button" onClick={recheck} disabled={pending} className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium ring-1 ring-(--vr-line) disabled:opacity-60">
+              <button type="button" onClick={recheck} disabled={pending} className="flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-medium ring-1 ring-(--vr-line) disabled:opacity-60">
                 {pending ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" />}{t("I have paid — check again")}
               </button>
             )}
@@ -133,7 +135,7 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
                 className="mt-1 block h-12 w-full rounded-xl border border-(--vr-line) bg-white px-3.5 text-[16px] outline-none focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15" />
             </label>
             {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-[13px] text-rose-700">{error}</p>}
-            <button type="button" onClick={retry} disabled={pending} className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--vr-dark) text-[15px] font-semibold text-white disabled:opacity-60">
+            <button type="button" onClick={retry} disabled={pending} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-(--vr-dark) text-[15px] font-semibold text-white disabled:opacity-60">
               {pending ? <Loader2 className="size-4 animate-spin" /> : <RotateCcw className="size-4" />}{t("Try again · {amount}", { amount: tzs(v.retryAmount ?? v.amount) })}
             </button>
             {v.back && <Link href={v.back.href} className="block text-center text-[13px] font-medium text-(--vr-muted) underline-offset-4 hover:underline">{t(v.back.label)}</Link>}
@@ -152,5 +154,5 @@ function Step({ n }: { n: number }) {
   return <span className="grid size-6 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-[12px] font-bold text-white">{n}</span>;
 }
 function Row({ k, v, mono }: { k: string; v: string; mono?: boolean }) {
-  return <div className="flex items-baseline justify-between gap-3 px-4 py-2.5 text-[14px]"><dt className="text-(--vr-muted)">{k}</dt><dd className={cn("text-right font-medium", mono && "font-mono text-[13px]")}>{v}</dd></div>;
+  return <div className="flex items-baseline justify-between gap-3 py-2.5 text-[14px]"><dt className="text-(--vr-muted)">{k}</dt><dd className={cn("text-right font-medium", mono && "font-mono text-[13px]")}>{v}</dd></div>;
 }

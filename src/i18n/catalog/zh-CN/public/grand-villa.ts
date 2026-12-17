@@ -60,5 +60,6 @@ const catalog: Catalog = {
   "Need something else?": "还需要其他帮助？",
   "Ask us before you arrive, or any time during your stay.": "抵达前或入住期间，随时可以询问我们。",
   "Food or drinks": "餐食或酒水",
+  "The Grand Villa": "The Grand Villa",
 };
 export default catalog;

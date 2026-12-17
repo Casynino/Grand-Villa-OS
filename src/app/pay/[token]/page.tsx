@@ -29,9 +29,9 @@ export default async function PayPage({ params }: PageProps<"/pay/[token]">) {
     <main className="vr min-h-svh bg-(--vr-bg) px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] text-(--vr-ink)">
       <div className="mx-auto max-w-md">
         <header className="flex items-center gap-3 py-3">
-          <Image src="/brand/logo-192.png" alt="" width={40} height={40} className="rounded-full ring-1 ring-(--vr-line)" />
+          <Image src="/brand/logo-192.png" alt="" width={36} height={36} className="rounded-full ring-1 ring-(--vr-line)" />
           <div className="leading-tight">
-            <p className="font-display text-lg font-semibold">{s.hotelName}</p>
+            <p className="font-display text-[16px] font-semibold">{s.hotelName}</p>
             <p className="text-[11px]  text-(--vr-muted)">{t("Payment")}</p>
           </div>
           <LanguageSwitch variant="toggle" tone="light" languages={s.enabledLanguages} className="ml-auto shrink-0 text-(--vr-ink) hover:text-(--vr-gold-ink)" />

@@ -1,13 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ChevronDown, Minus, Plus, X } from "lucide-react";
 import { addDays, isBusinessDate } from "@/lib/time/business-date";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
 import { buttonClass, lineLink } from "../kit/button";
-import { SHEET, SheetClose, SheetHandle } from "@/components/public/kit/sheet";
-import { field } from "../kit/tokens";
+import { SHEET } from "@/components/public/kit/sheet";
 import { useBackToClose } from "../use-back-to-close";
 
 /**
@@ -70,7 +69,7 @@ function Stepper({
   tone?: "sheet" | "bar";
 }) {
   const btn = cn(
-    "grid size-11 place-items-center rounded-full border transition-colors duration-200 disabled:opacity-30 motion-reduce:transition-none",
+    "grid size-9 place-items-center rounded-full border transition-colors duration-200 disabled:opacity-30 motion-reduce:transition-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
     tone === "bar" ? "border-white/20 hover:border-gold" : "border-pub-line hover:border-pub-fg/50",
   );
@@ -256,7 +255,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
       <dialog
         ref={ref}
         aria-labelledby={`${id}-title`}
-        data-tone="paper"
+        data-tone="night"
         onClose={() => {
           document.documentElement.style.overflow = "";
           closed();
@@ -266,67 +265,57 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
         }}
         className={cn(
           SHEET,
-          "max-h-[92svh] overflow-y-auto overscroll-contain sm:max-w-lg",
+          "max-h-[92svh] overflow-y-auto overscroll-contain bg-[#0d1530]! text-white sm:max-w-md",
+          "max-sm:rounded-t-[22px] sm:rounded-[22px]",
         )}
       >
-        <div className="px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-7 sm:pb-7 sm:pt-6">
-          <SheetHandle />
-          <div className="mt-5 flex items-center justify-between gap-4 sm:mt-0">
-            <h2 id={`${id}-title`} className="font-display text-2xl font-semibold leading-tight">{t("Check availability")}</h2>
-            <SheetClose onClick={() => ref.current?.close()} className="-mb-2" />
+        {/* A thin gold line at the top edge: the hotel's mark on the night-blue card. */}
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#ffbe6b_30%,#ffbe6b_70%,transparent)] opacity-60" />
+        {/* Focus lands here, not on the close button, so no ring shows when the sheet opens. */}
+        <div tabIndex={-1} autoFocus className="px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] outline-none sm:px-7 sm:pb-7 sm:pt-6">
+          <span aria-hidden="true" className="mx-auto mt-2.5 block h-1 w-10 rounded-full bg-white/15 sm:hidden" />
+          <div className="mt-4 flex items-center justify-between gap-4 sm:mt-0">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#ffc979]">{t("The Grand Villa")}</p>
+              <h2 id={`${id}-title`} className="mt-1 font-display text-[1.375rem] font-semibold leading-tight">{t("Check availability")}</h2>
+            </div>
+            <button type="button" onClick={() => ref.current?.close()} aria-label={t("Close")}
+              className="-mr-1.5 grid size-10 shrink-0 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-2 focus-visible:outline-[#ffbe6b]">
+              <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
+            </button>
           </div>
 
-          <form action="/book" method="get" role="search" aria-labelledby={`${id}-title`} className="mt-6 grid gap-5">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="min-w-0">
-                <label htmlFor={`${id}-in`} className={field.label}>
-                  {t("Check-in")}
-                </label>
-                <input
-                  id={`${id}-in`}
-                  name="checkIn"
-                  type="date"
-                  required
-                  min={search.minDate}
-                  max={search.maxDate}
-                  value={s.checkIn}
-                  onChange={(e) => s.onCheckIn(e.target.value)}
-                  className={cn(field.input, "min-w-0 appearance-none px-3 text-left")}
-                />
-              </div>
-              <div className="min-w-0">
-                <label htmlFor={`${id}-out`} className={field.label}>
-                  {t("Check-out")}
-                </label>
-                <input
-                  id={`${id}-out`}
-                  name="checkOut"
-                  type="date"
-                  required
-                  min={s.minOut}
-                  max={s.maxOut}
-                  value={s.checkOut}
-                  onChange={(e) => s.setCheckOut(e.target.value)}
-                  className={cn(field.input, "min-w-0 appearance-none px-3 text-left")}
-                />
-              </div>
+          <form action="/book" method="get" role="search" aria-labelledby={`${id}-title`} className="mt-5 grid gap-3">
+            {/* The two dates as one card, split down the middle. */}
+            <div className="grid grid-cols-2 divide-x divide-white/10 rounded-xl bg-white/[0.04] ring-1 ring-white/10">
+              <label className="min-w-0 px-4 py-3">
+                <span className="block text-[11.5px] text-white/55">{t("Check-in")}</span>
+                <input name="checkIn" type="date" required min={search.minDate} max={search.maxDate} value={s.checkIn}
+                  onChange={(e) => s.onCheckIn(e.target.value)} aria-label={t("Check-in")}
+                  className="mt-0.5 block w-full min-w-0 appearance-none bg-transparent p-0 text-left text-[15px] font-medium text-white outline-none [color-scheme:dark]" />
+              </label>
+              <label className="min-w-0 px-4 py-3">
+                <span className="block text-[11.5px] text-white/55">{t("Check-out")}</span>
+                <input name="checkOut" type="date" required min={s.minOut} max={s.maxOut} value={s.checkOut}
+                  onChange={(e) => s.setCheckOut(e.target.value)} aria-label={t("Check-out")}
+                  className="mt-0.5 block w-full min-w-0 appearance-none bg-transparent p-0 text-left text-[15px] font-medium text-white outline-none [color-scheme:dark]" />
+              </label>
             </div>
 
-            <fieldset className="min-w-0">
-              <legend className={field.label}>{t("Guests")}</legend>
-              <div className="divide-y divide-pub-line border-y border-pub-line">
-                <Stepper label={t("Adults")} fewer={t("Fewer adults")} more={t("More adults")} value={s.adults} onChange={s.setAdults} min={LIMITS.adults[0]} max={LIMITS.adults[1]} />
-                <Stepper label={t("Children")} fewer={t("Fewer children")} more={t("More children")} value={s.kids} onChange={s.setKids} min={LIMITS.children[0]} max={LIMITS.children[1]} />
+            <fieldset className="min-w-0 rounded-xl bg-white/[0.04] px-4 ring-1 ring-white/10">
+              <legend className="sr-only">{t("Guests")}</legend>
+              <div className="divide-y divide-white/10">
+                <Stepper tone="bar" label={t("Adults")} fewer={t("Fewer adults")} more={t("More adults")} value={s.adults} onChange={s.setAdults} min={LIMITS.adults[0]} max={LIMITS.adults[1]} />
+                <Stepper tone="bar" label={t("Children")} fewer={t("Fewer children")} more={t("More children")} value={s.kids} onChange={s.setKids} min={LIMITS.children[0]} max={LIMITS.children[1]} />
               </div>
               <input type="hidden" name="adults" value={s.adults} />
               <input type="hidden" name="children" value={s.kids} />
             </fieldset>
 
-            <div className="min-w-0">
-              <label htmlFor={`${id}-type`} className={field.label}>
-                {t("Room type")}
-              </label>
-              <select id={`${id}-type`} name="type" defaultValue="" className={cn(field.input, "cursor-pointer appearance-none [&>option]:bg-pub-raised")}>
+            <label className="relative block min-w-0 rounded-xl bg-white/[0.04] px-4 py-3 ring-1 ring-white/10">
+              <span className="block text-[11.5px] text-white/55">{t("Room type")}</span>
+              <select name="type" defaultValue="" aria-label={t("Room type")}
+                className="mt-0.5 block w-full cursor-pointer appearance-none bg-transparent p-0 pr-6 text-[15px] font-medium text-white outline-none [&>option]:bg-[#0d1530]">
                 <option value="">{t("Any room type")}</option>
                 {search.roomTypes.map((rt) => (
                   <option key={rt.slug} value={rt.slug}>
@@ -334,10 +323,12 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
                   </option>
                 ))}
               </select>
-            </div>
+              <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-white/50" strokeWidth={1.6} />
+            </label>
 
-            <button type="submit" className={buttonClass({ full: true, className: "mt-1" })}>
-              {t("Show me the rooms")}
+            <button type="submit"
+              className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#ffbe6b] text-[15px] font-semibold text-[#10172a] transition hover:bg-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffbe6b]">
+              {t("Show me the rooms")} <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
             </button>
           </form>
         </div>

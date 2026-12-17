@@ -97,45 +97,47 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
             <img src="/brand/logo-192.png" alt="" className="size-8 rounded-full" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-[19px] font-semibold">{t("{hotel} Restaurant", { hotel: houseName(s.hotelName) })}</span>
+            <span className="block font-display text-[16px] font-semibold">{t("{hotel} Restaurant", { hotel: houseName(s.hotelName) })}</span>
             <span className="block text-[11px]  text-(--vr-muted)">{t("Restaurant & bar")}</span>
           </span>
         </Link>
         <LanguageSwitch variant="toggle" tone="light" languages={s.enabledLanguages} own={{ order: token }} className="shrink-0 text-(--vr-ink) hover:text-(--vr-gold-ink)" />
         </div>
 
-        {/* Where it is */}
-        <section className="mt-6 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(20,26,39,0.7)] ring-1 ring-(--vr-line)">
-          <div className={cn("px-5 pb-5 pt-6 text-center", cancelled ? "bg-rose-50" : "bg-(--vr-dark) text-white")}>
-            <span className={cn("mx-auto grid size-14 place-items-center rounded-full", cancelled ? "bg-rose-100 text-rose-700" : "bg-(--vr-gold) text-(--vr-ink)")}>
-              {cancelled ? <XCircle className="size-7" /> : current >= 4 ? <PartyPopper className="size-7" /> : current >= 2 ? <Check className="size-7" /> : current >= 1 ? <ChefHat className="size-7" /> : <ReceiptText className="size-7" />}
-            </span>
-            <h1 className="mt-3 font-display text-[34px] font-semibold leading-none">{headline[0]}</h1>
-            <p className={cn("mt-2 text-sm", cancelled ? "text-rose-800" : "text-white/75")}>{headline[1]}</p>
-            <p className={cn("mt-3 inline-flex items-center gap-2 rounded-[3px] px-3 py-1 text-xs font-semibold", cancelled ? "bg-white text-rose-800" : "bg-white/10 text-white/85")}>
-              {t("Order #{number} · {place}", { number: o.number.replace(/^ORD-\d{4}-0*/, ""), place })}
-            </p>
-            {delivery && !cancelled && (
-              <p className="mx-auto mt-2 flex max-w-sm items-start justify-center gap-1.5 text-xs text-white/70"><MapPin className="mt-px size-3.5 shrink-0 text-(--vr-gold)" /><span>{t("Delivering to {address}", { address: o.deliveryAddress })}</span></p>
-            )}
-            {!cancelled && s.orderPrepMinutes && !steps[2].done && (
-              <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-white/65"><Clock className="size-3.5" />{t("Usually ready in about {n} minutes", { n: s.orderPrepMinutes })}</p>
+        {/* Where it is: a small night-blue card — what is happening now, then the five steps in one row. */}
+        <section className="mt-5 overflow-hidden rounded-2xl bg-(--vr-card) shadow-[0_24px_50px_-34px_rgba(20,26,39,0.7)] ring-1 ring-(--vr-line)">
+          <div className={cn("relative px-5 py-4", cancelled ? "bg-rose-50" : "bg-(--vr-dark) text-white")}>
+            {!cancelled && <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--vr-gold)_30%,var(--vr-gold)_70%,transparent)] opacity-60" />}
+            <div className="flex items-start gap-3.5">
+              <span className={cn("grid size-11 shrink-0 place-items-center rounded-full", cancelled ? "bg-rose-100 text-rose-700" : "bg-(--vr-gold) text-(--vr-ink)")}>
+                {cancelled ? <XCircle className="size-5" /> : current >= 4 ? <PartyPopper className="size-5" /> : current >= 2 ? <Check className="size-5" /> : current >= 1 ? <ChefHat className="size-5" /> : <ReceiptText className="size-5" />}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className={cn("text-[11.5px] font-medium", cancelled ? "text-rose-700" : "text-(--vr-gold)")}>
+                  {t("Order #{number} · {place}", { number: o.number.replace(/^ORD-\d{4}-0*/, ""), place })}
+                </p>
+                <h1 className="mt-0.5 font-display text-[22px] font-semibold leading-tight">{headline[0]}</h1>
+                <p className={cn("mt-1 text-[13px] leading-snug", cancelled ? "text-rose-800" : "text-white/70")}>{headline[1]}</p>
+              </div>
+            </div>
+            {!cancelled && (delivery || (s.orderPrepMinutes && !steps[2].done)) && (
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/10 pt-3 text-[12px] text-white/65">
+                {delivery && <span className="flex min-w-0 items-start gap-1.5"><MapPin className="mt-px size-3.5 shrink-0 text-(--vr-gold)" /><span>{t("Delivering to {address}", { address: o.deliveryAddress })}</span></span>}
+                {s.orderPrepMinutes && !steps[2].done && <span className="flex items-center gap-1.5"><Clock className="size-3.5 text-(--vr-gold)" />{t("Usually ready in about {n} minutes", { n: s.orderPrepMinutes })}</span>}
+              </div>
             )}
           </div>
 
           {!cancelled && (
-            <ol className="relative space-y-4 px-5 py-5">
+            <ol className="grid px-3 py-4" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
               {steps.map((step, i) => (
-                <li key={step.label} className="relative flex items-center gap-3.5">
-                  {i < steps.length - 1 && <span aria-hidden className={cn("absolute left-[19px] top-10 h-4 w-0.5", step.done && steps[i + 1].done ? "bg-(--vr-gold)" : "bg-(--vr-line)")} />}
-                  <span className={cn("grid size-10 shrink-0 place-items-center rounded-full transition", step.done ? "bg-(--vr-gold) text-(--vr-ink)" : "bg-(--vr-bg) text-(--vr-muted)/60 ring-1 ring-(--vr-line)", i === current && i < steps.length - 1 && "motion-safe:animate-pulse [animation-duration:2.5s]")}>
-                    {step.done ? <Check className="size-5" /> : <step.icon className="size-4" />}
+                <li key={step.label} className="relative flex flex-col items-center text-center">
+                  {i > 0 && <span aria-hidden className={cn("absolute right-1/2 top-4 h-0.5 w-full -translate-y-1/2", step.done ? "bg-(--vr-gold)" : "bg-(--vr-line)")} />}
+                  <span className={cn("relative grid size-8 place-items-center rounded-full transition", step.done ? "bg-(--vr-gold) text-(--vr-ink)" : "bg-(--vr-card) text-(--vr-muted)/70 ring-1 ring-(--vr-line)", i === current && i < steps.length - 1 && "ring-4 ring-(--vr-gold)/25")}>
+                    {step.done ? <Check className="size-4" strokeWidth={2.5} /> : <step.icon className="size-3.5" />}
                   </span>
-                  <span className="min-w-0 flex-1 leading-tight">
-                    <span className={cn("block text-[15px] font-semibold", !step.done && "text-(--vr-muted)")}>{step.label}</span>
-                    {step.done && step.at && <span className="text-xs text-(--vr-muted)">{t.time(step.at, s.timezone)}</span>}
-                    {i === current && i < steps.length - 1 && <span className="text-xs font-semibold text-(--vr-gold-ink)"> · {t("now")}</span>}
-                  </span>
+                  <span className={cn("mt-1.5 line-clamp-2 px-0.5 text-[11px] font-medium leading-tight", step.done ? "text-(--vr-ink)" : "text-(--vr-muted)")}>{step.label}</span>
+                  {step.done && step.at && <span className="mt-0.5 text-[10.5px] tabular-nums text-(--vr-muted)">{t.time(step.at, s.timezone)}</span>}
                 </li>
               ))}
             </ol>
@@ -145,8 +147,8 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
         {(online || livePay) && <PayOrderOnline token={token} due={due} live={livePay} failed={sp.pay === "0"} waits={waitsForPay} />}
 
         {/* What they ordered */}
-        <section className="mt-4 rounded-lg bg-(--vr-card) p-5 ring-1 ring-(--vr-line)">
-          <h2 className="font-display text-2xl font-semibold">{t("Your order")}</h2>
+        <section className="mt-3 rounded-2xl bg-(--vr-card) p-5 ring-1 ring-(--vr-line)">
+          <h2 className="font-display text-lg font-semibold">{t("Your order")}</h2>
           <ul className="mt-3 divide-y divide-(--vr-line) text-sm">
             {o.items.map((i, n) => (
               <li key={`${n}-${i.name}`} className="flex justify-between gap-3 py-2.5">
@@ -156,7 +158,7 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
             ))}
             {o.serviceFee > 0 && <li className="flex justify-between gap-3 py-2.5 text-(--vr-muted)"><span>{t("Room service delivery")}</span><span className="tabular-nums">{o.serviceFee.toLocaleString("en-US")}</span></li>}
           </ul>
-          <div className="mt-2 flex items-center justify-between rounded-md bg-(--vr-bg) px-4 py-3">
+          <div className="mt-2 flex items-center justify-between rounded-xl bg-(--vr-bg) px-4 py-3">
             <span className="text-sm text-(--vr-muted)">{pay}</span>
             {!gift && <span className="text-lg font-semibold tabular-nums">{tzs(o.total)}</span>}
           </div>
@@ -164,7 +166,7 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
           <RequestList codes={o.noteCodes} t={t} className="mt-3" chipClass="rounded-full bg-(--vr-gold-soft) px-2.5 py-1 text-xs font-medium text-(--vr-gold-ink)" />
           {o.notes && !gift && <p className="mt-2 rounded-xl bg-(--vr-gold-soft) px-3 py-2 text-xs text-(--vr-gold-ink)">“{o.notes}”</p>}
           {!cancelled && !gift && (
-            <Link href={`/order/${token}/receipt`} className="mt-3 flex h-12 items-center justify-center gap-2 rounded-full ring-1 ring-(--vr-line) text-sm font-semibold transition hover:ring-(--vr-gold)">
+            <Link href={`/order/${token}/receipt`} className="mt-3 flex h-11 items-center justify-center gap-2 rounded-xl ring-1 ring-(--vr-line) text-sm font-semibold transition hover:ring-(--vr-gold)">
               <Receipt className="size-4 text-(--vr-gold-ink)" />{due > 0 ? t("Your bill — print or download") : t("Your receipt — print or download")}
             </Link>
           )}
@@ -172,14 +174,14 @@ export default async function TrackOrderPage({ params, searchParams }: PageProps
 
         <div className="mt-5 grid grid-cols-2 gap-2">
           {o.tableQr
-            ? <Link href={`/t/${o.tableQr}`} className="flex h-13 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-sm font-semibold text-white"><Plus className="size-4" />{t("Order more")}</Link>
+            ? <Link href={`/t/${o.tableQr}`} className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-(--vr-dark) text-sm font-semibold text-white"><Plus className="size-4" />{t("Order more")}</Link>
             : canAdd
-            ? <Link href={`/order/${token}/more`} className="flex h-13 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-sm font-semibold text-white"><Plus className="size-4" />{t("Order more")}</Link>
-            : <Link href="/order" className="flex h-13 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-sm font-semibold text-white"><UtensilsCrossed className="size-4" />{takeOutStarted && !cancelled ? t("New order") : t("See the menu")}</Link>}
+            ? <Link href={`/order/${token}/more`} className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-(--vr-dark) text-sm font-semibold text-white"><Plus className="size-4" />{t("Order more")}</Link>
+            : <Link href="/order" className="flex h-12 items-center justify-center gap-1.5 rounded-xl bg-(--vr-dark) text-sm font-semibold text-white"><UtensilsCrossed className="size-4" />{takeOutStarted && !cancelled ? t("New order") : t("See the menu")}</Link>}
           {s.whatsapp ? (
-            <a href={whatsappHref(s.whatsapp, t("Hello, about my order #{number}", { number: o.number }))} target="_blank" rel="noopener" className="flex h-13 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-semibold text-[#073b1f]"><MessageCircle className="size-4" />{t("WhatsApp us")}</a>
+            <a href={whatsappHref(s.whatsapp, t("Hello, about my order #{number}", { number: o.number }))} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-sm font-semibold text-[#073b1f]"><MessageCircle className="size-4" />{t("WhatsApp us")}</a>
           ) : s.phone ? (
-            <a href={telHref(s.phone)} className="flex h-13 items-center justify-center gap-2 rounded-full bg-(--vr-card) text-sm font-semibold ring-1 ring-(--vr-line)"><Phone className="size-4" />{t("Call us")}</a>
+            <a href={telHref(s.phone)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-(--vr-card) text-sm font-semibold ring-1 ring-(--vr-line)"><Phone className="size-4" />{t("Call us")}</a>
           ) : null}
         </div>
         {phone && <p className="mt-3 text-center text-xs text-(--vr-muted)">{t("Questions about your order? {phone}", { phone })}</p>}
