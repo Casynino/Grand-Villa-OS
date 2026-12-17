@@ -31,7 +31,7 @@ export function AccountCards({ accounts, canWithdraw, canOpen, t }: {
   return (
     <div>
       <p className="mb-3 text-sm text-muted-foreground">{t("In all accounts, by the hotel's own records")} <strong className="ml-1 text-base font-semibold tabular-nums text-foreground">{formatTZS(total)}</strong></p>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
         {accounts.map((a) => {
           const k = KIND[a.kind] ?? KIND.OTHER;
           const share = positive > 0 && a.balance > 0 ? Math.round((a.balance / positive) * 100) : 0;

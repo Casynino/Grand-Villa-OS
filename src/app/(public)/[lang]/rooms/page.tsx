@@ -45,7 +45,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
   const shared = rooms[0]?.amenities.filter((a) => rooms.every((r) => r.amenities.some((b) => b.code === a.code))) ?? [];
 
   return (
-    <div data-house="rooms" data-tone="paper">
+    <div data-tone="paper">
       <PageTop id="rooms-title" title={p.title}>
         <p className={cn(typeScale.lede, "text-pub-muted")}>
           {f(p.intro)}
@@ -66,7 +66,11 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
           <TextLink href="/contact?subject=booking">{t("Contact the front desk")}</TextLink>
         </div>
       )}
-      {rooms.map((r, i) => <RoomChapter key={r.slug} room={r} reverse={i % 2 === 1} />)}
+      {rooms.length > 0 && (
+        <div className={cn(containers.page, "grid gap-x-6 gap-y-12 pb-14 text-pub-fg md:grid-cols-2 lg:gap-x-10 lg:pb-20", rooms.length > 2 && "lg:grid-cols-3")}>
+          {rooms.map((r) => <RoomChapter key={r.slug} room={r} />)}
+        </div>
+      )}
 
       {shared.length > 0 && (
         <section aria-labelledby="included-title" className={cn(containers.page, "text-pub-fg")}>

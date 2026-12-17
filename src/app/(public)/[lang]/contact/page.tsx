@@ -1,7 +1,7 @@
 import { publicMeetingRoom } from "@/server/services/booking-requests";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { InstagramIcon, TikTokIcon, socialHandle } from "@/components/public/social-icons";
 import { getSettings } from "@/server/settings";
 import { bookingWindow } from "@/server/services/public-booking";
@@ -11,27 +11,8 @@ import { fill } from "@/components/public/content";
 import { ContactForm } from "@/components/public/contact-form";
 import { getSiteContent } from "@/server/services/site-content";
 import { HotelJsonLd } from "@/components/public/hotel-jsonld";
-import { LocalTime } from "@/components/public/cinema/local-time";
-import {
-  Accent,
-  Actions,
-  Eyebrow,
-  GlassPanel,
-    Heading,
-    InfoList,
-  LinkButton,
-  Reveal,
-  Section,
-  SectionIntro,
-  TextLink,
-  containers,
-  rhythm,
-  surface,
-  typeScale,
-} from "@/components/public/kit";
-import { ClosingBand } from "@/components/public/closing-band";
-import { PageHero } from "@/components/public/page-hero";
-import { ChannelCards } from "@/components/public/services/channel-cards";
+import { InfoList, LinkButton, TextLink, containers, focusRing, typeScale } from "@/components/public/kit";
+import { PageEnd, PageTop } from "@/components/public/page-top";
 import type { Channel } from "@/components/public/services/channel-list";
 import { MAP_LINK_URL } from "@/components/public/site-config";
 import { sendContactMessage } from "./actions";
@@ -50,13 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
 /** The map is centred on the hotel's own listing, so the console's reticle sits on the hotel's pin. */
 const mapEmbed = (hotelName: string) => `https://www.google.com/maps?q=${encodeURIComponent(`${hotelName}, Makumbusho, Dar es Salaam`)}&output=embed`;
 
-/**
- * Contact, calmly: the lobby photograph with the direct lines (call, WhatsApp, email — only what is set
- * in Settings) floating over it as glass cards · 01 Write to us — the enquiry form in a glass console
- * (#message; ?subject= preselects the topic) beside the reception hours and the hotel's local time ·
- * 02 Find us — the map as a HUD console at the hotel's real coordinates, with the address, the hours
- * and directions · a quiet closing call to book. HotelJsonLd stays on this page.
- */
+/** Contact: the direct lines (only what is set in Settings) beside the enquiry form (#message; ?subject= preselects the topic), then the map and the way there. */
 export default async function ContactPage({ params, searchParams }: PageProps<"/[lang]/contact">) {
   await pageLocale(params);
   const sp = await searchParams;
@@ -67,10 +42,6 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   const address = addressLines(settings);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const f = (s: string) => fill(s, contentVars(settings, { airportKm: c.facts.airportKm }));
-  // The city as set in Settings — a place name, shown in the visitor's language when there is a translation.
-  const city = t(settings.city || "Dar es Salaam");
-  // The hotel's local time (Africa/Dar_es_Salaam, 24 h), as LocalTime shows it.
-  const now = t.time(new Date(), "Africa/Dar_es_Salaam");
 
   const channels: Channel[] = [
     settings.phone && { key: "call", icon: Phone, label: t("Call"), value: settings.phone, href: telHref(settings.phone) },
@@ -83,77 +54,58 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   return (
     <>
       <HotelJsonLd settings={settings} baseUrl={baseUrl} content={c} />
-      <PageHero
-        kicker={p.kicker}
-        title={p.title}
-        image={p.image.src}
-        imageAlt={p.image.alt}
-        focal="50% 45%"
-        id="contact-title"
-        intro={<p>{p.intro}</p>}
-        meta={t.rich("{city} · <clock></clock> local time", { clock: () => <LocalTime initial={now} /> }, { city })}
-      >
-        {channels.length > 0 ? (
-          <>
-            <ChannelCards channels={channels} className="mt-7 sm:mt-8 lg:max-w-[54rem]" />
-            <Actions className="mt-5 sm:mt-6">
-              <TextLink href="#message">{t("Write to us")}</TextLink>
-            </Actions>
-          </>
-        ) : (
-          <Actions className="mt-7 sm:mt-8">
-            <LinkButton href="#message" icon="arrow">{t("Write to us")}</LinkButton>
-          </Actions>
-        )}
-      </PageHero>
+      <PageTop id="contact-title" title={p.title}>
+        <p className={cn(typeScale.lede, "text-pub-muted")}>{p.intro}</p>
+      </PageTop>
 
-      {/* 01 · Write to us, with where to find the hotel beside the form. The street photo shows until the map has loaded. */}
-      <section className={cn(containers.page, "grid gap-10 pb-16 pt-4 lg:grid-cols-12 lg:gap-14 lg:pb-24")}>
-        <div id="message" aria-labelledby="message-title" className={cn(surface.panel, "min-w-0 scroll-mt-header lg:col-span-7 lg:p-10")}>
-            <SectionIntro
-              id="message-title"
-              title={settings.phone || settings.whatsapp ? t("Call, message or write") : t("Write to us")}
-              lede={p.formIntro}
-            />
-            {(settings.phone || settings.whatsapp) && <p className={cn(typeScale.small, "mt-5 text-pub-muted")}>
-              {settings.receptionHours
-                ? t("Reception is open {hours}. A call or a WhatsApp is the quickest way to reach us.", { hours: t(settings.receptionHours) })
-                : t("A call or a WhatsApp is the quickest way to reach us.")}
-            </p>}
-            <div className="mt-8"><ContactForm action={sendContactMessage} defaultSubject={subject} meeting={!!meeting} /></div>
+      {/* The direct lines and the facts of arriving on one side, the form on the other, both straight on the page. */}
+      <div className={cn(containers.page, "grid gap-12 text-pub-fg lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-20")}>
+        <div className="min-w-0">
+          {channels.length > 0 && (
+            <ul className="border-t border-pub-line">
+              {channels.map(({ key, icon: Icon, label, value, href, external }) => (
+                <li key={key}>
+                  <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cn("flex min-h-[4.25rem] items-center gap-4 border-b border-pub-line py-3", focusRing)}>
+                    <Icon className="size-5 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm text-pub-muted">{label}</span>
+                      <span className="block text-[16px] font-medium [overflow-wrap:anywhere]">{value}</span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 text-pub-eyebrow" strokeWidth={1.8} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <InfoList
+            variant="rows"
+            className={channels.length > 0 ? "mt-8" : undefined}
+            items={[
+              { label: t("Check-in"), value: t("From {time}", { time: w.checkInTime }) },
+              { label: t("Check-out"), value: t("By {time}", { time: w.checkoutTime }) },
+              ...(settings.receptionHours ? [{ label: t("Reception"), value: t(settings.receptionHours) }] : []),
+              ...(c.facts.airportKm > 0 ? [{ label: t("Airport"), value: f(t("About {airportKm} km")) }] : []),
+            ]}
+          />
         </div>
-        <div aria-labelledby="find-title" className="min-w-0 lg:col-span-5">
-            <Eyebrow>{t("Find us")}</Eyebrow>
-            <Heading id="find-title" className={rhythm.afterEyebrow}>
-              {c.home.location.title}
-            </Heading>
-            {address.length > 0 && (
-              <address className={cn(typeScale.lede, "mt-5 not-italic text-pub-muted")}>
-                {address.map((l) => (
-                  <span key={l} className="block">
-                    {l}
-                  </span>
-                ))}
-              </address>
-            )}
-            <InfoList
-              variant="rows"
-              className="mt-8"
-              items={[
-                { label: t("Check-in"), value: t("From {time}", { time: w.checkInTime }) },
-                { label: t("Check-out"), value: t("By {time}", { time: w.checkoutTime }) },
-                ...(settings.receptionHours ? [{ label: t("Reception"), value: t(settings.receptionHours) }] : []),
-                ...(c.facts.airportKm > 0 ? [{ label: t("Airport"), value: f(t("About {airportKm} km")) }] : []),
-              ]}
-            />
-            <Actions className={rhythm.beforeActions}>
-              <LinkButton href={MAP_LINK_URL} target="_blank" rel="noopener noreferrer" variant="secondary" icon="arrow">
-                {t("Get directions")}<span className="sr-only"> {t("(opens Google Maps)")}</span>
-              </LinkButton>
-            </Actions>
-          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[14px]">
-            <Image src="/images/hotel/street.webp" alt="" fill sizes="(min-width: 1024px) 30rem, 100vw" className="object-cover" />
-            <iframe
+        <section id="message" aria-labelledby="message-title" className="min-w-0 scroll-mt-header">
+          <h2 id="message-title" className={cn(typeScale.heading, "mb-6")}>{t("Write to us")}</h2>
+          <ContactForm action={sendContactMessage} defaultSubject={subject} meeting={!!meeting} />
+        </section>
+      </div>
+
+      {/* Where the house is: the address, the way there, and the map. The street photo shows until the map has loaded. */}
+      <section aria-labelledby="find-title" className={cn(containers.page, "pt-16 text-pub-fg lg:pt-24")}>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 lg:mb-8">
+          <div>
+            <h2 id="find-title" className={typeScale.heading}>{c.home.location.title}</h2>
+            {address.length > 0 && <address className={cn(typeScale.body, "mt-2 not-italic text-pub-muted")}>{address.join(", ")}</address>}
+          </div>
+          <TextLink href={MAP_LINK_URL} target="_blank" rel="noopener noreferrer">{t("Get directions")}<span className="sr-only"> {t("(opens Google Maps)")}</span></TextLink>
+        </div>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] sm:aspect-[16/7]">
+          <Image src="/images/hotel/street.webp" alt="" fill sizes="(min-width: 1024px) 72rem, 100vw" className="object-cover" />
+          <iframe
             src={mapEmbed(settings.hotelName)}
             title={t("Map showing {hotel} near Makumbusho, Dar es Salaam", { hotel: settings.hotelName })}
             loading="lazy"
@@ -161,25 +113,12 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
             allowFullScreen
             className="absolute inset-0 size-full border-0"
           />
-          </div>
         </div>
       </section>
 
-      {/* What next: the closing moment over reception and its world clocks. */}
-      <ClosingBand image="/images/hotel/amber-window.webp" focal="50% 55%" labelledBy="contact-cta">
-        <SectionIntro
-            eyebrow={t("Book direct")}
-            id="contact-cta"
-            title={t.rich("Ready to stay <accent>with us?</accent>", { accent: (x) => <Accent>{x}</Accent> })}
-            lede={t("Choose your dates to see live prices for every room type.")}
-            actions={
-              <>
-                <LinkButton href="/book" icon="arrow">{t("Book your stay")}</LinkButton>
-                <TextLink href="/rooms">{t("Explore rooms")}</TextLink>
-              </>
-            }
-          />
-      </ClosingBand>
+      <PageEnd id="contact-cta" title={t.rich("Ready to stay <accent>with us?</accent>", { accent: (x) => <span className="text-pub-eyebrow">{x}</span> })} body={t("Choose your dates to see live prices for every room type.")}>
+        <LinkButton href="/book">{t("Book your stay")}</LinkButton>
+      </PageEnd>
     </>
   );
 }

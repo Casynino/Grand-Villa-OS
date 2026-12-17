@@ -40,7 +40,7 @@ export default async function MenuPage({ params, searchParams }: PageProps<"/[la
   const external = contact.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const sections = buildMenuSections(cats, mediaUrl);
   return (
-    <div data-house="dining" data-tone="paper">
+    <div data-tone="paper">
       <h1 className="sr-only">{t("The menu")}</h1>
       <MenuBrowser sections={sections} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} initialItem={typeof item === "string" ? item : null} online={await onlinePayAvailable("restaurant", s)} />
       <DiningStrip

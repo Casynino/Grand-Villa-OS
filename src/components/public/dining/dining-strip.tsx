@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { InfoItem } from "../kit/info-list";
 import { containers, typeScale } from "../kit/tokens";
 
-/** Under the menu: the hours, ordering from a room, and a word with the team, as three short columns. */
+/** Over the menu: the hours, ordering from a room, and a word with the team, as three short columns. */
 export async function DiningStrip({ hours, fee, note, last, footnote }: {
   hours: InfoItem[]; fee: number; note?: React.ReactNode; last: { title: string; body?: React.ReactNode; action: React.ReactNode }; footnote?: React.ReactNode;
 }) {
@@ -12,8 +12,8 @@ export async function DiningStrip({ hours, fee, note, last, footnote }: {
   const name = cn(typeScale.item, "mb-2");
   const text = "text-[15px] leading-relaxed text-pub-muted";
   return (
-    <section aria-label={t("Good to know")} className={cn(containers.page, "pb-14 pt-14 text-pub-fg lg:pb-20 lg:pt-20")}>
-      <div className="grid gap-9 border-t border-pub-line pt-9 md:grid-cols-3 md:gap-12 lg:pt-11">
+    <section aria-label={t("Good to know")} className={cn(containers.page, "py-10 text-pub-fg lg:py-14")}>
+      <div className="grid gap-7 md:grid-cols-3 md:gap-12">
         <div>
           <h2 className={name}>{t("Opening hours")}</h2>
           {hours.map((h) => <p key={String(h.label)} className={text}>{t(String(h.label))} <span className="text-pub-fg">{t(String(h.value))}</span></p>)}

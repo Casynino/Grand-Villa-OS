@@ -86,7 +86,7 @@ export function OutlookView({ t, money, aging, suppliers, pace, pending, booked,
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
         <StatTile label={t("In the accounts")} value={formatTZS(money)} icon={<Landmark />} tone="sky" sub={t("the hotel's own records")} href={links.accounts} />
         {aging && <StatTile label={t("Owed to the hotel")} value={formatTZS(aging.total)} icon={<Wallet />} tone="amber" href={links.receivables}
           sub={aging.lateOverWeek.amount > 0 ? t("{amount} is more than a week late", { amount: formatTZS(aging.lateOverWeek.amount) }) : t("not money yet")} />}
@@ -98,7 +98,7 @@ export function OutlookView({ t, money, aging, suppliers, pace, pending, booked,
       </div>
       <p className="-mt-2 text-xs text-muted-foreground">{t("Side by side and never added: what is owed to the hotel is not money yet, and what is owed to suppliers is not yet spent")}</p>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 lg:[&>*:last-child:nth-child(odd)]:col-span-2">
         {aging && (
           <Panel level={3} title={t("Who owes the hotel — how late")} subtitle={t("A guest's bill is due the day they leave, a company's on its due date")}
             action={links.receivables ? <PanelLink href={links.receivables}>{t("Who owes us")}</PanelLink> : null}>
@@ -124,9 +124,6 @@ export function OutlookView({ t, money, aging, suppliers, pace, pending, booked,
             )}
           </Panel>
         )}
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-2">
         <Panel level={3} title={t("How fast the money goes")} subtitle={pace ? t("Recorded expenses of the last {n} closed days — today is left out until it ends", { n: pace.days }) : t("Today is left out until it ends")}
           action={links.expenses ? <PanelLink href={links.expenses}>{t("Expenses")}</PanelLink> : null}>
           {pace && enough ? (

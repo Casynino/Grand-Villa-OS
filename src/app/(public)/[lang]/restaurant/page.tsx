@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/restaurant
   };
 }
 
-/** Dining: the room in three photographs, then the whole menu right here (one section at a time), then hours, room service and groups. */
+/** Dining: the room in three photographs, then hours, room service and groups, then the whole menu right here. */
 export default async function RestaurantPage({ params }: PageProps<"/[lang]/restaurant">) {
   await pageLocale(params);
   const t = await getT();
@@ -36,27 +36,25 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
   const [c, s, cats] = await Promise.all([getSiteContent(), getSettings(), publicMenu()]);
   const p = c.pages.restaurant;
   const sections = buildMenuSections(cats, mediaUrl);
-  const frame = "overflow-hidden rounded-[16px]";
+  const frame = "overflow-hidden rounded-[14px]";
   return (
-    <div data-house="dining" data-tone="paper">
+    <div data-tone="paper">
       <PageTop id="restaurant-title" title={p.title}>
         <p className={cn(typeScale.lede, "text-pub-muted")}>{p.intro}</p>
       </PageTop>
       <div className={cn(containers.page, "grid grid-cols-2 gap-3 lg:grid-cols-12 lg:gap-4")}>
-        <MediaFrame {...shot("restaurant")} ratio="16/10" ratioLg="auto" preload focal="50% 60%" sizes="(min-width: 1024px) 42rem, 100vw" className={cn(frame, "col-span-2 lg:col-span-7 lg:h-[25rem]")} />
-        <MediaFrame {...shot("plate")} ratio="1/1" ratioLg="auto" focal="60% 60%" sizes="(min-width: 1024px) 18rem, 50vw" className={cn(frame, "lg:col-span-3 lg:h-[25rem]")} />
-        <MediaFrame {...shot("drink-orange")} ratio="1/1" ratioLg="auto" focal="55% 50%" sizes="(min-width: 1024px) 12rem, 50vw" className={cn(frame, "lg:col-span-2 lg:h-[25rem]")} />
-      </div>
-      <div className="pt-6 lg:pt-14">
-        <MenuBrowser sections={sections} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} online={await onlinePayAvailable("restaurant", s)} />
+        <MediaFrame {...shot("restaurant")} ratio="16/10" ratioLg="auto" preload focal="50% 60%" sizes="(min-width: 1024px) 42rem, 100vw" className={cn(frame, "col-span-2 lg:col-span-7 lg:h-[21rem]")} />
+        <MediaFrame {...shot("plate")} ratio="1/1" ratioLg="auto" focal="60% 60%" sizes="(min-width: 1024px) 18rem, 50vw" className={cn(frame, "lg:col-span-3 lg:h-[21rem]")} />
+        <MediaFrame {...shot("drink-orange")} ratio="1/1" ratioLg="auto" focal="55% 50%" sizes="(min-width: 1024px) 12rem, 50vw" className={cn(frame, "lg:col-span-2 lg:h-[21rem]")} />
       </div>
       <DiningStrip
         hours={diningHours(s)}
         note={p.breakfastNote}
         fee={s.roomServiceFee}
         last={{ title: p.closingTitle, body: p.closingBody, action: <TextLink href="/contact?subject=dining">{t("Contact the team")}</TextLink> }}
-        footnote={<PhotoCredits credits={menuPhotoCredits(cats)} bare />}
       />
+      <MenuBrowser sections={sections} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} online={await onlinePayAvailable("restaurant", s)} />
+      <div className={cn(containers.page, "py-8 text-pub-fg empty:hidden")}><PhotoCredits credits={menuPhotoCredits(cats)} bare /></div>
     </div>
   );
 }

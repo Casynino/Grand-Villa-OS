@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownLeft, ArrowUpRight, Info, Paperclip } from "lucide-react";
+import { ChevronRight, Paperclip } from "lucide-react";
 import { can, requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
 import { businessToday } from "@/server/settings";
@@ -13,13 +13,13 @@ import { FinanceTabs, PeriodPicker, periodLabel, readPeriod } from "@/components
 import { cn } from "@/lib/utils";
 import { MovementButton, PaymentAccountButton, ReverseButton, SettleCountButtons } from "./account-dialogs";
 
+const ROW = "grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 sm:px-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_1.25rem]";
 const n = (v: number) => v.toLocaleString("en-US");
 
 /**
- * Payment accounts: where the hotel's money is received and paid from (Cash, LIPA,
- * Lipa M-Pesa, CRDB, NMB …). Each card shows what the hotel's books say the account
+ * Payment accounts: where the hotel's money is received and paid from (Cash, Lipa, nTZS). One line each: it shows what the hotel's books say the account
  * holds — worked out from recorded payments, sales, expenses and movements, never
- * typed in — and what moved through it in the chosen period. Open a card to see
+ * typed in — and what moved through it in the chosen period. Open a line to see
  * and fix its transactions.
  */
 export async function AccountsBoard({ sp }: { sp: Record<string, string | string[] | undefined> }) {
@@ -39,8 +39,6 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
   const held = new Map(books.map((b) => [b.id, b.balance]));
   const shown = [...accounts.filter((a) => a.isActive), ...accounts.filter((a) => !a.isActive && (held.get(a.id) || a.count > 0))];
   const total = shown.reduce((s, a) => s + (held.get(a.id) ?? 0), 0);
-  const moved = shown.filter((a) => a.count > 0).length;
-  const movementsCount = shown.reduce((s, a) => s + a.count, 0);
   const keep: Record<string, string> = p.key === "custom" ? { from: p.from, to: p.to } : { period: p.key };
   const q = new URLSearchParams(keep).toString();
 
@@ -49,64 +47,50 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
       <FinanceTabs active="/staff/finance/accounts" limited={limited}
         actions={(canAdmin || canManage) ? <div className="flex gap-2">{canManage && <MovementButton accounts={books.filter((a) => shown.some((x) => x.id === a.id && x.isActive)).map((a) => ({ id: a.id, name: a.name, balance: a.balance }))} />}{canAdmin && <PaymentAccountButton />}</div> : undefined} />
 
-      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card p-6">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,oklch(0.75_0.13_80/0.14),transparent_60%)]" />
-        <div className="relative flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Across every account · in the books")}</p>
-            <p className="mt-2 text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl"><span className="mr-1 text-lg font-medium text-muted-foreground">TZS</span>{n(total)}</p>
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><Info className="size-3.5" />{t("What the hotel's records add up to — check against the bank statement; it is not read from the bank.")}</p>
-          </div>
-          <dl className="flex gap-8 text-sm">
-            <div><dt className="text-xs text-muted-foreground">{t("Accounts in use")}</dt><dd className="mt-1 text-2xl font-semibold tabular-nums">{shown.filter((a) => a.isActive).length}</dd></div>
-            <div><dt className="text-xs text-muted-foreground">{t("With movement")}</dt><dd className="mt-1 text-2xl font-semibold tabular-nums">{moved}</dd></div>
-            <div><dt className="text-xs text-muted-foreground">{t("Movements")}</dt><dd className="mt-1 text-2xl font-semibold tabular-nums">{movementsCount}</dd></div>
-          </dl>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div>
+          <p className="text-sm text-muted-foreground">{t("In all accounts, by the hotel's own records")}</p>
+          <p className="mt-0.5 text-2xl font-semibold tabular-nums tracking-tight sm:text-3xl">{formatTZS(total)}</p>
         </div>
+        <PeriodPicker current={p.key} from={p.from} to={p.to} />
+      </div>
+
+      {/* One line for each account: what moved in the period, and what the books say it holds. */}
+      <section className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+        <div className={cn(ROW, "hidden border-b border-border/60 py-2.5 text-xs text-muted-foreground md:grid")}>
+          <span>{t("Account")}</span><span className="text-right">{t("Money in")}</span><span className="text-right">{t("Money out")}</span><span className="text-right">{t("Movements")}</span><span className="text-right">{t("In the books")}</span><span />
+        </div>
+        <ul className="divide-y divide-border/60">
+          {shown.map((a) => {
+            const look = accountLook(a.kind);
+            const bal = held.get(a.id) ?? 0;
+            return (
+              <li key={a.id}>
+                <Link href={`/staff/finance/accounts/${a.id}?${q}`} className={cn(ROW, "grid py-3.5 transition-colors hover:bg-muted/40", !a.isActive && "opacity-60")}>
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", look.tile)}><look.icon className="size-4" /></span>
+                    <span className="min-w-0 leading-tight">
+                      <span className="block truncate text-[15px] font-medium">{t(a.name)}</span>
+                      <span className="mt-0.5 block truncate text-xs text-muted-foreground">{[a.accountNumber ? spacedNumber(a.accountNumber) : t(KIND_LABEL[a.kind]), a.isActive ? null : t("inactive")].filter(Boolean).join(" · ")}</span>
+                    </span>
+                  </span>
+                  <span className={cn("hidden text-right text-sm tabular-nums md:block", a.moneyIn > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground")}>{n(a.moneyIn)}</span>
+                  <span className={cn("hidden text-right text-sm tabular-nums md:block", a.moneyOut === 0 && "text-muted-foreground")}>{n(a.moneyOut)}</span>
+                  <span className="hidden text-right text-sm tabular-nums text-muted-foreground md:block">{a.count > 0 ? `${a.count} · ${ago(a.lastAt, new Date(), t)}` : "0"}</span>
+                  <span className={cn("text-right text-base font-semibold tabular-nums", bal < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(bal)}</span>
+                  <ChevronRight className="hidden size-4 justify-self-end text-muted-foreground md:block" aria-hidden />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="border-t border-border/60 px-4 py-2.5 text-xs text-muted-foreground sm:px-5">{t("In, out and movements: {period}", { period: periodLabel(p, t) })}</p>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <PeriodPicker current={p.key} from={p.from} to={p.to} />
-        <p className="text-xs text-muted-foreground">{t("In / out and movements on the cards: {period}", { period: periodLabel(p, t) })}</p>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {shown.map((a) => {
-          const look = accountLook(a.kind);
-          const bal = held.get(a.id) ?? 0;
-          return (
-            <Link key={a.id} href={`/staff/finance/accounts/${a.id}?${q}`}
-              className={cn("group flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-linear-to-br to-card transition hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-lg", look.card, !a.isActive && "opacity-60")}>
-              <div className="flex-1 p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", look.tile)}><look.icon className="size-5" /></span>
-                    <div className="min-w-0 leading-tight">
-                      <p className="truncate text-[15px] font-semibold">{t(a.name)}</p>
-                      <p className="truncate text-xs text-muted-foreground">{a.holderName ?? t(KIND_LABEL[a.kind])}{a.isActive ? "" : ` · ${t("inactive")}`}</p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-border/80 bg-background/60 px-2 py-0.5 text-[11px] font-semibold">{a.currency}</span>
-                </div>
-                <p className={cn("mt-5 text-3xl font-semibold tabular-nums tracking-tight", bal < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(bal)}</p>
-                <p className="mt-1 text-[11px] uppercase tracking-wider text-muted-foreground">{t("In the books")}</p>
-                <p className="mt-4 font-mono text-sm tracking-[0.18em] text-muted-foreground">{a.accountNumber ? spacedNumber(a.accountNumber) : t(KIND_LABEL[a.kind])}</p>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-background/30 px-5 py-3 text-xs">
-                <span className="flex items-center gap-3 font-mono tabular-nums">
-                  <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400"><ArrowDownLeft className="size-3.5" />{n(a.moneyIn)}</span>
-                  {a.moneyOut > 0 && <span className="flex items-center gap-1"><ArrowUpRight className="size-3.5" />{n(a.moneyOut)}</span>}
-                </span>
-                <span className="text-muted-foreground">{t.plural(a.count, "{n} movement", "{n} movements")} · {ago(a.lastAt, new Date(), t)}</span>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Panel title={t("Cash counts")} subtitle={t("Counted vs expected. Differences must be explained and accepted by Admin.")}>
-          {counts.length === 0 ? <p className="text-sm text-muted-foreground">{t("No counts yet. Press “Count” on an account to check it.")}</p> : (
+      {counts.length === 0 && movements.length === 0 && <p className="text-sm text-muted-foreground">{t("No cash counts and no transfers yet. Open an account to count it.")}</p>}
+      <div className={cn("grid items-start gap-5", counts.length > 0 && movements.length > 0 && "xl:grid-cols-2")}>
+        {counts.length > 0 && <Panel title={t("Cash counts")} subtitle={t("Counted vs expected. Differences must be explained and accepted by Admin.")}>
+          {(
             <ul className="space-y-2">
               {counts.map((c) => (
                 <li key={c.id} className={cn("rounded-2xl border p-3", c.status === "OPEN" ? "border-rose-500/40 bg-rose-500/[0.05]" : "border-border/70")}>
@@ -124,10 +108,10 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
               ))}
             </ul>
           )}
-        </Panel>
+        </Panel>}
 
-        <Panel title={t("Money movements")} subtitle={t("Transfers, owner money, other income and corrections")}>
-          {movements.length === 0 ? <p className="text-sm text-muted-foreground">{t("None yet.")}</p> : (
+        {movements.length > 0 && <Panel title={t("Money movements")} subtitle={t("Transfers, owner money, other income and corrections")}>
+          {(
             <ul className="divide-y divide-border/60">
               {movements.map((m) => {
                 const off = m.status === "REVERSED";
@@ -150,7 +134,7 @@ export async function AccountsBoard({ sp }: { sp: Record<string, string | string
               })}
             </ul>
           )}
-        </Panel>
+        </Panel>}
       </div>
     </div>
   );

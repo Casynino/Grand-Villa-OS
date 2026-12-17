@@ -34,12 +34,12 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
   const [c, s, cats] = await Promise.all([getSiteContent(), getSettings(), publicMenu()]);
   const p = c.pages.bar;
   return (
-    <div data-house="dining" data-tone="paper">
+    <div data-tone="paper">
       <PageTop id="bar-title" title={p.title}>
         <p className={cn(typeScale.lede, "text-pub-muted")}>{p.intro}</p>
       </PageTop>
       <div className={cn(containers.page, "grid gap-4 lg:grid-cols-12 lg:gap-12")}>
-        <MediaFrame {...shot("bar-counter")} ratio="4/3" ratioLg="auto" preload focal="50% 62%" sizes="(min-width: 1024px) 42rem, 100vw" className="overflow-hidden rounded-[16px] lg:col-span-7 lg:h-[26rem]" />
+        <MediaFrame {...shot("bar-counter")} ratio="4/3" ratioLg="auto" preload focal="50% 62%" sizes="(min-width: 1024px) 42rem, 100vw" className="overflow-hidden rounded-[14px] lg:col-span-7 lg:h-[22rem]" />
         {p.points.length > 0 && (
           <ul className="grid content-center gap-6 pt-3 lg:col-span-5 lg:gap-8 lg:pt-0">
             {p.points.map((x) => (
@@ -51,15 +51,13 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
           </ul>
         )}
       </div>
-      <div className="pt-8 lg:pt-16">
-        <MenuBrowser start="DRINK" sections={buildMenuSections(cats, mediaUrl)} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} online={await onlinePayAvailable("restaurant", s)} />
-      </div>
       <DiningStrip
         hours={diningHours(s, ["bar", "breakfast"])}
         fee={s.roomServiceFee}
         last={{ title: p.closingTitle, action: <TextLink href="/contact?subject=dining">{t("Ask the team")}</TextLink> }}
-        footnote={<PhotoCredits credits={menuPhotoCredits(cats)} bare />}
       />
+      <MenuBrowser start="DRINK" sections={buildMenuSections(cats, mediaUrl)} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} online={await onlinePayAvailable("restaurant", s)} />
+      <div className={cn(containers.page, "py-8 text-pub-fg empty:hidden")}><PhotoCredits credits={menuPhotoCredits(cats)} bare /></div>
     </div>
   );
 }

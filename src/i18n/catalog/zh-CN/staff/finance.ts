@@ -626,6 +626,9 @@ const catalog: Catalog = {
   "Reject this expense": "拒绝此支出",
   "Tell the staff member why.": "请告诉员工原因。",
   "e.g. No receipt, too expensive": "例如：没有收据、价格过高",
+  "e.g. Lipa Airtel Money": "例如 Lipa Airtel Money",
+  "In, out and movements: {period}": "收入、支出和变动：{period}",
+  "No cash counts and no transfers yet. Open an account to count it.": "还没有现金盘点和转账。打开一个账户进行盘点。",
 };
 
 export default catalog;

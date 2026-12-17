@@ -6,8 +6,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Minus, Plus, Search, UtensilsCr
 import { cn } from "@/lib/utils";
 import { buttonClass } from "./kit/button";
 import { SHEET, SheetClose, SheetHandle } from "./kit/sheet";
-import { typeScale } from "./kit/tokens";
-import { CELL, Food, isHot, Plate, Shelf, SHELF, Table } from "./menu-table";
+import { BoardSection } from "./menu-board";
 import { BasketPill, OrderDrawer, useMenuOrder, WhoDialog, type MenuOrder } from "./menu-order";
 import { useT } from "@/i18n/client";
 
@@ -27,15 +26,13 @@ export type MenuSection = { id: string; slug: string; name: string; description:
 
 const n = (v: number) => v.toLocaleString("en-US");
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const ARROW = "grid size-12 shrink-0 place-items-center rounded-full text-white/70 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold";
 const STEP = "grid size-11 place-items-center rounded-full text-pub-fg hover:bg-pub-fg/[0.08] focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-40";
-const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The public menu as a table in the evening: a screen of glass floats over it with the dishes lifted out of their photographs; touch
- * one and it comes out of the menu and lands on the plate, with its name, its price and the button to order it. The screen has two
- * levels — the sections, and one section's dishes. Everything can be ordered right here (the same live menu and restaurant flow as the
- * table and room QR codes). Links: /menu?item=… opens a dish, /menu#<section> a section.
+ * The public menu, like a printed one, over the evening sky of the site: all the food (or all the drinks) open on one page, section after section, every
+ * dish on its plate with its price beside it. A slim bar (a column on a computer) jumps to a section, switches food and drinks and
+ * searches. Everything can be ordered right here (the same live menu and restaurant flow as the table and room QR codes).
+ * Links: /menu?item=… opens a dish, /menu#<section> goes to a section.
  */
 export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initialItem = null, online, start = "FOOD" }: {
   sections: MenuSection[]; whatsapp: string | null; roomServiceFee: number;
@@ -59,10 +56,8 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
   }))), [english, sections]);
   const [q, setQ] = useState("");
   const [searching, setSearching] = useState(false);
-  /** The glass shows the sections instead of one section's dishes. */
+  /** On a phone: the list of sections is open under the bar. */
   const [choosing, setChoosing] = useState(false);
-  /** The dish on the plate, and where on the glass it comes from (null: it is simply served). */
-  const [served, setServed] = useState<{ key: string; from: DOMRect | null } | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const [active, setActive] = useState(() => (sections.find((x) => initialItem && x.entries.some((e) => e.key === initialItem)) ?? sections.find((x) => x.kind === start) ?? sections[0])?.slug ?? "");
   const top = useRef<HTMLDivElement>(null);
@@ -87,28 +82,46 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
   const openAt = flat.findIndex((x) => x.e.key === openKey);
   const current = openAt >= 0 ? flat[openAt] : null;
 
-  // A link to one section (/menu#wine) opens it; the choice is kept in the address, so it can be shared and survives a reload.
+  // A link to one section (/menu#wine) goes there; the choice is kept in the address, so it can be shared and survives a reload.
+  const goTo = useRef<string | null>(null);
+  const [jump, setJump] = useState(0);
   const go = useCallback((slug: string) => {
+    goTo.current = slug;
     setActive(slug);
     setChoosing(false);
-    setServed(null);
+    setSearching(false);
+    setQ("");
+    setJump((v) => v + 1);
     const url = new URL(window.location.href);
     url.hash = slug;
     window.history.replaceState(null, "", url);
   }, []);
   useEffect(() => {
+    const slug = goTo.current;
+    goTo.current = null;
+    if (slug) document.getElementById(`menu-${slug}`)?.scrollIntoView({ block: "start" });
+  }, [jump]);
+  useEffect(() => {
     const read = () => {
       const slug = decodeURIComponent(window.location.hash.slice(1));
-      if (!slug || !english.some((x) => x.slug === slug)) return;
-      setActive(slug);
-      setChoosing(false);
-      setServed(null);
-      top.current?.scrollIntoView({ block: "start" });
+      if (slug && english.some((x) => x.slug === slug)) go(slug);
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, [english]);
+  }, [english, go]);
+  // The bar follows the reading: the section under it is the one it names.
+  const kind = sections.find((x) => x.slug === active)?.kind ?? "FOOD";
+  useEffect(() => {
+    const board = top.current;
+    if (!board || needle) return;
+    const seen = new IntersectionObserver((hits) => {
+      const hit = hits.find((x) => x.isIntersecting);
+      if (hit) setActive((hit.target as HTMLElement).dataset.menuSection!);
+    }, { rootMargin: "-30% 0px -69% 0px" });
+    board.querySelectorAll("[data-menu-section]").forEach((x) => seen.observe(x));
+    return () => seen.disconnect();
+  }, [kind, needle]);
   useEffect(() => { if (searching) searchRef.current?.focus(); }, [searching]);
 
   // Shareable cards: the open dish or drink is kept in the address (?item=…).
@@ -121,92 +134,69 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
 
   const whatsappOrder = (text: string) => (whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}` : null);
   const searchOpen = searching || q !== "";
-  const kind = sections.find((x) => x.slug === active)?.kind ?? "FOOD";
   const side = sections.filter((x) => x.kind === kind);
   const firstOf = (k: MenuSection["kind"]) => sections.find((x) => x.kind === k);
   const sides = (["FOOD", "DRINK"] as const).filter((k) => firstOf(k));
   const lastBar = [...sections].reverse().find((x) => x.bar)?.slug;
 
   const section = sections.find((x) => x.slug === active) ?? sections[0];
-  const at = side.findIndex((x) => x.slug === active);
-  const beside = (d: number) => side[(at + d + side.length) % side.length]?.slug ?? active;
-  const everyEntry = sections.flatMap((x) => x.entries.map((e) => ({ s: x, e })));
-  // What was touched; else the section's first dish with a photograph.
-  const plate = everyEntry.find((x) => x.e.key === served?.key) ?? (section ? { s: section, e: section.entries.find((e) => e.image) ?? section.entries[0] } : null);
-  const serve = (key: string, from: DOMRect) => {
-    setServed({ key, from });
-    if (top.current && top.current.getBoundingClientRect().top < -80) top.current.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
-  };
+  const alcohol = t("Alcohol is served only to guests aged 18 and over — please drink responsibly.");
+  const focus = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
 
   return (
     <>
-      <Table top={top} plate={plate?.e ? <Plate key="plate" entry={plate.e} hot={isHot(plate.s, plate.e)} drink={plate.s.kind === "DRINK"} from={served?.from ?? null} order={order} onOpen={setOpen} /> : null}>
-        <div className="flex h-12 items-center gap-5 px-4 sm:px-5">
-          <div role="group" aria-label={t("Food or drinks")} className={cn("flex gap-5", searchOpen && "hidden")}>
-            {sides.map((k) => (
-              <button key={k} type="button" aria-pressed={kind === k} onClick={() => go(kind === k ? active : firstOf(k)!.slug)}
-                className={cn("h-12 text-[15px] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none", kind === k ? "text-gold" : "text-white/60 hover:text-white")}>
-                {k === "FOOD" ? t("Food") : t("Drinks")}
+      <div ref={top} id="menu" data-tone="night" className="tone-night relative pt-[var(--pub-header-h)] text-pub-fg">
+        <span className="pointer-events-none absolute inset-x-0 top-0 h-[60rem] max-h-full bg-[radial-gradient(70%_60%_at_18%_0%,rgb(255_214_160/0.13),transparent)]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[84rem] lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16 lg:px-10">
+          <div className="sticky top-[var(--pub-header-h)] z-20 border-b border-white/12 bg-[#0a1122]/95 backdrop-blur-md lg:top-[calc(var(--pub-header-h)+2.5rem)] lg:mt-10 lg:self-start lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
+            <div className="flex h-[3.25rem] items-center gap-4 px-5 sm:px-8 lg:px-0">
+              <div role="group" aria-label={t("Food or drinks")} className={cn("flex shrink-0 gap-4 lg:gap-5", searchOpen && "hidden")}>
+                {sides.map((k) => (
+                  <button key={k} type="button" aria-pressed={kind === k} onClick={() => go(firstOf(k)!.slug)}
+                    className={cn("h-11 text-[15px] font-semibold transition-colors duration-200 motion-reduce:transition-none lg:text-lg", focus, kind === k ? "text-gold" : "text-white/60 hover:text-white")}>
+                    {k === "FOOD" ? t("Food") : t("Drinks")}
+                  </button>
+                ))}
+              </div>
+              <button type="button" aria-expanded={choosing} aria-controls="menu-sections" onClick={() => setChoosing((v) => !v)}
+                className={cn("ml-auto flex h-11 min-w-0 items-center gap-1.5 text-[15px] font-medium text-white lg:hidden", focus, searchOpen && "hidden")}>
+                <span className="truncate">{section?.name}</span>
+                <ChevronDown className={cn("size-4 shrink-0 text-gold transition-transform duration-200 motion-reduce:transition-none", choosing && "rotate-180")} strokeWidth={2} aria-hidden="true" />
               </button>
+              <label id="menu-search" className={cn("min-w-0 flex-1", !searchOpen && "hidden")}>
+                <span className="sr-only">{t("Search the menu")}</span>
+                <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder={t("Find a dish or drink")}
+                  className="h-11 w-full bg-transparent text-base text-white placeholder:text-white/55 focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
+              </label>
+              <button type="button" aria-expanded={searchOpen} aria-controls="menu-search"
+                onClick={() => { setChoosing(false); if (searchOpen) { setSearching(false); setQ(""); } else setSearching(true); }}
+                className={cn("-mr-2.5 grid size-11 shrink-0 place-items-center rounded-full text-white/75 hover:text-white lg:ml-auto", focus)}>
+                {searchOpen ? <X className="size-5" strokeWidth={1.6} aria-hidden="true" /> : <Search className="size-5" strokeWidth={1.6} aria-hidden="true" />}
+                <span className="sr-only">{searchOpen ? t("Close search") : t("Search the menu")}</span>
+              </button>
+            </div>
+            <nav id="menu-sections" aria-label={t("Menu sections")} className={cn("absolute inset-x-0 top-full max-h-[calc(100svh-var(--pub-header-h)-3.25rem)] overflow-y-auto border-b border-white/12 bg-[#0a1122] px-5 pb-4 pt-1 shadow-[0_30px_40px_-10px_rgb(0_0_0/0.8)] sm:px-8 lg:static lg:mt-2 lg:block lg:max-h-[calc(100svh-var(--pub-header-h)-8rem)] lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none", !choosing && "hidden")}>
+              <ul className="grid grid-cols-2 gap-x-6 lg:block">
+                {side.map((x) => (
+                  <li key={x.id}>
+                    <a href={`#${x.slug}`} aria-current={x.slug === active ? "true" : undefined} onClick={(e) => { e.preventDefault(); go(x.slug); }}
+                      className={cn("flex min-h-11 items-center py-1 text-[15px] leading-snug transition-colors duration-200 motion-reduce:transition-none lg:min-h-9", focus, x.slug === active ? "font-semibold text-gold" : "text-white/70 hover:text-white")}>
+                      {x.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <div className="min-w-0 px-5 pb-16 sm:px-8 lg:px-0 lg:pb-28" aria-live={needle ? "polite" : undefined}>
+            {needle && flat.length === 0 && <p className="min-h-[50svh] pt-8 text-[15px] leading-relaxed text-white/70">{t("Nothing on the menu matches “{q}”. Try “chicken”, “fish”, “beer” or “whisky”.", { q })}</p>}
+            {(needle ? shown : side).map((x) => (
+              <BoardSection key={x.id} section={x} order={order} onOpen={setOpen} note={x.bar || x.slug === lastBar ? alcohol : null} />
             ))}
           </div>
-          <label id="menu-search" className={cn("min-w-0 flex-1", !searchOpen && "hidden")}>
-            <span className="sr-only">{t("Search the menu")}</span>
-            <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder={t("Find a dish or drink")}
-              className="h-11 w-full bg-transparent text-base text-white placeholder:text-white/55 focus:outline-none [&::-webkit-search-cancel-button]:hidden" />
-          </label>
-          <button type="button" aria-expanded={searchOpen} aria-controls="menu-search"
-            onClick={() => { if (searchOpen) { setSearching(false); setQ(""); } else setSearching(true); }}
-            className="-mr-2.5 ml-auto grid size-11 shrink-0 place-items-center rounded-full text-white/75 hover:text-white focus-visible:outline-2 focus-visible:outline-gold">
-            {searchOpen ? <X className="size-5" strokeWidth={1.6} aria-hidden="true" /> : <Search className="size-5" strokeWidth={1.6} aria-hidden="true" />}
-            <span className="sr-only">{searchOpen ? t("Close search") : t("Search the menu")}</span>
-          </button>
         </div>
-
-        {needle ? (
-          <section aria-label={t("Search the menu")} aria-live="polite" className="px-3 pb-4 pt-1 sm:px-4 lg:min-h-0 lg:overflow-y-auto">
-            {flat.length === 0
-              ? <p className="px-1 py-6 text-[15px] leading-relaxed text-white/70">{t("Nothing on the menu matches “{q}”. Try “chicken”, “fish”, “beer” or “whisky”.", { q })}</p>
-              : <Shelf entries={flat.map((x) => x.e)} on={plate?.e?.key} order={order} onServe={serve} onOpen={setOpen} />}
-          </section>
-        ) : (
-          <>
-            <div className="flex items-center border-y border-white/10 px-1 sm:px-2">
-              <button type="button" onClick={() => go(beside(-1))} aria-label={t("Previous")} className={ARROW}><ChevronLeft className="size-5" strokeWidth={1.6} aria-hidden="true" /></button>
-              <button type="button" aria-expanded={choosing} aria-controls="menu-glass" onClick={() => setChoosing((v) => !v)}
-                className="flex h-14 min-w-0 flex-1 items-center justify-center gap-2 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold">
-                <span className={cn(typeScale.subheading, "truncate text-[1.375rem]")}>{section?.name}</span>
-                <ChevronDown className={cn("size-5 shrink-0 text-gold transition-transform duration-200 motion-reduce:transition-none", choosing && "rotate-180")} strokeWidth={1.8} aria-hidden="true" />
-              </button>
-              <button type="button" onClick={() => go(beside(1))} aria-label={t("Next")} className={ARROW}><ChevronRight className="size-5" strokeWidth={1.6} aria-hidden="true" /></button>
-            </div>
-            <div id="menu-glass" key={choosing ? "sections" : active} className="px-3 pb-4 pt-3 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300 sm:px-4 lg:min-h-0 lg:overflow-y-auto">
-              {choosing ? (
-                <nav aria-label={t("Menu sections")}>
-                  <ul className={SHELF}>
-                    {side.map((x) => {
-                      const face = x.entries.find((e) => e.image);
-                      return (
-                        <li key={x.id}>
-                          <a href={`#${x.slug}`} aria-current={x.slug === active ? "true" : undefined} onClick={(e) => { e.preventDefault(); go(x.slug); }} className={cn(CELL, "group", x.slug === active && "border-gold/70 bg-white/10")}>
-                            <Food entry={face ?? null} kind={x.kind} className="aspect-[4/3] w-full" sizes="8rem" lift />
-                            <span className="mt-2 block text-center text-[13px] font-semibold leading-tight text-balance text-white">{x.name}</span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-              ) : section && (
-                <section aria-label={section.name}>
-                  <Shelf entries={section.entries} on={plate?.e?.key} order={order} onServe={serve} onOpen={setOpen} />
-                  {(section.bar || section.slug === lastBar) && <p className="mt-4 px-1 text-[13px] leading-snug text-white/60">{t("Alcohol is served only to guests aged 18 and over — please drink responsibly.")}</p>}
-                </section>
-              )}
-            </div>
-          </>
-        )}
-      </Table>
+      </div>
 
       <DishCard entry={current?.e ?? null} section={current?.s ?? null} roomServiceFee={roomServiceFee} whatsappOrder={whatsappOrder} order={order}
         onReview={() => { setOpen(null); setReviewing(true); }}

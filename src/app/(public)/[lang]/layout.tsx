@@ -9,6 +9,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { getSettings } from "@/server/settings";
 import { getSiteContent } from "@/server/services/site-content";
 import { MotionProvider } from "@/components/public/motion";
+import { HotelSky } from "@/components/public/hotel-sky";
 import { PubRuntime } from "@/components/public/kit/runtime";
 import { SiteFooter } from "@/components/public/site-footer";
 import { SiteHeader } from "@/components/public/site-header";
@@ -68,7 +69,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
     <I18nProvider locale={locale} catalog={catalog}>
     <MotionProvider>
       <div lang={LOCALE_META[locale].html} className="pub-site relative isolate flex min-h-svh flex-1 flex-col text-tone">
-        <div aria-hidden="true" className="pub-sky"><i /><i /><b /><b /></div>
+        <HotelSky />
         <a
           href="#main"
           className="sr-only z-50 rounded-[14px] bg-night px-5 py-2.5 text-sm font-medium text-[#f4f2ef] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

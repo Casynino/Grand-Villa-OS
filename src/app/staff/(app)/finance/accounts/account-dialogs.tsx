@@ -155,6 +155,7 @@ export function SettleCountButtons({ id }: { id: string }) {
   );
 }
 
+/** The hotel keeps money in cash and mobile money (Lipa, nTZS) only; the other kinds show just on an old account that already has one (owner, 2026-12-17). */
 const ACCOUNT_KINDS = [
   { v: "CASH", l: msg("Cash") }, { v: "BANK", l: msg("Bank") }, { v: "MOBILE_MONEY", l: msg("Mobile money") },
   { v: "CARD", l: msg("Card") }, { v: "PETTY_CASH", l: msg("Petty cash") }, { v: "OTHER", l: msg("Other") },
@@ -165,7 +166,7 @@ export type EditableAccount = { id: string; name: string; kind: string; accountN
 export function PaymentAccountButton({ account }: { account?: EditableAccount }) {
   const t = useT();
   const [open, setOpen] = useState(false);
-  const [kind, setKind] = useState(account?.kind ?? "BANK");
+  const [kind, setKind] = useState(account?.kind ?? "MOBILE_MONEY");
   const router = useRouter();
   const key = account?.id ?? "new";
   return (
@@ -185,10 +186,10 @@ export function PaymentAccountButton({ account }: { account?: EditableAccount })
                 {account && <input type="hidden" name="id" value={account.id} />}
                 <input type="hidden" name="kind" value={kind} />
                 <div className="space-y-1.5"><Label htmlFor={`an-${key}`}>{t("Display name")}</Label>
-                  <Input id={`an-${key}`} name="name" defaultValue={account?.name} placeholder={t("e.g. CRDB Bank")} required /><FieldError message={e?.name} /></div>
+                  <Input id={`an-${key}`} name="name" defaultValue={account?.name} placeholder={t("e.g. Lipa Airtel Money")} required /><FieldError message={e?.name} /></div>
                 <div className="space-y-1.5"><Label>{t("Type")}</Label>
                   <div className="grid grid-cols-3 gap-1.5">
-                    {ACCOUNT_KINDS.map((k) => (
+                    {ACCOUNT_KINDS.filter((k) => k.v === "CASH" || k.v === "MOBILE_MONEY" || k.v === account?.kind).map((k) => (
                       <button key={k.v} type="button" onClick={() => setKind(k.v)} aria-pressed={kind === k.v}
                         className={cn("rounded-xl border px-2 py-1.5 text-xs font-medium", kind === k.v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(k.l)}</button>
                     ))}

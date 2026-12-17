@@ -22,7 +22,8 @@ import type { Actor } from "./reservations";
  */
 
 export const newLocationToken = () => randomBytes(12).toString("hex");
-const TOKEN = /^[a-f0-9]{24}$/;
+/** 24 characters; the first Restaurant and Counter codes of a hotel are 16, and their printed cards must keep working. */
+export const LOCATION_TOKEN = /^(?:[a-f0-9]{16}|[a-f0-9]{24})$/;
 const canManage = (a: Actor) => !!(a.permissions?.has("restaurant.menu") || a.permissions?.has("settings.manage"));
 /** Managers, the MD and the owner run the floor: add tables, take them out of use, block them for now. */
 const runsFloor = (a: Actor) => canManage(a) || ["dashboard.manager", "dashboard.owner", "dashboard.admin"].some((p) => a.permissions?.has(p as never));
@@ -181,7 +182,7 @@ export async function tablesSwitchedOff() {
 
 /** The place behind a scanned QR (null: unknown / regenerated / removed). Counts the scan. */
 export async function scanLocationQr(token: string, now = new Date()) {
-  if (!TOKEN.test(token)) return null;
+  if (!LOCATION_TOKEN.test(token)) return null;
   const l = await db.restaurantLocation.findUnique({ where: { qrToken: token }, select: { id: true, kind: true, area: true, number: true, name: true, qrActive: true, isActive: true } });
   if (!l || !l.isActive) return null;
   if (l.qrActive) await db.restaurantLocation.update({ where: { id: l.id }, data: { scanCount: { increment: 1 }, lastScannedAt: now } });
@@ -189,7 +190,7 @@ export async function scanLocationQr(token: string, now = new Date()) {
 }
 
 export async function activeLocation(token: string) {
-  if (!TOKEN.test(token)) throw new AppError("This QR code is not valid — please ask a waiter.", "VALIDATION");
+  if (!LOCATION_TOKEN.test(token)) throw new AppError("This QR code is not valid — please ask a waiter.", "VALIDATION");
   const l = await db.restaurantLocation.findUnique({ where: { qrToken: token } });
   if (!l || !l.isActive || !l.qrActive) throw new AppError("This QR code is not active — please ask a waiter.", "VALIDATION");
   if (l.blockedAs) throw new AppError("This table is not available right now — please ask a waiter for another table.", "VALIDATION");

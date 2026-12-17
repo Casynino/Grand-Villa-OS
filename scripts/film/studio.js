@@ -30,11 +30,12 @@ window.setup = async (w, h, shot) => {
 };
 const draw = (m, t) => { quad.material = m; R.setRenderTarget(t); R.render(qs, qc); };
 const hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
-window.frame = async ({ shot, t, n = 32, ev = 1.25, loop = 0 }) => {
-  const still = shot === "home" || shot === "door", view = (x) => (still ? set[shot](x) : set.flight(shot, x)); set.night(shot === "door", t);
+window.frame = async ({ shot, t, n = 32, ev = 1.25, loop = 0, mask = false }) => {
+  const still = shot === "home" || shot === "door" || shot === "grounds", view = (x) => (still ? set[shot](x) : set.flight(shot, x)); set.night(shot === "door", t);
   const blurT = still ? 0.00035 : 0.0075; // shutter: how far the world moves while one frame is open
   R.setRenderTarget(sum); R.setClearColor(0, 0); R.clear();
   set.open(still ? null : shot, t); if (still) set.place(t); else set.place(loop);
+  if (shot === "grounds") { set.sky.visible = false; if (!set.low) { set.low = true; set.scene.traverse((o) => { if (o.isMesh && o.position.z < -140) { o.scale.y *= 0.5; o.position.y *= 0.5; } }); } set.cars.forEach((c) => (c.visible = false)); set.scene.overrideMaterial = mask ? new THREE.MeshBasicMaterial({ color: "#fff", fog: false, side: THREE.DoubleSide }) : null; }
   for (let i = 0; i < n; i++) {
     const s = blurT * (i / n - 0.5), q = still ? view(t + s) : view(Math.min(1, Math.max(0, t + s * (t > 0.97 || t < 0.02 ? 0 : 1))));
     cam.fov = q.fov; cam.position.copy(q.pos); cam.lookAt(q.look); cam.setViewOffset(W, H, hal(i + 1, 2) - 0.5, hal(i + 1, 3) - 0.5 - (q.shift ?? 0) * H, W, H); cam.updateProjectionMatrix();

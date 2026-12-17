@@ -101,7 +101,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
     <>
       {/* The room: its name, price and facts on paper, with its first photograph. */}
       <section aria-labelledby="room-title" className={cn(containers.page, "relative pb-6 pt-[calc(var(--pub-header-h)+1.25rem)] lg:pt-[calc(var(--pub-header-h)+2.5rem)]")}>
-        <div data-house="rooms" className="grid lg:grid-cols-12 lg:gap-14">
+        <div className="grid lg:grid-cols-12 lg:gap-14">
           <div className="relative aspect-[3/2] min-w-0 overflow-hidden rounded-[16px] lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
             {hero && (
               <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">

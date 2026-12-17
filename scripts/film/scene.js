@@ -276,6 +276,8 @@ export async function buildSet(portrait) {
   // the lens is shifted, as an architect's photographer does: the camera stands in the street and every wall stays upright
   const home = (t) => { const a = Math.sin(t * Math.PI * 2) * 0.035, r = portrait ? 73 : 56, ang = (portrait ? 0.42 : 0.5) + a, y = (portrait ? 7.6 : 5.4) + Math.sin(t * Math.PI * 2 + 1) * 0.25; return { pos: V(Math.sin(ang) * r, y, Math.cos(ang) * r), look: V(portrait ? 0.9 : -8.6, y, -1), fov, shift: portrait ? 0.215 : 0.17 }; };
   const door = (t) => { const a = Math.sin(t * Math.PI * 2) * 0.05, r = portrait ? 66 : 62, ang = -0.2 + a; return { pos: V(Math.sin(ang) * r, (portrait ? 5.6 : 5) + Math.cos(t * Math.PI * 2) * 0.5, Math.cos(ang) * r), look: portrait ? V(0.4, 16.5, 0) : V(0, 14.2, 0), fov: portrait ? 42 : 33 }; };
+  // the picture behind the inside pages: the house small among its palms, seen from across the road with the city behind it
+  const grounds = () => ({ pos: V(34, 15, 128), look: V(2, 15, 0), fov: 17, shift: 0 });
   const jet = new THREE.Group(); const jl = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshBasicMaterial({ color: "#fff", fog: false })), jr = new THREE.Mesh(new THREE.SphereGeometry(0.7, 12, 8), new THREE.MeshBasicMaterial({ color: "#f33", fog: false })); jr.position.x = -5; jet.add(jl, jr); scene.add(jet); jet.visible = false;
   const night = (on, t) => { sky.material.uniforms.late.value = on ? 1 : 0; jet.visible = on; jet.position.set(-420 + 840 * t, 300 + 40 * t, -620); const p = (t * 12) % 1; jl.material.color.setScalar(p < 0.12 ? 9 : 1.6); jr.material.color.setRGB(p > 0.5 && p < 0.62 ? 8 : 1.4, 0.15, 0.12); };
   const ease = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2);
@@ -290,5 +292,5 @@ export async function buildSet(portrait) {
     return { pos: c.getPoint(e), look: l, fov: s.fov + (endFov - s.fov) * e, shift: s.shift * (1 - Math.min(1, e * 1.6)) ** 2 };
   };
   const open = (key, u) => { for (const [k, pair] of Object.entries(leaves)) { const o = k === key ? smooth(0.42, 0.72, u) : 0; for (const l of pair) { l.position.x = l.userData.s * l.userData.w * (0.25 + 0.5 * o); l.position.z = -0.03 - 0.24 * smooth(0, 0.12, o); l.visible = o < 0.999; } } };
-  return { wet, open, scene, key, place, home, door, night, flight, anchors, env, sky };
+  return { wet, open, scene, key, place, home, door, grounds, cars: [c1, c2, c3], night, flight, anchors, env, sky };
 }

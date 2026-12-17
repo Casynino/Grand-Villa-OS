@@ -6,8 +6,7 @@ import { cn } from "@/lib/utils";
 import { contentVars } from "@/components/public/contact";
 import { fill, photo } from "@/components/public/content";
 import { altZh } from "@/components/public/content.zh-CN";
-import { Mosaic } from "@/components/public/home/mosaic";
-import { HouseTour } from "@/components/public/house-tour";
+import { ServiceShow } from "@/components/public/services/service-show";
 import { Actions, LinkButton, MediaFrame, TextLink, containers, typeScale } from "@/components/public/kit";
 import { PageEnd, PageTop } from "@/components/public/page-top";
 import { MAP_LINK_URL } from "@/components/public/site-config";
@@ -42,24 +41,24 @@ export default async function HotelPage({ params }: PageProps<"/[lang]/hotel">) 
     { label: t("Check-out"), value: w.checkoutTime },
   ].filter((x): x is { label: string; value: string } => Boolean(x));
   const stops = [
-    { key: "reception", name: t("Reception"), line: t("The first face you meet. Check-in, your key and anything you need to ask."), href: "/contact", cta: t("Contact the hotel"), photos: [shot("reception"), shot("reception-hall"), shot("entrance")] },
-    { key: "rooms", name: t("The rooms"), line: f(c.pages.rooms.intro), href: "/rooms", cta: t("See the rooms"), photos: [shot("blue-bed"), shot("amber-desk"), shot("lounge-bed")] },
-    { key: "restaurant", name: t("The restaurant"), line: f(c.home.restaurant.body), href: "/restaurant", cta: t("Explore the menu"), photos: [shot("restaurant-buffet"), shot("table-set"), shot("restaurant-corner")] },
-    { key: "bar", name: t("The bar"), line: f(c.home.bar.body), href: "/bar", cta: t("Visit the bar"), photos: [shot("bar-counter"), shot("drink-orange"), shot("drink-blue")] },
-    { key: "outside", name: t("Outside"), line: t("Palms by the gate and free parking for guests."), href: "/gallery", cta: t("See the gallery"), photos: [shot("palm-front"), shot("palms"), shot("building")] },
+    { title: t("Reception"), body: t("The first face you meet. Check-in, your key and anything you need to ask."), href: "/contact", image: shot("reception") },
+    { title: t("The rooms"), body: f(c.pages.rooms.intro), href: "/rooms", image: shot("blue-bed") },
+    { title: t("The restaurant"), body: f(c.home.restaurant.body), href: "/restaurant", image: shot("restaurant-buffet") },
+    { title: t("The bar"), body: f(c.home.bar.body), href: "/bar", image: shot("bar-counter") },
+    { title: t("Outside"), body: t("Palms by the gate and free parking for guests."), href: "/gallery", image: shot("palm-front") },
   ];
   // Close-up photographs the walk does not show; only those still in the gallery (Staff → Website).
   const more = ["amber-view", "tea-tray", "blue-pillows", "amber-kettle", "towels", "plate", "blue-desk-detail", "palms"]
     .flatMap((n) => c.gallery.filter((g) => g.src === `/images/hotel/${n}.webp`)).slice(0, 4)
     .map((g) => ({ src: g.src, alt: g.alt, width: g.width ?? 1920, height: g.height ?? 1280 }));
-  const band = cn(containers.page, "pt-16 text-pub-fg sm:pt-20 lg:pt-32");
+  const band = cn(containers.page, "pt-14 text-pub-fg lg:pt-24");
 
   return (
     <div data-tone="paper">
       <PageTop id="hotel-title" title={p.title} />
       <div className={cn(containers.page, "grid gap-3 sm:grid-cols-[2fr_1fr] lg:gap-4")}>
-        <MediaFrame src={p.image.src} alt={p.image.alt} ratio="4/3" ratioSm="auto" preload focal="50% 45%" sizes="(min-width: 640px) 48rem, 100vw" className="overflow-hidden rounded-[16px] sm:h-[22rem] lg:h-[32rem]" />
-        <MediaFrame {...shot("street")} ratio="4/3" ratioSm="auto" focal="62% 50%" sizes="24rem" className="overflow-hidden rounded-[16px] max-sm:hidden sm:h-[22rem] lg:h-[32rem]" />
+        <MediaFrame src={p.image.src} alt={p.image.alt} ratio="4/3" ratioSm="auto" preload focal="50% 45%" sizes="(min-width: 640px) 48rem, 100vw" className="overflow-hidden rounded-[16px] sm:h-[20rem] lg:h-[27rem]" />
+        <MediaFrame {...shot("street")} ratio="4/3" ratioSm="auto" focal="62% 50%" sizes="24rem" className="overflow-hidden rounded-[16px] max-sm:hidden sm:h-[20rem] lg:h-[27rem]" />
       </div>
 
       <section id="about" aria-labelledby="about-title" className={cn(containers.page, "scroll-mt-header pt-10 text-pub-fg lg:pt-16")}>
@@ -69,17 +68,20 @@ export default async function HotelPage({ params }: PageProps<"/[lang]/hotel">) 
             {[p.intro, ...p.about].map((x, i) => <p key={i} className={i ? cn(typeScale.body, "text-pub-muted") : typeScale.lede}>{f(x)}</p>)}
           </div>
         </div>
-        <dl className="mt-10 grid grid-cols-2 gap-y-7 border-t border-pub-line pt-8 sm:grid-cols-4 lg:mt-16 lg:pt-10">
+        <dl className="mt-10 grid grid-cols-2 gap-y-7 border-t border-pub-line pt-8 sm:grid-cols-4 lg:mt-12">
           {facts.map((x) => (
             <div key={x.label} className="flex flex-col-reverse">
               <dt className="mt-2 text-[15px] text-pub-muted">{x.label}</dt>
-              <dd className="font-display text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-none tracking-[-0.04em] tabular-nums">{x.value}</dd>
+              <dd className="font-display text-[clamp(1.75rem,1.4rem+1vw,2.375rem)] leading-none tracking-[-0.04em] tabular-nums">{x.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section aria-labelledby="tour-title" className={band}><HouseTour id="tour-title" title={t("Walk through the house")} stops={stops} /></section>
+      <section aria-labelledby="tour-title" className={band}>
+        <h2 id="tour-title" className={cn(typeScale.heading, "mb-6 lg:mb-8")}>{t("Walk through the house")}</h2>
+        <ServiceShow items={stops} />
+      </section>
 
       {more.length === 4 && (
         <section aria-labelledby="photos-title" className={band}>
@@ -87,7 +89,9 @@ export default async function HotelPage({ params }: PageProps<"/[lang]/hotel">) 
             <h2 id="photos-title" className={typeScale.heading}>{t("The small things")}</h2>
             <TextLink href="/gallery">{t("See the gallery")}</TextLink>
           </div>
-          <Mosaic images={more} label={t("Photographs of the hotel")} />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+            {more.map((x) => <MediaFrame key={x.src} src={x.src} alt={x.alt} ratio="1/1" ratioLg="4/5" sizes="(min-width: 1024px) 18rem, 50vw" className="overflow-hidden rounded-[14px]" />)}
+          </div>
         </section>
       )}
 

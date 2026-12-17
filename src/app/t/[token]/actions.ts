@@ -10,7 +10,7 @@ import { runAction, type ActionResult } from "@/server/errors";
 import { rateLimit } from "@/server/rate-limit";
 import { parseInput } from "@/server/validation";
 import { notifyOrderCustomer } from "@/server/services/online-orders";
-import { identifyAtLocation, placeLocationOrder } from "@/server/services/restaurant-locations";
+import { identifyAtLocation, LOCATION_TOKEN, placeLocationOrder } from "@/server/services/restaurant-locations";
 import { assertCanPayOnline, payForNewOrder, payTableBillOnline } from "@/server/services/online-pay";
 import type { PlacedOrder } from "@/app/order/actions";
 import { customerRequestBill, SEAT_COOKIE, SEAT_HOURS, seatAtTable } from "@/server/services/dining-sessions";
@@ -18,7 +18,7 @@ import { rememberGuestLanguage } from "@/i18n/server";
 
 const seatToken = async () => (await cookies()).get(SEAT_COOKIE)?.value ?? null;
 
-const Token = z.string().regex(/^[a-f0-9]{24}$/);
+const Token = z.string().regex(LOCATION_TOKEN);
 
 /** The customer says who they are: a returning customer is found by phone; an open order at this table can be continued. */
 export async function identifyAtTableAction(input: { token: string; phone: string }): Promise<ActionResult<{ returning: boolean; name: string | null; active: { number: string; total: number; track: string; items: number } | null }>> {

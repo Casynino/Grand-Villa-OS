@@ -4,7 +4,7 @@
 import { spawn } from "node:child_process"; import fs from "node:fs"; import http from "node:http"; import os from "node:os"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url)), three = process.env.THREE; if (!three) throw new Error("Set THREE to a node_modules/three folder");
 const [shot, shape, out, ...rest] = process.argv.slice(2); const opt = (k, d) => { const i = rest.indexOf("--" + k); return i < 0 ? d : Number(rest[i + 1]); };
-const big = opt("h", 900), [W, H] = shape === "portrait" ? [Math.round((big * 9) / 16 / 2) * 2, big] : [Math.round((big * 16) / 9 / 2) * 2, big];
+const big = opt("h", 900), [W, H] = shape === "strip" ? [big * 3, big] : shape === "portrait" ? [Math.round((big * 9) / 16 / 2) * 2, big] : [Math.round((big * 16) / 9 / 2) * 2, big];
 const still = rest.includes("--still") ? opt("still", 0) : null, n = opt("n", 32), fps = opt("fps", 30), sec = opt("sec", ["home", "door"].includes(shot) ? 12 : 2.6), ev = opt("ev", 1.25);
 let sink = null;
 const types = { ".js": "text/javascript", ".html": "text/html", ".png": "image/png", ".webp": "image/webp" };
@@ -23,7 +23,7 @@ try {
   for (let i = 0; i < 60 && !(await ev$("typeof window.setup==='function'")); i++) await new Promise((r) => setTimeout(r, 250));
   const anchors = await ev$(`setup(${W},${H},"${shot}")`); console.log(JSON.stringify(anchors));
   const t0 = Date.now();
-  if (still !== null) await ev$(`frame({shot:"${shot}",t:${still},n:${n},ev:${ev}})`);
+  if (still !== null) await ev$(`frame({shot:"${shot}",t:${still},n:${n},ev:${ev},mask:${rest.includes("--mask")}})`);
   else {
     const total = Math.round(fps * sec);
     sink = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "veryslow", "-crf", String(opt("crf", 23)), "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out], { stdio: ["pipe", "inherit", "inherit"] });

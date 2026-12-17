@@ -984,28 +984,23 @@ body:has(.vr-open) { overflow-x: clip; }
 @media (min-width: 640px) { .login-panel { padding: 1.5rem 1.75rem; } }
 @media (prefers-reduced-motion: reduce) { .login-welcome, .login-panel { transition: none; } }
 
-/* The sky behind every public page: the dusk of the opening film, clouds that drift across it, stars that twinkle and the
-   city's amber glow at the foot. Fixed, so pages scroll over it; the clouds are one tinted picture each, moved by transform only.
-   By day (the light theme) the same clouds are white on a pale morning sky. Still with reduced motion. */
-.pub-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
-  --sky: linear-gradient(180deg, #f7f4ef 0%, #eef1f6 42%, #e6ecf5 70%, #f4e8da 100%);
-  --sky-glow: rgb(240 170 90 / 0.22); --sky-cloud-a: rgb(255 255 255 / 0.95); --sky-cloud-b: rgb(255 255 255 / 0.7); --sky-stars: 0;
-  background: radial-gradient(95% 42% at 50% 112%, var(--sky-glow), transparent 72%), var(--sky); }
-[data-pub-theme="dark"] .pub-sky {
-  --sky: linear-gradient(180deg, #050a18 0%, #081226 40%, #0e1b36 72%, #1a2740 100%);
-  --sky-glow: rgb(255 168 88 / 0.2); --sky-cloud-a: rgb(132 156 210 / 0.2); --sky-cloud-b: rgb(150 170 210 / 0.13); --sky-stars: 1; }
-.pub-sky i { position: absolute; left: 0; width: 200%; mask-repeat: repeat-x; mask-size: 50% 100%; will-change: transform; }
-.pub-sky i:nth-child(1) { top: 4%; height: 46%; background-color: var(--sky-cloud-a); mask-image: url(/sky/clouds-a.webp); animation: sky-drift 170s linear infinite; }
-.pub-sky i:nth-child(2) { top: 38%; height: 58%; background-color: var(--sky-cloud-b); mask-image: url(/sky/clouds-b.webp); animation: sky-drift 110s linear infinite reverse; }
-.pub-sky b { position: absolute; inset: 0; opacity: var(--sky-stars);
-  background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 31% 9%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 47% 27%, #ffe2b8 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 78% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 91% 8%, #cfe0ff 50%, transparent 51%),
-    radial-gradient(1px 1px at 22% 41%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 56% 47%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 84% 52%, #ffe2b8 50%, transparent 51%), radial-gradient(1px 1px at 6% 63%, #fff 50%, transparent 51%);
-  background-size: 37rem 31rem; animation: sky-twinkle 7s ease-in-out infinite alternate; }
-.pub-sky b + b { background-size: 29rem 43rem; background-position: 11rem 7rem; animation-duration: 11s; animation-delay: -4s; }
-@keyframes sky-drift { to { transform: translate3d(-50%, 0, 0); } }
-@keyframes sky-twinkle { from { opacity: calc(var(--sky-stars) * 0.35); } to { opacity: calc(var(--sky-stars) * 0.9); } }
-@media (prefers-reduced-motion: reduce) { .pub-sky i, .pub-sky b { animation: none; } }
+/* Behind every public page: the living evening sky over the hotel (hotel-sky.tsx) and the house among its palms at the foot of the
+   screen. Fixed, so pages scroll over it. The gradient here is what shows before the sky is drawn, or without WebGL.
+   By day the house is a pale shape in the morning haze, so dark words stay readable over it. */
+.pub-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; background: linear-gradient(180deg, #c3d6ee 0%, #dde7f3 55%, #f6ece0 100%); }
+[data-pub-theme="dark"] .pub-sky { background: linear-gradient(180deg, #040817 0%, #0a1434 55%, #3a2a4c 100%); }
+.pub-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms ease-out; }
+.pub-sky canvas[data-live="true"] { opacity: 1; }
+.sky-ground { --seen: 0; position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: max(100%, 54rem); aspect-ratio: 3 / 1; opacity: calc(0.3 + 0.5 * var(--seen)); }
+.sky-house { --house: url(/sky/house-a.webp); position: absolute; inset: 0; background: linear-gradient(to top, #a9bacf, #c3cfde 60%, #dbe2ea); mask: var(--house) center bottom / 100% 100% no-repeat; }
+.sky-house-b { --house: url(/sky/house-b.webp); display: none; }
+[data-pub-theme="dark"] .sky-ground { opacity: 1; filter: brightness(calc(0.22 + 0.76 * var(--seen))); }
+[data-pub-theme="dark"] .sky-house { background: var(--house) center bottom / 100% 100% no-repeat; mask: none; }
+[data-pub-theme="dark"] .sky-house-b { display: block; animation: house-lights 26s ease-in-out infinite; }
+/* The open space at the end of a page: as tall as the house behind it, so the house is seen whole above the footer. */
+.house-view { height: calc(max(100vw, 54rem) / 3 * 0.66); }
+@keyframes house-lights { 0%, 42% { opacity: 0; } 46%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pub-sky .sky-house-b { display: none; } }
 .tile { container-type: inline-size; }
 .tile-word { font-size: calc(158cqw / var(--n)); line-height: 0.82; letter-spacing: -0.06em; font-weight: 700; white-space: nowrap; }
 .band-shade { background: linear-gradient(to right, rgb(7 12 28 / 0.9) 0%, rgb(7 12 28 / 0.62) 52%, rgb(7 12 28 / 0.22) 100%); }
@@ -1018,30 +1013,9 @@ body:has(.vr-open) { overflow-x: clip; }
 [data-pub-theme="dark"] .tone-night { background: rgb(5 9 22 / 0.42); }
 [data-pub-theme="dark"] .tone-night::before { display: none; }
 
-/* ── Inside the house: every page but the home (which stands outside, under the sky) wears the colours of its own walls —
-   the wine red of the restaurant, the sage green of the bedrooms, the mahogany of the hall — lit by lamps that drift slowly. ── */
-:root:has(.pub-site):not(:has([data-hero])) {
-  --pub-paper: #f7f2ea; --pub-paper-deep: #ece3d6; --pub-tone: #241713;
-  --in-sky: linear-gradient(170deg, #fbf8f2 0%, #f6efe4 55%, #efe2d0 100%); --in-lamp: rgb(246 190 110 / 0.3); --in-lamp-b: rgb(214 140 90 / 0.16);
-  --pub-night: #1a110e; --pub-night-raised: #2a1c17; }
-:root:has(.pub-site [data-house="dining"]) { --pub-paper: #faf1ed; --pub-paper-deep: #f0dfd9; --pub-tone: #2c0f17; --in-sky: linear-gradient(170deg, #fdf8f4 0%, #f9ece7 55%, #f1dad4 100%); --pub-night: #1c0a11; --pub-night-raised: #32151f; }
-:root:has(.pub-site [data-house="rooms"]) { --pub-paper: #f1f5f0; --pub-paper-deep: #dfe8df; --pub-tone: #12241e; --in-sky: linear-gradient(170deg, #f9fbf7 0%, #ebf2ea 55%, #dbe7da 100%); --pub-night: #0b1613; --pub-night-raised: #182b25; }
-:root[data-pub-theme="dark"]:has(.pub-site):not(:has([data-hero])) {
-  --pub-paper: #1b120f; --pub-paper-deep: #261915; --pub-panel: #2a1c17; --pub-tone: #f1ebe2;
-  --in-sky: linear-gradient(170deg, #150d0b 0%, #211512 52%, #301e17 100%); --in-lamp: rgb(255 176 92 / 0.2); --in-lamp-b: rgb(206 98 62 / 0.2); --pub-night: #110a08; }
-:root[data-pub-theme="dark"]:has(.pub-site [data-house="dining"]) { --pub-paper: #210c14; --pub-paper-deep: #2d111b; --pub-panel: #32151f; --in-sky: linear-gradient(170deg, #19080e 0%, #2a0f19 52%, #3f1822 100%); --in-lamp-b: rgb(196 60 84 / 0.2); --pub-night: #14060b; }
-:root[data-pub-theme="dark"]:has(.pub-site [data-house="rooms"]) { --pub-paper: #0e1b17; --pub-paper-deep: #152720; --pub-panel: #182b25; --in-sky: linear-gradient(170deg, #0a1512 0%, #11231d 52%, #1d372e 100%); --in-lamp-b: rgb(98 168 138 / 0.2); --pub-night: #08110e; }
-:root:has(.pub-site):not(:has([data-hero])) .pub-sky { background: var(--in-sky); }
-:root:has(.pub-site):not(:has([data-hero])) .pub-sky b { display: none; }
-:root:has(.pub-site):not(:has([data-hero])) .pub-sky i { mask-image: none; width: 72rem; height: 62rem; max-width: 150vw; background: radial-gradient(closest-side, var(--in-lamp), transparent); animation: lamp 38s ease-in-out infinite alternate; }
-:root:has(.pub-site):not(:has([data-hero])) .pub-sky i:nth-child(1) { top: -28rem; left: 38%; }
-:root:has(.pub-site):not(:has([data-hero])) .pub-sky i:nth-child(2) { top: 45%; left: -22%; background: radial-gradient(closest-side, var(--in-lamp-b), transparent); animation-duration: 52s; animation-direction: alternate-reverse; }
-:root:has(.pub-site):not(:has([data-hero])) .tone-night { background: var(--in-sky); }
-:root:has(.pub-site):not(:has([data-hero])) .tone-night::before { display: none; }
-:root[data-pub-theme="dark"]:has(.pub-site):not(:has([data-hero])) .tone-night { background: none; }
-@keyframes lamp { to { transform: translate3d(-9rem, 5rem, 0) scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { :root:has(.pub-site) .pub-sky i { animation: none !important; } }
-
 /* The menu table (menu-table.tsx): steam over a hot dish, and the ring of light where it lands. */
-@keyframes menu-steam { 0% { opacity: 0; transform: translateY(0) scaleX(0.7); } 25% { opacity: 0.5; } 100% { opacity: 0; transform: translateY(-5.5rem) translateX(0.6rem) scaleX(1.5); } }
-@keyframes menu-land { 0%, 55% { opacity: 0; transform: scale(0.55); } 65% { opacity: 1; } 100% { opacity: 0; transform: scale(1.22); } }
+/* The menu's plates turn a little into place as they scroll in (browsers without scroll timelines show them still). */
+@keyframes menu-plate { from { transform: rotate(-32deg) scale(0.86); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) { .menu-plate { animation: menu-plate linear both; animation-timeline: view(); animation-range: entry 0% entry 130%; } }
+}
