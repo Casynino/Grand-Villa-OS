@@ -19,29 +19,24 @@ export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
 export const sectionTitle = "font-display text-[20px] font-semibold leading-none lg:text-[24px]";
 /** The one gold button of the card — the words, then the arrow. */
 export const goldButton =
-  "inline-flex h-9 max-w-full items-center justify-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
+  "inline-flex h-9 max-w-full items-center justify-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13px] font-semibold shadow-[0_8px_20px_-8px_rgba(255,170,70,0.9)] text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
 export const goldDot = "order-last shrink-0";
 
-/** The opening every state of the page has: a warm welcome in words, then the room's photos as small cards to tap. */
+/** The opening every state of the page has: a rounded card — the room's photo on top (tap it to see them all), the words on a night-blue foot. */
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
-  const shown = photos.slice(0, 3);
   return (
-    <section aria-label={title} className="mx-auto w-full max-w-xl pt-2">
-      {children}
-      {shown.length > 0 && (
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {shown.map((src, i) => (
-            <button key={src + i} type="button" onClick={() => onPhotos(i)} aria-label={t("{title} — see the photos", { title })}
-              className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-(--vr-line) shadow-[0_10px_24px_-18px_rgba(11,18,36,0.6)] focus-visible:outline-2 focus-visible:outline-(--vr-gold)">
-              <Photo src={src} alt={i === 0 ? title : ""} eager={i === 0} sizes="(min-width: 640px) 190px, 32vw" />
-              {i === shown.length - 1 && photos.length > shown.length && (
-                <span className="absolute inset-0 grid place-items-center bg-black/45 text-[13px] font-semibold text-white">+{photos.length - shown.length}</span>
-              )}
-            </button>
-          ))}
-        </div>
-      )}
+    <section aria-label={title} className="relative mx-auto mt-2 w-full max-w-xl overflow-hidden rounded-[22px] bg-(--vr-dark) text-white shadow-[0_22px_44px_-26px_rgba(11,18,36,0.9)]">
+      <span aria-hidden className="absolute -left-12 -top-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(255,170,70,0.28),transparent_65%)]" />
+      <div className={cn("relative grid min-h-[190px] items-center", photos[0] ? "grid-cols-[1fr_42%]" : "grid-cols-1")}>
+        <div className="relative z-10 py-5 pl-5 pr-1">{children}</div>
+        {photos[0] && (
+          <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative h-full min-h-[190px] overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold)">
+            <Photo src={photos[0]} alt={title} eager sizes="240px" className="[mask-image:linear-gradient(to_right,transparent,black_38%)]" />
+            {photos.length > 1 && <span aria-hidden className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium tabular-nums">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
+          </button>
+        )}
+      </div>
     </section>
   );
 }
