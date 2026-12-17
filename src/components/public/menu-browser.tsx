@@ -2,13 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { BedDouble, ChevronLeft, ChevronRight, Search, ShoppingBag, UtensilsCrossed, Wine, X } from "lucide-react";
+import { BedDouble, ChevronLeft, ChevronRight, Plus, Search, ShoppingBag, UtensilsCrossed, Wine, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Atmosphere } from "./kit/atmosphere";
 import { buttonClass } from "./kit/button";
-import { HudFrame, HudLabel, SectionIndex } from "./kit/hud";
-import { tones, typeScale } from "./kit/tokens";
-import fx from "./dining/dining.module.css";
+import { typeScale } from "./kit/tokens";
 import { AddControl, BasketPill, OrderDrawer, SHEET, useMenuOrder, WhoDialog, type MenuOrder } from "./menu-order";
 import { useT } from "@/i18n/client";
 
@@ -27,32 +24,25 @@ export type MenuEntry = {
 export type MenuSection = { id: string; slug: string; name: string; description: string | null; kind: "FOOD" | "DRINK"; bar: boolean; entries: MenuEntry[] };
 
 const n = (v: number) => v.toLocaleString("en-US");
-const pad = (v: number) => v;
 const minPrice = (e: MenuEntry) => Math.min(...e.sizes.map((s) => s.price));
 const available = (e: MenuEntry) => e.sizes.some((s) => s.available);
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Under the fixed header (4rem once scrolled) and the 3rem section bar: where a section's top lands. */
-const SECTION_TOP = "scroll-mt-32";
-
 /**
- * The public menu, made for browsing like a hotel menu, not a till: a slim bar with the sections
- * (it follows the page, under the header) and a search; food as a classic menu — small photo, name,
- * a dotted line to the price — with a large photo beside it on wide screens that follows the dish
- * you point at; drinks as a two-column list, the sizes of one drink together. Any dish or drink
- * opens its own card: big photo, what it is, the price (or sizes).
- * Everything can be ordered right here — "Add", then "View your order" and send: the same live
- * menu, the same order and the same restaurant flow as the table and room QR codes.
- * Cards can be shared: /menu?item=…
+ * The public menu, one section at a time: Food or Drinks, the sections by name, and only the chosen section's dishes beside a
+ * photograph, so a guest never scrolls through the whole kitchen. Phones: the names are a bar under the header and the section's
+ * photographs a row to swipe. Any dish opens its own card; everything can be ordered right here (the same live menu and
+ * restaurant flow as the table and room QR codes). Links: /menu?item=… opens a dish, /menu#<section> a section.
  */
-export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initialItem = null, online }: {
+export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initialItem = null, online, start = "FOOD" }: {
   sections: MenuSection[]; whatsapp: string | null; roomServiceFee: number;
-  /** Where take out is paid first (mobile money, banks). */
   /** Paying now by mobile money (nTZS) is on for the restaurant. */
   online: boolean;
   /** From a shared link (/menu?item=…): open that dish or drink straight away. */
   initialItem?: string | null;
+  /** Which side of the menu is open first (the bar page opens on the drinks). */
+  start?: "FOOD" | "DRINK";
 }) {
   const t = useT();
   // The hotel's dishes and sections in the visitor's language (the saved translation, else the default, else English).
@@ -68,7 +58,8 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
   const [q, setQ] = useState("");
   const [searching, setSearching] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
-  const [active, setActive] = useState(sections[0]?.slug ?? "");
+  const [active, setActive] = useState(() => (sections.find((x) => initialItem && x.entries.some((e) => e.key === initialItem)) ?? sections.find((x) => x.kind === start) ?? sections[0])?.slug ?? "");
+  const top = useRef<HTMLDivElement>(null);
   const [openKey, setOpenKey] = useState<string | null>(() => (initialItem && sections.some((s) => s.entries.some((e) => e.key === initialItem)) ? initialItem : null));
   const chipsRef = useRef<HTMLDivElement>(null);
   // Ordering: every size of every dish or drink is one menu item the restaurant takes orders with.
@@ -91,18 +82,26 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
   const openAt = flat.findIndex((x) => x.e.key === openKey);
   const current = openAt >= 0 ? flat[openAt] : null;
 
-  // The section tab follows the page.
+  // A link to one section (/menu#wine) opens it; the choice is kept in the address, so it can be shared and survives a reload.
+  const go = useCallback((slug: string, jump = false) => {
+    setActive(slug);
+    const url = new URL(window.location.href);
+    url.hash = slug;
+    window.history.replaceState(null, "", url);
+    const y = top.current?.getBoundingClientRect().top ?? 0;
+    if (jump || y < 0) top.current?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+  }, []);
   useEffect(() => {
-    const els = shown.map((s) => document.getElementById(s.slug)).filter((x): x is HTMLElement => !!x);
-    const io = new IntersectionObserver((list) => {
-      const hit = list.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-      if (hit) setActive(hit.target.id);
-      // Back above the menu (e.g. a jump to the top of the page): the first section again.
-      else if (els[0] && els[0].getBoundingClientRect().top > window.innerHeight * 0.4) setActive(els[0].id);
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [shown]);
+    const read = () => {
+      const slug = decodeURIComponent(window.location.hash.slice(1));
+      if (!slug || !english.some((x) => x.slug === slug)) return;
+      setActive(slug);
+      top.current?.scrollIntoView({ block: "start" });
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, [english]);
   useEffect(() => {
     const box = chipsRef.current;
     const chip = box?.querySelector<HTMLElement>(`[data-chip="${active}"]`);
@@ -119,110 +118,79 @@ export function MenuBrowser({ sections: english, whatsapp, roomServiceFee, initi
   }, []);
 
   const whatsappOrder = (text: string) => (whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}` : null);
-  const lastBar = [...shown].reverse().find((s) => s.bar)?.id;
   const searchOpen = searching || q !== "";
+  const kind = sections.find((x) => x.slug === active)?.kind ?? "FOOD";
+  const side = sections.filter((x) => x.kind === kind);
+  const firstOf = (k: MenuSection["kind"]) => sections.find((x) => x.kind === k);
+  const sides = (["FOOD", "DRINK"] as const).filter((k) => firstOf(k));
+  const lastBar = [...sections].reverse().find((x) => x.bar)?.slug;
 
   return (
     <>
-      {/* Sections + search: one slim bar under the header (search folds behind an icon on phones). */}
-      {/* The bar sticks only while the menu is on screen (its parent ends with the last section). */}
-      <div className="relative">
-      {/* A veil of the page's own paper, so it follows the day and night themes. */}
-      <nav aria-label={t("Menu sections")}
-        className="sticky top-16 z-30 border-y border-pub-line bg-[color-mix(in_oklab,var(--pub-paper)_82%,transparent)] text-pub-fg backdrop-blur-xl">
-        <div className="mx-auto flex w-full max-w-[76rem] flex-wrap items-center px-5 sm:px-8 md:flex-nowrap md:gap-6">
-          <div ref={chipsRef}
-            className="relative flex min-w-0 flex-1 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {shown.map((s, i) => (
-              <a key={s.id} href={`#${s.slug}`} data-chip={s.slug} aria-current={active === s.slug ? "true" : undefined}
-                className={cn(
-                  "relative flex h-12 shrink-0 items-center gap-2 px-3 text-[13px] font-medium tracking-[0.02em] transition-colors duration-200 first:pl-0 last:pr-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
-                  "after:absolute after:bottom-0 after:left-3 after:right-3 after:h-0.5 after:origin-left after:bg-gold after:transition-transform after:duration-300 after:ease-pub first:after:left-0 last:after:right-10 motion-reduce:after:transition-none",
-                  active === s.slug ? cn("text-pub-fg after:scale-x-100", fx.chipGlow) : "text-pub-muted after:scale-x-0 hover:text-pub-fg",
-                )}>
-                <span aria-hidden="true" className={cn("tabular-nums text-[13px] ", active === s.slug ? "text-gold" : "text-pub-faint")}>{pad(i + 1)}</span>
-                {s.name}
-              </a>
-            ))}
-          </div>
-          <button type="button" aria-expanded={searchOpen} aria-controls="menu-search"
-            onClick={() => { if (searchOpen) { setSearching(false); setQ(""); } else setSearching(true); }}
-            className="-mr-2 ml-1 grid size-11 shrink-0 place-items-center rounded-full text-pub-muted transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold motion-reduce:transition-none md:hidden">
-            {searchOpen ? <X className="size-[1.125rem]" strokeWidth={1.6} aria-hidden="true" /> : <Search className="size-[1.125rem]" strokeWidth={1.6} aria-hidden="true" />}
-            <span className="sr-only">{searchOpen ? t("Close search") : t("Search the menu")}</span>
-          </button>
-          <label id="menu-search" className={cn("relative w-full pb-3 md:w-64 md:shrink-0 md:pb-0", searchOpen ? "block" : "hidden md:block")}>
-            <span className="sr-only">{t("Search the menu")}</span>
-            <Search className="pointer-events-none absolute left-4 top-[1.375rem] size-4 -translate-y-1/2 text-pub-faint" strokeWidth={1.6} aria-hidden="true" />
-            <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder={t("Find a dish or drink")}
-              className="h-11 w-full rounded-full border border-pub-line bg-pub-field pl-11 pr-11 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/40 focus:outline-none focus:ring-3 focus:ring-gold/30 motion-reduce:transition-none md:text-sm [&::-webkit-search-cancel-button]:hidden" />
-            {q && (
-              <button type="button" onClick={() => { setQ(""); searchRef.current?.focus(); }} aria-label={t("Clear search")}
-                className="absolute right-0.5 top-0 grid size-11 place-items-center rounded-full text-pub-muted hover:text-pub-fg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold">
-                <X className="size-4" strokeWidth={1.8} aria-hidden="true" />
+      <div ref={top} id="menu" className="scroll-mt-header mx-auto w-full max-w-[76rem] px-5 text-pub-fg sm:px-8 lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-14">
+        {/* The names: a bar under the header on phones and tablets, a column that stays beside the dishes on wide screens. */}
+        <div className="sticky top-header z-30 -mx-5 bg-[var(--pub-paper)] px-5 pt-2 sm:-mx-8 sm:px-8 lg:static lg:z-auto lg:mx-0 lg:bg-transparent lg:px-0 lg:pt-0">
+          <div className="lg:sticky lg:top-[calc(var(--pub-header-h)+1.5rem)] lg:flex lg:max-h-[calc(100svh-var(--pub-header-h)-2.5rem)] lg:flex-col">
+            <div className="flex items-center justify-between gap-4 lg:block">
+              <div role="group" aria-label={t("Food or drinks")} className="flex gap-6">
+                {sides.map((k) => (
+                  <button key={k} type="button" aria-pressed={kind === k && !needle} onClick={() => { setQ(""); go(firstOf(k)!.slug); }}
+                    className={cn(typeScale.subheading, "min-h-11 border-b-2 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+                      kind === k && !needle ? "border-gold text-pub-fg" : "border-transparent text-pub-muted hover:text-pub-fg")}>
+                    {k === "FOOD" ? t("Food") : t("Drinks")}
+                  </button>
+                ))}
+              </div>
+              <button type="button" aria-expanded={searchOpen} aria-controls="menu-search"
+                onClick={() => { if (searchOpen) { setSearching(false); setQ(""); } else setSearching(true); }}
+                className="-mr-3 grid size-11 shrink-0 place-items-center rounded-full text-pub-muted hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-gold lg:hidden">
+                {searchOpen ? <X className="size-5" strokeWidth={1.6} aria-hidden="true" /> : <Search className="size-5" strokeWidth={1.6} aria-hidden="true" />}
+                <span className="sr-only">{searchOpen ? t("Close search") : t("Search the menu")}</span>
               </button>
-            )}
-          </label>
-        </div>
-      </nav>
-
-      {/* Every section is its own band: the kitchen on paper (paper and deep in turn), the bar at night — each
-          with its own calm atmosphere, and a soft dissolve with a gold horizon where the kitchen meets the bar. */}
-      <div>
-        {shown.length === 0 && (
-          <div data-tone="paper" className={cn("relative isolate", tones.paper)}>
-            <Atmosphere tone="paper" atmosphere="calm" />
-            <p className={cn(typeScale.lede, "mx-auto max-w-xl px-4 pb-24 pt-20 text-center text-pub-muted")}>{t("Nothing on the menu matches “{q}”. Try “chicken”, “fish”, “beer” or “whisky”.", { q })}</p>
-          </div>
-        )}
-        {(() => {
-          // One band per kitchen section (paper and deep in turn); the bar is one long night band, so its
-          // light and line work run on without seams from section to section.
-          const band = (s: MenuSection, i: number, tone: "paper" | "deep" | "night", own: boolean) => {
-            const food = s.kind === "FOOD";
-            return (
-              <section key={s.id} id={s.slug} aria-labelledby={`${s.slug}-title`} data-tone={tone}
-                className={cn(SECTION_TOP, "relative", own && cn("isolate", tones[tone]), "py-12 sm:py-16 lg:py-20", i === shown.length - 1 && "pb-20 sm:pb-28")}>
-                {own && <Atmosphere tone={tone} atmosphere="calm" />}
-                <div className="mx-auto w-full max-w-[76rem] px-5 sm:px-8">
-                  <SectionIndex index={i + 1} label={food ? t("From the kitchen") : s.bar ? t("From the bar") : t("Drinks")}
-                    aside={<HudLabel tick={false}>{food ? t.plural(s.entries.length, "{n} dish", "{n} dishes") : t.plural(s.entries.length, "{n} drink", "{n} drinks")}</HudLabel>} />
-                  <header className="grid gap-3 pb-6 pt-5 sm:pb-8 sm:pt-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-                    <div className={cn("min-w-0 lg:col-span-7", tone === "night" && "flex items-end justify-between gap-4 lg:justify-start lg:gap-8")}>
-                      <h2 id={`${s.slug}-title`} className="min-w-0 font-display text-[clamp(1.625rem,1.25rem+1.5vw,2.5rem)] font-medium leading-[1.08] text-balance">{s.name}</h2>
-                    </div>
-                    {s.description && <p className={cn(typeScale.body, "max-w-md text-pub-muted lg:col-span-4 lg:col-start-9 lg:pb-1")}>{s.description}</p>}
-                  </header>
-                  {food
-                    ? <FoodList section={s} onOpen={setOpen} order={order} />
-                    : <DrinkList section={s} onOpen={setOpen} order={order} />}
-                  {s.id === lastBar && (
-                    <p className={cn(typeScale.small, "mt-8 max-w-2xl border-l-2 border-gold/60 pl-4 text-pub-muted")}>
-                      {t("Alcohol is served only to guests aged 18 and over — please drink responsibly. Drinks are served at the bar, at your table or through room service — you can also order them online.")}
-                    </p>
-                  )}
-                </div>
-              </section>
-            );
-          };
-          const kitchen = shown.filter((s) => s.kind === "FOOD");
-          const bar = shown.filter((s) => s.kind !== "FOOD");
-          return (
-            <>
-              {kitchen.map((s, i) => band(s, i, i % 2 ? "deep" : "paper", true))}
-              {bar.length > 0 && (
-                <div data-tone="night" className={cn("relative isolate", tones.night)}>
-                  <Atmosphere tone="night" atmosphere="calm" aurora />
-                  {/* The page's next band (room service) is deep paper: the gold horizon at the foot with a warm light rising from it, as between kit bands. */}
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-[clamp(6rem,12vw,11rem)] bg-[radial-gradient(60%_100%_at_50%_100%,rgb(230_175_92/0.12),rgb(230_175_92/0.035)_45%,transparent_78%)]" />
-                  <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-px w-[min(80rem,94%)] -translate-x-1/2 bg-linear-to-r from-transparent via-[rgb(236_189_119/0.95)] to-transparent" />
-                  {bar.map((s, j) => band(s, kitchen.length + j, "night", false))}
-                </div>
+            </div>
+            <label id="menu-search" className={cn("relative mt-2 block lg:mt-5", !searchOpen && "max-lg:hidden")}>
+              <span className="sr-only">{t("Search the menu")}</span>
+              <Search className="pointer-events-none absolute left-0 top-1/2 size-4 -translate-y-1/2 text-pub-muted" strokeWidth={1.6} aria-hidden="true" />
+              <input ref={searchRef} value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder={t("Find a dish or drink")}
+                className="h-11 w-full border-b border-pub-line bg-transparent pl-7 pr-10 text-base text-pub-fg placeholder:text-pub-muted focus:border-gold focus:outline-none lg:text-sm [&::-webkit-search-cancel-button]:hidden" />
+              {q && (
+                <button type="button" onClick={() => { setQ(""); searchRef.current?.focus(); }} aria-label={t("Clear search")}
+                  className="absolute -right-2 top-0 grid size-11 place-items-center text-pub-muted hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-gold">
+                  <X className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                </button>
               )}
-            </>
-          );
-        })()}
-      </div>
+            </label>
+            <nav aria-label={t("Menu sections")} className="lg:mt-4 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain no-bar">
+              <div ref={chipsRef} className="no-bar relative -mx-5 flex gap-5 overflow-x-auto border-b border-pub-line px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:border-0 lg:px-0">
+                {side.map((x) => {
+                  const on = active === x.slug && !needle;
+                  return (
+                    <a key={x.id} href={`#${x.slug}`} data-chip={x.slug} aria-current={on ? "true" : undefined}
+                      onClick={(e) => { e.preventDefault(); setQ(""); setSearching(false); go(x.slug); }}
+                      className={cn("flex h-12 shrink-0 items-center whitespace-nowrap border-b-2 text-[15px] transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none lg:h-[2.125rem] lg:border-b-0 lg:border-l-2 lg:pl-4",
+                        on ? "border-gold font-semibold text-pub-fg" : "border-transparent text-pub-muted hover:text-pub-fg lg:border-pub-line")}>
+                      {x.name}
+                    </a>
+                  );
+                })}
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        <div className="min-w-0 pb-4 pt-6 lg:min-h-[38rem] lg:pt-1">
+          {needle ? (
+            <section aria-label={t("Search the menu")} aria-live="polite">
+              {flat.length === 0
+                ? <p className={cn(typeScale.lede, "max-w-xl py-10 text-pub-muted")}>{t("Nothing on the menu matches “{q}”. Try “chicken”, “fish”, “beer” or “whisky”.", { q })}</p>
+                : <ul className="grid md:grid-cols-2 md:gap-x-12">{flat.map(({ s: from, e }) => <Row key={e.key} e={e} note={from.name} order={order} onOpen={setOpen} />)}</ul>}
+            </section>
+          ) : sections.map((x) => {
+            const mates = sections.filter((y) => y.kind === x.kind);
+            const at = mates.indexOf(x);
+            return <Panel key={x.id} s={x} at={at} open={x.slug === active} order={order} onOpen={setOpen} next={mates[at + 1] ?? null} onNext={(slug) => go(slug, true)} adults={x.slug === lastBar || x.bar} />;
+          })}
+        </div>
       </div>
 
       <DishCard entry={current?.e ?? null} section={current?.s ?? null} roomServiceFee={roomServiceFee} whatsappOrder={whatsappOrder} order={order}
@@ -269,134 +237,96 @@ function Amount({ entry, value, className, large }: { entry?: MenuEntry; value?:
     <span className={cn("inline-flex shrink-0 items-baseline gap-1 whitespace-nowrap", className)}>
       {from && <span className="text-[13px] font-medium text-pub-muted">{t("from")}</span>}
       <span className="text-[13px] font-medium text-pub-muted">TZS</span>
-      <span className={cn(typeScale.price, large ? "text-[1.625rem]" : "text-[1.1875rem]", "leading-none text-pub-fg")}>{n(amount)}</span>
+      <span className={cn(typeScale.price, large ? "text-[1.625rem]" : "text-base", "leading-none text-pub-fg")}>{n(amount)}</span>
     </span>
   );
 }
 
-/** "Choose" for a drink in several sizes — the sizes are on its card; a gold count once some are in the order. */
-function ChooseControl({ entry, inOrder, onOpen }: { entry: MenuEntry; inOrder: number; onOpen: () => void }) {
-  const t = useT();
-  if (!available(entry)) return <span className={cn(typeScale.meta, "shrink-0 px-1 text-pub-muted")}>{t("Not today")}</span>;
-  return (
-    <button type="button" onClick={onOpen} aria-haspopup="dialog"
-      aria-label={inOrder ? t("Choose a size of {name} — {n} in your order", { name: entry.name, n: inOrder }) : t("Choose a size of {name}", { name: entry.name })}
-      className={buttonClass({ variant: "secondary", size: "sm", className: "shrink-0 gap-2 px-4" })}>
-      {t("Choose")}
-      {inOrder > 0 && <span className="grid size-5 place-items-center rounded-full bg-gold text-[13px] font-bold tracking-normal text-[#0d1321]">{inOrder}</span>}
-    </button>
-  );
-}
+/** The hotel's own photographs, for a section whose dishes have none yet. */
+const HOUSE = {
+  FOOD: ["plate", "table-set", "restaurant-corner", "restaurant-buffet"],
+  DRINK: ["bar-counter", "drink-orange", "drink-blue"],
+} as const;
 
-/** Food: a classic menu list; on wide screens a large photo beside it follows the dish you point at. */
-function FoodList({ section, onOpen, order }: { section: MenuSection; onOpen: (key: string) => void; order: MenuOrder }) {
+/** One section of the menu: its name, its dishes, and a photograph that follows the dish you point at. */
+function Panel({ s, at, open, order, onOpen, next, onNext, adults }: {
+  s: MenuSection; at: number; open: boolean; order: MenuOrder; onOpen: (key: string) => void; next: MenuSection | null; onNext: (slug: string) => void; adults: boolean;
+}) {
   const t = useT();
-  const [focus, setFocus] = useState(section.entries[0]?.key);
-  const previewAt = Math.max(0, section.entries.findIndex((e) => e.key === focus));
-  const preview = section.entries[previewAt];
-  const withPreview = section.entries.some((e) => e.image);
+  const pictured = s.entries.filter((e) => e.image);
+  const [shownKey, setShown] = useState(pictured[0]?.key);
+  const shown = pictured.find((e) => e.key === shownKey) ?? pictured[0];
+  const house = `/images/hotel/${HOUSE[s.kind][at % HOUSE[s.kind].length]}.webp`;
+  const bottles = s.kind === "DRINK";
+  const long = s.entries.length > 10;
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-10">
-      {withPreview && preview && (
-        <figure className="sticky top-[9rem] hidden lg:col-span-5 lg:block">
-          <HudFrame offset="sm" label={`${pad(previewAt + 1)} / ${pad(section.entries.length)}`} labelEnd={t("Select a dish for details")}>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[3px] bg-[#141926]">
-            <span key={preview.key} className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
-              <Photo entry={preview} sizes="(min-width: 1280px) 500px, 40vw" />
-            </span>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(9_13_23/0.86)_0%,rgb(9_13_23/0.3)_42%,rgb(9_13_23/0)_68%)]" />
-            {preview.image?.stock && <StockTag className="absolute left-3 top-3" />}
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
-              <span className="min-w-0">
-                <span className="block font-display text-[1.75rem] font-medium leading-tight">{preview.name}</span>
-                {preview.description && <span className="mt-2 line-clamp-1 block text-[13px] text-white/70">{preview.description}</span>}
-              </span>
-              <span className="shrink-0 whitespace-nowrap font-display text-[1.375rem] font-medium tabular-nums lining-nums text-gold">
-                <span className="mr-1 font-sans text-[13px] font-medium tracking-[0.16em] text-gold/75">TZS</span>{n(minPrice(preview))}
-              </span>
-            </figcaption>
-          </div>
-          </HudFrame>
-        </figure>
-      )}
-      <ul className={cn("border-t border-pub-line", withPreview ? "lg:col-span-7" : "lg:col-span-12 lg:max-w-4xl")}>
-        {section.entries.map((e) => {
-          const single = e.sizes.length === 1;
-          const inOrder = e.sizes.reduce((sum, x) => sum + order.qty(x.id), 0);
-          return (
-            <li key={e.key}
-              className={cn("relative border-b border-pub-line transition-colors duration-200 motion-reduce:transition-none",
-                focus === e.key && withPreview && "lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--gold)_9%,transparent),transparent_70%)]",
-                inOrder > 0 && "before:absolute before:inset-y-4 before:-left-3 before:w-0.5 before:rounded-full before:bg-gold sm:before:-left-4")}>
-              {withPreview && <span aria-hidden="true" className={cn("pointer-events-none absolute inset-y-0 left-0 hidden w-px bg-linear-to-b from-transparent via-gold to-transparent transition-opacity duration-300 motion-reduce:transition-none lg:block", focus === e.key ? "opacity-100" : "opacity-0")} />}
-              <div className="flex flex-col py-4 sm:flex-row sm:items-center sm:gap-6 sm:py-5 lg:px-4">
-                <button type="button" onClick={() => onOpen(e.key)} onMouseEnter={() => setFocus(e.key)} onFocus={() => setFocus(e.key)} aria-haspopup="dialog"
-                  className={cn("group flex min-w-0 flex-1 items-start gap-4 rounded-[3px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:items-center sm:gap-5",
-                    !available(e) && "opacity-60")}>
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[3px] bg-[#141926] sm:size-[4.5rem]">
-                    <Photo entry={e} decorative sizes="72px" className="transition-transform duration-500 ease-pub group-hover:scale-105 motion-reduce:transition-none" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline gap-3">
-                      <span className={cn(typeScale.item, "text-pub-fg transition-colors duration-200 group-hover:text-pub-eyebrow motion-reduce:transition-none")}>{e.name}</span>
-                      <span aria-hidden="true" className="mb-1 hidden min-w-6 flex-1 border-b border-dotted border-pub-fg/25 sm:block" />
-                      <Amount entry={e} className="hidden sm:inline-flex" />
-                    </span>
-                    {e.description && <span className="mt-1 line-clamp-2 block text-[14px] leading-relaxed text-pub-muted">{e.description}</span>}
-                    {!available(e) && <span className={cn(typeScale.meta, "mt-1.5 block text-pub-muted")}>{t("Not available today")}</span>}
-                  </span>
-                </button>
-                {/* Under the dish on phones (price left, Add right); at the end of the row on wider screens. */}
-                <div className="mt-3 flex items-center justify-between gap-3 pl-[4.5rem] sm:mt-0 sm:pl-0">
-                  <Amount entry={e} className="sm:hidden" />
-                  {single
-                    ? <AddControl qty={order.qty(e.sizes[0].id)} name={e.name} size="sm" disabled={!available(e)} onChange={(q) => order.setQty(e.sizes[0].id, q)} />
-                    : <ChooseControl entry={e} inOrder={inOrder} onOpen={() => onOpen(e.key)} />}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
-/** Drinks: a two-column list (one on phones); every size of one drink on one row. */
-function DrinkList({ section, onOpen, order }: { section: MenuSection; onOpen: (key: string) => void; order: MenuOrder }) {
-  const t = useT();
-  return (
-    <ul className="grid border-t border-pub-line md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
-      {section.entries.map((e) => {
-        const single = e.sizes.length === 1;
-        const inOrder = e.sizes.reduce((sum, x) => sum + order.qty(x.id), 0);
-        return (
-          <li key={e.key}
-            className={cn("relative min-w-0 border-b border-pub-line",
-              inOrder > 0 && "before:absolute before:inset-y-3.5 before:-left-3 before:w-0.5 before:rounded-full before:bg-gold sm:before:-left-4")}>
-            <div className="flex items-center gap-3 py-3.5 sm:gap-4">
-              <button type="button" onClick={() => onOpen(e.key)} aria-haspopup="dialog"
-                className={cn("group flex min-w-0 flex-1 items-center gap-4 rounded-[3px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
-                  !available(e) && "opacity-60")}>
-                <span className="relative hidden size-14 shrink-0 overflow-hidden rounded-[3px] bg-[#141926] sm:block">
-                  <Photo entry={e} decorative sizes="56px" className="transition-transform duration-500 ease-pub group-hover:scale-105 motion-reduce:transition-none" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className={cn(typeScale.item, "line-clamp-2 text-pub-fg transition-colors duration-200 group-hover:text-pub-eyebrow motion-reduce:transition-none")}>{e.name}</span>
-                  <span className={cn(typeScale.meta, "mt-1 block truncate text-pub-muted")}>
-                    {e.sizes.length > 1 ? e.sizes.map((x) => x.label).join(" · ") : e.subcategory ?? (section.bar ? t("Bar") : t("Drink"))}
-                  </span>
-                  <Amount entry={e} className="mt-1.5" />
-                </span>
+    <section id={s.slug} hidden={!open} aria-labelledby={`${s.slug}-title`} className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
+      <div className={cn(!long && "lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start lg:gap-12")}>
+        <div className="min-w-0">
+          <h2 id={`${s.slug}-title`} className={typeScale.heading}>{s.name}</h2>
+          {s.description && <p className="mt-2 text-[15px] text-pub-muted">{s.description}</p>}
+          {/* Phones and tablets: the section's photographs, to swipe. */}
+          <div className="no-bar -mx-5 mt-5 flex snap-x gap-3 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:hidden">
+            {pictured.length === 0 ? (
+              <span className="relative block h-44 w-full shrink-0 overflow-hidden rounded-[6px]"><Image src={house} alt="" fill sizes="100vw" className="object-cover" /></span>
+            ) : pictured.map((e) => (
+              <button key={e.key} type="button" onClick={() => onOpen(e.key)} aria-haspopup="dialog"
+                className={cn("relative h-44 shrink-0 snap-start scroll-ml-5 overflow-hidden rounded-[6px] text-left focus-visible:outline-2 focus-visible:outline-gold", bottles ? "w-36" : pictured.length === 1 ? "w-full" : "w-60")}>
+                <Image src={e.image!.src} alt="" fill sizes={bottles ? "9rem" : "15rem"} className="object-cover" />
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-3 pb-2.5 pt-8 text-sm font-semibold leading-tight text-white">{e.name}</span>
               </button>
-              {single
-                ? <AddControl qty={order.qty(e.sizes[0].id)} name={e.name} size="sm" disabled={!available(e)} onChange={(q) => order.setQty(e.sizes[0].id, q)} />
-                : <ChooseControl entry={e} inOrder={inOrder} onOpen={() => onOpen(e.key)} />}
+            ))}
+          </div>
+          <ul className={cn("mt-4 lg:mt-5", long && "md:grid md:grid-cols-2 md:gap-x-12")}>
+            {s.entries.map((e) => <Row key={e.key} e={e} order={order} onOpen={onOpen} onPoint={e.image ? setShown : undefined} />)}
+          </ul>
+          {adults && <p className={cn(typeScale.small, "mt-5 max-w-xl text-pub-muted")}>{t("Alcohol is served only to guests aged 18 and over — please drink responsibly.")}</p>}
+          {next && (
+            <button type="button" onClick={() => onNext(next.slug)} className={cn(buttonClass({ variant: "text" }), "mt-5 text-[15px] lg:mt-6")}>
+              <span className="text-pub-muted">{t("Next")}</span> {next.name} <ChevronRight className="size-4 text-pub-eyebrow" strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        {!long && (
+          <figure className="sticky top-[calc(var(--pub-header-h)+1.5rem)] hidden lg:block">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-pub-raised">
+              {open && <Image key={shown?.key ?? house} src={shown?.image?.src ?? house} alt={shown?.image ? t(shown.image.alt) : ""} fill sizes="19rem" className="object-cover motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500" />}
+              {shown?.image?.stock && <StockTag className="absolute left-3 top-3" />}
             </div>
-          </li>
-        );
-      })}
-    </ul>
+            {shown && <figcaption className="mt-3 flex items-baseline justify-between gap-3 text-[15px]"><span className="font-semibold">{shown.name}</span><Amount entry={shown} /></figcaption>}
+          </figure>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** One line of the menu: the dish (opens its card), its price, and a small plus to order it. */
+function Row({ e, note, order, onOpen, onPoint }: { e: MenuEntry; note?: string; order: MenuOrder; onOpen: (key: string) => void; onPoint?: (key: string) => void }) {
+  const t = useT();
+  const single = e.sizes.length === 1;
+  const inOrder = e.sizes.reduce((sum, x) => sum + order.qty(x.id), 0);
+  const line = note ?? e.description ?? (single ? null : e.sizes.map((x) => x.label).join(" · "));
+  return (
+    <li className="flex min-w-0 items-center gap-3 border-b border-pub-line py-2.5">
+      <button type="button" onClick={() => onOpen(e.key)} onMouseEnter={() => onPoint?.(e.key)} onFocus={() => onPoint?.(e.key)} aria-haspopup="dialog"
+        className={cn("group flex min-h-10 min-w-0 flex-1 items-center justify-between gap-4 rounded-[3px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold", !available(e) && "opacity-60")}>
+        <span className="min-w-0">
+          <span className="block text-base font-semibold leading-snug text-pub-fg transition-colors duration-200 group-hover:text-pub-eyebrow motion-reduce:transition-none">{e.name}</span>
+          {line && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-pub-muted">{line}</span>}
+        </span>
+        <Amount entry={e} />
+      </button>
+      {single
+        ? <AddControl qty={order.qty(e.sizes[0].id)} name={e.name} size="icon" disabled={!available(e)} onChange={(q) => order.setQty(e.sizes[0].id, q)} />
+        : available(e) ? (
+          <button type="button" onClick={() => onOpen(e.key)} aria-haspopup="dialog"
+            aria-label={inOrder ? t("Choose a size of {name} — {n} in your order", { name: e.name, n: inOrder }) : t("Choose a size of {name}", { name: e.name })}
+            className={cn("grid size-10 shrink-0 place-items-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold", inOrder ? "border-gold bg-gold text-sm font-bold text-[#10172a]" : "border-pub-fg/25 text-pub-fg hover:border-gold hover:text-pub-eyebrow")}>
+            {inOrder || <Plus className="size-4" strokeWidth={2} aria-hidden="true" />}
+          </button>
+        ) : <span className={cn(typeScale.meta, "shrink-0 text-pub-muted")}>{t("Not today")}</span>}
+    </li>
   );
 }
 

@@ -1,35 +1,16 @@
 import type { Metadata } from "next";
 import { getSettings } from "@/server/settings";
-import { bookingWindow, parseImages, publicStats } from "@/server/services/public-booking";
-import { publicMeetingRoom } from "@/server/services/booking-requests";
-import { transportServices } from "@/server/services/transport";
+import { bookingWindow, publicStats } from "@/server/services/public-booking";
 import { getSiteContent } from "@/server/services/site-content";
-import { formatTZS } from "@/lib/format";
-import { isFromPrice } from "@/lib/transport-meta";
 import { cn } from "@/lib/utils";
 import { contentVars } from "@/components/public/contact";
-import { fill, ILLUSTRATIVE, photo, portraitFor } from "@/components/public/content";
-import {
-  Accent,
-  Actions,
-  Display,
-  Eyebrow,
-    Heading,
-      LinkButton,
-      MediaFrame,
-  Rail,
-  Reveal,
-  Section,
-  SectionIntro,
-  TextLink,
-  rhythm,
-  typeScale,
-} from "@/components/public/kit";
-import { ClosingBand } from "@/components/public/closing-band";
-import { PageHero } from "@/components/public/page-hero";
-import { ExperienceTile } from "@/components/public/services/experience-tile";
-import { ServiceMatrix } from "@/components/public/services/service-matrix";
+import { fill, photo } from "@/components/public/content";
 import { altZh } from "@/components/public/content.zh-CN";
+import { Mosaic } from "@/components/public/home/mosaic";
+import { HouseTour } from "@/components/public/house-tour";
+import { Actions, LinkButton, MediaFrame, TextLink, containers, typeScale } from "@/components/public/kit";
+import { PageEnd, PageTop } from "@/components/public/page-top";
+import { MAP_LINK_URL } from "@/components/public/site-config";
 import { getT, pageLocale } from "@/i18n/server";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/hotel">): Promise<Metadata> {
@@ -37,240 +18,85 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/hotel">): 
   const [c, t] = await Promise.all([getSiteContent(), getT()]);
   const img = c.pages.hotel.image;
   return {
-    title: t("The hotel & services"),
+    title: t("About the hotel"),
     description: t("About The Grand Villa Hotel in Makumbusho, Dar es Salaam: {services}.", { services: c.services.map((s) => s.name.toLowerCase()).join(t(", ")) }),
     alternates: { canonical: "/hotel" },
     openGraph: { images: [{ url: img.src, alt: img.alt }] },
   };
 }
 
-/** Service codes (Staff → Website → Services, or the defaults) that have a page of their own. */
-const SERVICE_PAGES: Record<string, string> = {
-  restaurant: "/restaurant",
-  breakfast: "/restaurant",
-  bar: "/bar",
-  roomservice: "/menu",
-  meeting: "/meeting-room",
-  meetingroom: "/meeting-room",
-  transfer: "/transport",
-  airporttransfer: "/transport",
-  hoteltransport: "/transport",
-  reception: "/contact",
-  reception24h: "/contact",
-};
-const codeOf = (key: string) => key.toLowerCase().replace(/[^a-z0-9]/g, "");
-
-/** About the hotel: its story and facts, what to enjoy here (#experiences) and its services (#services, from Staff → Website). Meetings and transport show only while they are offered. */
+/** About the hotel and nothing else: the house from outside, its story and facts, a walk through it part by part, its photographs, and where it stands. */
 export default async function HotelPage({ params }: PageProps<"/[lang]/hotel">) {
   await pageLocale(params);
   const t = await getT();
-  // Photos from the library keep their description in the visitor's language.
-  const alt = (a: string) => (t.locale === "zh-CN" ? altZh(a) : a);
-  const [settings, stats, c, meeting, transport] = await Promise.all([
-    getSettings(),
-    publicStats(),
-    getSiteContent(),
-    publicMeetingRoom(),
-    transportServices({ publicOnly: true }),
-  ]);
+  const [settings, stats, c] = await Promise.all([getSettings(), publicStats(), getSiteContent()]);
   const p = c.pages.hotel;
   const w = bookingWindow(settings);
   const f = (s: string) => fill(s, contentVars(settings, { airportKm: c.facts.airportKm, rooms: stats.rooms, roomTypes: stats.roomTypes }));
-  const service = (...codes: string[]) => c.services.find((s) => codes.includes(codeOf(s.key)));
-
-// The house in facts: only real figures (rooms and types from the database, times from settings).
+  const shot = (name: string) => { const x = photo(`/images/hotel/${name}.webp`); return { src: x.src, alt: t.locale === "zh-CN" ? altZh(x.alt) : x.alt }; };
+  // Only real figures: rooms and kinds from the database, times from Settings.
   const facts = [
     stats.rooms > 0 && { label: t("Rooms"), value: String(stats.rooms) },
-    { label: t("Check-in"), value: t("From {time}", { time: w.checkInTime }) },
-    { label: t("Check-out"), value: t("By {time}", { time: w.checkoutTime }) },
-    c.facts.airportKm > 0 && { label: t("Airport"), value: f(t("About {airportKm} km")) },
-    settings.receptionHours && { label: t("Reception"), value: t(settings.receptionHours) },
+    stats.roomTypes > 0 && { label: t("Kinds of room"), value: String(stats.roomTypes) },
+    { label: t("Check-in"), value: w.checkInTime },
+    { label: t("Check-out"), value: w.checkoutTime },
   ].filter((x): x is { label: string; value: string } => Boolean(x));
-  const gate = photo("/images/hotel/entrance.webp");
-
-  // The Meeting Room: its own first photo from the database, else the hotel's boardroom photograph.
-  const meetingPhoto = (meeting ? parseImages(meeting.images)[0] : undefined) ?? "/images/villa/meeting.webp";
-  const pickup = transport.find((x) => x.type === "AIRPORT_PICKUP");
-  const roomService = photo("/images/hotel/blue-bed.webp");
-  const experiences = [
-    {
-      href: "/bar",
-      image: { ...ILLUSTRATIVE.barPour, alt: alt(ILLUSTRATIVE.barPour.alt) },
-      title: t("The bar"),
-      body: t("{title} {accent}.", { title: c.home.bar.title, accent: c.home.bar.titleAccent }),
-      cta: t("Visit the bar"),
-    },
-    {
-      href: "/menu",
-      image: { src: roomService.src, alt: alt(roomService.alt) },
-      title: t("Room service"),
-      body: f(service("roomservice")?.description || t("Food and drinks brought to your room.")),
-      cta: t("Explore the menu"),
-      focal: "40% 50%",
-    },
-    ...(meeting ? [{
-      href: "/meeting-room",
-      image: { src: meetingPhoto, alt: t("{name} at {hotel}", { name: meeting?.name != null ? t(meeting.name) : t("Meeting Room"), hotel: settings.hotelName }) },
-      title: meeting?.name != null ? t(meeting.name) : c.pages.meeting.fallbackName,
-      body: f(c.pages.meeting.fallbackDescription),
-      fact: meeting ? t("Up to {n} people · {price}", { n: meeting.maxAdults, price: formatTZS(meeting.baseRate) }) : undefined,
-      cta: t("Book the Meeting Room"),
-    }] : []),
-    ...(transport.length ? [{
-      href: "/transport",
-      image: { ...ILLUSTRATIVE.darCoastAerial, alt: alt(ILLUSTRATIVE.darCoastAerial.alt) },
-      title: t("Airport pickup"),
-      body: f(service("transfer", "airporttransfer")?.description || t("Ask us for a driver when you book.")),
-      fact: pickup ? (isFromPrice(pickup.type, pickup.options.length) ? t("From {price}", { price: formatTZS(pickup.price) }) : formatTZS(pickup.price)) : undefined,
-      cta: t("Request airport pickup"),
-    }] : []),
+  const stops = [
+    { key: "reception", name: t("Reception"), line: t("The first face you meet. Check-in, your key and anything you need to ask."), href: "/contact", cta: t("Contact the hotel"), photos: [shot("reception"), shot("reception-hall"), shot("entrance")] },
+    { key: "rooms", name: t("The rooms"), line: f(c.pages.rooms.intro), href: "/rooms", cta: t("See the rooms"), photos: [shot("blue-bed"), shot("amber-desk"), shot("lounge-bed")] },
+    { key: "restaurant", name: t("The restaurant"), line: f(c.home.restaurant.body), href: "/restaurant", cta: t("Explore the menu"), photos: [shot("restaurant-buffet"), shot("table-set"), shot("restaurant-corner")] },
+    { key: "bar", name: t("The bar"), line: f(c.home.bar.body), href: "/bar", cta: t("Visit the bar"), photos: [shot("bar-counter"), shot("drink-orange"), shot("drink-blue")] },
+    { key: "outside", name: t("Outside"), line: t("Palms by the gate and free parking for guests."), href: "/gallery", cta: t("See the gallery"), photos: [shot("palm-front"), shot("palms"), shot("building")] },
   ];
+  // Close-up photographs the walk does not show; only those still in the gallery (Staff → Website).
+  const more = ["amber-view", "tea-tray", "blue-pillows", "amber-kettle", "towels", "plate", "blue-desk-detail", "palms"]
+    .flatMap((n) => c.gallery.filter((g) => g.src === `/images/hotel/${n}.webp`)).slice(0, 4)
+    .map((g) => ({ src: g.src, alt: g.alt, width: g.width ?? 1920, height: g.height ?? 1280 }));
+  const band = cn(containers.page, "pt-16 text-pub-fg sm:pt-20 lg:pt-32");
 
   return (
-    <>
-      <PageHero
-        kicker={p.kicker}
-        title={p.title}
-        image={p.image.src}
-        imageAlt={p.image.alt}
-        mobileImage={portraitFor(p.image.src)}
-        focal="50% 40%"
-        id="hotel-title"
-        intro={<p>{f(p.intro)}</p>}
-      >
-        <Actions className="mt-7 sm:mt-8">
-          <LinkButton href="/book" icon="arrow">{t("Book your stay")}</LinkButton>
-          <TextLink href="#about">{t("Discover the hotel")}</TextLink>
-        </Actions>
-      </PageHero>
+    <div data-tone="paper">
+      <PageTop id="hotel-title" title={p.title} />
+      <div className={cn(containers.page, "grid gap-3 sm:grid-cols-[2fr_1fr] lg:gap-4")}>
+        <MediaFrame src={p.image.src} alt={p.image.alt} ratio="4/3" ratioSm="auto" preload focal="50% 45%" sizes="(min-width: 640px) 48rem, 100vw" className="overflow-hidden rounded-[6px] sm:h-[22rem] lg:h-[32rem]" />
+        <MediaFrame {...shot("street")} ratio="4/3" ratioSm="auto" focal="62% 50%" sizes="24rem" className="overflow-hidden rounded-[6px] max-sm:hidden sm:h-[22rem] lg:h-[32rem]" />
+      </div>
 
-      {/* 01 · The story beside the entrance, drawn then built, with the facts as its title block. */}
-      <Section
-        id="about"
-        labelledBy="about-title"
-      >
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10">
-          <Reveal className="min-w-0 lg:col-span-4 lg:pt-2">
-            <Eyebrow>{p.aboutKicker}</Eyebrow>
-            <Heading id="about-title" className={rhythm.afterEyebrow}>
-              {p.aboutTitle}
-            </Heading>
-            <div className={cn(rhythm.afterHeading, "space-y-4")}>
-              {p.about.map((para, i) => (
-                <p key={i} className={i === 0 ? cn(typeScale.lede, "text-pub-fg") : cn(typeScale.body, "text-pub-muted")}>
-                  {f(para)}
-                </p>
-              ))}
-            </div>
-            <Actions className={rhythm.beforeActions}>
-              <TextLink href="/gallery">{t("See the gallery")}</TextLink>
-            </Actions>
-          </Reveal>
-
-          <div className="min-w-0 lg:col-span-7 lg:col-start-6">
-            <MediaFrame src={gate.src} alt={alt(gate.alt)} ratio="3/2" rounded="soft" sizes="(min-width: 1024px) 56vw, 100vw" />
-            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 border-t border-pub-line pt-5">
-              {facts.map((x) => (
-                <div key={x.label}>
-                  <dt className="text-sm text-pub-muted">{x.label}</dt>
-                  <dd className="mt-1 font-display text-xl">{x.value}</dd>
-                </div>
-              ))}
-            </dl>
+      <section id="about" aria-labelledby="about-title" className={cn(containers.page, "scroll-mt-header pt-10 text-pub-fg lg:pt-16")}>
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 id="about-title" className={cn(typeScale.heading, "lg:col-span-5")}>{p.aboutTitle}</h2>
+          <div className="space-y-4 lg:col-span-6 lg:col-start-7">
+            {[p.intro, ...p.about].map((x, i) => <p key={i} className={i ? cn(typeScale.body, "text-pub-muted") : typeScale.lede}>{f(x)}</p>)}
           </div>
         </div>
-
-        {p.images.length > 0 && (
-          <Reveal className="mt-14 sm:mt-16 lg:mt-24">
-            <Rail label={t("Inside the hotel")} size="md" desktop={p.images.length <= 4 ? "grid" : "rail"} cols={p.images.length === 4 ? 4 : 3}>
-              {p.images.map((img) => (
-                <figure key={img.src} className="min-w-0">
-                  <MediaFrame src={img.src} alt={img.alt} ratio="4/5" zoom reveal="left" sizes="(min-width: 1024px) 24vw, (min-width: 640px) 44vw, 76vw" />
-                  <figcaption className="mt-3 text-sm leading-snug text-pub-muted">{img.alt}</figcaption>
-                </figure>
-              ))}
-            </Rail>
-          </Reveal>
-        )}
-      </Section>
-
-      {/* 02 · Experiences: the restaurant in glass over its photo, the rest in a rail, then the offer as a slow band. */}
-      <Section
-        id="experiences"
-        tone="night"
-        glow="sky"
-        labelledBy="experiences-title"
-        className="pb-12 sm:pb-14 lg:pb-16"
-      >
-        <Reveal>
-          <SectionIntro
-            align="split"
-            id="experiences-title"
-            title={t.rich("More than <accent>a room</accent>", { accent: (chunks) => <Accent>{chunks}</Accent> })}
-            lede={t("Dinner in our restaurant, a drink at the bar and the whole menu brought to your room.")}
-          />
-        </Reveal>
-        <Reveal className={rhythm.afterIntro}>
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <MediaFrame src={ILLUSTRATIVE.restaurantWarm.src} alt={alt(ILLUSTRATIVE.restaurantWarm.alt)} ratio="3/2" rounded="soft" className="lg:col-span-7" sizes="(min-width: 1024px) 56vw, 100vw" />
-            <div className="lg:col-span-5">
-              <Heading as="h3" size="feature" id="dining-title">{c.pages.restaurant.title}</Heading>
-              <p className={cn(typeScale.body, "mt-4 text-pub-muted")}>{f(c.home.restaurant.body)}</p>
-              <Actions className="mt-7">
-                <LinkButton href="/menu">{t("Explore the menu")}</LinkButton>
-                <TextLink href="/restaurant">{t("The restaurant")}</TextLink>
-              </Actions>
+        <dl className="mt-10 grid grid-cols-2 gap-y-7 border-t border-pub-line pt-8 sm:grid-cols-4 lg:mt-16 lg:pt-10">
+          {facts.map((x) => (
+            <div key={x.label} className="flex flex-col-reverse">
+              <dt className="mt-2 text-[15px] text-pub-muted">{x.label}</dt>
+              <dd className="font-display text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-none tracking-[-0.04em] tabular-nums">{x.value}</dd>
             </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="tour-title" className={band}><HouseTour id="tour-title" title={t("Walk through the house")} stops={stops} /></section>
+
+      {more.length === 4 && (
+        <section aria-labelledby="photos-title" className={band}>
+          <div className="mb-6 flex items-baseline justify-between gap-6 lg:mb-9">
+            <h2 id="photos-title" className={typeScale.heading}>{t("The small things")}</h2>
+            <TextLink href="/gallery">{t("See the gallery")}</TextLink>
           </div>
-        </Reveal>
-        <Reveal className="mt-14 sm:mt-16 lg:mt-20">
-          <Rail label={t("More experiences")} size="md" desktop="grid" cols={experiences.length >= 4 ? 4 : experiences.length === 3 ? 3 : 2}>
-            {experiences.map((x) => (
-              <ExperienceTile key={x.href} {...x} />
-            ))}
-          </Rail>
-        </Reveal>
-      </Section>
+          <Mosaic images={more} label={t("Photographs of the hotel")} />
+        </section>
+      )}
 
-      {/* 03 · Services: the full list from Staff → Website → Services, as a drafting-sheet index. */}
-      <Section
-        id="services"
-        tone="deep"
-        pattern="grid"
-        labelledBy="services-title"
-      >
-        <Reveal>
-          <SectionIntro
-            align="split"
-            id="services-title"
-            title={p.servicesTitle}
-            lede={t("The everyday things that make a stay easy — and where to find them.")}
-          />
-        </Reveal>
-        <Reveal className={rhythm.afterIntro}>
-          <ServiceMatrix
-            items={c.services.map((s) => ({
-              icon: s.icon,
-              title: s.name,
-              body: s.description ? f(s.description) : undefined,
-              href: SERVICE_PAGES[codeOf(s.key)],
-            }))}
-          />
-        </Reveal>
-      </Section>
-
-      {/* What next: the closing moment over the hotel's own facade. */}
-      <ClosingBand image="/images/hotel/lounge-bed.webp" focal="50% 60%" labelledBy="hotel-cta">
-        <Eyebrow>{t("Book direct")}</Eyebrow>
-        <Display as="h2" id="hotel-cta" className={cn(rhythm.afterEyebrow, "max-w-2xl")}>
-          {t.rich("Your room <accent>is waiting.</accent>", { accent: (chunks) => <Accent>{chunks}</Accent> })}
-        </Display>
-        <p className={cn(typeScale.lede, "mt-5 max-w-md text-pub-muted")}>{t("Choose your dates to see live prices for every room type.")}</p>
-        <Actions className={rhythm.beforeActions}>
-          <LinkButton href="/book" icon="arrow">{t("Check availability")}</LinkButton>
-          <TextLink href="/rooms">{t("Explore rooms")}</TextLink>
+      <PageEnd id="hotel-cta" title={f(c.home.location.title)} body={f(c.home.arrival.body)}>
+        <Actions align="center">
+          <LinkButton href="/book">{t("Book your stay")}</LinkButton>
+          <TextLink href={MAP_LINK_URL} target="_blank" rel="noopener noreferrer">{t("Directions")}<span className="sr-only"> {t("(opens Google Maps in a new tab)")}</span></TextLink>
         </Actions>
-      </ClosingBand>
-    </>
+      </PageEnd>
+    </div>
   );
 }

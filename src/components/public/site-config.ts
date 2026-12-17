@@ -15,13 +15,13 @@ export type NavItem = NavLinkItem & {
 
 /**
  * Desktop header: Rooms · Dining · Experiences · Services · About · Contact (+ Book your stay).
- * Experiences and Services are sections of the About page (/hotel#experiences, /hotel#services).
+ * Every item is a page of its own.
  */
 export const PRIMARY_NAV: readonly NavItem[] = [
   { href: "/rooms", label: msg("Rooms") },
   { href: "/restaurant", label: msg("Dining"), match: ["/restaurant", "/menu", "/bar"] },
-  { href: "/hotel#experiences", label: msg("Experiences"), match: [] },
-  { href: "/hotel#services", label: msg("Services"), match: [] },
+  { href: "/experiences", label: msg("Experiences") },
+  { href: "/services", label: msg("Services") },
   { href: "/hotel", label: msg("About"), match: ["/hotel", "/gallery"] },
   { href: "/contact", label: msg("Contact") },
 ];
@@ -30,8 +30,8 @@ export const PRIMARY_NAV: readonly NavItem[] = [
 export const MENU_NAV: readonly NavItem[] = [
   { href: "/rooms", label: msg("Rooms") },
   { href: "/restaurant", label: msg("Dining"), sub: [{ href: "/menu", label: msg("Menu") }, { href: "/bar", label: msg("Bar") }] },
-  { href: "/hotel#experiences", label: msg("Experiences"), match: [] },
-  { href: "/hotel#services", label: msg("Services"), match: [] },
+  { href: "/experiences", label: msg("Experiences") },
+  { href: "/services", label: msg("Services") },
   { href: "/meeting-room", label: msg("Meeting Room") },
   { href: "/transport", label: msg("Transport") },
   { href: "/hotel", label: msg("About"), sub: [{ href: "/gallery", label: msg("Gallery") }] },
@@ -61,7 +61,8 @@ export const FOOTER_NAV: readonly { title: string; links: readonly NavLinkItem[]
     title: msg("Hotel"),
     links: [
       { href: "/hotel", label: msg("About") },
-      { href: "/hotel#services", label: msg("Services") },
+      { href: "/experiences", label: msg("Experiences") },
+      { href: "/services", label: msg("Services") },
       { href: "/gallery", label: msg("Gallery") },
       { href: "/contact", label: msg("Contact") },
       { href: "/contact?subject=existing", label: msg("Help with a booking") },

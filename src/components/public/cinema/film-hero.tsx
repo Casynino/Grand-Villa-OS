@@ -175,15 +175,15 @@ export function FilmHero({ places, labelledBy, children }: {
       </div>
 
       {ready && shape && (
-        <div aria-hidden="true" className={cn("film-box pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200", going ? "opacity-100" : "opacity-0")}>
+        <div aria-hidden="true" data-flying={going !== null} className={cn("film-box pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-200", going ? "opacity-100" : "opacity-0")}>
           <video key={ready + shape} ref={flight} src={`/film/${ready}-${shape}.mp4`} muted playsInline preload="auto" disablePictureInPicture onEnded={() => going && land(going)} className="absolute inset-0 size-full object-cover" />
         </div>
       )}
 
       {/* Outside: a few words and the hint. Laid out on the part of the screen that is always visible. */}
       <div aria-hidden={away} inert={away} className={cn("film-words pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", away && "opacity-0")}>
-        <div className={cn(containers.wide, "flex h-svh min-h-[34rem] flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-header lg:pb-8")}>
-          <div className="pointer-events-auto mt-[4.5svh] max-w-[44rem] lg:mt-auto lg:w-[50%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2rem]">{children}</div>
+        <div className={cn(containers.wide, "flex h-svh min-h-[34rem] flex-col pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-header lg:pb-8")}>
+          <div className="pointer-events-auto mt-[3.5svh] max-w-[44rem] lg:mt-auto lg:w-[50%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2rem]">{children}</div>
           <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mt-[9svh]">
             <p className="flex items-center justify-center gap-3 text-[13px] font-medium text-white/90"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
             {/* The same places as plain links, for a keyboard or a screen reader (they show when reached). */}

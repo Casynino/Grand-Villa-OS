@@ -2,34 +2,18 @@ import type { Metadata } from "next";
 import { getSettings } from "@/server/settings";
 import { publicMenu } from "@/server/services/restaurant";
 import { mediaUrl } from "@/server/services/media";
+import { onlinePayAvailable } from "@/server/services/online-pay";
 import { getSiteContent } from "@/server/services/site-content";
 import { cn } from "@/lib/utils";
-import { ILLUSTRATIVE } from "@/components/public/content";
-import {
-  Actions,
-  EditorialSplit,
-    FeatureList,
-  Heading,
-  HudFrame,
-  HudLabel,
-  LinkButton,
-    MediaFrame,
-  Reveal,
-  Section,
-  SectionIntro,
-  TextLink,
-  containers,
-  rhythm,
-  typeScale,
-} from "@/components/public/kit";
-import { DiningHero } from "@/components/public/dining/dining-hero";
-import { DiningNav } from "@/components/public/dining/dining-nav";
-import { DrinkList } from "@/components/public/dining/drink-list";
-import { diningHours } from "@/components/public/dining/facts";
-import { HeroPanel } from "@/components/public/dining/hud";
-import { buildMenuSections, drinkShelves } from "@/components/public/dining/menu-data";
-import { ClosingBand } from "@/components/public/closing-band";
+import { photo } from "@/components/public/content";
 import { altZh } from "@/components/public/content.zh-CN";
+import { MediaFrame, TextLink, containers, typeScale } from "@/components/public/kit";
+import { MenuBrowser } from "@/components/public/menu-browser";
+import { PageTop } from "@/components/public/page-top";
+import { DiningStrip } from "@/components/public/dining/dining-strip";
+import { diningHours } from "@/components/public/dining/facts";
+import { buildMenuSections, menuPhotoCredits } from "@/components/public/dining/menu-data";
+import { PhotoCredits } from "@/components/public/dining/photo-credits";
 import { getT, pageLocale } from "@/i18n/server";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/bar">): Promise<Metadata> {
@@ -42,127 +26,40 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/bar">): Pr
   };
 }
 
-/**
- * The bar as part of the stay: a photograph and one line (a glass HUD card with the live local
- * time and the shelves from the live menu, or the bar's hours; Restaurant / Room service / Drinks
- * on the foot of the photo) · why it is an easy end to the day (pages.bar.points, any length) with
- * the bar's own hours · the shelves drifting by, then the drinks shelf by shelf, each opening its
- * section of /menu · a closing invitation on glass over an evening photograph. The drinks link
- * (/menu#beers) relies on the menu category slug "beers".
- */
+/** The bar: its counter and a drink, what makes it easy (Staff → Website), then the menu opened on the drinks. */
 export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
   await pageLocale(params);
   const t = await getT();
-  // Stock photos keep their description in the visitor's language.
-  const alt = (a: string) => (t.locale === "zh-CN" ? altZh(a) : a);
+  const shot = (name: string) => { const p = photo(`/images/hotel/${name}.webp`); return { src: p.src, alt: t.locale === "zh-CN" ? altZh(p.alt) : p.alt }; };
   const [c, s, cats] = await Promise.all([getSiteContent(), getSettings(), publicMenu()]);
   const p = c.pages.bar;
-  const shelves = drinkShelves(buildMenuSections(cats, mediaUrl));
-  const hours = diningHours(s, ["bar"]);
-  const counter = ILLUSTRATIVE.barCounter;
-  // "Beers, wines, whiskies and spirits" — named from the live menu, never a fixed list.
-  const names = shelves.filter((x) => x.bar).map((x, i) => (i === 0 ? t(x.name) : t(x.name).toLowerCase()));
-  const served = names.length > 1 ? t("{list} and {last}", { list: names.slice(0, -1).join(t(", ")), last: names.at(-1) }) : names[0];
-  const firstShelf = shelves.find((x) => x.bar) ?? shelves[0];
-
   return (
-    <>
-      <DiningHero
-        id="bar-title"
-        kicker={p.kicker}
-        title={p.title}
-        intro={<p>{p.intro}</p>}
-        image={{ src: ILLUSTRATIVE.barPour.src, alt: alt(ILLUSTRATIVE.barPour.alt) }}
-        imageTall={{ src: ILLUSTRATIVE.barMartini.src, alt: alt(ILLUSTRATIVE.barMartini.alt) }}
-        alt={t("A drink on a set table at The Grand Villa Hotel")}
-        focal="50% 40%"
-        focalWide="50% 45%"
-        panel={
-          <HeroPanel title={t("Opening hours")} rows={hours.map((h) => ({ label: t(h.label), value: t(h.value) }))} />
-        }
-        nav={<DiningNav active="drinks" />}
-      >
-        <Actions className={rhythm.beforeActions}>
-          <LinkButton href="/menu#beers" icon="arrow">
-            {t("Explore the drinks")}
-          </LinkButton>
-          <TextLink href="/contact?subject=dining">{t("Ask the team")}</TextLink>
-        </Actions>
-      </DiningHero>
-
-      {/* Why the bar: a photograph, a short list, the hours the hotel set. */}
-      <Section labelledBy="evening-title">
-        <Reveal>
-          <EditorialSplit
-            layout="media-wide"
-            media={
-              <HudFrame offset="sm">
-                <MediaFrame
-                  src={counter.src}
-                  alt={alt(counter.alt)}
-                  ratio="4/3"
-                  ratioLg="5/6"
-                  focal="50% 58%"
-                  focalSm="50% 55%"
-                  parallax={6}
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                />
-              </HudFrame>
-            }
-          >
-            <Heading id="evening-title">{t("An easy end to the day")}</Heading>
-            {p.points.length > 0 && (
-              <FeatureList cols={1} className="mt-8" items={p.points.map((x) => ({ title: x.title, body: x.body }))} />
-            )}
-            {hours.length > 0 && (
-              <div className="mt-8 flex flex-col gap-3">
-                <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Opening hours")}</p>
-                {hours.map((h) => (
-                  <HudLabel key={h.label} as="p">
-                    {t(h.label)} · {t(h.value)}
-                  </HudLabel>
-                ))}
-              </div>
-            )}
-          </EditorialSplit>
-        </Reveal>
-      </Section>
-
-      {/* The drinks, shelf by shelf, with real prices from the live menu. */}
-      {shelves.length > 0 && (
-        <Section tone="night" width="bleed" labelledBy="drinks-title" className="overflow-hidden">
-          <div className={containers.default}>
-            <SectionIntro
-              align="split"
-              eyebrow={t("On the shelf")}
-              title={t("Drinks at the bar")}
-              id="drinks-title"
-              lede={served ? t("{served} — served at the bar, at your table or ordered online.", { served }) : t("Served at the bar, at your table or ordered online.")}
-              actions={
-                // The hero already has the gold drinks button: a quiet link here, not a second one.
-                firstShelf && <TextLink href={`/menu#${firstShelf.slug}`}>{t("Order now")}</TextLink>
-              }
-            />
-            <Reveal className={rhythm.afterIntro}>
-              <DrinkList shelves={shelves} />
-              <p className={cn(typeScale.small, "mt-6 text-pub-muted")}>{t("Alcohol is served only to guests aged 18 and over — please drink responsibly.")}</p>
-            </Reveal>
-          </div>
-        </Section>
-      )}
-
-      {/* Closing invitation, on glass over an evening photograph. */}
-      <ClosingBand image={ILLUSTRATIVE.barMartini.src} labelledBy="visit-title">
-        <Heading id="visit-title">
-          {p.closingTitle}
-        </Heading>
-        <Actions className="mt-7">
-          <LinkButton href="/book" icon="arrow">
-            {t("Book your stay")}
-          </LinkButton>
-          <TextLink href="/restaurant">{t("See the restaurant")}</TextLink>
-        </Actions>
-      </ClosingBand>
-    </>
+    <div data-house="dining" data-tone="paper">
+      <PageTop id="bar-title" title={p.title}>
+        <p className={cn(typeScale.lede, "text-pub-muted")}>{p.intro}</p>
+      </PageTop>
+      <div className={cn(containers.page, "grid gap-4 lg:grid-cols-12 lg:gap-12")}>
+        <MediaFrame {...shot("bar-counter")} ratio="4/3" ratioLg="auto" preload focal="50% 62%" sizes="(min-width: 1024px) 42rem, 100vw" className="overflow-hidden rounded-[6px] lg:col-span-7 lg:h-[26rem]" />
+        {p.points.length > 0 && (
+          <ul className="grid content-center gap-6 pt-3 lg:col-span-5 lg:gap-8 lg:pt-0">
+            {p.points.map((x) => (
+              <li key={x.title}>
+                <p className={typeScale.item}>{x.title}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-pub-muted">{x.body}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="pt-8 lg:pt-16">
+        <MenuBrowser start="DRINK" sections={buildMenuSections(cats, mediaUrl)} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} online={await onlinePayAvailable("restaurant", s)} />
+      </div>
+      <DiningStrip
+        hours={diningHours(s, ["bar", "breakfast"])}
+        fee={s.roomServiceFee}
+        last={{ title: p.closingTitle, action: <TextLink href="/contact?subject=dining">{t("Ask the team")}</TextLink> }}
+        footnote={<PhotoCredits credits={menuPhotoCredits(cats)} bare />}
+      />
+    </div>
   );
 }

@@ -24,7 +24,6 @@ import { BookingSheet, HeroBookingBar } from "@/components/public/cinema/booking
 import { FilmHero, type FilmPlace } from "@/components/public/cinema/film-hero";
 import { Mosaic } from "@/components/public/home/mosaic";
 import { Drift, StepLine } from "@/components/public/home/drift";
-import { MovingRow } from "@/components/public/home/moving-row";
 import { ScrollWords } from "@/components/public/home/scroll-words";
 import { Reveal } from "@/components/public/reveal";
 import { buildMenuSections, popularDishes } from "@/components/public/dining/menu-data";
@@ -56,13 +55,11 @@ function BlockHead({ id, title, href, link, className }: { id: string; title: st
   );
 }
 
-/** One picture for each step of a stay. */
-const STEP_PHOTOS = ["blue-bed", "reception-hall", "plate", "amber-desk"];
 const FRAME = "overflow-hidden rounded-[14px]";
 
 /**
- * Home: the film of the house with its windows to step into, a few words, the rooms as a pile of cards, the dishes people know in a row
- * that moves with the scroll, how a stay works, the photographs, where the hotel is, and an invitation to book. Everything that looks live is live: prices, rooms free tonight, dishes.
+ * Home: the film of the house with its windows to step into, a few words, the rooms side by side, the dishes people ask for
+ * as plates on a table, how a stay works, the photographs, where the hotel is, and an invitation to book. Everything that looks live is live: prices, rooms free tonight, dishes.
  */
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   await pageLocale(params);
@@ -114,7 +111,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   };
 
   const sections = buildMenuSections(cats, mediaUrl);
-  const dishes = popularDishes(cats, sections, 8);
+  const dishes = popularDishes(cats, sections, 6);
   const dishCount = sections.filter((x) => x.kind === "FOOD").reduce((n, x) => n + x.entries.length, 0);
 
   // The hotel's own photographs, once staff have uploaded some (the drawings never pose as a gallery here).
@@ -176,12 +173,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <HotelJsonLd settings={settings} baseUrl={baseUrl} content={c} />
 
       <FilmHero labelledBy="hero-title" places={places}>
-        <h1 id="hero-title" className="film-title text-[clamp(2.125rem,10.4vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,6.25rem)]">
+        <h1 id="hero-title" className="film-title text-[clamp(1.75rem,min(11.5vw,6.5svh),4.75rem)] lg:text-[clamp(3.25rem,5.6vw,6.25rem)]">
           <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
           <span className="film-title-soft block">{f(h.hero.titleAccent)}</span>
         </h1>
-        {fromPrice && <p className="mt-5 text-base font-semibold text-[#ffdca6] lg:mt-8 lg:text-xl">{t("From {price} a night", { price: fromPrice })}</p>}
-        <p className="mt-1 text-[15px] text-white/85 lg:mt-1.5 lg:text-base">{t("Breakfast included, in {place}.", { place: settings.addressLine || settings.city })}</p>
+        {fromPrice && <p className="mt-8 text-xl font-semibold text-[#ffdca6] max-lg:hidden">{t("From {price} a night", { price: fromPrice })}</p>}
+        <p className="mt-1.5 text-base text-white/85 max-lg:hidden">{t("Breakfast included, in {place}.", { place: settings.addressLine || settings.city })}</p>
         {bw.enabled ? (
           <>
             <BookingSheet label={h.hero.primaryCta.label || t("Check availability")} className="mt-3 lg:hidden" {...search} />
@@ -243,60 +240,44 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* Food sells itself with pictures: the row travels past while the page is scrolled. */}
+        {/* The dishes people ask for, set out like plates on a table. */}
         {dishes.length > 0 && (
           <section id="dining" aria-labelledby="dining-title" className={cn(band, "scroll-mt-header")}>
             <div className={containers.page}>
-              <MovingRow label={t("Popular dishes")} intro={<BlockHead id="dining-title" title={t("Popular dishes")} href="/menu" link={t("Full menu")} />}>
+              <BlockHead id="dining-title" title={t("Popular dishes")} href="/menu" link={dishCount > 0 ? t("See all {n} dishes", { n: dishCount }) : t("Full menu")} className="mb-6 lg:mb-10" />
+              <ul className="grid grid-cols-3 gap-x-4 gap-y-7 sm:gap-x-8 lg:grid-cols-6 lg:gap-x-9">
                 {dishes.map((d) => (
-                  <li key={d.key} className="dish-card shrink-0">
-                    <Link href={`/menu?item=${d.key}`} className={cn("group block rounded-[14px]", focusRing)}>
-                      <span className="relative block aspect-[4/5] overflow-hidden rounded-[14px] bg-pub-raised">
-                        <Image src={d.image.src} alt={t(d.image.alt)} fill sizes="(min-width: 1024px) 20rem, 60vw" className="object-cover transition-transform duration-700 ease-pub group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+                  <li key={d.key} className="min-w-0">
+                    <Link href={`/menu?item=${d.key}`} className={cn("group block rounded-[6px] text-center", focusRing)}>
+                      <span className="relative mx-auto block aspect-square max-w-40 overflow-hidden rounded-full bg-pub-raised ring-1 ring-pub-line ring-offset-4 ring-offset-transparent transition-shadow duration-300 group-hover:ring-gold motion-reduce:transition-none">
+                        <Image src={d.image.src} alt={t(d.image.alt)} fill sizes="(min-width: 1024px) 10rem, 30vw" className="object-cover transition-transform duration-700 ease-pub group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                       </span>
-                      <span className="mt-3 block font-display text-[1.0625rem] leading-tight tracking-[-0.02em]">{t(d.name)}</span>
+                      <span className="mt-4 block text-[15px] font-semibold leading-tight">{t(d.name)}</span>
                       <span className="mt-1 block text-sm tabular-nums text-pub-muted">{d.from ? t("From {price}", { price: formatTZS(d.price) }) : formatTZS(d.price)}</span>
                     </Link>
                   </li>
                 ))}
-                <li className="dish-card shrink-0">
-                  <Link href="/menu" className={cn("group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[14px] p-5 text-white", focusRing)}>
-                    <Image src="/images/hotel/restaurant.webp" alt="" fill sizes="(min-width: 1024px) 20rem, 60vw" className="object-cover transition-transform duration-700 ease-pub group-hover:scale-[1.05] motion-reduce:transition-none" />
-                    <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgb(7_12_28/0.9),rgb(7_12_28/0.35))]" />
-                    <span className="relative font-display text-[1.25rem] leading-tight tracking-[-0.025em]">{dishCount > 0 ? t("See all {n} dishes", { n: dishCount }) : t("Explore the menu")}</span>
-                    <ArrowRight aria-hidden="true" className="relative mt-3 size-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={1.6} />
-                  </Link>
-                </li>
-              </MovingRow>
+              </ul>
             </div>
           </section>
         )}
 
         <section aria-labelledby="stay-title" className={band}>
-          <div className={cn(containers.page, "lg:grid lg:grid-cols-12 lg:gap-16")}>
-            <div className="lg:col-span-5">
-              <div className="lg:sticky lg:top-[calc(var(--pub-header-h)+3rem)]">
-                <Heading id="stay-title" className="max-w-[16ch]">{h.experience.title}</Heading>
-                <p className={cn(typeScale.body, "mt-3 max-w-sm text-pub-muted")}>{h.experience.intro}</p>
-                <MediaFrame src="/images/hotel/amber-view.webp" alt={alt(photo("/images/hotel/amber-view.webp").alt)} ratio="4/3" sizes="28rem" className={cn(FRAME, "mt-8 max-lg:hidden")} />
-              </div>
+          <div className={cn(containers.page, "lg:grid lg:grid-cols-12 lg:items-center lg:gap-16")}>
+            <MediaFrame src="/images/hotel/amber-view.webp" alt={alt(photo("/images/hotel/amber-view.webp").alt)} ratio="4/3" sizes="(min-width: 1024px) 34rem, 100vw" className={cn(FRAME, "max-lg:hidden lg:col-span-6")} />
+            <div className="lg:col-span-5 lg:col-start-8">
+              <Heading id="stay-title" className="max-w-[16ch]">{h.experience.title}</Heading>
+              <p className={cn(typeScale.body, "mt-2 text-pub-muted")}>{h.experience.intro}</p>
+              <StepLine className="mt-7">
+                {h.experience.features.map((x) => (
+                  <li key={x.title} className="relative pl-8">
+                    <span aria-hidden="true" className="absolute left-0 top-1 size-[15px] rounded-full border-[4px] border-pub-eyebrow bg-[var(--pub-paper)]" />
+                    <h3 className="text-base font-semibold leading-snug">{x.title}</h3>
+                    <p className="mt-0.5 text-[15px] leading-snug text-pub-muted">{f(x.body)}</p>
+                  </li>
+                ))}
+              </StepLine>
             </div>
-            <StepLine className="mt-7 lg:col-span-7 lg:mt-0">
-              {h.experience.features.map((x, i) => (
-                <li key={x.title} className="relative pl-8 sm:pl-12">
-                  <span aria-hidden="true" className="absolute left-0 top-1/2 size-[15px] -translate-y-1/2 rounded-full border-[4px] border-pub-eyebrow bg-[var(--pub-paper)]" />
-                  <Reveal className="flex items-center gap-4 rounded-[14px] border border-pub-line bg-pub-raised p-3 sm:gap-6 sm:p-4">
-                    <span className="relative block size-[5.25rem] shrink-0 overflow-hidden rounded-[10px] sm:size-32">
-                      <Image src={`/images/hotel/${STEP_PHOTOS[i % STEP_PHOTOS.length]}.webp`} alt="" fill sizes="8rem" className="object-cover" />
-                    </span>
-                    <span className="min-w-0 pr-1">
-                      <h3 className={typeScale.item}>{x.title}</h3>
-                      <p className="mt-1 text-sm leading-snug text-pub-muted sm:mt-2 sm:text-[15px] sm:leading-relaxed">{f(x.body)}</p>
-                    </span>
-                  </Reveal>
-                </li>
-              ))}
-            </StepLine>
           </div>
         </section>
 

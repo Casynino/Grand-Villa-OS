@@ -81,18 +81,18 @@ export function useMenuOrder(items: { id: string; name: string; price: number; a
 export type MenuOrder = ReturnType<typeof useMenuOrder>;
 
 /** "+ Add" — then "− 2 +" once it is in the order. A quiet outline (gold on hover), never a column of gold pills. */
-export function AddControl({ qty, name, onChange, size = "md", disabled }: { qty: number; name: string; onChange: (qty: number) => void; size?: "sm" | "md"; disabled?: boolean }) {
+export function AddControl({ qty, name, onChange, size = "md", disabled }: { qty: number; name: string; onChange: (qty: number) => void; size?: "icon" | "sm" | "md"; disabled?: boolean }) {
   const t = useT();
-  const h = size === "sm" ? "h-10" : "h-11";
+  const h = size !== "md" ? "h-10" : "h-11";
   if (disabled) return <span className={cn(typeScale.meta, "shrink-0 px-1 text-pub-muted")}>{t("Not today")}</span>;
   return (
     <AnimatePresence mode="popLayout" initial={false}>
       {qty === 0 ? (
         <motion.button key="add" type="button" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }} whileTap={{ scale: 0.94 }}
           onClick={(e) => { e.stopPropagation(); onChange(1); }} aria-label={t("Add {name}", { name })}
-          className={cn(h, typeScale.cta, size === "sm" ? "px-4" : "px-5",
+          className={cn(h, typeScale.cta, size === "icon" ? "w-10 justify-center" : size === "sm" ? "px-4" : "px-5",
             "inline-flex shrink-0 items-center gap-1.5 rounded-full border border-pub-fg/25 text-pub-fg transition-colors duration-200 hover:border-gold hover:bg-gold/10 hover:text-pub-eyebrow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none")}>
-          <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />{t("Add")}
+          <Plus className="size-3.5" strokeWidth={2.25} aria-hidden="true" />{size !== "icon" && t("Add")}
         </motion.button>
       ) : (
         <motion.span key="qty" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.85 }}

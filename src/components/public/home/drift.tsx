@@ -23,9 +23,9 @@ export function StepLine({ children, className }: { children: React.ReactNode; c
   const scaleY = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
   return (
     <div className={cn("relative", className)}>
-      <span aria-hidden="true" className="absolute bottom-10 left-[7px] top-10 w-px bg-pub-line" />
-      <motion.span aria-hidden="true" style={{ scaleY }} className="absolute bottom-10 left-[7px] top-10 w-px origin-top bg-pub-eyebrow motion-reduce:transform-none!" />
-      <ol ref={ref} className="grid gap-3 sm:gap-4">{children}</ol>
+      <span aria-hidden="true" className="absolute bottom-8 left-[7px] top-2 w-px bg-pub-line" />
+      <motion.span aria-hidden="true" style={{ scaleY }} className="absolute bottom-8 left-[7px] top-2 w-px origin-top bg-pub-eyebrow motion-reduce:transform-none!" />
+      <ol ref={ref} className="grid gap-6">{children}</ol>
     </div>
   );
 }

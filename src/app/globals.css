@@ -907,7 +907,15 @@ html[data-staff].dark {
 /* ── The film (home opening, sign-in): a 16:9 box on wide screens, 9:16 on tall ones, always covering its frame. ── */
 .film { container-type: size; }
 .film-box { --ratio: 1.77778; width: max(100cqw, 100cqh * var(--ratio)); aspect-ratio: var(--ratio); }
-@media (max-aspect-ratio: 1/1) { .film-box { --ratio: 0.5625; } }
+/* Upright screens (Nino, 2026-12-17, from a real iPhone): the film is fitted to what is really visible between the browser's bars and stands on
+   the bottom edge — the whole house, its door, the road and the cars — with the film's own night sky carried on above it. */
+@media (max-aspect-ratio: 1/1) {
+  .film { height: 100svh; background-color: #04113a; }
+  .film-box { --ratio: 0.5625; width: 100cqw; top: auto; bottom: 0; translate: -50% 0; }
+  /* A flight grows to the full screen on its way in, so it lands edge to edge on the photograph. */
+  .film-box[data-flying] { transition: width 1.9s cubic-bezier(0.5, 0, 0.3, 1), opacity 200ms; }
+  .film-box[data-flying="true"] { width: max(100cqw, 100cqh * var(--ratio)); }
+}
 .film-box[data-push="true"] { scale: 15; filter: brightness(1.25); transition: scale 1.5s cubic-bezier(0.7, 0, 0.25, 1), filter 1.5s ease-in; }
 .film-mark {
   position: absolute; left: calc((var(--x) - var(--w) / 2) * 100%); top: calc((var(--y) - var(--h) / 2) * 100%);
@@ -939,7 +947,7 @@ html[data-staff].dark {
 }
 .film-words { background: linear-gradient(to right, rgb(5 13 34 / 0.6) 0%, rgb(5 13 34 / 0.3) 34%, rgb(5 13 34 / 0) 52%), linear-gradient(to top, rgb(5 13 34 / 0.8) 0%, rgb(5 13 34 / 0.3) 14%, rgb(5 13 34 / 0) 26%); }
 @media (max-aspect-ratio: 1/1) {
-  .film-words { background: linear-gradient(to bottom, rgb(5 13 34 / 0.45) 0%, rgb(5 13 34 / 0.2) 26%, rgb(5 13 34 / 0) 40%), linear-gradient(to top, rgb(5 13 34 / 0.72) 0%, rgb(5 13 34 / 0) 22%); }
+  .film-words { background: linear-gradient(to bottom, rgb(5 13 34 / 0.45) 0%, rgb(5 13 34 / 0.2) 26%, rgb(5 13 34 / 0) 40%), linear-gradient(to top, rgb(5 13 34 / 0.6) 0%, rgb(5 13 34 / 0) 8%); }
 }
 /* Dark only where words sit: the foot (heavier at the left) and a thin band under the header. The picture itself stays bright. */
 .film-shade, .pic-shade { background: linear-gradient(to bottom, rgb(7 12 28 / 0.62) 0%, rgb(7 12 28 / 0.2) 11%, rgb(7 12 28 / 0) 22%), radial-gradient(120% 78% at 0% 100%, rgb(7 12 28 / 0.86) 0%, rgb(7 12 28 / 0.6) 42%, rgb(7 12 28 / 0) 78%), linear-gradient(to top, rgb(7 12 28 / 0.8) 0%, rgb(7 12 28 / 0.46) 22%, rgb(7 12 28 / 0) 50%); }
@@ -948,13 +956,10 @@ html[data-staff].dark {
 /* ── Home: rooms as a pile of cards, dishes in a row that moves with the scroll. ── */
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
-.room-card { position: sticky; top: calc(var(--pub-header-h) + 0.75rem + var(--i) * 0.75rem); box-shadow: 0 -14px 40px -22px rgb(4 9 24 / 0.55); }
-@media (max-height: 40rem) { .room-card { position: static; } }
 .moving-run[data-holding] .moving-pin { position: sticky; }
 .moving-row { margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%); scroll-padding-inline: calc(50vw - 50%); scroll-snap-type: x proximity; scrollbar-width: none; }
 .moving-row::-webkit-scrollbar { display: none; }
 .moving-run[data-holding] .moving-row { scroll-snap-type: none; }
-.dish-card { width: max(9.5rem, min(70vw, 24rem, calc((100svh - 18rem) * 0.8))); scroll-snap-align: start; }
 .moving-meter i { display: block; height: 100%; background: var(--pub-eyebrow); transform-origin: left; transform: scaleX(calc(0.12 + 0.88 * var(--done, 0))); }
 
 .closing-shade { background: linear-gradient(to top, var(--pub-night) 0%, rgb(7 12 28 / 0.74) 36%, rgb(7 12 28 / 0.3) 100%); }
@@ -990,8 +995,8 @@ body:has(.vr-open) { overflow-x: clip; }
   --sky-glow: rgb(240 170 90 / 0.22); --sky-cloud-a: rgb(255 255 255 / 0.95); --sky-cloud-b: rgb(255 255 255 / 0.7); --sky-stars: 0;
   background: radial-gradient(95% 42% at 50% 112%, var(--sky-glow), transparent 72%), var(--sky); }
 [data-pub-theme="dark"] .pub-sky {
-  --sky: linear-gradient(180deg, #050a18 0%, #0a1330 36%, #141d48 68%, #2a2452 100%);
-  --sky-glow: rgb(255 168 88 / 0.3); --sky-cloud-a: rgb(132 156 226 / 0.27); --sky-cloud-b: rgb(232 164 150 / 0.17); --sky-stars: 1; }
+  --sky: linear-gradient(180deg, #050a18 0%, #081226 40%, #0e1b36 72%, #1a2740 100%);
+  --sky-glow: rgb(255 168 88 / 0.2); --sky-cloud-a: rgb(132 156 210 / 0.2); --sky-cloud-b: rgb(150 170 210 / 0.13); --sky-stars: 1; }
 .pub-sky i { position: absolute; left: 0; width: 200%; mask-repeat: repeat-x; mask-size: 50% 100%; will-change: transform; }
 .pub-sky i:nth-child(1) { top: 4%; height: 46%; background-color: var(--sky-cloud-a); mask-image: url(/sky/clouds-a.webp); animation: sky-drift 170s linear infinite; }
 .pub-sky i:nth-child(2) { top: 38%; height: 58%; background-color: var(--sky-cloud-b); mask-image: url(/sky/clouds-b.webp); animation: sky-drift 110s linear infinite reverse; }
@@ -1010,8 +1015,32 @@ body:has(.vr-open) { overflow-x: clip; }
 @media (max-width: 639.98px) { .band-shade { background: linear-gradient(to top, rgb(7 12 28 / 0.94) 0%, rgb(7 12 28 / 0.7) 55%, rgb(7 12 28 / 0.3) 100%); } }
 
 /* A "night" band is never a flat block: on the day site it is its own patch of dusk sky with clouds; on the night site the sky behind shows through. */
-.tone-night { position: relative; isolation: isolate; background: linear-gradient(175deg, #070d20 0%, #0d1736 42%, #1a2152 78%, #2c2553 100%); }
+.tone-night { position: relative; isolation: isolate; background: linear-gradient(175deg, #070d20 0%, #0b1830 42%, #11213f 78%, #1c2a44 100%); }
 .tone-night::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.2;
   background: url(/sky/clouds-a.webp) 0 12% / 90rem 62% repeat-x, url(/sky/clouds-b.webp) 30rem 100% / 70rem 70% repeat-x; }
 [data-pub-theme="dark"] .tone-night { background: rgb(5 9 22 / 0.42); }
 [data-pub-theme="dark"] .tone-night::before { display: none; }
+
+/* ── Inside the house: every page but the home (which stands outside, under the sky) wears the colours of its own walls —
+   the wine red of the restaurant, the sage green of the bedrooms, the mahogany of the hall — lit by lamps that drift slowly. ── */
+:root:has(.pub-site):not(:has([data-hero])) {
+  --pub-paper: #f7f2ea; --pub-paper-deep: #ece3d6; --pub-tone: #241713;
+  --in-sky: linear-gradient(170deg, #fbf8f2 0%, #f6efe4 55%, #efe2d0 100%); --in-lamp: rgb(246 190 110 / 0.3); --in-lamp-b: rgb(214 140 90 / 0.16);
+  --pub-night: #1a110e; --pub-night-raised: #2a1c17; }
+:root:has(.pub-site [data-house="dining"]) { --pub-paper: #faf1ed; --pub-paper-deep: #f0dfd9; --pub-tone: #2c0f17; --in-sky: linear-gradient(170deg, #fdf8f4 0%, #f9ece7 55%, #f1dad4 100%); --pub-night: #1c0a11; --pub-night-raised: #32151f; }
+:root:has(.pub-site [data-house="rooms"]) { --pub-paper: #f1f5f0; --pub-paper-deep: #dfe8df; --pub-tone: #12241e; --in-sky: linear-gradient(170deg, #f9fbf7 0%, #ebf2ea 55%, #dbe7da 100%); --pub-night: #0b1613; --pub-night-raised: #182b25; }
+:root[data-pub-theme="dark"]:has(.pub-site):not(:has([data-hero])) {
+  --pub-paper: #1b120f; --pub-paper-deep: #261915; --pub-panel: #2a1c17; --pub-tone: #f1ebe2;
+  --in-sky: linear-gradient(170deg, #150d0b 0%, #211512 52%, #301e17 100%); --in-lamp: rgb(255 176 92 / 0.2); --in-lamp-b: rgb(206 98 62 / 0.2); --pub-night: #110a08; }
+:root[data-pub-theme="dark"]:has(.pub-site [data-house="dining"]) { --pub-paper: #210c14; --pub-paper-deep: #2d111b; --pub-panel: #32151f; --in-sky: linear-gradient(170deg, #19080e 0%, #2a0f19 52%, #3f1822 100%); --in-lamp-b: rgb(196 60 84 / 0.2); --pub-night: #14060b; }
+:root[data-pub-theme="dark"]:has(.pub-site [data-house="rooms"]) { --pub-paper: #0e1b17; --pub-paper-deep: #152720; --pub-panel: #182b25; --in-sky: linear-gradient(170deg, #0a1512 0%, #11231d 52%, #1d372e 100%); --in-lamp-b: rgb(98 168 138 / 0.2); --pub-night: #08110e; }
+:root:has(.pub-site):not(:has([data-hero])) .pub-sky { background: var(--in-sky); }
+:root:has(.pub-site):not(:has([data-hero])) .pub-sky b { display: none; }
+:root:has(.pub-site):not(:has([data-hero])) .pub-sky i { mask-image: none; width: 72rem; height: 62rem; max-width: 150vw; background: radial-gradient(closest-side, var(--in-lamp), transparent); animation: lamp 38s ease-in-out infinite alternate; }
+:root:has(.pub-site):not(:has([data-hero])) .pub-sky i:nth-child(1) { top: -28rem; left: 38%; }
+:root:has(.pub-site):not(:has([data-hero])) .pub-sky i:nth-child(2) { top: 45%; left: -22%; background: radial-gradient(closest-side, var(--in-lamp-b), transparent); animation-duration: 52s; animation-direction: alternate-reverse; }
+:root:has(.pub-site):not(:has([data-hero])) .tone-night { background: var(--in-sky); }
+:root:has(.pub-site):not(:has([data-hero])) .tone-night::before { display: none; }
+:root[data-pub-theme="dark"]:has(.pub-site):not(:has([data-hero])) .tone-night { background: none; }
+@keyframes lamp { to { transform: translate3d(-9rem, 5rem, 0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { :root:has(.pub-site) .pub-sky i { animation: none !important; } }

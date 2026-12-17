@@ -13,33 +13,27 @@ export type HomeRoom = RoomCardData & {
   photos: { src: string; alt: string }[];
 };
 
-/** The kinds of room as a small pile of cards: each one stays under the header while the next slides up over it. */
+/** The kinds of room side by side: each one's photographs to swipe, and its name, price and ways on under them, on the page itself. */
 export async function RoomStages({ rooms }: { rooms: HomeRoom[] }) {
   const t = await getT();
   return (
-    <ul className="grid gap-5 lg:gap-8">
-      {rooms.map((r, i) => (
-        <li key={r.slug} id={`stage-${r.slug}`} style={{ "--i": i } as React.CSSProperties} className="room-card grid overflow-hidden rounded-[14px] border border-pub-line bg-pub-raised lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-          <RoomPhotos photos={r.photos} label={t("{name} photos", { name: r.name })} className="h-[min(25rem,46svh)] lg:h-[min(34rem,66svh)]" />
-          <div className="flex flex-col p-5 sm:p-7 lg:justify-end lg:p-10">
-            {r.tonightFree !== null && (
-              <p className={cn("flex items-center gap-2 text-[13px] font-medium", r.tonightFree > 0 ? "text-[#1b7a4b] [[data-pub-theme=dark]_&]:text-[#86d9ab]" : "text-pub-muted")}>
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-                {r.tonightFree > 0 ? t.plural(r.tonightFree, "{n} free tonight", "{n} free tonight") : t("Fully booked tonight")}
-              </p>
-            )}
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 lg:mt-4 lg:block">
-              <h3 className={cn(typeScale.subheading, "whitespace-nowrap max-sm:text-[1.1875rem] lg:text-[2rem]")}>
-                <Link href={`/rooms/${r.slug}`} className={cn("hover:underline hover:decoration-1 hover:underline-offset-4", focusRing)}>{r.name}</Link>
-              </h3>
-              <PriceTag size="sm" amount={r.net} was={r.baseRate > r.net ? r.baseRate : undefined} className="shrink-0 max-sm:[&>span:nth-child(2)]:text-[1.1875rem] lg:mt-4" />
-            </div>
-            <p className="mt-1.5 text-sm text-pub-muted lg:mt-4">{roomFacts(r, t).map((f) => f.label).join(" · ")}</p>
-            {r.shortDescription && <p className={cn(typeScale.body, "mt-3 max-w-[30rem] text-pub-muted max-sm:hidden")}>{r.shortDescription}</p>}
-            <div className="mt-4 flex items-center gap-6 lg:mt-7">
-              <Link href={`/book?type=${r.slug}`} className={buttonClass({})}>{t("Book this room")}<span className="sr-only">{t(": {name}", { name: r.name })}</span></Link>
-              <TextLink href={`/rooms/${r.slug}`}>{t("Room details")}<span className="sr-only">{t(": {name}", { name: r.name })}</span></TextLink>
-            </div>
+    <ul className={cn("grid gap-12 lg:gap-x-8 lg:gap-y-16", rooms.length > 1 && "md:grid-cols-2 md:gap-x-6")}>
+      {rooms.map((r) => (
+        <li key={r.slug} id={`stage-${r.slug}`} className="min-w-0">
+          <RoomPhotos photos={r.photos} label={t("{name} photos", { name: r.name })} className="aspect-[4/3] rounded-[14px] lg:aspect-[5/4]" />
+          <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className={cn(typeScale.subheading, "whitespace-nowrap")}>
+              <Link href={`/rooms/${r.slug}`} className={cn("hover:underline hover:decoration-1 hover:underline-offset-4", focusRing)}>{r.name}</Link>
+            </h3>
+            <PriceTag size="sm" amount={r.net} was={r.baseRate > r.net ? r.baseRate : undefined} className="shrink-0" />
+          </div>
+          <p className="mt-1.5 text-[15px] text-pub-muted">
+            {roomFacts(r, t).map((f) => f.label).join(" · ")}
+            {r.tonightFree !== null && <> · <span className="text-pub-fg">{r.tonightFree > 0 ? t.plural(r.tonightFree, "{n} free tonight", "{n} free tonight") : t("Fully booked tonight")}</span></>}
+          </p>
+          <div className="mt-4 flex items-center gap-6">
+            <Link href={`/book?type=${r.slug}`} className={buttonClass({})}>{t("Book this room")}<span className="sr-only">{t(": {name}", { name: r.name })}</span></Link>
+            <TextLink href={`/rooms/${r.slug}`}>{t("Room details")}<span className="sr-only">{t(": {name}", { name: r.name })}</span></TextLink>
           </div>
         </li>
       ))}

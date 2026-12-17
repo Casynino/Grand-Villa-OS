@@ -15,7 +15,6 @@ import {
   SectionIntro, TextLink, containers, measure, rhythm, typeScale,
 } from "@/components/public/kit";
 import { RoomCard } from "@/components/public/room-card";
-import { roomLook } from "@/components/public/room-look";
 import { RoomDetails } from "@/components/public/room-details";
 import { RoomGallery } from "@/components/public/room-gallery";
 import { RoomSpecSheet } from "@/components/public/room-spec";
@@ -102,15 +101,15 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
     <>
       {/* The room: its name, price and facts on paper, with its first photograph. */}
       <section aria-labelledby="room-title" className={cn(containers.page, "relative pb-6 pt-[calc(var(--pub-header-h)+1.25rem)] lg:pt-[calc(var(--pub-header-h)+2.5rem)]")}>
-        <div className="grid overflow-hidden rounded-[4px] lg:grid-cols-12">
-          <div className="relative aspect-[3/2] min-w-0 lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
+        <div data-house="rooms" className="grid lg:grid-cols-12 lg:gap-14">
+          <div className="relative aspect-[3/2] min-w-0 overflow-hidden rounded-[6px] lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
             {hero && (
               <ViewTransition name={`room-${room.slug}`} share="gvh-morph" default="none">
                 <MediaFrame src={hero.src} alt={hero.alt} ratio="fill" sizes="(min-width: 1024px) 44rem, 100vw" preload />
               </ViewTransition>
             )}
           </div>
-          <div {...roomLook(room.slug)} className="flex min-w-0 flex-col justify-end p-6 text-pub-fg sm:p-8 lg:col-span-5 lg:p-10">
+          <div className="flex min-w-0 flex-col justify-center pt-5 text-pub-fg lg:col-span-5 lg:pt-0">
             <Link
               href="/rooms"
               className="-ml-1 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm px-1 text-sm font-semibold text-pub-eyebrow transition-colors duration-200 hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-gold"
@@ -138,7 +137,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
 
       {/* The other photographs (the hero already shows the first), then details from across the hotel's rooms. */}
       <Section
-        tone="deep"
+        tone="paper"
         id="photos"
         labelledBy={images.length > 1 ? "photos-title" : "room-details-title"}
         space="sm"

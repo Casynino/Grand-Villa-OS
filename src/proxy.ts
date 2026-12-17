@@ -13,7 +13,7 @@ const toLocale = (v: string | null | undefined) => {
   return null;
 };
 /** The website's pages (they live under /[lang]; their addresses never show it). */
-const WEBSITE = /^\/(?:$|(?:rooms|book|booking|contact|gallery|hotel|meeting-room|menu|restaurant|bar|transport|verify)(?:\/|$))/;
+const WEBSITE = /^\/(?:$|(?:rooms|book|booking|contact|gallery|hotel|experiences|services|meeting-room|menu|restaurant|bar|transport|verify)(?:\/|$))/;
 const PREFIXED = /^\/(en|zh)(\/.*)?$/;
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -77,7 +77,7 @@ export const config = {
   matcher: [
     "/staff/:path*", "/admin/:path*", "/manager/:path*", "/reception/:path*", "/finance/:path*", "/admin", "/manager", "/reception", "/finance",
     // The website (served per language) and its language addresses.
-    "/", "/rooms/:path*", "/book/:path*", "/booking/:path*", "/contact/:path*", "/gallery/:path*", "/hotel/:path*",
+    "/", "/rooms/:path*", "/book/:path*", "/booking/:path*", "/contact/:path*", "/gallery/:path*", "/hotel/:path*", "/experiences/:path*", "/services/:path*",
     "/meeting-room/:path*", "/menu/:path*", "/restaurant/:path*", "/bar/:path*", "/transport/:path*", "/verify/:path*",
     "/en", "/en/:path*", "/zh", "/zh/:path*",
     // Guest pages and report links: only for ?lang= (their language: the visitor's choice, then the guest's saved one).
