@@ -66,6 +66,8 @@ const catalog: Catalog = {
   "{place} · your room": "{place} · 您的房间",
   "Hello, this is the guest in {place}.": "您好，我是住在{place}的客人。",
   "Your stay code": "您的入住码",
+  "See the full bill": "查看完整账单",
+  "Pay with mobile money": "用手机钱包支付",
 };
 
 export default catalog;

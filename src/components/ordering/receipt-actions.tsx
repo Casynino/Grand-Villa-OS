@@ -22,7 +22,7 @@ const shareSupported = () => {
 };
 
 /** Print the receipt (#bill), download it as a PDF or a picture — or share it (WhatsApp…) from a phone. */
-export function ReceiptActions({ fileName, onDone }: { fileName: string; onDone?: (how: "print" | "pdf" | "image" | "share") => void }) {
+export function ReceiptActions({ fileName, onDone, icons = false }: { fileName: string; onDone?: (how: "print" | "pdf" | "image" | "share") => void; /** Small round icons with a word under each (a guest's phone). */ icons?: boolean }) {
   const t = useT();
   const [busy, setBusy] = useState<"pdf" | "image" | "share" | null>(null);
   // Sharing a picture works on phones (and some computers): offered only where the device can do it.
@@ -53,6 +53,26 @@ export function ReceiptActions({ fileName, onDone }: { fileName: string; onDone?
       onDone?.("share");
     } catch (e) { if ((e as Error)?.name !== "AbortError") toast.error(t("Could not share the bill — download it instead.")); } finally { setBusy(null); }
   };
+  if (icons) {
+    const items = [
+      { key: "pdf", label: "PDF", icon: FileDown, run: pdf },
+      { key: "image", label: t("Image"), icon: ImageDown, run: image },
+      ...(canShare ? [{ key: "share", label: t("Share"), icon: Share2, run: share }] : []),
+      { key: "print", label: t("Print"), icon: Printer, run: () => { onDone?.("print"); window.print(); } },
+    ];
+    return (
+      <div className="flex justify-around font-sans print:hidden">
+        {items.map(({ key, label, icon: Icon, run }) => (
+          <button key={key} type="button" disabled={!!busy} onClick={run} className="group flex w-16 flex-col items-center gap-1.5 text-[11.5px] font-medium text-black/65 disabled:opacity-60">
+            <span className="grid size-11 place-items-center rounded-full bg-white text-[#131925] shadow-[0_6px_16px_-10px_rgba(11,18,36,0.5)] ring-1 ring-black/5 transition group-hover:ring-black/15">
+              {busy === key ? <Loader2 className="size-[18px] animate-spin" /> : <Icon className="size-[18px]" />}
+            </span>
+            {label}
+          </button>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className={cn("grid gap-2 font-sans print:hidden", canShare ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3")}>
       <Button onClick={() => { onDone?.("print"); window.print(); }} className="bg-[#131925] text-white hover:bg-black"><Printer />{t("Print")}</Button>
