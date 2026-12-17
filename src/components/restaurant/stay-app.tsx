@@ -178,9 +178,11 @@ export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   return (
     <>
       <div className="mt-3 flex gap-2.5">
-        <button type="button" onClick={() => setSheet("bill")} className={pill}>
-          <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
-          {owed && <span aria-hidden className="size-1.5 rounded-full bg-(--vr-gold)" />}
+        {/* The money shows on the button (owner, 2026-12-17): what is owed, or the bill so far. */}
+        <button type="button" onClick={() => setSheet("bill")} className={cn(pill, "flex-[1.5] px-3")}>
+          <Receipt className="size-4 shrink-0 text-(--vr-gold-ink)" />
+          <span className="font-medium text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}</span>
+          <span className={cn("whitespace-nowrap tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? stay.money!.balance : stay.money?.total ?? 0)}</span>
         </button>
         <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className={pill}>
           {info.wifi ? <><Wifi className="size-4 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold-ink)" />{t("Reception")}</>}
