@@ -43,35 +43,31 @@ export default async function LoginPage() {
       {/* the browser's own bars (top and bottom of a phone) take the night's colour; without JS the form simply stands open */}
       <style>{STAFF_PAINT}</style>
       <noscript><style>{".login-panel{visibility:visible!important;opacity:1!important;translate:none!important}.login-welcome{display:none!important}"}</style></noscript>
-      <header className="relative z-[1] flex items-center justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8 sm:pt-6 lg:px-12">
-        <Link href="/" className={`flex items-center gap-2.5 ${focus}`}>
-          <Image src="/brand/logo-192.png" alt="" width={48} height={48} loading="eager" className="size-10 lg:size-12" />
-          <span className="font-display text-[0.95rem] leading-[1.08] tracking-[-0.03em] lg:text-[1.05rem]">{settings.hotelName}</span>
+      {/* The way back in the corner, the hotel's crest and name in the middle — they stay above the sign-in card. */}
+      <header className="relative z-[1] flex flex-col items-center px-5 pt-[max(0.5rem,env(safe-area-inset-top))] text-center sm:px-8 sm:pt-4">
+        <Link href="/" className={`inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-medium text-white/85 hover:text-white lg:absolute lg:left-12 lg:top-6 ${focus}`}>
+          <ArrowLeft className="size-[18px]" aria-hidden="true" /> {t("Website")}
         </Link>
-        <Link href="/" className={`inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-white/85 hover:text-white ${focus}`}>
-          <ArrowLeft className="size-4" aria-hidden="true" /> {t("Website")}
-        </Link>
+        <Image src="/brand/logo-192.png" alt="" width={96} height={96} loading="eager" className="mt-1 size-[4.5rem] lg:size-20 [@media(max-height:44rem)]:size-14" />
+        <span className="mt-2 font-display text-[1.05rem] leading-tight tracking-[-0.02em]">{settings.hotelName}</span>
       </header>
 
       <I18nProvider locale={t.locale} catalog={formWords}>
         <LoginScene
           welcome={
             <>
-              <p aria-hidden="true" className="flex items-center gap-4 text-[11px] font-medium tracking-[0.42em] text-[#ffc979] before:h-px before:w-10 before:bg-[#ffc979]/60 after:h-px after:w-10 after:bg-[#ffc979]/60"><span className="pl-[0.42em]">KARIBU</span></p>
-              {/* The last word in the lamp's amber (English); languages written without spaces stay one colour. */}
-              <h1 className="mt-4 font-display text-[clamp(2.25rem,1.5rem+3vw,4.25rem)] leading-[1.02] tracking-[-0.04em]">
-                {(() => { const w = t("Welcome back"); const i = w.lastIndexOf(" "); return i < 0 ? w : <>{w.slice(0, i)} <span className="text-[#ffbe6b]">{w.slice(i + 1)}</span></>; })()}
+              <h1 className="font-display text-[clamp(3.25rem,2rem+6vw,5.25rem)] leading-none tracking-[-0.045em] [@media(max-height:44rem)]:text-[2.75rem]">
+                Karibu<span className="text-[#ffbe6b]">.</span>
               </h1>
-              <p className="mt-3 text-[15px] text-white/85 sm:text-base [@media(max-height:30rem)]:hidden">{t("Your hotel is open. Step inside.")}</p>
               <p className="sr-only">{t("Staff access only")}. {t("Your dashboard opens for your role.")}</p>
             </>
           }
+          install={<LoginInstall />}
         >
-          <div className="mt-6">
+          <div className="mt-2">
             <LoginForm />
-            <LoginInstall />
           </div>
-          <p className="mt-5 border-t border-[#10172a]/12 pt-4 text-sm leading-relaxed text-[#10172a]/70">{t("Forgot your password? Ask the hotel administrator.")}</p>
+          <p className="mt-2 text-center text-xs leading-relaxed text-white/45">{t("Forgot your password? Ask the hotel administrator.")}</p>
         </LoginScene>
       </I18nProvider>
 

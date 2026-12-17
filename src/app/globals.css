@@ -479,10 +479,7 @@ html:has(.pub-site [data-hero]):not([data-past-hero]) { background-color: #050d2
   .pub-site:has([data-pub-bottom-bar]) .pub-footer { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
-/* ── Buttons (kit/button.tsx): slim, quiet, tone-aware. Owner 2026-10-05: no big yellow blocks.
-   Light paper bands: a small espresso button with white text and a gold hairline edge.
-   Night bands, the header and the dark theme: a dark, almost clear button with a gold hairline,
-   champagne text, a soft inner highlight and a faint gold glow on hover. ── */
+/* Button colours by tone (the buttons themselves have no box: kit/button.tsx). */
 .pub-site,
 :where([data-tone="paper"], [data-tone="deep"]) {
   --btn-bg: #10172a;
@@ -495,10 +492,6 @@ html:has(.pub-site [data-hero]):not([data-past-hero]) { background-color: #050d2
   --btn-bg: #ffbe6b;
   --btn-bg-hover: #ffd08f;
   --btn-fg: #10172a;
-}
-@layer components {
-  .pub-btn-primary { background-color: var(--btn-bg); color: var(--btn-fg); }
-  .pub-btn-primary:hover { background-color: var(--btn-bg-hover); }
 }
 
 /* Header: paper once the page moves. Over a picture opening (data-hero) it lies clear on the picture, in white. */
@@ -984,9 +977,11 @@ body:has(.vr-open) { overflow-x: clip; }
 .login-shade { background: linear-gradient(to bottom, rgb(7 12 28 / 0.62) 0%, rgb(7 12 28 / 0.28) 34%, rgb(7 12 28 / 0) 48%, rgb(7 12 28 / 0) 78%, rgb(7 12 28 / 0.85) 100%); }
 .login-welcome { transition: opacity 260ms ease-out, translate 420ms var(--ease-pub); }
 .login-welcome[data-open="true"] { opacity: 0; translate: 0 1rem; }
-.login-panel { inset: auto 0 0; max-height: 94svh; padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); border-top: 3px solid #ffbe6b; opacity: 0; visibility: hidden; translate: 0 2.5rem; transition: opacity 240ms ease-out, translate 420ms var(--ease-pub), visibility 0s 420ms; }
+/* The sign-in card floats over the film, under the crest, so the house stays in view around it. */
+.login-panel { left: 1.25rem; right: 1.25rem; top: calc(env(safe-area-inset-top, 0px) + 11rem); max-width: 21rem; margin-inline: auto; max-height: calc(100svh - 12rem); padding: 1.25rem 1.5rem; border-radius: 1.25rem; box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08); opacity: 0; visibility: hidden; translate: 0 1.5rem; transition: opacity 240ms ease-out, translate 420ms var(--ease-pub), visibility 0s 420ms; }
 .login-panel[data-open="true"] { opacity: 1; visibility: visible; translate: none; transition-delay: 0s; }
-@media (min-width: 640px) { .login-panel { inset: 50% auto auto 50%; width: 26rem; margin-left: -13rem; padding: 2rem; translate: 0 calc(-50% + 2rem); } .login-panel[data-open="true"] { translate: 0 -50%; } }
+@media (max-height: 44rem) { .login-panel { top: calc(env(safe-area-inset-top, 0px) + 4rem); max-height: calc(100svh - 5rem); } }
+@media (min-width: 640px) { .login-panel { padding: 1.5rem 1.75rem; } }
 @media (prefers-reduced-motion: reduce) { .login-welcome, .login-panel { transition: none; } }
 
 /* The sky behind every public page: the dusk of the opening film, clouds that drift across it, stars that twinkle and the

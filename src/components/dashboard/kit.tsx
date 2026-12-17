@@ -302,22 +302,22 @@ export function RoomsGlance({ total, parts, footer, href, title, unit, center, f
   const lens = parts.map((p) => (p.value / Math.max(1, total)) * c);
   const offsets = lens.map((_, i) => lens.slice(0, i).reduce((a, b) => a + b, 0));
   const body = (
-    <div className="flex h-full flex-col gap-5 rounded-3xl bg-linear-to-br from-[#1d2233] via-[#232842] to-[#2e2a4a] p-5 text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.8)] transition-transform hover:-translate-y-0.5 sm:p-6">
+    <div className="flex h-full flex-col gap-3 rounded-2xl bg-linear-to-br from-[#1d2233] via-[#232842] to-[#2e2a4a] p-4 text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.8)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:rounded-3xl sm:p-6">
       <p className="text-sm font-medium text-white/70">{title ?? t("Rooms tonight")}</p>
       {/* With money beside it (`format`) the ring sits above and the list below, so every name and every amount is written in full. */}
-      <div className={cn("flex items-center gap-5", format && "flex-col")}>
-        <div className={cn("relative shrink-0", format ? "size-44" : "size-32")}>
+      <div className={cn("flex items-center gap-4 sm:gap-5", format && "flex-col")}>
+        <div className={cn("relative shrink-0", format ? "size-44" : "size-[6.5rem] sm:size-32")}>
           <svg viewBox="0 0 110 110" className="size-full -rotate-90" role="img" aria-label={parts.map((p) => `${p.label}: ${format ? format(p.value) : p.value}`).join(", ")}>
             <circle cx="55" cy="55" r={r} fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="11" />
             {parts.map((p, i) => p.value > 0 && (
               <circle key={p.label} cx="55" cy="55" r={r} fill="none" stroke={p.color} strokeWidth="11" strokeDasharray={`${Math.max(0, lens[i] - 2)} ${c}`} strokeDashoffset={-offsets[i]} />
             ))}
           </svg>
-          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mx-auto mt-1 max-w-[5.5rem] text-[0.5625rem] font-medium uppercase leading-none tracking-[0.08em] text-white/60">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[0.625rem] leading-none tabular-nums text-white/50">{center.sub}</p>}</div></div>
+          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.4rem] sm:text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mx-auto mt-1 max-w-[5.5rem] text-[0.5625rem] font-medium uppercase leading-none tracking-[0.08em] text-white/60">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[0.625rem] leading-none tabular-nums text-white/50">{center.sub}</p>}</div></div>
         </div>
-        <ul className={cn("min-w-0 space-y-2 text-sm", format ? "w-full" : "flex-1")}>
+        <ul className={cn("min-w-0 space-y-1 text-[13px] sm:space-y-2 sm:text-sm", format ? "w-full" : "flex-1")}>
           {parts.map((p) => (
-            <li key={p.label} className="flex items-center gap-2">
+            <li key={p.label} className={cn("flex items-center gap-2", p.value === 0 && "opacity-55")}>
               <span className="size-2.5 shrink-0 rounded-full" style={{ background: p.color }} />
               <span className="min-w-0 flex-1 truncate text-white/70">{p.label}</span>
               <span className="font-semibold tabular-nums">{format ? format(p.value) : p.value}</span>
@@ -325,7 +325,7 @@ export function RoomsGlance({ total, parts, footer, href, title, unit, center, f
           ))}
         </ul>
       </div>
-      {footer && <div className="mt-auto rounded-2xl bg-white/[0.07] px-3.5 py-2.5 text-xs text-white/70">{footer}</div>}
+      {footer && <div className="mt-auto rounded-xl bg-white/[0.07] px-3 py-2 text-[11px] leading-snug text-white/70 sm:rounded-2xl sm:px-3.5 sm:py-2.5 sm:text-xs">{footer}</div>}
     </div>
   );
   return href ? <Link href={href} className="block h-full rounded-3xl">{body}</Link> : body;

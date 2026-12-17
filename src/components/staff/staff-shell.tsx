@@ -128,7 +128,7 @@ export async function StaffShell({ children }: { children: ReactNode }) {
       <StaffFrame initialCollapsed={sidebarFolded} sidebar={sidebar} bell={bell}>
         {/* THE TOP BAR, on a phone and a tablet only (owner, 2026-11-08, as in his Target console): a floating rounded bar with the menu button, the date and the bell.
             A computer has none — its side menu holds the search, the bell, the language, the account and Sign out. */}
-        <header className="sticky top-0 z-30 px-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] lg:hidden print:hidden">
+        <header className="sticky top-0 z-30 bg-canvas px-3 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] lg:hidden print:hidden">
           <div className="flex h-14 items-center gap-3 rounded-[1.5rem] border border-border/70 bg-card/85 px-3 shadow-[0_10px_30px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:px-4">
             <PhoneMenuButton label={t("Open menu")} />
             <div className="min-w-0 max-md:flex-1 shrink">
@@ -158,7 +158,7 @@ export async function StaffShell({ children }: { children: ReactNode }) {
           </div>
         </header>
         {/* On the shared restaurant screen, money and taking charge ask the waiter's PIN. */}
-        <main className="flex-1 px-3 pb-[calc(7rem+var(--work-pad,0px))] pt-5 sm:px-4 lg:px-6 lg:pb-[calc(2rem+var(--work-pad,0px))] lg:pt-[calc(0.75rem+env(safe-area-inset-top,0px))] print:p-0"><WaiterPinProvider device={device}><CustomerFinderAccess allowed={!consoleMode && can(user, "guests.view")}>{children}</CustomerFinderAccess></WaiterPinProvider></main>
+        <main className="flex-1 px-3 pb-[calc(7rem+var(--work-pad,0px))] pt-5 sm:px-4 max-lg:pt-3 lg:px-6 lg:pb-[calc(2rem+var(--work-pad,0px))] lg:pt-[calc(0.75rem+env(safe-area-inset-top,0px))] print:p-0"><WaiterPinProvider device={device}><CustomerFinderAccess allowed={!consoleMode && can(user, "guests.view")}>{children}</CustomerFinderAccess></WaiterPinProvider></main>
       </StaffFrame>
 
       <StaffBottomBar home={home} sidebar={sidebar} requests={newRequests} canBook={!consoleMode && can(user, "reservations.view")} console={consoleMode}

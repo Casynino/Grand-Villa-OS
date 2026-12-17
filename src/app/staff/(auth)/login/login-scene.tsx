@@ -20,7 +20,7 @@ const ROOMS: Record<FilmKey, { name: string; photos: string[] }> = {
  * "Sign in" button. The form is always in the page (password managers fill it), it only waits out of sight until asked for.
  * Reduced motion, data saver or a slow line: the first frame stands still.
  */
-export function LoginScene({ children, welcome }: { children: React.ReactNode; welcome: React.ReactNode }) {
+export function LoginScene({ children, welcome, install }: { children: React.ReactNode; welcome: React.ReactNode; install: React.ReactNode }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   const [film, setFilm] = useState<"l" | "p" | null>(null);
@@ -124,22 +124,23 @@ export function LoginScene({ children, welcome }: { children: React.ReactNode; w
         </div>
       )}
 
-      <main className="pointer-events-none relative z-[1] flex flex-1 flex-col items-center px-5 pt-[7svh] text-center lg:pt-[2.5svh]">
+      <main className="pointer-events-none relative z-[1] flex flex-1 flex-col items-center px-5 pt-[2.5svh] text-center lg:pt-[1.5svh]">
         <div data-open={open || push !== null} inert={open || away} className="login-welcome pointer-events-auto flex flex-col items-center">
           {welcome}
           <button ref={opener} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}
-            className="group mt-6 inline-flex min-h-12 items-center gap-3 border-b-2 border-[#ffbe6b] px-1 text-[17px] font-semibold text-white transition-colors duration-200 hover:text-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            className="group mt-4 inline-flex min-h-12 items-center gap-3 border-b-2 border-[#ffbe6b] px-1 text-[17px] font-semibold text-white transition-colors duration-200 hover:text-[#ffd08f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             {t("Sign in")}
             <ArrowRight className="size-[18px] text-[#ffbe6b] transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={2} aria-hidden="true" />
           </button>
+          {install}
         </div>
       </main>
 
-      {open && <div aria-hidden="true" onClick={close} className="fixed inset-0 z-10 bg-[#070c1c]/45 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300" />}
-      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="signin-title" data-open={open} inert={!open} className="login-panel fixed z-20 overflow-y-auto overscroll-contain bg-[#f7f6f3] text-[#10172a]">
+      {open && <div aria-hidden="true" onClick={close} className="fixed inset-0 z-10 bg-[#070c1c]/20 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300" />}
+      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="signin-title" data-open={open} inert={!open} className="login-panel fixed z-20 overflow-y-auto overscroll-contain border border-white/15 bg-[#0b1126]/80 text-white backdrop-blur-xl">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="signin-title" className="font-display text-2xl leading-tight tracking-[-0.035em] sm:text-[1.75rem]">{t("Sign in")}</h2>
-          <button type="button" onClick={close} aria-label={t("Close")} className="-mr-2.5 -mt-2 grid size-11 shrink-0 place-items-center rounded-[2px] text-[#10172a]/65 hover:text-[#10172a] focus-visible:outline-2 focus-visible:outline-[#9a631f]">
+          <h2 id="signin-title" className="font-display text-lg leading-tight tracking-[-0.02em]">{t("Sign in")}</h2>
+          <button type="button" onClick={close} aria-label={t("Close")} className="-mr-2.5 -mt-2 grid size-11 shrink-0 place-items-center rounded-full text-white/60 hover:text-white focus-visible:outline-2 focus-visible:outline-[#ffbe6b]">
             <X className="size-5" strokeWidth={1.7} aria-hidden="true" />
           </button>
         </div>

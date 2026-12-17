@@ -226,7 +226,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
   ].filter(Boolean)) as { href: string; label: string; short?: string; icon: React.ReactNode; tone: "gold" | "violet" | "rose" | "emerald" | "amber" | "sky" | "teal"; badge?: number; guide?: boolean; phone?: boolean }[];
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4 md:space-y-6">
       <NameBanner name={firstName} role={user.roleName} />
       {/* The guest / booking search (name, phone, reference, room): on a computer there is no top bar any more, so it sits under the banner like the reception's. */}
       {can(user, "reservations.view") && <ReceptionSearch className="w-full md:max-lg:hidden" />}

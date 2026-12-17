@@ -219,7 +219,7 @@ describe("the shell and the phone's Menu use them", () => {
     expect(shell).toContain("home: consoleMode ? undefined : home");
     // The top bar is for a phone and a tablet only; one live bell (a computer's is in the side menu).
     // (its top margin is 0.75rem plus the phone's top safe area, so in the home-screen app it sits below the clock)
-    expect(shell).toContain('className="sticky top-0 z-30 px-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] lg:hidden print:hidden"');
+    expect(shell).toContain('className="sticky top-0 z-30 bg-canvas px-3 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] lg:hidden print:hidden"');
     expect(shell).toContain("<AtWidth wide={false}>{bell}</AtWidth>");
     // A receptionist's "No active shift" reminder is not shown for the person being worked as (the shift gate is skipped then).
     expect(shell).toContain("const noShift = !workAs");

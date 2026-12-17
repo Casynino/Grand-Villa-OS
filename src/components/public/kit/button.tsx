@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Buttons: midnight on paper, a lit window on night, square-cornered, 44px tall.
- * One primary per section; secondary is an outline; glass is the outline over a picture; text is a quiet link with an arrow.
+ * Buttons with no box (owner, 2026-12-17: no squares around "Book"): words on a line, 44px tall to the finger.
+ * primary = the gold line; secondary and glass = a quieter line; text = a quiet link with an arrow.
  */
 export type ButtonVariant = "primary" | "secondary" | "glass" | "text";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -14,23 +14,20 @@ const BASE =
   "transition-[background-color,border-color,color,box-shadow,scale] duration-300 ease-pub motion-reduce:transition-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 
-/** Invisible hit-slop: the 40px button still answers to a 46px finger target. */
-const SLOP = "after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-['']";
+/** The line under the words is what says "tap me": gold for the main action, faint for the others. */
+const LINE = "min-h-11 rounded-sm px-0 text-pub-fg underline decoration-2 underline-offset-[9px] transition-[text-decoration-color] [&>svg]:text-pub-eyebrow";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: cn("pub-btn-primary rounded-[8px]", SLOP),
-  secondary: cn("rounded-[8px] border border-pub-fg/20 text-pub-fg hover:border-pub-fg/45 hover:bg-pub-fg/[0.04]", SLOP),
-  glass: cn(
-    "rounded-[8px] border border-white/30 bg-black/20 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-sm hover:border-white/60 hover:bg-black/30",
-    SLOP,
-  ),
+  primary: cn(LINE, "decoration-[#e6a24c] hover:decoration-current"),
+  secondary: cn(LINE, "decoration-current/25 hover:decoration-current"),
+  glass: cn(LINE, "text-white decoration-white/50 [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] hover:decoration-white"),
   text: "min-h-11 rounded-sm px-0 text-[13px] text-pub-fg hover:text-pub-eyebrow sm:text-sm",
 };
 
 const SIZE: Record<ButtonSize, string> = {
-  sm: "h-10 px-4 text-sm",
-  md: "h-11 px-5 text-sm sm:px-6",
-  lg: "h-11 px-6 text-[15px]",
+  sm: "text-sm",
+  md: "text-[15px]",
+  lg: "text-base",
 };
 
 /** Class string for a button look (use the components below when you can). */
@@ -46,7 +43,7 @@ export function buttonClass({
 type Icon = "arrow" | "none" | React.ReactNode;
 
 function Inner({ variant, icon, children }: { variant: ButtonVariant; icon: Icon; children: React.ReactNode }) {
-  const showArrow = icon === "arrow";
+  const showArrow = icon === "arrow" || (variant === "primary" && icon === "none");
   const custom = icon !== "arrow" && icon !== "none" ? icon : null;
   return (
     <>
