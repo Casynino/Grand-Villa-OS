@@ -673,25 +673,6 @@ function Photo({ e, drink, sizes, className }: { e: RestaurantEntry; drink: bool
   return <Image src={e.image} alt={e.name} fill sizes={sizes} className={cn("object-cover", className)} />;
 }
 
-/** "+" — then "− 2 +" once it is in the order. */
-function AddButton({ qty, name, onAdd, onQty, many }: { qty: number; name: string; onAdd: () => void; onQty: ((v: number) => void) | null; many: boolean }) {
-  const t = useT();
-  if (qty > 0 && onQty) {
-    return (
-      <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-(--vr-dark) text-white">
-        <button type="button" onClick={() => onQty(qty - 1)} aria-label={t("One less {name}", { name })} className="grid size-9 place-items-center rounded-full hover:bg-white/10">{qty === 1 ? <Trash2 className="size-3" /> : <Minus className="size-3.5" />}</button>
-        <span key={qty} className="w-5 text-center text-[13.5px] font-bold tabular-nums motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>
-        <button type="button" onClick={() => onQty(qty + 1)} aria-label={t("One more {name}", { name })} className="grid size-9 place-items-center rounded-full text-(--vr-gold) hover:bg-white/10"><Plus className="size-3.5" strokeWidth={2.5} /></button>
-      </span>
-    );
-  }
-  return (
-    <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={onAdd} aria-label={many ? t("Choose a size of {name}", { name }) : t("Add {name}", { name })}
-      className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", qty > 0 ? "bg-(--vr-dark) text-[12px] font-bold text-white" : "bg-(--vr-dark) text-(--vr-gold) hover:bg-black")}>
-      {qty > 0 ? qty : <Plus className="size-4" strokeWidth={2.5} />}
-    </motion.button>
-  );
-}
 
 /** Recommended: every one the same size — a tall photo, the name on one line, the price under it. */
 function FeaturedCard({ e, qty, orderingOn, onOpen, onAdd }: { e: RestaurantEntry; qty: number; orderingOn: boolean; onOpen: () => void; onAdd: () => void }) {
@@ -808,19 +789,21 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
               <span className="text-[11.5px] font-semibold  text-(--vr-gold-ink)">{section}</span>
               <Badge badge={e.badge} small />
             </div>
-            <h2 className="mt-1.5 font-display text-[22px] font-semibold leading-[1.15] lg:pr-10 lg:text-[26px]">{e.name}</h2>
-            <p className="mt-1 text-[17px] font-semibold tabular-nums">{tzs(option.price)}</p>
+            <div className="mt-1.5 flex items-start justify-between gap-4 lg:pr-10">
+              <h2 className="font-display text-[22px] font-semibold leading-[1.15] lg:text-[26px]">{e.name}</h2>
+              <p className="shrink-0 pt-1 text-[17px] font-semibold tabular-nums text-(--vr-gold-ink)">{tzs(option.price)}</p>
+            </div>
             {e.description && <p className="mt-3 text-[14px] leading-relaxed text-(--vr-muted)">{e.description}</p>}
             {e.options.length > 1 && (
               <div className="mt-5">
                 <p className="mb-2 text-[11px] font-semibold  text-(--vr-muted)">{t("Choose a size")}</p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="flex flex-wrap gap-2">
                   {e.options.map((o) => (
                     <button key={o.id} type="button" disabled={!o.available} onClick={() => { setPick(o.id); setQtyLocal(null); }} aria-pressed={option.id === o.id}
-                      className={cn("rounded-xl px-2 py-2.5 text-center ring-1 transition disabled:opacity-40", option.id === o.id ? "bg-(--vr-dark) text-white ring-(--vr-dark)" : "bg-(--vr-bg) ring-(--vr-line) hover:ring-(--vr-gold)")}>
+                      className={cn("rounded-full px-4 py-2 text-center transition disabled:opacity-40", option.id === o.id ? "bg-(--vr-gold) text-(--vr-ink) shadow-[0_8px_18px_-8px_rgba(255,160,60,0.9)]" : "bg-(--vr-bg) hover:bg-(--vr-gold-soft)")}>
                       <div className="text-[13px] font-semibold">{o.label}</div>
-                      <div className={cn("text-[11.5px] tabular-nums", option.id === o.id ? "text-white/70" : "text-(--vr-muted)")}>{o.available ? tzs(o.price) : t("Sold out")}</div>
-                      {(cart[o.id] ?? 0) > 0 && <div className="text-[11.5px] font-semibold text-(--vr-gold)">{t("{n} in order", { n: cart[o.id] })}</div>}
+                      <div className={cn("text-[11.5px] tabular-nums", option.id === o.id ? "text-(--vr-ink)/70" : "text-(--vr-muted)")}>{o.available ? tzs(o.price) : t("Sold out")}</div>
+                      {(cart[o.id] ?? 0) > 0 && <div className="text-[11.5px] font-semibold text-(--vr-gold-ink)">{t("{n} in order", { n: cart[o.id] })}</div>}
                     </button>
                   ))}
                 </div>
@@ -830,39 +813,30 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
             {pairs.length > 0 && (
               <div className="mt-6">
                 <p className="mb-2 text-[11px] font-semibold  text-(--vr-muted)">{drink ? t("Goes well with") : t("Something to drink?")}</p>
-                <div className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
+                <div className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none]">
                   {pairs.map((p) => (
-                    <div key={p.key} className="w-[104px] shrink-0">
-                      <div className="relative">
-                        <button type="button" onClick={() => pickPair(p.key)} aria-label={t("{name} — details", { name: p.name })} className="relative block aspect-square w-full overflow-hidden rounded-xl bg-(--vr-line)">
-                          <Photo e={p} drink={!drink} sizes="104px" />
-                        </button>
-                        {orderingOn && <div className="absolute bottom-1.5 right-1.5"><AddButton qty={pairQty(p)} name={p.name} onAdd={() => onAddPair(p)} onQty={null} many={p.options.length > 1} /></div>}
-                      </div>
-                      <button type="button" onClick={() => pickPair(p.key)} className="mt-1.5 block w-full text-left">
-                        <div className="truncate text-[12.5px] font-semibold leading-tight">{p.name}</div>
-                        <div className="mt-0.5 text-[11.5px] tabular-nums text-(--vr-muted)">{p.options.length > 1 ? t("from {price}", { price: tzs(fromPrice(p)) }) : tzs(fromPrice(p))}</div>
-                      </button>
-                    </div>
+                    <ul key={p.key} className="w-[138px] shrink-0">
+                      <ProductCard e={p} drink={!drink} qty={pairQty(p)} orderingOn={orderingOn} onOpen={() => pickPair(p.key)} onAdd={() => onAddPair(p)} onQty={null} />
+                    </ul>
                   ))}
                 </div>
               </div>
             )}
           </div>
           {orderingOn && option.available && (
-            <div className="flex items-center gap-2.5 border-t border-(--vr-line) bg-(--vr-card) px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:px-8 lg:py-5">
-              <div className="inline-flex h-12 shrink-0 items-center rounded-full bg-(--vr-bg) ring-1 ring-(--vr-line)">
-                <button type="button" onClick={() => setQtyLocal(Math.max(inCart ? 0 : 1, amount - 1))} aria-label={t("One less")} className="grid h-12 w-10 place-items-center rounded-full">{amount <= 1 && inCart ? <Trash2 className="size-4" /> : <Minus className="size-4" />}</button>
-                <span className="w-5 text-center text-[16px] font-bold tabular-nums">{amount}</span>
-                <button type="button" onClick={() => setQtyLocal(Math.min(20, amount + 1))} aria-label={t("One more")} className="grid h-12 w-10 place-items-center rounded-full"><Plus className="size-4" /></button>
+            <div className="flex items-center gap-3 bg-(--vr-card) px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-24px_rgba(11,18,36,0.6)] lg:px-8 lg:py-5">
+              <div className="inline-flex h-12 shrink-0 items-center gap-1">
+                <button type="button" onClick={() => setQtyLocal(Math.max(inCart ? 0 : 1, amount - 1))} aria-label={t("One less")} className="grid size-10 place-items-center rounded-full bg-(--vr-bg) transition hover:bg-(--vr-line)">{amount <= 1 && inCart ? <Trash2 className="size-4" /> : <Minus className="size-4" />}</button>
+                <span className="w-7 text-center text-[16px] font-bold tabular-nums">{amount}</span>
+                <button type="button" onClick={() => setQtyLocal(Math.min(20, amount + 1))} aria-label={t("One more")} className="grid size-10 place-items-center rounded-full bg-(--vr-bg) transition hover:bg-(--vr-line)"><Plus className="size-4" /></button>
               </div>
               <button type="button" onClick={() => { onSet(option, amount); close(); }}
-                className={cn("flex h-12 min-w-0 flex-1 items-center justify-between gap-2 rounded-xl px-4 text-[14px] font-semibold transition",
-                  amount === 0 ? "justify-center bg-rose-50 text-rose-700 ring-1 ring-rose-200" : "bg-(--vr-dark) text-white hover:bg-black")}>
+                className={cn("flex h-12 min-w-0 flex-1 items-center justify-between gap-2 rounded-full px-5 text-[14px] font-semibold transition",
+                  amount === 0 ? "justify-center bg-rose-50 text-rose-700 ring-1 ring-rose-200" : "bg-(--vr-gold) text-(--vr-ink) shadow-[0_12px_26px_-12px_rgba(255,160,60,0.95)] hover:brightness-105")}>
                 <span className="truncate">{amount === 0 ? t("Remove") : inCart
                   ? t.rich("Update<s> order</s>", { s: (c) => <span className="max-[359px]:hidden">{c}</span> })
                   : t.rich("Add<s> to order</s>", { s: (c) => <span className="max-[359px]:hidden">{c}</span> })}</span>
-                {amount > 0 && <span className="shrink-0 whitespace-nowrap tabular-nums text-(--vr-gold)">{tzs(option.price * amount)}</span>}
+                {amount > 0 && <span className="shrink-0 whitespace-nowrap border-l border-(--vr-ink)/15 pl-3 tabular-nums">{tzs(option.price * amount)}</span>}
               </button>
             </div>
           )}

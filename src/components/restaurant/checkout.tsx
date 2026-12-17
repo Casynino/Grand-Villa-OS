@@ -78,7 +78,7 @@ function PaymentChoice({ way, setWay, later, online, phone, setPhone, after }: {
   return (
     <section aria-labelledby="pay-way">
       <p id="pay-way" className={heading}>{t("Payment")}</p>
-      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 overflow-hidden rounded-2xl bg-(--vr-card) shadow-[0_18px_40px_-34px_rgba(20,26,39,0.85)] ring-1 ring-(--vr-line)">
+      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 space-y-2">
         {online && (
           <WayRow on={way === "NOW"} onSelect={() => setWay("NOW")} icon={Smartphone} title={t("Pay now")} sub={<NetworkMarks label={null} compact />}>
             <PayNowDetails phone={phone} setPhone={setPhone} after={after} />
@@ -94,18 +94,18 @@ function WayRow({ on, onSelect, icon: Icon, title, sub, children }: {
   on: boolean; onSelect: () => void; icon: typeof Receipt; title: string; sub: React.ReactNode; children?: React.ReactNode;
 }) {
   return (
-    <div className={cn("border-b border-(--vr-line) transition-colors last:border-b-0", on ? "bg-(--vr-gold-soft)/55" : "hover:bg-(--vr-bg)/70")}>
-      <button type="button" role="radio" aria-checked={on} onClick={onSelect} className="flex w-full items-center gap-3 px-4 py-3.5 text-left">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-full transition", on ? "bg-(--vr-dark) text-(--vr-gold)" : "bg-(--vr-bg) text-(--vr-gold-ink) ring-1 ring-(--vr-line)")}><Icon className="size-[18px]" /></span>
+    <div className={cn("rounded-[18px] transition", on ? "bg-(--vr-gold-soft)/60 ring-[1.5px] ring-(--vr-gold)" : "bg-(--vr-bg) hover:bg-(--vr-gold-soft)/30")}>
+      <button type="button" role="radio" aria-checked={on} onClick={onSelect} className="flex w-full items-center gap-3 px-3.5 py-3 text-left">
+        <span className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", on ? "bg-(--vr-dark) text-(--vr-gold)" : "bg-(--vr-card) text-(--vr-gold-ink)")}><Icon className="size-4" /></span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-[15px] font-semibold">{title}</span>
+          <span className="block text-[14px] font-semibold">{title}</span>
           <span className="mt-1 block text-[12px] text-(--vr-muted)">{sub}</span>
         </span>
-        <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-2 transition", on ? "border-(--vr-dark) bg-(--vr-dark) text-white" : "border-(--vr-line) bg-white")}>
+        <span aria-hidden className={cn("grid size-5 shrink-0 place-items-center rounded-full border-2 transition", on ? "border-(--vr-gold) bg-(--vr-gold) text-(--vr-ink)" : "border-(--vr-line) bg-white")}>
           {on && <Check className="size-3" strokeWidth={3.5} />}
         </span>
       </button>
-      {on && children && <div className="px-4 pb-4">{children}</div>}
+      {on && children && <div className="px-3.5 pb-3.5">{children}</div>}
     </div>
   );
 }
@@ -116,24 +116,23 @@ function PayNowDetails({ phone, setPhone, after }: { phone: string; setPhone: (v
   const ok = payPhoneOk(phone);
   const steps: { text: string; icon: typeof Receipt }[] = [{ text: msg("Check your phone"), icon: BellRing }, { text: msg("Enter your PIN"), icon: KeyRound }, after];
   return (
-    <div className="space-y-4 rounded-xl bg-(--vr-card) p-3.5 shadow-[0_10px_28px_-22px_rgba(20,26,39,0.9)] ring-1 ring-(--vr-line)">
+    <div className="space-y-3">
       <label className="block">
         <span className="text-[12px] font-medium text-(--vr-ink)/75">{t("Enter your number")}</span>
         <span className="relative mt-1 block">
           <Phone className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-(--vr-muted)" />
           <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="0712 345 678" aria-label={t("Your mobile-money number")} aria-invalid={!!phone && !ok}
-            className={cn("block h-12 w-full rounded-xl border bg-white pl-10 pr-10 text-[16px] font-medium tracking-wide tabular-nums outline-none transition placeholder:font-normal placeholder:text-(--vr-muted)/60 focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px]",
+            className={cn("block h-11 w-full rounded-full border bg-white pl-10 pr-10 text-[16px] font-medium tracking-wide tabular-nums outline-none transition placeholder:font-normal placeholder:text-(--vr-muted)/60 focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px]",
               phone && !ok ? "border-amber-400" : "border-(--vr-line) focus:border-(--vr-gold)")} />
           {ok && <CircleCheck className="pointer-events-none absolute right-3.5 top-1/2 size-[18px] -translate-y-1/2 text-emerald-600" />}
         </span>
         {phone && !ok && <span className="mt-1 block text-[11.5px] text-amber-700">{t("e.g. {example}", { example: "0712 345 678" })}</span>}
       </label>
-      <ol className="relative grid grid-cols-3">
-        <span aria-hidden className="absolute left-[16.7%] right-[16.7%] top-[15px] h-px bg-linear-to-r from-(--vr-gold)/70 via-(--vr-gold)/35 to-(--vr-gold)/70" />
-        {steps.map(({ text, icon: Icon }) => (
-          <li key={text} className="relative text-center">
-            <span className="mx-auto grid size-[30px] place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold) ring-4 ring-(--vr-card)"><Icon className="size-[14px]" /></span>
-            <span className="mt-1.5 block text-[11.5px] font-medium leading-tight text-(--vr-ink)/70">{t(text)}</span>
+      <ol className="flex items-center justify-between gap-1 text-[11px] font-medium text-(--vr-ink)/70">
+        {steps.map(({ text }, i) => (
+          <li key={text} className="flex min-w-0 items-center gap-1.5">
+            <span className="grid size-[18px] shrink-0 place-items-center rounded-full bg-(--vr-dark) text-[10px] font-bold text-(--vr-gold)">{i + 1}</span>
+            <span className="truncate">{t(text)}</span>
           </li>
         ))}
       </ol>
@@ -155,7 +154,7 @@ function TablePicker({ tables, value, onChange }: { tables: FreeTable[]; value: 
       {tables.length === 0 ? (
         <p className="mt-2 rounded-xl bg-(--vr-bg) px-3.5 py-3 text-[12.5px] text-(--vr-muted) ring-1 ring-(--vr-line)">{t("All tables are taken right now — a waiter will seat you.")}</p>
       ) : (
-        <div className="mt-2 space-y-2.5 rounded-2xl bg-(--vr-card) p-3.5 ring-1 ring-(--vr-line)">
+        <div className="mt-2 space-y-2.5 rounded-[18px] bg-(--vr-bg) p-3.5">
           {areas.map(({ a, list }) => (
             <div key={a ?? "other"} className="flex items-start gap-3">
               <span className="w-[52px] shrink-0 pt-2 text-[11.5px] font-semibold  text-(--vr-muted)">{a === "INSIDE" ? t("Inside") : a === "OUTSIDE" ? t("Outside") : t("Tables")}</span>
@@ -185,7 +184,7 @@ function WhoCard({ who, sub, onChange }: { who: Who | null; sub?: string; onChan
   const t = useT();
   if (!who) {
     return (
-      <button type="button" onClick={onChange} className="flex w-full items-center gap-3 rounded-xl bg-(--vr-gold-soft) p-3 text-left ring-1 ring-(--vr-gold)/40">
+      <button type="button" onClick={onChange} className="flex w-full items-center gap-3 rounded-[18px] bg-(--vr-gold-soft) p-3 text-left">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><UserRound className="size-4" /></span>
         <span className="min-w-0 flex-1 text-[13.5px] font-semibold">{t("Add your name and number")}</span>
         <span className="text-[12px] font-semibold text-(--vr-gold-ink)">{t("Add")}</span>
@@ -193,13 +192,13 @@ function WhoCard({ who, sub, onChange }: { who: Who | null; sub?: string; onChan
     );
   }
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-(--vr-bg) p-3 ring-1 ring-(--vr-line)">
+    <div className="flex items-center gap-3 py-1">
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{who.name.charAt(0).toUpperCase()}</span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-[14px] font-semibold">{who.name}</span>
         <span className="mt-0.5 block truncate text-[12.5px] tabular-nums text-(--vr-muted)">{sub ?? phoneLabel(who.phone)}</span>
       </span>
-      {onChange && <button type="button" onClick={onChange} className="h-8 shrink-0 rounded-xl bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold)">{t("Change")}</button>}
+      {onChange && <button type="button" onClick={onChange} className="h-8 shrink-0 px-1 text-[12.5px] font-semibold text-(--vr-gold-ink) hover:underline">{t("Change")}</button>}
     </div>
   );
 }
@@ -254,8 +253,8 @@ function DeliveryAddress({ value, onChange }: { value: string; onChange: (v: str
 function Submit({ pending, disabled, onClick, children, paying }: { pending: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode; /** Paying now: a lock, in gold. */ paying?: boolean }) {
   return (
     <button type="button" disabled={pending || disabled} onClick={onClick}
-      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--vr-dark) text-[14.5px] font-semibold text-white shadow-[0_14px_30px_-18px_rgba(20,26,39,0.9)] transition hover:bg-black disabled:opacity-50">
-      {pending ? <Loader2 className="size-4 animate-spin" /> : paying ? <Lock className="size-4 text-(--vr-gold)" /> : <Check className="size-4" />}{children}
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--vr-gold) text-[14.5px] font-semibold text-(--vr-ink) shadow-[0_12px_26px_-12px_rgba(255,160,60,0.95)] transition hover:brightness-105 disabled:opacity-50">
+      {pending ? <Loader2 className="size-4 animate-spin" /> : paying ? <Lock className="size-4" /> : <Check className="size-4" />}{children}
     </button>
   );
 }
@@ -263,7 +262,7 @@ function Submit({ pending, disabled, onClick, children, paying }: { pending: boo
 /** The error, "Place order" and a line under it — stuck to the bottom of the order, always in view. */
 function Footer({ error, children, hint }: { error: string | null; children: React.ReactNode; hint?: string }) {
   return (
-    <div className="sticky bottom-0 z-10 -mx-5 space-y-2 border-t border-(--vr-line) bg-(--vr-card) px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+    <div className="sticky bottom-0 z-10 -mx-5 space-y-2 bg-(--vr-card) shadow-[0_-12px_28px_-24px_rgba(11,18,36,0.6)] px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
       <Problem error={error} />
       {children}
       {hint && <p className="text-center text-[11.5px] text-(--vr-muted)">{hint}</p>}
