@@ -172,36 +172,28 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
  */
 export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const t = useT();
-  const [sheet, setSheet] = useState<"bill" | "pay" | null>(null);
-  const owed = (stay.money?.balance ?? 0) > 0;
+  const m = stay.money;
+  const owed = (m?.balance ?? 0) > 0;
+  const paid = !owed && (m?.total ?? 0) > 0;
+  // Owner, 2026-12-18: "Pay now" while the bill is not paid — it opens the full bill, which pays (mobile money) and prints;
+  // once paid, "Paid" and the same page is the receipt to download.
   return (
-    <>
-      {/* The card from before, without the room (the banner below has it): the money big; Wi-Fi is at the top right, in place of the bag (owner, 2026-12-18). */}
-      <section className="mt-3 flex items-center gap-3 rounded-[18px] bg-(--vr-card) p-3 pr-3.5 shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
-        <button type="button" onClick={() => setSheet("bill")} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-[18px]" /></span>
-          <span className="min-w-0 leading-tight">
-            <span className="flex items-center gap-1 text-[12px] text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}<ChevronRight className="size-3.5" /></span>
-            <span className={cn("block truncate text-[17px] font-semibold tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? stay.money!.balance : stay.money?.total ?? 0)}</span>
-          </span>
-        </button>
-        {/* Pay right here (owner, 2026-12-18): mobile money while something is owed; a quiet "Paid" once it is all paid. */}
-        {owed && info.pay?.live ? (
-          <Link href={`/pay/${info.pay.live}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-dark) px-4 text-[13px] font-semibold text-white">
-            <Loader2 className="size-4 animate-spin text-(--vr-gold) motion-reduce:animate-none" />{t("On its way")}
-          </Link>
-        ) : owed && info.pay ? (
-          <button type="button" onClick={() => setSheet("pay")} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-gold) px-5 text-[13.5px] font-semibold text-(--vr-ink) shadow-[0_10px_22px_-12px_rgba(255,160,60,0.95)] transition hover:brightness-105">
-            {t("Pay")}<ArrowRight className="size-4" />
-          </button>
-        ) : !owed && (stay.money?.total ?? 0) > 0 ? (
-          <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-3 text-[12px] font-semibold text-emerald-700"><Check className="size-3.5" />{t("Paid")}</span>
-        ) : null}
-      </section>
-      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "pay" ? t("Pay your bill") : t("Your bill")}>
-        {sheet === "pay" && info.pay ? <PayPanel pay={info.pay} /> : <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet("pay")} />}
-      </BottomSheet>
-      </>
+    <Link href={info.billHref} className="mt-3 flex items-center gap-3 rounded-[18px] bg-(--vr-card) p-3 pr-3.5 shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)] transition hover:shadow-[0_14px_34px_-22px_rgba(11,18,36,0.6)]">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-[18px]" /></span>
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="flex items-center gap-1 text-[12px] text-(--vr-muted)">{owed ? t("To pay") : paid ? t("Paid in full") : t("Your bill")}<ChevronRight className="size-3.5" /></span>
+        <span className={cn("block truncate text-[17px] font-semibold tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? m!.balance : m?.total ?? 0)}</span>
+      </span>
+      {owed ? (
+        <span className="relative inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13.5px] font-semibold text-(--vr-ink) shadow-[0_10px_22px_-12px_rgba(255,160,60,0.95)]">
+          {/* A soft blinking ring: there is something to pay (owner, 2026-12-18). Still for reduced motion. */}
+          <span aria-hidden className="pointer-events-none absolute -inset-1 rounded-full ring-2 ring-(--vr-gold)/70 motion-safe:animate-ping [animation-duration:1.8s]" />
+          {info.pay?.live ? <><Loader2 className="size-4 animate-spin motion-reduce:animate-none" />{t("On its way")}</> : <>{t("Pay now")}<ArrowRight className="size-4" /></>}
+        </span>
+      ) : paid ? (
+        <span className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-4 text-[13px] font-semibold text-emerald-700 ring-1 ring-emerald-200"><Check className="size-4" />{t("View receipt")}</span>
+      ) : null}
+    </Link>
   );
 }
 
@@ -280,67 +272,6 @@ export function RoomLockBar({ token, place, wifi, contact }: { token: string; pl
       </BottomSheet>
       <WifiPop wifi={wifi} open={sheet === "wifi"} onClose={() => setSheet(null)} />
     </>
-  );
-}
-
-function BillCard({ stay, info, payInCard, onPay }: { stay: GuestStay; info: StayInfo; payInCard: boolean; onPay: () => void }) {
-  const t = useT();
-  const m = stay.money;
-  const owed = (m?.balance ?? 0) > 0;
-  return (
-    <section id="bill" aria-labelledby="bill-title" className="scroll-mt-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 id="bill-title" className={sectionTitle}>{t("Your bill")}</h2>
-          <p className="mt-1.5 text-[13px] text-(--vr-muted)">{stay.status === "CHECKED_IN" ? t("Extras are added as you go.") : t("Your stay and what is paid.")}</p>
-        </div>
-        {m && <Link href={info.billHref} className="-mt-2.5 inline-flex min-h-11 shrink-0 items-center gap-0.5 text-[13px] font-medium text-(--vr-gold-ink) hover:underline">{t("Full bill")}<ChevronRight className="size-4" /></Link>}
-      </div>
-      <div className={cn(card, "mt-3 p-4 sm:p-5")}>
-        {m && m.total > 0 ? (
-          <>
-            <div className="flex items-end justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-[12.5px] text-(--vr-muted)">{owed ? t("To pay") : t("Balance")}</p>
-                <p className={cn("mt-1 whitespace-nowrap text-[24px] font-semibold leading-none tabular-nums min-[360px]:text-[26px]", !owed && "text-emerald-700")}>{owed ? tzs(m.balance) : t("Paid in full")}</p>
-              </div>
-              <p className="shrink-0 text-right text-[12px] leading-snug text-(--vr-muted)">
-                {t.rich("Paid <n>{amount}</n>", { n: (c) => <span className="tabular-nums">{c}</span> }, { amount: tzs(m.paid) })}<br />
-                {t.rich("of <n>{amount}</n>", { n: (c) => <span className="tabular-nums">{c}</span> }, { amount: tzs(m.total) })}
-              </p>
-            </div>
-            <dl className="mt-4 divide-y divide-(--vr-line) border-t border-(--vr-line)">
-              {m.lines.map((l) => (
-                <div key={l.label} className="flex items-baseline justify-between gap-3 py-2.5 text-[13.5px]">
-                  <dt className="text-(--vr-muted)">{t(l.label)}</dt>
-                  <dd className="tabular-nums">{l.amount < 0 ? "− " : ""}{tzs(Math.abs(l.amount))}</dd>
-                </div>
-              ))}
-            </dl>
-            {owed && payInCard ? (
-              // Before arriving the card's gold button pays (or follows the payment on its way) — one button, not two.
-              <p className="mt-2 text-[12px] text-(--vr-muted)">{info.pay?.live ? t("Your payment is on its way — follow it from the button above.") : t("Pay from the button above, or at reception.")}</p>
-            ) : owed && info.pay?.live ? (
-              <Link href={`/pay/${info.pay.live}`} className={cn(darkButton, "mt-3 h-12 w-full justify-between px-5 text-[14px]")}>
-                <span className="inline-flex items-center gap-2"><Loader2 className="size-4 animate-spin text-(--vr-gold) motion-reduce:animate-none" />{t("Your payment is on its way")}</span>
-                <span className="text-[12.5px] text-(--vr-gold)">{t("Open")}</span>
-              </Link>
-            ) : owed && info.pay ? (
-              <button type="button" onClick={onPay} className={cn(darkButton, "mt-3 h-12 w-full text-[14.5px]")}>{t("Pay {amount} now", { amount: tzs(m.balance) })}<ArrowRight className="size-4 text-(--vr-gold)" /></button>
-            ) : (
-              <p className="mt-2 text-[12px] text-(--vr-muted)">
-                {/* Not paid and not arrived: nothing holds the room yet — paying is what reserves it. */}
-                {!owed ? t("Thank you.") : stay.status === "INQUIRY" ? t("Not reserved until paid — call reception to pay and secure it.") : t("Pay at reception, any time before you leave.")}
-              </p>
-            )}
-          </>
-        ) : stay.payer ? (
-          <p className="text-[14px] leading-relaxed">{t.rich("Paid by <b>{payer}</b>. Food, drinks and extras you order are added to it.", { b: (c) => <strong className="font-semibold">{c}</strong> }, { payer: stay.payer })}</p>
-        ) : (
-          <p className="text-[14px] text-(--vr-muted)">{t("Nothing on your bill yet.")}</p>
-        )}
-      </div>
-    </section>
   );
 }
 
