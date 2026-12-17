@@ -11,7 +11,7 @@ import { NetworkMarks } from "@/components/payments/networks";
 import { WebsiteLine } from "@/components/ordering/website-link";
 import type { QrLanding, QrRoomType } from "@/server/services/hotel-qr";
 import type { ExplorePhoto, QrExplore } from "@/server/services/hotel-qr-explore";
-import { BrandMark, card, darkButton, lightButton, Photo, Rail, Reveal, SectionHead } from "./ui";
+import { BrandMark, card, darkButton, Photo, Rail, Reveal, SectionHead } from "./ui";
 import { Opening, type QrHero } from "./hero";
 import { Accent, Actions, buttonClass, containers, Display, Eyebrow, HudLabel, TextLink, typeScale } from "@/components/public/kit";
 import { LocalTime } from "@/components/public/cinema/local-time";
@@ -224,14 +224,14 @@ function ExploreStrip({ places }: { places: { id: string; label: string; src?: s
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
   return (
-    <nav aria-label={t("Explore")} className="-mx-4 sm:-mx-6 lg:hidden">
-      <ul className="grid gap-0.5 pt-0.5" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}>
+    <nav aria-label={t("Explore")} className="pt-4 lg:hidden">
+      <ul className="grid gap-2" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }}>
         {shown.map((p) => (
           <li key={p.id}>
-            <button type="button" onClick={() => glide(p.id)} className="group relative block aspect-[3/4] w-full overflow-hidden bg-(--vr-line) text-left sm:aspect-[4/3]">
+            <button type="button" onClick={() => glide(p.id)} className="group relative block aspect-square w-full overflow-hidden rounded-2xl bg-(--vr-line) text-left sm:aspect-[4/3]">
               <Photo src={p.src} alt="" sizes="(min-width:640px) 25vw, 100px" />
               <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-[#070c1c]/85 to-transparent to-65%" />
-              <span className="absolute inset-x-0 bottom-0 p-2.5 text-[13px] font-semibold leading-tight text-white">{p.label}</span>
+              <span className="absolute inset-x-0 bottom-0 p-2 text-[12px] font-semibold leading-tight text-white">{p.label}</span>
             </button>
           </li>
         ))}
@@ -251,7 +251,7 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
   const many = photos.length > 1;
   return (
     <Reveal className={cn(wide && "lg:col-span-2")}>
-      <article aria-label={name} className={cn(wide && "lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center lg:gap-12")}>
+      <article aria-label={name} className={cn("rounded-[22px] bg-(--vr-card) p-2.5 pb-4 shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)] ring-1 ring-(--vr-line)/70", wide && "lg:grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center lg:gap-12")}>
         <Rail label={t("Photos of {name}", { name })}>
           {photos.map((p, k) => (
             <button key={`${p.src}-${k}`} type="button" onClick={() => view(photos, k)} aria-label={t("See {photo} full screen", { photo: p.alt })}
@@ -262,7 +262,7 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
             </button>
           ))}
         </Rail>
-        <div className={cn("mt-3", wide && "lg:mt-0")}>
+        <div className={cn("mt-3 px-1.5", wide && "lg:mt-0")}>
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <h3 className="font-display text-[20px] font-semibold leading-[1.15] lg:text-[24px]">{name}</h3>
@@ -280,11 +280,11 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
             </p>
           </div>
           {type.shortDescription && <p className="mt-2.5 line-clamp-2 max-w-xl text-[13.5px] leading-relaxed text-(--vr-ink)/75">{t(type.shortDescription)}</p>}
-          <div className="mt-3.5 flex items-center gap-2.5">
-            <button type="button" onClick={onBook} disabled={closed} className={cn(darkButton, "h-11 flex-1 px-6 text-[14px] sm:flex-none sm:px-9")}>
-              {t("Book")}<ArrowRight className="size-4 text-(--vr-gold)" />
+          <div className="mt-3 flex items-center gap-1.5">
+            <button type="button" onClick={onBook} disabled={closed} className={cn(darkButton, "h-9 px-4 text-[13px]")}>
+              {t("Book")}<ArrowRight className="size-3.5 text-(--vr-gold)" />
             </button>
-            <button type="button" onClick={onDetails} className={cn(lightButton, "h-11 px-6 text-[14px]")}>{t("Details")}</button>
+            <button type="button" onClick={onDetails} className="h-9 px-2 text-[13px] font-medium text-(--vr-ink)/75 underline-offset-4 transition hover:text-(--vr-ink) hover:underline">{t("Details")}</button>
           </div>
         </div>
       </article>
@@ -350,7 +350,7 @@ function Food({ food }: { food: QrExplore["food"] }) {
   const photos = food.dishes.map((d) => ({ src: d.image, alt: t(d.name), label: `${t(d.name)} · ${price(d)}` }));
   const hours = [food.restaurantHours && t("Kitchen {hours}", { hours: t(food.restaurantHours) }), food.barHours && t("Bar {hours}", { hours: t(food.barHours) })].filter(Boolean).join(" · ");
   return (
-    <section id="food" aria-labelledby="food-title" className="relative mt-16 scroll-mt-0 overflow-hidden bg-(--vr-dark) py-14 text-white lg:mt-28 lg:py-24">
+    <section id="food" aria-labelledby="food-title" className="relative mx-4 mt-12 scroll-mt-0 overflow-hidden rounded-[24px] bg-(--vr-dark) py-10 text-white sm:mx-6 lg:mx-10 lg:mt-24 lg:py-20">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <Reveal>
           <SectionHead id="food-title" dark eyebrow={t("Restaurant & bar")} title={t("Food & drinks")}
@@ -374,7 +374,7 @@ function Food({ food }: { food: QrExplore["food"] }) {
         </Reveal>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <a href={food.menuHref} target="_blank" rel="noopener"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-[14.5px] font-semibold ring-1 ring-white/25 transition hover:bg-white/10 sm:w-auto">
+            className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-full px-5 text-[13.5px] font-semibold ring-1 ring-white/25 transition hover:bg-white/10 sm:w-auto">
             {t("See the full menu")}<ArrowUpRight className="size-4 text-(--vr-gold)" /><span className="sr-only"> {t("(opens in a new tab)")}</span>
           </a>
           {food.credits.length > 0 && (
