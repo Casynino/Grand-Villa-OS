@@ -31,7 +31,7 @@ export function SetupView({ setup, counts, canManage }: { setup: Setup; counts: 
       <section className="rounded-3xl border border-border/70 bg-card p-4 lg:col-span-3">
         <p className="text-sm font-semibold">{t("Units stock can be counted in")}</p>
         <p className="mb-2 text-xs text-muted-foreground">{t("Each item keeps its own unit. Recipes may use grams for kilograms and ml for litres — the system converts.")}</p>
-        <div className="flex flex-wrap gap-1.5">{UNITS.map((u) => <span key={u.code} className="rounded-lg bg-muted px-2 py-1 text-[12px] font-semibold">{u.code} <span className="font-normal text-muted-foreground">{t(u.plural)}</span></span>)}</div>
+        <div className="flex flex-wrap gap-1.5">{UNITS.map((u) => <span key={u.code} className="rounded-lg bg-muted px-2 py-1 text-[11px] font-semibold">{u.code} <span className="font-normal text-muted-foreground">{t(u.plural)}</span></span>)}</div>
       </section>
     </div>
   );
@@ -40,7 +40,7 @@ export function SetupView({ setup, counts, canManage }: { setup: Setup; counts: 
 function Panel({ icon: Icon, title, sub, children }: { icon: typeof Building; title: string; sub: string; children: React.ReactNode }) {
   return (
     <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
-      <p className="flex items-center gap-2 border-b border-border/70 px-4 py-3 text-sm font-semibold"><Icon className="size-4 text-(--staff-gold)" />{title}<span className="font-normal text-muted-foreground">· {sub}</span></p>
+      <p className="flex items-center gap-2 border-b border-border/70 px-4 py-3 text-sm font-semibold"><Icon className="size-4 text-[oklch(0.7_0.12_78)]" />{title}<span className="font-normal text-muted-foreground">· {sub}</span></p>
       <ul className="divide-y divide-border/50">{children}</ul>
     </section>
   );
@@ -54,7 +54,7 @@ function NameRow({ name, active, meta, save, disabled }: { name: string; active:
   const [on, setOn] = useState(active);
   if (!edit) return (
     <li className={cn("flex items-center justify-between gap-3 px-4 py-2.5", !active && "opacity-50")}>
-      <span className="min-w-0"><span className="block truncate text-sm font-medium">{t(name)}{!active && ` · ${t("off")}`}</span><span className="text-[12px] text-muted-foreground">{meta}</span></span>
+      <span className="min-w-0"><span className="block truncate text-sm font-medium">{t(name)}{!active && ` · ${t("off")}`}</span><span className="text-[11px] text-muted-foreground">{meta}</span></span>
       {!disabled && <button type="button" aria-label={t("Edit {name}", { name: t(name) })} onClick={() => setEdit(true)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"><Pencil className="size-3.5" /></button>}
     </li>
   );
@@ -80,7 +80,7 @@ function CategoryRow({ c, setup, count, disabled }: { c: Setup["categories"][num
   const dept = setup.departments.find((d) => d.id === c.departmentId)?.name;
   if (!edit) return (
     <li className={cn("flex items-center justify-between gap-3 px-4 py-2.5", !c.isActive && "opacity-50")}>
-      <span className="min-w-0"><span className="block truncate text-sm font-medium">{t(c.name)}{!c.isActive && ` · ${t("off")}`}</span><span className="text-[12px] text-muted-foreground">{t("{n} items", { n: count })}{dept ? ` · ${t("usually {department}", { department: t(dept) })}` : ""}</span></span>
+      <span className="min-w-0"><span className="block truncate text-sm font-medium">{t(c.name)}{!c.isActive && ` · ${t("off")}`}</span><span className="text-[11px] text-muted-foreground">{t("{n} items", { n: count })}{dept ? ` · ${t("usually {department}", { department: t(dept) })}` : ""}</span></span>
       {!disabled && <button type="button" aria-label={t("Edit {name}", { name: t(c.name) })} onClick={() => setEdit(true)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"><Pencil className="size-3.5" /></button>}
     </li>
   );
@@ -121,11 +121,11 @@ function SupplierRow({ s, canEdit }: { s?: Setup["suppliers"][number]; canEdit: 
   const [f, setF] = useState({ name: s?.name ?? "", contactName: s?.contactName ?? "", phone: s?.phone ?? "", email: s?.email ?? "", notes: s?.notes ?? "", isActive: s?.isActive ?? true });
   if (!edit) return s ? (
     <li className={cn("flex items-center justify-between gap-3 px-4 py-2.5", !s.isActive && "opacity-50")}>
-      <span className="min-w-0"><span className="block truncate text-sm font-medium">{s.name}</span><span className="block truncate text-[12px] text-muted-foreground">{[s.contactName, s.phone].filter(Boolean).join(" · ") || "—"}</span></span>
+      <span className="min-w-0"><span className="block truncate text-sm font-medium">{s.name}</span><span className="block truncate text-[11px] text-muted-foreground">{[s.contactName, s.phone].filter(Boolean).join(" · ") || "—"}</span></span>
       {canEdit && <button type="button" aria-label={t("Edit {name}", { name: s.name })} onClick={() => setEdit(true)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"><Pencil className="size-3.5" /></button>}
     </li>
   ) : (
-    <li className="px-4 py-2.5"><button type="button" onClick={() => setEdit(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--staff-gold)"><Plus className="size-4" />{t("Add a supplier")}</button></li>
+    <li className="px-4 py-2.5"><button type="button" onClick={() => setEdit(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[oklch(0.6_0.12_78)] dark:text-[oklch(0.8_0.1_82)]"><Plus className="size-4" />{t("Add a supplier")}</button></li>
   );
   return (
     <li className="space-y-2 px-4 py-2.5">

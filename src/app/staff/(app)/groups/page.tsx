@@ -37,7 +37,7 @@ export default async function GroupsPage({ searchParams }: PageProps<"/staff/gro
       <div className="flex flex-wrap items-center gap-2">
         {VIEWS.map((v) => (
           <Link key={v.key} href={`?view=${v.key}`} aria-current={!q && view === v.key ? "page" : undefined}
-            className={cn("rounded-md border px-3 py-1 text-xs font-medium", !q && view === v.key ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{t(v.label)}</Link>
+            className={cn("rounded-full border px-3 py-1 text-xs font-medium", !q && view === v.key ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{t(v.label)}</Link>
         ))}
         <form className="relative ml-auto w-full sm:w-80">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -48,15 +48,15 @@ export default async function GroupsPage({ searchParams }: PageProps<"/staff/gro
         <EmptyState icon={<Users />} title={q ? t("No group matches \"{q}\"", { q }) : view === "today" ? t("No group arrives today") : t("No groups here")}
           description={t("A company, family or event booking several rooms goes here.")} action={can(user, "reservations.create") ? <Link href="/staff/groups/new" className={buttonVariants()}>{t("New group booking")}</Link> : undefined} />
       ) : (
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {groups.map((g) => {
             const I = GROUP_TYPE[g.type].icon;
             const done = g.checkedIn + g.checkedOut;
             return (
               <li key={g.id}>
-                <Link href={`/staff/groups/${g.id}`} className="flex h-full flex-col gap-3 rounded-3xl border border-border/70 bg-card p-4 transition-all">
+                <Link href={`/staff/groups/${g.id}`} className="flex h-full flex-col gap-3 rounded-3xl border border-border/70 bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-18px_rgba(15,23,42,0.4)]">
                   <div className="flex items-start gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700"><I className="size-5" /></span>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700 dark:text-violet-300"><I className="size-5" /></span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{g.name}</p>
                       <p className="truncate text-xs text-muted-foreground"><span className="font-mono">{g.reference}</span> · {g.contact}{g.phone ? ` · ${g.phone}` : ""}</p>
@@ -64,17 +64,17 @@ export default async function GroupsPage({ searchParams }: PageProps<"/staff/gro
                     {(() => {
                       const st = GROUP_STATUS[g.status === "CANCELLED" ? "CANCELLED" : g.finalized ? (g.outstanding > 0 ? "FINAL_INVOICE_GENERATED" : "CLOSED")
                         : g.status === "COMPLETED" ? "READY_FOR_FINAL_INVOICE" : g.checkedOut > 0 ? "PARTIALLY_CHECKED_OUT" : g.checkedIn > 0 ? "ACTIVE" : "UPCOMING"];
-                      return <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase", st.cls)}>{t(st.label)}</span>;
+                      return <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase", st.cls)}>{t(st.label)}</span>;
                     })()}
                   </div>
                   <p className="text-sm">{t.date(g.arrival)} → {t.date(g.departure)} · {g.rooms === 1 ? t.rich("<b>{n}</b> room", { b: (c) => <strong>{c}</strong> }, { n: g.rooms }) : t.rich("<b>{n}</b> rooms", { b: (c) => <strong>{c}</strong> }, { n: g.rooms })} · {t.plural(g.guests, "{n} guest", "{n} guests")}</p>
                   <div>
-                    <div className="flex justify-between text-[12px] text-muted-foreground"><span>{t("{in} in · {out} left · {pending} to come", { in: g.checkedIn, out: g.checkedOut, pending: g.pending })}</span><span>{done}/{g.rooms}</span></div>
+                    <div className="flex justify-between text-[11px] text-muted-foreground"><span>{t("{in} in · {out} left · {pending} to come", { in: g.checkedIn, out: g.checkedOut, pending: g.pending })}</span><span>{done}/{g.rooms}</span></div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${g.rooms ? Math.round((done / g.rooms) * 100) : 0}%` }} /></div>
                   </div>
                   <div className="mt-auto flex items-end justify-between gap-2 border-t border-dashed border-border pt-2.5 text-xs">
                     <span className="text-muted-foreground">{t.rich("Pays: <b>{payer}</b>", { b: (c) => <strong className="text-foreground">{c}</strong> }, { payer: g.payer })}</span>
-                    <span className="text-right tabular-nums">{formatTZS(g.total)}{g.outstanding > 0 && <span className="block font-semibold text-rose-700">{t("owes {amount}", { amount: formatTZS(g.outstanding) })}</span>}</span>
+                    <span className="text-right tabular-nums">{formatTZS(g.total)}{g.outstanding > 0 && <span className="block font-semibold text-rose-600 dark:text-rose-400">{t("owes {amount}", { amount: formatTZS(g.outstanding) })}</span>}</span>
                   </div>
                 </Link>
               </li>

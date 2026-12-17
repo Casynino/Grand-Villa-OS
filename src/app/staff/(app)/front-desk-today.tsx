@@ -178,11 +178,11 @@ export async function FrontDeskToday() {
             <ShiftControls variant="switch" myShiftOpen={!!myShift} since={myShift ? t.time(myShift.startedAt) : null} otherOpenBy={lockedBy}
               scheduledName={shift.scheduledToday?.scheduledUser.fullName ?? null} isScheduled={shift.scheduledToday?.scheduledUserId === user.id} />
             {/* Her shift so far: what she did and collected in it */}
-            {myShift && <Link href={`/staff/shifts/${myShift.id}`} className="inline-flex h-9 items-center gap-1 rounded-md border border-border px-3 text-sm font-medium hover:bg-muted">{t("My shift")}<ArrowRight className="size-3.5" /></Link>}
+            {myShift && <Link href={`/staff/shifts/${myShift.id}`} className="inline-flex h-9 items-center gap-1 rounded-full border border-border px-3 text-sm font-medium hover:bg-muted">{t("My shift")}<ArrowRight className="size-3.5" /></Link>}
           </span>
         ) : (
           // Managers and the MD supervise: who is on reception now, in one small pill.
-          <Link href="/staff/shifts" className={cn("inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-md border px-3.5 text-sm font-medium transition-colors hover:bg-muted/50", shift.openAll.length ? "border-emerald-500/40" : "border-amber-500/40 text-amber-700")}>
+          <Link href="/staff/shifts" className={cn("inline-flex h-9 min-w-0 max-w-full items-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors hover:bg-muted/50", shift.openAll.length ? "border-emerald-500/40" : "border-amber-500/40 text-amber-700 dark:text-amber-300")}>
             <span className={cn("size-2 shrink-0 rounded-full", shift.openAll.length ? "bg-emerald-500" : "bg-amber-500")} />
             {shift.openAll.length ? <><span className="hidden shrink-0 sm:inline">{t("On reception:")}</span> <strong className="min-w-0 truncate font-semibold">{shift.openAll.map((o) => `${o.user.fullName.split(" ")[0]} ${t.time(o.startedAt)}`).join(" · ")}</strong></> : t("Nobody on reception")}
           </Link>
@@ -196,7 +196,7 @@ export async function FrontDeskToday() {
         <div>
           <SectionLabel title={t("Daily guest & room lists")} t={t} />
           <section className="flex flex-wrap items-center gap-3 rounded-3xl border border-border/70 bg-card px-4 py-3.5 sm:px-5">
-            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.16)] text-(--staff-gold)"><Printer className="size-5" /></span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.11_82)]"><Printer className="size-5" /></span>
             <div className="min-w-0 flex-1 basis-40 text-sm">
               <p className="font-semibold">{t.date(today, true)}</p>
               <p className="text-xs text-muted-foreground">{[t("{n} to clean", { n: toClean }), t.plural(roomsInHouse, "{n} room with guests", "{n} rooms with guests")].join(" · ")}</p>
@@ -246,7 +246,7 @@ export async function FrontDeskToday() {
         <div className="grid gap-4 lg:grid-cols-3">
           <Panel title={t("Rooms right now")} subtitle={t("What every room is doing")}>
             <Donut format="count" center={{ label: t("rooms"), value: String(roomBoard.length) }}
-              colors={["#2f8a5f", "#2f69ad", "#e59a3a", "#d9712c", "#7a4a76", "#b5303f"]}
+              colors={["#10b981", "#0ea5e9", "#f59e0b", "#f97316", "#8b5cf6", "#f43f5e"]}
               data={[
                 { name: t.ctx("room", "Available"), value: byState("AVAILABLE", "READY") }, { name: t("Occupied"), value: byState("OCCUPIED") },
                 { name: t("Arriving today"), value: byState("RESERVED") }, { name: t("Needs cleaning"), value: byState("DIRTY") },
@@ -254,7 +254,7 @@ export async function FrontDeskToday() {
               ]} />
           </Panel>
           <Panel title={t("Arrivals & departures")} subtitle={t("Rooms in and out, last 14 days")}>
-            <PairBars a={{ name: t("Arrivals"), color: "#2f69ad" }} b={{ name: t("Departures"), color: "#b5303f" }}
+            <PairBars a={{ name: t("Arrivals"), color: "#0ea5e9" }} b={{ name: t("Departures"), color: "#f43f5e" }}
               data={days14.map((d) => ({
                 label: d.slice(8), today: d === today,
                 a: ins.find((x) => x.arrivalDate.toISOString().slice(0, 10) === d)?._count ?? 0,
@@ -280,7 +280,7 @@ export async function FrontDeskToday() {
 
       <div className="grid gap-4 xl:grid-cols-2">
         {/* ARRIVING TODAY — compact; the full check-in happens on the Check-in page */}
-        <Panel className="scroll-mt-20" title={<span id="arrivals" className="flex items-center gap-2"><LogIn className="size-4 text-sky-700" />{t("Arriving today")} <span className="text-sm font-normal text-muted-foreground">({board.arrivals.length})</span></span>}
+        <Panel className="scroll-mt-20" title={<span id="arrivals" className="flex items-center gap-2"><LogIn className="size-4 text-sky-500" />{t("Arriving today")} <span className="text-sm font-normal text-muted-foreground">({board.arrivals.length})</span></span>}
           action={<PanelLink href="/staff/check-in">{t("Check-in desk")}</PanelLink>}>
           {board.arrivals.length === 0 ? <p className="text-sm text-muted-foreground">{t("Everyone due today is checked in.")}</p> : (
             <ul className={FIVE_ROWS}>
@@ -300,7 +300,7 @@ export async function FrontDeskToday() {
         </Panel>
 
         {/* LEAVING TODAY */}
-        <Panel className="scroll-mt-20" title={<span id="departures" className="flex items-center gap-2"><LogOut className="size-4 text-rose-700" />{t("Leaving today")} <span className="text-sm font-normal text-muted-foreground">({snap.departures.length})</span></span>}>
+        <Panel className="scroll-mt-20" title={<span id="departures" className="flex items-center gap-2"><LogOut className="size-4 text-rose-500" />{t("Leaving today")} <span className="text-sm font-normal text-muted-foreground">({snap.departures.length})</span></span>}>
           {snap.departures.length === 0 ? <p className="text-sm text-muted-foreground">{t("No one left to check out today.")}</p> : (
             <ul className={FIVE_ROWS}>
               {snap.departures.map((r) => (
@@ -309,7 +309,7 @@ export async function FrontDeskToday() {
                   <Link href={`/staff/check-out?id=${r.id}#workspace`} className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-foreground">{r.guest.fullName}</span>
                     <span className="block truncate text-xs text-muted-foreground">
-                      {t("Room {room}", { room: r.rooms.filter((x) => x.status === "CHECKED_IN").map((x) => x.room.number).join(", ") })} · {overdue.includes(r) ? <span className="font-semibold text-rose-700">{t("overdue since {time}", { time: t.time(r.rooms.find((x) => x.status === "CHECKED_IN")?.endAt ?? new Date()) })}</span> : t("due {time}", { time: t.time(r.rooms.find((x) => x.status === "CHECKED_IN")?.endAt ?? new Date()) })}
+                      {t("Room {room}", { room: r.rooms.filter((x) => x.status === "CHECKED_IN").map((x) => x.room.number).join(", ") })} · {overdue.includes(r) ? <span className="font-semibold text-rose-600 dark:text-rose-400">{t("overdue since {time}", { time: t.time(r.rooms.find((x) => x.status === "CHECKED_IN")?.endAt ?? new Date()) })}</span> : t("due {time}", { time: t.time(r.rooms.find((x) => x.status === "CHECKED_IN")?.endAt ?? new Date()) })}
                     </span>
                   </Link>
                   {owes(r) > 0 ? <Pill kind="OWES">{t("Owes {amount}", { amount: formatTZS(owes(r)) })}</Pill> : <Pill kind="PAID">{owedBy.get(r.id) === 0 && r.balanceAmount > 0 ? t("Billed to the group") : t("Paid")}</Pill>}
@@ -327,7 +327,7 @@ export async function FrontDeskToday() {
       </div>
 
       {/* IN THE HOTEL NOW */}
-      <Panel className="scroll-mt-20" title={<span id="in-house" className="flex items-center gap-2"><Users className="size-4 text-emerald-700" />{t("In the hotel now")} <span className="text-sm font-normal text-muted-foreground">({snap.inHouse.length})</span></span>}
+      <Panel className="scroll-mt-20" title={<span id="in-house" className="flex items-center gap-2"><Users className="size-4 text-emerald-500" />{t("In the hotel now")} <span className="text-sm font-normal text-muted-foreground">({snap.inHouse.length})</span></span>}
         action={<PanelLink href="/staff/reservations?view=inhouse">{t("All")}</PanelLink>}>
         {snap.inHouse.length === 0 ? <p className="text-sm text-muted-foreground">{t("No guests in the hotel.")}</p> : (
           <ul className="grid max-h-[22rem] gap-3 overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin] sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -338,16 +338,16 @@ export async function FrontDeskToday() {
               const leavingToday = r.departureDate <= todayDb;
               return (
                 <li key={r.id}>
-                  <Link href={`/staff/check-out?id=${r.id}#workspace`} className={cn("flex h-full items-center gap-3 rounded-2xl border p-3 transition-all",
+                  <Link href={`/staff/check-out?id=${r.id}#workspace`} className={cn("flex h-full items-center gap-3 rounded-2xl border p-3 transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-18px_rgba(15,23,42,0.5)]",
                     late ? "border-rose-500/40 bg-rose-500/[0.05]" : leavingToday ? "border-amber-500/40 bg-amber-500/[0.05]" : "border-border/70 bg-card")}>
                     <RoomTile number={live.map((x) => x.room.number).join("·")} tone={late ? "rose" : leavingToday ? "amber" : "emerald"} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{r.guest.fullName}</span>
-                      <span className={cn("block truncate text-xs", late ? "font-semibold text-rose-700" : leavingToday ? "text-amber-700" : "text-muted-foreground")}>
+                      <span className={cn("block truncate text-xs", late ? "font-semibold text-rose-600 dark:text-rose-400" : leavingToday ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground")}>
                         {late ? t("Overdue since {time}", { time: t.time(out) }) : leavingToday ? t("Leaves today · {time}", { time: t.time(out) }) : t("Out {date}", { date: t.date(r.departureDate.toISOString().slice(0, 10)) })}
                       </span>
                     </span>
-                    <span className={cn("shrink-0 text-xs font-semibold tabular-nums", owes(r) > 0 ? "text-rose-700" : "text-emerald-700")}>
+                    <span className={cn("shrink-0 text-xs font-semibold tabular-nums", owes(r) > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>
                       {owes(r) > 0 ? formatTZS(owes(r)).replace("TZS ", "") : t("Paid")}
                     </span>
                   </Link>
@@ -362,10 +362,10 @@ export async function FrontDeskToday() {
       <div className="grid items-start gap-4 lg:grid-cols-2">
         {can(user, "requests.view") && (
           <Panel className="scroll-mt-20"
-            title={<span id="requests" className="flex items-center gap-2"><ConciergeBell className="size-4 text-violet-700" />{t("Guest requests")}{requestCount > 0 && <span className="text-sm font-normal text-muted-foreground">({t("{n} open", { n: requestCount })})</span>}</span>}
+            title={<span id="requests" className="flex items-center gap-2"><ConciergeBell className="size-4 text-violet-500" />{t("Guest requests")}{requestCount > 0 && <span className="text-sm font-normal text-muted-foreground">({t("{n} open", { n: requestCount })})</span>}</span>}
             subtitle={requestCount > 0 ? t("Accept one and mark it done when it is handled") : undefined} action={<PanelLink href="/staff/requests">{t.ctx("nav", "Requests")}</PanelLink>}>
             {openRequests.length === 0 ? (
-              <p className="flex items-center gap-2.5 rounded-2xl bg-emerald-500/[0.07] px-3.5 py-3 text-sm text-emerald-700"><CheckCircle2 className="size-4 shrink-0" />{t("Nothing waiting — every guest request is handled.")}</p>
+              <p className="flex items-center gap-2.5 rounded-2xl bg-emerald-500/[0.07] px-3.5 py-3 text-sm text-emerald-700 dark:text-emerald-300"><CheckCircle2 className="size-4 shrink-0" />{t("Nothing waiting — every guest request is handled.")}</p>
             ) : (
               <ul className={FIVE_ROWS}>
                 {openRequests.map((q) => {
@@ -375,9 +375,9 @@ export async function FrontDeskToday() {
                       <Link href="/staff/requests" className="flex items-center gap-3 py-2.5 transition-colors hover:text-foreground">
                         <RoomTile number={q.room?.number ?? ""} tone={q.status === "NEW" ? "amber" : "sky"} />
                         <span className="min-w-0 flex-1 leading-tight">
-                          <span className="block truncate text-sm font-semibold">{REQUEST_TYPE_LABEL[q.type] ? t(REQUEST_TYPE_LABEL[q.type]) : t("Request")}{(q.priority === "HIGH" || q.priority === "URGENT") && <span className="ml-1.5 text-[12px] font-semibold text-rose-700">{q.priority === "URGENT" ? t("Urgent") : t("High")}</span>}</span>
+                          <span className="block truncate text-sm font-semibold">{REQUEST_TYPE_LABEL[q.type] ? t(REQUEST_TYPE_LABEL[q.type]) : t("Request")}{(q.priority === "HIGH" || q.priority === "URGENT") && <span className="ml-1.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">{q.priority === "URGENT" ? t("Urgent") : t("High")}</span>}</span>
                           <span className="block truncate text-xs text-muted-foreground">{q.description}</span>
-                          <span className="block truncate text-[12px] text-muted-foreground">{q.guest?.fullName ?? (q.source === "STAFF" ? t("Logged at the desk") : t("From the guest's phone"))} · {ago(q.createdAt, now, t)}</span>
+                          <span className="block truncate text-[11px] text-muted-foreground">{q.guest?.fullName ?? (q.source === "STAFF" ? t("Logged at the desk") : t("From the guest's phone"))} · {ago(q.createdAt, now, t)}</span>
                         </span>
                         <Pill kind={q.status === "NEW" ? "OWES" : q.status === "IN_PROGRESS" ? "PAID" : "CONFIRMED"}>{q.status === "NEW" ? t.ctx("request", "New") : q.status === "IN_PROGRESS" ? (who ? t("{name} on it", { name: who }) : t("Someone on it")) : who ? t("For {name}", { name: who }) : t("For someone")}</Pill>
                       </Link>
@@ -391,7 +391,7 @@ export async function FrontDeskToday() {
 
         {trips && (
           <Panel className="scroll-mt-20"
-            title={<span id="transport" className="flex items-center gap-2"><Car className="size-4 text-orange-700" />{t("Transport · next 24 hours")}{trips.length > 0 && <span className="text-sm font-normal text-muted-foreground">({trips.length})</span>}</span>}
+            title={<span id="transport" className="flex items-center gap-2"><Car className="size-4 text-orange-500" />{t("Transport · next 24 hours")}{trips.length > 0 && <span className="text-sm font-normal text-muted-foreground">({trips.length})</span>}</span>}
             action={<PanelLink href="/staff/transport">{t("Transport")}</PanelLink>}>
             {trips.length === 0 ? <p className="text-sm text-muted-foreground">{t("No pickup or drop-off in the next 24 hours.")}</p> : (
               <ul className={FIVE_ROWS}>
@@ -401,7 +401,7 @@ export async function FrontDeskToday() {
                   return (
                     <li key={trip.id}>
                       <Link href="/staff/transport" className="flex items-center gap-3 py-2.5 transition-colors hover:text-foreground">
-                        <span className={cn("grid h-11 min-w-14 shrink-0 place-items-center rounded-xl px-1.5 text-sm font-bold tabular-nums", late ? "bg-rose-500/15 text-rose-700" : "bg-orange-500/15 text-orange-700")}>{t.time(trip.pickupAt)}</span>
+                        <span className={cn("grid h-11 min-w-14 shrink-0 place-items-center rounded-xl px-1.5 text-sm font-bold tabular-nums", late ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-orange-500/15 text-orange-700 dark:text-orange-300")}>{t.time(trip.pickupAt)}</span>
                         <span className="min-w-0 flex-1 leading-tight">
                           <span className="flex items-center gap-1.5 truncate text-sm font-semibold">{trip.type.startsWith("AIRPORT") && <Plane className="size-3.5 shrink-0 text-muted-foreground" />}{trip.passengerName}{trip.roomNumber && <span className="text-xs font-normal text-muted-foreground">· {t("room {room}", { room: trip.roomNumber })}</span>}</span>
                           <span className="block truncate text-xs text-muted-foreground">{trip.pickupLocation} → {trip.destination}{trip.flightNumber ? ` · ${trip.flightNumber}` : ""}</span>
@@ -418,14 +418,14 @@ export async function FrontDeskToday() {
 
         {/* TOMORROW — who comes and who leaves, to get the rooms and bills ready */}
         <Panel className="scroll-mt-20"
-          title={<span id="tomorrow" className="flex items-center gap-2"><Sunrise className="size-4 text-amber-700" />{t("Tomorrow · {date}", { date: t.date(addDays(today, 1)) })}</span>}
+          title={<span id="tomorrow" className="flex items-center gap-2"><Sunrise className="size-4 text-amber-500" />{t("Tomorrow · {date}", { date: t.date(addDays(today, 1)) })}</span>}
           action={<PanelLink href="/staff/reservations">{t("Reservations")}</PanelLink>}>
           <div className="mb-3 grid grid-cols-3 gap-2">
-            {([[msg("Arriving"), arrivingTomorrow.length, t.plural(tomorrowRooms, "{n} room", "{n} rooms"), "text-sky-700"], [msg("Leaving"), leavingTomorrow, t("to check out"), "text-rose-700"], [msg("Booked"), nights[1] ?? 0, t("of {n} rooms", { n: sellable }), "text-emerald-700"]] as const).map(([label, value, sub, tone]) => (
+            {([[msg("Arriving"), arrivingTomorrow.length, t.plural(tomorrowRooms, "{n} room", "{n} rooms"), "text-sky-600 dark:text-sky-300"], [msg("Leaving"), leavingTomorrow, t("to check out"), "text-rose-600 dark:text-rose-300"], [msg("Booked"), nights[1] ?? 0, t("of {n} rooms", { n: sellable }), "text-emerald-600 dark:text-emerald-300"]] as const).map(([label, value, sub, tone]) => (
               <div key={label} className="rounded-2xl bg-muted/40 px-3 py-2.5 ring-1 ring-inset ring-border/60">
-                <p className="text-xs font-semibold text-muted-foreground">{t(label)}</p>
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t(label)}</p>
                 <p className={cn("text-xl font-semibold tabular-nums", tone)}>{value}</p>
-                <p className="truncate text-[12px] text-muted-foreground">{sub}</p>
+                <p className="truncate text-[11px] text-muted-foreground">{sub}</p>
               </div>
             ))}
           </div>
@@ -449,10 +449,10 @@ export async function FrontDeskToday() {
 
         {/* UNPAID AFTER CHECKOUT — one green line when all is settled */}
         <Panel className="scroll-mt-20"
-          title={<span id="unpaid" className="flex items-center gap-2"><Receipt className="size-4 text-rose-700" />{t("Unpaid after checkout")}{snap.unpaidAfterCheckout.count > 0 && <span className="text-sm font-normal text-muted-foreground">({snap.unpaidAfterCheckout.count})</span>}</span>}
+          title={<span id="unpaid" className="flex items-center gap-2"><Receipt className="size-4 text-rose-500" />{t("Unpaid after checkout")}{snap.unpaidAfterCheckout.count > 0 && <span className="text-sm font-normal text-muted-foreground">({snap.unpaidAfterCheckout.count})</span>}</span>}
           subtitle={snap.unpaidAfterCheckout.count > 0 ? `${t("{amount} still to collect", { amount: formatTZS(snap.unpaidAfterCheckout.amount) })}${snap.unpaidAfterCheckout.count > snap.unpaidCheckedOut.length ? ` · ${t("the latest {n} shown", { n: snap.unpaidCheckedOut.length })}` : ""}` : undefined}>
           {snap.unpaidCheckedOut.length === 0 ? (
-            <p className="flex items-center gap-2.5 rounded-2xl bg-emerald-500/[0.07] px-3.5 py-3 text-sm text-emerald-700"><CheckCircle2 className="size-4 shrink-0" />{t("All settled — nobody owes from a past stay.")}</p>
+            <p className="flex items-center gap-2.5 rounded-2xl bg-emerald-500/[0.07] px-3.5 py-3 text-sm text-emerald-700 dark:text-emerald-300"><CheckCircle2 className="size-4 shrink-0" />{t("All settled — nobody owes from a past stay.")}</p>
           ) : (
             <ul className={FIVE_ROWS}>
               {snap.unpaidCheckedOut.map((r) => (
@@ -473,7 +473,7 @@ export async function FrontDeskToday() {
 
       {snap.awaitingApproval > 0 && can(user, "expenses.approve") && (
         <Link href="/staff/expenses?status=PENDING_APPROVAL" className="group flex items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/[0.06] px-4 py-3 transition-colors hover:bg-amber-500/10">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-700"><Banknote className="size-4" /></span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300"><Banknote className="size-4" /></span>
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block text-sm font-semibold">{t.plural(snap.awaitingApproval, "{n} expense waiting for your approval", "{n} expenses waiting for your approval")}</span>
             <span className="text-xs text-muted-foreground">{t("Check it, then approve or send it back")}</span>
@@ -497,7 +497,7 @@ function ago(d: Date, now: Date, t: T) {
 
 
 function RoomTile({ number, tone }: { number: string; tone: "amber" | "sky" | "rose" | "emerald" }) {
-  const t = { amber: "bg-amber-500/15 text-amber-800", sky: "bg-sky-500/15 text-sky-700", rose: "bg-rose-500/15 text-rose-700", emerald: "bg-emerald-500/15 text-emerald-700" }[tone];
+  const t = { amber: "bg-amber-500/15 text-amber-800 dark:text-amber-300", sky: "bg-sky-500/15 text-sky-700 dark:text-sky-300", rose: "bg-rose-500/15 text-rose-700 dark:text-rose-300", emerald: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" }[tone];
   return <span className={cn("grid h-11 min-w-11 shrink-0 place-items-center rounded-xl px-1.5 text-sm font-bold tabular-nums", t)}>{number || "—"}</span>;
 }
 

@@ -17,15 +17,15 @@ export type FeedEvent = {
 
 /** What happened, as a sentence: <b>who</b><r> (role)</r> did it <b>#12</b> (shown with t.rich). */
 const STEP: Record<string, { text: string; icon: typeof ChefHat; tone: string }> = {
-  PENDING: { text: msg("<b>{who}</b><r>{role}</r> placed <b>{no}</b>"), icon: Receipt, tone: "bg-sky-500/15 text-sky-700" },
-  ACCEPTED: { text: msg("<b>{who}</b><r>{role}</r> accepted <b>{no}</b>"), icon: ChefHat, tone: "bg-sky-500/15 text-sky-700" },
-  PREPARING: { text: msg("<b>{who}</b><r>{role}</r> started preparing <b>{no}</b>"), icon: ChefHat, tone: "bg-amber-500/15 text-amber-700" },
-  READY: { text: msg("<b>{who}</b><r>{role}</r> marked ready <b>{no}</b>"), icon: CircleCheck, tone: "bg-emerald-500/15 text-emerald-700" },
-  OUT_FOR_DELIVERY: { text: msg("<b>{who}</b><r>{role}</r> started serving <b>{no}</b>"), icon: HandPlatter, tone: "bg-violet-500/15 text-violet-700" },
-  DELIVERED: { text: msg("<b>{who}</b><r>{role}</r> served <b>{no}</b>"), icon: CircleCheck, tone: "bg-teal-500/15 text-teal-700" },
-  COMPLETED: { text: msg("<b>{who}</b><r>{role}</r> completed <b>{no}</b>"), icon: CircleCheck, tone: "bg-teal-500/15 text-teal-700" },
-  COLLECTED: { text: msg("<b>{who}</b><r>{role}</r> handed over <b>{no}</b>"), icon: PackageCheck, tone: "bg-teal-500/15 text-teal-700" },
-  CANCELLED: { text: msg("<b>{who}</b><r>{role}</r> cancelled <b>{no}</b>"), icon: X, tone: "bg-rose-500/15 text-rose-700" },
+  PENDING: { text: msg("<b>{who}</b><r>{role}</r> placed <b>{no}</b>"), icon: Receipt, tone: "bg-sky-500/15 text-sky-600 dark:text-sky-300" },
+  ACCEPTED: { text: msg("<b>{who}</b><r>{role}</r> accepted <b>{no}</b>"), icon: ChefHat, tone: "bg-sky-500/15 text-sky-600 dark:text-sky-300" },
+  PREPARING: { text: msg("<b>{who}</b><r>{role}</r> started preparing <b>{no}</b>"), icon: ChefHat, tone: "bg-amber-500/15 text-amber-600 dark:text-amber-300" },
+  READY: { text: msg("<b>{who}</b><r>{role}</r> marked ready <b>{no}</b>"), icon: CircleCheck, tone: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" },
+  OUT_FOR_DELIVERY: { text: msg("<b>{who}</b><r>{role}</r> started serving <b>{no}</b>"), icon: HandPlatter, tone: "bg-violet-500/15 text-violet-600 dark:text-violet-300" },
+  DELIVERED: { text: msg("<b>{who}</b><r>{role}</r> served <b>{no}</b>"), icon: CircleCheck, tone: "bg-teal-500/15 text-teal-600 dark:text-teal-300" },
+  COMPLETED: { text: msg("<b>{who}</b><r>{role}</r> completed <b>{no}</b>"), icon: CircleCheck, tone: "bg-teal-500/15 text-teal-600 dark:text-teal-300" },
+  COLLECTED: { text: msg("<b>{who}</b><r>{role}</r> handed over <b>{no}</b>"), icon: PackageCheck, tone: "bg-teal-500/15 text-teal-600 dark:text-teal-300" },
+  CANCELLED: { text: msg("<b>{who}</b><r>{role}</r> cancelled <b>{no}</b>"), icon: X, tone: "bg-rose-500/15 text-rose-600 dark:text-rose-300" },
 };
 const shortNo = (n: string) => `#${n.replace(/^ORD-\d{4}-0*/, "")}`;
 /** The place arrives in the reader's language, except the take-out word ("Delivery") — shown here in their language too. */
@@ -35,12 +35,12 @@ const actorName = (who: string, t: T) => (who === "Customer" ? t("Customer") : w
 /** Same status before and after: not a kitchen step but a note on the order (who serves it, money, items). */
 const isNote = (e: FeedEvent) => e.from === e.to;
 function noteStep(note: string): { icon: typeof ChefHat; tone: string } {
-  if (/^(Transferred|Table transferred|Handed to|No longer handed|The manager gave|The manager moved)|no longer (in charge|serving)/.test(note)) return { icon: ArrowRightLeft, tone: "bg-sky-500/15 text-sky-700" };
-  if (/in charge|is serving|^Goes to/.test(note)) return { icon: UserRoundCheck, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.5_0.11_70)]" };
-  if (note.startsWith("Payment reversed")) return { icon: Banknote, tone: "bg-rose-500/15 text-rose-700" };
-  if (note.startsWith("Pa")) return { icon: Banknote, tone: "bg-emerald-500/15 text-emerald-700" };
-  if (note.startsWith("Charged") || /^(Removed from|Taken off) .*bill/.test(note)) return { icon: BedDouble, tone: "bg-violet-500/15 text-violet-700" };
-  if (note.startsWith("Added")) return { icon: Plus, tone: "bg-sky-500/15 text-sky-700" };
+  if (/^(Transferred|Table transferred|Handed to|No longer handed|The manager gave|The manager moved)|no longer (in charge|serving)/.test(note)) return { icon: ArrowRightLeft, tone: "bg-sky-500/15 text-sky-600 dark:text-sky-300" };
+  if (/in charge|is serving|^Goes to/.test(note)) return { icon: UserRoundCheck, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.5_0.11_70)] dark:text-[oklch(0.84_0.11_82)]" };
+  if (note.startsWith("Payment reversed")) return { icon: Banknote, tone: "bg-rose-500/15 text-rose-600 dark:text-rose-300" };
+  if (note.startsWith("Pa")) return { icon: Banknote, tone: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" };
+  if (note.startsWith("Charged") || /^(Removed from|Taken off) .*bill/.test(note)) return { icon: BedDouble, tone: "bg-violet-500/15 text-violet-600 dark:text-violet-300" };
+  if (note.startsWith("Added")) return { icon: Plus, tone: "bg-sky-500/15 text-sky-600 dark:text-sky-300" };
   if (/printed|downloaded/.test(note)) return { icon: Printer, tone: "bg-muted text-muted-foreground" };
   return { icon: Receipt, tone: "bg-muted text-muted-foreground" };
 }
@@ -66,9 +66,9 @@ export async function ActivityFeed({ events }: { events: FeedEvent[] }) {
           <p className="text-xs text-muted-foreground">{t("Every step of every order today — who did it and when. You watch; the kitchen, bar and waiters work.")}</p>
         </div>
         <div className="flex gap-1.5 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1"><ChefHat className="size-3.5 text-amber-700" /><strong className="tabular-nums">{kitchen}</strong> {t("kitchen")}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1"><Wine className="size-3.5 text-violet-700" /><strong className="tabular-nums">{bar}</strong> {t("bar")}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1"><HandPlatter className="size-3.5 text-teal-700" /><strong className="tabular-nums">{service}</strong> {t("served")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1"><ChefHat className="size-3.5 text-amber-500" /><strong className="tabular-nums">{kitchen}</strong> {t("kitchen")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1"><Wine className="size-3.5 text-violet-500" /><strong className="tabular-nums">{bar}</strong> {t("bar")}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1"><HandPlatter className="size-3.5 text-teal-500" /><strong className="tabular-nums">{service}</strong> {t("served")}</span>
         </div>
       </div>
       {events.length === 0 ? <p className="px-5 py-8 text-center text-sm text-muted-foreground">{t("Nothing yet today — steps appear here as the kitchen, bar and waiters work.")}</p> : (

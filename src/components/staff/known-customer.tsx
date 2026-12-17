@@ -53,13 +53,13 @@ export function KnownCustomerNote({ phone, lookup, className, action }: { phone:
   ].filter(Boolean);
   return (
     <div className={cn("flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.07] px-3 py-2", className)}>
-      <CheckCircle2 className="size-4 shrink-0 text-emerald-700" />
+      <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
       <span className="min-w-0 flex-1 leading-tight">
         <span className="flex items-center gap-1.5 text-sm font-semibold">
           <span className="truncate">{c.name}</span>
-          {c.vip && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[10px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-2.5" />VIP</span>}
+          {c.vip && <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-1.5 text-[9px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#ffbe6b]"><Crown className="size-2.5" />VIP</span>}
         </span>
-        <span className="block truncate text-[12px] text-muted-foreground">{t("Known customer")}{facts.length ? ` · ${facts.join(" · ")}` : ""}{c.reference ? ` · ${c.reference}` : ""}</span>
+        <span className="block truncate text-[11px] text-muted-foreground">{t("Known customer")}{facts.length ? ` · ${facts.join(" · ")}` : ""}{c.reference ? ` · ${c.reference}` : ""}</span>
       </span>
       {action}
     </div>

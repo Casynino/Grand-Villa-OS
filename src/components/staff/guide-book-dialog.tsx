@@ -43,7 +43,7 @@ export function GuideBookTrigger({ className, children }: { className: string; c
             <DialogDescription>{t("Download it to keep, or open it to read and print.")}</DialogDescription>
           </DialogHeader>
           {failed ? (
-            <p role="status" className="text-sm text-rose-700">{t("This could not be read just now.")}</p>
+            <p role="status" className="text-sm text-rose-600 dark:text-rose-400">{t("This could not be read just now.")}</p>
           ) : !data ? (
             <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden />{t("Loading…")}</p>
           ) : data.books.length === 0 ? (

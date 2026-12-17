@@ -15,13 +15,13 @@ import { ConfirmOnlineButton, ConfirmPaymentButton, NotReceivedButton } from "./
  */
 
 export const STATUS: Record<CollectionStatus, { label: string; tone: string }> = {
-  COLLECTED: { label: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700" },
-  TO_CONFIRM: { label: msg("To confirm"), tone: "bg-amber-500/15 text-amber-800" },
-  REVERSED: { label: msg("Reversed"), tone: "bg-rose-500/12 text-rose-700" },
+  COLLECTED: { label: msg("Paid"), tone: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
+  TO_CONFIRM: { label: msg("To confirm"), tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
+  REVERSED: { label: msg("Reversed"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
 };
-const REFUND = { label: msg("Refund"), tone: "bg-sky-500/12 text-sky-700" };
-const ONLINE = { label: msg("Paid by phone"), tone: "bg-sky-500/12 text-sky-700" };
-const NOT_RECEIVED = { label: msg("Not received"), tone: "bg-rose-500/12 text-rose-700" };
+const REFUND = { label: msg("Refund"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" };
+const ONLINE = { label: msg("Paid by phone"), tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" };
+const NOT_RECEIVED = { label: msg("Not received"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300" };
 /** An online payment the Counter (or reception) may still say never arrived: the order can still be declined. */
 const DECLINABLE = ["PENDING", "ACCEPTED", "PREPARING"];
 
@@ -56,14 +56,14 @@ function Place({ kind, children, className }: { kind: PlaceKind | "STAY" | "SALE
   const Icon = kind === "STAY" ? BedDouble : kind === "SALE" || !kind ? Receipt : PLACE_ICON[kind];
   return (
     <span className={cn("inline-flex min-w-0 items-center gap-1 font-medium", className)}>
-      <Icon className="size-3.5 shrink-0 text-(--staff-gold)" />
+      <Icon className="size-3.5 shrink-0 text-[oklch(0.62_0.11_80)] dark:text-[oklch(0.8_0.11_82)]" />
       <span className="truncate">{children}</span>
     </span>
   );
 }
 
 /** How a payment came in, as an icon on a tinted chip: cash, mobile money, card, bank. */
-const HOW_TONE = (how: string) => /cash/i.test(how) ? "bg-emerald-500/12 text-emerald-700" : /card/i.test(how) ? "bg-violet-500/12 text-violet-700" : /bank/i.test(how) ? "bg-amber-500/12 text-amber-700" : /mobile/i.test(how) ? "bg-sky-500/12 text-sky-700" : "bg-muted text-muted-foreground";
+const HOW_TONE = (how: string) => /cash/i.test(how) ? "bg-emerald-500/12 text-emerald-300" : /card/i.test(how) ? "bg-violet-500/12 text-violet-300" : /bank/i.test(how) ? "bg-amber-500/12 text-amber-300" : /mobile/i.test(how) ? "bg-sky-500/12 text-sky-300" : "bg-muted text-muted-foreground";
 function HowIcon({ how }: { how: string }) {
   const Icon = /cash/i.test(how) ? Banknote : /card/i.test(how) ? CreditCard : /bank/i.test(how) ? Landmark : /mobile/i.test(how) ? Smartphone : Wallet;
   return <Icon />;
@@ -77,14 +77,14 @@ const COLS_PLAIN = "lg:grid-cols-[3.25rem_minmax(0,1.7fr)_minmax(0,1fr)_minmax(0
 const COLS_WAITER_MINE = "lg:grid-cols-[3.25rem_minmax(0,1.7fr)_minmax(0,0.9fr)_minmax(0,1.1fr)_8.5rem_1rem]";
 const COLS_PLAIN_MINE = "lg:grid-cols-[3.25rem_minmax(0,2fr)_minmax(0,1.1fr)_8.5rem_1rem]";
 const SOURCE_TONE: Record<string, string> = {
-  ROOMS: "bg-sky-500/15 text-sky-700", RESTAURANT: "bg-emerald-500/15 text-emerald-700", SALES: "bg-violet-500/15 text-violet-700",
+  ROOMS: "bg-sky-500/15 text-sky-700 dark:text-sky-300", RESTAURANT: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", SALES: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
 };
 const cols = (waiters: boolean, collector: boolean) => (collector ? (waiters ? COLS_WAITER : COLS_PLAIN) : waiters ? COLS_WAITER_MINE : COLS_PLAIN_MINE);
 
 export async function PaymentColumns({ waiters = true, collector = true }: { waiters?: boolean; /** The "Collected by" column (not on a person's own shift). */ collector?: boolean }) {
   const t = await getT();
   return (
-    <div className={cn("hidden gap-x-3 px-4 text-xs font-semibold text-muted-foreground lg:grid", cols(waiters, collector))}>
+    <div className={cn("hidden gap-x-3 px-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground lg:grid", cols(waiters, collector))}>
       <span>{t("Time")}</span><span>{waiters ? t("Order · place · customer") : t("For · room · customer")}</span>{waiters && <span>{t("Served by")}</span>}{collector && <span>{t("Collected by")}</span>}<span>{t("Paid into")}</span><span className="text-right">{t("Amount")}</span><span />
     </div>
   );
@@ -132,7 +132,7 @@ export async function PaymentRow({ r, meId, confirm, waiters = true, collector =
           <span className="min-w-0">
             <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm sm:flex-nowrap">
               {/* Hotel or restaurant money — at a glance (on a phone the place may drop to its own line instead of squeezing) */}
-              <span className={cn("shrink-0 rounded-md px-1.5 py-px text-[11px] font-bold", SOURCE_TONE[r.source])}>{r.source === "ROOMS" ? t("Hotel") : r.source === "RESTAURANT" ? t("Restaurant") : t("Sale")}</span>
+              <span className={cn("shrink-0 rounded-md px-1.5 py-px text-[10px] font-bold uppercase tracking-wider", SOURCE_TONE[r.source])}>{r.source === "ROOMS" ? t("Hotel") : r.source === "RESTAURANT" ? t("Restaurant") : t("Sale")}</span>
               {r.href
                 ? <Link href={r.href} className={cn("font-semibold underline-offset-2 hover:underline", r.orderNo ? "shrink-0" : "min-w-0 truncate")}>{r.orderNo ? t("Order {number}", { number: r.orderNo }) : said(t, r.what)}</Link>
                 : <span className="min-w-0 truncate font-semibold">{said(t, r.what)}</span>}
@@ -149,8 +149,8 @@ export async function PaymentRow({ r, meId, confirm, waiters = true, collector =
           {collector && (
             <span className="hidden min-w-0 leading-tight lg:block">
               <span className={cn("block truncate text-sm", recordedBy === "You" && "font-semibold")}>{r.online && !r.atCounter ? t("Paid by phone") : who(t, recordedBy)}</span>
-              {r.broughtBy && <span className="block truncate text-[12px] text-muted-foreground">{t("brought by {name}", { name: r.broughtBy })}</span>}
-              {r.paidOnline && <span className="block truncate text-[12px] text-sky-700">{r.paidOnline.creditedTo ? t("paid by phone · counted at check-in") : r.paidOnline.waiting ? t("not checked in yet") : t("by the guest, online")}</span>}
+              {r.broughtBy && <span className="block truncate text-[11px] text-muted-foreground">{t("brought by {name}", { name: r.broughtBy })}</span>}
+              {r.paidOnline && <span className="block truncate text-[11px] text-sky-300">{r.paidOnline.creditedTo ? t("paid by phone · counted at check-in") : r.paidOnline.waiting ? t("not checked in yet") : t("by the guest, online")}</span>}
             </span>
           )}
           {/* How, into which account */}
@@ -158,13 +158,13 @@ export async function PaymentRow({ r, meId, confirm, waiters = true, collector =
             <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl [&_svg]:size-3.5", HOW_TONE(r.how))}><HowIcon how={r.how} /></span>
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-sm">{t(r.account)}</span>
-              <span className="block truncate text-[12px] text-muted-foreground">{t(r.method)}{r.reference ? ` · ${t("ref {reference}", { reference: r.reference })}` : ""}</span>
+              <span className="block truncate text-[11px] text-muted-foreground">{t(r.method)}{r.reference ? ` · ${t("ref {reference}", { reference: r.reference })}` : ""}</span>
             </span>
           </span>
           {/* Amount, where it stands, and the one thing to do */}
           <span className="flex flex-col items-end gap-1">
-            <span className={cn("text-sm font-semibold tabular-nums", r.status === "REVERSED" && "text-muted-foreground line-through", r.refund && "text-sky-700")}>{formatTZS(r.amount)}</span>
-            <span className={cn("rounded-md px-2 py-0.5 text-[11.5px] font-semibold", s.tone)}>{t(s.label)}</span>
+            <span className={cn("text-sm font-semibold tabular-nums", r.status === "REVERSED" && "text-muted-foreground line-through", r.refund && "text-sky-700 dark:text-sky-300")}>{formatTZS(r.amount)}</span>
+            <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-semibold", s.tone)}>{t(s.label)}</span>
             {confirm && r.status === "TO_CONFIRM" && restaurant && <ConfirmPaymentButton paymentId={r.id} label={`${formatTZS(r.amount)} · ${r.orderNo ?? said(t, r.what)}`} />}
             {notReceivable && <NotReceivedButton orderId={r.orderId!} label={`${formatTZS(r.amount)} · ${t("Order {number}", { number: r.orderNo })}`} account={t(r.account)} />}
           </span>
@@ -235,7 +235,7 @@ export async function ToCollectLine({ r, today }: { r: ToCollectRow; today: stri
       <Link href={r.href} className="group flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted/30">
         <span className="w-14 shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">
           <span className="block">{r.day === today ? t.time(r.createdAt) : t.dateTime(r.createdAt)}</span>
-          <span className="block text-[11.5px]">{openFor(r.minutes, t)}</span>
+          <span className="block text-[10.5px]">{openFor(r.minutes, t)}</span>
         </span>
         <span className="min-w-0 flex-1 space-y-1">
           <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
@@ -243,7 +243,7 @@ export async function ToCollectLine({ r, today }: { r: ToCollectRow; today: stri
             <Place kind={r.placeKind}>{said(t, r.place, true)}</Place>
             {r.customer && <span className="min-w-0 truncate text-muted-foreground">· {r.customer}</span>}
           </span>
-          <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12.5px] leading-relaxed">
+          <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] leading-relaxed">
             <Fact k={t("Served by")} v={r.servedBy ?? t("No waiter")} quiet={!r.servedBy} />
             <Fact k={t("Now")} v={t(r.step)} />
             <Fact k={t("Total")} v={formatTZS(r.total)} />
@@ -252,8 +252,8 @@ export async function ToCollectLine({ r, today }: { r: ToCollectRow; today: stri
           </span>
         </span>
         <span className="flex shrink-0 flex-col items-end gap-1">
-          <span className={cn("text-sm font-semibold tabular-nums", r.online ? "text-sky-700" : "text-amber-700")}>{formatTZS(r.due)}</span>
-          <span className={cn("rounded-md px-2 py-0.5 text-[11.5px] font-semibold", r.online ? "bg-sky-500/12 text-sky-700" : "bg-amber-500/15 text-amber-800")}>
+          <span className={cn("text-sm font-semibold tabular-nums", r.online ? "text-sky-700 dark:text-sky-300" : "text-amber-700 dark:text-amber-300")}>{formatTZS(r.due)}</span>
+          <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-semibold", r.online ? "bg-sky-500/12 text-sky-700 dark:text-sky-300" : "bg-amber-500/15 text-amber-800 dark:text-amber-300")}>
             {r.online ? t("Paid online · to confirm") : t("To collect")}
           </span>
         </span>
@@ -275,7 +275,7 @@ export async function OnlineLine({ r, today, confirm }: { r: ToCollectRow; today
     <li className="flex items-start gap-3 px-4 py-3">
       <span className="w-14 shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">
         <span className="block">{r.day === today ? t.time(paidAt) : t.dateTime(paidAt)}</span>
-        <span className="block text-[11.5px]">{openFor(r.minutes, t)}</span>
+        <span className="block text-[10.5px]">{openFor(r.minutes, t)}</span>
       </span>
       <span className="min-w-0 flex-1 space-y-1">
         <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
@@ -283,17 +283,17 @@ export async function OnlineLine({ r, today, confirm }: { r: ToCollectRow; today
           <Place kind={r.placeKind}>{said(t, r.place, true)}</Place>
           {r.customer && <span className="min-w-0 truncate text-muted-foreground">· {r.customer}</span>}
         </span>
-        <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12.5px] leading-relaxed">
+        <span className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11.5px] leading-relaxed">
           <Fact k={t("Served by")} v={r.servedBy ?? t("No waiter yet")} quiet={!r.servedBy} />
           <Fact k={t("Paid to")} v={r.online?.account ? t(r.online.account) : t("not said")} quiet={!r.online?.account} />
           <Fact k={t("Ref")} v={r.online?.reference ?? "—"} quiet={!r.online?.reference} />
           <Fact k={t("Order")} v={r.status === "PENDING" ? t("waits for this check") : t(r.step)} />
-          {r.online && <a href={r.online.proofUrl} target="_blank" rel="noreferrer" className="font-medium text-sky-700 underline-offset-2 hover:underline">{t("View proof")}</a>}
+          {r.online && <a href={r.online.proofUrl} target="_blank" rel="noreferrer" className="font-medium text-sky-700 underline-offset-2 hover:underline dark:text-sky-300">{t("View proof")}</a>}
         </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1">
-        <span className="text-sm font-semibold tabular-nums text-sky-700">{formatTZS(r.due)}</span>
-        <span className="rounded-md bg-sky-500/12 px-2 py-0.5 text-[11.5px] font-semibold text-sky-700">{t("Paid online · to check")}</span>
+        <span className="text-sm font-semibold tabular-nums text-sky-700 dark:text-sky-300">{formatTZS(r.due)}</span>
+        <span className="rounded-full bg-sky-500/12 px-2 py-0.5 text-[10.5px] font-semibold text-sky-700 dark:text-sky-300">{t("Paid online · to check")}</span>
         {confirm && r.online?.accountId && <ConfirmOnlineButton orderId={r.id} accountId={r.online.accountId} reference={r.online.reference} label={`${formatTZS(r.due)} · ${t("Order {number}", { number: r.orderNo })}`} />}
       </span>
     </li>

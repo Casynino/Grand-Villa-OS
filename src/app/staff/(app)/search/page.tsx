@@ -20,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const STATUS_TONE: Record<string, string> = {
-  CHECKED_IN: "bg-emerald-600/10 text-emerald-800",
-  CONFIRMED: "bg-sky-600/10 text-sky-800",
-  RESERVED: "bg-sky-600/10 text-sky-800",
-  INQUIRY: "bg-orange-500/10 text-orange-800",
+  CHECKED_IN: "bg-emerald-600/10 text-emerald-800 dark:text-emerald-300",
+  CONFIRMED: "bg-sky-600/10 text-sky-800 dark:text-sky-300",
+  RESERVED: "bg-sky-600/10 text-sky-800 dark:text-sky-300",
+  INQUIRY: "bg-orange-500/10 text-orange-800 dark:text-orange-300",
   CHECKED_OUT: "bg-muted text-muted-foreground",
-  CANCELLED: "bg-red-600/10 text-red-800",
-  NO_SHOW: "bg-red-600/10 text-red-800",
+  CANCELLED: "bg-red-600/10 text-red-800 dark:text-red-300",
+  NO_SHOW: "bg-red-600/10 text-red-800 dark:text-red-300",
 };
 /** The status word on a reservation card (shown lower-case, capitalised by CSS). */
 const STATUS_WORD: Record<string, string> = {
@@ -55,7 +55,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
         <>
           {res.groups.length > 0 && (
             <section aria-labelledby="grp-title" className="space-y-2">
-              <h2 id="grp-title" className="text-sm font-semibold text-muted-foreground">{t("Group bookings")}</h2>
+              <h2 id="grp-title" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Group bookings")}</h2>
               <ul className="space-y-2">
                 {res.groups.map((g) => (
                   <li key={g.id}>
@@ -73,7 +73,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
           )}
           {res.reservations.length > 0 && (
             <section aria-labelledby="res-title" className="space-y-2">
-              <h2 id="res-title" className="text-sm font-semibold text-muted-foreground">{t("Reservations")}</h2>
+              <h2 id="res-title" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Reservations")}</h2>
               <ul className="space-y-2">
                 {res.reservations.map((r) => {
                   const arrivingNow = (r.status === "RESERVED" || r.status === "CONFIRMED") && r.arrivalDate <= todayDb && r.departureDate > todayDb;
@@ -84,8 +84,8 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
                       <Link href={`/staff/reservations/${r.id}`} className="min-w-0 flex-1">
                         <p className="flex flex-wrap items-center gap-2 font-semibold">
                           {meeting && r.companyName ? r.companyName : r.guest.fullName}
-                          {r.group && <span className="rounded-md bg-violet-500/12 px-2 py-0.5 text-[12px] font-medium text-violet-800">{t("Group · {name}", { name: r.group.name })}</span>}
-                          <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium capitalize", STATUS_TONE[r.status])}>{meeting ? t(MEETING_STATUS_LABEL[r.status]).toLowerCase() : r.status === "INQUIRY" ? t("not paid · room not held") : STATUS_WORD[r.status] ? t(STATUS_WORD[r.status]) : r.status.toLowerCase().replace("_","")}</span>
+                          {r.group && <span className="rounded-full bg-violet-500/12 px-2 py-0.5 text-[11px] font-medium text-violet-800 dark:text-violet-200">{t("Group · {name}", { name: r.group.name })}</span>}
+                          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium capitalize", STATUS_TONE[r.status])}>{meeting ? t(MEETING_STATUS_LABEL[r.status]).toLowerCase() : r.status === "INQUIRY" ? t("not paid · room not held") : STATUS_WORD[r.status] ? t(STATUS_WORD[r.status]) : r.status.toLowerCase().replace("_", " ")}</span>
                         </p>
                         <p className="text-sm text-muted-foreground">
                           <span className="font-mono text-xs">{r.reference}</span> · {r.guest.phone ?? t("no phone")} · {t(r.source.name)}
@@ -115,7 +115,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
 
           {res.requests.length > 0 && (
             <section aria-labelledby="req-title" className="space-y-2">
-              <h2 id="req-title" className="text-sm font-semibold text-muted-foreground">{t("Open booking requests")}</h2>
+              <h2 id="req-title" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Open booking requests")}</h2>
               <ul className="space-y-2">
                 {res.requests.map((r) => (
                   <li key={r.id}>
@@ -124,7 +124,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
                         <span className="flex items-center gap-2 font-semibold"><Inbox className="size-4" />{r.fullName}</span>
                         <span className="block text-sm text-muted-foreground">{r.reference} · {t(r.roomType.name)} · {t.date(fromDbDate(r.checkInDate))} → {t.date(fromDbDate(r.checkOutDate))}</span>
                       </span>
-                      <span className={cn("rounded-md px-2.5 py-0.5 text-xs font-medium", BOOKING_REQUEST_STATUS[r.status].className)}>{t(BOOKING_REQUEST_STATUS[r.status].label)}</span>
+                      <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", BOOKING_REQUEST_STATUS[r.status].className)}>{t(BOOKING_REQUEST_STATUS[r.status].label)}</span>
                     </Link>
                   </li>
                 ))}
@@ -134,7 +134,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/staff/sea
 
           {res.guests.length > 0 && (
             <section aria-labelledby="guest-title" className="space-y-2">
-              <h2 id="guest-title" className="text-sm font-semibold text-muted-foreground">{t("Guest profiles")}</h2>
+              <h2 id="guest-title" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{t("Guest profiles")}</h2>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {res.guests.map((g) => (
                   <li key={g.id} className="flex items-center justify-between gap-3 rounded-xl border bg-card p-4">

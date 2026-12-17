@@ -115,7 +115,7 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
       <nav aria-label={t("Transport lists")} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
         {TABS.map((x) => (
           <Link key={x.key} href={`?tab=${x.key}`} aria-current={tab === x.key ? "page" : undefined}
-            className={cn("inline-flex shrink-0 items-center gap-2 rounded-md border px-3.5 py-1.5 text-sm font-medium transition-colors",
+            className={cn("inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
               tab === x.key ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>
             {t(x.label)}
             <span className={cn("min-w-5 rounded-full px-1.5 text-center text-xs tabular-nums", tab === x.key ? "bg-background/20" : x.key === "pending" && counts.pending ? "bg-amber-500 text-black" : "bg-muted text-muted-foreground")}>{counts[x.key]}</span>
@@ -123,7 +123,7 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
         ))}
         {canReport && (
           <Link href="?tab=report" aria-current={tab === "report" ? "page" : undefined}
-            className={cn("ml-auto inline-flex shrink-0 items-center rounded-md border px-3.5 py-1.5 text-sm font-medium", tab === "report" ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{t("Report & prices")}</Link>
+            className={cn("ml-auto inline-flex shrink-0 items-center rounded-full border px-3.5 py-1.5 text-sm font-medium", tab === "report" ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:bg-muted")}>{t("Report & prices")}</Link>
         )}
       </nav>
 
@@ -136,7 +136,7 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
           <div className="space-y-4">
             {groups.map((g) => (
               <section key={g.day} className="overflow-hidden rounded-3xl border border-border/70 bg-card">
-                <h2 className="border-b border-border/60 bg-muted/30 px-4 py-2 text-xs font-semibold text-muted-foreground">
+                <h2 className="border-b border-border/60 bg-muted/30 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {g.day === today ? t("Today") : g.day === addDays(today, 1) ? t("Tomorrow") : t.date(g.day, true)} · {g.list.length}
                 </h2>
                 <ul className="divide-y divide-border/60">
@@ -150,7 +150,7 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
                           <span className="grid gap-x-4 gap-y-1.5 px-4 py-3 transition-colors hover:bg-muted/40 md:grid-cols-[5.5rem_minmax(0,1.6fr)_minmax(0,1.6fr)_minmax(6rem,1fr)_9.5rem] md:items-center">
                             <span className="flex items-baseline gap-2 md:block">
                               <span className="block text-lg font-semibold leading-none tabular-nums">{t.time(trip.pickupAt)}</span>
-                              <span className="font-mono text-[12px] text-muted-foreground">{trip.reference}</span>
+                              <span className="font-mono text-[11px] text-muted-foreground">{trip.reference}</span>
                             </span>
                             <span className="flex min-w-0 items-center gap-3">
                               <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", tripTone(trip.type))}><TripIcon type={trip.type} className="size-4" /></span>
@@ -169,12 +169,12 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
                               {trip.source === "WEBSITE" && <span className="ml-1.5 text-muted-foreground">· {t("website")}</span>}
                             </span>
                             <span className="flex items-center justify-between gap-2 md:flex-col md:items-end">
-                              <span className={cn("rounded-md px-2.5 py-0.5 text-xs font-semibold", meta.className)}>{t(meta.label)}</span>
+                              <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", meta.className)}>{t(meta.label)}</span>
                               <span className="text-sm font-semibold tabular-nums">
                                 {trip.priceOption && <span className="mr-1 text-xs font-normal text-muted-foreground">{t(trip.priceOption)} ·</span>}{formatTZS(trip.charge ?? 0)}
-                                {v.money === "ROOM" && <span className="ml-1 text-xs font-medium text-sky-700">· {t("on room")}</span>}
-                                {v.money === "PAID" && <span className="ml-1 text-xs font-medium text-emerald-700">· {t("paid")}</span>}
-                                {v.money === "TO_BILL" && <span className="ml-1 text-xs font-medium text-amber-700">· {t("to bill")}</span>}
+                                {v.money === "ROOM" && <span className="ml-1 text-xs font-medium text-sky-700 dark:text-sky-300">· {t("on room")}</span>}
+                                {v.money === "PAID" && <span className="ml-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">· {t("paid")}</span>}
+                                {v.money === "TO_BILL" && <span className="ml-1 text-xs font-medium text-amber-700 dark:text-amber-400">· {t("to bill")}</span>}
                               </span>
                             </span>
                           </span>
@@ -199,10 +199,10 @@ export default async function TransportPage({ searchParams }: PageProps<"/staff/
             <PeriodPicker current={period.key} from={period.from} to={period.to} keep={{ tab: "report" }} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Stat label={t("Transport income")} value={formatTZS(report.revenue)} sub={`${t.plural(report.trips, "{n} trip", "{n} trips")} · ${t("{n} completed", { n: report.completed })}`} icon={<Wallet />} tone="bg-teal-500/12 text-teal-700" />
-            <Stat label={t("Paid directly")} value={formatTZS(report.paidDirect)} sub={t("Into a hotel account")} icon={<CheckCircle2 />} tone="bg-emerald-500/12 text-emerald-700" />
-            <Stat label={t("On room bills")} value={formatTZS(report.onRooms)} sub={t("Collected at checkout")} icon={<BedDouble />} tone="bg-sky-500/12 text-sky-700" />
-            <Stat label={t("Not billed yet")} value={formatTZS(report.toBill)} sub={t.plural(report.toBillCount, "{n} completed trip", "{n} completed trips")} icon={<Clock />} tone="bg-amber-500/12 text-amber-700" />
+            <Stat label={t("Transport income")} value={formatTZS(report.revenue)} sub={`${t.plural(report.trips, "{n} trip", "{n} trips")} · ${t("{n} completed", { n: report.completed })}`} icon={<Wallet />} tone="bg-teal-500/12 text-teal-600 dark:text-teal-300" />
+            <Stat label={t("Paid directly")} value={formatTZS(report.paidDirect)} sub={t("Into a hotel account")} icon={<CheckCircle2 />} tone="bg-emerald-500/12 text-emerald-600 dark:text-emerald-300" />
+            <Stat label={t("On room bills")} value={formatTZS(report.onRooms)} sub={t("Collected at checkout")} icon={<BedDouble />} tone="bg-sky-500/12 text-sky-600 dark:text-sky-300" />
+            <Stat label={t("Not billed yet")} value={formatTZS(report.toBill)} sub={t.plural(report.toBillCount, "{n} completed trip", "{n} completed trips")} icon={<Clock />} tone="bg-amber-500/12 text-amber-700 dark:text-amber-300" />
           </div>
           <p className="text-sm text-muted-foreground">{t("Trips in this period: {pending} pending · {active} confirmed or on the road · {completed} completed · {noShow} no-show · {cancelled} cancelled.", { pending: report.pending, active: report.active, completed: report.completed, noShow: report.noShow, cancelled: report.cancelled })}</p>
 
@@ -242,7 +242,7 @@ function Stat({ label, value, sub, icon, tone }: { label: string; value: string;
     <div className="rounded-3xl border border-border/70 bg-card p-4">
       <div className="flex items-center gap-2">
         <span className={cn("grid size-8 place-items-center rounded-xl [&_svg]:size-4", tone)}>{icon}</span>
-        <span className="text-xs font-semibold text-muted-foreground">{label}</span>
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
       </div>
       <p className="mt-3 text-2xl font-semibold tabular-nums">{value}</p>
       <p className="text-xs text-muted-foreground">{sub}</p>

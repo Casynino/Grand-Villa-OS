@@ -41,7 +41,7 @@ export function InvoiceControls({ invoiceId, status, balance, linkedReservationI
     start(async () => { const r = await fn(); if (r.ok) { toast.success(r.message ?? t("Done")); done?.(); router.refresh(); } else toast.error(r.error, { duration: 8000 }); });
   const payable = ["ISSUED", "PARTIALLY_PAID", "OVERDUE"].includes(status) && balance > 0;
   const due = dueDate || (terms != null ? addDaysIso(terms) : "");
-  const chip = (on: boolean) => cn("rounded-md border px-3 py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
+  const chip = (on: boolean) => cn("rounded-full border px-3 py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
 
   return (
     <>
@@ -85,7 +85,7 @@ export function InvoiceControls({ invoiceId, status, balance, linkedReservationI
                   <div className="space-y-1"><Label htmlFor="amt">{t("Amount (TZS)")}</Label><Input id="amt" name="amount" type="number" min={1} defaultValue={balance} className="h-10 text-base font-semibold tabular-nums" /><FieldError message={e?.amount} /></div>
                   <Input name="reference" placeholder={t("Bank ref, M-Pesa code, cheque no.")} />
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="space-y-1"><Label htmlFor="rcvd">{t("Date received")}</Label><Input id="rcvd" name="receivedOn" type="date" className="h-10" /><p className="text-[12px] text-muted-foreground">{t("Blank = today")}</p><FieldError message={e?.receivedOn} /></div>
+                    <div className="space-y-1"><Label htmlFor="rcvd">{t("Date received")}</Label><Input id="rcvd" name="receivedOn" type="date" className="h-10" /><p className="text-[11px] text-muted-foreground">{t("Blank = today")}</p><FieldError message={e?.receivedOn} /></div>
                     <div className="space-y-1"><Label htmlFor="pnote">{t("Note (optional)")}</Label><Input id="pnote" name="notes" placeholder={t("e.g. part payment")} className="h-10" /></div>
                   </div>
                   <DialogFooter><Button type="submit" disabled={p}>{p && <Loader2 className="animate-spin" />}{t("Save payment")}</Button></DialogFooter>

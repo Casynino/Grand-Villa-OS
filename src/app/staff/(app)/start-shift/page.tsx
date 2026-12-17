@@ -75,8 +75,8 @@ export default async function StartShiftPage({ searchParams }: { searchParams: P
         right={<ShiftControls variant="switch" myShiftOpen={false} otherOpenBy={full ? joinNames(desk.map((o) => o.user.fullName.split(" ")[0])) : null} scheduledName={scheduled?.scheduledUser.fullName ?? null} isScheduled={isScheduled} />} />
 
       {full && (
-        <p className="flex gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] px-4 py-3 text-sm text-amber-900">
-          <Lock className="mt-0.5 size-4 shrink-0 text-amber-700" />
+        <p className="flex gap-2.5 rounded-2xl border border-amber-500/40 bg-amber-500/[0.07] px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
+          <Lock className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
           <span>{t.rich("<b>{n} receptionists are on shift</b> — {list}. Please contact one of them to end their shift, or contact the Manager if you need authorized access.", { b: (c) => <strong className="font-semibold">{c}</strong> }, { n: desk.length, list: joinNames(desk.map((o) => t("{name} (since {time})", { name: o.user.fullName, time: clock(o.startedAt) }))) })}</span>
         </p>
       )}
@@ -85,15 +85,15 @@ export default async function StartShiftPage({ searchParams }: { searchParams: P
       <section className="grid grid-cols-2 gap-3 xl:grid-cols-5">
         <DeskCard desk={desk} limit={DESK_LIMIT} meId={user.id} timezone={s.timezone} now={now} className="col-span-2 xl:col-span-1" />
         {[
-          { icon: DoorOpen, tone: "bg-sky-500/12 text-sky-700", label: t("To check in"), value: arrivals, sub: arrivals ? t("arrivals today or late") : t("no one waiting") },
-          { icon: CalendarCheck, tone: "bg-amber-500/12 text-amber-700", label: t("To check out"), value: departures, sub: departures ? t("due today or earlier") : t("no one due") },
-          { icon: BedDouble, tone: "bg-violet-500/12 text-violet-700", label: t("Stays in the hotel"), value: inHouse, sub: t("checked in now") },
-          { icon: Wallet, tone: "bg-rose-500/12 text-rose-700", label: t("Guests owing"), value: balances.summary.owingCount, sub: balances.summary.owingCount ? t("{amount} to collect", { amount: formatTZS(balances.summary.totalOutstanding) }) : t("everyone is paid up") },
+          { icon: DoorOpen, tone: "bg-sky-500/12 text-sky-600 dark:text-sky-300", label: t("To check in"), value: arrivals, sub: arrivals ? t("arrivals today or late") : t("no one waiting") },
+          { icon: CalendarCheck, tone: "bg-amber-500/12 text-amber-600 dark:text-amber-300", label: t("To check out"), value: departures, sub: departures ? t("due today or earlier") : t("no one due") },
+          { icon: BedDouble, tone: "bg-violet-500/12 text-violet-600 dark:text-violet-300", label: t("Stays in the hotel"), value: inHouse, sub: t("checked in now") },
+          { icon: Wallet, tone: "bg-rose-500/12 text-rose-600 dark:text-rose-300", label: t("Guests owing"), value: balances.summary.owingCount, sub: balances.summary.owingCount ? t("{amount} to collect", { amount: formatTZS(balances.summary.totalOutstanding) }) : t("everyone is paid up") },
         ].map((x) => (
           <div key={x.label} className="flex items-center gap-3.5 rounded-3xl border border-border/70 bg-card px-4 py-3.5">
             <span className={cn("hidden size-11 shrink-0 place-items-center rounded-2xl sm:grid", x.tone)}><x.icon className="size-5" /></span>
             <div className="min-w-0 leading-tight">
-              <p className="text-xs font-semibold text-muted-foreground">{x.label}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{x.label}</p>
               <p className="mt-0.5 text-2xl font-semibold tabular-nums">{x.value}</p>
               <p className="text-xs leading-snug text-muted-foreground">{x.sub}</p>
             </div>
@@ -118,7 +118,7 @@ export default async function StartShiftPage({ searchParams }: { searchParams: P
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground"><Clock className="size-4" /></span>
                     <span className="min-w-0 flex-1 leading-tight">
                       <span className="block truncate text-sm font-semibold">{t.date(h.businessDate)} · {t(h.label)}</span>
-                      <span className="block truncate text-[12.5px] text-muted-foreground">{clock(h.startedAt)} → {h.endedAt ? clock(h.endedAt) : t("open")} · {t("collected {amount}", { amount: formatTZS(h.collected) })}</span>
+                      <span className="block truncate text-[11.5px] text-muted-foreground">{clock(h.startedAt)} → {h.endedAt ? clock(h.endedAt) : t("open")} · {t("collected {amount}", { amount: formatTZS(h.collected) })}</span>
                     </span>
                   </Link>
                   {h.endedAt && <Link href={`/staff/shifts/${h.id}/report`} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-border px-2.5 text-xs font-semibold hover:bg-muted"><FileText className="size-3.5" />{t("Report")}</Link>}
@@ -126,15 +126,15 @@ export default async function StartShiftPage({ searchParams }: { searchParams: P
               ))}
             </ul>
           )}
-          <Link href="/staff/account#my-shift" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-(--staff-gold) hover:underline">{t("All my shifts")}<ChevronRight className="size-3.5" /></Link>
+          <Link href="/staff/account#my-shift" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.8_0.1_82)]">{t("All my shifts")}<ChevronRight className="size-3.5" /></Link>
         </section>
       </div>
 
       <nav className="flex flex-wrap items-center justify-center gap-2 pb-2 text-sm">
-        <Link href="/staff/collections" className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><Wallet className="size-3.5" />{t("My collections")}<ArrowRight className="size-3.5" /></Link>
-        <Link href="/staff/account#my-shift" className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><UserRound className="size-3.5" />{t("My shifts")}</Link>
+        <Link href="/staff/collections" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><Wallet className="size-3.5" />{t("My collections")}<ArrowRight className="size-3.5" /></Link>
+        <Link href="/staff/account#my-shift" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><UserRound className="size-3.5" />{t("My shifts")}</Link>
         <form action={logoutAction}>
-          <button type="submit" className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-700"><LogOut className="size-3.5" />{t("Sign out")}</button>
+          <button type="submit" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-muted-foreground transition-colors hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300"><LogOut className="size-3.5" />{t("Sign out")}</button>
         </form>
       </nav>
     </div>

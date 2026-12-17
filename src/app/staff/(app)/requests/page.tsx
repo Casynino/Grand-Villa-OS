@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ConciergeBell } from "lucide-react";
 import { can, requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
 import { isDeskUser } from "@/server/desk";
@@ -74,26 +75,29 @@ export default async function RequestsPage() {
   return (
     <div className="w-full space-y-5">
       <LiveRefresh every={10} active />
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <header className="relative overflow-hidden rounded-3xl bg-[#10172a] text-white ring-1 ring-white/10">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-sky-500/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[oklch(0.75_0.13_80)]/10 blur-3xl" />
+        <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-500/20 text-sky-100 ring-1 ring-sky-300/30"><ConciergeBell className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
-            <p className="text-xs font-semibold text-(--staff-gold)">{t("Guest care")}</p>
-            <h1 className="staff-title">{t("Guest requests")}</h1>
-            <p className="mt-1.5 text-sm text-muted-foreground">{t("Towels, cleaning, repairs, help — accept it, handle it, mark it done.")}{boss ? ` ${t("Give one to a person when it needs someone.")}` : ""}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ffbe6b]">{t("Guest care")}</p>
+            <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Guest requests")}</h1>
+            <p className="mt-0.5 text-xs text-white/60">{t("Towels, cleaning, repairs, help — accept it, handle it, mark it done.")}{boss ? ` ${t("Give one to a person when it needs someone.")}` : ""}</p>
           </div>
           {manage && <NewRequestDialog guests={guests} staff={handlers} hero />}
         </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+        <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
           {[
-            { label: t("New"), value: waiting.length, sub: fromGuests ? t("{n} from guests' phones", { n: fromGuests }) : t("waiting to be accepted"), tone: waiting.length ? "text-sky-700" : "text-muted-foreground" },
-            { label: t("Yours"), value: yours, sub: t("given to you or accepted"), tone: yours ? "text-violet-700" : "text-muted-foreground" },
-            { label: t("On it"), value: onIt.length, sub: t("being handled now"), tone: onIt.length ? "text-amber-700" : "text-muted-foreground" },
-            { label: t("Done today"), value: done.length, sub: t("finished"), tone: "text-emerald-700" },
+            { label: t("New"), value: waiting.length, sub: fromGuests ? t("{n} from guests' phones", { n: fromGuests }) : t("waiting to be accepted"), tone: waiting.length ? "text-sky-200" : "text-white/50" },
+            { label: t("Yours"), value: yours, sub: t("given to you or accepted"), tone: yours ? "text-violet-200" : "text-white/50" },
+            { label: t("On it"), value: onIt.length, sub: t("being handled now"), tone: onIt.length ? "text-amber-200" : "text-white/50" },
+            { label: t("Done today"), value: done.length, sub: t("finished"), tone: "text-emerald-300" },
           ].map((x) => (
-            <div key={x.label} className="bg-card px-5 py-3">
-              <dt className="text-xs font-semibold text-muted-foreground">{x.label}</dt>
+            <div key={x.label} className="bg-[#10172a] px-5 py-3">
+              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
-              <p className="text-[12px] text-muted-foreground">{x.sub}</p>
+              <p className="text-[11px] text-white/40">{x.sub}</p>
             </div>
           ))}
         </dl>
@@ -105,8 +109,8 @@ export default async function RequestsPage() {
             <h2 className="flex items-center gap-2 px-2 pb-2.5 pt-1.5">
               <span className={cn("size-2 rounded-full", c.dot)} />
               <span className="text-[15px] font-semibold">{c.title}</span>
-              <span className="rounded-md bg-muted px-2 text-xs font-semibold tabular-nums">{c.list.length}</span>
-              <span className="ml-auto truncate text-[12px] text-muted-foreground">{c.sub}</span>
+              <span className="rounded-full bg-muted px-2 text-xs font-semibold tabular-nums">{c.list.length}</span>
+              <span className="ml-auto truncate text-[11px] text-muted-foreground">{c.sub}</span>
             </h2>
             <ul className="space-y-2">
               {c.list.length === 0 && <li className="rounded-2xl border border-dashed border-border/70 px-4 py-8 text-center text-xs text-muted-foreground">{c.empty}</li>}

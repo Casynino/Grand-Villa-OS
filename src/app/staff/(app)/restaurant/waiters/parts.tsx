@@ -24,17 +24,17 @@ export const hours = (m: number, t: T = englishT) => (m <= 0 ? "—" : mins(m, t
 
 /** The colours used for the facts — calm, never a verdict. */
 export const TONE = {
-  emerald: "bg-emerald-500/12 text-emerald-700",
-  amber: "bg-amber-500/15 text-amber-800",
-  sky: "bg-sky-500/12 text-sky-700",
-  violet: "bg-violet-500/12 text-violet-700",
-  rose: "bg-rose-500/12 text-rose-700",
+  emerald: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
+  amber: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  sky: "bg-sky-500/12 text-sky-700 dark:text-sky-300",
+  violet: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
+  rose: "bg-rose-500/12 text-rose-700 dark:text-rose-300",
   muted: "bg-muted text-muted-foreground",
 } as const;
-export const GOLD = "text-(--staff-gold)";
+export const GOLD = "text-[oklch(0.72_0.11_80)]";
 
 export function Pill({ tone, children, className }: { tone: keyof typeof TONE; children: ReactNode; className?: string }) {
-  return <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11.5px] font-semibold whitespace-nowrap", TONE[tone], className)}>{children}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap", TONE[tone], className)}>{children}</span>;
 }
 
 /** On shift now (since when) — or not. */
@@ -49,32 +49,32 @@ export async function ShiftPill({ since }: { since: Date | null }) {
 export function Fact({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: string }) {
   return (
     <div className="min-w-0">
-      <p className="truncate text-xs font-semibold text-muted-foreground">{label}</p>
+      <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</p>
       <p className={cn("mt-0.5 truncate text-sm font-semibold tabular-nums", tone)}>{value}</p>
-      {sub && <p className="truncate text-[12px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="truncate text-[11px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }
 
 type Settle = { paid: MoneyCount; toConfirm: MoneyCount; onRoom: MoneyCount; unpaid: MoneyCount };
 const SETTLE_PARTS = [
-  { key: "paid", label: msg("Paid"), bar: "bg-emerald-500/70", tone: "text-emerald-700" },
-  { key: "toConfirm", label: msg("Paid · to confirm"), bar: "bg-amber-400/80", tone: "text-amber-800" },
-  { key: "onRoom", label: msg("On room bills"), bar: "bg-violet-500/60", tone: "text-violet-700" },
-  { key: "unpaid", label: msg("Still to pay"), bar: "bg-rose-500/60", tone: "text-rose-700" },
+  { key: "paid", label: msg("Paid"), bar: "bg-emerald-500/70", tone: "text-emerald-700 dark:text-emerald-300" },
+  { key: "toConfirm", label: msg("Paid · to confirm"), bar: "bg-amber-400/80", tone: "text-amber-800 dark:text-amber-300" },
+  { key: "onRoom", label: msg("On room bills"), bar: "bg-violet-500/60", tone: "text-violet-700 dark:text-violet-300" },
+  { key: "unpaid", label: msg("Still to pay"), bar: "bg-rose-500/60", tone: "text-rose-700 dark:text-rose-300" },
 ] as const;
 
 /** How the served orders were settled: a thin bar (by number of orders) and the counts and values. */
 export async function SettleBar({ s, compact }: { s: Settle; compact?: boolean }) {
   const t = await getT();
   const n = s.paid.count + s.toConfirm.count + s.onRoom.count + s.unpaid.count;
-  if (!n) return <p className="text-[12px] text-muted-foreground">{t("No served orders to settle.")}</p>;
+  if (!n) return <p className="text-[11px] text-muted-foreground">{t("No served orders to settle.")}</p>;
   return (
     <div className="space-y-1.5">
       <div className="flex h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
         {SETTLE_PARTS.map((p) => s[p.key].count > 0 && <span key={p.key} className={p.bar} style={{ width: `${(s[p.key].count / n) * 100}%` }} />)}
       </div>
-      <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
+      <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground">
         {SETTLE_PARTS.filter((p) => s[p.key].count > 0).map((p) => (
           <span key={p.key} className="tabular-nums">
             <span className={cn("font-semibold", p.tone)}>{t(p.label)}</span> {s[p.key].count}{compact ? "" : ` · ${formatTZS(s[p.key].value)}`}

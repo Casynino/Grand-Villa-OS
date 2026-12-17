@@ -25,7 +25,7 @@ function Ring({ score, label, outOf }: { score: number; label: string; outOf: st
       <div className="absolute inset-0 grid place-items-center text-center" aria-hidden>
         <div>
           <p className="text-3xl font-semibold leading-none tracking-tight tabular-nums sm:text-4xl">{score}</p>
-          <p className="mt-1 text-xs font-semibold text-muted-foreground">{label}</p>
+          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
         </div>
       </div>
     </div>
@@ -36,8 +36,8 @@ function Ring({ score, label, outOf }: { score: number; label: string; outOf: st
 function Figure({ label, value, caption, tone, children }: { label: string; value: string; caption: string; tone?: "ok" | "warn" | "bad"; children?: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col rounded-2xl border border-border/70 bg-background/40 p-4">
-      <dt className="text-xs font-semibold text-muted-foreground">{label}</dt>
-      <dd className={cn("mt-1.5 text-3xl font-semibold leading-none tracking-tight tabular-nums", tone === "ok" && "text-emerald-700", tone === "warn" && "text-amber-700", tone === "bad" && "text-rose-700")}>{value}</dd>
+      <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</dt>
+      <dd className={cn("mt-1.5 text-3xl font-semibold leading-none tracking-tight tabular-nums", tone === "ok" && "text-emerald-600 dark:text-emerald-400", tone === "warn" && "text-amber-600 dark:text-amber-400", tone === "bad" && "text-rose-600 dark:text-rose-400")}>{value}</dd>
       <dd className="mt-1.5 text-sm text-muted-foreground">{caption}</dd>
       <dd className="mt-auto pt-3">{children ?? <span className="block h-10" aria-hidden />}</dd>
     </div>
@@ -46,10 +46,10 @@ function Figure({ label, value, caption, tone, children }: { label: string; valu
 
 export function HealthCard({ t, h }: { t: T; h: HealthReport }) {
   const verdict = {
-    offline: { title: t("The database is not answering"), line: t("Staff cannot work until it is back."), tone: "text-rose-700" },
-    fix: { title: t("Needs attention now"), line: t.plural(h.counts.fix, "{n} thing to fix now.", "{n} things to fix now."), tone: "text-rose-700" },
-    look: { title: t("Working, with a few things to look at"), line: t.plural(h.counts.look, "{n} thing worth a look. Nothing is broken.", "{n} things worth a look. Nothing is broken."), tone: "text-amber-700" },
-    well: { title: t("Everything is healthy"), line: t("The database is fast, every required setting is in place and nothing has crashed."), tone: "text-emerald-700" },
+    offline: { title: t("The database is not answering"), line: t("Staff cannot work until it is back."), tone: "text-rose-600 dark:text-rose-400" },
+    fix: { title: t("Needs attention now"), line: t.plural(h.counts.fix, "{n} thing to fix now.", "{n} things to fix now."), tone: "text-rose-600 dark:text-rose-400" },
+    look: { title: t("Working, with a few things to look at"), line: t.plural(h.counts.look, "{n} thing worth a look. Nothing is broken.", "{n} things worth a look. Nothing is broken."), tone: "text-amber-600 dark:text-amber-400" },
+    well: { title: t("Everything is healthy"), line: t("The database is fast, every required setting is in place and nothing has crashed."), tone: "text-emerald-600 dark:text-emerald-400" },
   }[h.verdict];
   const costFix = h.items.filter((i) => i.severity === "fix" && i.id !== "database").length * SCORE.fixNow;
   const costLook = h.items.filter((i) => i.severity === "look").length * SCORE.lookAt;
@@ -67,18 +67,18 @@ export function HealthCard({ t, h }: { t: T; h: HealthReport }) {
   const tr = h.trend;
 
   return (
-    <section aria-labelledby="health-title" className="rounded-3xl border border-border/70 bg-card p-5 shadow-[0_2px_4px_rgba(21,28,45,0.03),0_12px_32px_-18px_rgba(21,28,45,0.18)] sm:p-7">
+    <section aria-labelledby="health-title" className="rounded-3xl border border-border/70 bg-card p-5 shadow-[0_2px_4px_rgba(15,23,42,0.03),0_12px_32px_-18px_rgba(15,23,42,0.18)] sm:p-7">
       <div className="flex items-center gap-5 sm:gap-7">
         <div className="shrink-0 text-center" title={rule}>
           <Ring score={h.score} label={t("out of 100")} outOf={t("out of 100")} />
-          <p className="mt-2 text-xs font-semibold text-muted-foreground">{t("Health score")}</p>
+          <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Health score")}</p>
         </div>
         <div className="min-w-0">
           <h2 id="health-title" className={cn("text-xl font-semibold tracking-tight sm:text-2xl", verdict.tone)}>{verdict.title}</h2>
           <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">{verdict.line}</p>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs font-medium" aria-label={t("Summary")}>
             {([[h.counts.fix, t("{n} to fix now", { n: h.counts.fix }), "bg-rose-500"], [h.counts.look, t("{n} to look at", { n: h.counts.look }), "bg-amber-500"], [h.counts.info, t("{n} for information", { n: h.counts.info }), "bg-muted-foreground/50"]] as const).map(([n, text, dot]) => (
-              <li key={text} className="inline-flex items-center gap-1.5 rounded-md bg-muted/60 px-3 py-1 text-foreground/80 ring-1 ring-inset ring-border">
+              <li key={text} className="inline-flex items-center gap-1.5 rounded-full bg-muted/60 px-3 py-1 text-foreground/80 ring-1 ring-inset ring-border">
                 <span className={cn("size-1.5 shrink-0 rounded-full", n > 0 ? dot : "bg-muted-foreground/40")} aria-hidden />{text}
               </li>
             ))}

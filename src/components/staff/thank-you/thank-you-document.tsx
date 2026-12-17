@@ -34,7 +34,7 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
   // The reader's language: the guest's own choice on their link, a staff member's account language in the app.
   const t = await getT();
   const site = websiteUrl(s.website);
-  const qr = site ? await QRCode.toString(site, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#141c2f", light: "#00000000" } }) : null;
+  const qr = site ? await QRCode.toString(site, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#10172a", light: "#00000000" } }) : null;
   // The hotel's own wording is shown as written; the built-in wording is in the reader's language.
   const message = (s.thankYouMessage || t(THANK_YOU_DEFAULTS.message)).split(/\n{2,}/);
   const signoff = s.thankYouSignoff || t(THANK_YOU_DEFAULTS.signoff).replace("The Grand Villa Hotel", s.hotelName);
@@ -53,38 +53,38 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
   const reveal = "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-700 print:animate-none";
 
   return (
-    <article className="thank-you-sheet relative mx-auto w-full max-w-[860px] overflow-hidden rounded-2xl bg-[#f7f7f5] text-[#171c29] shadow-[0_2px_6px_rgba(21,28,45,0.05),0_40px_90px_-40px_rgba(21,28,45,0.6)] print:max-w-none print:rounded-none print:shadow-none"
+    <article className="thank-you-sheet relative mx-auto w-full max-w-[860px] overflow-hidden rounded-[28px] bg-[#fbf8f2] text-[#172036] shadow-[0_2px_6px_rgba(15,23,42,0.05),0_40px_90px_-40px_rgba(15,23,42,0.6)] print:max-w-none print:rounded-none print:shadow-none"
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
       {/* Hero */}
-      <header className="relative h-[300px] overflow-hidden bg-[#141c2f] sm:h-[340px] print:h-[300px]">
+      <header className="relative h-[300px] overflow-hidden bg-[#10172a] sm:h-[340px] print:h-[300px]">
         <Image src="/images/hotel/entrance.webp" alt={`${s.hotelName}`} fill priority sizes="(max-width: 900px) 100vw, 860px" className="object-cover opacity-70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141c2f] via-[#141c2f]/65 to-[#141c2f]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#10172a] via-[#10172a]/65 to-[#10172a]/25" />
         <div className="relative flex items-start justify-between gap-4 px-7 pt-6 sm:px-10">
           <div className="flex items-center gap-3">
             <span className="grid size-12 place-items-center rounded-2xl bg-white/[0.08] ring-1 ring-white/15 backdrop-blur-sm"><Image src="/brand/logo-192.png" alt="" width={40} height={40} /></span>
             <div className="leading-tight text-white">
               <p className="font-display text-xl font-semibold tracking-tight">{s.hotelName}</p>
-              {s.tagline && <p className="text-xs text-[#f3c278]/85">{t(s.tagline)}</p>}
+              {s.tagline && <p className="text-[10px] uppercase tracking-[0.24em] text-[#ffbe6b]/85">{t(s.tagline)}</p>}
             </div>
           </div>
-          <p className="rounded-md bg-white/[0.08] px-3 py-1 text-xs font-semibold text-white/80 ring-1 ring-white/15 backdrop-blur-sm">{t("Guest departure")}</p>
+          <p className="rounded-full bg-white/[0.08] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80 ring-1 ring-white/15 backdrop-blur-sm">{t("Guest departure")}</p>
         </div>
         <div className={cn("absolute inset-x-7 bottom-7 sm:inset-x-10", reveal)}>
-          <p className="text-xs font-semibold text-[#f3c278]">{t("With our warmest thanks")}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#ffbe6b]">{t("With our warmest thanks")}</p>
           <h1 className="mt-2 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-[3.25rem]">{t("Thank you, {name}.", { name: firstName(note.guest.name) })}</h1>
           <p className="mt-2 max-w-xl text-sm text-white/75">{t("Thank you for choosing {hotel}. It was a pleasure to have you with us.", { hotel: s.hotelName })}</p>
         </div>
       </header>
-      <div className="h-1 bg-[#e59a3a]" />
+      <div className="h-1 bg-gradient-to-r from-[#8c591a] via-[#ffbe6b] to-[#8c591a]" />
 
       <div className="space-y-7 px-7 py-8 sm:px-10">
         {/* Message + the stay at a glance */}
         <section className={cn("grid gap-6 sm:grid-cols-[1.25fr_1fr]", reveal)}>
           <div className="space-y-3">
-            {message.map((p, i) => <p key={i} className="font-display text-[1.05rem] leading-relaxed text-[#283248]">{p}</p>)}
-            <p className="whitespace-pre-line pt-1 text-sm font-medium text-[#605222]">{signoff}</p>
+            {message.map((p, i) => <p key={i} className="font-display text-[1.05rem] leading-relaxed text-[#3a332b]">{p}</p>)}
+            <p className="whitespace-pre-line pt-1 text-sm font-medium text-[#6b5320]">{signoff}</p>
           </div>
-          <dl className="grid grid-cols-2 content-start gap-x-4 gap-y-3 rounded-2xl border border-[#e7dbc9] bg-white/70 p-5 text-sm">
+          <dl className="grid grid-cols-2 content-start gap-x-4 gap-y-3 rounded-2xl border border-[#e4e7ee] bg-white/70 p-5 text-sm">
             <Fact k={t("Guest")} v={note.guest.name} wide />
             <Fact k={t("Reservation")} v={note.reference} mono />
             <Fact k={t("Guests")} v={`${note.guests}`} />
@@ -109,16 +109,16 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
         {/* Summary of charges */}
         <section className={cn("break-inside-avoid", reveal)}>
           <Heading>{t("Summary of your stay")}</Heading>
-          <div className="overflow-hidden rounded-2xl border border-[#e7dbc9] bg-white/70">
-            <dl className="divide-y divide-[#e6e4e0] text-sm">
+          <div className="overflow-hidden rounded-2xl border border-[#e4e7ee] bg-white/70">
+            <dl className="divide-y divide-[#eef0f4] text-sm">
               {lines.map(([k, v, hint]) => (
                 <div key={k} className="flex items-baseline justify-between gap-4 px-5 py-2.5">
-                  <dt><span className="font-medium">{k}</span>{hint && <span className="ml-2 text-xs text-[#6e778a]">{hint}</span>}</dt>
+                  <dt><span className="font-medium">{k}</span>{hint && <span className="ml-2 text-xs text-[#9da3b0]">{hint}</span>}</dt>
                   <dd className="tabular-nums">{n(v)}</dd>
                 </div>
               ))}
             </dl>
-            <dl className="space-y-1.5 border-t border-[#e7dbc9] bg-[#eeece8]/70 px-5 py-4 text-sm">
+            <dl className="space-y-1.5 border-t border-[#e4e7ee] bg-[#f6efe2]/70 px-5 py-4 text-sm">
               <Row k={t("Subtotal")} v={n(note.subtotal)} />
               {note.discount > 0 && <Row k={t("Discount")} v={`− ${n(note.discount)}`} tone="text-emerald-700" />}
               {note.adjustments !== 0 && <Row k={t("Other adjustments")} v={`${note.adjustments < 0 ? "− " : "+ "}${n(Math.abs(note.adjustments))}`} />}
@@ -126,9 +126,9 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
               <Row k={t("Amount paid")} v={n(note.paid)} />
               {note.billedTo && <Row k={t("Settled by {name}", { name: note.billedTo.name })} v={n(note.billedTo.amount)} />}
             </dl>
-            <div className={cn("flex items-center justify-between gap-3 px-5 py-4", settled ? "bg-[#141c2f] text-white" : "bg-rose-50 text-rose-800")}>
-              <span className="flex items-center gap-2 text-sm font-semibold ">
-                {settled ? <><CheckCircle2 className="size-5 text-[#f3c278]" />{note.billedTo && note.paid === 0 ? t("Settled by {name}", { name: note.billedTo.name }) : t("Paid in full")}</> : t("Balance")}
+            <div className={cn("flex items-center justify-between gap-3 px-5 py-4", settled ? "bg-[#10172a] text-white" : "bg-rose-50 text-rose-800")}>
+              <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em]">
+                {settled ? <><CheckCircle2 className="size-5 text-[#ffbe6b]" />{note.billedTo && note.paid === 0 ? t("Settled by {name}", { name: note.billedTo.name }) : t("Paid in full")}</> : t("Balance")}
               </span>
               <span className="text-right leading-none"><span className="mr-1 text-xs opacity-60">{s.currency}</span><span className="text-2xl font-semibold tabular-nums">{n(note.balance)}</span></span>
             </div>
@@ -136,24 +136,24 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
         </section>
 
         {/* Welcome back */}
-        <section className={cn("break-inside-avoid overflow-hidden rounded-3xl bg-[#141c2f] text-white", reveal)}>
+        <section className={cn("break-inside-avoid overflow-hidden rounded-3xl bg-[#10172a] text-white", reveal)}>
           <div className="grid gap-6 p-6 sm:grid-cols-[1fr_auto] sm:p-7">
             <div>
-              <p className="text-xs font-semibold text-[#f3c278]">{s.hotelName}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#ffbe6b]">{s.hotelName}</p>
               <h2 className="mt-1 font-display text-2xl font-semibold">{s.thankYouPromoTitle || t(THANK_YOU_DEFAULTS.promoTitle)}</h2>
               <p className="mt-2 max-w-md text-sm text-white/70">{s.thankYouPromoText || t(THANK_YOU_DEFAULTS.promoText)}</p>
               <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {SERVICES.map(({ icon: I, label }) => (
-                  <li key={label} className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2 text-xs ring-1 ring-white/10"><I className="size-4 text-[#f3c278]" />{t(label)}</li>
+                  <li key={label} className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2 text-xs ring-1 ring-white/10"><I className="size-4 text-[#ffbe6b]" />{t(label)}</li>
                 ))}
               </ul>
               <p className="mt-5 text-sm text-white/85">{s.thankYouRebookText || t(THANK_YOU_DEFAULTS.rebookText)}</p>
-              {s.website && <p className="mt-1 text-base font-semibold text-[#f3c278]">{s.website.replace(/^https?:\/\//, "")}</p>}
+              {s.website && <p className="mt-1 text-base font-semibold text-[#ffbe6b]">{s.website.replace(/^https?:\/\//, "")}</p>}
             </div>
             {qr && (
-              <div className="flex flex-col items-center justify-center gap-2 self-center rounded-2xl bg-[#f7f7f5] p-4 text-center text-[#171c29]">
+              <div className="flex flex-col items-center justify-center gap-2 self-center rounded-2xl bg-[#fbf8f2] p-4 text-center text-[#172036]">
                 <span className="block size-[108px] [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
-                <span className="text-[12px] font-medium leading-tight text-[#605222]">{t.rich("Scan to book<l>your next stay</l>", { l: (c) => <><br />{c}</> })}</span>
+                <span className="text-[11px] font-medium leading-tight text-[#6b5320]">{t.rich("Scan to book<l>your next stay</l>", { l: (c) => <><br />{c}</> })}</span>
               </div>
             )}
           </div>
@@ -161,30 +161,30 @@ export async function ThankYouDocument({ note, s, preparedAt }: { note: StaySnap
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#e7dbc9] bg-[#eeece8] px-7 py-5 text-xs text-[#464b57] sm:px-10">
+      <footer className="border-t border-[#e4e7ee] bg-[#f6efe2] px-7 py-5 text-xs text-[#575e6d] sm:px-10">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-          {address && <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-[#9c6829]" />{address}</span>}
-          {s.phone && <span className="inline-flex items-center gap-1.5"><Phone className="size-3.5 text-[#9c6829]" />{s.phone}</span>}
-          {s.email && <span className="inline-flex items-center gap-1.5"><Mail className="size-3.5 text-[#9c6829]" />{s.email}</span>}
-          {s.website && <span className="inline-flex items-center gap-1.5"><Globe className="size-3.5 text-[#9c6829]" />{s.website}</span>}
+          {address && <span className="inline-flex items-center gap-1.5"><MapPin className="size-3.5 text-[#8c591a]" />{address}</span>}
+          {s.phone && <span className="inline-flex items-center gap-1.5"><Phone className="size-3.5 text-[#8c591a]" />{s.phone}</span>}
+          {s.email && <span className="inline-flex items-center gap-1.5"><Mail className="size-3.5 text-[#8c591a]" />{s.email}</span>}
+          {s.website && <span className="inline-flex items-center gap-1.5"><Globe className="size-3.5 text-[#8c591a]" />{s.website}</span>}
           {s.instagramUrl && <span>Instagram · {s.instagramUrl.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "")}</span>}
           {s.facebookUrl && <span>Facebook · {s.facebookUrl.replace(/^https?:\/\/(www\.)?facebook\.com\//, "").replace(/\/$/, "")}</span>}
           {s.tiktokUrl && <span>TikTok · {s.tiktokUrl.replace(/^https?:\/\/(www\.)?tiktok\.com\//, "").replace(/[/?].*$/, "")}</span>}
         </div>
-        <p className="mt-2 text-[11px] text-[#6e778a]">{t("Prepared {date} · reservation {reference}. Thank you for staying with us.", { date: at(preparedAt.toISOString(), t), reference: note.reference })}</p>
+        <p className="mt-2 text-[10px] text-[#9da3b0]">{t("Prepared {date} · reservation {reference}. Thank you for staying with us.", { date: at(preparedAt.toISOString(), t), reference: note.reference })}</p>
       </footer>
     </article>
   );
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 flex items-center gap-3 text-xs font-semibold text-[#9c6829]">{children}<span className="h-px flex-1 bg-[#e7dbc9]" /></h2>;
+  return <h2 className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8c591a]">{children}<span className="h-px flex-1 bg-[#e4e7ee]" /></h2>;
 }
 
 function Fact({ k, v, mono, wide }: { k: string; v: string; mono?: boolean; wide?: boolean }) {
   return (
     <div className={cn("min-w-0", wide && "col-span-2")}>
-      <dt className="text-xs font-semibold text-[#6e778a]">{k}</dt>
+      <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9da3b0]">{k}</dt>
       <dd className={cn("mt-0.5 truncate font-semibold", mono && "font-mono text-[13px]")}>{v}</dd>
     </div>
   );
@@ -192,18 +192,18 @@ function Fact({ k, v, mono, wide }: { k: string; v: string; mono?: boolean; wide
 
 function Card({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-2xl border border-[#e7dbc9] bg-white/70 px-4 py-3.5">
-      <p className="text-xs font-semibold text-[#6e778a]">{label}</p>
+    <div className="rounded-2xl border border-[#e4e7ee] bg-white/70 px-4 py-3.5">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9da3b0]">{label}</p>
       <p className="mt-1 text-[15px] font-semibold leading-snug">{value}</p>
-      {sub && <p className="mt-0.5 text-xs text-[#6e778a]">{sub}</p>}
+      {sub && <p className="mt-0.5 text-xs text-[#9da3b0]">{sub}</p>}
     </div>
   );
 }
 
 function Row({ k, v, strong, tone }: { k: string; v: string; strong?: boolean; tone?: string }) {
   return (
-    <div className={cn("flex justify-between gap-3", strong && "border-t border-[#e7dbc9] pt-1.5 text-base font-semibold")}>
-      <dt className={strong ? "" : "text-[#525866]"}>{k}</dt>
+    <div className={cn("flex justify-between gap-3", strong && "border-t border-[#e4e7ee] pt-1.5 text-base font-semibold")}>
+      <dt className={strong ? "" : "text-[#6b6157]"}>{k}</dt>
       <dd className={cn("tabular-nums", tone)}>{v}</dd>
     </div>
   );

@@ -220,7 +220,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
       {/* Title and period */}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="staff-title">{title}</h1>
+          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{title}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{heading}</p>
         </div>
         {staffView
@@ -235,10 +235,10 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
       {/* Hotel and restaurant money, each on its own — tap one to see only its payments */}
       {split && (() => {
         const parts = [
-          { key: "", label: t("Everything"), sub: t("Hotel and restaurant"), amount: split.collected, icon: Wallet, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)" },
-          { key: "rooms", label: t("Hotel · rooms & bookings"), sub: t("Stays, bookings, room bills"), amount: bySrc("ROOMS"), icon: BedDouble, tone: "bg-sky-500/15 text-sky-700" },
-          { key: "restaurant", label: t("Restaurant & bar"), sub: t("Food and drinks"), amount: bySrc("RESTAURANT"), icon: UtensilsCrossed, tone: "bg-emerald-500/15 text-emerald-700" },
-          ...(bySrc("SALES") > 0 || src === "SALES" ? [{ key: "sales", label: t("Other sales"), sub: t("Sold at the desk"), amount: bySrc("SALES"), icon: Store, tone: "bg-violet-500/15 text-violet-700" }] : []),
+          { key: "", label: t("Everything"), sub: t("Hotel and restaurant"), amount: split.collected, icon: Wallet, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.84_0.11_82)]" },
+          { key: "rooms", label: t("Hotel · rooms & bookings"), sub: t("Stays, bookings, room bills"), amount: bySrc("ROOMS"), icon: BedDouble, tone: "bg-sky-500/15 text-sky-300" },
+          { key: "restaurant", label: t("Restaurant & bar"), sub: t("Food and drinks"), amount: bySrc("RESTAURANT"), icon: UtensilsCrossed, tone: "bg-emerald-500/15 text-emerald-300" },
+          ...(bySrc("SALES") > 0 || src === "SALES" ? [{ key: "sales", label: t("Other sales"), sub: t("Sold at the desk"), amount: bySrc("SALES"), icon: Store, tone: "bg-violet-500/15 text-violet-300" }] : []),
         ];
         const on = (k: string) => (k ? SRC_KEY[k] === src : !src);
         return (
@@ -252,7 +252,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block truncate text-xs font-semibold text-muted-foreground">{x.label}</span>
                     <span className="block truncate text-lg font-semibold tabular-nums">{formatTZS(x.amount)}</span>
-                    <span className="block truncate text-[12px] text-muted-foreground">{x.key && split.collected > 0 ? `${Math.round((x.amount / split.collected) * 100)}% · ` : ""}{x.sub}</span>
+                    <span className="block truncate text-[11px] text-muted-foreground">{x.key && split.collected > 0 ? `${Math.round((x.amount / split.collected) * 100)}% · ` : ""}{x.sub}</span>
                   </span>
                 </Link>
               );
@@ -266,8 +266,8 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
         <div className="flex flex-col rounded-3xl border border-border/70 bg-card p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                <span className="grid size-7 place-items-center rounded-lg bg-emerald-500/15 text-emerald-700 [&_svg]:size-3.5"><Banknote /></span>
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="grid size-7 place-items-center rounded-lg bg-emerald-500/15 text-emerald-300 [&_svg]:size-3.5"><Banknote /></span>
                 {device ? t("The restaurant collected") : mine ? t("You collected") : who ? t("{name} collected", { name: who }) : t("Collected")}
               </p>
               <p className="mt-3 text-4xl font-semibold leading-none tracking-tight tabular-nums">{formatTZS(tot.collected)}</p>
@@ -279,7 +279,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
 
           {tot.byAccount.length > 0 ? (
             <div className="mt-5">
-              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Into which account")}</p>
+              <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Into which account")}</p>
               <div className="flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={tot.byAccount.map((a) => `${t(a.name)} ${share(a.amount)}%`).join(", ")}>
                 {tot.byAccount.map((a) => <span key={a.name} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${Math.max(2, share(a.amount))}%`, background: accountTone(a.name) }} />)}
               </div>
@@ -296,7 +296,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
           ) : null}
           {tot.byKind.length > 0 ? (
             <div className="mt-auto pt-5">
-              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("How it was paid")}</p>
+              <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("How it was paid")}</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
                 {tot.byKind.map((k) => {
                   const Icon = /cash/i.test(k.name) ? Banknote : /card/i.test(k.name) ? CreditCard : /bank/i.test(k.name) ? Landmark : /mobile/i.test(k.name) ? Smartphone : Wallet;
@@ -304,9 +304,9 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
                     <div key={k.name} className="flex items-center gap-2.5 rounded-2xl bg-muted/40 px-3 py-2.5 ring-1 ring-inset ring-border/60">
                       <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-background/60 text-muted-foreground [&_svg]:size-4"><Icon /></span>
                       <span className="min-w-0 leading-tight">
-                        <span className="block truncate text-[12px] text-muted-foreground">{t(k.name)}</span>
+                        <span className="block truncate text-[11px] text-muted-foreground">{t(k.name)}</span>
                         <span className="block text-sm font-semibold tabular-nums">{k.amount.toLocaleString("en-US")}</span>
-                        <span className="block text-[12px] tabular-nums text-muted-foreground">{t("{pct}% of it", { pct: share(k.amount) })}</span>
+                        <span className="block text-[11px] tabular-nums text-muted-foreground">{t("{pct}% of it", { pct: share(k.amount) })}</span>
                       </span>
                     </div>
                   );
@@ -322,20 +322,20 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
 
         <div className="grid grid-cols-2 gap-3">
           {restaurant && onlineT && (!collectorId || onlineT.count > 0 || onlineT.notReceived > 0) ? (
-            <Stat icon={Smartphone} tone="bg-sky-500/15 text-sky-700" label={t("Paid by phone")} value={formatTZS(onlineT.amount)}
+            <Stat icon={Smartphone} tone="bg-sky-500/15 text-sky-300" label={t("Paid by phone")} value={formatTZS(onlineT.amount)}
               sub={onlineT.count || onlineT.notReceived
-                ? <>{t.plural(onlineT.count, "{n} order", "{n} orders")} · {t("automatic")}{onlineT.notReceived ? <span className="text-rose-700"> · {t("{n} not received", { n: onlineT.notReceived })}</span> : null}</>
+                ? <>{t.plural(onlineT.count, "{n} order", "{n} orders")} · {t("automatic")}{onlineT.notReceived ? <span className="text-rose-300"> · {t("{n} not received", { n: onlineT.notReceived })}</span> : null}</>
                 : t("None in this period")} />
           ) : <Stat icon={RotateCcw} tone="bg-muted text-muted-foreground" label={t("Refunds given")} value={formatTZS(tot.refunds)} sub={tot.refundCount ? t.plural(tot.refundCount, "{n} refund", "{n} refunds") : t("None")} />}
           {open
-            ? <Stat icon={Clock} tone="bg-amber-500/15 text-amber-700" label={t("Still to collect")} value={formatTZS(open.toCollect.amount)} href={tab({ view: "collect" })}
+            ? <Stat icon={Clock} tone="bg-amber-500/15 text-amber-300" label={t("Still to collect")} value={formatTZS(open.toCollect.amount)} href={tab({ view: "collect" })}
                 sub={open.toCollect.count ? `${t.plural(open.toCollect.count, "{n} open order", "{n} open orders")} · ${t("any day")}` : t("Nothing open")} />
-            : <Stat icon={Wallet} tone="bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)" label={t("Showing")} value={sources.length === ALL_SOURCES.length ? t("Every source") : sources.map((x) => t(SOURCE_LABEL[x])).join(" · ")} sub={staffView ? t("Tap Hotel or Restaurant above") : t("Change it with Source below")} />}
+            : <Stat icon={Wallet} tone="bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.84_0.11_82)]" label={t("Showing")} value={sources.length === ALL_SOURCES.length ? t("Every source") : sources.map((x) => t(SOURCE_LABEL[x])).join(" · ")} sub={staffView ? t("Tap Hotel or Restaurant above") : t("Change it with Source below")} />}
           {restaurant
-            ? <Stat icon={BedDouble} tone="bg-violet-500/15 text-violet-700" label={t("On room bills")} value={formatTZS(tot.roomCharges)}
+            ? <Stat icon={BedDouble} tone="bg-violet-500/15 text-violet-300" label={t("On room bills")} value={formatTZS(tot.roomCharges)}
                 sub={accountId || methodId ? t("Not for one account") : tot.roomOrders ? `${t.plural(tot.roomOrders, "{n} order", "{n} orders")} · ${t("paid at check-out")}` : t("None in this period")} />
-            : <Stat icon={Wallet} tone="bg-emerald-500/15 text-emerald-700" label={t("Kept after refunds")} value={formatTZS(tot.net)} sub={t.plural(tot.payments, "{n} payment", "{n} payments")} />}
-          <Stat icon={Undo2} tone="bg-rose-500/15 text-rose-700" label={t("Reversed")} value={formatTZS(tot.reversed)} href={tot.reversedCount ? tab({ status: "REVERSED" }) : undefined}
+            : <Stat icon={Wallet} tone="bg-emerald-500/15 text-emerald-300" label={t("Kept after refunds")} value={formatTZS(tot.net)} sub={t.plural(tot.payments, "{n} payment", "{n} payments")} />}
+          <Stat icon={Undo2} tone="bg-rose-500/15 text-rose-300" label={t("Reversed")} value={formatTZS(tot.reversed)} href={tot.reversedCount ? tab({ status: "REVERSED" }) : undefined}
             sub={tot.reversedCount ? `${t.plural(tot.reversedCount, "{n} payment", "{n} payments")} · ${t("not counted")}` : t("None")} />
         </div>
       </section>
@@ -344,7 +344,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
       {awaiting && awaiting.count > 0 && (
         <section aria-labelledby="awaiting-title" className="rounded-3xl border border-sky-500/30 bg-sky-500/[0.06] p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 id="awaiting-title" className="flex items-center gap-2 font-semibold"><Smartphone className="size-4 text-sky-700" />{t("Paid online · not checked in yet")}</h2>
+            <h2 id="awaiting-title" className="flex items-center gap-2 font-semibold"><Smartphone className="size-4 text-sky-400" />{t("Paid online · not checked in yet")}</h2>
             <p className="text-sm tabular-nums"><span className="font-semibold">{formatTZS(awaiting.amount)}</span> <span className="text-muted-foreground">· {t.plural(awaiting.count, "{n} payment", "{n} payments")}</span></p>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{t("Guests paid by mobile money before arriving. It goes into your collections when you check them in.")}</p>
@@ -354,7 +354,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
           </ul>
           {awaiting.rows.length > 5 && (
             <details className="group mt-2">
-              <summary className="inline-flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-sky-700 hover:bg-sky-500/10 [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-xl px-3 text-sm font-medium text-sky-300 hover:bg-sky-500/10 [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">{t("View {n} more", { n: awaiting.rows.length - 5 })}</span><span className="hidden group-open:inline">{t("Show fewer")}</span>
               </summary>
               <ul className="mt-2 divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/60 bg-card">
@@ -370,15 +370,15 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
       {recentOnly && !mobileView && phonePaid.length > 0 && (
         <section aria-labelledby="phone-paid-title" className="rounded-3xl border border-emerald-500/25 bg-emerald-500/[0.05] p-4 sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 id="phone-paid-title" className="flex items-center gap-2 font-semibold"><Smartphone className="size-4 text-emerald-700" />{t("Paid by phone · last {days} days", { days: RECENT_DAYS })}</h2>
-            <p className="text-sm tabular-nums"><span className="font-semibold text-emerald-700">{formatTZS(phonePaid.reduce((sum, r) => sum + r.amount, 0))}</span> <span className="text-muted-foreground">· {t.plural(phonePaid.length, "{n} payment", "{n} payments")}</span></p>
+            <h2 id="phone-paid-title" className="flex items-center gap-2 font-semibold"><Smartphone className="size-4 text-emerald-400" />{t("Paid by phone · last {days} days", { days: RECENT_DAYS })}</h2>
+            <p className="text-sm tabular-nums"><span className="font-semibold text-emerald-300">{formatTZS(phonePaid.reduce((sum, r) => sum + r.amount, 0))}</span> <span className="text-muted-foreground">· {t.plural(phonePaid.length, "{n} payment", "{n} payments")}</span></p>
           </div>
           <ul className="mt-3 divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/60 bg-card">
             {phonePaid.slice(0, 5).map((r) => <PhonePaidLine key={r.id} r={r} timezone={settings.timezone} />)}
           </ul>
           {phonePaid.length > 5 && (
             <details className="group mt-2">
-              <summary className="inline-flex h-9 cursor-pointer list-none items-center rounded-xl px-3 text-sm font-medium text-emerald-700 hover:bg-emerald-500/10 [&::-webkit-details-marker]:hidden">
+              <summary className="inline-flex h-9 cursor-pointer list-none items-center rounded-xl px-3 text-sm font-medium text-emerald-300 hover:bg-emerald-500/10 [&::-webkit-details-marker]:hidden">
                 <span className="group-open:hidden">{t("View {n} more", { n: phonePaid.length - 5 })}</span><span className="hidden group-open:inline">{t("Show fewer")}</span>
               </summary>
               <ul className="mt-2 divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/60 bg-card">
@@ -399,8 +399,8 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
                   x.on ? "bg-[oklch(0.72_0.12_80/0.14)] text-foreground ring-1 ring-inset ring-[oklch(0.75_0.12_80/0.45)]" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
                 {x.tone && <span className={cn("size-1.5 rounded-full", x.tone)} />}
                 {x.label}
-                <span className={cn("rounded-full px-1.5 text-[12px] font-semibold tabular-nums", x.on ? "bg-background/60 text-foreground" : "bg-muted",
-                  x.key === "confirm" && x.count > 0 && "bg-amber-500/15 text-amber-700")}>{x.count}</span>
+                <span className={cn("rounded-full px-1.5 text-[11px] font-semibold tabular-nums", x.on ? "bg-background/60 text-foreground" : "bg-muted",
+                  x.key === "confirm" && x.count > 0 && "bg-amber-500/15 text-amber-300")}>{x.count}</span>
               </Link>
             ))}
           </div>
@@ -429,7 +429,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
         <>
           {status !== "TO_CONFIRM" && online.length > 0 && (
             <Link href={tab({ status: "TO_CONFIRM" })} className="group flex items-center gap-3 rounded-2xl border border-sky-500/30 bg-sky-500/[0.07] px-4 py-2.5 text-sm transition-colors hover:bg-sky-500/12">
-              <ShieldCheck className="size-4 shrink-0 text-sky-700" />
+              <ShieldCheck className="size-4 shrink-0 text-sky-600 dark:text-sky-300" />
               <span className="min-w-0 flex-1"><span className="font-semibold">{t.plural(online.length, "{n} online payment to check", "{n} online payments to check")} · {formatTZS(onlineAmount)}</span><span className="text-muted-foreground"> — {t("paid by LIPA, not counted until confirmed")}</span></span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5" />
             </Link>
@@ -439,7 +439,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
               <header className="border-b border-border/60 bg-sky-500/[0.06] px-4 py-2.5">
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="text-sm font-semibold">{t("Paid online — check the account")}<span className="ml-2 text-xs font-normal text-muted-foreground">{t.plural(online.length, "{n} order", "{n} orders")} · {t("open now, any day")}</span></p>
-                  <p className="text-sm font-semibold tabular-nums text-sky-700">{formatTZS(onlineAmount)}</p>
+                  <p className="text-sm font-semibold tabular-nums text-sky-700 dark:text-sky-300">{formatTZS(onlineAmount)}</p>
                 </div>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {t("The customer paid by LIPA and sent proof. Confirm only once the money is in the account — a new order is accepted after that. Not in? Decline the order on the board. Money paid at the Counter needs no check.")}
@@ -455,7 +455,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
             {servedById && (supervisor || takesRoomMoney) && src !== "RESTAURANT" ? ` · ${t("restaurant only — rooms and other sales have no waiter")}` : ""}
           </p>}
           {queueNote && (
-            <p className="rounded-2xl border border-amber-500/25 bg-amber-500/8 px-4 py-2.5 text-xs text-amber-900">
+            <p className="rounded-2xl border border-amber-500/25 bg-amber-500/8 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
               {t("Every restaurant payment waiting for confirmation — whoever recorded it. Confirm one once the money is in its account; until then it is not counted as paid.")}
             </p>
           )}
@@ -468,7 +468,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/staf
             <section key={d.day} className="overflow-hidden rounded-3xl border border-border/70 bg-card">
               <header className="flex items-baseline justify-between gap-2 border-b border-border/60 bg-muted/30 px-4 py-2.5">
                 <p className="text-sm font-semibold">{t.date(d.day, true)}<span className="ml-2 text-xs font-normal text-muted-foreground">{t.plural(d.rows.length, "{n} payment", "{n} payments")}</span></p>
-                <p className={cn("text-sm font-semibold tabular-nums", status === "TO_CONFIRM" ? "text-amber-700" : "text-emerald-700")}>{formatTZS(d.total)}</p>
+                <p className={cn("text-sm font-semibold tabular-nums", status === "TO_CONFIRM" ? "text-amber-700 dark:text-amber-300" : "text-emerald-600 dark:text-emerald-400")}>{formatTZS(d.total)}</p>
               </header>
               <ul className="divide-y divide-border/50">
                 {d.rows.map((r) => <PaymentRow key={`${r.source}-${r.id}`} r={r} meId={user.id} confirm={confirms} waiters={waiterRows} collector={!staffView} />)}
@@ -504,22 +504,22 @@ async function ToCollect({ open, rows, today, servedById, link, confirmHref }: {
       <section className="rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><Clock className="size-3.5 text-amber-700" />{t("Still to collect")}</p>
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"><Clock className="size-3.5 text-amber-500" />{t("Still to collect")}</p>
             <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{formatTZS(open.toCollect.amount)}</p>
             <p className="text-xs text-muted-foreground">
               {t.plural(open.toCollect.count, "{n} order not paid yet — not on a room bill", "{n} orders not paid yet — not on a room bill")}
-              {open.online.count > 0 && <> · <Link href={confirmHref} className="font-medium text-sky-700 underline-offset-2 hover:underline">{t("{amount} paid online, to check ({orders})", { amount: formatTZS(open.online.amount), orders: t.plural(open.online.count, "{n} order", "{n} orders") })}</Link></>}
+              {open.online.count > 0 && <> · <Link href={confirmHref} className="font-medium text-sky-700 underline-offset-2 hover:underline dark:text-sky-300">{t("{amount} paid online, to check ({orders})", { amount: formatTZS(open.online.amount), orders: t.plural(open.online.count, "{n} order", "{n} orders") })}</Link></>}
             </p>
           </div>
         </div>
         {open.byWaiter.length > 0 && (
           <div className="mt-4">
-            <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{t("By waiter serving")}</p>
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("By waiter serving")}</p>
             <div className="flex flex-wrap gap-1.5">
-              {servedById && <Link href={link({ served: "", page: "" })} className="rounded-md border border-border/80 bg-background/50 px-2.5 py-1 text-[12px] font-medium hover:bg-muted">{t("Every waiter")}</Link>}
+              {servedById && <Link href={link({ served: "", page: "" })} className="rounded-full border border-border/80 bg-background/50 px-2.5 py-1 text-[11px] font-medium hover:bg-muted">{t("Every waiter")}</Link>}
               {open.byWaiter.map((w) => (
                 <Link key={w.id} href={link({ served: w.id, page: "" })}
-                  className={cn("rounded-md border px-2.5 py-1 text-[12px] font-medium tabular-nums transition-colors",
+                  className={cn("rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors",
                     servedById === w.id ? "border-[oklch(0.72_0.11_80)] bg-[oklch(0.84_0.11_82)]/20 text-foreground" : "border-border/80 bg-background/50 hover:bg-muted",
                     w.id === NO_WAITER && "text-muted-foreground")}>
                   {w.id === NO_WAITER ? t("No waiter") : w.name} · {t.plural(w.orders, "{n} order", "{n} orders")} · {formatTZS(w.amount)}
@@ -536,7 +536,7 @@ async function ToCollect({ open, rows, today, servedById, link, confirmHref }: {
           <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
             <header className="flex items-baseline justify-between gap-2 border-b border-border/60 bg-muted/30 px-4 py-2.5">
               <p className="text-sm font-semibold">{t("Open orders")}<span className="ml-2 text-xs font-normal text-muted-foreground">{t.plural(rows.length, "{n} order", "{n} orders")} · {t("oldest first")}</span></p>
-              <p className="text-sm font-semibold tabular-nums text-amber-700">{formatTZS(rows.reduce((s, r) => s + r.due, 0))}</p>
+              <p className="text-sm font-semibold tabular-nums text-amber-700 dark:text-amber-300">{formatTZS(rows.reduce((s, r) => s + r.due, 0))}</p>
             </header>
             <ul className="divide-y divide-border/50">
               {rows.map((r) => <ToCollectLine key={r.id} r={r} today={today} />)}
@@ -555,7 +555,7 @@ function Stat({ icon: Icon, tone, label, value, sub, href }: { icon: typeof Wall
         <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl [&_svg]:size-4", tone)}><Icon /></span>
         {href && <ArrowUpRight className="size-4 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />}
       </div>
-      <p className="mt-3 truncate text-xs font-semibold text-muted-foreground">{label}</p>
+      <p className="mt-3 truncate text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
       <p className="mt-1 text-lg font-semibold leading-tight tracking-tight tabular-nums [overflow-wrap:anywhere] sm:text-xl">{value}</p>
       <div className="mt-0.5 truncate text-xs text-muted-foreground">{sub}</div>
     </>
@@ -565,7 +565,7 @@ function Stat({ icon: Icon, tone, label, value, sub, href }: { icon: typeof Wall
 }
 
 /** The accounts' colours, one each in the order the summary lists them (several accounts never share one). */
-const ACCOUNT_TONES = ["oklch(0.785 0.11 74)", "oklch(0.72 0.12 230)", "oklch(0.74 0.13 160)", "oklch(0.7 0.13 300)", "oklch(0.72 0.14 25)", "oklch(0.78 0.1 120)", "oklch(0.72 0.08 200)", "oklch(0.75 0.12 340)"];
+const ACCOUNT_TONES = ["oklch(0.8 0.12 82)", "oklch(0.72 0.12 230)", "oklch(0.74 0.13 160)", "oklch(0.7 0.13 300)", "oklch(0.72 0.14 25)", "oklch(0.78 0.1 120)", "oklch(0.72 0.08 200)", "oklch(0.75 0.12 340)"];
 
 /** One guest who paid by mobile money before arriving: who, the booking and room, when it was paid — and Check in. */
 async function AwaitingLine({ a, checkIn }: { a: Awaited<ReturnType<typeof paidOnlineAwaitingCheckIn>>["rows"][number]; checkIn: boolean }) {
@@ -578,7 +578,7 @@ async function AwaitingLine({ a, checkIn }: { a: Awaited<ReturnType<typeof paidO
         <span className="block truncate text-sm font-semibold">{a.guest} <span className="font-normal text-muted-foreground">· {a.reference}</span></span>
         <span className="block truncate text-xs text-muted-foreground">{room}{a.arrival ? ` · ${t("arrives {date}", { date: t.date(a.arrival) })}` : ""} · {t("paid {time}", { time: t.dateTime(a.paidAt) })}{a.balance > 0 ? ` · ${t("{amount} still owed", { amount: formatTZS(a.balance) })}` : ` · ${t("fully paid")}`}</span>
       </span>
-      <span className="text-sm font-semibold tabular-nums text-sky-700">{formatTZS(a.amount)}</span>
+      <span className="text-sm font-semibold tabular-nums text-sky-300">{formatTZS(a.amount)}</span>
       {checkIn && <Link href={`/staff/check-in?id=${a.reservationId}#workspace`} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-medium hover:bg-muted">{t("Check in")}<ArrowRight className="size-3.5" /></Link>}
     </li>
   );
@@ -593,8 +593,8 @@ async function PhonePaidLine({ r, timezone }: { r: Awaited<ReturnType<typeof onl
         <span className="block truncate text-sm font-semibold">{r.href ? <Link href={r.href} className="underline-offset-2 hover:underline">{said(t, r.what)}</Link> : said(t, r.what)}<span className="font-normal text-muted-foreground"> · {r.customer ?? t("Customer")}</span></span>
         <span className="block truncate text-xs text-muted-foreground">{t("paid {time}", { time: t.dateTime(r.paidAt ?? r.at, timezone) })} · {r.by === "Customer, online" ? t("from the customer's phone") : t("sent by {name}", { name: r.by === "Staff" ? t("Staff") : r.by })}</span>
       </span>
-      <span className="text-sm font-semibold tabular-nums text-emerald-700">{formatTZS(r.amount)}</span>
-      <span className="rounded-md bg-emerald-500/12 px-2 py-0.5 text-[12px] font-semibold text-emerald-700">{t("Paid")}</span>
+      <span className="text-sm font-semibold tabular-nums text-emerald-300">{formatTZS(r.amount)}</span>
+      <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">{t("Paid")}</span>
     </li>
   );
 }

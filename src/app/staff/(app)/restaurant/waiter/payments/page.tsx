@@ -33,7 +33,7 @@ export default async function MyPaymentsPage({ searchParams }: PageProps<"/staff
     <div className="w-full space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 px-1">
         <div>
-          <h1 className="staff-title">{t("Collections")}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("Collections")}</h1>
           <p className="text-sm text-muted-foreground">{!shift ? t("Today") : shift.open ? t("This shift — since {time}", { time: shift.since }) : t("Shift {from} → {to}", { from: shift.since, to: shift.until })}</p>
         </div>
         <p className="text-xs text-muted-foreground">{t("The Counter records every payment.")}</p>
@@ -43,7 +43,7 @@ export default async function MyPaymentsPage({ searchParams }: PageProps<"/staff
         {counts.map((c) => (
           <li key={c.label} className="min-w-0 px-2 py-2.5 text-center sm:px-4 sm:py-3 sm:text-left">
             <p className="text-xl font-semibold tabular-nums sm:text-2xl">{c.value}</p>
-            <p className="flex items-center justify-center gap-1.5 truncate text-[12px] text-muted-foreground sm:justify-start"><span className={`size-1.5 shrink-0 rounded-full ${c.dot}`} />{c.label}</p>
+            <p className="flex items-center justify-center gap-1.5 truncate text-[11px] text-muted-foreground sm:justify-start"><span className={`size-1.5 shrink-0 rounded-full ${c.dot}`} />{c.label}</p>
           </li>
         ))}
       </ul>

@@ -75,7 +75,7 @@ export function ItemForm({ setup, item, onDone, inline, defaultDepartmentId }: {
         {item && <label className="inline-flex items-center gap-2"><input type="checkbox" checked={f.isActive} onChange={(e) => set("isActive", e.target.checked)} className="size-4 accent-[oklch(0.7_0.12_76)]" />{t("In use (switch off to hide it)")}</label>}
       </div>
       <GoldButton pending={pending} disabled={!f.name.trim() || !f.categoryId || !f.departmentId} onClick={go} className="w-full">{item ? t("Save changes") : t.ctx("stock", "Add item")}</GoldButton>
-      {item && <p className="text-[12px] text-muted-foreground">{t("Every change is kept in the audit history with the old and new value.")}</p>}
+      {item && <p className="text-[11px] text-muted-foreground">{t("Every change is kept in the audit history with the old and new value.")}</p>}
     </div>
   );
 }

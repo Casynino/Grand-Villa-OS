@@ -29,9 +29,9 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
           [t("To collect"), formatTZS(s.totalOutstanding), t("{amount} for nights so far", { amount: formatTZS(s.totalOwedSoFar) })],
         ].map(([k, v, h], i) => (
           <div key={k} className={cn("bg-card px-4 py-3", i === 3 && s.totalOutstanding > 0 && "bg-rose-500/[0.06]")}>
-            <p className="text-[12px] text-muted-foreground">{k}</p>
-            <p className={cn("text-lg font-semibold tabular-nums", i === 3 && s.totalOutstanding > 0 && "text-rose-700")}>{v}</p>
-            <p className="text-[11px] text-muted-foreground">{h}</p>
+            <p className="text-[11px] text-muted-foreground">{k}</p>
+            <p className={cn("text-lg font-semibold tabular-nums", i === 3 && s.totalOutstanding > 0 && "text-rose-600 dark:text-rose-400")}>{v}</p>
+            <p className="text-[10px] text-muted-foreground">{h}</p>
           </div>
         ))}
       </div>
@@ -40,7 +40,7 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
       ) : (
         <ShowRows show={show ?? b.owing.length} total={b.owing.length} className="overflow-x-auto">
           <table data-stack className="w-full min-w-[760px] text-sm">
-            <thead data-head className="text-left text-[12px] text-muted-foreground [&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:bg-card">
+            <thead data-head className="text-left text-[11px] uppercase tracking-wider text-muted-foreground [&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:bg-card">
               <tr className="border-y border-border/70">
                 <th className="px-4 py-2 font-medium">{t("Room")}</th><th className="px-2 py-2 font-medium">{t("Guest")}</th>
                 {!compact && <><th className="px-2 py-2 font-medium">{t("Check-in")}</th><th className="px-2 py-2 font-medium">{t("Check-out")}</th></>}
@@ -56,13 +56,13 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
                   <td className="px-4 py-2.5 font-semibold tabular-nums">{x.rooms.join(", ")}</td>
                   <td className="px-2 py-2.5">
                     <Link href={`/staff/reservations/${x.reservationId}`} className="font-medium hover:underline">{x.guest}</Link>
-                    <span className={cn("ml-2 rounded-md px-2 py-px text-[11px] font-semibold", PAYMENT_STATUS_META[x.status].className)}>{t(PAYMENT_STATUS_META[x.status].label)}</span>
+                    <span className={cn("ml-2 rounded-full px-2 py-px text-[10px] font-semibold", PAYMENT_STATUS_META[x.status].className)}>{t(PAYMENT_STATUS_META[x.status].label)}</span>
                   </td>
                   {!compact && <><td className="px-2 py-2.5 text-xs">{t.date(x.arrival)}</td><td className="px-2 py-2.5 text-xs">{t.date(x.departure)}</td></>}
                   <td className="px-2 py-2.5 text-right tabular-nums">{x.total.toLocaleString("en-US")}</td>
                   <td className="px-2 py-2.5 text-right tabular-nums">{x.paid.toLocaleString("en-US")}</td>
-                  <td className="px-2 py-2.5 text-right font-semibold tabular-nums text-rose-700">{x.outstanding.toLocaleString("en-US")}
-                    {x.owedSoFar !== x.outstanding && <span className="block text-[11px] font-normal text-muted-foreground">{t("{amount} so far", { amount: x.owedSoFar.toLocaleString("en-US") })}</span>}
+                  <td className="px-2 py-2.5 text-right font-semibold tabular-nums text-rose-600 dark:text-rose-400">{x.outstanding.toLocaleString("en-US")}
+                    {x.owedSoFar !== x.outstanding && <span className="block text-[10px] font-normal text-muted-foreground">{t("{amount} so far", { amount: x.owedSoFar.toLocaleString("en-US") })}</span>}
                   </td>
                   {!compact && <><td className="px-2 py-2.5 text-right tabular-nums">{x.daysStaying}</td><td className="px-2 py-2.5 text-xs text-muted-foreground">{x.lastPayment ? t.dateTime(x.lastPayment) : t("none yet")}</td></>}
                   <td className="px-4 py-2.5 text-right">
@@ -76,7 +76,7 @@ export async function GuestsOwing({ b, canPay, compact, show, methods }: { b: In
                 </tr>
               ))}
             </tbody>
-            <tfoot data-foot className="[&_td]:sticky [&_td]:bottom-0 [&_td]:bg-card [&_td]:shadow-[inset_0_1px_0_var(--border)]"><tr className="border-t border-border/70 font-semibold"><td className="px-4 py-2" colSpan={compact ? 4 : 6}>{t("Total outstanding")}</td><td className="px-2 py-2 text-right tabular-nums text-rose-700">{s.totalOutstanding.toLocaleString("en-US")}</td><td colSpan={compact ? 1 : 3} /></tr></tfoot>
+            <tfoot data-foot className="[&_td]:sticky [&_td]:bottom-0 [&_td]:bg-card [&_td]:shadow-[inset_0_1px_0_var(--border)]"><tr className="border-t border-border/70 font-semibold"><td className="px-4 py-2" colSpan={compact ? 4 : 6}>{t("Total outstanding")}</td><td className="px-2 py-2 text-right tabular-nums text-rose-600 dark:text-rose-400">{s.totalOutstanding.toLocaleString("en-US")}</td><td colSpan={compact ? 1 : 3} /></tr></tfoot>
           </table>
         </ShowRows>
       )}

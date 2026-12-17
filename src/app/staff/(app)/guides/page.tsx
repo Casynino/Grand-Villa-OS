@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import { BookOpen, FileText } from "lucide-react";
 import { requireUser } from "@/server/auth";
 import { getT } from "@/i18n/server";
 import { staffHome } from "@/lib/staff-home";
@@ -40,8 +40,9 @@ export default async function GuideBooksPage() {
   return (
     <div className="space-y-6">
       <header className="flex items-start gap-4">
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400" aria-hidden><BookOpen className="size-6" /></span>
         <div className="min-w-0">
-          <h1 className="staff-title">{access.all ? t("Guide books") : rows.length === 1 ? t("Your guide book") : t("Your guide books")}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{access.all ? t("Guide books") : rows.length === 1 ? t("Your guide book") : t("Your guide books")}</h1>
           <p className="mt-1 text-sm text-muted-foreground sm:text-base">
             {access.all ? t("One book for each department. Download a book or share it with the staff it is for.") : t("Download it to keep, or open it to read and print.")}
           </p>
@@ -49,7 +50,7 @@ export default async function GuideBooksPage() {
       </header>
 
       {isDeveloper && ready && <UploadBooks />}
-      {!ready && <p role="status" className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-800">{t("The file storage is not set up on this computer, so the books cannot be listed here. They are on the live site.")}</p>}
+      {!ready && <p role="status" className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">{t("The file storage is not set up on this computer, so the books cannot be listed here. They are on the live site.")}</p>}
       {ready && stored === null && <p role="status" className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">{t("This could not be read just now.")}</p>}
 
       {rows.length === 0 && (

@@ -58,12 +58,12 @@ export function RoomCards({ rows, period, days }: { rows: RoomRow[]; period: str
       {sort === "floor" && (
         <div className="flex flex-wrap gap-1.5">
           <button type="button" onClick={() => setOnly(null)} aria-pressed={!only}
-            className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors", !only ? "border-transparent bg-foreground text-background" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
+            className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors", !only ? "border-transparent bg-foreground text-background" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
             {t("All")}<span className="tabular-nums opacity-70">{rows.length}</span>
           </button>
           {states.map(({ k, count }) => (
             <button key={k} type="button" onClick={() => setOnly(only === k ? null : k)} aria-pressed={only === k}
-              className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors", only === k ? "border-foreground/30 bg-muted text-foreground" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
+              className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors", only === k ? "border-foreground/30 bg-muted text-foreground" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
               <span className={cn("size-2 rounded-full", CARD_META[k].dot)} />{t(CARD_META[k].label)}<span className="tabular-nums opacity-70">{count}</span>
             </button>
           ))}
@@ -75,7 +75,7 @@ export function RoomCards({ rows, period, days }: { rows: RoomRow[]; period: str
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
             <p className="text-sm font-semibold">{f.key === "·" ? t("Other rooms") : t("Floor {floor}", { floor: f.key })} <span className="font-normal text-muted-foreground">· {t.plural(f.rooms.length, "{n} room", "{n} rooms")}</span></p>
             <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
-              <span>{t.rich("<b>{amount}</b> earned", { b: (c) => <strong className={cn("font-semibold tabular-nums", f.income ? "text-emerald-700" : "text-foreground")}>{c}</strong> }, { amount: n(f.income) })}</span>
+              <span>{t.rich("<b>{amount}</b> earned", { b: (c) => <strong className={cn("font-semibold tabular-nums", f.income ? "text-emerald-600 dark:text-emerald-400" : "text-foreground")}>{c}</strong> }, { amount: n(f.income) })}</span>
               <span>{f.nights === 1
                 ? t.rich("<b>{n}</b> night", { b: (c) => <strong className="font-semibold tabular-nums text-foreground">{c}</strong> }, { n: f.nights })
                 : t.rich("<b>{n}</b> nights", { b: (c) => <strong className="font-semibold tabular-nums text-foreground">{c}</strong> }, { n: f.nights })}</span>
@@ -95,12 +95,12 @@ export function RoomCards({ rows, period, days }: { rows: RoomRow[]; period: str
                 return (
                   <li key={r.id}>
                     <button type="button" onClick={() => setOpen(r)} className="grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/40 sm:grid-cols-[2rem_minmax(0,1.2fr)_minmax(0,2fr)_auto]">
-                      <span className={cn("grid size-7 place-items-center rounded-lg text-xs font-bold tabular-nums", i === 0 ? "bg-[oklch(0.72_0.12_80)]/20 text-(--staff-gold)" : "bg-muted text-muted-foreground")}>{i + 1}</span>
+                      <span className={cn("grid size-7 place-items-center rounded-lg text-xs font-bold tabular-nums", i === 0 ? "bg-[oklch(0.72_0.12_80)]/20 text-[oklch(0.55_0.12_78)] dark:text-[#ffbe6b]" : "bg-muted text-muted-foreground")}>{i + 1}</span>
                       <span className="min-w-0 leading-tight">
                         <span className="flex items-center gap-2"><span className="text-base font-bold tabular-nums">{r.number}</span><span className={cn("size-1.5 rounded-full", r.dot)} title={t(r.status)} /></span>
                         <span className="block truncate text-xs text-muted-foreground">{t(r.type)} · {t.plural(r.nights, "{n} night", "{n} nights")}{r.shortTime ? ` + ${t("{n} short", { n: r.shortTime })}` : ""} · {t("average {amount}", { amount: n(Math.round(r.income / Math.max(1, sold))) })}</span>
                       </span>
-                      <span className="hidden h-2 overflow-hidden rounded-full bg-muted sm:block"><span className="block h-full rounded-full bg-emerald-600" style={{ width: `${(r.income / best) * 100}%` }} /></span>
+                      <span className="hidden h-2 overflow-hidden rounded-full bg-muted sm:block"><span className="block h-full rounded-full bg-linear-to-r from-emerald-500 to-teal-400" style={{ width: `${(r.income / best) * 100}%` }} /></span>
                       <span className="text-right font-semibold tabular-nums">{n(r.income)}</span>
                     </button>
                   </li>
@@ -131,19 +131,19 @@ function Tile({ r, best, onOpen }: { r: RoomRow; best: number; onOpen: () => voi
   const sold = r.nights + r.shortTime;
   return (
     <button type="button" onClick={onOpen} title={`${t("Room {room}", { room: r.number })} · ${t(m.label)}`}
-      className={cn("group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card  py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(21,28,45,0.05)] transition-all duration-150",
-        "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50", m.tint, m.hover)}>
+      className={cn("group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card bg-linear-to-br to-transparent to-60% py-2.5 pl-3.5 pr-2.5 text-left shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-all duration-150",
+        "hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-16px_rgba(15,23,42,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 dark:border-white/[0.12] dark:bg-white/[0.035]", m.tint, m.hover)}>
       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", m.dot)} />
       <span className="flex items-center justify-between gap-1.5">
         <span className="text-lg font-semibold leading-none tracking-tight tabular-nums">{r.number}</span>
         <span aria-hidden className={cn("size-2 shrink-0 rounded-full ring-2 ring-card", m.dot)} />
       </span>
-      <span className="mt-1 flex items-center gap-1 truncate text-[11px] text-muted-foreground">{r.meeting && <Presentation className="size-3 shrink-0" />}{t(r.type)}</span>
+      <span className="mt-1 flex items-center gap-1 truncate text-[10px] text-muted-foreground">{r.meeting && <Presentation className="size-3 shrink-0" />}{t(r.type)}</span>
       <span className={cn("mt-2 truncate text-xs", r.now ? "font-medium" : "text-muted-foreground")}>{r.now?.guest ?? t(m.label)}</span>
-      <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground"><Icon className="size-3 shrink-0 opacity-70" /><span className="truncate">{r.now ? t("leaves {date}", { date: day(r.now.until, t) }) : t(m.label)}</span></span>
+      <span className="flex min-w-0 items-center gap-1 text-[10px] text-muted-foreground"><Icon className="size-3 shrink-0 opacity-70" /><span className="truncate">{r.now ? t("leaves {date}", { date: day(r.now.until, t) }) : t(m.label)}</span></span>
       <span className="mt-2 flex items-baseline justify-between gap-1 border-t border-dashed border-border/70 pt-1.5">
-        <span className={cn("text-xs font-semibold tabular-nums", r.income ? "text-emerald-700" : "text-muted-foreground/60")}>{r.income ? n(r.income) : "—"}</span>
-        <span className="truncate text-[11px] text-muted-foreground">{sold ? t.plural(sold, "{count} night", "{count} nights", { count: `${r.nights}${r.shortTime ? `+${r.shortTime}` : ""}` }) : t("not sold")}</span>
+        <span className={cn("text-xs font-semibold tabular-nums", r.income ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground/60")}>{r.income ? n(r.income) : "—"}</span>
+        <span className="truncate text-[10px] text-muted-foreground">{sold ? t.plural(sold, "{count} night", "{count} nights", { count: `${r.nights}${r.shortTime ? `+${r.shortTime}` : ""}` }) : t("not sold")}</span>
       </span>
       <span className="mt-1 h-1 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-emerald-500" style={{ width: `${(r.income / best) * 100}%` }} /></span>
     </button>
@@ -175,19 +175,19 @@ function Detail({ r, period, days, best }: { r: RoomRow; period: string; days: n
           <Row icon={Moon} label={t("Nights sold in the period")} value={t.plural(days, "{pct}% of {n} night", "{pct}% of {n} nights", { pct: r.occupancy })} />
           <Row icon={Tag} label={t("Discounts given")} value={r.discount ? `− ${n(r.discount)}` : t("none")} />
           <Row icon={Trophy} label={t("Against the best room")} value={`${Math.round((r.income / best) * 100)}%`} />
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${(r.income / best) * 100}%` }} /></div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-linear-to-r from-emerald-500 to-teal-400" style={{ width: `${(r.income / best) * 100}%` }} /></div>
         </div>
 
         {r.now && (
           <Link href={`/staff/reservations/${r.now.reservationId}`} className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.07] px-3.5 py-2.5 text-sm transition-colors hover:bg-emerald-500/10">
-            <UserRound className="size-4 shrink-0 text-emerald-700" />
+            <UserRound className="size-4 shrink-0 text-emerald-500" />
             <span className="min-w-0 flex-1 leading-tight"><span className="block font-medium">{r.now.guest}</span><span className="text-xs text-muted-foreground">{t("In the room now · leaves {date}", { date: day(r.now.until, t) })}</span></span>
             <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
           </Link>
         )}
 
         <div>
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><CalendarRange className="size-3.5" />{t("Stays · {period}", { period })}</p>
+          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><CalendarRange className="size-3.5" />{t("Stays · {period}", { period })}</p>
           {r.stays.length === 0 ? <p className="rounded-2xl border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">{t("Nobody stayed in this room in the period.")}</p> : (
             <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
               {r.stays.map((s) => (
@@ -216,8 +216,8 @@ function Detail({ r, period, days, best }: { r: RoomRow; period: string; days: n
 function Mini({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
-      <p className="text-[11px] text-white/50">{label}</p>
-      <p className={cn("font-semibold tabular-nums", strong ? "text-lg text-emerald-700" : "text-base")}>{value}</p>
+      <p className="text-[10px] uppercase tracking-wider text-white/50">{label}</p>
+      <p className={cn("font-semibold tabular-nums", strong ? "text-lg text-emerald-300" : "text-base")}>{value}</p>
     </div>
   );
 }

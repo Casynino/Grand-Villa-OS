@@ -84,14 +84,14 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
         </div>
       </div>
       {inv.status === "DRAFT" && (g ? (
-        <p className="mx-auto max-w-[880px] rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-violet-800 print:hidden">
+        <p className="mx-auto max-w-[880px] rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-violet-800 print:hidden dark:text-violet-300">
           {t.rich("This is <b>{group}</b>'s running bill: each room joins it when it checks out. It becomes the final group invoice when you <link>finalize the group</link> after everyone has left.", {
             b: (x) => <strong>{x}</strong>,
             link: (x) => <Link href={`/staff/groups/${g.id}`} className="font-semibold underline underline-offset-2">{x}</Link>,
           }, { group: g.name })}
         </p>
       ) : (
-        <p className="mx-auto max-w-[880px] rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 print:hidden">
+        <p className="mx-auto max-w-[880px] rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 print:hidden dark:text-amber-300">
           {c?.consolidateInvoices
             ? t("This is a draft — this company's stays are collected here until you issue it. Issue it to send it; the due date comes from the payment terms.")
             : t("This is a draft. Issue it to send it; the due date comes from the payment terms.")}

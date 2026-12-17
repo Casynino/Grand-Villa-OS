@@ -43,7 +43,7 @@ export default async function HandoversPage({ searchParams }: PageProps<"/staff/
       <FinanceTabs active="/staff/accountant/handovers" />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="staff-title">{t("Cash handovers")}</h1>
+          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Cash handovers")}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{t("Cash that reception and the Restaurant Counter hand to Finance. It was already counted as received when it was recorded — a handover only confirms who holds it.")}</p>
         </div>
         {status !== "SUBMITTED" && status !== "RETURNED" && <PeriodPicker allTime current={p.key} from={p.from} to={p.to} keep={keep} />}
@@ -68,7 +68,7 @@ export default async function HandoversPage({ searchParams }: PageProps<"/staff/
         <div className="overflow-x-auto rounded-3xl border border-border/70 bg-card">
           <table className="w-full min-w-[44rem] text-sm">
             <thead>
-              <tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
+              <tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
                 <th className="px-4 py-2.5 font-medium">{t("Handover")}</th><th className="px-2 py-2.5 font-medium">{t("From")}</th>
                 <th className="px-2 py-2.5 text-right font-medium">{t("Expected")}</th><th className="px-2 py-2.5 text-right font-medium">{t("Handed over")}</th>
                 <th className="px-2 py-2.5 text-right font-medium">{t("Received")}</th><th className="px-4 py-2.5 text-right font-medium">{t("Status")}</th>
@@ -77,12 +77,12 @@ export default async function HandoversPage({ searchParams }: PageProps<"/staff/
             <tbody className="divide-y divide-border/50">
               {rows.map((h) => (
                 <tr key={h.id} className="hover:bg-muted/30">
-                  <td className="px-4 py-2.5"><Link href={`/staff/accountant/handovers/${h.id}`} className="font-medium underline-offset-4 hover:underline">{h.number}</Link><span className="block text-[12px] text-muted-foreground">{t.dateTime(h.submittedAt)}</span></td>
-                  <td className="px-2 py-2.5">{h.submittedBy.fullName}<span className="block text-[12px] text-muted-foreground">{h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")}</span></td>
+                  <td className="px-4 py-2.5"><Link href={`/staff/accountant/handovers/${h.id}`} className="font-medium underline-offset-4 hover:underline">{h.number}</Link><span className="block text-[11px] text-muted-foreground">{t.dateTime(h.submittedAt)}</span></td>
+                  <td className="px-2 py-2.5">{h.submittedBy.fullName}<span className="block text-[11px] text-muted-foreground">{h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")}</span></td>
                   <td className="px-2 py-2.5 text-right tabular-nums">{formatTZS(h.expected)}</td>
                   <td className="px-2 py-2.5 text-right tabular-nums">{formatTZS(h.declared)}</td>
-                  <td className="px-2 py-2.5 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[12px] text-amber-700">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
-                  <td className="px-4 py-2.5 text-right"><span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium", TONE[h.status])}>{t(STATUS_TEXT[h.status])}</span></td>
+                  <td className="px-2 py-2.5 text-right tabular-nums">{h.received === null ? "—" : formatTZS(h.received)}{!!h.difference && <span className="block text-[11px] text-amber-700 dark:text-amber-300">{h.difference < 0 ? t("short") : t("over")} {formatTZS(Math.abs(h.difference))}</span>}</td>
+                  <td className="px-4 py-2.5 text-right"><span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", TONE[h.status])}>{t(STATUS_TEXT[h.status])}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -96,9 +96,9 @@ export default async function HandoversPage({ searchParams }: PageProps<"/staff/
 function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5">
-      <dt className="text-[12px] text-muted-foreground">{label}</dt>
+      <dt className="text-[11px] text-muted-foreground">{label}</dt>
       <dd className="text-base font-semibold tabular-nums">{value}</dd>
-      {sub && <dd className="text-[12px] text-muted-foreground">{sub}</dd>}
+      {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

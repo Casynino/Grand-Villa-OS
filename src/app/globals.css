@@ -12,7 +12,7 @@
   --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-body);
-  --font-display: var(--font-body);
+  --font-display: var(--font-display-face, var(--font-body));
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-ink: var(--ink);
@@ -120,6 +120,49 @@
 }
 
 
+
+.dark {
+  /* Staff night mode: the Vegas staff look in Grand Villa's colours (owner, 2026-12-17) — night blue with amber gold. */
+  color-scheme: dark;
+  --canvas: oklch(0.145 0.035 265);
+  --background: oklch(0.17 0.035 265);
+  --foreground: oklch(0.95 0.01 265);
+  --card: oklch(0.195 0.035 265);
+  --card-foreground: oklch(0.95 0.01 265);
+  --popover: oklch(0.21 0.035 265);
+  --popover-foreground: oklch(0.95 0.01 265);
+  --primary: oklch(0.83 0.12 70);
+  --primary-foreground: oklch(0.18 0.035 265);
+  --gold: oklch(0.83 0.12 70);
+  --gold-foreground: oklch(0.18 0.035 265);
+  --ink: oklch(0.16 0.035 265);
+  --success: oklch(0.7 0.15 150);
+  --warning: oklch(0.8 0.15 75);
+  --info: oklch(0.7 0.13 250);
+  --secondary: oklch(0.25 0.035 265);
+  --secondary-foreground: oklch(0.95 0.01 265);
+  --muted: oklch(0.245 0.035 265);
+  --muted-foreground: oklch(0.7 0.015 265);
+  --accent: oklch(0.26 0.035 265);
+  --accent-foreground: oklch(0.95 0.01 265);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0.01 265 / 9%);
+  --input: oklch(1 0.01 265 / 14%);
+  --ring: oklch(0.83 0.12 70 / 60%);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.195 0.035 265);
+  --sidebar-foreground: oklch(0.95 0.01 265);
+  --sidebar-primary: oklch(0.83 0.12 70);
+  --sidebar-primary-foreground: oklch(0.18 0.035 265);
+  --sidebar-accent: oklch(0.26 0.035 265);
+  --sidebar-accent-foreground: oklch(0.95 0.01 265);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.83 0.12 70 / 60%);
+}
 
 @layer base {
   * {
@@ -491,9 +534,9 @@ html:has(.pub-site) { background-color: var(--pub-paper); }
 
 
 /* Titles: the same family, opened wide. */
-.font-display { font-stretch: 116%; font-weight: 560; }
+html:not([data-staff]) .font-display { font-stretch: 116%; font-weight: 560; }
 /* Mona Sans' fixed-width digits have slashed zeros and slab ones; its normal digits are nearly even, so amounts use those. */
-.tabular-nums:not(.font-mono) { font-variant-numeric: lining-nums; }
+html:not([data-staff]) .tabular-nums:not(.font-mono) { font-variant-numeric: lining-nums; }
 
 /* Reveal on scroll, once (Reveal / StaggerItem). Only blocks that start below the fold are hidden,
    and only by JS — without JS, or with reduced motion, everything is simply there. */
@@ -721,7 +764,7 @@ html:has(.pub-site) { background-color: var(--pub-paper); }
    The staff app runs edge to edge (viewport-fit=cover, src/lib/staff-viewport.ts). In the home-screen app on an iPhone the page runs under the
    status bar (black-translucent, white clock): this strip is that bar's own colour, so a page scrolling under it never collides with the clock.
    It has no height in a normal browser tab, where the browser draws its own bar. A phone turned sideways keeps the page clear of the notch. */
-.staff-status-strip { position: fixed; inset: 0 0 auto 0; z-index: 100; height: env(safe-area-inset-top, 0px); background: #141c2f; pointer-events: none; }
+.staff-status-strip { position: fixed; inset: 0 0 auto 0; z-index: 100; height: env(safe-area-inset-top, 0px); background: #0b1224; pointer-events: none; }
 @media print { .staff-status-strip { display: none; } }
 #staff-root { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 /* Pop-ups, menus and toasts are drawn outside #staff-root (in <body>), so the app-like touch rules are keyed on <html data-staff> (set by StaffRoot):
@@ -753,12 +796,12 @@ html[data-staff] { scroll-padding-top: env(safe-area-inset-top, 0px); }
   table[data-stack] { min-width: 0 !important; width: 100%; }
   table[data-stack] thead { display: none; }
   table[data-stack] tbody, table[data-stack] tfoot { display: block; }
-  table[data-stack] tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 1rem; padding: 1rem; border-bottom: 1px solid var(--border); }
+  table[data-stack] tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 1rem; padding: 0.8rem 0.1rem; border-bottom: 1px solid var(--border); }
   table[data-stack] tr:last-child { border-bottom: 0; }
   table[data-stack] td, table[data-stack] th { display: block; min-width: 0; padding: 0 !important; text-align: left !important; white-space: normal !important; overflow-wrap: anywhere; }
-  table[data-stack] td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 400; color: var(--muted-foreground); }
+  table[data-stack] td::before { content: attr(data-label); display: block; margin-bottom: 1px; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
   table[data-stack] td[data-label=""]::before { display: none; }
-  table[data-stack] td:first-child { grid-column: 1 / -1; font-size: 1rem; font-weight: 600; }
+  table[data-stack] td:first-child { grid-column: 1 / -1; font-weight: 600; }
   table[data-stack] td:first-child::before { display: none; }
   table[data-stack] td[colspan] { grid-column: 1 / -1; }
   table[data-stack] td:empty, table[data-stack] td[data-blank] { display: none; }
@@ -778,90 +821,75 @@ html[data-staff] { scroll-padding-top: env(safe-area-inset-top, 0px); }
   min-height: 1.5em;
 }
 
-/* ───────── Staff side menu: a solid villa-green panel on the left edge. The open page is a filled row with a gold icon. ───────── */
+/* ───────── Glass sidebar (owner, 2026-11-08): the Target Express / Swift Cargo panel, copied in the hotel's own warm gold — a tall, very
+   round, frosted panel with a soft light at the top and a warm glow at the bottom; the open page is a thin gold bar with a gold
+   icon; the pages of a group hang off a thin branch line. Folds to an icon rail on a computer; the phone's drawer is the same panel. ───────── */
 .glass-panel {
-  --glass-line: rgb(234 232 226 / 0.14);
+  --glass-line: rgba(234, 238, 248, 0.16);
+  --glass-text-dim: rgba(234, 238, 248, 0.5);
   --glass-strong: #f3f2ee;
-  --glass-text: #d3d6de;
+  --glass-text: #cccfd7;
   --glass-soft: #9da3b0;
+  --glass-icon: #7d8497;
   --glass-gold: #ffbe6b;
   position: relative;
-  background: #0b1224;
+  border-radius: 2.25rem;
+  border: 1px solid rgba(234, 238, 248, 0.14);
+  background:
+    radial-gradient(120% 45% at 50% 0%, rgba(234, 238, 248, 0.1), transparent 70%),
+    radial-gradient(120% 50% at 50% 100%, rgba(255, 190, 107, 0.24), rgba(196, 110, 52, 0.07) 55%, transparent 80%),
+    rgba(16, 23, 42, 0.66);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow: 0 26px 70px -26px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(234, 238, 248, 0.13), inset 0 -1px 0 rgba(234, 238, 248, 0.04);
   color: var(--glass-text);
 }
+/* the phone's drawer lies over a dark backdrop, not the page: thicker glass so it reads clean */
+.glass-panel.glass-drawer { background-color: rgba(16, 23, 42, 0.94); }
 .glass-panel .g-strong { color: var(--glass-strong); }
 .glass-panel .g-text { color: var(--glass-text); }
-.glass-panel :is(.g-soft, .g-icon, .g-dim) { color: var(--glass-soft); }
+.glass-panel .g-soft { color: var(--glass-soft); }
+.glass-panel .g-icon { color: var(--glass-icon); }
 .glass-panel .g-gold { color: var(--glass-gold); }
+.glass-panel .g-dim { color: var(--glass-text-dim); }
 .glass-panel .g-hover:hover { color: var(--glass-strong); }
 .glass-panel .g-input::placeholder { color: var(--glass-soft); }
-.glass-active { background: #222d4a; box-shadow: inset 3px 0 0 #ffbe6b; }
-.glass-row { transition: background-color 0.15s ease, color 0.15s ease; }
-.glass-row:hover { background: #1b253e; }
-.glass-field { background: #1b253e; border-radius: var(--radius-md, 0.4rem); }
-.glass-kbd { background: #232f4c; }
-/* the fold button, its label and the names beside the rail */
-.glass-chip { background: #232f4c; color: #f3f2ee; }
-.glass-tree { border-left: 1px solid var(--glass-line); }
-.glass-divider { height: 1px; background: var(--glass-line); }
+/* the open page: no shape at all, only a thin gold bar on its left (the icon turns gold in the markup) */
+.glass-active { background: transparent; }
+.glass-active::before { content: ""; position: absolute; left: 0; top: 50%; height: 1.15rem; width: 3px; transform: translateY(-50%); border-radius: 3px; background: #ffbe6b; }
+.glass-row { transition: color 0.15s ease; }
+/* the search: a plain line, no box */
+.glass-field { background: transparent; box-shadow: inset 0 -1px 0 var(--glass-line); }
+.glass-kbd { background: transparent; box-shadow: none; }
+/* the round fold button, its label and the names beside the rail */
+.glass-chip { background: #1b253e; color: #f3f2ee; }
+/* a group's pages hang off a thin line with a curved elbow at each one, like branches */
+.glass-tree { position: relative; border-left: 1px solid var(--glass-line); }
+.glass-tree > li { position: relative; }
+.glass-tree > li::before { content: ""; position: absolute; left: -1.05rem; top: 50%; width: 0.8rem; height: 0.8rem; border-left: 1px solid var(--glass-line); border-bottom: 1px solid var(--glass-line); border-bottom-left-radius: 0.65rem; transform: translateY(-88%); pointer-events: none; }
+.glass-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--glass-line), transparent); }
 
-/* The staff workspace: ivory paper, white cards with a fine edge, small corners. Keyed on <html data-staff> too, for pop-ups drawn outside the shell. */
-.staff-ui, html[data-staff] {
-  --radius: 0.25rem;
-  --canvas: #efede8;
-  --background: #f7f6f3;
-  --foreground: #10172a;
-  --card: #fff;
-  --card-foreground: #10172a;
-  --popover: #fff;
-  --popover-foreground: #10172a;
-  --primary: #10172a;
-  --primary-foreground: #ffffff;
-  --ink: #10172a;
-  --gold: #b8721d;
-  --gold-foreground: #fff;
-  --secondary: #e9e6e0;
-  --secondary-foreground: #10172a;
-  --muted: #edeae4;
-  --muted-foreground: #555d70;
-  --accent: #edeae4;
-  --accent-foreground: #10172a;
-  --border: #ddd8ce;
-  --input: #c9c2b4;
-  --ring: #b8721d;
-  --text-xs: 0.8125rem;
-  color-scheme: light;
-  /* The status colours, one scale for every staff page, taken from the house: the blue and amber curtains, the plum dining wall, the deep red
-     rooms. Their meaning never changes: green = paid / ready, red = owes / late, amber = waiting, blue = booked / information. */
-  --color-blue-50: #f2f6fb; --color-blue-100: #dfe9f5; --color-blue-200: #bfd3ea; --color-blue-300: #94b4da; --color-blue-400: #5b88c0; --color-blue-500: #2f69ad; --color-blue-600: #1f5596; --color-blue-700: #194780; --color-blue-800: #163a68; --color-blue-900: #122d50;
-  --color-violet-50: #f8f4f7; --color-violet-100: #eee3ed; --color-violet-200: #dcc8da; --color-violet-300: #c4a5c0; --color-violet-400: #a47fa0; --color-violet-500: #7a4a76; --color-violet-600: #6a3e66; --color-violet-700: #5c3559; --color-violet-800: #482a46; --color-violet-900: #361f35;
-  --color-emerald-50: #f1f8f4; --color-emerald-100: #dcefe4; --color-emerald-200: #b8dec9; --color-emerald-300: #8fcbad; --color-emerald-400: #54ab82; --color-emerald-500: #2f8a5f; --color-emerald-600: #25724e; --color-emerald-700: #1c5f40; --color-emerald-800: #164b33; --color-emerald-900: #103826;
-  --color-rose-50: #fcf3f3; --color-rose-100: #f8e0e1; --color-rose-200: #efbfc2; --color-rose-300: #e89ba1; --color-rose-400: #d4626c; --color-rose-500: #bf3a48; --color-rose-600: #a82d3b; --color-rose-700: #8f222f; --color-rose-800: #731b26; --color-rose-900: #54131b;
-  --color-amber-50: #fff8ee; --color-amber-100: #ffedd3; --color-amber-200: #ffdba8; --color-amber-300: #ffcb85; --color-amber-400: #ffbe6b; --color-amber-500: #e59a3a; --color-amber-600: #b8721d; --color-amber-700: #8a5212; --color-amber-800: #6f410d; --color-amber-900: #4f2e09;
-  --color-orange-50: #fdf5ef; --color-orange-100: #fae3d4; --color-orange-200: #f3c5a6; --color-orange-300: #eba578; --color-orange-400: #e2914a; --color-orange-500: #d9712c; --color-orange-600: #b4571c; --color-orange-700: #8f4413; --color-orange-800: #71360f; --color-orange-900: #4f2509;
-  --color-sky-50: #f2f6fb; --color-sky-100: #dfe9f5; --color-sky-200: #bfd3ea; --color-sky-300: #94b4da; --color-sky-400: #5b88c0; --color-sky-500: #2f69ad; --color-sky-600: #1f5596; --color-sky-700: #194780; --color-sky-800: #163a68; --color-sky-900: #122d50;
-  --color-cyan-50: #f2f6fb; --color-cyan-100: #dfe9f5; --color-cyan-200: #bfd3ea; --color-cyan-300: #94b4da; --color-cyan-400: #5b88c0; --color-cyan-500: #2f69ad; --color-cyan-600: #1f5596; --color-cyan-700: #194780; --color-cyan-800: #163a68; --color-cyan-900: #122d50;
-  --color-indigo-50: #f2f6fb; --color-indigo-100: #dfe9f5; --color-indigo-200: #bfd3ea; --color-indigo-300: #94b4da; --color-indigo-400: #5b88c0; --color-indigo-500: #2f69ad; --color-indigo-600: #1f5596; --color-indigo-700: #194780; --color-indigo-800: #163a68; --color-indigo-900: #122d50;
-  --color-teal-50: #f1f8f4; --color-teal-100: #dcefe4; --color-teal-200: #b8dec9; --color-teal-300: #8fcbad; --color-teal-400: #54ab82; --color-teal-500: #2f8a5f; --color-teal-600: #25724e; --color-teal-700: #1c5f40; --color-teal-800: #164b33; --color-teal-900: #103826;
-  --color-green-50: #f1f8f4; --color-green-100: #dcefe4; --color-green-200: #b8dec9; --color-green-300: #8fcbad; --color-green-400: #54ab82; --color-green-500: #2f8a5f; --color-green-600: #25724e; --color-green-700: #1c5f40; --color-green-800: #164b33; --color-green-900: #103826;
-  --color-red-50: #fcf3f3; --color-red-100: #f8e0e1; --color-red-200: #efbfc2; --color-red-300: #e89ba1; --color-red-400: #d4626c; --color-red-500: #bf3a48; --color-red-600: #a82d3b; --color-red-700: #8f222f; --color-red-800: #731b26; --color-red-900: #54131b;
-  --color-purple-50: #f8f4f7; --color-purple-100: #eee3ed; --color-purple-200: #dcc8da; --color-purple-300: #c4a5c0; --color-purple-400: #a47fa0; --color-purple-500: #7a4a76; --color-purple-600: #6a3e66; --color-purple-700: #5c3559; --color-purple-800: #482a46; --color-purple-900: #361f35;
-  --color-yellow-50: #fff8ee; --color-yellow-100: #ffedd3; --color-yellow-200: #ffdba8; --color-yellow-300: #ffcb85; --color-yellow-400: #ffbe6b; --color-yellow-500: #e59a3a; --color-yellow-600: #b8721d; --color-yellow-700: #8a5212; --color-yellow-800: #6f410d; --color-yellow-900: #4f2e09;
+/* Staff screens use the Vegas staff layout and style (owner, 2026-12-17) in Grand Villa's colours: night blue and amber gold; Inter for words and
+   Cormorant for display titles. Scoped to the staff app so the public site keeps its own type and colours. */
+html[data-staff] {
+  --canvas: oklch(0.965 0.008 265);
+  --foreground: oklch(0.18 0.015 265);
+  --primary: oklch(0.22 0.02 265);
+  --gold: oklch(0.72 0.12 80);
+  --gold-foreground: oklch(0.18 0.02 265);
+  --ink: oklch(0.16 0.02 265);
+  --warning: oklch(0.75 0.15 75);
+  --font-body: var(--font-inter);
+  --font-display-face: var(--font-cormorant);
 }
-html[data-staff] body { background: var(--canvas); }
-/* Every staff page opens the same way: its name, large, on the page itself. */
-.staff-title { font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem); font-weight: 600; font-stretch: 112%; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
-.staff-ui, html[data-staff] { --staff-gold: #8c591a; }
-/* A dark green band (pop-up heads, record heads): the same coloured words turn pale so they read on it. */
-[class*="bg-[#141c2f]"], .text-white:is([class*="bg-[#0"], [class*="from-[#1"], [class*="from-[#0"]) {
-  --staff-gold: #f3c278;
-  --color-emerald-700: var(--color-emerald-300);
-  --color-sky-700: var(--color-sky-300);
-  --color-rose-700: var(--color-rose-300);
-  --color-amber-700: var(--color-amber-300);
-  --color-violet-700: var(--color-violet-300);
-  --color-fuchsia-700: var(--color-fuchsia-300);
-  --color-teal-700: var(--color-teal-300);
+html[data-staff].dark {
+  --canvas: oklch(0.145 0.035 265);
+  --foreground: oklch(0.95 0.01 265);
+  --primary: oklch(0.83 0.12 70);
+  --gold: oklch(0.83 0.12 70);
+  --gold-foreground: oklch(0.18 0.035 265);
+  --ink: oklch(0.16 0.035 265);
+  --warning: oklch(0.8 0.15 75);
 }
 
 /* ── The film (home opening, sign-in): a 16:9 box on wide screens, 9:16 on tall ones, always covering its frame. ── */

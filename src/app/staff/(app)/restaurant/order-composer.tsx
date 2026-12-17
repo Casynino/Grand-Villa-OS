@@ -111,7 +111,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                 <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
                   {menu.map((c) => (
                     <button key={c.id} type="button" onClick={() => setCat(c.id)} aria-pressed={cat === c.id}
-                      className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3.5 py-1.5 text-xs font-medium transition", cat === c.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+                      className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition", cat === c.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
                       {c.type === "DRINK" ? <Wine className="size-3.5" /> : <UtensilsCrossed className="size-3.5" />}{t(c.name)}
                     </button>
                   ))}
@@ -123,13 +123,13 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                   return (
                     <button key={i.id} type="button" disabled={!i.isAvailable} onClick={() => add(i.id, 1)}
                       className={cn("relative flex min-h-24 flex-col justify-between overflow-hidden rounded-2xl border p-3 text-left transition",
-                        !i.isAvailable ? "cursor-not-allowed border-dashed border-border opacity-50" : qty ? "border-emerald-500 bg-emerald-500/[0.07]" : "border-border/80 hover:border-foreground/30")}>
+                        !i.isAvailable ? "cursor-not-allowed border-dashed border-border opacity-50" : qty ? "border-emerald-500 bg-emerald-500/[0.07]" : "border-border/80 hover:-translate-y-0.5 hover:border-foreground/30")}>
                       {i.image && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={i.image} alt="" loading="lazy" decoding="async" className="-mx-3 -mt-3 mb-2 aspect-[16/10] w-[calc(100%+1.5rem)] max-w-none object-cover" />
                       )}
                       <span className="line-clamp-2 text-sm font-medium leading-tight">{t(i.name)}</span>
-                      {i.category && <span className="text-[11px] text-muted-foreground">{t(i.category)}</span>}
+                      {i.category && <span className="text-[10px] text-muted-foreground">{t(i.category)}</span>}
                       <span className="mt-2 flex items-end justify-between gap-1">
                         <span className="text-sm font-semibold tabular-nums">{i.isAvailable ? formatTZS(i.price) : t("Not available")}</span>
                         {qty > 0 && <span className="grid size-6 place-items-center rounded-full bg-emerald-600 text-xs font-bold text-white">{qty}</span>}
@@ -146,7 +146,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
               <div className="grid grid-cols-4 gap-1 rounded-2xl bg-muted/70 p-1">
                 {TYPES.map((ty) => (
                   <button key={ty.v} type="button" onClick={() => { setType(ty.v); if (ty.v === "ROOM_SERVICE" && !canPay) setSettlement("ROOM"); }} aria-pressed={type === ty.v}
-                    className={cn("flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[12px] font-medium transition", type === ty.v ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
+                    className={cn("flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-medium transition", type === ty.v ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground")}>
                     <ty.icon className="size-4" />{t(ty.label)}
                   </button>
                 ))}
@@ -164,7 +164,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                   <div className="rounded-2xl border border-border/80 bg-background p-2">
                     {guest ? (
                       <div className="flex items-center justify-between gap-2 px-1.5 py-1">
-                        <span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold">{t("Room {room}", { room: guest.rooms })} · {guest.name}</span><span className="text-[12px] text-muted-foreground">{guest.reference}{guest.balance ? ` · ${t("owes {amount}", { amount: formatTZS(guest.balance) })}` : ""}</span></span>
+                        <span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold">{t("Room {room}", { room: guest.rooms })} · {guest.name}</span><span className="text-[11px] text-muted-foreground">{guest.reference}{guest.balance ? ` · ${t("owes {amount}", { amount: formatTZS(guest.balance) })}` : ""}</span></span>
                         {!startGuest && <button type="button" onClick={() => setGuestId("")} className="text-xs font-medium underline-offset-2 hover:underline">{t("change")}</button>}
                       </div>
                     ) : (
@@ -173,7 +173,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                         <ul className="max-h-36 overflow-y-auto">
                           {guestList.map((g) => (
                             <li key={g.id}><button type="button" onClick={() => { setGuestId(g.id); setGuestQ(""); }} className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-muted">
-                              <span className="truncate"><span className="font-semibold">{g.rooms}</span> · {g.name}</span><span className="text-[12px] text-muted-foreground">{g.reference}</span>
+                              <span className="truncate"><span className="font-semibold">{g.rooms}</span> · {g.name}</span><span className="text-[11px] text-muted-foreground">{g.reference}</span>
                             </button></li>
                           ))}
                           {guestList.length === 0 && <li className="px-2 py-2 text-xs text-muted-foreground">{t("No guest staying matches.")}</li>}
@@ -188,7 +188,7 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                 {lines.length === 0 && <li className="rounded-2xl border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">{t("No items yet")}</li>}
                 {lines.map((l) => (
                   <li key={l.item.id} className="flex items-center gap-2 rounded-xl bg-background px-2.5 py-2 text-sm">
-                    <span className="min-w-0 flex-1 leading-tight"><span className="block truncate font-medium">{t(l.item.name)}</span><span className="text-[12px] text-muted-foreground tabular-nums">{t("{price} each", { price: formatTZS(l.item.price) })}</span></span>
+                    <span className="min-w-0 flex-1 leading-tight"><span className="block truncate font-medium">{t(l.item.name)}</span><span className="text-[11px] text-muted-foreground tabular-nums">{t("{price} each", { price: formatTZS(l.item.price) })}</span></span>
                     <span className="flex items-center gap-1">
                       <button type="button" onClick={() => add(l.item.id, -1)} aria-label={t("One less")} className="grid size-7 place-items-center rounded-lg border border-border hover:bg-muted"><Minus className="size-3.5" /></button>
                       <span className="w-6 text-center font-semibold tabular-nums">{l.qty}</span>
@@ -217,18 +217,18 @@ export function OrderComposer({ menu, guests, accounts, fee, canPay, startGuest,
                     {accounts.map((a) => (
                       <button key={a.id} type="button" onClick={() => setAccountId(a.id)} aria-pressed={accountId === a.id}
                         className={cn("flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-left text-xs leading-tight", accountId === a.id ? "border-emerald-500 bg-emerald-500/10" : "border-border hover:bg-muted")}>
-                        <span className="min-w-0"><span className="block truncate font-medium">{t(a.name)}</span><span className="font-mono text-[11px] text-muted-foreground">{a.number ?? "—"}</span></span>
-                        {accountId === a.id && <Check className="size-3.5 shrink-0 text-emerald-700" />}
+                        <span className="min-w-0"><span className="block truncate font-medium">{t(a.name)}</span><span className="font-mono text-[10px] text-muted-foreground">{a.number ?? "—"}</span></span>
+                        {accountId === a.id && <Check className="size-3.5 shrink-0 text-emerald-600" />}
                       </button>
                     ))}
                   </div>
-                  <p className="truncate text-[12px] text-muted-foreground">{accountDetail(accounts.find((a) => a.id === accountId))}</p>
+                  <p className="truncate text-[11px] text-muted-foreground">{accountDetail(accounts.find((a) => a.id === accountId))}</p>
                   <input value={reference} onChange={(e) => setReference(e.target.value)} placeholder={t("Reference (M-Pesa code) — optional")} className="h-9 w-full rounded-xl border border-border bg-background px-3 font-mono text-xs" />
                 </div>
               ) : settlement === "UNPAID" ? (
-                <p className="mt-2 text-[12px] text-muted-foreground">{canPay ? t("Paid at the counter / on delivery — record the payment on the order card before it is closed.") : t("Paid at the counter / on delivery — the Restaurant Counter records the payment.")}</p>
+                <p className="mt-2 text-[11px] text-muted-foreground">{canPay ? t("Paid at the counter / on delivery — record the payment on the order card before it is closed.") : t("Paid at the counter / on delivery — the Restaurant Counter records the payment.")}</p>
               ) : (
-                <p className="mt-2 text-[12px] text-muted-foreground">{guest ? t("Goes on Room {room}'s bill — no money now; it is collected at checkout.", { room: guest.rooms }) : t("Choose the guest's room above.")}</p>
+                <p className="mt-2 text-[11px] text-muted-foreground">{guest ? t("Goes on Room {room}'s bill — no money now; it is collected at checkout.", { room: guest.rooms }) : t("Choose the guest's room above.")}</p>
               )}
               <input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("Note for the kitchen (optional) — no onions, extra spicy…")} className="mt-2 h-9 w-full rounded-xl border border-border bg-background px-3 text-xs" />
               <Button className="mt-3 h-12 rounded-2xl text-base" disabled={!ready || pending} onClick={() => void send()}>

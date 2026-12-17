@@ -156,7 +156,7 @@ export default async function WaitersPage({ searchParams }: { searchParams: Prom
             <Figure label={t("Cancelled")} value={String(data.totals.cancelled)} />
             <Figure label={t("No waiter")} value={String(data.noWaiter.orders)}
               sub={data.noWaiter.orders ? t("{n} still going · {value} served", { n: data.noWaiter.going, value: formatTZS(data.noWaiter.value) }) : t("every order had a waiter")}
-              tone={data.noWaiter.orders ? "text-amber-700" : undefined} />
+              tone={data.noWaiter.orders ? "text-amber-700 dark:text-amber-300" : undefined} />
           </section>
           <WaiterCards waiters={waiters} href={waiterHref} />
         </>
@@ -164,7 +164,7 @@ export default async function WaitersPage({ searchParams }: { searchParams: Prom
 
       {places && <PlacesView places={places} href={waiterHref} multiDay={multiDay} />}
 
-      <p className="text-[12px] text-muted-foreground">
+      <p className="text-[11px] text-muted-foreground">
         {t("An order counts for the waiter serving it (after any hand-over), on its hotel day. Served = brought to the customer; value = the served orders' totals.")}{" "}
         {t("Ready → served runs from the kitchen marking it ready to the waiter marking it served. Payments are recorded at the Restaurant Counter.")}
       </p>
@@ -175,9 +175,9 @@ export default async function WaitersPage({ searchParams }: { searchParams: Prom
 function Figure({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: string }) {
   return (
     <div className="min-w-0 bg-card px-4 py-3.5">
-      <p className="truncate text-xs font-semibold text-muted-foreground">{label}</p>
+      <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</p>
       <p className={cn("mt-1 truncate text-xl font-semibold tabular-nums", tone)}>{value}</p>
-      {sub && <p className="truncate text-[12px] text-muted-foreground">{sub}</p>}
+      {sub && <p className="truncate text-[11px] text-muted-foreground">{sub}</p>}
     </div>
   );
 }

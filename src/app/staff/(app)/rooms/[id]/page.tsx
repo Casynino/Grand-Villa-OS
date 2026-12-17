@@ -33,15 +33,15 @@ export const dynamic = "force-dynamic";
 
 /** The room's state at a glance: label, colours. */
 const LIVE: Record<string, { label: string; tone: string; dot: string }> = {
-  AVAILABLE: { label: msg("Available"), tone: "bg-emerald-500/15 text-emerald-700 ring-emerald-400/40", dot: "bg-emerald-400" },
-  READY: { label: msg("Clean & ready"), tone: "bg-emerald-500/15 text-emerald-700 ring-emerald-400/40", dot: "bg-emerald-400" },
-  ARRIVING: { label: msg("Reserved · arriving today"), tone: "bg-amber-500/15 text-amber-700 ring-amber-400/40", dot: "bg-amber-400" },
-  OCCUPIED: { label: msg("Occupied"), tone: "bg-sky-500/15 text-sky-700 ring-sky-400/40", dot: "bg-sky-400" },
-  DUE_OUT: { label: msg("Checkout due today"), tone: "bg-violet-500/15 text-violet-700 ring-violet-400/40", dot: "bg-violet-400" },
-  OVERDUE: { label: msg("Checkout overdue"), tone: "bg-rose-500/20 text-rose-700 ring-rose-400/50", dot: "bg-rose-400" },
-  DIRTY: { label: msg("Needs cleaning"), tone: "bg-orange-500/15 text-orange-700 ring-orange-400/40", dot: "bg-orange-400" },
-  CLEANING: { label: msg("Cleaning"), tone: "bg-violet-500/15 text-violet-700 ring-violet-400/40", dot: "bg-violet-400" },
-  MAINTENANCE: { label: msg("Maintenance"), tone: "bg-rose-500/15 text-rose-700 ring-rose-400/40", dot: "bg-rose-400" },
+  AVAILABLE: { label: msg("Available"), tone: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/40", dot: "bg-emerald-400" },
+  READY: { label: msg("Clean & ready"), tone: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/40", dot: "bg-emerald-400" },
+  ARRIVING: { label: msg("Reserved · arriving today"), tone: "bg-amber-500/15 text-amber-300 ring-amber-400/40", dot: "bg-amber-400" },
+  OCCUPIED: { label: msg("Occupied"), tone: "bg-sky-500/15 text-sky-300 ring-sky-400/40", dot: "bg-sky-400" },
+  DUE_OUT: { label: msg("Checkout due today"), tone: "bg-violet-500/15 text-violet-300 ring-violet-400/40", dot: "bg-violet-400" },
+  OVERDUE: { label: msg("Checkout overdue"), tone: "bg-rose-500/20 text-rose-300 ring-rose-400/50", dot: "bg-rose-400" },
+  DIRTY: { label: msg("Needs cleaning"), tone: "bg-orange-500/15 text-orange-300 ring-orange-400/40", dot: "bg-orange-400" },
+  CLEANING: { label: msg("Cleaning"), tone: "bg-violet-500/15 text-violet-300 ring-violet-400/40", dot: "bg-violet-400" },
+  MAINTENANCE: { label: msg("Maintenance"), tone: "bg-rose-500/15 text-rose-300 ring-rose-400/40", dot: "bg-rose-400" },
   OUT_OF_SERVICE: { label: msg("Out of service"), tone: "bg-zinc-500/20 text-zinc-300 ring-zinc-400/40", dot: "bg-zinc-400" },
 };
 
@@ -96,23 +96,23 @@ export default async function RoomPage({ params }: PageProps<"/staff/rooms/[id]"
       <Link href="/staff/rooms" className={buttonVariants({ variant: "ghost", size: "sm" })}><ArrowLeft /> {t("Rooms")}</Link>
 
       {/* ── Header ── */}
-      <section className="relative isolate overflow-hidden rounded-3xl bg-[#0b101b] text-white shadow-[0_30px_60px_-35px_rgba(0,0,0,0.9)]">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-[#0f1220] text-white shadow-[0_30px_60px_-35px_rgba(0,0,0,0.9)]">
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={photo} alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-45" />
         )}
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#090d17] via-[#090d17]/85 to-[#090d17]/30" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#0b0e1a] via-[#0b0e1a]/85 to-[#0b0e1a]/30" />
         <div className="flex flex-wrap items-end justify-between gap-5 p-6 sm:p-8">
           <div>
-            <p className="text-xs font-semibold text-(--staff-gold)">{c.meeting ? t("Meeting room") : t("Room")}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[oklch(0.8_0.12_80)]">{c.meeting ? t("Meeting room") : t("Room")}</p>
             <h1 className="font-display text-6xl font-semibold leading-none tabular-nums sm:text-7xl">{c.room.number}</h1>
             <p className="mt-2 text-base font-medium">{t(c.room.roomType.name)}{c.room.floor != null ? <span className="text-white/60"> · {t("Floor {floor}", { floor: c.room.floor })}</span> : null}</p>
             <p className="text-sm text-white/70">{formatTZS(c.room.roomType.baseRate)} {c.meeting ? t("per booking") : t("per night")} · {t.plural(c.room.roomType.maxAdults, "up to {n} adult", "up to {n} adults")}{c.room.roomType.bedType ? ` · ${t(c.room.roomType.bedType)}` : ""}</p>
           </div>
           <div className="flex flex-col items-start gap-2 sm:items-end">
-            <span className={cn("inline-flex items-center gap-2 rounded-md px-4 py-2 text-base font-semibold ring-1", live.tone)}><span className={cn("size-2.5 rounded-full", live.dot, (c.live === "OVERDUE" || c.live === "ARRIVING") && "animate-pulse")} />{t(live.label)}</span>
-            {stay?.inHouse && bill && !bill.payer && bill.balance > 0 && <span className="rounded-md bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-700 ring-1 ring-rose-400/40">{t("Payment pending · {amount}", { amount: formatTZS(bill.balance) })}</span>}
-            {bill?.payer && <span className="rounded-md bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/15">{t("Paid by {payer}", { payer: payerName(bill.payer, t) })}</span>}
+            <span className={cn("inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-semibold ring-1", live.tone)}><span className={cn("size-2.5 rounded-full", live.dot, (c.live === "OVERDUE" || c.live === "ARRIVING") && "animate-pulse")} />{t(live.label)}</span>
+            {stay?.inHouse && bill && !bill.payer && bill.balance > 0 && <span className="rounded-full bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-300 ring-1 ring-rose-400/40">{t("Payment pending · {amount}", { amount: formatTZS(bill.balance) })}</span>}
+            {bill?.payer && <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium ring-1 ring-white/15">{t("Paid by {payer}", { payer: payerName(bill.payer, t) })}</span>}
             {c.room.statusNote && !stay && <span className="text-xs text-white/60">{t("Note: {note}", { note: t(c.room.statusNote) })}</span>}
           </div>
         </div>
@@ -128,7 +128,7 @@ export default async function RoomPage({ params }: PageProps<"/staff/rooms/[id]"
         {/* ── Actions (first on phones, a sticky side column on wide screens; taller than the screen, it scrolls inside itself so the panel a tile opens is always reachable) ── */}
         <aside className="space-y-4 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
           <section className="rounded-3xl border border-border/70 bg-card p-4">
-            <p className="text-xs font-semibold text-muted-foreground">{t("What you can do now")}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("What you can do now")}</p>
             {stay && (
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href={`/staff/reservations/${stay.reservationId}`} className={buttonVariants({ size: "sm", variant: "outline" })}><ClipboardList />{t("Booking")}</Link>
@@ -153,7 +153,7 @@ export default async function RoomPage({ params }: PageProps<"/staff/rooms/[id]"
           <section className="rounded-3xl border border-border/70 bg-card p-5">
             <h2 className="mb-3 flex items-center gap-2 text-base font-semibold"><History className="size-4 text-muted-foreground" />{t("Who stayed here")}</h2>
             {moves.length > 1 && (
-              <p className="mb-3 flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-800">
+              <p className="mb-3 flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">
                 <Wrench className="size-4" />{t("Guests were moved out of this room {n} times because of a room problem ({reasons}).", { n: moves.length, reasons: [...new Set(moves.map((m) => t(moveReasonLabel(m.reasonCode))))].join(", ") })}
               </p>
             )}
@@ -212,10 +212,10 @@ function GuestCard({ c, when, t }: { c: RoomControl; when: When; t: T }) {
       <div className="flex flex-wrap items-center gap-4">
         <span className={cn("grid size-14 shrink-0 place-items-center rounded-2xl text-lg font-bold text-white", s.inHouse ? "bg-sky-500" : "bg-amber-500")}>{initials}</span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-muted-foreground">{s.inHouse ? t("Current guest") : t("Arriving today")}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{s.inHouse ? t("Current guest") : t("Arriving today")}</p>
           <p className="flex flex-wrap items-center gap-2 text-xl font-semibold">
             <Link href={`/staff/guests/${s.guest.id}`} className="hover:underline">{s.guest.fullName}</Link>
-            {s.guest.vip && <span className="inline-flex items-center gap-1 rounded-md bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[11px] font-bold text-[oklch(0.5_0.12_75)]"><Crown className="size-3" />VIP</span>}
+            {s.guest.vip && <span className="inline-flex items-center gap-1 rounded-full bg-[oklch(0.75_0.13_80)]/20 px-2 py-0.5 text-[10px] font-bold text-[oklch(0.5_0.12_75)] dark:text-[#ffbe6b]"><Crown className="size-3" />VIP</span>}
           </p>
           <p className="text-sm text-muted-foreground">
             <Link href={`/staff/reservations/${s.reservationId}`} className="font-mono hover:underline">{s.reference}</Link>
@@ -300,7 +300,7 @@ function BillCard({ c, extras, when, t }: { c: RoomControl; extras: number; when
         </Section>
         <div className="flex items-center justify-between px-4 py-3">
           <span className="font-semibold">{b.payer ? t("Billed to {payer}", { payer: payerName(b.payer, t) }) : t("Balance")}</span>
-          <span className={cn("text-lg font-bold tabular-nums", !b.payer && b.balance > 0 ? "text-rose-700" : "text-emerald-700")}>{b.payer ? formatTZS(b.total) : b.balance > 0 ? formatTZS(b.balance) : t("Paid in full")}</span>
+          <span className={cn("text-lg font-bold tabular-nums", !b.payer && b.balance > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>{b.payer ? formatTZS(b.total) : b.balance > 0 ? formatTZS(b.balance) : t("Paid in full")}</span>
         </div>
       </div>
     </section>
@@ -319,7 +319,7 @@ function OrdersCard({ c, when, t }: { c: RoomControl; when: When; t: T }) {
               <span className="text-xs text-muted-foreground"><span className="font-mono">{o.number}</span> · {when(o.createdAt)}{o.source === "ROOM_QR" ? ` · ${t("ordered from the room QR")}` : o.source === "GUEST_LINK" ? ` · ${t("ordered from the guest's link")}` : ""}</span>
             </span>
             <span className="flex items-center gap-2">
-              <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", o.status === "CANCELLED" ? "bg-muted text-muted-foreground" : ["DELIVERED", "COMPLETED", "COLLECTED"].includes(o.status) ? "bg-emerald-500/12 text-emerald-700" : "bg-amber-500/15 text-amber-800")}>{t(STATUS_LABEL[o.status])}</span>
+              <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", o.status === "CANCELLED" ? "bg-muted text-muted-foreground" : ["DELIVERED", "COMPLETED", "COLLECTED"].includes(o.status) ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/15 text-amber-800 dark:text-amber-300")}>{t(STATUS_LABEL[o.status])}</span>
               <span className={cn("font-semibold tabular-nums", o.status === "CANCELLED" && "line-through")}>{formatTZS(o.total)}</span>
             </span>
           </li>
@@ -331,10 +331,10 @@ function OrdersCard({ c, when, t }: { c: RoomControl; when: When; t: T }) {
 
 const EVENT_ICON: Record<RoomEvent["kind"], typeof LogIn> = { in: LogIn, out: LogOut, status: BrushCleaning, move: Repeat, charge: Receipt, order: UtensilsCrossed, payment: Wallet, change: CalendarClock };
 const EVENT_TONE: Record<RoomEvent["kind"], string> = {
-  in: "bg-emerald-500/15 text-emerald-700", out: "bg-violet-500/15 text-violet-700",
-  status: "bg-orange-500/15 text-orange-700", move: "bg-sky-500/15 text-sky-700",
-  charge: "bg-amber-500/15 text-amber-700", order: "bg-amber-500/15 text-amber-700",
-  payment: "bg-emerald-500/15 text-emerald-700", change: "bg-muted text-muted-foreground",
+  in: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", out: "bg-violet-500/15 text-violet-700 dark:text-violet-300",
+  status: "bg-orange-500/15 text-orange-700 dark:text-orange-300", move: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+  charge: "bg-amber-500/15 text-amber-700 dark:text-amber-300", order: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
+  payment: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300", change: "bg-muted text-muted-foreground",
 };
 
 function Timeline({ events, when, t }: { events: RoomEvent[]; when: When; t: T }) {
@@ -349,7 +349,7 @@ function Timeline({ events, when, t }: { events: RoomEvent[]; when: When; t: T }
             <p className="text-sm font-medium">{eventTitle(e, t)}</p>
             <p className="text-xs text-muted-foreground">{when(e.at)}{e.by ? ` · ${e.by === "System" || e.by === "Guest (online)" ? t(e.by) : e.by}` : ""}{e.detail ? ` · ${eventDetail(e, t)}` : ""}{e.doneBy ? <DoneByDeveloper text={e.doneBy} /> : null}</p>
           </div>
-          {e.amount ? <span className={cn("shrink-0 text-sm font-semibold tabular-nums", e.kind === "payment" && e.amount > 0 && "text-emerald-700")}>{e.kind === "payment" && e.amount > 0 ? "+" : ""}{formatTZS(e.amount)}</span> : null}
+          {e.amount ? <span className={cn("shrink-0 text-sm font-semibold tabular-nums", e.kind === "payment" && e.amount > 0 && "text-emerald-600 dark:text-emerald-400")}>{e.kind === "payment" && e.amount > 0 ? "+" : ""}{formatTZS(e.amount)}</span> : null}
         </div>
       </>
     );
@@ -376,32 +376,32 @@ function Timeline({ events, when, t }: { events: RoomEvent[]; when: When; t: T }
 function Fact({ icon: Icon, label, value, sub, tag, tone }: { icon: typeof LogIn; label: string; value: string; sub?: string; tag?: string | null; tone?: "warn" }) {
   return (
     <div className={cn("rounded-2xl px-3 py-2.5", tone === "warn" ? "bg-rose-500/10" : "bg-muted/70")}>
-      <dt className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><Icon className="size-3.5" />{label}</dt>
-      <dd className={cn("mt-0.5 text-sm font-semibold", tone === "warn" && "text-rose-700")}>{value}</dd>
-      {sub && <dd className="text-[12px] text-muted-foreground">{sub}{tag ? <DoneByDeveloper text={tag} /> : null}</dd>}
+      <dt className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><Icon className="size-3.5" />{label}</dt>
+      <dd className={cn("mt-0.5 text-sm font-semibold", tone === "warn" && "text-rose-600 dark:text-rose-400")}>{value}</dd>
+      {sub && <dd className="text-[11px] text-muted-foreground">{sub}{tag ? <DoneByDeveloper text={tag} /> : null}</dd>}
     </div>
   );
 }
 function Money({ label, value, tone }: { label: string; value: string; tone?: "due" | "ok" }) {
   return (
     <div className="rounded-2xl border border-border/70 px-3 py-2">
-      <p className="text-[12px] text-muted-foreground">{label}</p>
-      <p className={cn("font-semibold tabular-nums", tone === "due" && "text-rose-700", tone === "ok" && "text-emerald-700")}>{value}</p>
+      <p className="text-[11px] text-muted-foreground">{label}</p>
+      <p className={cn("font-semibold tabular-nums", tone === "due" && "text-rose-600 dark:text-rose-400", tone === "ok" && "text-emerald-600 dark:text-emerald-400")}>{value}</p>
     </div>
   );
 }
 function Tile({ label, value, strong, tone }: { label: string; value: string; strong?: boolean; tone?: "due" | "ok" }) {
   return (
     <div className={cn("rounded-2xl px-3 py-3", strong ? "bg-foreground text-background" : tone === "due" ? "bg-rose-500/10" : tone === "ok" ? "bg-emerald-500/10" : "bg-muted/70")}>
-      <p className={cn("text-[12px]", strong ? "text-background/70" : "text-muted-foreground")}>{label}</p>
-      <p className={cn("mt-0.5 text-base font-bold tabular-nums", tone === "due" && "text-rose-700", tone === "ok" && "text-emerald-700")}>{value}</p>
+      <p className={cn("text-[11px]", strong ? "text-background/70" : "text-muted-foreground")}>{label}</p>
+      <p className={cn("mt-0.5 text-base font-bold tabular-nums", tone === "due" && "text-rose-600 dark:text-rose-400", tone === "ok" && "text-emerald-600 dark:text-emerald-400")}>{value}</p>
     </div>
   );
 }
 function Section({ icon: Icon, name, total, children }: { icon: typeof LogIn; name: string; total: number; children: React.ReactNode }) {
   return (
     <div>
-      <p className="flex items-center justify-between px-4 pb-1 pt-3 text-xs font-semibold text-muted-foreground">
+      <p className="flex items-center justify-between px-4 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         <span className="flex items-center gap-1.5"><Icon className="size-3.5" />{name}</span><span className="tabular-nums">{total < 0 ? "− " : ""}{formatTZS(Math.abs(total))}</span>
       </p>
       <div className="pb-2">{children}</div>
@@ -411,7 +411,7 @@ function Section({ icon: Icon, name, total, children }: { icon: typeof LogIn; na
 function Line({ text, sub, amount, muted }: { text: string; sub?: string; amount: number; muted?: boolean }) {
   return (
     <div className={cn("flex items-start justify-between gap-3 px-4 py-1.5 text-sm", muted && "opacity-50 line-through")}>
-      <span className="min-w-0 leading-tight"><span className="block">{text}</span>{sub && <span className="text-[12px] text-muted-foreground">{sub}</span>}</span>
+      <span className="min-w-0 leading-tight"><span className="block">{text}</span>{sub && <span className="text-[11px] text-muted-foreground">{sub}</span>}</span>
       <span className="shrink-0 tabular-nums">{amount < 0 ? "− " : ""}{formatTZS(Math.abs(amount))}</span>
     </div>
   );

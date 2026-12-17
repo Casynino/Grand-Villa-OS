@@ -36,8 +36,8 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
       <Link href="/staff/accountant/handovers" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" />{t("Cash handovers")}</Link>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="flex flex-wrap items-center gap-2 staff-title">{h.number}
-            <span className={cn("rounded-md px-2.5 py-0.5 text-xs font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></h1>
+          <h1 className="flex flex-wrap items-center gap-2 text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{h.number}
+            <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", HANDOVER_STATUS_TONE[h.status])}>{t(HANDOVER_STATUS_TEXT[h.status])}</span></h1>
           <p className="mt-0.5 text-sm text-muted-foreground">
             {h.submittedBy.fullName} · {h.department === "RESTAURANT" ? t("Restaurant Counter") : t("Front desk")} · {t("sent {time}", { time: t.dateTime(h.submittedAt) })}
           </p>
@@ -51,7 +51,7 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
         <Tile label={t("Recorded as cash")} value={formatTZS(h.expected)} sub={t("{collected} collected − {refunds} refunded", { collected: formatTZS(h.collected), refunds: formatTZS(h.refunds) })} />
         <Tile label={t("Staff hand over")} value={formatTZS(h.declared)} sub={h.declared === h.expected ? t("as recorded") : `${h.declared < h.expected ? t("short") : t("over")} ${formatTZS(Math.abs(h.declared - h.expected))}`} />
         <Tile label={t("You received")} value={h.received === null ? "—" : formatTZS(h.received)} sub={h.toAccount ? t("into {account}", { account: t(h.toAccount.name) }) : undefined} strong />
-        <Tile label={t("Difference")} value={h.difference === null ? "—" : h.difference === 0 ? t("none") : `${h.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(h.difference))}`} tone={h.difference ? "text-amber-700" : undefined} />
+        <Tile label={t("Difference")} value={h.difference === null ? "—" : h.difference === 0 ? t("none") : `${h.difference < 0 ? "−" : "+"}${formatTZS(Math.abs(h.difference))}`} tone={h.difference ? "text-amber-700 dark:text-amber-300" : undefined} />
       </dl>
 
       {(h.declaredNote || h.reviewNote) && (
@@ -62,7 +62,7 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
       )}
 
       {changed && h.status !== "ACCEPTED" && (
-        <p className="flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />
+        <p className="flex items-start gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />
           {t("The cash records changed after this was sent: they now add up to {now}, it was sent as {then}. Check the records below before you receive it.", { now: formatTZS(h.now.expected), then: formatTZS(h.expected) })}</p>
       )}
 
@@ -80,14 +80,14 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
                     <td className="whitespace-nowrap px-4 py-2 tabular-nums text-muted-foreground">{t.dateTime(r.at)}</td>
                     <td className="px-2 py-2">{t(SOURCE[r.source])}{r.refund && ` · ${t("refund")}`}</td>
                     <td className="px-2 py-2">{r.href ? <Link href={r.href} className="underline-offset-4 hover:underline">{r.party ?? r.reference}</Link> : (r.party ?? "")}{r.reference && r.party ? <span className="text-muted-foreground"> · {r.reference}</span> : !r.party && !r.href ? (r.reference ?? "") : ""}</td>
-                    <td className={cn("px-4 py-2 text-right font-medium tabular-nums", r.refund && "text-rose-700")}>{r.refund ? "−" : ""}{formatTZS(r.amount)}</td>
+                    <td className={cn("px-4 py-2 text-right font-medium tabular-nums", r.refund && "text-rose-600 dark:text-rose-400")}>{r.refund ? "−" : ""}{formatTZS(r.amount)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-        <p className="border-t border-border/60 px-4 py-2 text-[12px] text-muted-foreground">{t("Struck-through lines were reversed or voided and are not counted.")}</p>
+        <p className="border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">{t("Struck-through lines were reversed or voided and are not counted.")}</p>
       </section>
 
       <section className="rounded-3xl border border-border/70 bg-card p-4">
@@ -108,9 +108,9 @@ export default async function HandoverPage({ params }: PageProps<"/staff/account
 function Tile({ label, value, sub, strong, tone }: { label: string; value: string; sub?: string; strong?: boolean; tone?: string }) {
   return (
     <div className={cn("rounded-2xl border border-border/70 px-3 py-2.5", strong ? "bg-foreground/[0.04]" : "bg-card")}>
-      <dt className="text-[12px] text-muted-foreground">{label}</dt>
+      <dt className="text-[11px] text-muted-foreground">{label}</dt>
       <dd className={cn("text-base tabular-nums", strong ? "font-semibold" : "font-medium", tone)}>{value}</dd>
-      {sub && <dd className="text-[12px] text-muted-foreground">{sub}</dd>}
+      {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

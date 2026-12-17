@@ -8,9 +8,9 @@ import { getT } from "@/i18n/server";
 import { msg } from "@/i18n/msg";
 
 const GROUPS: { kind: PlaceKind; title: string; icon: typeof Armchair; tone: string }[] = [
-  { kind: "TABLE", title: msg("Tables"), icon: Armchair, tone: "bg-sky-500/12 text-sky-700" },
-  { kind: "ROOM", title: msg("Rooms (room service)"), icon: BedDouble, tone: "bg-violet-500/12 text-violet-700" },
-  { kind: "COUNTER", title: msg("Counter & restaurant"), icon: Store, tone: "bg-amber-500/15 text-amber-800" },
+  { kind: "TABLE", title: msg("Tables"), icon: Armchair, tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
+  { kind: "ROOM", title: msg("Rooms (room service)"), icon: BedDouble, tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300" },
+  { kind: "COUNTER", title: msg("Counter & restaurant"), icon: Store, tone: "bg-amber-500/15 text-amber-800 dark:text-amber-300" },
   { kind: "OTHER", title: msg("Take out & other"), icon: ShoppingBag, tone: "bg-muted text-muted-foreground" },
 ];
 
@@ -34,7 +34,7 @@ export async function PlacesView({ places, href, multiDay }: { places: PlaceServ
         if (!list.length) return null;
         return (
           <section key={g.kind}>
-            <h2 className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
+            <h2 className="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               <span className="flex items-center gap-1.5"><span className={cn("grid size-5 place-items-center rounded-md [&_svg]:size-3", g.tone)}><g.icon /></span>{t(g.title)}</span>
               <span className="tracking-normal tabular-nums">{g.kind === "ROOM" ? t.plural(list.length, "{n} room", "{n} rooms") : t.plural(list.length, "{n} place", "{n} places")} · {formatTZS(list.reduce((sum, p) => sum + p.value, 0))}</span>
             </h2>
@@ -43,7 +43,7 @@ export async function PlacesView({ places, href, multiDay }: { places: PlaceServ
                 <li key={p.key} className="grid gap-x-4 gap-y-2 border-b border-border/50 px-4 py-3 last:border-b-0 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] sm:items-center">
                   <div className="min-w-0 leading-tight">
                     <p className="truncate text-sm font-semibold">{t(p.label)}</p>
-                    <p className="truncate text-[12px] text-muted-foreground">
+                    <p className="truncate text-[11px] text-muted-foreground">
                       {t.plural(p.customers, "{n} customer", "{n} customers")} · {multiDay ? t("last order {when}", { when: t.dateTime(p.last) }) : t("last order at {time}", { time: t.time(p.last) })}
                     </p>
                   </div>
@@ -56,14 +56,14 @@ export async function PlacesView({ places, href, multiDay }: { places: PlaceServ
                           <span className="text-muted-foreground tabular-nums">{t.plural(b.orders, "{n} order", "{n} orders")}{b.value ? ` · ${b.value.toLocaleString("en-US")}` : ""}</span>
                         </>
                       );
-                      const cls = "inline-flex max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12px]";
+                      const cls = "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px]";
                       return b.id
                         ? <Link key={b.id} href={href(b.id)} className={cn(cls, "border-border/70 bg-background/60 hover:border-[oklch(0.72_0.11_80)]/50 hover:bg-muted")}>{chip}</Link>
                         : <span key="none" className={cn(cls, "border-dashed border-amber-500/40 bg-amber-500/5")}>{chip}</span>;
-                    }) : <span className="text-[12px] text-muted-foreground">{t("Only cancelled orders")}</span>}
+                    }) : <span className="text-[11px] text-muted-foreground">{t("Only cancelled orders")}</span>}
                   </div>
                   <div className="flex items-baseline gap-3 sm:justify-end sm:text-right">
-                    <span className="text-[12px] tabular-nums text-muted-foreground">
+                    <span className="text-[11px] tabular-nums text-muted-foreground">
                       {t("{n} served", { n: p.served })}{p.going ? ` · ${t("{n} going", { n: p.going })}` : ""}{p.cancelled ? ` · ${t("{n} cancelled", { n: p.cancelled })}` : ""}
                     </span>
                     <span className={cn("w-28 shrink-0 text-right text-sm font-semibold tabular-nums", GOLD)}>{formatTZS(p.value)}</span>

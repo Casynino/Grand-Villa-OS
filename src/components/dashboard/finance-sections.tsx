@@ -124,8 +124,8 @@ export async function TrendsSection({ c }: { c: HomeContext }) {
 function Mini({ label, value, tone }: { label: string; value: number; tone?: "warn" }) {
   return (
     <div className="flex flex-col-reverse rounded-2xl border border-border/60 bg-muted/20 px-2 py-2">
-      <dt className="text-[11.5px] leading-tight text-muted-foreground">{label}</dt>
-      <dd className={cn("text-lg font-semibold tabular-nums", tone === "warn" && "text-amber-700")}>{value}</dd>
+      <dt className="text-[10.5px] leading-tight text-muted-foreground">{label}</dt>
+      <dd className={cn("text-lg font-semibold tabular-nums", tone === "warn" && "text-amber-700 dark:text-amber-300")}>{value}</dd>
     </div>
   );
 }
@@ -150,27 +150,27 @@ export async function BookingsSection({ c, movement }: { c: HomeContext; movemen
             <Mini label={t("No-shows")} value={movement.noShows} tone={movement.noShows ? "warn" : undefined} />
             <Mini label={t("In house now")} value={movement.inHouse} />
           </dl>
-          <p className="mb-1 text-[12px] text-muted-foreground">{t("Bookings made each day")}{bookingsTrend && ` · ${t("the last two weeks, for context")}`}</p>
-          <AreaTrend data={(bookingsTrend ?? bookings).series} unit="count" color="#e2914a" height={190} />
+          <p className="mb-1 text-[11px] text-muted-foreground">{t("Bookings made each day")}{bookingsTrend && ` · ${t("the last two weeks, for context")}`}</p>
+          <AreaTrend data={(bookingsTrend ?? bookings).series} unit="count" color="#0ea5e9" height={190} />
         </div>
         <div className="overflow-x-auto" role="region" aria-label={t("Bookings by channel")} tabIndex={0}>
-          <p className="mb-1 text-[12px] text-muted-foreground">{t("By booking channel — what became of the bookings made")}</p>
+          <p className="mb-1 text-[11px] text-muted-foreground">{t("By booking channel — what became of the bookings made")}</p>
           {bookings.sources.length === 0 ? <p className="text-sm text-muted-foreground">{t("No bookings were made in this period.")}</p> : (
             <table className="w-full min-w-[22rem] text-sm">
-              <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
+              <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
                 <th scope="col" className="py-1.5 pr-2 font-medium">{t("Channel")}</th><th scope="col" className="px-1 py-1.5 text-right font-medium">{t.ctx("booking", "Made")}</th><th scope="col" className="px-1 py-1.5 text-right font-medium">{t.ctx("booking", "Arrived")}</th>
                 <th className="px-1 py-1.5 text-right font-medium">{t("To come")}</th><th className="px-1 py-1.5 text-right font-medium">{t("Cancelled")}</th><th className="pl-1 py-1.5 text-right font-medium">{t("No-show")}</th>
               </tr></thead>
               <tbody className="divide-y divide-border/50">
                 {bookings.sources.map((s) => (
                   <tr key={s.name}><td className="py-1.5 pr-2">{t(s.name)}</td><td className="px-1 text-right tabular-nums font-medium">{s.made}</td><td className="px-1 text-right tabular-nums">{s.arrived}</td>
-                    <td className="px-1 text-right tabular-nums text-muted-foreground">{s.waiting}</td><td className={cn("px-1 text-right tabular-nums", s.cancelled > 0 && "text-amber-700")}>{s.cancelled}</td><td className={cn("pl-1 text-right tabular-nums", s.noShow > 0 && "text-amber-700")}>{s.noShow}</td></tr>
+                    <td className="px-1 text-right tabular-nums text-muted-foreground">{s.waiting}</td><td className={cn("px-1 text-right tabular-nums", s.cancelled > 0 && "text-amber-700 dark:text-amber-300")}>{s.cancelled}</td><td className={cn("pl-1 text-right tabular-nums", s.noShow > 0 && "text-amber-700 dark:text-amber-300")}>{s.noShow}</td></tr>
                 ))}
                 <tr className="font-medium"><td className="py-1.5 pr-2">{t("Total")}</td><td className="px-1 text-right tabular-nums">{bookings.made}</td><td className="px-1" /><td className="px-1" /><td className="px-1 text-right tabular-nums">{bookings.cancelled}</td><td className="pl-1 text-right tabular-nums">{bookings.noShow}</td></tr>
               </tbody>
             </table>
           )}
-          <p className="mt-2 text-[12px] text-muted-foreground">{t("Check-ins and check-outs count rooms; bookings count reservations. Cancelled and no-shows above are of the bookings made in this period; in the cards they are counted by arrival date.")}</p>
+          <p className="mt-2 text-[11px] text-muted-foreground">{t("Check-ins and check-outs count rooms; bookings count reservations. Cancelled and no-shows above are of the bookings made in this period; in the cards they are counted by arrival date.")}</p>
         </div>
       </div>
     </Panel>
@@ -205,7 +205,7 @@ export function insightFactsOf(a: {
   };
 }
 
-const RING = ["#1f5596", "#e2914a", "#2f8a5f", "#c9a45c", "#b5303f", "#94a3b8"];
+const RING = ["#8b5cf6", "#0ea5e9", "#10b981", "#f59e0b", "#f43f5e", "#94a3b8"];
 
 /** The accounts: a ring of what each holds (and the split by kind) beside one card per account — every amount in full. */
 export function AccountsPart({ t, ov, canOpen, canWithdraw }: { t: T; ov: AccountantOverview; canOpen: boolean; canWithdraw: boolean }) {
@@ -228,9 +228,9 @@ export function AccountsPart({ t, ov, canOpen, canWithdraw }: { t: T; ov: Accoun
           center={{ value: formatNumber(ringTotal), label: t("TZS held") }}
           footer={(
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground">{t("By kind of account")}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">{t("By kind of account")}</p>
               <ul className="space-y-1.5">
-                {below.length > 0 && <li className="flex items-center justify-between gap-3 text-rose-700"><span>{t("Below zero")}</span><span className="tabular-nums"><strong>{formatTZS(below.reduce((n, b) => n + b.balance, 0))}</strong></span></li>}
+                {below.length > 0 && <li className="flex items-center justify-between gap-3 text-rose-300"><span>{t("Below zero")}</span><span className="tabular-nums"><strong>{formatTZS(below.reduce((n, b) => n + b.balance, 0))}</strong></span></li>}
                 {byKind.map((x) => (
                   <li key={x.k} className="flex items-center justify-between gap-3"><span>{kindName[x.k]}</span><span className="tabular-nums text-foreground"><strong>{formatTZS(x.amount)}</strong><span className="ml-2 text-muted-foreground">{Math.round((x.amount / ringTotal) * 100)}%</span></span></li>
                 ))}

@@ -52,69 +52,70 @@ export default async function StatementPage({ params, searchParams }: PageProps<
         </div>
       </div>
 
-      <article id="statement-doc" className="group/doc mx-auto w-full max-w-[880px] overflow-hidden rounded-2xl bg-white text-[#171c29] shadow-[0_40px_80px_-40px_rgba(21,28,45,0.55)] print:max-w-none print:rounded-none print:shadow-none" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
-        <header data-break className="relative overflow-hidden bg-[#141c2f] px-8 py-7 text-white sm:px-10">
+      <article id="statement-doc" className="group/doc mx-auto w-full max-w-[880px] overflow-hidden rounded-[28px] bg-white text-[#172036] shadow-[0_40px_80px_-40px_rgba(15,23,42,0.55)] print:max-w-none print:rounded-none print:shadow-none" style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
+        <header data-break className="relative overflow-hidden bg-[#10172a] px-8 py-7 text-white sm:px-10">
+          <div className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-[#eab669]/25 blur-3xl" />
           <div className="relative flex flex-wrap items-start justify-between gap-6">
             <div className="flex items-center gap-4">
               <Image src="/brand/logo-192.png" alt="" width={52} height={52} />
               <div>
                 <p className="font-display text-2xl font-semibold">{s.hotelName}</p>
-                <p className="text-[12px] text-white/55">{[s.phone, s.email].filter(Boolean).join("  ·  ")}</p>
+                <p className="text-[11px] text-white/55">{[s.phone, s.email].filter(Boolean).join("  ·  ")}</p>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-xs font-semibold text-[#f3c278]">{t("Statement of account")}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#ffbe6b]">{t("Statement of account")}</p>
               <p className="mt-1 text-xl font-semibold">{c.companyName}</p>
-              <p className="text-[12px] text-white/55">{periodLabel(p, t)}</p>
+              <p className="text-[11px] text-white/55">{periodLabel(p, t)}</p>
             </div>
           </div>
         </header>
-        <div className="h-1 bg-[#e59a3a]" />
+        <div className="h-1 bg-gradient-to-r from-[#8c591a] via-[#ffbe6b] to-[#8c591a]" />
 
         <div className="space-y-7 px-8 py-8 sm:px-10">
-          <section data-break className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#e7dbc9] sm:grid-cols-4 group-data-[paper=true]/doc:grid-cols-4">
+          <section data-break className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#e4e7ee] sm:grid-cols-4 group-data-[paper=true]/doc:grid-cols-4">
             {[[t("Opening balance"), st.opening], [t("Invoiced"), st.invoiced], [t("Paid"), st.paid], [t("Closing balance"), st.closing]].map(([k, v], i) => (
-              <div key={k as string} className={cn("bg-[#f7f7f5] px-4 py-3", i === 3 && "bg-[#141c2f] text-white")}>
-                <p className={cn("text-xs ", i === 3 ? "text-white/50" : "text-[#6e778a]")}>{k}</p>
-                <p className={cn("mt-0.5 text-lg font-semibold tabular-nums", i === 3 && "text-[#f3c278]")}>{s.currency} {n(v as number)}</p>
+              <div key={k as string} className={cn("bg-[#fbf8f2] px-4 py-3", i === 3 && "bg-[#10172a] text-white")}>
+                <p className={cn("text-[10px] uppercase tracking-[0.18em]", i === 3 ? "text-white/50" : "text-[#9da3b0]")}>{k}</p>
+                <p className={cn("mt-0.5 text-lg font-semibold tabular-nums", i === 3 && "text-[#ffbe6b]")}>{s.currency} {n(v as number)}</p>
               </div>
             ))}
           </section>
 
           <table className="w-full text-sm">
-            <thead><tr className="border-b-2 border-[#141c2f] text-left text-xs text-[#6e778a]">
+            <thead><tr className="border-b-2 border-[#10172a] text-left text-[10px] uppercase tracking-[0.16em] text-[#9da3b0]">
               <th className="py-2.5 font-semibold">{t("Date")}</th><th className="py-2.5 font-semibold">{t("Reference")}</th><th className="py-2.5 font-semibold">{t("Details")}</th>
               <th className="w-24 py-2.5 pl-4 text-right font-semibold">{t("Invoiced")}</th><th className="w-24 py-2.5 pl-4 text-right font-semibold">{t("Paid")}</th><th className="w-28 py-2.5 pl-4 text-right font-semibold">{t("Balance")}</th>
             </tr></thead>
             <tbody>
-              <tr data-break className="border-b border-[#e6e4e0] bg-[#f7f7f5]"><td className="py-2.5 text-xs">{t.date(p.from)}</td><td /><td className="py-2.5 font-medium">{t("Opening balance")}</td><td /><td /><td className="py-2.5 text-right font-semibold tabular-nums">{n(st.opening)}</td></tr>
+              <tr data-break className="border-b border-[#eef0f4] bg-[#fbf8f2]"><td className="py-2.5 text-xs">{t.date(p.from)}</td><td /><td className="py-2.5 font-medium">{t("Opening balance")}</td><td /><td /><td className="py-2.5 text-right font-semibold tabular-nums">{n(st.opening)}</td></tr>
               {st.rows.map((r, i) => (
-                <tr data-break key={i} className="border-b border-[#e6e4e0]">
+                <tr data-break key={i} className="border-b border-[#eef0f4]">
                   <td className="py-2.5 text-xs">{t.date(r.date)}</td>
                   <td className="whitespace-nowrap py-2.5 pr-4 font-mono text-xs">{r.href ? <Link href={r.href} className="hover:underline">{r.ref}</Link> : r.ref}</td>
-                  <td className="py-2.5 text-[#464b57]">{r.detail}</td>
+                  <td className="py-2.5 text-[#575e6d]">{r.detail}</td>
                   <td className="py-2.5 pl-4 text-right tabular-nums">{r.debit ? n(r.debit) : ""}</td>
                   <td className="py-2.5 pl-4 text-right tabular-nums text-emerald-700">{r.credit ? n(r.credit) : ""}</td>
                   <td className="py-2.5 pl-4 text-right font-medium tabular-nums">{n(r.balance)}</td>
                 </tr>
               ))}
-              {st.rows.length === 0 && <tr><td colSpan={6} className="py-6 text-center text-[#6e778a]">{t("No invoices or payments in this period.")}</td></tr>}
-              <tr data-break className="bg-[#141c2f] text-white"><td className="px-2 py-3 text-xs">{t.date(p.to)}</td><td /><td className="py-3 font-semibold">{t("Closing balance")}</td><td /><td /><td className="px-2 py-3 text-right text-base font-semibold tabular-nums text-[#f3c278]">{n(st.closing)}</td></tr>
+              {st.rows.length === 0 && <tr><td colSpan={6} className="py-6 text-center text-[#9da3b0]">{t("No invoices or payments in this period.")}</td></tr>}
+              <tr data-break className="bg-[#10172a] text-white"><td className="px-2 py-3 text-xs">{t.date(p.to)}</td><td /><td className="py-3 font-semibold">{t("Closing balance")}</td><td /><td /><td className="px-2 py-3 text-right text-base font-semibold tabular-nums text-[#ffbe6b]">{n(st.closing)}</td></tr>
             </tbody>
           </table>
 
           <section>
-            <p className="mb-2 text-xs font-semibold text-[#9c6829]">{t("Owed today, by age")}</p>
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8c591a]">{t("Owed today, by age")}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 group-data-[paper=true]/doc:grid-cols-4">
               {[[t("Not yet due"), age.current], [t("1–30 days late"), age.d30], [t("31–60 days late"), age.d60], [t("Over 60 days"), age.d90]].map(([k, v], i) => (
-                <div key={k as string} className={cn("rounded-xl border px-3 py-2.5", i > 0 && (v as number) > 0 ? "border-rose-200 bg-rose-50" : "border-[#e7dbc9]")}>
-                  <p className="text-[12px] text-[#6e778a]">{k}</p>
+                <div key={k as string} className={cn("rounded-xl border px-3 py-2.5", i > 0 && (v as number) > 0 ? "border-rose-200 bg-rose-50" : "border-[#e4e7ee]")}>
+                  <p className="text-[11px] text-[#9da3b0]">{k}</p>
                   <p className={cn("font-semibold tabular-nums", i > 0 && (v as number) > 0 && "text-rose-700")}>{n(v as number)}</p>
                 </div>
               ))}
             </div>
           </section>
-          <p className="border-t border-[#e6e4e0] pt-5 text-xs text-[#6e778a]">{t("Please quote the invoice numbers with your payments. Questions: {contact}. Printed {date}.", { contact: [s.phone, s.email].filter(Boolean).join(" · "), date: t.date(today) })}</p>
+          <p className="border-t border-[#eef0f4] pt-5 text-xs text-[#9da3b0]">{t("Please quote the invoice numbers with your payments. Questions: {contact}. Printed {date}.", { contact: [s.phone, s.email].filter(Boolean).join(" · "), date: t.date(today) })}</p>
         </div>
       </article>
     </div>

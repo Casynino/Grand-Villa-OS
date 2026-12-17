@@ -70,7 +70,7 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/staf
       {finance && <FinanceTabs active="/staff/procurement" />}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="staff-title">{t("Procurement")}</h1>
+          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Procurement")}</h1>
           <p className="mt-0.5 max-w-3xl text-sm text-muted-foreground">
             {finance ? t("Every purchase Finance approved, from the quotation to the supplier's payment. A request is not an expense, an approval is not a payment, and an order is not a delivery.")
               : t("The purchases Finance approved. Get quotations, order, receive the goods and attach the invoices — Finance authorizes the price when it is above the budget and pays the supplier.")}
@@ -96,7 +96,7 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/staf
             <Link key={x} href={keep({ tab: x })} aria-current={tab === x ? "page" : undefined}
               className={cn("flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap", tab === x ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}>
               {t(TAB_LABEL[x])}
-              <span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", board.counts[x] ? "bg-foreground/10" : "text-muted-foreground")}>{board.counts[x]}</span>
+              <span className={cn("rounded-full px-1.5 text-[10px] tabular-nums", board.counts[x] ? "bg-foreground/10" : "text-muted-foreground")}>{board.counts[x]}</span>
             </Link>
           ))}
         </div>
@@ -130,7 +130,7 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/staf
         <div className="overflow-x-auto rounded-3xl border border-border/70 bg-card">
           <table className="w-full min-w-[52rem] text-sm">
             <thead>
-              <tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
+              <tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
                 <th className="px-4 py-2.5 font-medium">{t("Purchase")}</th>
                 <th className="px-2 py-2.5 font-medium">{t("For")}</th>
                 <th className="px-2 py-2.5 font-medium">{t("Supplier")}</th>
@@ -147,21 +147,21 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/staf
                   <tr key={r.id} className="hover:bg-muted/30">
                     <td className="px-4 py-2.5">
                       <Link href={`/staff/procurement/${r.id}`} className="font-medium underline-offset-4 hover:underline">{r.orderNumber ?? r.number}</Link>
-                      <span className="block max-w-[16rem] truncate text-[12px] text-muted-foreground">{r.title ?? r.number}{r.orderNumber ? ` · ${r.number}` : ""}</span>
-                      {(r.urgent || r.priority === "HIGH") && <span className="mt-0.5 inline-block rounded-full bg-rose-500/12 px-1.5 text-[11px] font-medium text-rose-700">{t(PRIORITY[r.priority] ?? r.priority)}</span>}
+                      <span className="block max-w-[16rem] truncate text-[11px] text-muted-foreground">{r.title ?? r.number}{r.orderNumber ? ` · ${r.number}` : ""}</span>
+                      {(r.urgent || r.priority === "HIGH") && <span className="mt-0.5 inline-block rounded-full bg-rose-500/12 px-1.5 text-[10px] font-medium text-rose-700 dark:text-rose-300">{t(PRIORITY[r.priority] ?? r.priority)}</span>}
                     </td>
-                    <td className="px-2 py-2.5">{t(r.department)}<span className="block text-[12px] text-muted-foreground">{r.requester}</span></td>
+                    <td className="px-2 py-2.5">{t(r.department)}<span className="block text-[11px] text-muted-foreground">{r.requester}</span></td>
                     <td className="px-2 py-2.5">{r.supplier ?? <span className="text-muted-foreground">{r.quotes ? t.plural(r.quotes, "{n} quotation", "{n} quotations") : "—"}</span>}</td>
                     <td className="px-2 py-2.5 text-right tabular-nums">{r.approvedBudget != null ? formatTZS(r.approvedBudget) : r.estimatedTotal != null ? <span title={t("The person's estimate")} className="text-muted-foreground">~{formatTZS(r.estimatedTotal)}</span> : "—"}</td>
                     <td className="px-2 py-2.5 text-right tabular-nums">
                       {tab === "quote" || tab === "authorize" || tab === "order" ? (r.quoted != null ? formatTZS(r.quoted) : "—") : r.orderTotal != null ? formatTZS(r.orderTotal) : "—"}
-                      {r.expectedDeliveryOn && tab === "delivery" && <span className={cn("block text-[12px]", r.late ? "font-medium text-rose-700" : "text-muted-foreground")}>{r.late ? t("late — was due {date}", { date: t.date(r.expectedDeliveryOn) }) : t("due {date}", { date: t.date(r.expectedDeliveryOn) })}</span>}
+                      {r.expectedDeliveryOn && tab === "delivery" && <span className={cn("block text-[11px]", r.late ? "font-medium text-rose-700 dark:text-rose-300" : "text-muted-foreground")}>{r.late ? t("late — was due {date}", { date: t.date(r.expectedDeliveryOn) }) : t("due {date}", { date: t.date(r.expectedDeliveryOn) })}</span>}
                     </td>
                     {finance && <td className="px-2 py-2.5 text-right tabular-nums">{r.owed ? formatTZS(r.owed) : "—"}</td>}
                     <td className="px-4 py-2.5 text-right">
-                      <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-medium", meta.tone)}>{t(meta.label)}</span>
+                      <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", meta.tone)}>{t(meta.label)}</span>
                       {tab === "invoices" && (
-                        <span className="mt-0.5 block text-[12px] text-muted-foreground">
+                        <span className="mt-0.5 block text-[11px] text-muted-foreground">
                           {r.disputed ? t("an invoice is disputed") : r.toVerify ? t.plural(r.toVerify, "{n} invoice to verify", "{n} invoices to verify") : r.toPay ? t.plural(r.toPay, "{n} invoice to pay", "{n} invoices to pay") : !r.invoiced ? t("no invoice yet") : ""}
                         </span>
                       )}
@@ -171,7 +171,7 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/staf
               })}
             </tbody>
           </table>
-          {board.truncated && <p className="border-t border-border/50 px-4 py-2 text-[12px] text-muted-foreground">{t("Showing the latest 400 purchases — use the filters to narrow the list.")}</p>}
+          {board.truncated && <p className="border-t border-border/50 px-4 py-2 text-[11px] text-muted-foreground">{t("Showing the latest 400 purchases — use the filters to narrow the list.")}</p>}
         </div>
       )}
     </div>
@@ -190,9 +190,9 @@ function Select({ name, label, value, all, options }: { name: string; label: str
 function Tile({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "warn" }) {
   return (
     <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5">
-      <dt className="text-[12px] text-muted-foreground">{label}</dt>
-      <dd className={cn("text-base font-semibold tabular-nums", tone === "warn" && "text-amber-700")}>{value}</dd>
-      {sub && <dd className="text-[12px] text-muted-foreground">{sub}</dd>}
+      <dt className="text-[11px] text-muted-foreground">{label}</dt>
+      <dd className={cn("text-base font-semibold tabular-nums", tone === "warn" && "text-amber-700 dark:text-amber-300")}>{value}</dd>
+      {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

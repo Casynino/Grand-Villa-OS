@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Mona_Sans } from "next/font/google";
+import { Cormorant_Garamond, Geist_Mono, Inter, Mona_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { UpdateBanner } from "@/components/update-banner";
 
 /* One family for the whole house: normal width for reading, wide for titles (.font-display in globals.css). */
 const body = Mona_Sans({ variable: "--font-body", subsets: ["latin"], axes: ["wdth"] });
+// The staff screens keep the Vegas staff type (Inter, Cormorant titles); not preloaded, so the public site does not fetch them.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
+const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin"], weight: ["400", "500", "600", "700"], preload: false });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -34,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${body.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${body.variable} ${inter.variable} ${cormorant.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* Public-site visitor theme, applied before first paint (saved choice, else device setting). */}

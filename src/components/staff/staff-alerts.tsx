@@ -16,15 +16,15 @@ export type AlertSound = { enabled: boolean; volume: number; newSound: string; r
 
 /** Titles are shown with t.ctx("alert", title) — "alert::New booking" is a booking that arrived, not "make a booking". */
 const KIND: Record<StaffAlertKind, { icon: LucideIcon; tone: string; title: string }> = {
-  booking: { icon: CalendarCheck, tone: "bg-sky-500/15 text-sky-700", title: msg("New booking") },
-  request: { icon: ConciergeBell, tone: "bg-violet-500/15 text-violet-700", title: msg("Guest request") },
-  payment: { icon: Wallet, tone: "bg-emerald-500/15 text-emerald-700", title: msg("Payment to confirm") },
-  bill: { icon: Receipt, tone: "bg-amber-500/15 text-amber-700", title: msg("Bill asked") },
-  order_new: { icon: ChefHat, tone: "bg-rose-500/15 text-rose-700", title: msg("New order") },
-  order_ready: { icon: HandPlatter, tone: "bg-teal-500/15 text-teal-700", title: msg("Order ready") },
-  stock: { icon: ClipboardList, tone: "bg-orange-500/15 text-orange-700", title: msg("Stock request") },
+  booking: { icon: CalendarCheck, tone: "bg-sky-500/15 text-sky-300", title: msg("New booking") },
+  request: { icon: ConciergeBell, tone: "bg-violet-500/15 text-violet-300", title: msg("Guest request") },
+  payment: { icon: Wallet, tone: "bg-emerald-500/15 text-emerald-300", title: msg("Payment to confirm") },
+  bill: { icon: Receipt, tone: "bg-amber-500/15 text-amber-300", title: msg("Bill asked") },
+  order_new: { icon: ChefHat, tone: "bg-rose-500/15 text-rose-300", title: msg("New order") },
+  order_ready: { icon: HandPlatter, tone: "bg-teal-500/15 text-teal-300", title: msg("Order ready") },
+  stock: { icon: ClipboardList, tone: "bg-orange-500/15 text-orange-300", title: msg("Stock request") },
   purchase: { icon: PackageCheck, tone: "bg-indigo-500/15 text-indigo-300", title: msg("Purchase") },
-  checkin_cancelled: { icon: Undo2, tone: "bg-rose-500/15 text-rose-700", title: msg("Check-in cancelled") },
+  checkin_cancelled: { icon: Undo2, tone: "bg-rose-500/15 text-rose-300", title: msg("Check-in cancelled") },
 };
 /** Ready orders and bills are for the waiter: the "ready" sound; everything new: the "new" sound. */
 const soundFor = (k: StaffAlertKind, s: AlertSound) => (k === "order_ready" || k === "bill" ? s.readySound : s.newSound);
@@ -161,7 +161,7 @@ function StaffBell({ sound, soundOff }: { sound: AlertSound; soundOff: boolean }
       {waiting.length > 0 && (
         <Popover>
           <PopoverTrigger render={<button type="button" aria-label={t("{n} waiting for you — see them", { n: waiting.length })} title={t("What is waiting for you")}
-            className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white ring-2 ring-card transition after:absolute after:-inset-2 after:content-[''] hover:scale-110" />}>
+            className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ring-2 ring-card transition after:absolute after:-inset-2 after:content-[''] hover:scale-110" />}>
             {waiting.length > 99 ? "99+" : waiting.length}
           </PopoverTrigger>
           <PopoverContent align="end" className="w-80 gap-0 rounded-2xl p-0">
@@ -174,7 +174,7 @@ function StaffBell({ sound, soundOff }: { sound: AlertSound; soundOff: boolean }
                     <Link href={x.href} className="flex items-center gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-muted/60">
                       <span className={cn("grid size-8 shrink-0 place-items-center rounded-full", k.tone)}><k.icon className="size-4" /></span>
                       <span className="min-w-0 flex-1 leading-tight">
-                        <span className="block text-[12px] font-semibold text-muted-foreground">{t.ctx("alert", k.title)}</span>
+                        <span className="block text-[11px] font-semibold text-muted-foreground">{t.ctx("alert", k.title)}</span>
                         <span className="block truncate text-[13px]">{x.text.replace(/^[^—]+— /, "")}</span>
                       </span>
                     </Link>

@@ -51,7 +51,7 @@ export default async function GroupStatementPage({ params }: PageProps<"/staff/g
           <ReportActions target="invoice-doc" fileName={`${s.hotelName}-group-statement-${doc.number}`.replace(/[^\w]+/g, "-").toLowerCase()} />
         </div>
       </div>
-      <p className="mx-auto max-w-[880px] rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 print:hidden">
+      <p className="mx-auto max-w-[880px] rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 print:hidden dark:text-amber-300">
         {t("Statement only — printing or sending it records nothing and bills nothing. The final group invoice is made when you finalize the group after everyone has checked out.")}
       </p>
       <InvoiceDocument inv={doc} s={s} verifyUrl={null} proforma statement title={t("Group statement")} />

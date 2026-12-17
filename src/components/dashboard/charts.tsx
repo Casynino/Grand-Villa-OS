@@ -11,9 +11,9 @@ import { useT } from "@/i18n/client";
  * order; single-series charts use slot 1. Every chart ships a hover tooltip
  * and a screen-reader table.
  */
-export const SERIES = ["#1f5596", "#e2914a", "#2f8a5f", "#7a4a76", "#b5303f"] as const;
-const GRID = "#e6dac9";
-const AXIS = "#575e6d";
+export const SERIES = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181"] as const;
+const GRID = "rgba(255,255,255,0.07)";
+const AXIS = "rgba(255,255,255,0.45)";
 
 const tzs = (v: number) => `TZS ${Math.round(v).toLocaleString("en-TZ")}`;
 const compact = (v: number) =>
@@ -26,7 +26,7 @@ function TooltipBox({ active, payload, label, money = true, percent = false }: {
   const t = useT();
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-white/15 bg-[#141c2f]/95 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">
+    <div className="rounded-lg border border-white/15 bg-[#0b1020]/95 px-3 py-2 text-xs text-white shadow-xl backdrop-blur">
       {label && <p className="mb-1 font-medium text-white/70">{/^\d{4}-/.test(label) ? shortDate(label, t.intl) : label}</p>}
       {payload.map((p) => (
         <p key={p.name} className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export function RevenueTrend({ data }: { data: { date: string; rooms: number; ot
   const t = useT();
   return (
     <div>
-      <div className="mb-2 flex gap-4 text-xs text-muted-foreground">
+      <div className="mb-2 flex gap-4 text-xs text-white/70">
         <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: SERIES[0] }} />{t("Rooms (net)")}</span>
         <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: SERIES[1] }} />{t("Restaurant, bar, meeting & other")}</span>
       </div>
@@ -74,7 +74,7 @@ export function RevenueTrend({ data }: { data: { date: string; rooms: number; ot
             <CartesianGrid stroke={GRID} vertical={false} />
             <XAxis dataKey="date" tickFormatter={(d: string) => shortDate(d, t.intl)} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} />
             <YAxis tickFormatter={compact} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={44} />
-            <Tooltip content={<TooltipBox />} cursor={{ stroke: "#9da3b0" }} />
+            <Tooltip content={<TooltipBox />} cursor={{ stroke: "rgba(255,255,255,0.3)" }} />
             <Area type="monotone" dataKey="rooms" name={t("Rooms")} stackId="1" stroke={SERIES[0]} strokeWidth={2} fill="url(#rev-0)" />
             <Area type="monotone" dataKey="other" name={t("Other streams")} stackId="1" stroke={SERIES[1]} strokeWidth={2} fill="url(#rev-1)" />
           </AreaChart>
@@ -95,8 +95,8 @@ export function OccupancyTrend({ data }: { data: { date: string; occupancy: numb
             <CartesianGrid stroke={GRID} vertical={false} />
             <XAxis dataKey="date" tickFormatter={(d: string) => shortDate(d, t.intl)} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} minTickGap={24} />
             <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={40} />
-            <Tooltip content={<TooltipBox percent />} cursor={{ stroke: "#9da3b0" }} />
-            <Line type="monotone" dataKey="occupancy" name={t("Occupancy")} stroke={SERIES[2]} strokeWidth={2} dot={{ r: 3, fill: SERIES[2], stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 5 }} />
+            <Tooltip content={<TooltipBox percent />} cursor={{ stroke: "rgba(255,255,255,0.3)" }} />
+            <Line type="monotone" dataKey="occupancy" name={t("Occupancy")} stroke={SERIES[2]} strokeWidth={2} dot={{ r: 3, fill: SERIES[2], stroke: "#0b1020", strokeWidth: 2 }} activeDot={{ r: 5 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -117,22 +117,22 @@ export function RevenueMix({ data }: { data: { name: string; value: number }[] }
             <Tooltip content={<TooltipBox />} />
             <Pie data={shown.length ? shown : [{ name: t("No revenue"), value: 1 }]} dataKey="value" nameKey="name" innerRadius="68%" outerRadius="100%" paddingAngle={shown.length > 1 ? 2 : 0} stroke="none">
               {(shown.length ? shown : [{ name: "none" }]).map((d) => (
-                <Cell key={d.name} fill={shown.length ? SERIES[data.findIndex((x) => x.name === d.name) % SERIES.length] : "#ebe9e4"} />
+                <Cell key={d.name} fill={shown.length ? SERIES[data.findIndex((x) => x.name === d.name) % SERIES.length] : "rgba(255,255,255,0.08)"} />
               ))}
             </Pie>
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 grid place-items-center text-center">
-          <div><p className="text-[11px] text-muted-foreground">{t("Total")}</p><p className="text-sm font-semibold tabular-nums text-foreground">{compact(total)}</p></div>
+          <div><p className="text-[10px] uppercase tracking-widest text-white/50">{t("Total")}</p><p className="text-sm font-semibold tabular-nums text-white">{compact(total)}</p></div>
         </div>
       </div>
       <ul className="w-full space-y-1.5 text-sm">
         {data.map((d, i) => (
-          <li key={d.name} className="flex items-center gap-2 text-foreground">
+          <li key={d.name} className="flex items-center gap-2 text-white/80">
             <span className="size-2.5 rounded-sm" style={{ background: SERIES[i % SERIES.length] }} />
             <span className="min-w-0 truncate">{d.name}</span>
-            <span className="ml-auto whitespace-nowrap tabular-nums text-foreground">{tzs(d.value)}</span>
-            <span className="w-10 text-right text-xs tabular-nums text-muted-foreground">{total ? Math.round((d.value / total) * 100) : 0}%</span>
+            <span className="ml-auto whitespace-nowrap tabular-nums text-white">{tzs(d.value)}</span>
+            <span className="w-10 text-right text-xs tabular-nums text-white/50">{total ? Math.round((d.value / total) * 100) : 0}%</span>
           </li>
         ))}
       </ul>
@@ -142,16 +142,16 @@ export function RevenueMix({ data }: { data: { name: string; value: number }[] }
 
 export function HBars({ data, money = true, colorIndex = 0, emptyText }: { data: { name: string; value: number; hint?: string }[]; money?: boolean; colorIndex?: number; emptyText: string }) {
   const max = Math.max(1, ...data.map((d) => d.value));
-  if (data.length === 0 || data.every((d) => d.value === 0)) return <p className="py-6 text-center text-sm text-muted-foreground">{emptyText}</p>;
+  if (data.length === 0 || data.every((d) => d.value === 0)) return <p className="py-6 text-center text-sm text-white/50">{emptyText}</p>;
   return (
     <ul className="space-y-3">
       {data.map((d) => (
         <li key={d.name} className="group">
           <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
-            <span className="text-foreground">{d.name}{d.hint && <span className="ml-1.5 text-xs text-muted-foreground">{d.hint}</span>}</span>
-            <span className="tabular-nums text-foreground">{money ? tzs(d.value) : d.value}</span>
+            <span className="text-white/85">{d.name}{d.hint && <span className="ml-1.5 text-xs text-white/45">{d.hint}</span>}</span>
+            <span className="tabular-nums text-white">{money ? tzs(d.value) : d.value}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-muted">
+          <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
             <div className="h-full rounded-full transition-[width] duration-700 ease-out group-hover:brightness-125"
               style={{ width: `${(d.value / max) * 100}%`, background: SERIES[colorIndex] }} />
           </div>
@@ -163,15 +163,15 @@ export function HBars({ data, money = true, colorIndex = 0, emptyText }: { data:
 
 export function SourceBars({ data }: { data: { name: string; roomNights: number; net: number }[] }) {
   const t = useT();
-  if (data.length === 0) return <p className="py-6 text-center text-sm text-muted-foreground">{t("No room sales in this period yet.")}</p>;
+  if (data.length === 0) return <p className="py-6 text-center text-sm text-white/50">{t("No room sales in this period yet.")}</p>;
   return (
     <div className="h-56" aria-label={t("Revenue by booking source")}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 12, left: 8, bottom: 0 }} barCategoryGap={8}>
           <CartesianGrid stroke={GRID} horizontal={false} />
           <XAxis type="number" tickFormatter={compact} stroke={AXIS} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
-          <YAxis type="category" dataKey="name" stroke={AXIS} tick={{ fontSize: 11, fill: "#141c2f" }} tickLine={false} axisLine={false} width={90} />
-          <Tooltip content={<TooltipBox />} cursor={{ fill: "#edebe7" }} />
+          <YAxis type="category" dataKey="name" stroke={AXIS} tick={{ fontSize: 11, fill: "rgba(255,255,255,0.75)" }} tickLine={false} axisLine={false} width={90} />
+          <Tooltip content={<TooltipBox />} cursor={{ fill: "rgba(255,255,255,0.04)" }} />
           <Bar dataKey="net" name={t("Net room revenue")} fill={SERIES[0]} radius={[0, 4, 4, 0]} maxBarSize={18} />
         </BarChart>
       </ResponsiveContainer>

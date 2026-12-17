@@ -51,7 +51,7 @@ export function HandoverActions({ id, number, expected, declared, accountId, acc
                   <Input id="rc-received" name="received" type="number" min={0} step={1} inputMode="numeric" value={received} onChange={(ev) => setReceived(ev.target.value)} className="h-11 text-lg tabular-nums" />
                   <FieldError message={e?.received} />
                   {difference !== null && difference !== 0 && (
-                    <p className="text-xs font-medium text-amber-700">
+                    <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
                       {difference < 0 ? t("Short by {amount} compared with the cash recorded.", { amount: formatTZS(-difference) }) : t("Over by {amount} compared with the cash recorded.", { amount: formatTZS(difference) })}
                       {!canAcceptDifference && ` ${t("You may not accept a difference — send it back instead.")}`}
                     </p>
@@ -62,7 +62,7 @@ export function HandoverActions({ id, number, expected, declared, accountId, acc
                   <select id="rc-to" name="toAccountId" defaultValue={accountId} className="h-10 w-full rounded-xl border border-border bg-background px-2 text-sm">
                     {accounts.map((a) => <option key={a.id} value={a.id}>{t(a.name)}</option>)}
                   </select>
-                  <p className="text-[12px] text-muted-foreground">{t("The same account is the usual answer. Choose another cash account and the move is written to the ledger as a transfer — never as income.")}</p>
+                  <p className="text-[11px] text-muted-foreground">{t("The same account is the usual answer. Choose another cash account and the move is written to the ledger as a transfer — never as income.")}</p>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="rc-note">{difference ? t("Why is it different?") : t("Note (optional)")}</Label>

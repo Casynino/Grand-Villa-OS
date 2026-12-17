@@ -75,7 +75,7 @@ export function AccessPeople({ groups, nowIso, timezone }: { groups: AccessGroup
       {shown.map((g) => (
         <section key={g.roleCode} aria-labelledby={`role-${g.roleCode}`} className="space-y-3">
           <div className="flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.14)] text-[oklch(0.5_0.11_75)] [&_svg]:size-5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.14)] text-[oklch(0.5_0.11_75)] dark:text-[#ffbe6b] [&_svg]:size-5">
               {g.roleCode === "OWNER" ? <Crown aria-hidden="true" /> : <Users aria-hidden="true" />}
             </span>
             <div className="min-w-0">
@@ -119,9 +119,9 @@ function PersonRow({ p, now, timezone, ask }: { p: AccessPersonView; now: Date; 
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="font-semibold break-words">{p.fullName}</span>
             {p.isActive
-              ? <span className="text-xs font-medium text-emerald-700">{t.ctx("account", "Active")}</span>
-              : <span className="rounded-md bg-rose-500/12 px-2 py-0.5 text-xs font-medium text-rose-700">{t.ctx("account", "Suspended")}</span>}
-            <span className="rounded-md bg-[oklch(0.72_0.12_80/0.14)] px-2 py-0.5 text-xs font-medium text-[oklch(0.45_0.1_75)]">{t(p.roleName)}</span>
+              ? <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{t.ctx("account", "Active")}</span>
+              : <span className="rounded-full bg-rose-500/12 px-2 py-0.5 text-xs font-medium text-rose-700 dark:text-rose-300">{t.ctx("account", "Suspended")}</span>}
+            <span className="rounded-full bg-[oklch(0.72_0.12_80/0.14)] px-2 py-0.5 text-xs font-medium text-[oklch(0.45_0.1_75)] dark:text-[#ffbe6b]">{t(p.roleName)}</span>
           </p>
           <p className="text-sm break-all text-muted-foreground">{p.email}</p>
           <p className="text-xs text-muted-foreground" title={last ? t.dateTime(last, timezone) : undefined}>
@@ -185,7 +185,7 @@ function SuspendDialog({ person, close }: { person: AccessPersonView; close: () 
         {({ pending, error, fieldErrors: e }) => (
           <>
             <input type="hidden" name="userId" value={person.id} />
-            <p className="rounded-xl border border-amber-500/40 bg-amber-500/[0.08] px-3 py-2 text-sm text-amber-900">
+            <p className="rounded-xl border border-amber-500/40 bg-amber-500/[0.08] px-3 py-2 text-sm text-amber-900 dark:text-amber-200">
               {t("{name} is signed out of every phone and computer at once and cannot sign in until the account is re-activated. You can only re-activate an account you suspended yourself.", { name: person.fullName })}
             </p>
             <div className="space-y-1.5">

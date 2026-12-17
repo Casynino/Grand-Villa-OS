@@ -147,7 +147,7 @@ function PromotionBuilder({ types, initial, onDone, context }: { types: PricingT
           <div className="flex flex-wrap gap-1.5">
             {types.map((rt) => (
               <button key={rt.id} type="button" aria-pressed={p.roomTypeIds.includes(rt.id)} onClick={() => toggle("roomTypeIds", rt.id)}
-                className={cn("rounded-md border px-3 py-1 text-xs font-medium", p.roomTypeIds.includes(rt.id) ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(rt.name)}</button>
+                className={cn("rounded-full border px-3 py-1 text-xs font-medium", p.roomTypeIds.includes(rt.id) ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(rt.name)}</button>
             ))}
           </div>
         )}
@@ -177,7 +177,7 @@ function PromotionBuilder({ types, initial, onDone, context }: { types: PricingT
           </div>
         </div>
       </div>
-      <p className="-mt-2 text-[12px] text-muted-foreground">{t("Every promotion has a first and a last night — it starts and stops by itself. A guest who changes dates gets the price of the new dates.")}</p>
+      <p className="-mt-2 text-[11px] text-muted-foreground">{t("Every promotion has a first and a last night — it starts and stops by itself. A guest who changes dates gets the price of the new dates.")}</p>
       <DaysAndPriority days={p.daysOfWeek} onDays={(d) => set("daysOfWeek", d)} priority={priority} onPriority={(n) => set("priority", n)}
         hint={t("If two promotions cover the same night, the higher priority wins. Two with the same priority cannot overlap — the system will refuse to save.")} />
 
@@ -219,7 +219,7 @@ export function DiscountRulesForm({ rules }: { rules: { receptionCanDiscount: bo
             <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="receptionCanDiscount" defaultChecked={rules.receptionCanDiscount} className="size-4 accent-[oklch(0.75_0.13_80)]" />{t("Receptionists may give a discount")}</label>
             <label className="flex items-center gap-2.5 text-sm"><input type="checkbox" name="managerCanDiscount" defaultChecked={rules.managerCanDiscount} className="size-4 accent-[oklch(0.75_0.13_80)]" />{t("Managers may give a discount")}</label>
           </div>
-          <p className="text-[12px] text-muted-foreground">{t("There is no maximum: whoever may give a discount can give any amount (never more than the room price). Every discount is logged with who gave it and why.")}</p>
+          <p className="text-[11px] text-muted-foreground">{t("There is no maximum: whoever may give a discount can give any amount (never more than the room price). Every discount is logged with who gave it and why.")}</p>
           <Button type="submit" size="sm" disabled={pending}>{pending && <Loader2 className="animate-spin" />}{t("Save rules")}</Button>
         </>
       )}
@@ -235,7 +235,7 @@ function DaysAndPriority({ days, onDays, priority, onPriority, hint }: { days: n
       <div className="space-y-1.5">
         <Label>{t("Nights of the week")}</Label>
         <div className="flex flex-wrap gap-1">
-          <button type="button" onClick={() => onDays([])} className={cn("rounded-md border px-2.5 py-1 text-xs font-medium", !days.length ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t("Every night")}</button>
+          <button type="button" onClick={() => onDays([])} className={cn("rounded-full border px-2.5 py-1 text-xs font-medium", !days.length ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t("Every night")}</button>
           {WEEKDAYS.map((d, i) => {
             const on = days.includes(i);
             return <button key={d} type="button" onClick={() => onDays(on ? days.filter((x) => x !== i) : [...days, i].sort())} className={cn("w-11 rounded-full border py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(d)}</button>;
@@ -246,7 +246,7 @@ function DaysAndPriority({ days, onDays, priority, onPriority, hint }: { days: n
         <Label htmlFor="prio">{t("Priority")}</Label>
         <Input id="prio" type="number" min={1} max={100} value={priority} onChange={(e) => onPriority(Math.max(1, Math.min(100, Math.round(Number(e.target.value) || 1))))} className="h-9 w-24 tabular-nums" />
       </div>
-      <p className="-mt-2 text-[12px] text-muted-foreground sm:col-span-2">{hint}</p>
+      <p className="-mt-2 text-[11px] text-muted-foreground sm:col-span-2">{hint}</p>
     </div>
   );
 }
@@ -275,7 +275,7 @@ function CalendarPreview({ types, context, scope, roomTypeIds, roomIds, start, e
   return (
     <div className="overflow-hidden rounded-2xl border border-border/70">
       <div className="flex flex-wrap items-center justify-between gap-2 bg-muted/50 px-4 py-2">
-        <p className="text-xs font-semibold text-muted-foreground">{t("Price preview — night by night")}{roomId ? ` · ${t("room {number}", { number: rt.rooms.find((r) => r.id === roomId)?.number })}` : ""}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("Price preview — night by night")}{roomId ? ` · ${t("room {number}", { number: rt.rooms.find((r) => r.id === roomId)?.number })}` : ""}</p>
         {affected.length > 1 && (
           <select value={rt.id} onChange={(e) => setTypeId(e.target.value)} className="h-7 rounded-md border border-border bg-background px-2 text-xs">
             {affected.map((x) => <option key={x.id} value={x.id}>{t(x.name)}</option>)}
@@ -294,7 +294,7 @@ function CalendarPreview({ types, context, scope, roomTypeIds, roomIds, start, e
               <span>{new Date(`${d}T00:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}</span>
               <span className="tabular-nums">
                 {changed ? <><span className="text-muted-foreground line-through">{was.net.toLocaleString("en-US")}</span> → <strong>{now.net.toLocaleString("en-US")}</strong></> : now.net.toLocaleString("en-US")}
-                {(now.priceRule || now.promotion) && <span className="ml-1 text-[11px] text-muted-foreground">({[now.priceRule?.name, now.promotion?.name].filter(Boolean).join(" + ")})</span>}
+                {(now.priceRule || now.promotion) && <span className="ml-1 text-[10px] text-muted-foreground">({[now.priceRule?.name, now.promotion?.name].filter(Boolean).join(" + ")})</span>}
               </span>
             </li>
           );
@@ -357,7 +357,7 @@ function PriceRuleBuilder({ types, initial, context, onDone }: { types: PricingT
         </div>
         {r.scope === "ROOM_TYPES" && (
           <div className="flex flex-wrap gap-1.5">
-            {types.map((rt) => <button key={rt.id} type="button" onClick={() => toggle("roomTypeIds", rt.id)} className={cn("rounded-md border px-3 py-1 text-xs font-medium", r.roomTypeIds.includes(rt.id) ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(rt.name)} <span className="opacity-60">{formatTZS(rt.baseRate).replace("TZS ", "")}</span></button>)}
+            {types.map((rt) => <button key={rt.id} type="button" onClick={() => toggle("roomTypeIds", rt.id)} className={cn("rounded-full border px-3 py-1 text-xs font-medium", r.roomTypeIds.includes(rt.id) ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(rt.name)} <span className="opacity-60">{formatTZS(rt.baseRate).replace("TZS ", "")}</span></button>)}
           </div>
         )}
         {r.scope === "ROOMS" && (

@@ -42,7 +42,7 @@ export default async function PriceControlPage() {
       <FinanceTabs active="/staff/accountant/prices" />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="staff-title">{t("Price control")}</h1>
+          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Price control")}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{t("A new price counts for new bookings and new orders. What was already booked or ordered keeps its price.")}</p>
         </div>
         {editRooms && <Link href="/staff/settings/pricing" className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3 text-sm font-medium text-background">{t("Change room prices")}<ArrowRight className="size-4" /></Link>}
@@ -52,7 +52,7 @@ export default async function PriceControlPage() {
         <header className="border-b border-border/60 px-4 py-2.5"><h2 className="text-sm font-semibold">{t("Room prices")}</h2></header>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[38rem] text-sm">
-            <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
+            <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
               <th className="px-4 py-2 font-medium">{t("Room type")}</th><th className="px-2 py-2 text-right font-medium">{t("Standard price")}</th>
               <th className="px-2 py-2 text-right font-medium">{t("Staff discount, per night")}</th><th className="px-4 py-2 text-right font-medium">{t("Booked nights ahead")}</th>
             </tr></thead>
@@ -60,15 +60,15 @@ export default async function PriceControlPage() {
               {types.map((r) => (
                 <tr key={r.id}>
                   <td className="px-4 py-2 font-medium">{t(r.name)}</td>
-                  <td className="px-2 py-2 text-right tabular-nums">{formatTZS(r.baseRate)}{r.category === "MEETING_ROOM" && <span className="block text-[12px] text-muted-foreground">{t("per booking")}</span>}</td>
+                  <td className="px-2 py-2 text-right tabular-nums">{formatTZS(r.baseRate)}{r.category === "MEETING_ROOM" && <span className="block text-[11px] text-muted-foreground">{t("per booking")}</span>}</td>
                   <td className="px-2 py-2 text-right tabular-nums">{r.category === "MEETING_ROOM" ? "—" : t("No limit")}</td>
-                  <td className="px-4 py-2 text-right tabular-nums">{aheadOf.get(r.id) ?? 0}<span className="block text-[12px] text-muted-foreground">{t("keep the price they were booked at")}</span></td>
+                  <td className="px-4 py-2 text-right tabular-nums">{aheadOf.get(r.id) ?? 0}<span className="block text-[11px] text-muted-foreground">{t("keep the price they were booked at")}</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="border-t border-border/60 px-4 py-2 text-[12px] text-muted-foreground">{t("Promotions and date prices (weekend, holiday, season) are in Room pricing. The most staff may discount is set by the Boss and the MD.")}</p>
+        <p className="border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">{t("Promotions and date prices (weekend, holiday, season) are in Room pricing. The most staff may discount is set by the Boss and the MD.")}</p>
       </section>
 
       <section className="rounded-3xl border border-border/70 bg-card">
@@ -106,7 +106,7 @@ export default async function PriceControlPage() {
             ))}
           </div>
         )}
-        <p className="border-t border-border/60 px-4 py-2 text-[12px] text-muted-foreground">{t("Each order copies the price when it is placed, so a new price never changes an old order — it counts from the next order. No cost price is kept for menu items, so no margin is shown.")}</p>
+        <p className="border-t border-border/60 px-4 py-2 text-[11px] text-muted-foreground">{t("Each order copies the price when it is placed, so a new price never changes an old order — it counts from the next order. No cost price is kept for menu items, so no margin is shown.")}</p>
       </section>
     </div>
   );

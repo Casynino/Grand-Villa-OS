@@ -54,8 +54,8 @@ export default async function CheckOutPage({ searchParams }: PageProps<"/staff/c
   const dueToday = all.filter((r) => r.state === "DUE_TODAY");
   const staying = all.filter((r) => r.state === "IN_HOUSE");
   const groups = [
-    { title: t("Checkout overdue"), tone: "text-rose-700", rows: overdue },
-    { title: t("Leaving today"), tone: "text-amber-700", rows: dueToday },
+    { title: t("Checkout overdue"), tone: "text-rose-600 dark:text-rose-400", rows: overdue },
+    { title: t("Leaving today"), tone: "text-amber-700 dark:text-amber-400", rows: dueToday },
     ...Array.from(new Set(staying.map((r) => r.checkoutDate))).map((d) => ({
       title: d === addDays(today, 1) ? t("Leaving tomorrow") : t("Leaving {date}", { date: day(d) }), tone: "text-muted-foreground", rows: staying.filter((r) => r.checkoutDate === d),
     })),
@@ -120,16 +120,16 @@ export default async function CheckOutPage({ searchParams }: PageProps<"/staff/c
               <p className="px-3 py-8 text-center text-sm text-muted-foreground">{q ? t("No guest in the hotel matches “{q}”.", { q }) : t("No guests in the hotel right now.")}</p>
             ) : groups.map((g) => (
               <div key={g.title} className="mb-2">
-                <p className={cn("px-3 pb-1 pt-2 text-xs font-semibold", g.tone)}>{g.title} · {g.rows.length}</p>
+                <p className={cn("px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em]", g.tone)}>{g.title} · {g.rows.length}</p>
                 <ul>
                   {g.rows.map((r) => {
                     const active = r.id === stay?.id;
                     return (
                       <li key={r.id}>
                         <Link href={href(r.id)} scroll={false} aria-current={active ? "true" : undefined}
-                          className={cn("flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors", active ? "bg-[oklch(0.95_0.045_85)]" : "hover:bg-muted")}>
+                          className={cn("flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors", active ? "bg-[oklch(0.95_0.045_85)] dark:bg-[oklch(0.72_0.12_80/0.16)]" : "hover:bg-muted")}>
                           <span className={cn("grid h-10 min-w-10 shrink-0 place-items-center rounded-xl px-1 text-sm font-bold tabular-nums",
-                            r.state === "OVERDUE" ? "bg-rose-500/15 text-rose-700" : r.state === "DUE_TODAY" ? "bg-amber-500/15 text-amber-800" : "bg-muted text-foreground")}>
+                            r.state === "OVERDUE" ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : r.state === "DUE_TODAY" ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : "bg-muted text-foreground")}>
                             {r.rooms.map((x) => x.room.number).join("·")}
                           </span>
                           <span className="min-w-0 flex-1">
@@ -140,12 +140,12 @@ export default async function CheckOutPage({ searchParams }: PageProps<"/staff/c
                             </span>
                           </span>
                           <span className="shrink-0 text-right leading-tight">
-                            <span className={cn("block text-[12px] font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-700" : "text-emerald-700")}>
+                            <span className={cn("block text-[11px] font-semibold tabular-nums", r.balanceAmount > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>
                               {r.balanceAmount > 0 ? formatTZS(r.balanceAmount).replace("TZS ", "") : t("Paid")}
                             </span>
                             {/* Past checkout: those nights go on the bill at check-out too. */}
                             {r.state === "OVERDUE" && r.checkoutDate < today && (
-                              <span className="block text-[11px] font-semibold text-rose-700">+{t.plural(Math.round((Date.parse(today) - Date.parse(r.checkoutDate)) / 86_400_000), "{n} night", "{n} nights")}</span>
+                              <span className="block text-[10px] font-semibold text-rose-600/80 dark:text-rose-300/80">+{t.plural(Math.round((Date.parse(today) - Date.parse(r.checkoutDate)) / 86_400_000), "{n} night", "{n} nights")}</span>
                             )}
                           </span>
                         </Link>
@@ -160,9 +160,10 @@ export default async function CheckOutPage({ searchParams }: PageProps<"/staff/c
 
         {done ? (
           <article className="overflow-hidden rounded-3xl border border-border/70 bg-card">
-            <div className="relative overflow-hidden bg-[#141c2f] px-6 py-10 text-center text-white sm:py-12">
-              <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-[#f3c278] text-[#141c2f] shadow-[0_12px_28px_-10px_#cd933c] motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500"><CheckCircle2 className="size-7" /></span>
-              <p className="relative mt-4 text-xs font-semibold text-(--staff-gold)">{t("Check-out complete")}</p>
+            <div className="relative overflow-hidden bg-[#10172a] px-6 py-10 text-center text-white sm:py-12">
+              <div className="pointer-events-none absolute -right-20 -top-28 size-72 rounded-full bg-[#eab669]/25 blur-3xl" />
+              <span className="relative mx-auto grid size-14 place-items-center rounded-full bg-[#ffbe6b] text-[#10172a] shadow-[0_12px_28px_-10px_#eab669] motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:duration-500"><CheckCircle2 className="size-7" /></span>
+              <p className="relative mt-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#ffbe6b]">{t("Check-out complete")}</p>
               <h2 className="relative mt-2 font-display text-3xl font-semibold">{t("Thank you for staying with {hotel}.", { hotel: settings.hotelName })}</h2>
               <p className="relative mt-2 text-sm text-white/70">
                 {t("{name} · room {room} is now waiting for cleaning.", { name: done.guest.fullName, room: done.rooms.map((r) => r.room.number).join(", ") })}

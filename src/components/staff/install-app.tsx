@@ -185,7 +185,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
         role="dialog"
         aria-modal="true"
         aria-labelledby="vg-install-title"
-        className="relative w-full max-w-[17.5rem] rounded-2xl border border-white/[0.09] bg-[#0d131f]/55 px-4 pb-1.5 pt-3 text-left shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] outline-none backdrop-blur-2xl backdrop-saturate-150"
+        className="relative w-full max-w-[17.5rem] rounded-2xl border border-white/[0.09] bg-[#15110a]/55 px-4 pb-1.5 pt-3 text-left shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] outline-none backdrop-blur-2xl backdrop-saturate-150"
       >
         <div className="flex items-center justify-between gap-3">
           <h2 id="vg-install-title" className="text-[14px] font-medium tracking-tight">{t("Use it like an app")}</h2>
@@ -195,7 +195,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
         </div>
 
         {device.inApp && (
-          <div className="mb-1 mt-0.5 flex items-start gap-2 rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-2 text-[13.5px] leading-snug text-white/90">
+          <div className="mb-1 mt-0.5 flex items-start gap-2 rounded-lg border border-gold/30 bg-gold/10 px-2.5 py-2 text-[12.5px] leading-snug text-white/90">
             <TriangleAlert className="mt-px size-3.5 shrink-0 text-gold" aria-hidden="true" />
             <span>
               {t.rich("{app} cannot add this to the home screen. Tap <b>···</b> (or the three dots) at the top, then <b>Open in {browser}</b>.", { b: bold }, { app: device.appName && device.appName !== "this app" ? device.appName : t("This app"), browser: browserName })}
@@ -219,7 +219,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
 
       {pointAtShare && (
         <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-[calc(max(0.5rem,env(safe-area-inset-bottom))+2.4rem)] z-[111] flex justify-center">
-          <span className="flex animate-bounce flex-col items-center gap-0.5 text-[11px] font-medium text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] motion-reduce:animate-none">
+          <span className="flex animate-bounce flex-col items-center gap-0.5 text-[10px] font-medium text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] motion-reduce:animate-none">
             {t("Share")}
             <ArrowDown className="size-4 text-gold" />
           </span>

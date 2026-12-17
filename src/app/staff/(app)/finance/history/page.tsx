@@ -22,9 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
 const RECORD_WORDS = new Set(["Booking", "Expense", "Payment", "Invoice", "Company", "Stock request", "Cash count", "Money movement"]);
 
 const TONE: Record<HistoryGroup, string> = {
-  expenses: "bg-rose-500/12 text-rose-700", payments: "bg-sky-500/12 text-sky-700",
-  prices: "bg-emerald-500/12 text-emerald-700", bookings: "bg-amber-500/15 text-amber-800",
-  invoices: "bg-violet-500/12 text-violet-700", cash: "bg-zinc-500/12 text-zinc-700",
+  expenses: "bg-rose-500/12 text-rose-700 dark:text-rose-300", payments: "bg-sky-500/12 text-sky-700 dark:text-sky-300",
+  prices: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", bookings: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  invoices: "bg-violet-500/12 text-violet-700 dark:text-violet-300", cash: "bg-zinc-500/12 text-zinc-700 dark:text-zinc-300",
 };
 
 /** Who changed what: old value → new value, when and why. Nothing financial changes silently. */
@@ -76,7 +76,7 @@ export default async function EditHistoryPage({ searchParams }: PageProps<"/staf
                   </p>
                   <p className="text-xs text-muted-foreground">{t.dateTime(i.at)}</p>
                 </div>
-                <span className={cn("rounded-md px-2.5 py-0.5 text-[12px] font-semibold", TONE[i.group])}>{t(HISTORY_GROUPS[i.group])}</span>
+                <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", TONE[i.group])}>{t(HISTORY_GROUPS[i.group])}</span>
               </div>
               {i.changes.length > 0 && (
                 <dl className="mt-3 grid gap-1.5 rounded-xl bg-muted/40 p-3 text-xs sm:grid-cols-2">
@@ -84,9 +84,9 @@ export default async function EditHistoryPage({ searchParams }: PageProps<"/staf
                     <div key={c.field} className="flex flex-wrap items-center gap-1.5">
                       <dt className="min-w-24 text-muted-foreground">{t(c.field)}</dt>
                       <dd className="flex flex-wrap items-center gap-1.5">
-                        {c.from && <span className="rounded bg-rose-500/10 px-1.5 py-px tabular-nums text-rose-700 line-through decoration-rose-400/60">{c.from}</span>}
+                        {c.from && <span className="rounded bg-rose-500/10 px-1.5 py-px tabular-nums text-rose-700 line-through decoration-rose-400/60 dark:text-rose-300">{c.from}</span>}
                         {c.from && c.to && <ArrowRight className="size-3 text-muted-foreground" />}
-                        {c.to && <span className="rounded bg-emerald-500/10 px-1.5 py-px font-medium tabular-nums text-emerald-700">{c.to}</span>}
+                        {c.to && <span className="rounded bg-emerald-500/10 px-1.5 py-px font-medium tabular-nums text-emerald-700 dark:text-emerald-300">{c.to}</span>}
                       </dd>
                     </div>
                   ))}

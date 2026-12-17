@@ -55,7 +55,7 @@ export function CreateUserDialog({ roles, screenLogins = [] }: { roles: Role[]; 
               <div className="space-y-1.5"><Label htmlFor="roleId">{t("Department & role")}</Label><RoleSelect roles={roles} onChange={(r) => setScreen(!!r?.screen)} /><FieldError message={e?.roleId} /></div>
               {screen && (
                 <div className="flex gap-3 rounded-2xl border border-[oklch(0.72_0.12_80/0.35)] bg-[oklch(0.72_0.12_80/0.08)] px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
-                  <MonitorSmartphone className="mt-0.5 size-4 shrink-0 text-(--staff-gold)" />
+                  <MonitorSmartphone className="mt-0.5 size-4 shrink-0 text-[oklch(0.55_0.11_75)] dark:text-[#ffcf8a]" />
                   <p>
                     {t("Sign in with it once on the main restaurant computer or iPad — it stays signed in. Waiters keep their own accounts and never sign in there: on that screen they are picked from the list of waiters on shift.")}
                     {screenLogins.length > 0 && <span className="mt-1.5 block font-medium text-foreground">{t("The restaurant already has its login: {logins}. You only need one — the same login works on more than one screen.", { logins: screenLogins.join(", ") })}</span>}
@@ -143,7 +143,7 @@ export function EditUserDialog({ user, roles, isSelf, screens = null }: {
           <>
             <Separator />
             {!confirmDelete ? (
-              <button type="button" onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-rose-700 transition-colors hover:bg-rose-500/10">
+              <button type="button" onClick={() => setConfirmDelete(true)} className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400">
                 <Trash2 className="size-3.5 shrink-0" />{t("Remove this account")}
               </button>
             ) : (
@@ -151,7 +151,7 @@ export function EditUserDialog({ user, roles, isSelf, screens = null }: {
                 {({ pending }) => (
                   <>
                     <input type="hidden" name="userId" value={user.id} />
-                    <p className="text-sm font-medium text-rose-700">{t("Remove {name}?", { name: user.fullName })}</p>
+                    <p className="text-sm font-medium text-rose-600 dark:text-rose-400">{t("Remove {name}?", { name: user.fullName })}</p>
                     <p className="text-xs text-muted-foreground">{t("This cannot be undone. If they have records in the system the delete will be blocked — deactivate instead.")}</p>
                     <div className="flex gap-2">
                       <Button type="submit" variant="destructive" size="sm" disabled={pending}>{pending && <Loader2 className="animate-spin" />}<Trash2 />{t("Yes, remove")}</Button>

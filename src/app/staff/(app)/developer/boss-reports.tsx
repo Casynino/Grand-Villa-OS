@@ -24,9 +24,9 @@ const PILL: Record<ReportState, (t: T) => Pill> = {
   "before-live": (t) => ({ text: t("Before the clean start"), tone: "quiet", icon: Minus }),
 };
 const PILL_TONE: Record<Pill["tone"], string> = {
-  ok: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700",
-  bad: "border-rose-500/40 bg-rose-500/10 text-rose-700",
-  warn: "border-amber-500/40 bg-amber-500/10 text-amber-700",
+  ok: "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  bad: "border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  warn: "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
   quiet: "border-border bg-muted/60 text-muted-foreground",
 };
 const BAR_TONE: Record<Pill["tone"], string> = { ok: "bg-emerald-500", bad: "bg-rose-500", warn: "bg-amber-500", quiet: "bg-muted-foreground/30" };
@@ -34,7 +34,7 @@ const BAR_TONE: Record<Pill["tone"], string> = { ok: "bg-emerald-500", bad: "bg-
 function StatePill({ t, state }: { t: T; state: ReportState }) {
   const p = PILL[state](t);
   const Icon = p.icon;
-  return <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold", PILL_TONE[p.tone])}><Icon className="size-3.5" aria-hidden />{p.text}</span>;
+  return <span className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold", PILL_TONE[p.tone])}><Icon className="size-3.5" aria-hidden />{p.text}</span>;
 }
 
 /** When it went: the time in bold and how long ago, muted; a report that was made but not sent says when it was made. */
@@ -50,7 +50,7 @@ function DayRow({ t, row, k, yesterday, now, timezone }: { t: T; row: ReportDayR
     <li title={hover} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 border-t border-border/60 px-5 py-3 sm:flex sm:px-6">
       <span className="min-w-0 text-sm font-medium sm:flex-1 sm:truncate">
         {t.dayMonth(row.date)}
-        {row.date === yesterday && <span className="ml-2 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">{t("Yesterday")}</span>}
+        {row.date === yesterday && <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("Yesterday")}</span>}
       </span>
       <StatePill t={t} state={k.state} />
       <span className={cn("col-span-2 sm:w-[8.5rem] sm:text-right", !k.sentAt && !k.madeAt && "max-sm:hidden")}><WhenCell t={t} k={k} now={now} timezone={timezone} /></span>
@@ -70,7 +70,7 @@ function ReportPanel({ t, title, subtitle, rows, pick, yesterday, now, timezone,
   const shown = rows.slice(0, 3);
   const earlier = rows.slice(3);
   return (
-    <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(21,28,45,0.04)]">
+    <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
       <header className="flex items-center gap-3 px-5 py-4 sm:px-6">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,#c084fc,#7c3aed)] text-white shadow-sm" aria-hidden><FileText className="size-5" /></span>
         <div className="min-w-0 flex-1">
@@ -81,10 +81,10 @@ function ReportPanel({ t, title, subtitle, rows, pick, yesterday, now, timezone,
           <span className="flex items-end gap-[3px]" aria-hidden>
             {[...kinds].reverse().map((k, i) => <span key={i} className={cn("h-[18px] w-[5px] rounded-sm", BAR_TONE[PILL[k.state](t).tone])} />)}
           </span>
-          <span className={cn("hidden text-sm font-medium sm:inline", counted > 0 && sent === counted ? "text-emerald-700" : "text-muted-foreground")}>{counted > 0 ? t("{n} of {m} sent", { n: sent, m: counted }) : t("Switched off")}</span>
+          <span className={cn("hidden text-sm font-medium sm:inline", counted > 0 && sent === counted ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground")}>{counted > 0 ? t("{n} of {m} sent", { n: sent, m: counted }) : t("Switched off")}</span>
         </div>
       </header>
-      {nobody && <p className="border-t border-border/60 bg-amber-500/10 px-5 py-2.5 text-sm font-medium text-amber-700 sm:px-6">{t("Nobody is set to receive them")}</p>}
+      {nobody && <p className="border-t border-border/60 bg-amber-500/10 px-5 py-2.5 text-sm font-medium text-amber-700 dark:text-amber-300 sm:px-6">{t("Nobody is set to receive them")}</p>}
       <ul>
         {shown.map((r) => <DayRow key={r.date} t={t} row={r} k={pick(r)} yesterday={yesterday} now={now} timezone={timezone} />)}
       </ul>
@@ -101,7 +101,7 @@ function ReportPanel({ t, title, subtitle, rows, pick, yesterday, now, timezone,
         <div className="flex items-center gap-3 border-t border-border/60 px-5 py-3 text-sm sm:px-6">
           <span className="min-w-0 flex-1 text-muted-foreground sm:truncate">{footer.label}</span>
           {footer.sentAt
-            ? <><span className={cn("text-sm font-medium", footer.failed ? "text-rose-700" : "text-emerald-700")}>{footer.failed ? t("Look at it") : t("Sent")}</span><span className="whitespace-nowrap text-muted-foreground"><span className="tabular-nums">{t.time(footer.sentAt, timezone)}</span> · {agoText(t, footer.sentAt, now)}</span></>
+            ? <><span className={cn("text-sm font-medium", footer.failed ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400")}>{footer.failed ? t("Look at it") : t("Sent")}</span><span className="whitespace-nowrap text-muted-foreground"><span className="tabular-nums">{t.time(footer.sentAt, timezone)}</span> · {agoText(t, footer.sentAt, now)}</span></>
             : <span className="text-muted-foreground">{t("None yet")}</span>}
         </div>
       )}

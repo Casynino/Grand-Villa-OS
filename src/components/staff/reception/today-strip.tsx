@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 import { englishT, type T } from "@/i18n/translate";
 
 type Tone = "sky" | "rose" | "emerald" | "violet" | "amber";
-const TONE: Record<Tone, { icon: string; bar: string; alert: string; solid: string }> = {
-  sky: { icon: "bg-sky-500/15 text-sky-700", bar: "bg-sky-500", alert: "bg-sky-500/[0.14] ring-sky-400/70", solid: "bg-sky-500 text-white" },
-  rose: { icon: "bg-rose-500/15 text-rose-700", bar: "bg-rose-500", alert: "bg-rose-500/[0.14] ring-rose-400/70", solid: "bg-rose-500 text-white" },
-  emerald: { icon: "bg-emerald-500/15 text-emerald-700", bar: "bg-emerald-500", alert: "bg-emerald-500/[0.14] ring-emerald-400/70", solid: "bg-emerald-500 text-white" },
-  violet: { icon: "bg-violet-500/15 text-violet-700", bar: "bg-violet-500", alert: "bg-violet-500/[0.14] ring-violet-400/70", solid: "bg-violet-500 text-white" },
-  amber: { icon: "bg-amber-500/15 text-amber-700", bar: "bg-amber-500", alert: "bg-amber-500/[0.14] ring-amber-400/70", solid: "bg-amber-500 text-black" },
+const TONE: Record<Tone, { icon: string; bar: string; glow: string; alert: string; solid: string }> = {
+  sky: { icon: "bg-sky-500/15 text-sky-600 dark:text-sky-300", bar: "bg-sky-500", glow: "from-sky-500/[0.07]", alert: "from-sky-500/[0.16] ring-sky-400/70", solid: "bg-sky-500 text-white" },
+  rose: { icon: "bg-rose-500/15 text-rose-600 dark:text-rose-300", bar: "bg-rose-500", glow: "from-rose-500/[0.07]", alert: "from-rose-500/[0.16] ring-rose-400/70", solid: "bg-rose-500 text-white" },
+  emerald: { icon: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-300", bar: "bg-emerald-500", glow: "from-emerald-500/[0.07]", alert: "from-emerald-500/[0.16] ring-emerald-400/70", solid: "bg-emerald-500 text-white" },
+  violet: { icon: "bg-violet-500/15 text-violet-600 dark:text-violet-300", bar: "bg-violet-500", glow: "from-violet-500/[0.07]", alert: "from-violet-500/[0.16] ring-violet-400/70", solid: "bg-violet-500 text-white" },
+  amber: { icon: "bg-amber-500/15 text-amber-700 dark:text-amber-300", bar: "bg-amber-500", glow: "from-amber-500/[0.07]", alert: "from-amber-500/[0.16] ring-amber-400/70", solid: "bg-amber-500 text-black" },
 };
 
 export interface TodayPart {
@@ -40,17 +40,17 @@ export function TodayStrip({ parts, compact = false, t = englishT }: { parts: To
         const pct = p.of > 0 ? Math.min(100, Math.round((p.done / p.of) * 100)) : 0;
         return (
           <Link key={p.label} href={p.href}
-            className={cn("group relative flex flex-col transition-colors hover:bg-muted/40", compact ? "gap-2 px-4 py-3" : "gap-3 p-4 sm:p-5", p.alert ? cn(tone.alert, "ring-2 ring-inset motion-safe:animate-[gvh-alert_2s_ease-in-out_infinite]") : "",
+            className={cn("group relative flex flex-col bg-linear-to-b to-transparent transition-colors hover:bg-muted/40", compact ? "gap-2 px-4 py-3" : "gap-3 p-4 sm:p-5", p.alert ? cn(tone.alert, "ring-2 ring-inset motion-safe:animate-[gvh-alert_2s_ease-in-out_infinite]") : tone.glow,
               i % 2 === 1 && "border-l border-border/60", i >= 2 && "border-t border-border/60 lg:border-t-0", i === 2 && "lg:border-l")}>
             <div className="flex items-center gap-2">
               <span className={cn("relative grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-3.5", p.alert ? tone.solid : tone.icon)}>
                 {p.alert ? <BellRing className="origin-top motion-safe:animate-[gvh-bell_1.2s_ease-in-out_infinite]" /> : p.icon}
                 {p.alert && <span className={cn("absolute -right-1 -top-1 size-2.5 rounded-full ring-2 ring-card motion-safe:animate-ping", tone.bar)} />}
               </span>
-              <span className={cn("truncate text-xs font-semibold", !compact && "sm:text-xs sm:tracking-[0.14em]", p.alert ? "text-foreground" : "text-muted-foreground")}>{p.label}</span>
+              <span className={cn("truncate text-[11px] font-semibold uppercase tracking-[0.08em]", !compact && "sm:text-xs sm:tracking-[0.14em]", p.alert ? "text-foreground" : "text-muted-foreground")}>{p.label}</span>
               {/* Small cards: the ringing bell and the glow say it — no room for the badge. */}
               {p.alert
-                ? !compact && <span className={cn("ml-auto hidden shrink-0 rounded-md px-2 py-0.5 text-[11px] font-bold sm:inline", tone.solid)}>{t("Tap to open")}</span>
+                ? !compact && <span className={cn("ml-auto hidden shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:inline", tone.solid)}>{t("Tap to open")}</span>
                 : !compact && <ArrowUpRight className="ml-auto hidden size-4 shrink-0 text-muted-foreground/60 sm:block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />}
             </div>
             <p className="flex items-baseline gap-2">

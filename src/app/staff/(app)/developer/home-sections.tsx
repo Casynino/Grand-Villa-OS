@@ -58,7 +58,7 @@ export function JumpRow({ label, items }: { label: string; items: { id: string; 
   return (
     <nav aria-label={label} className="flex flex-wrap gap-2 border-b border-border/60 bg-muted/30 px-3 py-3">
       {items.map((i) => (
-        <a key={i.id} href={`#${i.id}`} className="rounded-md border border-border bg-card px-4 py-2 text-sm text-foreground/90 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{i.text}</a>
+        <a key={i.id} href={`#${i.id}`} className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground/90 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{i.text}</a>
       ))}
     </nav>
   );
@@ -68,7 +68,7 @@ export function JumpRow({ label, items }: { label: string; items: { id: string; 
 export function GroupLabel({ children }: { children: ReactNode }) {
   return (
     <div className="flex items-center gap-4 pt-2" role="presentation">
-      <span className="rounded-md bg-muted px-3.5 py-1.5 text-xs font-semibold text-foreground/80">{children}</span>
+      <span className="rounded-full bg-muted px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/80">{children}</span>
       <span className="h-px flex-1 bg-border/70" aria-hidden />
     </div>
   );

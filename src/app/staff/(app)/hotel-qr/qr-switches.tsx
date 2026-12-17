@@ -66,18 +66,18 @@ export function QrSwitches({ setup, canManage, canOpenFinance }: { setup: QrSetu
                   : t("Switched off for room bookings in Online payments.")}
             </span>
             {canOpenFinance && (
-              <Link href="/staff/finance/online" className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-(--staff-gold) hover:underline">
+              <Link href="/staff/finance/online" className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.84_0.11_82)]">
                 {t("Change in Finance → Online payments")}<ArrowRight className="size-3" />
               </Link>
             )}
           </span>
-          <span className={cn("mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-0.5 text-[12px] font-semibold", setup.payOnline ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}>
+          <span className={cn("mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold", setup.payOnline ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>
             <span className={cn("size-1.5 rounded-full", setup.payOnline ? "bg-emerald-500" : "bg-muted-foreground")} />{setup.payOnline ? t("On") : t("Off")}
           </span>
         </li>
       </ul>
       {noWayToPay && (
-        <p className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800">
+        <p className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />{t("No way to pay is on — guests cannot finish a booking. Switch on Pay later, or online payment for room bookings.")}
         </p>
       )}

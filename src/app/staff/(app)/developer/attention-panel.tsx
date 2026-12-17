@@ -14,7 +14,7 @@ import { AttentionList, type AttentionRow } from "./attention-list";
  */
 
 function Verdict({ t, fix, look }: { t: T; fix: number; look: number }) {
-  const [text, tone] = fix > 0 ? [t("{n} to fix now", { n: fix }), "text-rose-700"] : look > 0 ? [t("{n} to look at", { n: look }), "text-amber-700"] : [t("All clear"), "text-emerald-700"];
+  const [text, tone] = fix > 0 ? [t("{n} to fix now", { n: fix }), "text-rose-500"] : look > 0 ? [t("{n} to look at", { n: look }), "text-amber-500"] : [t("All clear"), "text-emerald-500"];
   return <span className={cn("shrink-0 text-[13px] font-medium", tone)}>{text}</span>;
 }
 
@@ -28,7 +28,7 @@ function Row({ icon: Icon, iconTone, title, summary, hover, status }: {
         <span className="block text-sm text-foreground">{title}</span>
         <span className="block text-xs text-muted-foreground">{summary}</span>
       </span>
-      <span className={cn("shrink-0 text-xs font-medium", status.pill ? "rounded-md bg-muted px-3 py-1 text-foreground/80" : status.tone)}>{status.text}</span>
+      <span className={cn("shrink-0 text-xs font-medium", status.pill ? "rounded-full bg-muted px-3 py-1 text-foreground/80" : status.tone)}>{status.text}</span>
     </li>
   );
 }
@@ -54,13 +54,13 @@ export function AttentionPanel({ t, items, checks }: { t: T; items: HealthItem[]
   return (
     <section aria-labelledby="attention-title" className="space-y-2.5">
       <div className="flex items-center justify-between gap-4">
-        <h2 id="attention-title" className="text-xs font-semibold text-muted-foreground">{t("Needs your attention")}</h2>
+        <h2 id="attention-title" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("Needs your attention")}</h2>
         <Verdict t={t} fix={fixN} look={lookN} />
       </div>
       <div className="overflow-hidden rounded-xl border border-border/70 bg-card">
         {need.length === 0 ? (
           <div className="flex items-center gap-2.5 px-3.5 py-3">
-            <CircleCheck className="size-4 shrink-0 text-emerald-700" aria-hidden />
+            <CircleCheck className="size-4 shrink-0 text-emerald-500" aria-hidden />
             <p className="min-w-0 text-[13px] leading-snug"><strong className="font-semibold text-foreground">{t("Nothing needs your attention.")}</strong> <span className="text-muted-foreground">{t("Nothing is broken, and every required setting is in place.")}</span></p>
           </div>
         ) : (
@@ -83,10 +83,10 @@ export function AttentionPanel({ t, items, checks }: { t: T; items: HealthItem[]
               <Row key={c.id} icon={Info} iconTone="text-muted-foreground" title={t(c.title.key, c.title.vars)} summary={t(c.summary.key, c.summary.vars)} hover={t(c.what.key, c.what.vars)} status={{ text: t("Not checked yet"), pill: true }} />
             ))}
             {fine.map((c) => (
-              <Row key={c.id} icon={CircleCheck} iconTone="text-emerald-700" title={t(c.title.key, c.title.vars)} summary={t(c.summary.key, c.summary.vars)} hover={t(c.what.key, c.what.vars)} status={{ text: t("Fine"), pill: false, tone: "text-emerald-700" }} />
+              <Row key={c.id} icon={CircleCheck} iconTone="text-emerald-600 dark:text-emerald-400" title={t(c.title.key, c.title.vars)} summary={t(c.summary.key, c.summary.vars)} hover={t(c.what.key, c.what.vars)} status={{ text: t("Fine"), pill: false, tone: "text-emerald-600 dark:text-emerald-400" }} />
             ))}
             {facts.map((i) => (
-              <Row key={i.id} icon={Info} iconTone="text-sky-700" title={t(i.title.key, i.title.vars)} summary={t(i.summary.key, i.summary.vars)} hover={t(i.what.key, i.what.vars)} status={{ text: t.ctx("console", "Good to know"), pill: true }} />
+              <Row key={i.id} icon={Info} iconTone="text-sky-600 dark:text-sky-400" title={t(i.title.key, i.title.vars)} summary={t(i.summary.key, i.summary.vars)} hover={t(i.what.key, i.what.vars)} status={{ text: t.ctx("console", "Good to know"), pill: true }} />
             ))}
           </ul>
         </details>

@@ -43,7 +43,7 @@ export function ContentEditor({ sections, media }: { sections: Section[]; media:
           <button key={s.key} onClick={() => setActive(s.key)}
             className={cn("shrink-0 rounded-lg px-3 py-2 text-left text-sm", s.key === section.key ? "bg-primary text-primary-foreground" : "hover:bg-muted")}>
             {t(s.title)}{s.fields.some((f) => f.isCustom) && <span className="ml-1.5 inline-block size-1.5 rounded-full bg-[oklch(0.72_0.12_80)] align-middle" />}
-            {s.fields.some(showsEnglish) && <span className="ml-1 text-[11px] font-medium opacity-70" title={t("Some text shows in English to Chinese visitors")}>中</span>}
+            {s.fields.some(showsEnglish) && <span className="ml-1 text-[10px] font-medium opacity-70" title={t("Some text shows in English to Chinese visitors")}>中</span>}
           </button>
         ))}
       </nav>
@@ -156,9 +156,9 @@ function ChineseFieldEditor({ field, zh }: { field: Field; zh: Zh }) {
         <Label htmlFor={id} className="flex flex-wrap items-center gap-1.5">
           {t(field.label)}
           {saved ? <Badge variant="outline">{t("Chinese saved")}</Badge>
-            : zh.fallbackIsEnglish ? <Badge variant="outline" className="border-amber-500/40 text-amber-700">{t("Shows in English")}</Badge>
+            : zh.fallbackIsEnglish ? <Badge variant="outline" className="border-amber-500/40 text-amber-700 dark:text-amber-400">{t("Shows in English")}</Badge>
             : <Badge variant="outline" className="text-muted-foreground">{t("Default Chinese")}</Badge>}
-          {zh.stale && <Badge variant="outline" className="border-amber-500/40 text-amber-700">{t("English changed since")}</Badge>}
+          {zh.stale && <Badge variant="outline" className="border-amber-500/40 text-amber-700 dark:text-amber-400">{t("English changed since")}</Badge>}
         </Label>
         {saved && <Button size="xs" variant="ghost" disabled={pending} onClick={() => run(() => resetContentAction({ path: field.path, locale: "zh-CN" }))}><RotateCcw /> {t("Default")}</Button>}
       </div>
@@ -173,7 +173,7 @@ function ChineseFieldEditor({ field, zh }: { field: Field; zh: Zh }) {
       </div>
       <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
         <Languages className="mt-px size-3.5 shrink-0" />
-        <span className="min-w-0 break-words">{t("English:")} {asText(field.value, list).replace(/\n/g," · ")}</span>
+        <span className="min-w-0 break-words">{t("English:")} {asText(field.value, list).replace(/\n/g, " · ")}</span>
       </p>
       {field.help && <p className="text-xs text-muted-foreground">{t(field.help)}</p>}
     </div>

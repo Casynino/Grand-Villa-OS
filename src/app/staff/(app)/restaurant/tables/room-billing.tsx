@@ -101,7 +101,7 @@ export function ChargeTableToRoom({ s, another, canCheck, onClose }: { s: Sessio
             {s.stays.map((x) => (
               <button key={x.id} type="button" onClick={() => setStayId(x.id)} aria-pressed={stayId === x.id}
                 className={cn("flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-sm transition", stayId === x.id ? "border-violet-400/60 bg-violet-500/12 ring-2 ring-violet-400/25" : "border-border hover:bg-muted/50")}>
-                <BedDouble className="size-4 shrink-0 text-violet-700" />
+                <BedDouble className="size-4 shrink-0 text-violet-300" />
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block font-semibold">{t("Room {room}", { room: x.rooms })}</span>
                   <span className="text-xs text-muted-foreground">{x.guestName}{x.foodPayer ? ` · ${t("{payer} food", { payer: x.foodPayer })}` : ""}</span>
@@ -125,11 +125,11 @@ export function ChargeTableToRoom({ s, another, canCheck, onClose }: { s: Sessio
         {room && (
           <div className="rounded-xl border border-violet-500/30 bg-violet-500/[0.07] px-3 py-2.5 text-sm">
             <p className="flex items-start gap-2">
-              <BedDouble className="mt-0.5 size-4 shrink-0 text-violet-700" />
+              <BedDouble className="mt-0.5 size-4 shrink-0 text-violet-300" />
               <span>{t.rich("Customer: <b>{name}</b> · {room} · <amount>{due}</amount> on the room bill", { b: (c) => <b>{c}</b>, amount: (c) => <b className="tabular-nums">{c}</b> }, { name: s.customer.name, room, due: formatTZS(s.money.due) })}</span>
             </p>
             {owner && owner !== s.customer.name && <p className="mt-1 pl-6 text-xs text-muted-foreground">{t("The room is in {name}'s name.", { name: owner })}</p>}
-            {!other && stay?.foodPayer && <p className="mt-1 pl-6 text-xs text-violet-700">{t("{payer} food for this room.", { payer: stay.foodPayer })}</p>}
+            {!other && stay?.foodPayer && <p className="mt-1 pl-6 text-xs text-violet-200">{t("{payer} food for this room.", { payer: stay.foodPayer })}</p>}
           </div>
         )}
 
@@ -176,7 +176,7 @@ export function ChangeWhoPays({ o, stays, onClose }: { o: SessionOrder; stays: T
     sel ? "border-violet-400/60 bg-violet-500/15 text-violet-100" : "border-border hover:bg-muted");
   return (
     <div className="space-y-2 border-t border-violet-500/25 bg-violet-500/[0.05] p-3">
-      <p className="text-[12px] font-semibold text-violet-700">{t("Who pays {no} · {amount} — now {bill}", { no: shortNo(o.number), amount: formatTZS(o.total), bill: o.onRoom ? roomBill(o.onRoom, t) : t("the restaurant bill") })}</p>
+      <p className="text-[11px] font-semibold text-violet-200">{t("Who pays {no} · {amount} — now {bill}", { no: shortNo(o.number), amount: formatTZS(o.total), bill: o.onRoom ? roomBill(o.onRoom, t) : t("the restaurant bill") })}</p>
       <div className="flex flex-wrap gap-1.5">
         {o.onRoom && <button type="button" onClick={() => { setOther(false); setTo(null); }} className={choice(!other && to === null)}><Utensils />{t("Back to the restaurant bill")}</button>}
         {own.map((x) => <button key={x.id} type="button" onClick={() => { setOther(false); setTo(x.id); }} className={choice(!other && to === x.id)}><BedDouble />{t("Put on Room {room}", { room: x.rooms })}</button>)}

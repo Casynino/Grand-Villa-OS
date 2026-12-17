@@ -133,7 +133,7 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
           <div className="-mx-1 mt-3 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
             {shownGroups.map((x) => (
               <button key={x.key} type="button" onClick={() => setGroup(x.key)}
-                className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition", current?.key === x.key ? "bg-foreground text-background" : "border border-border text-muted-foreground hover:text-foreground")}>
+                className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition", current?.key === x.key ? "bg-foreground text-background" : "border border-border text-muted-foreground hover:text-foreground")}>
                 <span aria-hidden className="text-sm leading-none">{x.emoji}</span>{t(x.name)}
               </button>
             ))}
@@ -148,10 +148,10 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
                   className={cn("group relative flex w-full flex-col overflow-hidden rounded-2xl border text-left transition active:scale-[0.97]", have ? "border-amber-400/70 bg-amber-500/10" : "border-border/70 bg-background/40 hover:border-foreground/25")}>
                   <Pic item={i} className="aspect-[4/3] w-full text-[34px]" />
                   <span className="block px-2 pb-2 pt-1.5 leading-tight">
-                    <span className="line-clamp-2 min-h-[2.2em] text-[13px] font-medium">{t(i.name)}</span>
-                    <span className="text-[11.5px] text-muted-foreground">{t("by {unit}", { unit: t(i.unit) })}</span>
+                    <span className="line-clamp-2 min-h-[2.2em] text-[12px] font-medium">{t(i.name)}</span>
+                    <span className="text-[10.5px] text-muted-foreground">{t("by {unit}", { unit: t(i.unit) })}</span>
                   </span>
-                  <span className={cn("absolute right-1.5 top-1.5 grid min-w-6 place-items-center rounded-full px-1.5 py-0.5 text-[12px] font-bold tabular-nums shadow",
+                  <span className={cn("absolute right-1.5 top-1.5 grid min-w-6 place-items-center rounded-full px-1.5 py-0.5 text-[11px] font-bold tabular-nums shadow",
                     have ? "bg-amber-400 text-black" : "bg-black/55 text-white opacity-0 transition group-hover:opacity-100")}>
                     {have ? have.quantity : <Plus className="size-3.5" />}
                   </span>
@@ -171,7 +171,7 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
       {/* ── Your list: it scrolls on its own; urgent, what it is for, the note and "Check the list" stay in view ── */}
       <section className="flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-card xl:sticky xl:top-[max(1rem,env(safe-area-inset-top))] xl:max-h-[calc(100svh-6rem)]">
         <div className="flex items-baseline justify-between border-b border-border/60 px-4 py-3.5 sm:px-5">
-          <h2 className="flex items-center gap-2 text-base font-semibold"><ClipboardList className="size-4 text-amber-700" />{t("Your list")}</h2>
+          <h2 className="flex items-center gap-2 text-base font-semibold"><ClipboardList className="size-4 text-amber-400" />{t("Your list")}</h2>
           <span className="text-xs text-muted-foreground">{t.plural(ready.length, "{n} item", "{n} items")} · {t(deptName)}</span>
         </div>
         <div className="max-h-[360px] min-h-0 flex-1 overflow-y-auto px-4 sm:px-5 xl:max-h-none [scrollbar-width:thin]">
@@ -189,7 +189,7 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground"><Banknote className="size-4" /></span>
               <span className="min-w-0 flex-1">
                 <input value={estimate} onChange={(e) => setEstimate(e.target.value.replace(/[^\d]/g, ""))} inputMode="numeric" placeholder={t("Estimated cost in TZS, if you know")} aria-label={t("Estimated cost (TZS)")} className="h-10 w-full bg-transparent text-base tabular-nums outline-none placeholder:text-muted-foreground/70 sm:text-sm" />
-                <span className="block pb-1 text-[12px] text-muted-foreground">{t("The cost is only your estimate — it is not an approved expense.")}</span>
+                <span className="block pb-1 text-[11px] text-muted-foreground">{t("The cost is only your estimate — it is not an approved expense.")}</span>
               </span>
             </label>
             <label className="flex items-center gap-3 border-t border-border/60 px-3.5">
@@ -199,7 +199,7 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
             <label className="flex items-center gap-3 border-t border-border/60 px-3.5 py-2">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground"><Paperclip className="size-4" /></span>
               <span className="min-w-0 flex-1 text-sm">
-                <span className="block text-[12.5px] text-muted-foreground">{file ? file.name : t("Photo or document (optional)")}</span>
+                <span className="block text-[11.5px] text-muted-foreground">{file ? file.name : t("Photo or document (optional)")}</span>
                 <input type="file" accept="image/*,application/pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full text-xs file:mr-2 file:rounded-lg file:border-0 file:bg-muted file:px-2.5 file:py-1.5 file:text-xs file:font-medium" />
               </span>
             </label>
@@ -209,11 +209,11 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
                 {t("More options")}<ChevronDown className="size-4 transition group-open:rotate-180" />
               </summary>
               <div className="space-y-3 px-3.5 pb-3.5">
-                <label className="grid gap-1 text-[12.5px] text-muted-foreground"><span className="flex items-center gap-1.5"><Tag className="size-3.5" />{t("Name this request (optional)")}</span>
+                <label className="grid gap-1 text-[11.5px] text-muted-foreground"><span className="flex items-center gap-1.5"><Tag className="size-3.5" />{t("Name this request (optional)")}</span>
                   <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} className="h-10 rounded-lg border border-border bg-background px-2.5 text-base text-foreground sm:text-sm" />
                 </label>
                 <div>
-                  <p className="mb-1.5 flex items-center gap-1.5 text-[12.5px] text-muted-foreground"><Flame className="size-3.5" />{t("How soon is it needed?")}</p>
+                  <p className="mb-1.5 flex items-center gap-1.5 text-[11.5px] text-muted-foreground"><Flame className="size-3.5" />{t("How soon is it needed?")}</p>
                   <div role="radiogroup" aria-label={t("Priority")} className="grid grid-cols-4 gap-1 rounded-xl bg-muted p-1">
                     {PRIORITY.map((o) => (
                       <button key={o.key} type="button" role="radio" aria-checked={priority === o.key} onClick={() => setPriority(o.key)}
@@ -221,7 +221,7 @@ export function NewRequest({ kitchen, drinks, storeItems, departments, defaultDe
                     ))}
                   </div>
                 </div>
-                <label className="grid gap-1 text-[12.5px] text-muted-foreground">{t("Needed by")}
+                <label className="grid gap-1 text-[11.5px] text-muted-foreground">{t("Needed by")}
                   <input value={neededBy} onChange={(e) => setNeededBy(e.target.value)} type="date" className="h-10 rounded-lg border border-border bg-background px-2 text-base text-foreground sm:text-sm" />
                 </label>
               </div>

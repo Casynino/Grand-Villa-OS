@@ -46,7 +46,7 @@ export function BillingPanel(p: {
   return (
     <div className="space-y-3 text-sm">
       <div className="flex items-start gap-3">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl", p.company ? "bg-[#141c2f] text-(--staff-gold)" : "bg-muted text-muted-foreground")}><Building2 className="size-4" /></span>
+        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl", p.company ? "bg-[#10172a] text-[#ffbe6b]" : "bg-muted text-muted-foreground")}><Building2 className="size-4" /></span>
         <div className="min-w-0 flex-1">
           {p.company && p.billTo !== "GUEST" ? (
             <>
@@ -66,7 +66,7 @@ export function BillingPanel(p: {
           {p.invoices.map((i) => (
             <Link key={i.id} href={`/staff/invoices/${i.id}`} className="flex items-center justify-between gap-2 rounded-xl bg-card px-2.5 py-2 text-xs hover:bg-muted">
               <span className="inline-flex items-center gap-1.5 font-mono font-medium"><FileText className="size-3.5" />{i.number}</span>
-              <span className="flex items-center gap-2"><span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", INVOICE_STATUS_META[i.status].className)}>{t(INVOICE_STATUS_META[i.status].label)}</span><span className="tabular-nums">{formatTZS(i.amount)}</span></span>
+              <span className="flex items-center gap-2"><span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", INVOICE_STATUS_META[i.status].className)}>{t(INVOICE_STATUS_META[i.status].label)}</span><span className="tabular-nums">{formatTZS(i.amount)}</span></span>
             </Link>
           ))}
           {p.canBill && p.unbilled !== 0 && (
@@ -74,7 +74,7 @@ export function BillingPanel(p: {
               {pending ? <Loader2 className="animate-spin" /> : <Send />}{t("Bill the company now ({amount})", { amount: formatTZS(p.unbilled) })}
             </Button>
           )}
-          <p className="text-[12px] text-muted-foreground">{t("It is billed automatically at checkout (“Check out & issue invoice”).")}</p>
+          <p className="text-[11px] text-muted-foreground">{t("It is billed automatically at checkout (“Check out & issue invoice”).")}</p>
         </div>
       )}
     </div>
@@ -90,7 +90,7 @@ function BillingDialog(p: Parameters<typeof BillingPanel>[0]) {
   const router = useRouter();
   const guest = !companyId;
   const company = p.companies.find((c) => c.id === companyId);
-  const chip = (on: boolean) => cn("rounded-md border px-3 py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
+  const chip = (on: boolean) => cn("rounded-full border px-3 py-1 text-xs font-medium", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
 
   function save() {
     start(async () => {
@@ -145,7 +145,7 @@ function GroupBilling(p: Parameters<typeof BillingPanel>[0] & { group: NonNullab
   return (
     <div className="space-y-3 text-sm">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700"><Building2 className="size-4" /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700 dark:text-violet-300"><Building2 className="size-4" /></span>
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{groupPays ? t("Paid by the group — {payer}", { payer: p.group.payer }) : t("Pays own bill")}</p>
           <p className="text-xs text-muted-foreground">
@@ -162,10 +162,10 @@ function GroupBilling(p: Parameters<typeof BillingPanel>[0] & { group: NonNullab
           {p.invoices.map((i) => (
             <Link key={i.id} href={`/staff/invoices/${i.id}`} className="flex items-center justify-between gap-2 rounded-xl bg-card px-2.5 py-2 hover:bg-muted">
               <span className="inline-flex items-center gap-1.5 font-mono font-medium"><FileText className="size-3.5" />{i.number}</span>
-              <span className="flex items-center gap-2"><span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", INVOICE_STATUS_META[i.status].className)}>{t(INVOICE_STATUS_META[i.status].label)}</span><span className="tabular-nums">{formatTZS(i.amount)}</span></span>
+              <span className="flex items-center gap-2"><span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", INVOICE_STATUS_META[i.status].className)}>{t(INVOICE_STATUS_META[i.status].label)}</span><span className="tabular-nums">{formatTZS(i.amount)}</span></span>
             </Link>
           ))}
-          <p className="text-[12px] text-muted-foreground">{t("At checkout this room's whole bill moves to the group's invoice — the guest pays nothing at the desk.")}</p>
+          <p className="text-[11px] text-muted-foreground">{t("At checkout this room's whole bill moves to the group's invoice — the guest pays nothing at the desk.")}</p>
         </div>
       )}
       {p.canEdit && !p.closed && (

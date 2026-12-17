@@ -5,7 +5,7 @@ import { BILL_STATE_LABEL, type BillState } from "@/lib/payment-status";
 
 type Hotel = { name: string; tagline?: string | null; address: string; contact: string };
 
-const INK = "#171c29", MUTED = "#565d6c", GOLD = "#cd933c", LINE = "#dedcd8";
+const INK = "#172036", MUTED = "#6b7285", GOLD = "#eab669", LINE = "#e6dfd2";
 const stamp = (iso: string, tz: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz }).format(new Date(iso));
 const day = (d: string) => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
 const short = (d: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
@@ -32,18 +32,18 @@ function Section({ no, title, note, children }: { no: number; title: string; not
  * A long table can run over a page: the PDF is cut between its rows (never through one, never right under the heading).
  */
 function Table({ head, rows, foot, empty, right = [], narrow, wide }: { head: string[]; rows: ReactNode[][]; foot?: ReactNode[]; empty: string; right?: number[]; narrow?: boolean; wide?: boolean }) {
-  if (!rows.length) return <p className="rounded-xl bg-[#f1f0ed] px-4 py-3 text-sm" style={{ color: MUTED }}>{empty}</p>;
+  if (!rows.length) return <p className="rounded-xl bg-[#f6f2ea] px-4 py-3 text-sm" style={{ color: MUTED }}>{empty}</p>;
   const cell = (i: number) => `px-2.5 py-2 align-top ${right.includes(i) ? "text-right tabular-nums" : "text-left"}`;
   return (
     <div className="report-scroll overflow-x-auto rounded-xl border" style={{ borderColor: LINE }}>
-      <table className={`w-full border-collapse text-[13.5px] ${narrow ? "" : wide ? "min-w-[780px] print:min-w-0" : "min-w-[640px]"}`}>
+      <table className={`w-full border-collapse text-[12.5px] ${narrow ? "" : wide ? "min-w-[780px] print:min-w-0" : "min-w-[640px]"}`}>
         <thead>
-          <tr className="bg-[#f1f0ed]" style={{ color: MUTED }}>{head.map((h, i) => <th key={h} className={`${cell(i)} text-[11.5px] font-semibold uppercase tracking-wider`}>{h}</th>)}</tr>
+          <tr className="bg-[#f6f2ea]" style={{ color: MUTED }}>{head.map((h, i) => <th key={h} className={`${cell(i)} text-[10.5px] font-semibold uppercase tracking-wider`}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, ri) => <tr key={ri} data-break={ri >= 2 ? "" : undefined} className="break-inside-avoid border-t" style={{ borderColor: LINE }}>{r.map((c, i) => <td key={i} className={cell(i)}>{c}</td>)}</tr>)}
         </tbody>
-        {foot && <tfoot><tr className="border-t-2 bg-[#f8f7f5] font-semibold" style={{ borderColor: LINE }}>{foot.map((c, i) => <td key={i} className={cell(i)}>{c}</td>)}</tr></tfoot>}
+        {foot && <tfoot><tr className="border-t-2 bg-[#faf8f3] font-semibold" style={{ borderColor: LINE }}>{foot.map((c, i) => <td key={i} className={cell(i)}>{c}</td>)}</tr></tfoot>}
       </table>
     </div>
   );
@@ -61,10 +61,10 @@ const roomNos = (rows: { room: string }[]) => rows.map((x) => x.room).sort((a, b
 
 function Card({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
-    <div className="rounded-2xl border p-3.5" style={{ borderColor: LINE, background: accent ? "#141c2f" : "#fff", color: accent ? "#fff" : INK }}>
-      <p className="text-xs font-semibold " style={{ color: accent ? "#f3c278" : MUTED }}>{label}</p>
+    <div className="rounded-2xl border p-3.5" style={{ borderColor: LINE, background: accent ? "#10172a" : "#fff", color: accent ? "#fff" : INK }}>
+      <p className="text-[10px] font-semibold uppercase tracking-[0.14em]" style={{ color: accent ? "#ffbe6b" : MUTED }}>{label}</p>
       <p className="mt-1 font-display text-2xl font-semibold tabular-nums leading-tight">{value}</p>
-      {sub && <p className="mt-0.5 text-[12px]" style={{ color: accent ? "#c0c3cc" : MUTED }}>{sub}</p>}
+      {sub && <p className="mt-0.5 text-[11px]" style={{ color: accent ? "#d8cdb8" : MUTED }}>{sub}</p>}
     </div>
   );
 }
@@ -76,14 +76,14 @@ function Bars({ items, money }: { items: { label: string; value: number; color?:
       {items.map((i) => (
         <li key={i.label}>
           <div className="flex items-baseline justify-between gap-3 text-xs"><span style={{ color: INK }}>{i.label}</span><span className="font-semibold tabular-nums">{money ? formatTZS(i.value) : n(i.value)}{i.sub && <span className="ml-1.5 font-normal" style={{ color: MUTED }}>{i.sub}</span>}</span></div>
-          <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#e8e6e2]"><div className="h-full rounded-full" style={{ width: `${Math.max(i.value > 0 ? 2 : 0, (i.value / max) * 100)}%`, background: i.color ?? GOLD }} /></div>
+          <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[#efe9dd]"><div className="h-full rounded-full" style={{ width: `${Math.max(i.value > 0 ? 2 : 0, (i.value / max) * 100)}%`, background: i.color ?? GOLD }} /></div>
         </li>
       ))}
     </ul>
   );
 }
 
-const RED = "#8f222f", GREEN = "#1c5f40";
+const RED = "#be123c", GREEN = "#047857";
 /** "− 20,000" for money that goes out; "0" when there is none. */
 const less = (v: number) => (v ? `− ${n(v)}` : "0");
 /** An amount that may be below zero, written the way a person reads it. */
@@ -91,10 +91,10 @@ const signed = (v: number) => (v < 0 ? `− ${formatTZS(-v)}` : formatTZS(v));
 
 /** A cell of two lines: the figure, and a small line under it that says what it is. */
 function Two({ a, b }: { a: ReactNode; b?: ReactNode }) {
-  return <><span className="block">{a}</span>{b ? <span className="block text-[11.5px] font-normal leading-snug" style={{ color: MUTED }}>{b}</span> : null}</>;
+  return <><span className="block">{a}</span>{b ? <span className="block text-[10.5px] font-normal leading-snug" style={{ color: MUTED }}>{b}</span> : null}</>;
 }
-const AMBER = "#8a5212";
-const STATE_COLOR: Record<BillState, string> = { UNPAID: RED, PART_PAID: AMBER, PAID: GREEN, COMPANY_INVOICE: "#5c3559", GROUP_PAYS: "#5c3559", CREDIT: "#194780", NOTHING_DUE: MUTED };
+const AMBER = "#b45309";
+const STATE_COLOR: Record<BillState, string> = { UNPAID: RED, PART_PAID: AMBER, PAID: GREEN, COMPANY_INVOICE: "#6d28d9", GROUP_PAYS: "#6d28d9", CREDIT: "#0369a1", NOTHING_DUE: MUTED };
 /** Unpaid · Part paid · Paid — worked out from the bill and the payments, never from a label. */
 function State({ s }: { s: BillState }) {
   return <b className="whitespace-nowrap" style={{ color: STATE_COLOR[s] }}>{BILL_STATE_LABEL[s]}</b>;
@@ -104,7 +104,7 @@ const owes = (v: number) => (v > 0 ? <b style={{ color: RED }}>{n(v)}</b> : "0")
 /** How many guests who left earlier and still owe are listed one by one; the rest are one line (the total is always complete). */
 const LEFT_SHOWN = 12;
 
-const STATUS_COLOR: Record<string, string> = { READY: "#2f8a5f", OCCUPIED: "#7a4a76", RESERVED: "#2f69ad", DIRTY: "#e59a3a", CLEANING: "#d9712c", MAINTENANCE: "#64748b", OUT_OF_SERVICE: "#b5303f" };
+const STATUS_COLOR: Record<string, string> = { READY: "#10b981", OCCUPIED: "#8b5cf6", RESERVED: "#0ea5e9", DIRTY: "#f59e0b", CLEANING: "#f97316", MAINTENANCE: "#64748b", OUT_OF_SERVICE: "#f43f5e" };
 
 /** The Daily Room Report as a printable document (A4, PDF) — the same on the Boss's link and in the staff app. */
 export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportData; hotel: Hotel; number: string; version: number }) {
@@ -133,11 +133,11 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
       {/* Letterhead */}
       <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 pb-5" style={{ borderColor: INK }}>
         <div>
-          <p className="text-xs font-semibold " style={{ color: GOLD }}>{hotel.name}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{hotel.name}</p>
           <h1 className="mt-1 font-display text-3xl font-semibold leading-tight">Daily Room Report</h1>
           <p className="mt-1 text-sm font-medium">{day(d.date)}</p>
         </div>
-        <div className="text-right text-[12px] leading-relaxed" style={{ color: MUTED }}>
+        <div className="text-right text-[11px] leading-relaxed" style={{ color: MUTED }}>
           <p className="font-semibold tabular-nums" style={{ color: INK }}>{number}{version > 1 ? ` · v${version}` : ""}</p>
           <p>Business day {stamp(d.periodStart, tz)}</p>
           <p>→ {stamp(d.periodEnd, tz)}</p>
@@ -182,7 +182,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
                 ...(rm.received.advance ? [[<Two key="a" a={<span className="pl-4">… of it, paid ahead by guests who had not arrived</span>} />, n(rm.received.advance)]] : []),
                 [<Two key="a" a={<b>Still owed by room guests</b>} b="as this business day closed" />, <span key="b">{owes(rm.owed)}</span>],
               ]} />
-            <p className="mt-2 text-[12px] leading-relaxed" style={{ color: MUTED }}>These figures measure different things, so they are shown side by side and never added together. A room sold today may be paid tomorrow: it stays today&apos;s sale, and the money shows in tomorrow&apos;s report.</p>
+            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: MUTED }}>These figures measure different things, so they are shown side by side and never added together. A room sold today may be paid tomorrow: it stays today&apos;s sale, and the money shows in tomorrow&apos;s report.</p>
           </div>
         )}
       </Section>
@@ -196,7 +196,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
             return [<b key="t">{type}</b>, roomNos(rs), rs.length, nights, n(sumOf(rs, (x) => x.gross)), n(sumOf(rs, (x) => x.discount)), n(net), nights ? n(Math.round(net / nights)) : "—"];
           })}
           foot={["Total", "", d.sales.length, salesNights, n(sumOf(d.sales, (x) => x.gross)), n(sumOf(d.sales, (x) => x.discount)), n(sumOf(d.sales, (x) => x.total)), salesNights ? n(Math.round(sumOf(d.sales, (x) => x.total) / salesNights)) : "—"]} />
-        {d.unknownRates > 0 && <p className="mt-2 text-[12px]" style={{ color: "#8a5212" }}>{d.unknownRates} stay(s) have no price per night on record — their totals are shown, their price is not guessed.</p>}
+        {d.unknownRates > 0 && <p className="mt-2 text-[11px]" style={{ color: "#b45309" }}>{d.unknownRates} stay(s) have no price per night on record — their totals are shown, their price is not guessed.</p>}
         {rm && rm.sold.length > 0 && (
           <div className="mt-4">
             <p className="mb-2 text-xs font-semibold">Each room sold today, and what has been paid for it</p>
@@ -214,7 +214,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
                 <Two key="s" a={<State s={x.status} />} b={x.also ? `bill shared with room ${x.also}` : undefined} />,
               ])}
               foot={["Total", "", `${sumOf(rm.sold, (x) => x.rooms.split(", ").length)} rooms`, "", n(sumOf(rm.sold, (x) => x.total)), n(sumOf(rm.sold, (x) => x.paid)), n(sumOf(rm.sold, (x) => Math.max(0, x.owed))), ""]} />
-            <p className="mt-2 text-[12px] leading-relaxed" style={{ color: MUTED }}>Paid and Still owed are the guest&apos;s whole bill as this business day closed. A guest who pays on a later day stays unpaid here — that payment appears in the report of the day it was received.</p>
+            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: MUTED }}>Paid and Still owed are the guest&apos;s whole bill as this business day closed. A guest who pays on a later day stays unpaid here — that payment appears in the report of the day it was received.</p>
           </div>
         )}
       </Section>
@@ -250,7 +250,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
                 <Two key="s" a={<State s={x.status} />} b={x.also ? `bill shared with room ${x.also}` : undefined} />,
               ])}
               foot={["Total", "", `${sumOf(rm.staying, (x) => x.rooms.split(", ").length)} rooms`, n(sumOf(rm.staying, (x) => x.tonight ?? 0)), n(sumOf(rm.staying, (x) => x.total)), n(sumOf(rm.staying, (x) => x.paid)), n(sumOf(rm.staying, (x) => Math.max(0, x.owed))), ""]} />
-            <p className="mt-2 text-[12px] leading-relaxed" style={{ color: MUTED }}>Tonight is the price of this one night — the only part of a continuing stay that is today&apos;s room income. Whole stay is the price agreed for all its nights; it was counted as a sale on the day the guest checked in.</p>
+            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: MUTED }}>Tonight is the price of this one night — the only part of a continuing stay that is today&apos;s room income. Whole stay is the price agreed for all its nights; it was counted as a sale on the day the guest checked in.</p>
           </div>
         )}
       </Section>
@@ -267,7 +267,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
             ]}
             foot={["Total paid by room guests today", n(rm.received.total)]} />
           {(rm.received.refunds > 0 || m.reversed > 0) && (
-            <p className="mt-2 text-[12px] leading-relaxed" style={{ color: MUTED }}>
+            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: MUTED }}>
               {rm.received.refunds > 0 && <>Money given back to guests today (refunds): TZS {n(rm.received.refunds)} — not taken off the total above. </>}
               {m.reversed > 0 && <>Payments cancelled today as recording mistakes: TZS {n(m.reversed)} — a cancelled payment is not counted on any day.</>}
             </p>
@@ -320,7 +320,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
       <Section no={no()} title="Check-outs & room status" note={rm ? "A check-out does not mean the bill was paid. Charges, payments and balance are for the whole booking as this day closed. A room that is checked out but dirty is not ready for sale. Room status is as at the time the report was generated." : "Charges, payments and balance are for the whole booking. A room that is checked out but dirty is not ready for sale. Room status is as at the time the report was generated."}>
         <Table empty="Nobody checked out in this period."
           head={["Room type", "Rooms", "Check-outs", "Final charges", "Paid", "Still owed"]} right={[2, 3, 4, 5]}
-          rows={groupByType(d.checkouts).map(([type, rs]) => [<b key="t">{type}</b>, roomNos(rs), rs.length, n(sumOf(rs, (x) => x.charges)), n(sumOf(rs, (x) => x.paid)), sumOf(rs, (x) => x.outstanding) ? <b key="o" style={{ color: "#8f222f" }}>{n(sumOf(rs, (x) => x.outstanding))}</b> : "0"])}
+          rows={groupByType(d.checkouts).map(([type, rs]) => [<b key="t">{type}</b>, roomNos(rs), rs.length, n(sumOf(rs, (x) => x.charges)), n(sumOf(rs, (x) => x.paid)), sumOf(rs, (x) => x.outstanding) ? <b key="o" style={{ color: "#be123c" }}>{n(sumOf(rs, (x) => x.outstanding))}</b> : "0"])}
           foot={["Total", "", d.checkouts.length, n(sumOf(d.checkouts, (x) => x.charges)), n(sumOf(d.checkouts, (x) => x.paid)), n(sumOf(d.checkouts, (x) => x.outstanding))]} />
         <div className="mt-4 rounded-2xl border p-4" style={{ borderColor: LINE }}>
           <p className="mb-3 text-xs font-semibold">Guest rooms by status ({d.guestRooms} rooms; the meeting room is not included)</p>
@@ -339,7 +339,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
               ["Expenses", less(today.expenses.total)],
             ]}
             foot={["Net profit", <span key="p" style={{ color: today.profit < 0 ? RED : GREEN }}>{today.profit < 0 ? `− ${n(-today.profit)}` : n(today.profit)}</span>]} />
-          <p className="mt-2 text-[12px] leading-relaxed" style={{ color: MUTED }}>
+          <p className="mt-2 text-[11px] leading-relaxed" style={{ color: MUTED }}>
             Room income is tonight&apos;s price of every room with a guest. A guest staying 3 nights is counted one night each day — never three nights at once.
             {rm && m.recognized > 0 && <> Today: TZS {n(rm.income.sold)} from the rooms sold today and TZS {n(rm.income.staying)} from continuing stays{rm.income.other ? <>, and TZS {n(rm.income.other)} from guests who checked in outside this day&apos;s hours (an early or late arrival)</> : null}.</>}
           </p>
@@ -359,7 +359,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
                 ...(rm ? [[<span key="a" className="pl-4">{rm.received.refunds > 0 ? `… of it, from room guests (payments less TZS ${n(rm.received.refunds)} given back)` : "… of it, paid by room guests"}</span>, n(rm.received.total - rm.received.refunds)]] : []),
                 [rm ? "Still owed to the hotel — all guests, companies and unpaid orders, when this report was made" : "Still owed to the hotel — all guests and companies", today.owed ? <b key="o" style={{ color: RED }}>{n(today.owed)}</b> : "0"],
               ]} />
-            <p className="mt-2 text-[12px] leading-relaxed" style={{ color: MUTED }}>Money received is not the same as income: a guest may pay today for other nights, or pay later.</p>
+            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: MUTED }}>Money received is not the same as income: a guest may pay today for other nights, or pay later.</p>
           </div>
 
           {departments.filter((x) => x.value > 0).length > 1 && (
@@ -388,15 +388,15 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
             {d.trend.map((t) => (
               <div key={t.date} className="text-center">
                 <div className="flex h-28 items-end justify-center gap-1">
-                  <div title={`${t.occupied} rooms occupied`} className="w-3.5 rounded-t" style={{ height: `${(t.occupied / trendMax) * 100}%`, background: "#7a4a76" }} />
+                  <div title={`${t.occupied} rooms occupied`} className="w-3.5 rounded-t" style={{ height: `${(t.occupied / trendMax) * 100}%`, background: "#8b5cf6" }} />
                   <div title={`${t.sold} new check-ins`} className="w-3.5 rounded-t" style={{ height: `${(t.sold / trendMax) * 100}%`, background: GOLD }} />
                 </div>
-                <p className="mt-1.5 text-[11.5px] tabular-nums" style={{ color: MUTED }}>{short(t.date)}</p>
-                <p className="text-[11.5px] font-semibold tabular-nums">{t.occupied}/{t.sold}</p>
+                <p className="mt-1.5 text-[10.5px] tabular-nums" style={{ color: MUTED }}>{short(t.date)}</p>
+                <p className="text-[10.5px] font-semibold tabular-nums">{t.occupied}/{t.sold}</p>
               </div>
             ))}
           </div>
-          <p className="mt-2 text-[12px]" style={{ color: MUTED }}><span style={{ color: "#7a4a76" }}>■</span> rooms occupied · <span style={{ color: GOLD }}>■</span> new check-ins</p>
+          <p className="mt-2 text-[11px]" style={{ color: MUTED }}><span style={{ color: "#8b5cf6" }}>■</span> rooms occupied · <span style={{ color: GOLD }}>■</span> new check-ins</p>
         </Section>
       )}
 
@@ -410,7 +410,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
       {/* How the figures are counted, and anything in the records that needs a look */}
       {rm && (
         <Section no={no()} title="How these figures are counted">
-          <ul className="space-y-1.5 text-[12.5px] leading-relaxed" style={{ color: MUTED }}>
+          <ul className="space-y-1.5 text-[11.5px] leading-relaxed" style={{ color: MUTED }}>
             <li><b style={{ color: INK }}>Business day.</b> {stamp(d.periodStart, tz)} → {stamp(d.periodEnd, tz)}. Everything in this report happened inside these hours.</li>
             <li><b style={{ color: INK }}>Room sold.</b> Counted once, on the day the guest checked in, at the price of the whole stay. It stays on that day whenever it is paid.</li>
             <li><b style={{ color: INK }}>Room income.</b> Tonight&apos;s price of every room with a guest. A 3-night stay is one sale, and one night of income on each of its three days.</li>
@@ -419,7 +419,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
             <li><b style={{ color: INK }}>This report is kept as it was made.</b> A payment received later does not change it.</li>
           </ul>
           {rm.notes.length > 0 && (
-            <div className="mt-3 rounded-xl border px-4 py-3 text-[12.5px] leading-relaxed" style={{ borderColor: "#f0cf9d", background: "#f5f3ee", color: AMBER }}>
+            <div className="mt-3 rounded-xl border px-4 py-3 text-[11.5px] leading-relaxed" style={{ borderColor: "#f1d9a8", background: "#fdf7e8", color: AMBER }}>
               <p className="font-semibold">Records that need a look</p>
               <ul className="mt-1 list-disc space-y-1 pl-4">{rm.notes.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
@@ -427,7 +427,7 @@ export function RoomReportPaper({ d, hotel, number, version }: { d: RoomReportDa
         </Section>
       )}
 
-      <footer className="mt-10 border-t pt-4 text-center text-[12px] leading-relaxed" style={{ borderColor: LINE, color: MUTED }}>
+      <footer className="mt-10 border-t pt-4 text-center text-[11px] leading-relaxed" style={{ borderColor: LINE, color: MUTED }}>
         <p className="font-semibold" style={{ color: INK }}>{hotel.name} · Automated Management Report</p>
         {hotel.address && <p>{hotel.address}</p>}
         {hotel.contact && <p>{hotel.contact}</p>}
@@ -447,21 +447,21 @@ export function ReceptionistRoomReport({ d, index, hotel, number, version }: { d
   const share = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
   const card = (label: string, value: ReactNode, sub?: string) => (
     <div className="rounded-2xl border px-4 py-3" style={{ borderColor: LINE }}>
-      <p className="text-[11.5px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{label}</p>
+      <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{label}</p>
       <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{value}</p>
-      {sub && <p className="text-[12px]" style={{ color: MUTED }}>{sub}</p>}
+      {sub && <p className="text-[11px]" style={{ color: MUTED }}>{sub}</p>}
     </div>
   );
   return (
     <article id="report" className="mx-auto w-full max-w-[1000px] rounded-3xl bg-white p-5 shadow-sm sm:p-9 print:rounded-none print:p-0 print:shadow-none" style={{ color: INK }}>
       <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 pb-5" style={{ borderColor: INK }}>
         <div>
-          <p className="text-xs font-semibold " style={{ color: GOLD }}>{hotel.name}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em]" style={{ color: GOLD }}>{hotel.name}</p>
           <h1 className="mt-1 font-display text-3xl font-semibold leading-tight">Receptionist report</h1>
           <p className="mt-1 text-sm font-medium">{name}{role ? ` · ${role}` : ""} — {day(d.date)}</p>
           {s.shift && <p className="text-xs" style={{ color: MUTED }}>Shift {s.shift}</p>}
         </div>
-        <div className="text-right text-[12px] leading-relaxed" style={{ color: MUTED }}>
+        <div className="text-right text-[11px] leading-relaxed" style={{ color: MUTED }}>
           <p className="font-semibold tabular-nums" style={{ color: INK }}>{number}-R{index + 1}{version > 1 ? ` · v${version}` : ""}</p>
           <p>Business day {stamp(d.periodStart, tz)}</p>
           <p>→ {stamp(d.periodEnd, tz)}</p>
@@ -483,7 +483,7 @@ export function ReceptionistRoomReport({ d, index, hotel, number, version }: { d
           {card("Money received", `TZS ${n(d.money.collected)}`, "from guests")}
         </div>
       </Section>
-      <footer className="mt-10 border-t pt-4 text-center text-[12px] leading-relaxed" style={{ borderColor: LINE, color: MUTED }}>
+      <footer className="mt-10 border-t pt-4 text-center text-[11px] leading-relaxed" style={{ borderColor: LINE, color: MUTED }}>
         <p className="font-semibold" style={{ color: INK }}>{hotel.name} · Automated Management Report</p>
         <p className="mt-1">Prepared automatically from the hotel&apos;s reservation, check-in and payment records.</p>
       </footer>

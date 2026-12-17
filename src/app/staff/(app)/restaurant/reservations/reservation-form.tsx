@@ -93,7 +93,7 @@ function Form({ onClose, tables, today, edit, table, hotelGuests }: { onClose: (
           <div className="space-y-2">
             <StayingGuestPicker guests={hotelGuests!} value={chosen?.id ?? null} autoFocus
               onChange={(id) => { const g = hotelGuests!.find((x) => x.id === id); setChosen(g ? { id: g.id, name: g.name } : null); setName(g?.name ?? ""); setPhone(g?.phone ?? ""); }} />
-            <p className="text-[12px] text-muted-foreground">{t("Reception reserves tables for guests staying in the hotel — anyone else books with the restaurant.")}</p>
+            <p className="text-[11px] text-muted-foreground">{t("Reception reserves tables for guests staying in the hotel — anyone else books with the restaurant.")}</p>
             {hotelGuest && !hotelGuest.phone && (
               <label className="block text-sm font-medium">{t("Their phone")}<Input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" maxLength={30} placeholder="0712 345 678" className="mt-1 tabular-nums" /></label>
             )}
@@ -132,7 +132,7 @@ function Form({ onClose, tables, today, edit, table, hotelGuests }: { onClose: (
             <p className="flex items-baseline justify-between text-sm font-medium">{t("Tables")}<span className="text-xs font-normal text-muted-foreground">{picked.length > 1 ? t("{n} tables — one party", { n: picked.length }) : t("Tap one, or several for a big group")}</span></p>
             {areas.map((a) => (
               <div key={a} className="flex items-center gap-2">
-                <span className="w-16 shrink-0 text-xs font-semibold text-muted-foreground">{AREA[a] ? t(AREA[a]) : t("Other")}</span>
+                <span className="w-16 shrink-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{AREA[a] ? t(AREA[a]) : t("Other")}</span>
                 <div className="grid flex-1 grid-cols-6 gap-1.5">
                   {tables.filter((x) => (x.area ?? "") === a).map((x) => (
                     <button key={x.id} type="button" onClick={() => toggle(x.id)} aria-pressed={picked.includes(x.id)}
@@ -148,7 +148,7 @@ function Form({ onClose, tables, today, edit, table, hotelGuests }: { onClose: (
         <label className="block text-sm font-medium">{t("Note")} <span className="font-normal text-muted-foreground">· {t("optional")}</span>
           <Input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={300} placeholder={t("Birthday, high chair, by the window…")} className="mt-1" />
         </label>
-        {error && <p role="alert" className="rounded-xl bg-rose-500/10 px-3 py-2 text-sm text-rose-700">{error}</p>}
+        {error && <p role="alert" className="rounded-xl bg-rose-500/10 px-3 py-2 text-sm text-rose-200">{error}</p>}
         <div className="flex gap-2">
           <Button className="h-10 flex-1" disabled={pending || !ready} onClick={save}>{pending ? <Loader2 className="animate-spin" /> : <CalendarClock />}{edit ? t("Save changes") : picked.length > 1 ? t("Reserve {n} tables", { n: picked.length }) : t("Reserve the table")}</Button>
           <Button variant="ghost" className="h-10" onClick={onClose}>{t("Cancel")}</Button>

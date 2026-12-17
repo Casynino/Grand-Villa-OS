@@ -19,7 +19,7 @@ const aging: ReceivablesAging = { rows: [
 const suppliers: NonNullable<OutlookProps["suppliers"]> = {
   owed: { count: 3, amount: 410_000 }, overdue: { count: 1, amount: 300_000 }, disputed: 0, top: [],
   due: [{ bucket: "overdue", count: 1, amount: 300_000 }, { bucket: "week", count: 1, amount: 50_000 }, { bucket: "month", count: 1, amount: 60_000 }, { bucket: "later", count: 0, amount: 0 }, { bucket: "none", count: 0, amount: 0 }],
-  next: [{ supplier: "Kariakoo Furniture", number: "INV-1", dueOn: "2026-10-10", owed: 300_000, late: true, disputed: false }, { supplier: "Kariakoo Linen", number: "INV-2", dueOn: "2026-10-20", owed: 50_000, late: false, disputed: true }],
+  next: [{ supplier: "Mwenge Furniture", number: "INV-1", dueOn: "2026-10-10", owed: 300_000, late: true, disputed: false }, { supplier: "Kariakoo Linen", number: "INV-2", dueOn: "2026-10-20", owed: 50_000, late: false, disputed: true }],
 };
 const links = { receivables: "/staff/finance/receivables", procurement: "/staff/procurement?tab=invoices", accounts: "/staff/finance/accounts", expenses: "/staff/expenses" };
 
@@ -74,7 +74,7 @@ describe("the cash outlook", () => {
     expect(words).toContain("1–7 days late");
     expect(words).toContain("More than 30 days late");
     expect(words).toContain("Past its due date");
-    expect(words).toContain("Kariakoo Furniture");
+    expect(words).toContain("Mwenge Furniture");
     expect(words).toContain("late");
     expect(words).toContain("disputed");
     expect(words).toContain("18");

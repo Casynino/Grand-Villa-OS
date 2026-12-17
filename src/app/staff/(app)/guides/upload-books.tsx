@@ -58,7 +58,7 @@ export function UploadBooks() {
         <p className="text-sm text-muted-foreground">{t("Choose the PDFs from the guides/pdf folder. The same name replaces the old book.")}</p>
       </div>
       <input ref={input} type="file" accept="application/pdf,.pdf" multiple hidden onChange={(e) => { const files = [...(e.target.files ?? [])]; if (files.length) void run(files); }} />
-      {status && <p role="status" className={`mt-3 text-sm break-words ${failed ? "text-rose-700" : "text-muted-foreground"}`}>{status}</p>}
+      {status && <p role="status" className={`mt-3 text-sm break-words ${failed ? "text-rose-600 dark:text-rose-400" : "text-muted-foreground"}`}>{status}</p>}
     </div>
   );
 }

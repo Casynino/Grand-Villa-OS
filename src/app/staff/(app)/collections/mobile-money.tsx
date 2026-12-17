@@ -9,11 +9,11 @@ import { said } from "./collection-lines";
 
 /** Where each request stands, in plain words — paid, still waiting for the customer's PIN, or not paid (and why). */
 const STATE: Record<string, { label: string; cls: string; group: "paid" | "waiting" | "unpaid" }> = {
-  COMPLETED: { label: msg("Paid"), cls: "bg-emerald-500/12 text-emerald-700", group: "paid" },
-  PENDING: { label: msg("Waiting for the customer"), cls: "bg-sky-500/12 text-sky-700", group: "waiting" },
-  FAILED: { label: msg("Not paid"), cls: "bg-rose-500/12 text-rose-700", group: "unpaid" },
-  EXPIRED: { label: msg("Not paid · time ran out"), cls: "bg-zinc-500/12 text-zinc-700", group: "unpaid" },
-  CANCELLED: { label: msg("Not paid · cancelled"), cls: "bg-zinc-500/12 text-zinc-700", group: "unpaid" },
+  COMPLETED: { label: msg("Paid"), cls: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", group: "paid" },
+  PENDING: { label: msg("Waiting for the customer"), cls: "bg-sky-500/12 text-sky-700 dark:text-sky-300", group: "waiting" },
+  FAILED: { label: msg("Not paid"), cls: "bg-rose-500/12 text-rose-700 dark:text-rose-300", group: "unpaid" },
+  EXPIRED: { label: msg("Not paid · time ran out"), cls: "bg-zinc-500/12 text-zinc-700 dark:text-zinc-300", group: "unpaid" },
+  CANCELLED: { label: msg("Not paid · cancelled"), cls: "bg-zinc-500/12 text-zinc-700 dark:text-zinc-300", group: "unpaid" },
 };
 export const mobileGroup = (status: string) => STATE[status]?.group ?? "unpaid";
 
@@ -46,8 +46,8 @@ export async function MobileMoneyList({ rows, filter, href, scope, timezone }: {
     <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
       <header className="border-b border-border/60 px-4 py-3">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 className="flex items-center gap-2 text-sm font-semibold"><Smartphone className="size-4 text-sky-700" />{t("Mobile money · every request")}<span className="text-xs font-normal text-muted-foreground">{scope}</span></h2>
-          <p className="text-xs text-muted-foreground">{t.rich("Only <b>Paid</b> is money in — the others never arrived.", { b: (c) => <span className="font-semibold text-emerald-700">{c}</span> })}</p>
+          <h2 className="flex items-center gap-2 text-sm font-semibold"><Smartphone className="size-4 text-sky-500" />{t("Mobile money · every request")}<span className="text-xs font-normal text-muted-foreground">{scope}</span></h2>
+          <p className="text-xs text-muted-foreground">{t.rich("Only <b>Paid</b> is money in — the others never arrived.", { b: (c) => <span className="font-semibold text-emerald-600 dark:text-emerald-400">{c}</span> })}</p>
         </div>
         <nav aria-label={t("Mobile money filter")} className="mt-2.5 flex flex-wrap gap-1.5">
           {chips.map((c) => (
@@ -79,11 +79,11 @@ export async function MobileMoneyList({ rows, filter, href, scope, timezone }: {
                     {r.customer ?? t("Customer")} · {r.phone} · {t.dateTime(r.at, timezone)}{r.paidAt && r.status === "COMPLETED" ? ` · ${t("paid {time}", { time: t.dateTime(r.paidAt, timezone) })}` : ""}
                   </span>
                   <span className="block truncate text-xs text-muted-foreground">{t("Started by {who}", { who: r.by === "Customer, online" ? t("the customer, from their phone") : r.by === "Staff" ? t("Staff") : r.by })}</span>
-                  {r.status !== "COMPLETED" && (r.attention ?? r.error) && <span className="mt-1 block text-xs text-rose-700">{r.attention ?? r.error}</span>}
+                  {r.status !== "COMPLETED" && (r.attention ?? r.error) && <span className="mt-1 block text-xs text-rose-700 dark:text-rose-300">{r.attention ?? r.error}</span>}
                 </span>
                 <span className="text-right">
-                  <span className={cn("block text-sm font-semibold tabular-nums", st.group === "paid" ? "text-emerald-700" : st.group === "unpaid" ? "text-muted-foreground line-through decoration-1" : "")}>{formatTZS(r.amount)}</span>
-                  <span className={cn("mt-1 inline-block rounded-md px-2 py-0.5 text-[12px] font-semibold", st.cls)}>{t(st.label)}</span>
+                  <span className={cn("block text-sm font-semibold tabular-nums", st.group === "paid" ? "text-emerald-600 dark:text-emerald-400" : st.group === "unpaid" ? "text-muted-foreground line-through decoration-1" : "")}>{formatTZS(r.amount)}</span>
+                  <span className={cn("mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold", st.cls)}>{t(st.label)}</span>
                 </span>
               </li>
             );

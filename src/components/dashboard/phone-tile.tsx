@@ -9,13 +9,13 @@ export type TileTone = "gold" | "emerald" | "sky" | "violet" | "rose" | "amber" 
 
 /** The icon's own colour — a thin line glyph, no box (as in the owner's Target console). */
 const GLYPH: Record<TileTone, string> = {
-  gold: "text-(--staff-gold)",
-  emerald: "text-emerald-700",
-  sky: "text-sky-700",
-  violet: "text-violet-700",
-  rose: "text-rose-700",
-  amber: "text-amber-700",
-  teal: "text-teal-700",
+  gold: "text-[oklch(0.84_0.11_82)]",
+  emerald: "text-emerald-400",
+  sky: "text-sky-400",
+  violet: "text-violet-400",
+  rose: "text-rose-400",
+  amber: "text-amber-400",
+  teal: "text-teal-400",
 };
 
 /** Columns on the phone: up to SIX in ONE row (a phone shows at most six: owner, 2026-11-08, "one line like the others"). */
@@ -38,9 +38,9 @@ export function PhoneTileFace({ icon, label, tone = "gold", badge }: { icon: Rea
     <>
       <span className={cn("relative grid h-10 w-10 place-items-center [&_svg]:size-[27px] [&_svg]:stroke-[1.6]", GLYPH[tone])}>
         {icon}
-        {badge ? <span className="absolute -right-1.5 -top-0.5 min-w-[1.15rem] rounded-full bg-rose-500 px-1 text-center text-[11px] font-bold leading-[1.15rem] tabular-nums text-white ring-2 ring-background">{badge}</span> : null}
+        {badge ? <span className="absolute -right-1.5 -top-0.5 min-w-[1.15rem] rounded-full bg-rose-500 px-1 text-center text-[10px] font-bold leading-[1.15rem] tabular-nums text-white ring-2 ring-background">{badge}</span> : null}
       </span>
-      <span className="w-full truncate text-[12px] leading-tight tracking-tight text-foreground/75">{label}</span>
+      <span className="w-full truncate text-[11px] leading-tight tracking-tight text-foreground/75">{label}</span>
     </>
   );
 }

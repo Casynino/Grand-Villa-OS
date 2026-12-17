@@ -36,7 +36,7 @@ export function CountView({ items }: { items: InventoryRow[] }) {
   return (
     <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-4 py-3">
-        <p className="flex items-center gap-2 text-sm font-semibold"><ClipboardCheck className="size-4 text-(--staff-gold)" />{t("Stock count")}<span className="font-normal text-muted-foreground">· {t("type what is on the shelf; blanks stay as they are")}</span></p>
+        <p className="flex items-center gap-2 text-sm font-semibold"><ClipboardCheck className="size-4 text-[oklch(0.7_0.12_78)]" />{t("Stock count")}<span className="font-normal text-muted-foreground">· {t("type what is on the shelf; blanks stay as they are")}</span></p>
         <p className="text-xs text-muted-foreground">{t("{counted} counted · {different} different", { counted: entered, different: changed.length })}{changed.length ? ` · ${valueDiff >= 0 ? "+" : "−"}${tzs(Math.abs(valueDiff))}` : ""}</p>
       </div>
       <ul className="divide-y divide-border/50">
@@ -44,20 +44,20 @@ export function CountView({ items }: { items: InventoryRow[] }) {
           <li key={i.id} className={cn("grid gap-2 px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_9rem_7rem] sm:items-center", diff != null && diff !== 0 && "bg-amber-500/[0.04]")}>
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">{i.name}</p>
-              <p className="text-[12px] text-muted-foreground">{t("System says {qty}", { qty: formatQty(i.quantity, i.unit, t) })}{i.location ? ` · ${t(i.location)}` : ""}</p>
+              <p className="text-[11px] text-muted-foreground">{t("System says {qty}", { qty: formatQty(i.quantity, i.unit, t) })}{i.location ? ` · ${t(i.location)}` : ""}</p>
             </div>
             <div className="relative">
               <input inputMode="decimal" value={l?.counted ?? ""} onChange={(e) => set(i.id, { counted: e.target.value.replace(/[^\d.]/g, "") })} placeholder={t("Counted")} aria-label={t("Counted {item}", { item: i.name })} className={cn(field, "h-9 pr-14 tabular-nums")} />
-              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-muted-foreground">{t(unitOf(i.unit).plural)}</span>
+              <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[11px] text-muted-foreground">{t(unitOf(i.unit).plural)}</span>
             </div>
-            <p className={cn("text-right text-sm font-semibold tabular-nums", diff == null ? "text-muted-foreground/50" : diff === 0 ? "text-emerald-700" : diff < 0 ? "text-rose-700" : "text-sky-700")}>
+            <p className={cn("text-right text-sm font-semibold tabular-nums", diff == null ? "text-muted-foreground/50" : diff === 0 ? "text-emerald-600 dark:text-emerald-400" : diff < 0 ? "text-rose-600 dark:text-rose-400" : "text-sky-600 dark:text-sky-400")}>
               {diff == null ? "—" : diff === 0 ? t("Matches") : `${diff > 0 ? "+" : "−"}${formatQty(Math.abs(diff), i.unit, t)}`}
             </p>
             {diff != null && diff !== 0 && (
               <div className="flex flex-wrap gap-1.5 sm:col-span-3">
                 {COUNT_REASONS.map((r) => (
                   <button key={r.code} type="button" onClick={() => set(i.id, { reason: r.code })} aria-pressed={l?.reason === r.code}
-                    className={cn("h-7 rounded-lg border px-2.5 text-[12px] font-semibold", l?.reason === r.code ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.75_0.12_80/0.18)]" : "border-border/70 hover:bg-muted")}>{t(r.label)}</button>
+                    className={cn("h-7 rounded-lg border px-2.5 text-[11px] font-semibold", l?.reason === r.code ? "border-[oklch(0.75_0.12_80)] bg-[oklch(0.75_0.12_80/0.18)]" : "border-border/70 hover:bg-muted")}>{t(r.label)}</button>
                 ))}
                 <input value={l?.note ?? ""} onChange={(e) => set(i.id, { note: e.target.value })} placeholder={l?.reason === "OTHER" ? t("Describe (required)") : t("Note (optional)")} className={cn(field, "h-7 min-w-40 flex-1 text-xs")} />
               </div>

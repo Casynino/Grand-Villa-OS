@@ -14,7 +14,7 @@ export function LinesTable({ lines, money }: { lines: StockLineView[]; money: bo
   const showBought = lines.some((l) => l.purchasedQty != null);
   const showMoney = money && showBought;
   const total = lines.reduce((sum, l) => sum + ((l.purchasedQty ?? 0) > 0 ? l.lineTotal ?? 0 : 0), 0);
-  const head = "pb-2 text-xs font-semibold text-muted-foreground";
+  const head = "pb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground";
   return (
     <div className="-mx-1 overflow-x-auto px-1">
       <table className={cn("w-full text-sm", showMoney ? "min-w-[560px]" : showBought ? "min-w-[420px]" : "min-w-[300px]")}>
@@ -36,14 +36,14 @@ export function LinesTable({ lines, money }: { lines: StockLineView[]; money: bo
               <tr key={l.id} className="align-top">
                 <td className="py-2 pr-3">
                   <p className="font-medium">{t(l.name)}</p>
-                  <p className="text-[12px] text-muted-foreground">
+                  <p className="text-[11px] text-muted-foreground">
                     {l.stockItem ? t("Stock item: {name} ({unit})", { name: t(l.stockItem.name), unit: t(unitOf(l.stockItem.unit).label) }) : t("Not kept in stock")}
-                    {l.received && <span className="ml-1 inline-flex items-center gap-0.5 font-semibold text-emerald-700"><Check className="size-3" />{t("in stock")}</span>}
+                    {l.received && <span className="ml-1 inline-flex items-center gap-0.5 font-semibold text-emerald-600 dark:text-emerald-300"><Check className="size-3" />{t("in stock")}</span>}
                   </p>
-                  {l.note && <p className="text-[12px] italic text-muted-foreground">“{l.note}”</p>}
+                  {l.note && <p className="text-[11px] italic text-muted-foreground">“{l.note}”</p>}
                 </td>
                 <td className="whitespace-nowrap py-2 text-right tabular-nums">{num(l.quantity)} <span className="text-muted-foreground">{t(l.unit)}</span></td>
-                <td className={cn("whitespace-nowrap py-2 pl-3 text-right tabular-nums", changed ? "font-semibold text-amber-700" : "text-muted-foreground")}>
+                <td className={cn("whitespace-nowrap py-2 pl-3 text-right tabular-nums", changed ? "font-semibold text-amber-700 dark:text-amber-300" : "text-muted-foreground")}>
                   {l.approvedQty != null ? `${num(l.approvedQty)} ${t(l.unit)}` : "—"}
                 </td>
                 {showBought && (
@@ -60,7 +60,7 @@ export function LinesTable({ lines, money }: { lines: StockLineView[]; money: bo
         {showMoney && (
           <tfoot>
             <tr className="border-t-2 border-border">
-              <td colSpan={5} className="pt-2 text-right text-xs font-semibold text-muted-foreground">{t("Total paid")}</td>
+              <td colSpan={5} className="pt-2 text-right text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Total paid")}</td>
               <td className="whitespace-nowrap pl-3 pt-2 text-right text-base font-semibold tabular-nums">{formatTZS(total)}</td>
             </tr>
           </tfoot>

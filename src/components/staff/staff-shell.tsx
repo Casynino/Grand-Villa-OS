@@ -15,7 +15,7 @@ import { AtWidth } from "@/components/staff/at-width";
 import type { SidebarProps } from "@/components/staff/glass-sidebar";
 import { SIDEBAR_COOKIE } from "@/lib/sidebar";
 import { StaffBottomBar } from "@/components/staff/bottom-bar";
-import { StaffRoot } from "@/components/staff/theme-switch";
+import { StaffDarkMode } from "@/components/staff/theme-switch";
 import { InstallPrompt } from "@/components/staff/install-app";
 import { StaffServiceWorker } from "@/components/staff/staff-service-worker";
 import { stopWorkAsAction } from "@/app/staff/(app)/developer/access/actions";
@@ -38,8 +38,8 @@ import { toLocale, DEFAULT_LOCALE, LOCALE_META } from "@/i18n/config";
 /**
  * The one staff application shell (sidebar, top bar, auth gate) used by
  * /staff, /admin, /manager and /reception — a single app with one login.
- * A light paper workspace beside a solid villa-green side menu; on phones a
- * bottom tab bar and a drawer replace the menu.
+ * Soft light design: floating rounded sidebar and top bar; on phones a
+ * floating bottom tab bar replaces the sidebar.
  */
 export async function StaffShell({ children }: { children: ReactNode }) {
   const user = await requireUser();
@@ -99,8 +99,8 @@ export async function StaffShell({ children }: { children: ReactNode }) {
   const [catalog, t] = await Promise.all([clientCatalog(locale, ["staff"]), getT()]);
 
   // The side menu (a computer's floating panel and the phone's drawer): the same panel, the same words.
-  // Open by default; folded to the icon rail only when the person folded it.
-  const sidebarFolded = (await cookies()).get(SIDEBAR_COOKIE)?.value === "rail";
+  // Folded to the icon rail by default (owner, 2026-11-08): the menu opens only when the person opens it, and then stays as they left it.
+  const sidebarFolded = (await cookies()).get(SIDEBAR_COOKIE)?.value !== "open";
   const sidebar: SidebarProps = {
     sections, home: consoleMode ? undefined : home, find: !consoleMode && can(user, "reservations.view"), hotelName: settings.hotelName,
     user: { name: user.fullName, role: user.roleName, developer, workAs: !!workAs },
@@ -117,21 +117,21 @@ export async function StaffShell({ children }: { children: ReactNode }) {
     <I18nProvider locale={locale} catalog={catalog}>
     <QuietProvider quiet={quiet}>
     <PhoneMenuProvider>
-    <div id="staff-root" lang={LOCALE_META[locale].html} className={cn("staff-ui flex min-h-svh flex-1 flex-col bg-canvas text-foreground", stripVars(identity))}>
+    <div id="staff-root" lang={LOCALE_META[locale].html} className={cn("dark flex min-h-svh flex-1 flex-col bg-canvas text-foreground", stripVars(identity))}>
       {/* A Developer: one unmistakable strip across every page (nothing for staff) — while working as someone, a taller one that says whom,
           for how long, and has Stop. Its height is the offset of the sticky parts below. */}
       <IdentityBanner identity={identity} t={t} stopWorkAs={stopWorkAsAction} now={new Date()} />
       <div className="flex min-w-0 flex-1">
-      <StaffRoot />
+      <StaffDarkMode />
       <StaffServiceWorker />
       <StackTableLabels />
       <StaffFrame initialCollapsed={sidebarFolded} sidebar={sidebar} bell={bell}>
         {/* THE TOP BAR, on a phone and a tablet only (owner, 2026-11-08, as in his Target console): a floating rounded bar with the menu button, the date and the bell.
             A computer has none — its side menu holds the search, the bell, the language, the account and Sign out. */}
-        <header className="sticky top-0 z-30 border-b border-border bg-card pt-[env(safe-area-inset-top,0px)] lg:hidden print:hidden">
-          <div className="flex h-14 items-center gap-3 px-3 sm:px-4">
+        <header className="sticky top-0 z-30 px-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] lg:hidden print:hidden">
+          <div className="flex h-14 items-center gap-3 rounded-[1.5rem] border border-border/70 bg-card/85 px-3 shadow-[0_10px_30px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:px-4">
             <PhoneMenuButton label={t("Open menu")} />
-            <div className="min-w-0 max-md:flex-1 md:max-w-[45%] md:shrink-0">
+            <div className="min-w-0 max-md:flex-1 shrink">
               {/* A department's home shows the date; every other page shows "‹ Back" (a phone has no back button of its own in an app or a link). */}
               <MobileBack home={home} roots={[home, "/staff", "/staff/developer", "/staff/start-shift"]} owner={user.actorId} label={t("Back")}>
                 <p className="truncate text-sm font-semibold text-foreground"><span className="sm:hidden">{new Date(`${today}T12:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}</span><span className="hidden sm:inline">{t.date(today, true)}</span></p>
@@ -144,13 +144,13 @@ export async function StaffShell({ children }: { children: ReactNode }) {
             {/* On shift: one small pill to her shift (what she did and collected so far) */}
             {myShift && (
               <Link href={`/staff/shifts/${myShift.id}`} title={t("Your shift — what you did and collected so far")}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/20">
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-500/20 dark:text-emerald-200">
                 <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /><span className="sm:hidden">{t("My shift")}</span><span className="hidden tabular-nums sm:inline">{t("On shift · since {time}", { time: t.time(myShift.startedAt, settings.timezone) })}</span>
               </Link>
             )}
             {noShift && (
               <Link href="/staff/start-shift" title={t("You have no active shift — start it to do reception work")}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/12 px-3 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20">
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/12 px-3 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-500/20 dark:text-amber-200">
                 <Clock className="size-3.5" /><span className="sm:hidden">{t("Start shift")}</span><span className="hidden sm:inline">{t("No active shift · Start")}</span>
               </Link>
             )}

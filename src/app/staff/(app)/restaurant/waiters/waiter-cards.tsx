@@ -32,7 +32,7 @@ function WaiterCard({ w, href, t }: { w: WaiterRow; href: string; t: T }) {
   const moves = w.transfers;
   return (
     <Link href={href} className={cn(
-      "group flex min-w-0 flex-col gap-4 rounded-3xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(21,28,45,0.04)] transition hover:border-[oklch(0.72_0.11_80)]/50 sm:p-5",
+      "group flex min-w-0 flex-col gap-4 rounded-3xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:border-[oklch(0.72_0.11_80)]/50 sm:p-5",
       idle && "opacity-80",
     )}>
       {/* Who, and whether they are on shift now */}
@@ -49,31 +49,31 @@ function WaiterCard({ w, href, t }: { w: WaiterRow; href: string; t: T }) {
       {/* What they served */}
       <div className="grid grid-cols-2 gap-3 rounded-2xl bg-muted/40 p-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-muted-foreground">{t("Orders served")}</p>
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Orders served")}</p>
           <p className="mt-0.5 text-2xl font-semibold tabular-nums">{w.served}</p>
-          <p className="truncate text-[12px] text-muted-foreground">{t.plural(w.customers, "{n} customer", "{n} customers")}</p>
+          <p className="truncate text-[11px] text-muted-foreground">{t.plural(w.customers, "{n} customer", "{n} customers")}</p>
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-muted-foreground">{t("Value served")}</p>
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Value served")}</p>
           <p className={cn("mt-0.5 truncate text-lg font-semibold tabular-nums", GOLD)}>{formatTZS(w.servedValue)}</p>
-          <p className="truncate text-[12px] tabular-nums text-muted-foreground">{t("Food {food} · Drinks {drinks}", { food: w.food.toLocaleString("en-US"), drinks: w.drinks.toLocaleString("en-US") })}</p>
+          <p className="truncate text-[11px] tabular-nums text-muted-foreground">{t("Food {food} · Drinks {drinks}", { food: w.food.toLocaleString("en-US"), drinks: w.drinks.toLocaleString("en-US") })}</p>
         </div>
       </div>
 
       {/* Tables and rooms they served */}
       <div className="min-w-0">
-        <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{t("Tables & rooms")}</p>
+        <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t("Tables & rooms")}</p>
         {places.length ? (
           <div className="flex flex-wrap gap-1.5">
             {places.slice(0, CHIPS).map((p) => (
-              <span key={p.key} className="inline-flex max-w-full items-center gap-1 rounded-md border border-border/70 bg-background/60 px-2 py-0.5 text-[12px] font-medium">
-                {p.room ? <BedDouble className="size-3 shrink-0 text-violet-700" /> : <Armchair className="size-3 shrink-0 text-sky-700" />}
+              <span key={p.key} className="inline-flex max-w-full items-center gap-1 rounded-full border border-border/70 bg-background/60 px-2 py-0.5 text-[11px] font-medium">
+                {p.room ? <BedDouble className="size-3 shrink-0 text-violet-500" /> : <Armchair className="size-3 shrink-0 text-sky-500" />}
                 <span className="truncate">{p.label}</span>
               </span>
             ))}
-            {places.length > CHIPS && <span className="rounded-md bg-muted px-2 py-0.5 text-[12px] font-medium text-muted-foreground">{t("+{n} more", { n: places.length - CHIPS })}</span>}
+            {places.length > CHIPS && <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{t("+{n} more", { n: places.length - CHIPS })}</span>}
           </div>
-        ) : <p className="text-[12px] text-muted-foreground">{idle ? t("No orders in this period.") : t("Counter and take-out orders only.")}</p>}
+        ) : <p className="text-[11px] text-muted-foreground">{idle ? t("No orders in this period.") : t("Counter and take-out orders only.")}</p>}
       </div>
 
       {/* The other facts */}
@@ -81,8 +81,8 @@ function WaiterCard({ w, href, t }: { w: WaiterRow; href: string; t: T }) {
         <Fact label={t("Ready → served")} value={mins(w.readyToServed, t)} sub={w.readyTimed ? t("avg of {n}", { n: w.readyTimed }) : undefined} />
         <Fact label={t("Order → served")} value={mins(w.orderToServed, t)} sub={w.orderTimed ? t("avg of {n}", { n: w.orderTimed }) : undefined} />
         <Fact label={t("On shift")} value={hours(w.shiftMinutes, t)} />
-        <Fact label={t("Still going")} value={w.going} tone={w.going ? "text-sky-700" : undefined} />
-        <Fact label={t("Cancelled")} value={w.cancelled} tone={w.cancelled ? "text-rose-700" : undefined} />
+        <Fact label={t("Still going")} value={w.going} tone={w.going ? "text-sky-700 dark:text-sky-300" : undefined} />
+        <Fact label={t("Cancelled")} value={w.cancelled} tone={w.cancelled ? "text-rose-700 dark:text-rose-300" : undefined} />
         <Fact label={t("Handed over")} value={t("{received} in · {handed} out", { received: moves.ordersIn, handed: moves.ordersOut })} sub={moves.placesIn || moves.placesOut ? t("tables/rooms {received} in · {handed} out", { received: moves.placesIn, handed: moves.placesOut }) : t("orders")} />
       </div>
 

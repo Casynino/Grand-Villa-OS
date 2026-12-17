@@ -57,7 +57,7 @@ export function PermissionMatrix({ permissions, roles }: { permissions: { code: 
           {Object.entries(groups).map(([group, perms]) => (
             <Fragment key={group}>
               <tr className="bg-muted/50">
-                <td colSpan={optimistic.length + 1} className="px-2 py-1 text-xs font-semibold text-muted-foreground">
+                <td colSpan={optimistic.length + 1} className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {GROUP_LABEL[group] ? t(GROUP_LABEL[group]) : group.replace("_", " ")}
                 </td>
               </tr>
@@ -65,7 +65,7 @@ export function PermissionMatrix({ permissions, roles }: { permissions: { code: 
                 <tr key={p.code} className="border-b last:border-0">
                   <td className="py-1.5 pr-4">
                     {t(p.description)}
-                    <span className="block font-mono text-[12px] text-muted-foreground">{p.code}</span>
+                    <span className="block font-mono text-[11px] text-muted-foreground">{p.code}</span>
                   </td>
                   {optimistic.map((r) => {
                     const checked = r.granted.includes(p.code);

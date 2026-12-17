@@ -38,7 +38,7 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
       <section className="px-5 py-5 sm:px-8">
         <table className="w-full text-[13.5px]">
           <thead>
-            <tr className="border-b-2 border-[#141c2f] text-left text-xs text-black/50">
+            <tr className="border-b-2 border-[#141c2f] text-left text-[9.5px] uppercase tracking-[0.22em] text-black/50">
               <th className="w-10 pb-2 font-semibold">{t("No.")}</th><th className="pb-2 font-semibold">{t("Item")}</th><th className="pb-2 text-right font-semibold">{t("Quantity")}</th>
             </tr>
           </thead>
@@ -46,11 +46,11 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
             {lines.map((l, n) => {
               const pic = pics.get(l.name);
               return (
-                <tr key={`${l.name}-${n}`} className="border-b border-[#e6e4e0] odd:bg-[#f7f7f5]">
+                <tr key={`${l.name}-${n}`} className="border-b border-[#eee7da] odd:bg-[#fbf8f2]">
                   <td className="py-2.5 pl-1 tabular-nums text-black/40">{String(n + 1).padStart(2, "0")}</td>
                   <td className="py-2.5">
                     <span className="flex items-center gap-2.5">
-                      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#ebe9e5] text-[14px] leading-none">{pic?.emoji ?? "📦"}</span>
+                      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#f3ecdf] text-[14px] leading-none">{pic?.emoji ?? "📦"}</span>
                       <span className="font-medium">{t(l.name)}</span>
                     </span>
                   </td>
@@ -60,27 +60,27 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
             })}
           </tbody>
         </table>
-        <div className="mt-4 flex items-center justify-between rounded-xl bg-[#141c2f] px-4 py-3 text-white">
-          <span className="text-xs font-semibold text-[#d8a65c]">{t("Items to buy")}</span>
+        <div className="mt-4 flex items-center justify-between rounded-xl bg-[#14110d] px-4 py-3 text-white">
+          <span className="text-[9.5px] font-semibold uppercase tracking-[0.28em] text-[#d9b26a]">{t("Items to buy")}</span>
           <span className="text-[20px] font-bold leading-none tabular-nums">{lines.length}</span>
         </div>
         {(reason || note) && (
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {reason && (
-              <div className="rounded-xl border border-[#e6e4e0] bg-[#f7f7f5] px-4 py-3">
-                <p className="text-xs font-semibold text-black/45">{t("What it is for")}</p>
+              <div className="rounded-xl border border-[#eee7da] bg-[#fbf8f2] px-4 py-3">
+                <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-black/45">{t("What it is for")}</p>
                 <p className="mt-0.5 text-[13px]">{reason}</p>
               </div>
             )}
             {note && (
-              <div className="rounded-xl border border-[#e6e4e0] bg-[#f7f7f5] px-4 py-3">
-                <p className="text-xs font-semibold text-black/45">{t("Note")}</p>
+              <div className="rounded-xl border border-[#eee7da] bg-[#fbf8f2] px-4 py-3">
+                <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-black/45">{t("Note")}</p>
                 <p className="mt-0.5 text-[13px]">{note}</p>
               </div>
             )}
           </div>
         )}
-        <div className="mt-12 grid grid-cols-2 gap-8 text-[12px]">
+        <div className="mt-12 grid grid-cols-2 gap-8 text-[11px]">
           <div className="border-t border-black/30 pt-1.5"><p className="font-semibold">{person(by)}</p><p className="text-black/50">{t("Requested by")}</p></div>
           <div className="relative border-t border-black/30 pt-1.5">
             {(approved || done) && (
@@ -92,7 +92,7 @@ export function StockSheet({ id, hotel, number, deptName, by, at, urgent, reason
           </div>
         </div>
       </section>
-      <footer className="border-t border-[#e6e4e0] px-5 py-3 text-center text-xs font-semibold text-black/40 sm:px-8">{hotel} · {t("{department} stock", { department: dept })}</footer>
+      <footer className="border-t border-[#eee7da] px-5 py-3 text-center text-[9.5px] font-semibold uppercase tracking-[0.3em] text-black/40 sm:px-8">{hotel} · {t("{department} stock", { department: dept })}</footer>
     </div>
   );
 }

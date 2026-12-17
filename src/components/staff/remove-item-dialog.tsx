@@ -56,12 +56,12 @@ export function RemoveItemDialog({ order, line, onClose }: { order: RemovableOrd
           <p className="text-sm font-medium">{t("Why?")}</p>
           <div className="flex flex-wrap gap-1.5">
             {REASONS.map((r) => (
-              <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-md border px-3 py-1 text-xs font-medium transition", reason === r ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(r)}</button>
+              <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-full border px-3 py-1 text-xs font-medium transition", reason === r ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>{t(r)}</button>
             ))}
           </div>
           <Input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} placeholder={t("Or write the reason")} />
         </div>
-        {last && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-700">{t("That is everything on this order — decline or cancel the order instead.")}</p>}
+        {last && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-200">{t("That is everything on this order — decline or cancel the order instead.")}</p>}
         <div className="flex gap-2">
           <Button variant="destructive" disabled={pending || !reason.trim() || last} onClick={submit}>{pending ? <Loader2 className="animate-spin" /> : <CircleMinus />}{t("Remove {n} × {dish}", { n, dish: line.name })}{line.price ? ` (−${num(line.price * n)})` : ""}</Button>
           <Button variant="ghost" onClick={onClose}>{t("Keep it")}</Button>

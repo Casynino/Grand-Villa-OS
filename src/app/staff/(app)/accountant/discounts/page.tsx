@@ -29,7 +29,7 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/staff/
       <FinanceTabs active="/staff/accountant/discounts" />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="staff-title">{t("Discounts")}</h1>
+          <h1 className="text-[clamp(1.4rem,2vw,1.75rem)] font-semibold tracking-tight">{t("Discounts")}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{periodLabel(p, t)} · {t("Rooms are counted on the nights guests really stayed.")}</p>
         </div>
         <PeriodPicker current={p.key} from={p.from} to={p.to} />
@@ -56,7 +56,7 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/staff/
         {d.roomRows.length === 0 ? <p className="p-4 text-sm text-muted-foreground">{t("No room discounts in this period.")}</p> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[52rem] text-sm">
-              <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
+              <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
                 <th className="px-4 py-2 font-medium">{t("Booking")}</th><th className="px-2 py-2 font-medium">{t("Room")}</th>
                 <th className="px-2 py-2 text-right font-medium">{t("Original")}</th><th className="px-2 py-2 text-right font-medium">{t("Promotion")}</th>
                 <th className="px-2 py-2 text-right font-medium">{t("By hand")}</th><th className="px-2 py-2 text-right font-medium">{t("Final")}</th>
@@ -65,8 +65,8 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/staff/
               <tbody className="divide-y divide-border/50">
                 {d.roomRows.map((r) => (
                   <tr key={r.id} className="align-top">
-                    <td className="px-4 py-2"><Link href={r.href} className="font-medium underline-offset-4 hover:underline">{r.guest}</Link><span className="block text-[12px] text-muted-foreground">{r.reference}</span></td>
-                    <td className="px-2 py-2">{r.room}<span className="block text-[12px] text-muted-foreground">{t(r.roomType)} · {t.plural(r.nights, "{n} night", "{n} nights")}</span></td>
+                    <td className="px-4 py-2"><Link href={r.href} className="font-medium underline-offset-4 hover:underline">{r.guest}</Link><span className="block text-[11px] text-muted-foreground">{r.reference}</span></td>
+                    <td className="px-2 py-2">{r.room}<span className="block text-[11px] text-muted-foreground">{t(r.roomType)} · {t.plural(r.nights, "{n} night", "{n} nights")}</span></td>
                     <td className="px-2 py-2 text-right tabular-nums">{formatTZS(r.gross)}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{r.promo ? `− ${formatTZS(r.promo)}` : "—"}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{r.manual ? `− ${formatTZS(r.manual)}` : "—"}</td>
@@ -85,7 +85,7 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/staff/
         {d.restaurantRows.length === 0 ? <p className="p-4 text-sm text-muted-foreground">{t("No restaurant discounts in this period.")}</p> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[40rem] text-sm">
-              <thead><tr className="border-b border-border/60 text-left text-[12px] text-muted-foreground">
+              <thead><tr className="border-b border-border/60 text-left text-[11px] uppercase tracking-wider text-muted-foreground">
                 <th className="px-4 py-2 font-medium">{t("Order")}</th><th className="px-2 py-2 text-right font-medium">{t("Original")}</th>
                 <th className="px-2 py-2 text-right font-medium">{t("Discount")}</th><th className="px-2 py-2 text-right font-medium">{t("Final")}</th>
                 <th className="px-4 py-2 font-medium">{t("Reason · by")}</th>
@@ -93,7 +93,7 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/staff/
               <tbody className="divide-y divide-border/50">
                 {d.restaurantRows.map((r) => (
                   <tr key={r.id} className="align-top">
-                    <td className="px-4 py-2 font-medium">{r.number}{r.party && <span className="block text-[12px] font-normal text-muted-foreground">{r.party}</span>}</td>
+                    <td className="px-4 py-2 font-medium">{r.number}{r.party && <span className="block text-[11px] font-normal text-muted-foreground">{r.party}</span>}</td>
                     <td className="px-2 py-2 text-right tabular-nums">{formatTZS(r.original)}</td>
                     <td className="px-2 py-2 text-right tabular-nums">− {formatTZS(r.discount)}</td>
                     <td className="px-2 py-2 text-right font-medium tabular-nums">{formatTZS(r.final)}</td>
@@ -113,9 +113,9 @@ export default async function DiscountsPage({ searchParams }: PageProps<"/staff/
 function Tile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-2xl border border-border/70 bg-card px-3 py-2.5">
-      <dt className="text-[12px] text-muted-foreground">{label}</dt>
+      <dt className="text-[11px] text-muted-foreground">{label}</dt>
       <dd className="text-lg font-semibold tabular-nums">{value}</dd>
-      {sub && <dd className="text-[12px] text-muted-foreground">{sub}</dd>}
+      {sub && <dd className="text-[11px] text-muted-foreground">{sub}</dd>}
     </div>
   );
 }

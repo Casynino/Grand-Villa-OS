@@ -93,7 +93,7 @@ export default async function ProformaPage({ params }: PageProps<"/staff/reserva
           <ReportActions target="invoice-doc" fileName={`${s.hotelName}-proforma-${doc.number}`.replace(/[^\w]+/g, "-").toLowerCase()} />
         </div>
       </div>
-      <p className="mx-auto max-w-[880px] rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 print:hidden">
+      <p className="mx-auto max-w-[880px] rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 print:hidden dark:text-amber-300">
         {t("Proforma only — nothing is recorded as paid or owed by printing it. Payments are recorded on the booking (or on the company invoice after checkout).")}
       </p>
       <InvoiceDocument inv={doc} s={s} verifyUrl={null} proforma />

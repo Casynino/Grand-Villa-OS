@@ -20,7 +20,7 @@ export type ListHotel = { name: string; address: string; contact: string };
 export type ListStamp = { number: string | null; by: string | null };
 export const LIST_PAPER_ID = "daily-list";
 
-const INK = "#111111", MUTED = "#2e3546", BAND = "#e7e6e4";
+const INK = "#111111", MUTED = "#45413b", BAND = "#e9e7e2";
 const cell = "border px-1.5 py-1 align-middle";
 const line = { borderColor: INK } as const;
 
@@ -33,7 +33,7 @@ const Box = ({ label }: { label?: string }) => (
 /** A label with a line to write on. */
 const WriteLine = ({ label, className = "" }: { label: string; className?: string }) => (
   <div className={`flex items-end gap-1.5 ${className}`}>
-    <span className="shrink-0 text-[11.5px] font-semibold">{label}</span>
+    <span className="shrink-0 text-[10.5px] font-semibold">{label}</span>
     <span className="h-7 flex-1 border-b" style={line} />
   </div>
 );
@@ -47,13 +47,13 @@ function Letterhead({ hotel, title, date, generatedAt, timezone, stamp, t }: {
         {/* eslint-disable-next-line @next/next/no-img-element -- a plain picture prints and saves to PDF as it is */}
         <img src="/brand/logo-192.png" alt="" width={52} height={52} className="size-[52px] shrink-0" />
         <div className="min-w-0">
-          <p className="text-xs font-semibold ">{hotel.name}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]">{hotel.name}</p>
           <h1 className="font-display text-[26px] font-semibold leading-tight">{title}</h1>
           <p className="text-[13px] font-semibold">{t("Reporting date: {date}", { date: t.date(date, true) })}</p>
         </div>
       </div>
-      <div className="shrink-0 text-right text-[12px] leading-relaxed">
-        <p className="text-[13px] font-bold tabular-nums">{stamp.number ?? t("Preview — not printed yet")}</p>
+      <div className="shrink-0 text-right text-[11px] leading-relaxed">
+        <p className="text-[12px] font-bold tabular-nums">{stamp.number ?? t("Preview — not printed yet")}</p>
         <p>{t("Generated: {when}", { when: t.dateTime(generatedAt, timezone) })}</p>
         {stamp.by && <p>{t("Printed by: {name}", { name: stamp.by })}</p>}
       </div>
@@ -66,9 +66,9 @@ function Totals({ items }: { items: { label: string; value: ReactNode; sub?: str
     <div data-break className="mt-3 grid border-l border-t text-center" style={{ ...line, gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map((i) => (
         <div key={i.label} className="border-b border-r px-1.5 py-1.5" style={line}>
-          <p className="text-[10.5px] font-semibold uppercase leading-tight tracking-wide">{i.label}</p>
+          <p className="text-[9.5px] font-semibold uppercase leading-tight tracking-wide">{i.label}</p>
           <p className="text-[22px] font-bold leading-tight tabular-nums">{i.value}</p>
-          {i.sub && <p className="text-[10.5px] leading-tight" style={{ color: MUTED }}>{i.sub}</p>}
+          {i.sub && <p className="text-[9.5px] leading-tight" style={{ color: MUTED }}>{i.sub}</p>}
         </div>
       ))}
     </div>
@@ -96,7 +96,7 @@ function Sheet({ landscape, children }: { landscape?: boolean; children: ReactNo
   return (
     <div ref={wrap} className="list-scroll overflow-x-auto print:overflow-visible">
       <article id={LIST_PAPER_ID} data-landscape={landscape ? "true" : undefined}
-        className={`mx-auto w-full rounded-3xl bg-white p-5 text-[12.5px] leading-snug shadow-sm [zoom:var(--list-zoom,1)] sm:p-8 print:max-w-none print:rounded-none print:p-0 print:shadow-none print:[zoom:1] ${landscape ? "min-w-[1000px] max-w-[1120px]" : "min-w-[720px] max-w-[820px]"} print:min-w-0`}
+        className={`mx-auto w-full rounded-3xl bg-white p-5 text-[11.5px] leading-snug shadow-sm [zoom:var(--list-zoom,1)] sm:p-8 print:max-w-none print:rounded-none print:p-0 print:shadow-none print:[zoom:1] ${landscape ? "min-w-[1000px] max-w-[1120px]" : "min-w-[720px] max-w-[820px]"} print:min-w-0`}
         style={{ color: INK, "--list-zoom": zoom ?? undefined } as CSSProperties}>
         {children}
       </article>
@@ -131,14 +131,14 @@ function HkStatus({ r, timezone, t }: { r: HkRow; timezone: string; t: T }) {
   return (
     <>
       <p className="font-semibold">{t(ROOM_STATUS_META[r.status].label)}</p>
-      {sub && <p className="text-[11px]" style={{ color: MUTED }}>{sub}</p>}
+      {sub && <p className="text-[10px]" style={{ color: MUTED }}>{sub}</p>}
     </>
   );
 }
 
 function HkProgress({ r, timezone, t }: { r: HkRow; timezone: string; t: T }) {
   if (r.group === "OCCUPIED") {
-    return <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[11.5px]"><Box label={t("Serviced")} /><Box label={t("Do not disturb")} /><Box label={t("Guest declined")} /></div>;
+    return <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[10.5px]"><Box label={t("Serviced")} /><Box label={t("Do not disturb")} /><Box label={t("Guest declined")} /></div>;
   }
   if (r.group === "READY") return <p>{t("Clean and ready")}</p>;
   if (r.group === "CHECKOUT") {
@@ -146,7 +146,7 @@ function HkProgress({ r, timezone, t }: { r: HkRow; timezone: string; t: T }) {
     return (
       <>
         <p className="font-semibold">{r.status === "CLEANING" ? t("Cleaning in progress") : t("Waiting to be cleaned")}</p>
-        <p className="text-[11px]" style={{ color: MUTED }}>{t("since {when}", { when: t.dateTime(r.since, timezone) })}</p>
+        <p className="text-[10px]" style={{ color: MUTED }}>{t("since {when}", { when: t.dateTime(r.since, timezone) })}</p>
       </>
     );
   }
@@ -162,7 +162,7 @@ function HkNotes({ r, t }: { r: HkRow; t: T }) {
   if (r.request) lines.push(<span key="q">{t("Guest asked: {text}", { text: r.request })}</span>);
   if (r.reason) lines.push(<span key="r">{r.reason}</span>);
   if (r.closedUntil) lines.push(<span key="u">{t("Closed until {date}", { date: t.dayMonth(r.closedUntil) })}</span>);
-  return <div className="space-y-0.5 break-words text-[11.5px]">{lines.map((l, i) => <p key={i}>{l}</p>)}</div>;
+  return <div className="space-y-0.5 break-words text-[10.5px]">{lines.map((l, i) => <p key={i}>{l}</p>)}</div>;
 }
 
 export function HousekeepingPaper({ list, hotel, stamp }: { list: HousekeepingList; hotel: ListHotel; stamp: ListStamp }) {
@@ -181,7 +181,7 @@ export function HousekeepingPaper({ list, hotel, stamp }: { list: HousekeepingLi
         { label: t("Already ready"), value: x.ready },
         { label: t("Requiring attention"), value: x.attention },
       ]} />
-      <p data-break className="mt-1.5 text-[11px]" style={{ color: MUTED }}>
+      <p data-break className="mt-1.5 text-[10px]" style={{ color: MUTED }}>
         {rule === "DAILY"
           ? t("Hotel rule for occupied rooms: daily service — a light service each day, not a full clean.")
           : t("Hotel rule for occupied rooms: on request — serviced only when the guest asks.")}
@@ -191,7 +191,7 @@ export function HousekeepingPaper({ list, hotel, stamp }: { list: HousekeepingLi
         <colgroup><col style={{ width: "9%" }} /><col style={{ width: "14%" }} /><col style={{ width: "16%" }} /><col style={{ width: "15%" }} /><col style={{ width: "19%" }} /><col style={{ width: "10%" }} /><col style={{ width: "17%" }} /></colgroup>
         <thead>
           <tr style={{ background: BAND }}>
-            {cols.map((c) => <th key={c} className="border border-b-2 px-1.5 py-1.5 text-left text-[10.5px] font-bold uppercase leading-tight tracking-wide" style={line}>{c}</th>)}
+            {cols.map((c) => <th key={c} className="border border-b-2 px-1.5 py-1.5 text-left text-[9.5px] font-bold uppercase leading-tight tracking-wide" style={line}>{c}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -201,9 +201,9 @@ export function HousekeepingPaper({ list, hotel, stamp }: { list: HousekeepingLi
             return [
               <tr key={g} data-break data-heading className="break-inside-avoid break-after-avoid">
                 <td colSpan={7} className="border border-t-2 px-2 py-1.5" style={{ ...line, background: BAND }}>
-                  <span className="text-[13.5px] font-bold uppercase tracking-wide">{gi + 1}. {head.title}</span>
-                  <span className="float-right text-[13.5px] font-bold tabular-nums">{t.plural(rows.length, "{n} room", "{n} rooms")}</span>
-                  {head.note && <span className="ml-2 text-[11px]" style={{ color: MUTED }}>{head.note}</span>}
+                  <span className="text-[12.5px] font-bold uppercase tracking-wide">{gi + 1}. {head.title}</span>
+                  <span className="float-right text-[12.5px] font-bold tabular-nums">{t.plural(rows.length, "{n} room", "{n} rooms")}</span>
+                  {head.note && <span className="ml-2 text-[10px]" style={{ color: MUTED }}>{head.note}</span>}
                 </td>
               </tr>,
               ...(rows.length ? rows.map((r) => {
@@ -242,7 +242,7 @@ export function HousekeepingPaper({ list, hotel, stamp }: { list: HousekeepingLi
           <WriteLine label={t("Reception verification")} className="col-span-2" />
           <WriteLine label={t("Notes")} className="col-span-4" />
         </div>
-        <p className="mt-2 text-[10.5px]" style={{ color: MUTED }}>{t("Ticks on this sheet do not change room statuses. Reception marks a room clean and ready in the system after checking it.")}</p>
+        <p className="mt-2 text-[9.5px]" style={{ color: MUTED }}>{t("Ticks on this sheet do not change room statuses. Reception marks a room clean and ready in the system after checking it.")}</p>
       </footer>
     </Sheet>
   );
@@ -260,9 +260,9 @@ function GuestName({ r, t }: { r: GuestRow; t: T }) {
   return (
     <>
       <p className="text-[13px] font-bold leading-tight">{r.name ?? t("Not recorded")}</p>
-      {r.others.length > 0 && <p className="text-[11.5px]">{t("With: {names}", { names: r.others.join(", ") })}</p>}
-      {r.bookingRooms > 1 && <p className="text-[11px]" style={{ color: MUTED }}>{t("One booking, {n} rooms", { n: r.bookingRooms })}</p>}
-      {org && <p className="text-[11px]" style={{ color: MUTED }}>{org}</p>}
+      {r.others.length > 0 && <p className="text-[10.5px]">{t("With: {names}", { names: r.others.join(", ") })}</p>}
+      {r.bookingRooms > 1 && <p className="text-[10px]" style={{ color: MUTED }}>{t("One booking, {n} rooms", { n: r.bookingRooms })}</p>}
+      {org && <p className="text-[10px]" style={{ color: MUTED }}>{org}</p>}
     </>
   );
 }
@@ -284,7 +284,7 @@ export function GuestListPaper({ list, hotel, stamp }: { list: GuestList; hotel:
         { label: t("Rooms with breakfast not recorded"), value: x.unknownRooms },
         { label: t("Rooms checking out today"), value: x.leaving },
       ]} />
-      <p data-break className="mt-1.5 text-[11px]" style={{ color: MUTED }}>
+      <p data-break className="mt-1.5 text-[10px]" style={{ color: MUTED }}>
         {list.breakfastService
           ? t("Breakfast comes with every night stay (Hotel services → Breakfast). Short-time stays have no breakfast.")
           : t("Breakfast is not set up in Hotel services, so the system does not know who has breakfast. Confirm with reception.")}
@@ -295,7 +295,7 @@ export function GuestListPaper({ list, hotel, stamp }: { list: GuestList; hotel:
         <colgroup><col style={{ width: "4%" }} /><col style={{ width: "7%" }} /><col style={{ width: "18%" }} /><col style={{ width: "9%" }} /><col style={{ width: "9%" }} /><col style={{ width: "14%" }} /><col style={{ width: "9%" }} /><col style={{ width: "20%" }} /><col style={{ width: "10%" }} /></colgroup>
         <thead>
           <tr style={{ background: BAND }}>
-            {cols.map((c) => <th key={c} className="border border-b-2 px-1.5 py-1.5 text-left text-[10.5px] font-bold uppercase leading-tight tracking-wide" style={line}>{c}</th>)}
+            {cols.map((c) => <th key={c} className="border border-b-2 px-1.5 py-1.5 text-left text-[9.5px] font-bold uppercase leading-tight tracking-wide" style={line}>{c}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -309,15 +309,15 @@ export function GuestListPaper({ list, hotel, stamp }: { list: GuestList; hotel:
               <td className={cell} style={line}><GuestName r={r} t={t} /></td>
               <td className={cell} style={line}>
                 <span className="text-[17px] font-bold tabular-nums">{guestsIn(r)}</span>
-                <span className="ml-1.5 text-[11px]" style={{ color: MUTED }}>{peopleText(r, t)}</span>
+                <span className="ml-1.5 text-[10px]" style={{ color: MUTED }}>{peopleText(r, t)}</span>
               </td>
               <td className={cell} style={line}>
                 <p>{t.dayMonth(r.arrival)}</p>
-                <p className="text-[11px]" style={{ color: MUTED }}>{r.shortTime ? t("Short time") : t.plural(r.nights, "{n} night", "{n} nights")}</p>
+                <p className="text-[10px]" style={{ color: MUTED }}>{r.shortTime ? t("Short time") : t.plural(r.nights, "{n} night", "{n} nights")}</p>
               </td>
               <td className={cell} style={line}>
                 <p className={`whitespace-nowrap ${r.stay === "IN_HOUSE" ? "" : "font-bold"}`}>{t.dayMonth(r.leavesOn)} · {t.time(r.leavesAt, tz)}</p>
-                {r.stay !== "IN_HOUSE" && <p className="text-[11px] font-bold">{r.stay === "OVERDUE" ? t("Check-out time passed") : t("Checking out today")}</p>}
+                {r.stay !== "IN_HOUSE" && <p className="text-[10px] font-bold">{r.stay === "OVERDUE" ? t("Check-out time passed") : t("Checking out today")}</p>}
               </td>
               <td className={`${cell} ${r.breakfast === "INCLUDED" ? "font-bold" : ""}`} style={line}>
                 {r.breakfast === "INCLUDED" ? t("Included") : r.breakfast === "NONE_SHORT_TIME" ? t("No breakfast — short time") : t("Not recorded")}
@@ -325,9 +325,9 @@ export function GuestListPaper({ list, hotel, stamp }: { list: GuestList; hotel:
               <td className={cell} style={line}>
                 {r.breakfast === "NONE_SHORT_TIME"
                   ? <span style={{ color: MUTED }}>{t("Not applicable")}</span>
-                  : <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[11px]"><Box label={t("Served")} /><Box label={t("Not yet served")} /><Box label={t("N/A")} /></div>}
+                  : <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[10px]"><Box label={t("Served")} /><Box label={t("Not yet served")} /><Box label={t("N/A")} /></div>}
               </td>
-              <td className={`${cell} break-words text-[11.5px]`} style={line}>{r.request}</td>
+              <td className={`${cell} break-words text-[10.5px]`} style={line}>{r.request}</td>
             </tr>
           ))}
         </tbody>
@@ -342,7 +342,7 @@ export function GuestListPaper({ list, hotel, stamp }: { list: GuestList; hotel:
           <WriteLine label={t("Reception verification")} className="col-span-2" />
           <WriteLine label={t("Notes")} className="col-span-4" />
         </div>
-        <p className="mt-2 text-[10.5px]" style={{ color: MUTED }}>{t("Only guests checked in when this list was made are on it. Refresh and print again after new check-ins or check-outs.")}</p>
+        <p className="mt-2 text-[9.5px]" style={{ color: MUTED }}>{t("Only guests checked in when this list was made are on it. Refresh and print again after new check-ins or check-outs.")}</p>
       </footer>
     </Sheet>
   );

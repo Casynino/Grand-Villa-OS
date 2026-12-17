@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-const svg = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0a0e19", light: "#00000000" } });
+const svg = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0b1026", light: "#00000000" } });
 
 /** The Mpishi's view of a table: who ordered what — no money, phones or rooms (which room a bill went on). */
 function forKitchen(s: SessionView): SessionView {

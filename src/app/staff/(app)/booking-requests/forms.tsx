@@ -306,7 +306,7 @@ function FoodAndDrinks({ menu, picks, onChange, meeting }: { menu: BillMenu; pic
         {picks.length === 0 && <button type="button" onClick={() => setOpen(false)} className="text-xs text-muted-foreground hover:underline">{t("Close")}</button>}
       </p>
       <MenuOrder menu={menu} picks={picks} onChange={onChange} />
-      <p className="text-[12px] text-muted-foreground">{meeting ? t("Goes on the booking's bill as a pre-order at menu prices — tell the kitchen & bar when the meeting starts.") : t("Goes on the booking's bill as a pre-order at menu prices — tell the kitchen & bar when the guest arrives.")}</p>
+      <p className="text-[11px] text-muted-foreground">{meeting ? t("Goes on the booking's bill as a pre-order at menu prices — tell the kitchen & bar when the meeting starts.") : t("Goes on the booking's bill as a pre-order at menu prices — tell the kitchen & bar when the guest arrives.")}</p>
     </div>
   );
 }

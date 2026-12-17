@@ -48,10 +48,10 @@ export function RoomHistoryInline({ roomId, roomNumber }: { roomId: string; room
   return (
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/30 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><History className="size-4" />{t("Room {room} — history", { room: roomNumber })}</p>
-      {error ? <p className="text-rose-700">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p> : (
+      {error ? <p className="text-rose-600">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p> : (
         <>
           <div>
-            <p className="mb-1.5 text-[12px] font-semibold text-muted-foreground">{t("Last bookings")}</p>
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t("Last bookings")}</p>
             {data.stays.length === 0 ? <p className="text-xs text-muted-foreground">{t("No bookings yet.")}</p> : (
               <ul className="divide-y divide-border/60 rounded-xl border border-border/60 bg-card">
                 {data.stays.map((s) => (
@@ -59,12 +59,12 @@ export function RoomHistoryInline({ roomId, roomNumber }: { roomId: string; room
                     <Link href={`/staff/reservations/${s.reservationId}`} className="flex items-center gap-3 px-3 py-2 hover:bg-muted/50">
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{s.guest}</span>
-                        <span className="block text-[12px] text-muted-foreground">
+                        <span className="block text-[11px] text-muted-foreground">
                           {s.meeting ? `${t.date(s.from)} · ${timeRange(s.startAt, s.endAt)}` : s.isDayUse ? `${t.date(s.from)} · ${t("short time")}` : `${t.date(s.from)} → ${t.date(s.to)} · ${t.plural(s.nights, "{n} night", "{n} nights")}`} · <span className="font-mono">{s.reference}</span>
                         </span>
                       </span>
                       <span className="text-right text-xs">
-                        <span className={cn("inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold", RESERVATION_STATUS_META[s.status as ReservationStatus].className)}>{s.meeting ? t(MEETING_STATUS_LABEL[s.status]) : t(RESERVATION_STATUS_META[s.status as ReservationStatus].label)}</span>
+                        <span className={cn("inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold", RESERVATION_STATUS_META[s.status as ReservationStatus].className)}>{s.meeting ? t(MEETING_STATUS_LABEL[s.status]) : t(RESERVATION_STATUS_META[s.status as ReservationStatus].label)}</span>
                         <span className="block tabular-nums text-muted-foreground">{formatTZS(s.net)}</span>
                       </span>
                     </Link>
@@ -74,10 +74,10 @@ export function RoomHistoryInline({ roomId, roomNumber }: { roomId: string; room
             )}
           </div>
           <div>
-            <p className="mb-1.5 text-[12px] font-semibold text-muted-foreground">{t("Status changes")}</p>
+            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t("Status changes")}</p>
             <StatusChangeList rows={data.statuses} />
           </div>
-          <Link href={`/staff/rooms/${roomId}`} className="block text-center text-[12px] text-muted-foreground underline underline-offset-2">{t("Full history")}</Link>
+          <Link href={`/staff/rooms/${roomId}`} className="block text-center text-[11px] text-muted-foreground underline underline-offset-2">{t("Full history")}</Link>
         </>
       )}
     </div>
@@ -97,7 +97,7 @@ export function TransportInline({ reservationId, today, onDone }: { reservationI
   return (
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/30 p-4 text-sm">
       <p className="flex items-center gap-2 font-semibold"><Car className="size-4" />{t("Transport for this guest")}</p>
-      {error ? <p className="text-rose-700">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p>
+      {error ? <p className="text-rose-600">{error}</p> : !data ? <p className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading…")}</p>
         : data.services.length === 0 ? <p className="text-muted-foreground">{t("No transport services are set up yet.")}</p>
           : <RequestForm services={data.services} bookings={[data.booking]} today={today} prefill={{ reservationId }} onDone={onDone} />}
     </div>

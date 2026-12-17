@@ -24,11 +24,11 @@ import {
 } from "./actions";
 
 const TONE: Record<WithdrawalTone, { chip: string; text: string; dialog: DialogTone }> = {
-  ok: { chip: "bg-emerald-500/12 text-emerald-700", text: "text-emerald-700", dialog: "emerald" },
-  wait: { chip: "bg-sky-500/12 text-sky-700", text: "text-sky-700", dialog: "sky" },
-  warn: { chip: "bg-amber-500/15 text-amber-700", text: "text-amber-700", dialog: "amber" },
-  bad: { chip: "bg-rose-500/12 text-rose-700", text: "text-rose-700", dialog: "rose" },
-  muted: { chip: "bg-zinc-500/12 text-zinc-700", text: "text-muted-foreground", dialog: "gold" },
+  ok: { chip: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300", text: "text-emerald-700 dark:text-emerald-300", dialog: "emerald" },
+  wait: { chip: "bg-sky-500/12 text-sky-700 dark:text-sky-300", text: "text-sky-700 dark:text-sky-300", dialog: "sky" },
+  warn: { chip: "bg-amber-500/15 text-amber-700 dark:text-amber-300", text: "text-amber-700 dark:text-amber-300", dialog: "amber" },
+  bad: { chip: "bg-rose-500/12 text-rose-700 dark:text-rose-300", text: "text-rose-700 dark:text-rose-300", dialog: "rose" },
+  muted: { chip: "bg-zinc-500/12 text-zinc-700 dark:text-zinc-300", text: "text-muted-foreground", dialog: "gold" },
 };
 const TONE_ICON = { ok: CircleCheck, wait: Clock, warn: TriangleAlert, bad: CircleX, muted: Clock } as const;
 const FIXED_NOTES: readonly string[] = Object.values(WITHDRAWAL_NOTES);
@@ -45,8 +45,8 @@ export function StatusChip({ status, test }: { status: WithdrawalStatusCode; tes
   const s = WITHDRAWAL_STATUS[status];
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5">
-      <span className={cn("inline-flex rounded-md px-2 py-0.5 text-[12px] font-semibold whitespace-nowrap", TONE[s.tone].chip)}>{t(s.label)}</span>
-      {test && <span className="text-[12px] whitespace-nowrap text-muted-foreground">{t("Test — no real money")}</span>}
+      <span className={cn("inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap", TONE[s.tone].chip)}>{t(s.label)}</span>
+      {test && <span className="text-[11px] whitespace-nowrap text-muted-foreground">{t("Test — no real money")}</span>}
     </span>
   );
 }
@@ -78,14 +78,14 @@ function PayCard({ name, confirmed, kind, destination, amount, amountLabel, t }:
   const Kind = KIND_ICON[kind];
   const d = destinationParts(destination, kind, t);
   return (
-    <div className="overflow-hidden rounded-3xl border border-amber-500/30 bg-amber-500/[0.08]">
+    <div className="overflow-hidden rounded-3xl border border-amber-500/30 bg-linear-to-br from-amber-500/[0.10] via-card to-card">
       <div className="flex items-start gap-4 px-5 pb-4 pt-5">
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber-500/15 text-amber-700 [&_svg]:size-6"><Kind /></span>
+        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-300 [&_svg]:size-6"><Kind /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-muted-foreground">{t("Paying")}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("Paying")}</p>
           <p className="mt-0.5 break-words text-2xl font-bold leading-tight tracking-tight">
             {name ?? t("Name not confirmed")}
-            {confirmed && name && <BadgeCheck className="ml-2 inline size-5 -translate-y-px text-emerald-700" aria-label={t("Name confirmed by the network")} />}
+            {confirmed && name && <BadgeCheck className="ml-2 inline size-5 -translate-y-px text-emerald-500" aria-label={t("Name confirmed by the network")} />}
           </p>
           <p className="mt-1.5 text-sm"><span className="text-muted-foreground">{d.label}</span> <strong className="ml-1 tabular-nums">{d.value}</strong></p>
         </div>
@@ -114,7 +114,7 @@ function PriceTimer({ until, label, ranOut }: { until: Date | string; label: str
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="flex items-center gap-1.5 text-muted-foreground"><Timer className="size-3.5" />{left === 0 ? ranOut : label}</span>
-        <span className={cn("font-semibold tabular-nums", low ? "text-amber-700" : "text-foreground")}>{mm}:{String(ss).padStart(2, "0")}</span>
+        <span className={cn("font-semibold tabular-nums", low ? "text-amber-600 dark:text-amber-300" : "text-foreground")}>{mm}:{String(ss).padStart(2, "0")}</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full transition-[width] duration-1000 ease-linear", low ? "bg-amber-500" : "bg-emerald-500")} style={{ width: `${Math.min(100, (left / (5 * 60_000)) * 100)}%` }} /></div>
     </div>
@@ -258,7 +258,7 @@ export function WithdrawButton({ disabled, accounts, destinations, lastBooks, co
                       {(allOf(chosenKind) ?? 0) >= leastFor(chosenKind) && Number(amount) !== allOf(chosenKind) && <button type="button" onClick={() => setAmount(String(allOf(chosenKind)))} className="text-xs font-medium underline-offset-4 hover:underline">{t("Use all of it")}</button>}
                     </p>
                   )}
-                  {available != null && Number(amount) > available && <p className="rounded-xl bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-700">{t("That is more than what is available — nTZS will refuse it if the money is not there.")}</p>}
+                  {available != null && Number(amount) > available && <p className="rounded-xl bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-700 dark:text-amber-300">{t("That is more than what is available — nTZS will refuse it if the money is not there.")}</p>}
                   <p className="text-xs text-muted-foreground">{t("nTZS adds its fee on top — you see it before anything is sent. If all of it is asked, lower the amount a little when nTZS says the fee does not fit.")}</p>
                   <FieldError message={errors.amount} />
                 </div>
@@ -353,7 +353,7 @@ export function WithdrawButton({ disabled, accounts, destinations, lastBooks, co
                 <div className="space-y-4">
                   <PayCard name={v.recipientName} confirmed={!!v.recipientName} kind={v.destinationKind} destination={step.price.destination} amount={formatTZS(gets)} amountLabel={t("The recipient gets")} t={t} />
                   {!v.recipientName && (
-                    <p className="flex gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] px-3 py-2 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />{t("nTZS could not confirm the name on this number. Check the number yourself, digit by digit, before you send.")}</p>
+                    <p className="flex gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] px-3 py-2 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />{t("nTZS could not confirm the name on this number. Check the number yourself, digit by digit, before you send.")}</p>
                   )}
                   <dl className="divide-y divide-border/60 px-1 text-sm">
                     <Line label={t("nTZS's fee")} sub={t("nTZS's price now — it confirms the real fee when it pays.")} value={v.feeTzs === null ? "—" : `+ ${formatTZS(v.feeTzs)}`} />
@@ -517,7 +517,7 @@ export function WithdrawalDetails({ id, label, timezone, className }: { id: stri
                   <StatusChip status={v.status} test={v.test} />
                   <p className="mt-1.5 text-sm text-muted-foreground">{t(s.hint)}</p>
                 </div>
-                {v.attention.map((n) => <p key={n} className="flex gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] px-3 py-2 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />{t(n)}</p>)}
+                {v.attention.map((n) => <p key={n} className="flex gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] px-3 py-2 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />{t(n)}</p>)}
                 {why && (!said || v.failureReason) && <p className="rounded-2xl border border-rose-500/40 bg-rose-500/[0.06] px-3 py-2 text-sm">{!said && t(why)}{v.failureReason && <span className={cn("block text-xs text-muted-foreground", !said && "mt-1")}>{t("nTZS's own words: {words}", { words: v.failureReason })}</span>}</p>}
 
                 <dl className="divide-y divide-border/60 text-sm">

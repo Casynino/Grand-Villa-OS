@@ -193,7 +193,7 @@ export function ActivityTab({ t, a, now, timezone }: { t: T; a: ActivityData; no
               <table data-stack className="w-full min-w-[520px] text-sm">
                 <caption className="sr-only">{titleRecent}</caption>
                 <thead>
-                  <tr className="text-left text-xs font-medium text-muted-foreground">
+                  <tr className="text-left text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
                     {[t("Person"), t("Device"), t("From")].map((h, i) => (
                       <th key={h} scope="col" className={cn("sticky top-0 z-10 bg-card py-2.5 pr-4 font-medium shadow-[inset_0_-1px_0_var(--border)]", i === 0 && "pl-4 sm:pl-6")}>{h}</th>
                     ))}
@@ -227,7 +227,7 @@ export function ActivityTab({ t, a, now, timezone }: { t: T; a: ActivityData; no
         <div className="space-y-4">
           <Panel
             level={3} title={titleOnline} subtitle={t("Used the system in the last {n} minutes.", { n: ONLINE_MINUTES })}
-            action={a.online ? <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{online.length}</span> : undefined}
+            action={a.online ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">{online.length}</span> : undefined}
           >
             {a.online === null ? <PanelNote>{unread}</PanelNote> : online.length === 0 ? <PanelNote>{t("Nobody at the moment.")}</PanelNote> : (
               <ScrollList label={titleOnline} rows={online.length}>

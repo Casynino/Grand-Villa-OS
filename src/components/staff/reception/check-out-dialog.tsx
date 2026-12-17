@@ -55,7 +55,7 @@ export function CheckOutButton({ stay, roomNumber, nextGuest, methods, perms, me
               <Plus className="size-4" />{t("Something missing? Add it to the bill")}
             </button>
           ))}
-          {open && adding && <p className="text-center text-[12px] text-muted-foreground">{t("Add it to the bill (or close this) — then the final bill shows here to check out.")}</p>}
+          {open && adding && <p className="text-center text-[11px] text-muted-foreground">{t("Add it to the bill (or close this) — then the final bill shows here to check out.")}</p>}
           {open && !adding && (
             <CheckOutHere key={round} stay={stay} roomNumber={roomNumber} methods={methods} canPay={perms.pay} canCharge={perms.order} canDiscount={perms.discount} discountMax={roomDiscountLimit(perms.discountMax, stay.discountTypeMax)}
               nextGuest={nextGuest} bare onDone={() => { setOpen(false); router.refresh(); }} />

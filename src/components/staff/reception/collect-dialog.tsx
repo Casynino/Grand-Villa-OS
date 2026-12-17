@@ -47,7 +47,7 @@ export function CollectButton({ reservationId, guest, rooms, outstanding, owedSo
                   <Label htmlFor={`collect-amt-${reservationId}`} className="text-xs">{t("Amount (TZS)")}</Label>
                   <Input id={`collect-amt-${reservationId}`} name="amount" type="number" min={1} step={1000} defaultValue={outstanding} className="h-11 text-base font-semibold tabular-nums" autoFocus />
                   <FieldError message={e?.amount} />
-                  {owedSoFar !== outstanding && owedSoFar > 0 && <p className="text-[12px] text-muted-foreground">{t("The whole bill is filled in — change it to {amount} to take only the nights so far.", { amount: owedSoFar.toLocaleString("en-US") })}</p>}
+                  {owedSoFar !== outstanding && owedSoFar > 0 && <p className="text-[11px] text-muted-foreground">{t("The whole bill is filled in — change it to {amount} to take only the nights so far.", { amount: owedSoFar.toLocaleString("en-US") })}</p>}
                 </div>
                 <Input name="reference" placeholder={t("Reference (M-Pesa code, receipt…)")} className="h-10" />
                 <Button type="submit" className="h-11 w-full" disabled={pending || !accountId}>{pending ? <Loader2 className="animate-spin" /> : <Wallet />}{t("Save payment")}</Button>

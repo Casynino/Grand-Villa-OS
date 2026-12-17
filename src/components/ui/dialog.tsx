@@ -88,12 +88,12 @@ function DialogContent({
 
 /** The colour of a dialog's top band: its soft glow and its icon tile. */
 const HERO_TONE = {
-  gold: { glow: "bg-[oklch(0.75_0.13_80)]/20", tile: "bg-[#eab669] text-[oklch(0.2_0.03_60)]" },
-  violet: { glow: "bg-violet-500/20", tile: "bg-violet-500/20 text-violet-700 ring-1 ring-violet-400/30" },
-  emerald: { glow: "bg-emerald-500/18", tile: "bg-emerald-500/18 text-emerald-700 ring-1 ring-emerald-400/30" },
-  sky: { glow: "bg-sky-500/20", tile: "bg-sky-500/18 text-sky-700 ring-1 ring-sky-400/30" },
-  amber: { glow: "bg-amber-500/18", tile: "bg-amber-500/18 text-amber-700 ring-1 ring-amber-400/30" },
-  rose: { glow: "bg-rose-500/18", tile: "bg-rose-500/18 text-rose-700 ring-1 ring-rose-400/30" },
+  gold: { glow: "bg-[oklch(0.75_0.13_80)]/20", tile: "bg-linear-to-br from-[oklch(0.85_0.1_84)] to-[oklch(0.68_0.12_76)] text-[oklch(0.2_0.03_60)]" },
+  violet: { glow: "bg-violet-500/20", tile: "bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/30" },
+  emerald: { glow: "bg-emerald-500/18", tile: "bg-emerald-500/18 text-emerald-200 ring-1 ring-emerald-400/30" },
+  sky: { glow: "bg-sky-500/20", tile: "bg-sky-500/18 text-sky-200 ring-1 ring-sky-400/30" },
+  amber: { glow: "bg-amber-500/18", tile: "bg-amber-500/18 text-amber-200 ring-1 ring-amber-400/30" },
+  rose: { glow: "bg-rose-500/18", tile: "bg-rose-500/18 text-rose-200 ring-1 ring-rose-400/30" },
 } as const
 export type DialogTone = keyof typeof HERO_TONE
 
@@ -130,7 +130,7 @@ function DialogHeader({
       data-slot="dialog-header"
       data-hero=""
       className={cn(
-        "relative -mx-4 -mt-4 overflow-hidden rounded-t-xl bg-[#141c2f] px-5 py-4 text-white max-sm:rounded-t-3xl",
+        "relative -mx-4 -mt-4 overflow-hidden rounded-t-xl bg-[#10172a] px-5 py-4 text-white max-sm:rounded-t-3xl",
         "[&_[data-slot=dialog-title]]:text-xl [&_[data-slot=dialog-title]]:leading-tight [&_[data-slot=dialog-title]]:text-white sm:[&_[data-slot=dialog-title]]:text-2xl",
         "[&_[data-slot=dialog-description]]:text-xs [&_[data-slot=dialog-description]]:text-white/60",
         className
@@ -140,7 +140,7 @@ function DialogHeader({
       <div className="relative flex items-center gap-3.5 pr-8">
         {icon && <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl sm:size-12 [&_svg]:size-5 sm:[&_svg]:size-6", t.tile)}>{icon}</span>}
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          {eyebrow && <p className="text-xs font-semibold text-(--staff-gold) ">{eyebrow}</p>}
+          {eyebrow && <p className="text-[10px] font-semibold tracking-[0.22em] text-[#ffbe6b] uppercase">{eyebrow}</p>}
           {children}
         </div>
       </div>

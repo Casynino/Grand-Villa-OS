@@ -68,11 +68,14 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
   return (
     <div className="w-full space-y-4">
       {/* Slim header */}
-      <section className="relative">
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
+      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-sky-400 to-indigo-600 text-white shadow-[0_10px_24px_-12px_rgb(14_165_233)]"><Inbox className="size-6" /></span>
             <div className="min-w-0">
-              <h1 className="staff-title">{t("Online bookings")}</h1>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Online bookings")} · {t(user.roleName)}</p>
+              <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Online bookings")}</h1>
               <p className="text-xs text-muted-foreground">{watching ? t("Requests from the website and WhatsApp — how fast reception answers them and how many become bookings.") : t("Requests from the website and WhatsApp. Nothing here holds a room — call the customer, then confirm to make the booking.")}</p>
             </div>
           </div>
@@ -84,23 +87,23 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <section className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border/70 bg-border/60 sm:grid-cols-3">
           {[
-            { label: t("Received · {month}", { month: monthName }), value: String(stats.total), sub: t("{n} new right now", { n: stats.new }), icon: Inbox, tint: "bg-sky-500/15 text-sky-700" },
-            { label: t("Became bookings"), value: String(stats.converted), sub: stats.conversionRate != null ? t("{pct}% of requests", { pct: Math.round(stats.conversionRate) }) : t("none yet"), icon: CalendarCheck, tint: "bg-emerald-500/15 text-emerald-700", tone: "text-emerald-700" },
-            { label: t("Waiting for an answer"), value: String(stats.openNow), sub: t("open, any month"), icon: Hourglass, tint: "bg-amber-500/15 text-amber-700", tone: stats.openNow ? "text-amber-700" : undefined },
-            { label: t("Average answer time"), value: avgMinutes == null ? "—" : avgMinutes < 60 ? t("{n} min", { n: avgMinutes }) : t("{n} h", { n: Math.round(avgMinutes / 6) / 10 }), sub: t("{n} answered", { n: answered.length }), icon: Timer, tint: "bg-violet-500/15 text-violet-700" },
-            { label: t("Value booked"), value: formatTZS(booked._sum.estimatedNet ?? 0), sub: t("estimated, from requests"), icon: Banknote, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)" },
-            { label: t("Turned down · cancelled"), value: `${stats.rejected} · ${stats.cancelled}`, sub: t("this month"), icon: Ban, tint: "bg-rose-500/15 text-rose-700" },
+            { label: t("Received · {month}", { month: monthName }), value: String(stats.total), sub: t("{n} new right now", { n: stats.new }), icon: Inbox, tint: "bg-sky-500/15 text-sky-400" },
+            { label: t("Became bookings"), value: String(stats.converted), sub: stats.conversionRate != null ? t("{pct}% of requests", { pct: Math.round(stats.conversionRate) }) : t("none yet"), icon: CalendarCheck, tint: "bg-emerald-500/15 text-emerald-500", tone: "text-emerald-600 dark:text-emerald-400" },
+            { label: t("Waiting for an answer"), value: String(stats.openNow), sub: t("open, any month"), icon: Hourglass, tint: "bg-amber-500/15 text-amber-400", tone: stats.openNow ? "text-amber-600 dark:text-amber-300" : undefined },
+            { label: t("Average answer time"), value: avgMinutes == null ? "—" : avgMinutes < 60 ? t("{n} min", { n: avgMinutes }) : t("{n} h", { n: Math.round(avgMinutes / 6) / 10 }), sub: t("{n} answered", { n: answered.length }), icon: Timer, tint: "bg-violet-500/15 text-violet-400" },
+            { label: t("Value booked"), value: formatTZS(booked._sum.estimatedNet ?? 0), sub: t("estimated, from requests"), icon: Banknote, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.8_0.11_82)]" },
+            { label: t("Turned down · cancelled"), value: `${stats.rejected} · ${stats.cancelled}`, sub: t("this month"), icon: Ban, tint: "bg-rose-500/15 text-rose-400" },
           ].map((c) => (
             <div key={c.label} className="min-w-0 bg-card px-4 py-3.5">
-              <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
+              <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className={cn("grid size-5 shrink-0 place-items-center rounded-md [&_svg]:size-3", c.tint)}><c.icon /></span><span className="truncate">{c.label}</span></p>
               <p className={cn("mt-1 truncate text-lg font-semibold tabular-nums", c.tone)}>{c.value}</p>
-              <p className="truncate text-[12px] text-muted-foreground">{c.sub}</p>
+              <p className="truncate text-[11px] text-muted-foreground">{c.sub}</p>
             </div>
           ))}
         </section>
         <section className="grid gap-4 rounded-3xl border border-border/70 bg-card p-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <div>
-            <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Where they come from")}</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Where they come from")}</p>
             {stats.bySource.length === 0 ? <p className="text-xs text-muted-foreground">{t("No requests this month.")}</p> : (
               <ul className="space-y-2">
                 {[...stats.bySource].sort((a, b) => b.count - a.count).map((x) => (
@@ -113,11 +116,11 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
             )}
           </div>
           <div>
-            <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Who answered")}</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Who answered")}</p>
             {stats.byHandler.length === 0 ? <p className="text-xs text-muted-foreground">{t("Nobody has answered one yet this month.")}</p> : (
               <ul className="space-y-1.5">
                 {stats.byHandler.map((x) => (
-                  <li key={x.name} className="flex items-center gap-2 text-xs"><Initials name={x.name} className="size-6 text-[10px]" /><span className="min-w-0 flex-1 truncate">{x.name.replace(/\s*\(.*\)/, "")}</span><span className="font-semibold tabular-nums">{x.count}</span></li>
+                  <li key={x.name} className="flex items-center gap-2 text-xs"><Initials name={x.name} className="size-6 text-[9px]" /><span className="min-w-0 flex-1 truncate">{x.name.replace(/\s*\(.*\)/, "")}</span><span className="font-semibold tabular-nums">{x.count}</span></li>
                 ))}
               </ul>
             )}
@@ -145,7 +148,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
                     </div>
                     <div className="flex items-center gap-3 sm:order-last">
                       <div className="flex flex-col items-end gap-1">
-                        <span className="rounded-md bg-orange-500/12 px-2.5 py-0.5 text-[12px] font-semibold text-orange-800">{t("Not paid · room not held")}</span>
+                        <span className="rounded-full bg-orange-500/12 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 dark:text-orange-300">{t("Not paid · room not held")}</span>
                         <span className="text-xs font-semibold tabular-nums">{formatTZS(b.netAmount)}</span>
                       </div>
                       <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -173,7 +176,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
             <Link key={k} href={k === "OPEN" ? "/staff/booking-requests" : `/staff/booking-requests?status=${k.toLowerCase()}`} aria-current={k === tab ? "page" : undefined}
               className={cn("inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors", k === tab ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
               {t(TAB_LABEL[k])}
-              <span className={cn("min-w-5 rounded-full px-1.5 text-center text-[11px] tabular-nums", k === "NEW" && countFor(k) > 0 ? "bg-[oklch(0.8_0.14_80)] text-[oklch(0.25_0.05_70)]" : k === tab ? "bg-background/20" : "bg-muted")}>{countFor(k)}</span>
+              <span className={cn("min-w-5 rounded-full px-1.5 text-center text-[10px] tabular-nums", k === "NEW" && countFor(k) > 0 ? "bg-[oklch(0.8_0.14_80)] text-[oklch(0.25_0.05_70)]" : k === tab ? "bg-background/20" : "bg-muted")}>{countFor(k)}</span>
             </Link>
           ))}
         </div>
@@ -202,7 +205,7 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
                   </div>
                   <div className="flex items-center gap-3 sm:order-last">
                     <div className="flex flex-col items-end gap-1">
-                      <span className={cn("rounded-md px-2.5 py-0.5 text-[12px] font-semibold", meta.className)}>{t(meta.label)}</span>
+                      <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-semibold", meta.className)}>{t(meta.label)}</span>
                       {r.estimatedNet != null && <span className="text-xs font-semibold tabular-nums">{formatTZS(r.estimatedNet)}</span>}
                     </div>
                     <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", opened && "rotate-180")} />
@@ -216,13 +219,13 @@ export default async function BookingRequestsPage({ searchParams }: PageProps<"/
                   </div>
                   <div className="col-span-2 min-w-0 text-xs text-muted-foreground sm:col-span-1">
                     <p className="flex items-center gap-1.5 truncate"><Src className="size-3.5 shrink-0" aria-hidden="true" />{t(r.source.name)} · <span className="font-mono">{r.reference}</span></p>
-                    <p className="truncate">{isNew ? <span className="font-semibold text-amber-700">{t("waiting {time}", { time: ago(r.createdAt) })}</span> : t.dateTime(r.createdAt)}{r.assignedTo && ` · ${r.assignedTo.fullName.replace(/\s*\(.*\)/, "")}`}</p>
+                    <p className="truncate">{isNew ? <span className="font-semibold text-amber-600 dark:text-amber-300">{t("waiting {time}", { time: ago(r.createdAt) })}</span> : t.dateTime(r.createdAt)}{r.assignedTo && ` · ${r.assignedTo.fullName.replace(/\s*\(.*\)/, "")}`}</p>
                   </div>
                 </Link>
                 {opened && (
                   <div className="border-t border-border/60 bg-muted/20 px-3 py-4 sm:px-5 sm:py-5">
                     <div className="mb-3 flex justify-end">
-                      <Link href={`/staff/booking-requests/${r.id}`} className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"><ExternalLink className="size-3.5" />{t("Open on its own page")}</Link>
+                      <Link href={`/staff/booking-requests/${r.id}`} className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"><ExternalLink className="size-3.5" />{t("Open on its own page")}</Link>
                     </div>
                     <BookingRequestView id={r.id} user={user} inline />
                   </div>

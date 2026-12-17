@@ -46,13 +46,13 @@ export function MenuPicker({ menu, drinksOnly = false, counts, onAdd }: {
         <div className="flex flex-wrap gap-1.5">
           {popular.length > 0 && (
             <button type="button" onClick={() => setChip("popular")} aria-pressed={on === "popular"}
-              className={cn("inline-flex shrink-0 items-center gap-1 rounded-md border px-3 py-1 text-xs font-medium transition", on === "popular" ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+              className={cn("inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition", on === "popular" ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
               <Flame className="size-3.5" />{t("Popular")}
             </button>
           )}
           {cats.map((c) => (
             <button key={c.id} type="button" onClick={() => setChip(c.id)} aria-pressed={on === c.id}
-              className={cn("inline-flex shrink-0 items-center gap-1 rounded-md border px-3 py-1 text-xs font-medium transition", on === c.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+              className={cn("inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition", on === c.id ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
               {c.type === "DRINK" ? <Wine className="size-3.5" /> : <UtensilsCrossed className="size-3.5" />}{t(c.name)}
             </button>
           ))}
@@ -72,10 +72,10 @@ export function MenuPicker({ menu, drinksOnly = false, counts, onAdd }: {
                 ? <img src={i.image} alt="" loading="lazy" decoding="async" className="size-11 shrink-0 rounded-lg object-cover" />
                 : <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">{i.type === "DRINK" ? <Wine className="size-4" /> : <UtensilsCrossed className="size-4" />}</span>}
               <span className="min-w-0 flex-1 leading-tight">
-                <span className="line-clamp-2 text-[13.5px] font-medium">{t(i.name)}</span>
-                <span className="mt-0.5 block text-[12px] tabular-nums text-muted-foreground">{i.isAvailable ? i.price.toLocaleString("en-US") : t("Not available")}</span>
+                <span className="line-clamp-2 text-[12.5px] font-medium">{t(i.name)}</span>
+                <span className="mt-0.5 block text-[11px] tabular-nums text-muted-foreground">{i.isAvailable ? i.price.toLocaleString("en-US") : t("Not available")}</span>
               </span>
-              {qty > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-emerald-600 text-[11px] font-bold text-white ring-2 ring-card">{qty}</span>}
+              {qty > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-emerald-600 text-[10px] font-bold text-white ring-2 ring-card">{qty}</span>}
             </button>
           );
         })}

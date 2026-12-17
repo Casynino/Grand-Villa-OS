@@ -46,7 +46,7 @@ export function PurchaseChip({ purchase, className }: { purchase: string; classN
   const t = useT();
   return (
     <Link href="/staff/stock-requests" title={t("Made when purchase {purchase} was approved — it changes only from the purchase", { purchase })}
-      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[oklch(0.75_0.12_80)]/40 bg-[oklch(0.75_0.12_80)]/10 px-2 py-0.5 text-[12px] font-medium text-(--staff-gold) transition-colors hover:bg-[oklch(0.75_0.12_80)]/20", className)}>
+      className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[oklch(0.75_0.12_80)]/40 bg-[oklch(0.75_0.12_80)]/10 px-2 py-0.5 text-[11px] font-medium text-[oklch(0.55_0.11_75)] transition-colors hover:bg-[oklch(0.75_0.12_80)]/20 dark:text-[oklch(0.82_0.1_82)]", className)}>
       <ClipboardList className="size-3" />{t("From purchase {purchase}", { purchase })}
     </Link>
   );
@@ -113,10 +113,10 @@ export function ExpenseDialog({ types, methods, accounts }: { types: ExpenseType
           <DialogTitle>{picked ? t("How much was paid?") : t("What did you pay for?")}</DialogTitle>
           <DialogDescription>{picked ? t("Large amounts go to a manager for approval automatically.") : t("Search, or pick from a group. Anything new is saved for next time.")}</DialogDescription>
           {/* The two steps, on the dark band under the title. */}
-          <div className="mt-2.5 flex items-center gap-1.5 text-xs font-semibold text-white/70">
-            <span className={cn("rounded-md px-2 py-0.5", !picked ? "bg-white text-[#141c2f]" : "bg-white/10")}>{t("1 What")}</span>
+          <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+            <span className={cn("rounded-full px-2 py-0.5", !picked ? "bg-white text-[#10172a]" : "bg-white/10")}>{t("1 What")}</span>
             <span className="h-px w-4 bg-white/20" />
-            <span className={cn("rounded-md px-2 py-0.5", picked ? "bg-white text-[#141c2f]" : "bg-white/10")}>{t("2 How much")}</span>
+            <span className={cn("rounded-full px-2 py-0.5", picked ? "bg-white text-[#10172a]" : "bg-white/10")}>{t("2 How much")}</span>
           </div>
         </DialogHeader>
         {!picked ? <ExpenseTypePicker types={types} onPick={choose} /> : (
@@ -250,7 +250,7 @@ export function ExpenseRowActions({ expense, categories, methods, canEdit: mayEd
             {expense.approvals.length > 0 && (
               <ol className="space-y-1 border-l pl-3">
                 {expense.approvals.map((a) => (
-                  <li key={a.id}><span className="text-muted-foreground">{t.dateTime(a.at)}</span> — {a.actor}: {t(ACTION_WORD[a.action] ?? a.action.toLowerCase().replace("_",""))}{a.note &&` — “${a.note}”`}</li>
+                  <li key={a.id}><span className="text-muted-foreground">{t.dateTime(a.at)}</span> — {a.actor}: {t(ACTION_WORD[a.action] ?? a.action.toLowerCase().replace("_", " "))}{a.note && ` — “${a.note}”`}</li>
                 ))}
               </ol>
             )}

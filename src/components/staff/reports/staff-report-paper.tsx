@@ -44,7 +44,7 @@ function iconFor(label: string): LucideIcon {
   if (/order|served/.test(l)) return UtensilsCrossed;
   return Receipt;
 }
-const TONES = ["bg-[#edebe7] text-[#8c591a]", "bg-[#e6f4ee] text-[#1c5f40]", "bg-[#e8f1fb] text-[#194780]", "bg-[#f1ebfb] text-[#5c3559]", "bg-[#f0eeea] text-[#8a5212]", "bg-[#fbe9ee] text-[#8f222f]"];
+const TONES = ["bg-[#f6efe0] text-[#8c591a]", "bg-[#e6f4ee] text-[#047857]", "bg-[#e8f1fb] text-[#0369a1]", "bg-[#f1ebfb] text-[#6d28d9]", "bg-[#fdf0e6] text-[#b45309]", "bg-[#fbe9ee] text-[#be123c]"];
 
 /** The paper itself: letterhead, the report, the sign-off. */
 export async function Paper({ hotel, eyebrow, title, period, number, preparedAt, signoff, children }: {
@@ -52,39 +52,41 @@ export async function Paper({ hotel, eyebrow, title, period, number, preparedAt,
 }) {
   const t = await getT();
   return (
-    <article id="report" className="report-sheet relative w-full overflow-hidden rounded-2xl bg-[#f9f8f7] text-[#171c29] shadow-[0_2px_6px_rgba(21,28,45,0.05),0_40px_80px_-40px_rgba(0,0,0,0.7)] print:rounded-none print:shadow-none"
+    <article id="report" className="report-sheet relative w-full overflow-hidden rounded-[28px] bg-[#fbf9f5] text-[#172036] shadow-[0_2px_6px_rgba(15,23,42,0.05),0_40px_80px_-40px_rgba(0,0,0,0.7)] print:rounded-none print:shadow-none"
       style={{ printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }}>
-      <header className="relative overflow-hidden bg-[#141c2f] px-6 pb-6 pt-6 text-white sm:px-9" data-break>
+      <header className="relative overflow-hidden bg-[#10172a] px-6 pb-6 pt-6 text-white sm:px-9" data-break>
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-[#eab669]/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/3 size-72 rounded-full bg-[#eab669]/10 blur-3xl" />
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div className="flex min-w-0 items-center gap-3.5">
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/[0.06] ring-1 ring-white/10"><Image src="/brand/logo-192.png" alt="" width={44} height={44} /></span>
             <div className="min-w-0 leading-tight">
               <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{hotel.name}</p>
-              {hotel.tagline && <p className="mt-0.5 text-xs text-[#f3c278]/80">{hotel.tagline}</p>}
-              <p className="mt-1.5 max-w-sm text-[12px] leading-relaxed text-white/55">{hotel.address}<br />{hotel.contact}</p>
+              {hotel.tagline && <p className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-[#ffbe6b]/80">{hotel.tagline}</p>}
+              <p className="mt-1.5 max-w-sm text-[11px] leading-relaxed text-white/55">{hotel.address}<br />{hotel.contact}</p>
             </div>
           </div>
           <div className="text-left sm:text-right">
-            <p className="text-xs font-semibold text-[#f3c278]">{eyebrow}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#ffbe6b]">{eyebrow}</p>
             <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">{title}</h2>
             <p className="mt-1 text-sm text-white/80">{period}</p>
-            <p className="mt-1 font-mono text-[11px] text-white/45">{number} · {t("prepared {at}", { at: preparedAt })}</p>
+            <p className="mt-1 font-mono text-[10px] text-white/45">{number} · {t("prepared {at}", { at: preparedAt })}</p>
           </div>
         </div>
       </header>
-      <div className="h-1 bg-[#e59a3a]" />
+      <div className="h-1 bg-linear-to-r from-[#8c591a] via-[#ffbe6b] to-[#8c591a]" />
       <div className="space-y-7 px-5 py-7 sm:px-9">{children}</div>
-      <footer className="border-t border-[#e2e0da] bg-[#f0eeeb] px-5 py-6 sm:px-9" data-break>
+      <footer className="border-t border-[#eceef3] bg-[#f6f1e7] px-5 py-6 sm:px-9" data-break>
         <div className="grid gap-6 sm:grid-cols-3">
           {signoff.map(([k, v]) => (
             <div key={k}>
               <p className="h-6 truncate text-sm font-medium">{v}</p>
-              <div className="border-b border-dashed border-[#939aa9]" />
-              <p className="mt-1.5 text-xs text-[#6d7689]">{k} · {t("date & signature")}</p>
+              <div className="border-b border-dashed border-[#b8a88a]" />
+              <p className="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-[#9da3b0]">{k} · {t("date & signature")}</p>
             </div>
           ))}
         </div>
-        <p className="mt-5 text-center text-[11px] text-[#6d7689]">{hotel.name} · {title} · {period} · {number} · {t("an activity record from the hotel system — facts, not a score")}</p>
+        <p className="mt-5 text-center text-[10px] text-[#9da3b0]">{hotel.name} · {title} · {period} · {number} · {t("an activity record from the hotel system — facts, not a score")}</p>
       </footer>
     </article>
   );
@@ -92,9 +94,9 @@ export async function Paper({ hotel, eyebrow, title, period, number, preparedAt,
 
 function SectionTitle({ title, sub }: { title: string; sub?: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-[#e2e0da] pb-2">
+    <div className="flex items-baseline justify-between gap-3 border-b border-[#eceef3] pb-2">
       <h3 className="font-display text-xl font-semibold tracking-tight">{title}</h3>
-      {sub && <p className="text-right text-[12px] text-[#6d7689]">{sub}</p>}
+      {sub && <p className="text-right text-[11px] text-[#9da3b0]">{sub}</p>}
     </div>
   );
 }
@@ -102,17 +104,17 @@ function SectionTitle({ title, sub }: { title: string; sub?: string }) {
 /** Who and when, at the top. */
 function Who({ name, role, dept, lines, chips }: { name: string; role: string; dept: string; lines: [string, string][]; chips?: string[] }) {
   return (
-    <section className="flex flex-wrap items-center gap-5 rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
-      <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#f3c278] text-xl font-bold text-[#141c2f]">{initials(name)}</span>
+    <section className="flex flex-wrap items-center gap-5 rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
+      <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[#ffbe6b] to-[#b0863a] text-xl font-bold text-[#141c2f]">{initials(name)}</span>
       <div className="min-w-[12rem] flex-1">
-        <p className="text-xs font-semibold text-[#8c591a]">{dept}</p>
+        <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#8c591a]">{dept}</p>
         <p className="font-display text-2xl font-semibold leading-tight">{name}</p>
-        <p className="text-sm text-[#565d6c]">{role}</p>
-        {chips && chips.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{chips.map((c) => <span key={c} className="rounded-md bg-[#f0eeea] px-2.5 py-0.5 text-[12px] font-semibold text-[#8a5212]">{c}</span>)}</p>}
+        <p className="text-sm text-[#6b7285]">{role}</p>
+        {chips && chips.length > 0 && <p className="mt-2 flex flex-wrap gap-1.5">{chips.map((c) => <span key={c} className="rounded-full bg-[#fdf0e6] px-2.5 py-0.5 text-[11px] font-semibold text-[#b45309]">{c}</span>)}</p>}
       </div>
       <dl className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
         {lines.map(([k, v]) => (
-          <div key={k}><dt className="text-xs text-[#6d7689]">{k}</dt><dd className="font-semibold tabular-nums">{v}</dd></div>
+          <div key={k}><dt className="text-[10.5px] uppercase tracking-[0.14em] text-[#9da3b0]">{k}</dt><dd className="font-semibold tabular-nums">{v}</dd></div>
         ))}
       </dl>
     </section>
@@ -121,47 +123,47 @@ function Who({ name, role, dept, lines, chips }: { name: string; role: string; d
 
 /** The big figures. */
 function Kpis({ facts, compare, t, tr }: { facts: (ShiftFact & { prev?: number })[]; compare?: string; t: T; tr: Tr }) {
-  if (!facts.length) return <p className="rounded-2xl bg-white px-4 py-6 text-center text-sm text-[#6d7689] ring-1 ring-[#e2e0da]">{t("No recorded activity in this time.")}</p>;
+  if (!facts.length) return <p className="rounded-2xl bg-white px-4 py-6 text-center text-sm text-[#9da3b0] ring-1 ring-[#eceef3]">{t("No recorded activity in this time.")}</p>;
   return (
     <section className="flex flex-wrap gap-3" data-break style={{ "--cols": facts.length <= 4 ? facts.length : Math.min(4, Math.ceil(facts.length / 2)) } as React.CSSProperties}>
       {facts.map((f, i) => {
         const Icon = iconFor(f.label);
         const delta = f.prev !== undefined && f.prev !== f.value ? f.value - f.prev : null;
         return (
-          <div key={f.label} className="min-w-0 grow basis-[calc(50%_-_0.75rem)] rounded-2xl bg-white p-4 ring-1 ring-[#e2e0da] sm:basis-[calc(33.34%_-_0.75rem)] lg:basis-[calc(100%/var(--cols)_-_0.75rem)]">
+          <div key={f.label} className="min-w-0 grow basis-[calc(50%_-_0.75rem)] rounded-2xl bg-white p-4 ring-1 ring-[#eceef3] sm:basis-[calc(33.34%_-_0.75rem)] lg:basis-[calc(100%/var(--cols)_-_0.75rem)]">
             <div className="flex items-center justify-between">
               <span className={cn("grid size-9 place-items-center rounded-xl", TONES[i % TONES.length])}><Icon className="size-[18px]" /></span>
-              {delta !== null && <span className={cn("rounded-md px-2 py-0.5 text-[11.5px] font-semibold tabular-nums", delta > 0 ? "bg-[#e6f4ee] text-[#1c5f40]" : "bg-[#eeedeb] text-[#565d6c]")}>{delta > 0 ? "+" : "−"}{f.money ? tzs(Math.abs(delta)) : num(Math.abs(Math.round(delta * 10) / 10))}</span>}
+              {delta !== null && <span className={cn("rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums", delta > 0 ? "bg-[#e6f4ee] text-[#047857]" : "bg-[#f3efe8] text-[#6b7285]")}>{delta > 0 ? "+" : "−"}{f.money ? tzs(Math.abs(delta)) : num(Math.abs(Math.round(delta * 10) / 10))}</span>}
             </div>
             <p className="mt-3 text-[26px] font-semibold leading-none tracking-tight tabular-nums [overflow-wrap:anywhere]">{f.money ? tzs(f.value) : num(f.value)}</p>
-            <p className="mt-1.5 text-[13px] leading-snug text-[#565d6c]">{tr(f.label)}</p>
-            {f.sub && <p className="text-[12px] text-[#6d7689]">{tr(f.sub)}</p>}
+            <p className="mt-1.5 text-[12px] leading-snug text-[#6b7285]">{tr(f.label)}</p>
+            {f.sub && <p className="text-[11px] text-[#9da3b0]">{tr(f.sub)}</p>}
           </div>
         );
       })}
-      {compare && <p className="basis-full text-[12px] text-[#6d7689]">{compare}</p>}
+      {compare && <p className="basis-full text-[11px] text-[#9da3b0]">{compare}</p>}
     </section>
   );
 }
 
 /** A clean bar chart (prints and becomes the PDF as it is). */
-function Bars({ title, sub, items, fmt = num, tone = "bg-[#cd933c]", t }: { title: string; sub?: string; items: { label: string; value: number; mark?: boolean }[]; fmt?: (n: number) => string; tone?: string; t: T }) {
+function Bars({ title, sub, items, fmt = num, tone = "bg-[#eab669]", t }: { title: string; sub?: string; items: { label: string; value: number; mark?: boolean }[]; fmt?: (n: number) => string; tone?: string; t: T }) {
   const max = Math.max(1, ...items.map((x) => x.value));
   const best = items.reduce((b, x) => (x.value > b.value ? x : b), items[0] ?? { value: 0, label: "" });
   return (
-    <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
-      <p className="text-sm font-semibold">{title}{sub && <span className="ml-1.5 font-normal text-[#6d7689]">· {sub}</span>}</p>
-      {items.every((x) => !x.value) ? <p className="mt-4 rounded-2xl bg-[#f0eeeb] px-4 py-8 text-center text-xs text-[#6d7689]">{t("Nothing in this time.")}</p> : (
+    <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
+      <p className="text-sm font-semibold">{title}{sub && <span className="ml-1.5 font-normal text-[#9da3b0]">· {sub}</span>}</p>
+      {items.every((x) => !x.value) ? <p className="mt-4 rounded-2xl bg-[#f6f1e7] px-4 py-8 text-center text-xs text-[#9da3b0]">{t("Nothing in this time.")}</p> : (
         <div className="mt-4 flex h-44 items-end gap-1 pt-5">
           {items.map((x, i) => (
             <div key={`${x.label}-${i}`} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
               <div className="relative flex w-full flex-1 items-end">
                 <div className={cn("relative w-full rounded-t-[4px]", x.value ? tone : "")} style={{ height: `${x.value ? Math.max(4, Math.round((x.value / max) * 100)) : 0}%` }}>
-                  {x === best && x.value > 0 && <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-[11.5px] font-semibold tabular-nums">{fmt(x.value)}</span>}
+                  {x === best && x.value > 0 && <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-[10.5px] font-semibold tabular-nums">{fmt(x.value)}</span>}
                 </div>
               </div>
-              <span className="h-px w-full bg-[#e2e0da]" />
-              <span className={cn("w-full truncate text-center text-[10.5px] tabular-nums", x.mark ? "font-semibold text-[#8c591a]" : "text-[#6d7689]")}>{x.label}</span>
+              <span className="h-px w-full bg-[#eceef3]" />
+              <span className={cn("w-full truncate text-center text-[9.5px] tabular-nums", x.mark ? "font-semibold text-[#8c591a]" : "text-[#9da3b0]")}>{x.label}</span>
             </div>
           ))}
         </div>
@@ -177,8 +179,8 @@ function HBars({ items, fmt }: { items: { label: string; value: number; sub?: st
     <ul className="space-y-2.5">
       {items.map((x, i) => (
         <li key={`${x.label}-${i}`}>
-          <p className="flex justify-between gap-3 text-sm"><span className="truncate">{x.label}{x.sub && <span className="ml-1 text-[12px] text-[#6d7689]">{x.sub}</span>}</span><span className="font-semibold tabular-nums">{fmt(x.value)}</span></p>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#eeedeb]"><div className="h-full rounded-full bg-[#cd933c]" style={{ width: `${Math.round((x.value / max) * 100)}%` }} /></div>
+          <p className="flex justify-between gap-3 text-sm"><span className="truncate">{x.label}{x.sub && <span className="ml-1 text-[11px] text-[#9da3b0]">{x.sub}</span>}</span><span className="font-semibold tabular-nums">{fmt(x.value)}</span></p>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#f3efe8]"><div className="h-full rounded-full bg-[#eab669]" style={{ width: `${Math.round((x.value / max) * 100)}%` }} /></div>
         </li>
       ))}
     </ul>
@@ -192,13 +194,13 @@ function Groups({ groups, t, tr }: { groups: ShiftReportData["groups"]; t: T; tr
       <SectionTitle title={t("The work in detail")} sub={t("Every figure counted from their own records")} />
       <div className="grid gap-3 md:grid-cols-2">
         {groups.map((g) => (
-          <div key={g.title} className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
+          <div key={g.title} className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
             <p className="text-sm font-semibold">{tr(g.title)}</p>
-            {g.subtitle && <p className="text-[12px] text-[#6d7689]">{tr(g.subtitle)}</p>}
-            <ul className="mt-3 divide-y divide-[#eeedeb]">
+            {g.subtitle && <p className="text-[11px] text-[#9da3b0]">{tr(g.subtitle)}</p>}
+            <ul className="mt-3 divide-y divide-[#f3efe8]">
               {g.facts.map((f) => (
                 <li key={f.label} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
-                  <span className="min-w-0">{tr(f.label)}{f.sub && <span className="block truncate text-[12px] text-[#6d7689]">{tr(f.sub)}</span>}</span>
+                  <span className="min-w-0">{tr(f.label)}{f.sub && <span className="block truncate text-[11px] text-[#9da3b0]">{tr(f.sub)}</span>}</span>
                   <span className="shrink-0 font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</span>
                 </li>
               ))}
@@ -217,18 +219,18 @@ function Money({ money, t, tr }: { money: ShiftReportData["money"]; t: T; tr: Tr
     <section className="space-y-3">
       <SectionTitle title={tr(money.title)} sub={tr(money.subtitle)} />
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="rounded-3xl bg-[#141c2f] p-5 text-white" data-break>
-          <p className="text-xs font-semibold text-[#f3c278]">{tr(main.label)}</p>
+        <div className="rounded-3xl bg-[#10172a] p-5 text-white" data-break>
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#ffbe6b]">{tr(main.label)}</p>
           <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums">{main.money ? tzs(main.value) : num(main.value)}</p>
           <ul className="mt-4 space-y-1.5 text-sm">
             {money.facts.filter((f) => f !== main).map((f) => (
-              <li key={f.label} className="flex justify-between gap-3 border-t border-white/10 pt-1.5"><span className="text-white/70">{tr(f.label)}{f.sub && <span className="block text-[12px] text-white/45">{tr(f.sub)}</span>}</span><span className="font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</span></li>
+              <li key={f.label} className="flex justify-between gap-3 border-t border-white/10 pt-1.5"><span className="text-white/70">{tr(f.label)}{f.sub && <span className="block text-[11px] text-white/45">{tr(f.sub)}</span>}</span><span className="font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</span></li>
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
           <p className="mb-3 text-sm font-semibold">{t("By how it was paid")}</p>
-          {money.byKind.length ? <HBars items={money.byKind.map((k) => ({ label: tr(k.name), value: k.amount }))} fmt={tzs} /> : <p className="rounded-2xl bg-[#f0eeeb] px-4 py-8 text-center text-xs text-[#6d7689]">{t("No payment recorded.")}</p>}
+          {money.byKind.length ? <HBars items={money.byKind.map((k) => ({ label: tr(k.name), value: k.amount }))} fmt={tzs} /> : <p className="rounded-2xl bg-[#f6f1e7] px-4 py-8 text-center text-xs text-[#9da3b0]">{t("No payment recorded.")}</p>}
         </div>
       </div>
     </section>
@@ -241,23 +243,23 @@ function Records({ tables, clock, day, t, tr }: { tables: ShiftRecordTable[]; cl
     <section className="space-y-3">
       <SectionTitle title={t("The records")} sub={t("Who, which room, how much — the lines behind the figures")} />
       {tables.map((tb) => (
-        <div key={tb.title} className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#e2e0da]" data-break>
+        <div key={tb.title} className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#eceef3]" data-break>
           <div className="flex items-baseline justify-between gap-2 px-5 pt-4">
             <p className="text-sm font-semibold">{tr(tb.title)}</p>
-            <p className="text-[12px] text-[#6d7689]">{t.plural(tb.rows.length + (tb.more ?? 0), "{n} line", "{n} lines")}{tb.subtitle ? ` · ${tr(tb.subtitle)}` : ""}</p>
+            <p className="text-[11px] text-[#9da3b0]">{t.plural(tb.rows.length + (tb.more ?? 0), "{n} line", "{n} lines")}{tb.subtitle ? ` · ${tr(tb.subtitle)}` : ""}</p>
           </div>
           <div className="report-scroll mt-2 overflow-x-auto">
             <table className="w-full min-w-[560px] text-sm">
-              <thead><tr className="border-y border-[#e2e0da] bg-[#f5f4f2] text-left text-xs text-[#6d7689]">
+              <thead><tr className="border-y border-[#eceef3] bg-[#faf6ef] text-left text-[10.5px] uppercase tracking-[0.12em] text-[#9da3b0]">
                 {tb.columns.map((c) => <th key={c.label} className={cn("px-5 py-2 font-semibold", c.align === "right" && "text-right")}>{tr(c.label)}</th>)}
               </tr></thead>
-              <tbody className="divide-y divide-[#eeedeb]">
+              <tbody className="divide-y divide-[#f3efe8]">
                 {tb.rows.map((row, i) => (
                   <tr key={i}>
                     {row.map((c, j) => {
                       const col = tb.columns[j];
                       const isTime = j === 0 && typeof c === "string" && /^\d{4}-\d{2}-\d{2}T/.test(c);
-                      return <td key={j} className={cn("px-5 py-2 align-top", col?.align === "right" && "text-right tabular-nums", isTime && "whitespace-nowrap tabular-nums text-[#565d6c]")}>
+                      return <td key={j} className={cn("px-5 py-2 align-top", col?.align === "right" && "text-right tabular-nums", isTime && "whitespace-nowrap tabular-nums text-[#6b7285]")}>
                         {isTime ? (tb.columns[0].label === "When" ? `${day(c as string)} ${clock(c as string)}` : clock(c as string)) : col?.money && typeof c === "number" ? num(c) : typeof c === "string" ? tr(c) : c ?? "—"}
                       </td>;
                     })}
@@ -266,7 +268,7 @@ function Records({ tables, clock, day, t, tr }: { tables: ShiftRecordTable[]; cl
               </tbody>
             </table>
           </div>
-          {!!tb.more && <p className="px-5 py-2 text-[12px] text-[#6d7689]">{tb.moreNote ? t("…and {n} more ({note}).", { n: num(tb.more), note: tr(tb.moreNote) }) : t("…and {n} more.", { n: num(tb.more) })}</p>}
+          {!!tb.more && <p className="px-5 py-2 text-[11px] text-[#9da3b0]">{tb.moreNote ? t("…and {n} more ({note}).", { n: num(tb.more), note: tr(tb.moreNote) }) : t("…and {n} more.", { n: num(tb.more) })}</p>}
         </div>
       ))}
     </section>
@@ -274,25 +276,25 @@ function Records({ tables, clock, day, t, tr }: { tables: ShiftRecordTable[]; cl
 }
 
 const AREA_TONE: Record<string, string> = {
-  Shift: "bg-[#171c29] text-white", "Front desk": "bg-[#e6f4ee] text-[#1c5f40]", Bookings: "bg-[#e8f1fb] text-[#194780]", Money: "bg-[#edebe7] text-[#8c591a]",
-  Restaurant: "bg-[#f0eeea] text-[#8a5212]", Orders: "bg-[#f0eeea] text-[#8a5212]", Requests: "bg-[#f1ebfb] text-[#5c3559]", Transport: "bg-[#fbe9ee] text-[#8f222f]",
+  Shift: "bg-[#172036] text-white", "Front desk": "bg-[#e6f4ee] text-[#047857]", Bookings: "bg-[#e8f1fb] text-[#0369a1]", Money: "bg-[#f6efe0] text-[#8c591a]",
+  Restaurant: "bg-[#fdf0e6] text-[#b45309]", Orders: "bg-[#fdf0e6] text-[#b45309]", Requests: "bg-[#f1ebfb] text-[#6d28d9]", Transport: "bg-[#fbe9ee] text-[#be123c]",
 };
 function Timeline({ items, clock, more, t, tr }: { items: ShiftReportData["timeline"]; clock: (iso: string) => string; more?: number; t: T; tr: Tr }) {
   if (!items.length) return null;
   return (
     <section className="space-y-3">
       <SectionTitle title={t("Timeline")} sub={t("Everything done in the system during the shift, in order")} />
-      <ol className="relative rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]">
-        <span aria-hidden className="absolute bottom-6 left-[5.35rem] top-6 w-px bg-[#e2e0da]" />
+      <ol className="relative rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]">
+        <span aria-hidden className="absolute bottom-6 left-[5.35rem] top-6 w-px bg-[#eceef3]" />
         {items.map((x, i) => (
           <li key={i} className="relative flex items-start gap-4 py-1.5" data-break>
-            <span className="w-14 shrink-0 pt-0.5 text-right text-xs font-semibold tabular-nums text-[#565d6c]">{clock(x.at)}</span>
-            <span className={cn("relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full ring-4 ring-white", x.area === "Shift" ? "bg-[#171c29]" : "bg-[#cd933c]")} />
+            <span className="w-14 shrink-0 pt-0.5 text-right text-xs font-semibold tabular-nums text-[#6b7285]">{clock(x.at)}</span>
+            <span className={cn("relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full ring-4 ring-white", x.area === "Shift" ? "bg-[#172036]" : "bg-[#eab669]")} />
             <span className="min-w-0 flex-1 text-sm leading-snug">{tr(x.text)}</span>
-            <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold", AREA_TONE[x.area] ?? "bg-[#eeedeb] text-[#565d6c]")}>{tr(x.area)}</span>
+            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", AREA_TONE[x.area] ?? "bg-[#f3efe8] text-[#6b7285]")}>{tr(x.area)}</span>
           </li>
         ))}
-        {!!more && <li className="pl-[6.5rem] pt-2 text-[12px] text-[#6d7689]">{t("…and {n} more (a very long shift — the first part is shown).", { n: num(more) })}</li>}
+        {!!more && <li className="pl-[6.5rem] pt-2 text-[11px] text-[#9da3b0]">{t("…and {n} more (a very long shift — the first part is shown).", { n: num(more) })}</li>}
       </ol>
     </section>
   );
@@ -319,9 +321,9 @@ export async function ShiftReportPaper({ d, hotel, number, preparedAt, preparedB
         chips={[d.shift.byManager && d.shift.closeReason ? t("Closed by a manager — {reason}", { reason: d.shift.closeReason }) : "", d.shift.replacement ? t("Covering — {reason}", { reason: d.shift.replacement }) : ""].filter(Boolean)} />
       <Kpis facts={d.headline ?? []} t={t} tr={tr} />
       {(d.handover?.length ?? 0) > 0 && (
-        <section className="rounded-3xl bg-[#f5f4f0] p-5 ring-1 ring-[#ebd6b6]" data-break>
-          <p className="flex items-center gap-2 text-xs font-semibold text-[#8a5212]"><ShieldAlert className="size-4" />{t("At the end of the shift")}</p>
-          <ul className="mt-2 space-y-1.5 text-sm">{d.handover.map((h) => <li key={h} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#8a5212]" />{tr(h)}</li>)}</ul>
+        <section className="rounded-3xl bg-[#fdf6ea] p-5 ring-1 ring-[#f0dcb8]" data-break>
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b45309]"><ShieldAlert className="size-4" />{t("At the end of the shift")}</p>
+          <ul className="mt-2 space-y-1.5 text-sm">{d.handover.map((h) => <li key={h} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#b45309]" />{tr(h)}</li>)}</ul>
         </section>
       )}
       {(d.hours?.length ?? 0) > 1 && <Bars title={t("How busy each hour was")} sub={t("actions in the system")} items={d.hours!.map((h) => ({ label: clock(h.at), value: h.count }))} t={t} />}
@@ -351,31 +353,31 @@ export async function PersonPeriodPaper({ d, hotel, number, preparedAt, timezone
         compare={d.kind === "WEEK" ? t("Small figures next to each number: the change against the week before.") : t("Small figures next to each number: the change against the month before.")} />
       <div className="grid gap-3 lg:grid-cols-2">
         <Bars title={t("Hours on shift")} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: Math.round(x.minutes / 6) / 10 }))} fmt={(n) => `${n}h`} t={t} />
-        <Bars title={tr(d.series.a)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.a }))} tone="bg-[#2f8a5f]" t={t} />
-        <Bars title={tr(d.series.b)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.b }))} tone="bg-[#5b88c0]" t={t} />
-        <Bars title={t("Money they recorded")} sub={t("TZS per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.money }))} fmt={(n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : num(n))} tone="bg-[#a47fa0]" t={t} />
+        <Bars title={tr(d.series.a)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.a }))} tone="bg-[#10b981]" t={t} />
+        <Bars title={tr(d.series.b)} sub={t("per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.b }))} tone="bg-[#38bdf8]" t={t} />
+        <Bars title={t("Money they recorded")} sub={t("TZS per day")} items={d.days.map((x) => ({ label: label(x.date), value: x.money }))} fmt={(n) => (n >= 1000 ? `${Math.round(n / 1000)}k` : num(n))} tone="bg-[#a78bfa]" t={t} />
       </div>
       <Groups groups={d.groups} t={t} tr={tr} />
       <Money money={d.money} t={t} tr={tr} />
       {d.shifts.length > 0 && (
         <section className="space-y-3">
           <SectionTitle title={t("The shifts")} sub={t("Each shift and its report")} />
-          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#e2e0da]" data-break>
+          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#eceef3]" data-break>
             <div className="report-scroll overflow-x-auto">
               <table className="w-full min-w-[620px] text-sm">
-                <thead><tr className="border-b border-[#e2e0da] bg-[#f5f4f2] text-left text-xs text-[#6d7689]">
+                <thead><tr className="border-b border-[#eceef3] bg-[#faf6ef] text-left text-[10.5px] uppercase tracking-[0.12em] text-[#9da3b0]">
                   <th className="px-5 py-2 font-semibold">{t.ctx("report", "Day")}</th><th className="px-3 py-2 font-semibold">{t("Hours")}</th><th className="px-3 py-2 text-right font-semibold">{t("On shift")}</th><th className="px-3 py-2 font-semibold">{t("Highlights")}</th><th className="px-5 py-2" />
                 </tr></thead>
-                <tbody className="divide-y divide-[#eeedeb]">
+                <tbody className="divide-y divide-[#f3efe8]">
                   {d.shifts.map((s) => {
                     const href = shiftHref?.(s.reportId ? s.id : s.id, !!s.reportId) ?? null;
                     return (
                       <tr key={s.id}>
                         <td className="whitespace-nowrap px-5 py-2 font-medium">{day(s.startedAt)}</td>
-                        <td className="whitespace-nowrap px-3 py-2 tabular-nums text-[#565d6c]">{clock(s.startedAt)} → {s.endedAt ? clock(s.endedAt) : t("open")}</td>
+                        <td className="whitespace-nowrap px-3 py-2 tabular-nums text-[#6b7285]">{clock(s.startedAt)} → {s.endedAt ? clock(s.endedAt) : t("open")}</td>
                         <td className="px-3 py-2 text-right font-semibold tabular-nums">{dur(s.minutes)}</td>
-                        <td className="px-3 py-2 text-[13px] text-[#565d6c]">{s.headline.length ? s.headline.map((f) => (f.money ? tzs(f.value) : t.locale === "en" ? `${num(f.value)} ${f.label.toLowerCase()}` : factLine(f, t))).join(" · ") : "—"}</td>
-                        <td className="px-5 py-2 text-right">{href && <Link href={href} className="inline-flex items-center gap-1 rounded-lg bg-[#edebe7] px-2 py-1 text-[12px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</Link>}</td>
+                        <td className="px-3 py-2 text-[12px] text-[#6b7285]">{s.headline.length ? s.headline.map((f) => (f.money ? tzs(f.value) : t.locale === "en" ? `${num(f.value)} ${f.label.toLowerCase()}` : factLine(f, t))).join(" · ") : "—"}</td>
+                        <td className="px-5 py-2 text-right">{href && <Link href={href} className="inline-flex items-center gap-1 rounded-lg bg-[#f6efe0] px-2 py-1 text-[11px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</Link>}</td>
                       </tr>
                     );
                   })}
@@ -423,45 +425,45 @@ function BusinessSection({ b, kind, live = false, t }: { b: BusinessPeriod; kind
       <SectionTitle title={t("The business")} sub={sub} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" data-break>
         {figures.map((f, i) => (
-          <div key={f.label} className={cn("rounded-2xl p-4", i === 0 ? "bg-[#141c2f] text-white" : "bg-white ring-1 ring-[#e2e0da]")}>
-            <span className={cn("grid size-9 place-items-center rounded-xl", i === 0 ? "bg-[#cd933c]/20 text-[#f3c278]" : TONES[i % TONES.length])}><f.icon className="size-[18px]" /></span>
+          <div key={f.label} className={cn("rounded-2xl p-4", i === 0 ? "bg-[#10172a] text-white" : "bg-white ring-1 ring-[#eceef3]")}>
+            <span className={cn("grid size-9 place-items-center rounded-xl", i === 0 ? "bg-[#eab669]/20 text-[#ffbe6b]" : TONES[i % TONES.length])}><f.icon className="size-[18px]" /></span>
             <p className="mt-3 text-[22px] font-semibold leading-none tracking-tight tabular-nums [overflow-wrap:anywhere] sm:text-[26px]">{f.value}</p>
-            <p className={cn("mt-1.5 text-[13px]", i === 0 ? "text-white/70" : "text-[#565d6c]")}>{f.label}</p>
-            {f.note && <p className={cn("text-[12px] tabular-nums", i === 0 ? "text-[#f3c278]/80" : "text-[#6d7689]")}>{f.note}</p>}
+            <p className={cn("mt-1.5 text-[12px]", i === 0 ? "text-white/70" : "text-[#6b7285]")}>{f.label}</p>
+            {f.note && <p className={cn("text-[11px] tabular-nums", i === 0 ? "text-[#ffbe6b]/80" : "text-[#9da3b0]")}>{f.note}</p>}
           </div>
         ))}
       </div>
       <div className="grid gap-3 lg:grid-cols-2">
         <Bars title={t("Income")} sub={t("TZS per day")} items={b.days.map((x) => ({ label: label(x.date), value: x.total }))} fmt={k} t={t} />
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
           <p className="mb-3 text-sm font-semibold">{t("Income by department")}</p>
-          {depts.length ? <HBars items={depts} fmt={tzs} /> : <p className="rounded-2xl bg-[#f0eeeb] px-4 py-8 text-center text-xs text-[#6d7689]">{t("No income recorded.")}</p>}
-          {(b.revenue.discounts > 0 || b.revenue.refunds > 0) && <p className="mt-3 text-[12px] text-[#6d7689]">{b.revenue.discounts > 0 && t("Room discounts given {amount}", { amount: tzs(b.revenue.discounts) })}{b.revenue.discounts > 0 && b.revenue.refunds > 0 && " · "}{b.revenue.refunds > 0 && t("refunds {amount}", { amount: tzs(b.revenue.refunds) })}</p>}
+          {depts.length ? <HBars items={depts} fmt={tzs} /> : <p className="rounded-2xl bg-[#f6f1e7] px-4 py-8 text-center text-xs text-[#9da3b0]">{t("No income recorded.")}</p>}
+          {(b.revenue.discounts > 0 || b.revenue.refunds > 0) && <p className="mt-3 text-[11px] text-[#9da3b0]">{b.revenue.discounts > 0 && t("Room discounts given {amount}", { amount: tzs(b.revenue.discounts) })}{b.revenue.discounts > 0 && b.revenue.refunds > 0 && " · "}{b.revenue.refunds > 0 && t("refunds {amount}", { amount: tzs(b.revenue.refunds) })}</p>}
         </div>
-        <Bars title={t("Occupancy")} sub={t("% of rooms, per night")} items={b.days.map((x) => ({ label: label(x.date), value: x.occupancy }))} fmt={(n) => `${n}%`} tone="bg-[#5b88c0]" t={t} />
-        <Bars title={t("Money received")} sub={t("TZS per day")} items={b.days.map((x) => ({ label: label(x.date), value: x.received }))} fmt={k} tone="bg-[#2f8a5f]" t={t} />
+        <Bars title={t("Occupancy")} sub={t("% of rooms, per night")} items={b.days.map((x) => ({ label: label(x.date), value: x.occupancy }))} fmt={(n) => `${n}%`} tone="bg-[#38bdf8]" t={t} />
+        <Bars title={t("Money received")} sub={t("TZS per day")} items={b.days.map((x) => ({ label: label(x.date), value: x.received }))} fmt={k} tone="bg-[#10b981]" t={t} />
       </div>
       <div className="grid gap-3 lg:grid-cols-3">
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
           <p className="text-sm font-semibold">{t("Rooms & guests")}</p>
-          <p className="mt-1 text-[12px] text-[#6d7689]">{t("{n} room nights of {total}", { n: num(b.rooms.roomNights), total: num(b.rooms.sellable) })}{b.rooms.adr ? ` · ${t("average rate {amount}", { amount: tzs(b.rooms.adr) })}` : ""}</p>
-          <ul className="mt-3 divide-y divide-[#eeedeb]">
+          <p className="mt-1 text-[11px] text-[#9da3b0]">{t("{n} room nights of {total}", { n: num(b.rooms.roomNights), total: num(b.rooms.sellable) })}{b.rooms.adr ? ` · ${t("average rate {amount}", { amount: tzs(b.rooms.adr) })}` : ""}</p>
+          <ul className="mt-3 divide-y divide-[#f3efe8]">
             {guests.map(([l, v]) => <li key={l} className="flex justify-between py-1.5 text-sm"><span>{l}</span><span className="font-semibold tabular-nums">{num(v)}</span></li>)}
           </ul>
         </div>
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
           <p className="text-sm font-semibold">{t("Restaurant & bar")}</p>
-          <p className="mt-1 text-[12px] text-[#6d7689]">{t("{n} orders", { n: num(b.restaurant.orders) })} · {tzs(b.restaurant.sales)}{b.restaurant.averageOrder ? ` · ${t("average {amount}", { amount: tzs(b.restaurant.averageOrder) })}` : ""}</p>
+          <p className="mt-1 text-[11px] text-[#9da3b0]">{t("{n} orders", { n: num(b.restaurant.orders) })} · {tzs(b.restaurant.sales)}{b.restaurant.averageOrder ? ` · ${t("average {amount}", { amount: tzs(b.restaurant.averageOrder) })}` : ""}</p>
           {b.restaurant.best.length ? (
             <ol className="mt-3 space-y-1.5">
-              {b.restaurant.best.map((x, i) => <li key={x.name} className="flex items-baseline gap-2 text-sm"><span className="w-4 shrink-0 text-[12px] font-semibold text-[#6d7689]">{i + 1}</span><span className="min-w-0 flex-1 truncate">{t(x.name)} <span className="text-[12px] text-[#6d7689]">×{num(x.quantity)}</span></span><span className="font-semibold tabular-nums">{num(x.amount)}</span></li>)}
+              {b.restaurant.best.map((x, i) => <li key={x.name} className="flex items-baseline gap-2 text-sm"><span className="w-4 shrink-0 text-[11px] font-semibold text-[#9da3b0]">{i + 1}</span><span className="min-w-0 flex-1 truncate">{t(x.name)} <span className="text-[11px] text-[#9da3b0]">×{num(x.quantity)}</span></span><span className="font-semibold tabular-nums">{num(x.amount)}</span></li>)}
             </ol>
-          ) : <p className="mt-3 rounded-2xl bg-[#f0eeeb] px-4 py-6 text-center text-xs text-[#6d7689]">{t("No orders.")}</p>}
+          ) : <p className="mt-3 rounded-2xl bg-[#f6f1e7] px-4 py-6 text-center text-xs text-[#9da3b0]">{t("No orders.")}</p>}
         </div>
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
           <p className="text-sm font-semibold">{t("Expenses")}</p>
-          <p className="mt-1 text-[12px] text-[#6d7689]">{tzs(b.expenses)} · {t("owed to the hotel today {amount}", { amount: tzs(b.outstanding) })}</p>
-          <div className="mt-3">{b.expensesByCategory.length ? <HBars items={b.expensesByCategory.map((c) => ({ label: t(c.name), value: c.amount }))} fmt={(n) => num(n)} /> : <p className="rounded-2xl bg-[#f0eeeb] px-4 py-6 text-center text-xs text-[#6d7689]">{t("No expenses.")}</p>}</div>
+          <p className="mt-1 text-[11px] text-[#9da3b0]">{tzs(b.expenses)} · {t("owed to the hotel today {amount}", { amount: tzs(b.outstanding) })}</p>
+          <div className="mt-3">{b.expensesByCategory.length ? <HBars items={b.expensesByCategory.map((c) => ({ label: t(c.name), value: c.amount }))} fmt={(n) => num(n)} /> : <p className="rounded-2xl bg-[#f6f1e7] px-4 py-6 text-center text-xs text-[#9da3b0]">{t("No expenses.")}</p>}</div>
         </div>
       </div>
     </section>
@@ -484,17 +486,17 @@ export async function TeamPeriodPaper({ d, hotel, number, preparedAt, personHref
         {[[Users, t("People who worked"), num(d.people.length)], [Clock, t("Shifts"), num(d.people.reduce((sum, p) => sum + p.shifts, 0))], [Clock, t("Hours on shift"), dur(hours)], [CalendarCheck, t("Reception · Restaurant"), `${dept("RECEPTION").length} · ${dept("RESTAURANT").length}`]].map(([Icon, label, value], i) => {
           const I = Icon as LucideIcon;
           return (
-            <div key={label as string} className="rounded-2xl bg-white p-4 ring-1 ring-[#e2e0da]">
+            <div key={label as string} className="rounded-2xl bg-white p-4 ring-1 ring-[#eceef3]">
               <span className={cn("grid size-9 place-items-center rounded-xl", TONES[i])}><I className="size-[18px]" /></span>
               <p className="mt-3 text-[26px] font-semibold leading-none tabular-nums">{value as string}</p>
-              <p className="mt-1.5 text-[13px] text-[#565d6c]">{label as string}</p>
+              <p className="mt-1.5 text-[12px] text-[#6b7285]">{label as string}</p>
             </div>
           );
         })}
       </section>
       {d.people.length > 0 && (
-        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da]" data-break>
-          <p className="mb-3 text-sm font-semibold">{t("Hours on shift")} <span className="font-normal text-[#6d7689]">· {t("by person")}</span></p>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#eceef3]" data-break>
+          <p className="mb-3 text-sm font-semibold">{t("Hours on shift")} <span className="font-normal text-[#9da3b0]">· {t("by person")}</span></p>
           <HBars items={d.people.map((p) => ({ label: p.name, value: Math.round(p.minutes / 6) / 10, sub: p.department === "RECEPTION" ? t("Reception") : t("Restaurant") }))} fmt={(n) => `${n}h`} />
         </div>
       )}
@@ -503,15 +505,15 @@ export async function TeamPeriodPaper({ d, hotel, number, preparedAt, personHref
           <SectionTitle title={k === "RECEPTION" ? t("Reception") : t("Restaurant & bar")} sub={t("Each person's own report is one tap away")} />
           <div className="grid gap-3 md:grid-cols-2">
             {dept(k).map((p) => (
-              <Link key={p.userId} href={personHref(p)} className="block rounded-3xl bg-white p-5 ring-1 ring-[#e2e0da] transition hover:ring-[#cd933c]" data-break>
+              <Link key={p.userId} href={personHref(p)} className="block rounded-3xl bg-white p-5 ring-1 ring-[#eceef3] transition hover:ring-[#eab669]" data-break>
                 <div className="flex items-center gap-3">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#f3c278] text-sm font-bold text-[#141c2f]">{initials(p.name)}</span>
-                  <div className="min-w-0 flex-1 leading-tight"><p className="truncate font-semibold">{p.name}</p><p className="text-[12px] text-[#6d7689]">{tr(p.role)} · {t.plural(p.shifts, "{n} shift", "{n} shifts")} · {dur(p.minutes)}</p></div>
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#edebe7] px-2 py-1 text-[12px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-linear-to-br from-[#ffbe6b] to-[#b0863a] text-sm font-bold text-[#141c2f]">{initials(p.name)}</span>
+                  <div className="min-w-0 flex-1 leading-tight"><p className="truncate font-semibold">{p.name}</p><p className="text-[11px] text-[#9da3b0]">{tr(p.role)} · {t.plural(p.shifts, "{n} shift", "{n} shifts")} · {dur(p.minutes)}</p></div>
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-[#f6efe0] px-2 py-1 text-[11px] font-semibold text-[#8c591a]"><FileText className="size-3" />{t("Report")}</span>
                 </div>
                 {p.headline.length > 0 && (
                   <ul className="mt-3 grid grid-cols-2 gap-2">
-                    {p.headline.map((f) => <li key={f.label} className="rounded-xl bg-[#f5f4f2] px-3 py-2"><p className="text-base font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</p><p className="text-[12px] leading-snug text-[#565d6c]">{tr(f.label)}</p></li>)}
+                    {p.headline.map((f) => <li key={f.label} className="rounded-xl bg-[#faf6ef] px-3 py-2"><p className="text-base font-semibold tabular-nums">{f.money ? tzs(f.value) : num(f.value)}</p><p className="text-[11px] leading-snug text-[#6b7285]">{tr(f.label)}</p></li>)}
                   </ul>
                 )}
               </Link>
@@ -519,7 +521,7 @@ export async function TeamPeriodPaper({ d, hotel, number, preparedAt, personHref
           </div>
         </section>
       ))}
-      {d.people.length === 0 && <p className="rounded-2xl bg-white px-4 py-8 text-center text-sm text-[#6d7689] ring-1 ring-[#e2e0da]">{t("No shift was worked in this time.")}</p>}
+      {d.people.length === 0 && <p className="rounded-2xl bg-white px-4 py-8 text-center text-sm text-[#9da3b0] ring-1 ring-[#eceef3]">{t("No shift was worked in this time.")}</p>}
     </Paper>
   );
 }

@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = "force-dynamic";
 
-const svg = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0a0e19", light: "#00000000" } }); // H: the logo in the middle never stops it scanning
+const svg = (url: string) => QRCode.toString(url, { type: "svg", margin: 0, errorCorrectionLevel: "H", color: { dark: "#0b1026", light: "#00000000" } }); // H: the logo in the middle never stops it scanning
 
 /**
  * A permanent QR card for every room (and the meeting room), plus the public menu QR.

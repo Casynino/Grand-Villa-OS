@@ -43,7 +43,7 @@ export function MenuOrder({ menu, picks, onChange, extraLine }: {
               ) : <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted"><Plus className="size-4 text-muted-foreground" /></span>}
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate text-sm font-medium">{t(p.item.name)}</span>
-                <span className="block text-[12px] tabular-nums text-muted-foreground">{t("{amount} each", { amount: formatTZS(p.item.price) })}</span>
+                <span className="block text-[11px] tabular-nums text-muted-foreground">{t("{amount} each", { amount: formatTZS(p.item.price) })}</span>
               </span>
               <div className="flex h-7 items-center rounded-lg border border-border bg-card">
                 <button type="button" className="px-1.5" onClick={() => setQty(p.item.id, p.qty - 1)} aria-label={t("One less {item}", { item: t(p.item.name) })}>−</button>
@@ -51,7 +51,7 @@ export function MenuOrder({ menu, picks, onChange, extraLine }: {
                 <button type="button" className="px-1.5 disabled:opacity-30" disabled={p.qty >= 99} onClick={() => setQty(p.item.id, p.qty + 1)} aria-label={t("One more {item}", { item: t(p.item.name) })}>+</button>
               </div>
               <span className="w-24 text-right text-sm font-semibold tabular-nums">{formatTZS(p.qty * p.item.price)}</span>
-              <button type="button" aria-label={t("Remove {item}", { item: t(p.item.name) })} onClick={() => setQty(p.item.id, 0)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><Trash2 className="size-4" /></button>
+              <button type="button" aria-label={t("Remove {item}", { item: t(p.item.name) })} onClick={() => setQty(p.item.id, 0)} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><Trash2 className="size-4" /></button>
             </li>
           ))}
           {extraLine && extraLine.amount > 0 && <li className="flex justify-between px-3 py-2 text-xs"><span className="text-muted-foreground">{t(extraLine.label)}</span><span className="tabular-nums">{formatTZS(extraLine.amount)}</span></li>}

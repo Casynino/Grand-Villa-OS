@@ -80,14 +80,14 @@ export function EditRequest({ r, mode, groups, pics, onDone, onCancel }: {
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-2">
         <button type="button" onClick={() => setUrgent((u) => !u)} aria-pressed={urgent}
-          className={cn("flex h-10 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold", urgent ? "border-rose-500 bg-rose-500/10 text-rose-700" : "border-border text-muted-foreground")}>
+          className={cn("flex h-10 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold", urgent ? "border-rose-500 bg-rose-500/10 text-rose-600 dark:text-rose-300" : "border-border text-muted-foreground")}>
           <Flame className="size-4" />{urgent ? t("Urgent") : t("Not urgent")}
         </button>
         <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder={t("A note")} className="h-10 w-full rounded-xl border border-border bg-background px-3 text-base sm:text-sm" />
       </div>
       {mode === "review" && (
         <label className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/[0.06] px-3">
-          <MessageSquareText className="size-4 shrink-0 text-amber-700" />
+          <MessageSquareText className="size-4 shrink-0 text-amber-500" />
           <input value={why} onChange={(e) => setWhy(e.target.value)} maxLength={300} placeholder={t("Why do you change it? e.g. We still have 10 kg in the store")}
             className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/80 sm:text-sm" />
         </label>

@@ -6,5 +6,5 @@
 /** Read by the staff shell so a folded sidebar is folded on the first paint (no opening and snapping shut). */
 export const SIDEBAR_COOKIE = "gvh.sidebar";
 
-/** The room the page leaves for the side menu on a computer: open, and folded to the icon rail. */
-export const SIDEBAR_ROOM = { open: "16rem", rail: "4.75rem" } as const;
+/** The room the page leaves for the floating panel on a computer: open, and folded to the icon rail. */
+export const SIDEBAR_ROOM = { open: "15.5rem", rail: "5.9rem" } as const;

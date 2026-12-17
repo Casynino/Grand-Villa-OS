@@ -30,13 +30,13 @@ export default async function DailyReportsPage() {
 
       {/* How it works, and today's */}
       <section className="flex flex-wrap items-center gap-3 rounded-3xl border border-border/70 bg-card px-4 py-3.5 sm:px-5">
-        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.16)] text-(--staff-gold)"><Clock9 className="size-5" /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.16)] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.11_82)]"><Clock9 className="size-5" /></span>
         <div className="min-w-[12rem] flex-1 text-sm sm:min-w-0">
           <p className="font-semibold">{t("Made automatically at 07:00, every day")}</p>
           <p className="text-xs text-muted-foreground">{t("Nobody needs to make it: the system builds the day's report (hotel day 04:00 → 04:00), keeps it here and sends the summary to the Boss.")}</p>
         </div>
-        <Link href="/staff/reports/room" className="rounded-md border border-border px-3 py-1 text-[12px] font-semibold hover:bg-muted">Daily room reports</Link>
-        <span className={cn("rounded-md px-2.5 py-1 text-[12px] font-semibold", todays ? "bg-emerald-500/15 text-emerald-700" : "bg-muted text-muted-foreground")}>{todays ? t("Today's report is ready") : t("Today's comes at 07:00")}</span>
+        <Link href="/staff/reports/room" className="rounded-full border border-border px-3 py-1 text-[11px] font-semibold hover:bg-muted">Daily room reports</Link>
+        <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-semibold", todays ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-muted text-muted-foreground")}>{todays ? t("Today's report is ready") : t("Today's comes at 07:00")}</span>
       </section>
 
       {reports.length === 0 ? (
@@ -53,15 +53,15 @@ export default async function DailyReportsPage() {
               <li key={r.id}>
                 <Link href={`/staff/reports/daily/${r.id}`} className="grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/40 sm:grid-cols-[3.25rem_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] sm:px-5">
                   <span className="grid h-12 place-items-center rounded-2xl bg-muted/60 text-center leading-none">
-                    <span><span className="block text-[11px] uppercase text-muted-foreground">{new Date(`${date}T00:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" })}</span><span className="text-lg font-semibold tabular-nums">{Number(date.slice(8))}</span></span>
+                    <span><span className="block text-[10px] uppercase text-muted-foreground">{new Date(`${date}T00:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" })}</span><span className="text-lg font-semibold tabular-nums">{Number(date.slice(8))}</span></span>
                   </span>
                   <span className="min-w-0 leading-tight">
-                    <span className="block font-medium tabular-nums">{t.locale === "en" ? formatShortDate(date) : t.shortDate(date)}{r.version > 1 && <span className="ml-1.5 rounded-full bg-muted px-1.5 text-[11px] font-semibold text-muted-foreground">v{r.version}</span>}</span>
+                    <span className="block font-medium tabular-nums">{t.locale === "en" ? formatShortDate(date) : t.shortDate(date)}{r.version > 1 && <span className="ml-1.5 rounded-full bg-muted px-1.5 text-[10px] font-semibold text-muted-foreground">v{r.version}</span>}</span>
                     <span className="block truncate text-xs text-muted-foreground">{r.automatic ? t("Automatic") : r.generatedBy} · {t.locale === "en" ? formatDateTime(r.generatedAt) : t.dateTime(r.generatedAt)}</span>
                   </span>
-                  <span className="hidden min-w-0 leading-tight sm:block"><span className="block text-[12px] text-muted-foreground">{t("Revenue")}</span><span className="font-semibold tabular-nums">{formatTZS(d.revenue.total)}</span></span>
-                  <span className="hidden min-w-0 leading-tight sm:block"><span className="block text-[12px] text-muted-foreground">{t("Collected")}</span><span className="font-semibold tabular-nums text-emerald-700">{formatTZS(d.money.collected)}</span></span>
-                  <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[12px] font-semibold", sent ? "bg-emerald-500/15 text-emerald-700" : failed ? "bg-rose-500/15 text-rose-700" : "bg-muted text-muted-foreground")}>{sent ? t("Sent") : failed ? t("Failed") : t("Not sent")}</span>
+                  <span className="hidden min-w-0 leading-tight sm:block"><span className="block text-[11px] text-muted-foreground">{t("Revenue")}</span><span className="font-semibold tabular-nums">{formatTZS(d.revenue.total)}</span></span>
+                  <span className="hidden min-w-0 leading-tight sm:block"><span className="block text-[11px] text-muted-foreground">{t("Collected")}</span><span className="font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">{formatTZS(d.money.collected)}</span></span>
+                  <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", sent ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : failed ? "bg-rose-500/15 text-rose-600 dark:text-rose-400" : "bg-muted text-muted-foreground")}>{sent ? t("Sent") : failed ? t("Failed") : t("Not sent")}</span>
                 </Link>
               </li>
             );

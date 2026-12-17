@@ -26,11 +26,11 @@ export function PersonRow({ p, onChange, onRemove, label, autoFocus }: {
   return (
     <div className="grid grid-cols-[1fr_auto] gap-1.5 @[34rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_9rem_auto]">
       <Input autoFocus={autoFocus} value={p.fullName} onChange={(e) => onChange({ ...p, fullName: e.target.value })} placeholder={t("Full name")} aria-label={t("{label} — name", { label })} className="h-10 rounded-xl" />
-      <button type="button" aria-label={t("Remove {label}", { label })} onClick={onRemove} disabled={!onRemove} className="grid size-10 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-rose-700 disabled:invisible @[34rem]:order-last"><X className="size-4" /></button>
+      <button type="button" aria-label={t("Remove {label}", { label })} onClick={onRemove} disabled={!onRemove} className="grid size-10 place-items-center rounded-xl text-muted-foreground hover:bg-muted hover:text-rose-600 disabled:invisible @[34rem]:order-last"><X className="size-4" /></button>
       <div className="col-span-2 grid grid-cols-2 gap-1.5 @[24rem]:grid-cols-[minmax(0,1fr)_9rem] @[34rem]:contents">
         <Input value={p.phone} onChange={(e) => onChange({ ...p, phone: e.target.value })} placeholder={t("Phone")} inputMode="tel" aria-label={t("{label} — phone", { label })} className="col-span-2 h-10 rounded-xl @[24rem]:col-span-1" />
         <select value={p.idType} onChange={(e) => onChange({ ...p, idType: e.target.value })} aria-label={t("{label} — ID type (optional)", { label })}
-          className="h-10 min-w-0 rounded-xl border border-input bg-transparent px-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
+          className="h-10 min-w-0 rounded-xl border border-input bg-transparent px-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50 dark:bg-input/30">
           <option value="">{t("ID (optional)")}</option>
           {ID_TYPES.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
         </select>
@@ -81,7 +81,7 @@ export function QuickCompanyForm({ onSaved, onCancel, initialName = "", kind: in
         <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("Kind of account")}>
           {GROUP_TYPES.map(({ v, label, icon: I }) => (
             <button key={v} type="button" role="radio" aria-checked={kind === v} onClick={() => setKind(v)}
-              className={cn("inline-flex items-center gap-1 rounded-md border px-3 py-1 text-xs font-medium transition-colors", kind === v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
+              className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors", kind === v ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted")}>
               <I className="size-3.5" />{t(label)}
             </button>
           ))}

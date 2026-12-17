@@ -32,7 +32,7 @@ export function WelcomeCardActions({ fileName }: { fileName: string }) {
     setBusy("image");
     try {
       // JPEG keeps the file small for WhatsApp (a PNG of the photo is several MB).
-      save(await toJpeg(node, { ...options, quality: 0.92, backgroundColor: "#f8f6f3" }), `${fileName}.jpg`);
+      save(await toJpeg(node, { ...options, quality: 0.92, backgroundColor: "#0b1026" }), `${fileName}.jpg`);
     } catch {
       toast.error(t("Could not make the image — try again."));
     } finally { setBusy(null); }

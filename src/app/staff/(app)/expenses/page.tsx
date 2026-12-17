@@ -25,11 +25,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 const PAGE = 40;
 const STATUS = {
-  RECORDED: { label: msg("Paid"), cls: "border-emerald-500/40 text-emerald-700" },
-  APPROVED: { label: msg("Paid · approved"), cls: "border-emerald-500/40 text-emerald-700" },
-  PENDING_APPROVAL: { label: msg("Waiting approval"), cls: "border-amber-500/50 text-amber-700" },
-  CORRECTION_REQUESTED: { label: msg("Needs correction"), cls: "border-amber-500/50 text-amber-700" },
-  REJECTED: { label: msg("Rejected"), cls: "border-rose-500/40 text-rose-700" },
+  RECORDED: { label: msg("Paid"), cls: "border-emerald-500/40 text-emerald-700 dark:text-emerald-300" },
+  APPROVED: { label: msg("Paid · approved"), cls: "border-emerald-500/40 text-emerald-700 dark:text-emerald-300" },
+  PENDING_APPROVAL: { label: msg("Waiting approval"), cls: "border-amber-500/50 text-amber-700 dark:text-amber-300" },
+  CORRECTION_REQUESTED: { label: msg("Needs correction"), cls: "border-amber-500/50 text-amber-700 dark:text-amber-300" },
+  REJECTED: { label: msg("Rejected"), cls: "border-rose-500/40 text-rose-700 dark:text-rose-300" },
   VOIDED: { label: msg("Cancelled"), cls: "border-border text-muted-foreground" },
 } as const;
 
@@ -129,7 +129,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
       <section className="rounded-3xl border border-border/70 bg-card p-4">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div><p className="font-semibold">{t("Monthly bills")}</p><p className="text-xs text-muted-foreground">{t("{month} · fixed costs paid every month", { month: monthName })}</p></div>
-          <span className="shrink-0 rounded-md bg-muted px-2.5 py-1 text-xs font-semibold tabular-nums">{t("{paid}/{total} paid", { paid: billsPaid, total: bills.length })}</span>
+          <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold tabular-nums">{t("{paid}/{total} paid", { paid: billsPaid, total: bills.length })}</span>
         </div>
         <span className="mb-3 block h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-emerald-500" style={{ width: `${bills.length ? (billsPaid / bills.length) * 100 : 0}%` }} /></span>
         {(() => {
@@ -137,7 +137,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
           const sorted = [...bills].sort((a, b) => Number(!!b.paid) - Number(!!a.paid));
           const row = (b: (typeof bills)[number]) => (
             <li key={b.id} className="flex items-center justify-between gap-2 rounded-lg px-1 py-1.5 text-sm">
-              <span className="flex min-w-0 items-center gap-2">{b.paid ? <CheckCircle2 className="size-4 shrink-0 text-emerald-700" /> : <Circle className="size-4 shrink-0 text-muted-foreground/50" />}<span className={cn("truncate", !b.paid && "text-muted-foreground")}>{t(b.name)}</span></span>
+              <span className="flex min-w-0 items-center gap-2">{b.paid ? <CheckCircle2 className="size-4 shrink-0 text-emerald-600" /> : <Circle className="size-4 shrink-0 text-muted-foreground/50" />}<span className={cn("truncate", !b.paid && "text-muted-foreground")}>{t(b.name)}</span></span>
               <span className={cn("shrink-0 text-xs tabular-nums", b.paid ? "font-semibold" : "text-muted-foreground/70")}>{b.paid ? formatTZS(b.paid) : t("not yet")}</span>
             </li>
           );
@@ -199,20 +199,20 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
+        <div className="relative overflow-hidden rounded-3xl border border-rose-500/30 bg-linear-to-br from-rose-500/[0.12] to-card p-5 col-span-2 flex flex-wrap items-end justify-between gap-4 sm:col-span-3 lg:col-span-5">
           <div>
-            <p className="text-xs font-semibold text-muted-foreground">{t("Money spent")}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Money spent")}</p>
             <p className="mt-2 text-3xl font-semibold tabular-nums tracking-tight">{formatTZS(totalSpent)}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               {t.plural(all._count, "{n} expense", "{n} expenses")}
-              {pending._count > 0 && <> · <Link href={link({ status: status === "PENDING_APPROVAL" ? "" : "PENDING_APPROVAL" })} className="font-semibold text-amber-700 hover:underline">{t("{n} waiting approval ({amount})", { n: pending._count, amount: formatTZS(pending._sum.amount ?? 0) })}</Link></>}
+              {pending._count > 0 && <> · <Link href={link({ status: status === "PENDING_APPROVAL" ? "" : "PENDING_APPROVAL" })} className="font-semibold text-amber-600 hover:underline dark:text-amber-400">{t("{n} waiting approval ({amount})", { n: pending._count, amount: formatTZS(pending._sum.amount ?? 0) })}</Link></>}
               {cancelled._count > 0 && <> · <Link href={link({ status: status === "VOIDED" ? "" : "VOIDED" })} className="hover:underline">{t("{n} cancelled", { n: cancelled._count })}</Link></>}
             </p>
           </div>
           {spentBy.length > 0 && (
             <div className="flex max-w-2xl flex-wrap justify-end gap-1.5">
               {spentBy.map((a) => (
-                <Link key={a.id} href={link({ account: accountId === a.id ? "" : a.id })} className={cn("rounded-md border px-2.5 py-1 text-[12px] font-medium tabular-nums transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border/80 bg-background/50 hover:bg-muted")}>
+                <Link key={a.id} href={link({ account: accountId === a.id ? "" : a.id })} className={cn("rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition", accountId === a.id ? "border-foreground bg-foreground text-background" : "border-border/80 bg-background/50 hover:bg-muted")}>
                   {t(a.name)} · {a.amount.toLocaleString("en-US")}
                 </Link>
               ))}
@@ -223,7 +223,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
           const look = expenseLook(catIcon.get(c.categoryId));
           return (
             <Link key={c.categoryId} href={link({ category: categoryId === c.categoryId ? "" : c.categoryId })}
-              className={cn("rounded-3xl border bg-card p-4 transition hover:border-foreground/25", categoryId === c.categoryId ? "border-foreground/40 ring-1 ring-foreground/20" : "border-border/70")}>
+              className={cn("rounded-3xl border bg-card p-4 transition hover:-translate-y-0.5 hover:border-foreground/25", categoryId === c.categoryId ? "border-foreground/40 ring-1 ring-foreground/20" : "border-border/70")}>
               <span className={cn("grid size-9 place-items-center rounded-xl", look.tone)}><look.icon className="size-4" /></span>
               <p className="mt-3 truncate text-xs text-muted-foreground">{t(catName.get(c.categoryId) ?? "")}</p>
               <p className="mt-0.5 whitespace-nowrap text-base font-semibold tabular-nums">{formatTZS(c._sum.amount ?? 0)}</p>
@@ -293,16 +293,16 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
                       const chips: { label: string; tone: string; text: string }[] = [];
                       if (e.status === "VOIDED") {
                         const replaced = e.voidReason?.startsWith("Corrected:");
-                        chips.push({ label: replaced ? t("Replaced") : t("Cancelled"), tone: "bg-rose-500/12 text-rose-700", text: `${replaced ? t("corrected by {name}", { name: v?.actor.fullName ?? "—" }) : t("cancelled by {name}", { name: v?.actor.fullName ?? "—" })}${v ? `, ${when(v.createdAt)}` : ""} — ${(e.voidReason ?? "").replace(/^Corrected:\s*/, "")}` });
+                        chips.push({ label: replaced ? t("Replaced") : t("Cancelled"), tone: "bg-rose-500/12 text-rose-700 dark:text-rose-300", text: `${replaced ? t("corrected by {name}", { name: v?.actor.fullName ?? "—" }) : t("cancelled by {name}", { name: v?.actor.fullName ?? "—" })}${v ? `, ${when(v.createdAt)}` : ""} — ${(e.voidReason ?? "").replace(/^Corrected:\s*/, "")}` });
                       }
-                      if (orig) chips.push({ label: t("Corrected"), tone: "bg-violet-500/12 text-violet-700", text: `${t("replaces {number}", { number: orig.number ?? t("an older line") })}${orig.amount !== e.amount ? ` ${t("(was {amount})", { amount: formatTZS(orig.amount) })}` : ""} · ${t("by {name}", { name: voidOf.get(orig.id)?.actor.fullName ?? "—" })}, ${when(e.createdAt)}` });
-                      if (ed) chips.push({ label: ed.count > 1 ? t("Edited ×{n}", { n: ed.count }) : t("Edited"), tone: "bg-amber-500/12 text-amber-700", text: `${t("last by {name}", { name: ed.by ?? "—" })}, ${when(ed.at)}` });
+                      if (orig) chips.push({ label: t("Corrected"), tone: "bg-violet-500/12 text-violet-700 dark:text-violet-300", text: `${t("replaces {number}", { number: orig.number ?? t("an older line") })}${orig.amount !== e.amount ? ` ${t("(was {amount})", { amount: formatTZS(orig.amount) })}` : ""} · ${t("by {name}", { name: voidOf.get(orig.id)?.actor.fullName ?? "—" })}, ${when(e.createdAt)}` });
+                      if (ed) chips.push({ label: ed.count > 1 ? t("Edited ×{n}", { n: ed.count }) : t("Edited"), tone: "bg-amber-500/12 text-amber-700 dark:text-amber-300", text: `${t("last by {name}", { name: ed.by ?? "—" })}, ${when(ed.at)}` });
                       if (!chips.length) return null;
                       return (
                         <div className="mt-1.5 flex flex-col gap-1">
                           {chips.map((c) => (
                             <p key={c.label} className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                              <span className={cn("shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold", c.tone)}>{c.label}</span>
+                              <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", c.tone)}>{c.label}</span>
                               <span className="truncate">{c.text}</span>
                               {historyHref && <Link href={historyHref} className="shrink-0 font-medium text-foreground/70 underline-offset-2 hover:underline">{t("history")}</Link>}
                             </p>
@@ -313,7 +313,7 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/staff/e
                   </div>
                   <span className={cn("shrink-0 text-right text-[15px] font-semibold tabular-nums sm:order-last sm:min-w-28", off && "line-through")}>{formatTZS(e.amount)}</span>
                   <div className="flex w-full flex-wrap items-center gap-1.5 pl-[52px] empty:hidden sm:w-auto sm:pl-0">
-                    {e.status !== "RECORDED" && <span className={cn("rounded-md border px-2 py-0.5 text-[12px] font-medium", st.cls)}>{t(st.label)}</span>}
+                    {e.status !== "RECORDED" && <span className={cn("rounded-full border px-2 py-0.5 text-[11px] font-medium", st.cls)}>{t(st.label)}</span>}
                     {e.receiptUrl && (!purchase || seesPurchaseReceipt) && <a href={e.receiptUrl} target="_blank" rel="noreferrer" title={t("Receipt")} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted"><Paperclip className="size-3.5" /></a>}
                     {purchase ? <PurchaseChip purchase={purchase} /> : <>
                       {e.status === "PENDING_APPROVAL" && can(user, "expenses.approve") && (e.createdById !== user.id || user.roleCode === "OWNER") && <ApproveButtons expenseId={e.id} />}

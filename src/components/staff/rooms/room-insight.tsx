@@ -40,12 +40,13 @@ export const useMeetingInsight = (roomId: string, enabled: boolean) => useInsigh
 
 // ───────────────────────── shared parts (rooms, the meeting room — like the table card) ─────────────────────────
 
-function Head({ number, title, dot, status, subtitle, minis }: {
-  number: string; title: string; dot: string; status: string; subtitle: string; minis: { label: string; value: string; strong?: boolean }[];
+function Head({ number, title, dot, status, subtitle, glow, minis }: {
+  number: string; title: string; dot: string; status: string; subtitle: string; glow: string; minis: { label: string; value: string; strong?: boolean }[];
 }) {
   const t = useT();
   return (
-    <div className="relative overflow-hidden bg-[#141c2f] px-5 py-5 text-white">
+    <div className="relative overflow-hidden bg-[#10172a] px-5 py-5 text-white">
+      <div aria-hidden className={cn("absolute -right-16 -top-20 size-56 rounded-full blur-3xl", glow)} />
       <DialogClose render={<button type="button" aria-label={t("Close")} className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20" />}>
         <span aria-hidden className="text-lg leading-none">×</span>
       </DialogClose>
@@ -61,8 +62,8 @@ function Head({ number, title, dot, status, subtitle, minis }: {
       <div className="relative mt-4 grid grid-cols-3 gap-2">
         {minis.map((m) => (
           <div key={m.label} className="min-w-0 rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
-            <p className="truncate text-[11px] text-white/50">{m.label}</p>
-            <p className={cn("truncate font-semibold tabular-nums", m.strong ? "text-lg text-emerald-700" : "text-base")}>{m.value}</p>
+            <p className="truncate text-[10px] uppercase tracking-wider text-white/50">{m.label}</p>
+            <p className={cn("truncate font-semibold tabular-nums", m.strong ? "text-lg text-emerald-300" : "text-base")}>{m.value}</p>
           </div>
         ))}
       </div>
@@ -90,7 +91,7 @@ function Bars({ title, total, points, color, empty }: { title: string; total: st
   const any = points.some((p) => p.value > 0);
   return (
     <div>
-      <p className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
+      <p className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
         <span className="flex items-center gap-1.5"><Moon className="size-3.5" />{title}</span>
         <span className="normal-case tracking-normal tabular-nums">{total}</span>
       </p>
@@ -99,7 +100,7 @@ function Bars({ title, total, points, color, empty }: { title: string; total: st
           {points.map((p, i) => (
             <div key={p.d} className="flex h-full flex-col items-center justify-end gap-1" title={`${day(p.d, t.intl)} · ${p.label}`}>
               <span className={cn("w-full rounded-[4px]", p.value ? color : "bg-muted", p.value && i !== points.length - 1 && "opacity-50")} style={{ height: p.value ? `${Math.max(12, (p.value / max) * 100)}%` : "6%" }} />
-              <span className={cn("text-[10px] text-muted-foreground", i === points.length - 1 && "font-semibold text-foreground")}>{weekday(p.d, t.intl)}</span>
+              <span className={cn("text-[9px] text-muted-foreground", i === points.length - 1 && "font-semibold text-foreground")}>{weekday(p.d, t.intl)}</span>
             </div>
           ))}
         </div>
@@ -112,14 +113,14 @@ function Latest({ title, empty, items }: { title: string; empty: string; items: 
   const t = useT();
   return (
     <div>
-      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><Clock className="size-3.5" />{title}</p>
+      <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><Clock className="size-3.5" />{title}</p>
       {items.length === 0 ? <p className="rounded-2xl border border-dashed border-border px-3 py-5 text-center text-sm text-muted-foreground">{empty}</p> : (
         <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
           {items.map((s) => (
             <li key={s.id}>
               <Link href={s.href} className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted/40">
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate font-medium">{s.title}{s.now && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[11px] font-semibold text-sky-700">{t("now")}</span>}</span>
+                  <span className="block truncate font-medium">{s.title}{s.now && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[10px] font-semibold text-sky-600 dark:text-sky-300">{t("now")}</span>}</span>
                   <span className="block truncate text-xs text-muted-foreground">{s.sub}</span>
                 </span>
                 <span className="shrink-0 font-semibold tabular-nums">{n(s.amount)}</span>
@@ -152,7 +153,7 @@ export function InsightHeader({ room, overdue, data }: { room: RoomBoardRoom; ov
   const meta = ROOM_STATUS_META[room.displayStatus];
   return (
     <Head number={room.number} title={t("Room {room}", { room: room.number })} dot={overdue ? "bg-rose-500" : meta.dot} status={overdue ? t("Checkout overdue") : t(meta.label)}
-      subtitle={`${t(room.roomType.name)} · ${t("TZS {amount} a night", { amount: n(room.roomType.baseRate) })}`}
+      subtitle={`${t(room.roomType.name)} · ${t("TZS {amount} a night", { amount: n(room.roomType.baseRate) })}`} glow="bg-violet-500/20"
       minis={[
         { label: t("Earned · {month}", { month: data ? monthName(data.month.label, t) : t("this month") }), value: data ? (data.month.earned ? n(data.month.earned) : "—") : "…", strong: true },
         { label: t("Nights sold"), value: data ? `${data.month.nights}${data.month.dayUse ? ` + ${data.month.dayUse}` : ""}` : "…" },
@@ -168,7 +169,7 @@ export function InsightRows({ data }: { data: RoomInsight | null }) {
   const m = data.month;
   const vsBest = m.best ? Math.round((m.earned / m.best) * 100) : 0;
   return (
-    <Rows barClass="bg-blue-600" bar={vsBest} rows={[
+    <Rows barClass="bg-linear-to-r from-violet-500 to-sky-400" bar={vsBest} rows={[
       { icon: Tag, label: t("Average rate"), value: m.averageRate ? `TZS ${n(m.averageRate)}` : "—" },
       { icon: Users, label: t("Guests this month"), value: `${m.guests}${m.discount ? ` · ${t("TZS {amount} discounts", { amount: n(m.discount) })}` : ""}` },
       { icon: Trophy, label: t("Rank among the rooms"), value: m.rank && m.earned ? t("#{rank} of {rooms} · {pct}% of the best", { rank: m.rank, rooms: m.rooms, pct: vsBest }) : t("not sold yet this month") },
@@ -202,7 +203,7 @@ export function MeetingInsightHeader({ room, status, data }: { room: RoomBoardRo
   const t = useT();
   return (
     <Head number={room.number} title={t(room.roomType.name)} dot={ROOM_STATUS_META[status as keyof typeof ROOM_STATUS_META]?.dot ?? "bg-emerald-500"} status={t(MEETING_ROOM_STATUS_LABEL[status] ?? status)}
-      subtitle={t("TZS {amount} per booking · by time", { amount: n(room.roomType.baseRate) })}
+      subtitle={t("TZS {amount} per booking · by time", { amount: n(room.roomType.baseRate) })} glow="bg-emerald-500/20"
       minis={[
         { label: t("Income · {month}", { month: data ? monthName(data.month.label, t) : t("this month") }), value: data ? (data.month.income ? n(data.month.income) : "—") : "…", strong: true },
         { label: t("Bookings"), value: data ? String(data.month.bookings) : "…" },
@@ -219,7 +220,7 @@ export function MeetingInsightBody({ data, room }: { data: MeetingInsight | null
   const total = data.last14.reduce((sum, d) => sum + d.hours, 0);
   return (
     <>
-      <Rows barClass="bg-emerald-600" bar={m.utilisation} rows={[
+      <Rows barClass="bg-linear-to-r from-emerald-500 to-teal-400" bar={m.utilisation} rows={[
         { icon: Hourglass, label: t("Hours booked"), value: t("{hours} of {open} open hours", { hours: m.hours, open: m.openHours }) },
         { icon: Tag, label: t("Average per booking"), value: m.perBooking ? `TZS ${n(m.perBooking)}` : "—" },
         { icon: Presentation, label: t("Completed"), value: t("{done} of {total}", { done: m.completed, total: m.bookings }) },

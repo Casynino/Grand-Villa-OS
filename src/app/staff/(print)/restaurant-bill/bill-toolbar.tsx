@@ -63,7 +63,7 @@ export function BillToolbar({ orderId, scope, can, place, placeLabel, room, coun
       {/* Every printed / downloaded version is noted on the order (amount, who, when). */}
       <ReceiptActions fileName={fileName} onDone={(how) => { void logBillPrintedAction({ orderId, how, total, scope }); }} />
       {pay && due > 0 && (
-        <Button onClick={() => setPaying(true)} className="h-11 w-full bg-[#eab669] text-[15px] font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105">
+        <Button onClick={() => setPaying(true)} className="h-11 w-full bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] text-[15px] font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105">
           <Wallet />{t("Take payment · TZS {amount}", { amount: due.toLocaleString("en-US") })}
         </Button>
       )}

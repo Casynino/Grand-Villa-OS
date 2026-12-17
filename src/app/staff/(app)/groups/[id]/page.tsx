@@ -117,13 +117,13 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
 
       <section className="overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="flex flex-wrap items-start gap-4 px-4 py-5 sm:px-6">
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700"><I className="size-6" /></span>
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-violet-500/12 text-violet-700 dark:text-violet-300"><I className="size-6" /></span>
           <div className="min-w-0 flex-1 basis-[22rem]">
-            <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
+            <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {t("{type} group", { type: t(GROUP_TYPE[g.type].label) })} · <span className="font-mono">{g.reference}</span>
-              <span className={cn("rounded-md px-2 py-0.5 text-[11px] ", chip.cls)}>{t(chip.label)}</span>
+              <span className={cn("rounded-full px-2 py-0.5 text-[10px] tracking-wider", chip.cls)}>{t(chip.label)}</span>
             </p>
-            <h1 className="mt-1 staff-title">{g.name}</h1>
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight">{g.name}</h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
               <span>{t.rich("Contact <b>{name}</b>", { b: (x) => <strong className="text-foreground">{x}</strong> }, { name: g.contact.fullName })}</span>
               {g.contact.phone && <a href={`tel:${g.contact.phone}`} className="inline-flex items-center gap-1 hover:underline"><Phone className="size-3.5" />{g.contact.phone}</a>}
@@ -153,8 +153,8 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
           ] as const).map(([k, v, sub]) => (
             <div key={k} className="bg-card px-4 py-3 sm:px-6">
               <dt className="text-xs text-muted-foreground">{t(k)}</dt>
-              <dd className={cn("truncate text-lg font-semibold tabular-nums", k === "Balance" && (tot.outstanding > 0 ? "text-rose-700" : "text-emerald-700"))}>{v}</dd>
-              <dd className="truncate text-[12px] text-muted-foreground">{sub}</dd>
+              <dd className={cn("truncate text-lg font-semibold tabular-nums", k === "Balance" && (tot.outstanding > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"))}>{v}</dd>
+              <dd className="truncate text-[11px] text-muted-foreground">{sub}</dd>
             </div>
           ))}
         </dl>
@@ -164,7 +164,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
       {/* The group's bill: finalize once everyone has left; the final invoice after that */}
       {g.readyToFinalize && (
         <section className="flex flex-wrap items-center gap-4 rounded-3xl border border-violet-500/30 bg-violet-500/[0.07] p-4 sm:p-5 print:hidden">
-          <span className="grid size-11 place-items-center rounded-2xl bg-violet-500/15 text-violet-700"><CheckCircle2 className="size-5" /></span>
+          <span className="grid size-11 place-items-center rounded-2xl bg-violet-500/15 text-violet-700 dark:text-violet-300"><CheckCircle2 className="size-5" /></span>
           <div className="min-w-0 flex-1 basis-[18rem]">
             <p className="font-semibold">{t.plural(review.rooms.length, "Group stay completed — all {n} room checked out", "Group stay completed — all {n} rooms checked out")}</p>
             <p className="text-sm text-muted-foreground">{t.rich("Finalize the group bill: every room's charges go on one final invoice to <b>{payer}</b>.", { b: (x) => <strong className="text-foreground">{x}</strong> }, { payer: g.payer })}</p>
@@ -175,7 +175,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
       {g.finalizedAt && (
         <section className="space-y-4 rounded-3xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 sm:p-5">
           <div className="flex flex-wrap items-center gap-4">
-            <span className="grid size-11 place-items-center rounded-2xl bg-emerald-500/15 text-emerald-700"><FileText className="size-5" /></span>
+            <span className="grid size-11 place-items-center rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"><FileText className="size-5" /></span>
             <div className="min-w-0 flex-1 basis-[18rem]">
               <p className="font-semibold">{finalInvoice ? t.rich("Final invoice <n>#{number}</n> generated", { n: (x) => <span className="font-mono">{x}</span> }, { number: finalInvoice.number }) : t("Group bill finalized")}</p>
               <p className="text-sm text-muted-foreground">
@@ -187,8 +187,8 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
           {finalInvoice && (
             <>
               <dl className="grid grid-cols-3 gap-2 text-center">
-                {([["Total", finalInvoice.net, ""], ["Paid", finalInvoice.paid, "text-emerald-700"], ["Balance", finalInvoice.balance, finalInvoice.balance > 0 ? "text-rose-700" : "text-emerald-700"]] as const).map(([k, v, cls]) => (
-                  <div key={k} className="rounded-2xl bg-card px-3 py-2.5"><dt className="text-[12px] text-muted-foreground">{t(k)}</dt><dd className={cn("text-lg font-semibold tabular-nums", cls)}>{formatTZS(v)}</dd></div>
+                {([["Total", finalInvoice.net, ""], ["Paid", finalInvoice.paid, "text-emerald-700 dark:text-emerald-400"], ["Balance", finalInvoice.balance, finalInvoice.balance > 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"]] as const).map(([k, v, cls]) => (
+                  <div key={k} className="rounded-2xl bg-card px-3 py-2.5"><dt className="text-[11px] text-muted-foreground">{t(k)}</dt><dd className={cn("text-lg font-semibold tabular-nums", cls)}>{formatTZS(v)}</dd></div>
                 ))}
               </dl>
               <div className="flex flex-wrap gap-2 print:hidden">
@@ -206,7 +206,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
             </>
           )}
           {g.changedSinceFinal !== 0 && (
-            <p className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900">
+            <p className="rounded-2xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200">
               {t.rich(g.changedSinceFinal < 0
                 ? "Since the final invoice, the rooms' bills changed by <b>{amount}</b>. The final invoice is never edited: tick the changed rooms below and invoice them — that makes an adjustment invoice (a credit), recorded in the history."
                 : "Since the final invoice, the rooms' bills changed by <b>{amount}</b>. The final invoice is never edited: tick the changed rooms below and invoice them — that makes an adjustment invoice, recorded in the history.",
@@ -217,7 +217,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
       )}
       {!g.readyToFinalize && !g.finalizedAt && tot.checkedOut > 0 && tot.staying > 0 && (
         <section className="flex flex-wrap items-center gap-3 rounded-3xl border border-amber-500/30 bg-amber-500/[0.07] p-4 sm:p-5 print:hidden">
-          <span className="grid size-11 place-items-center rounded-2xl bg-amber-500/15 text-amber-700"><LogOut className="size-5" /></span>
+          <span className="grid size-11 place-items-center rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-300"><LogOut className="size-5" /></span>
           <div className="min-w-0 flex-1 basis-[18rem]">
             <p className="font-semibold">{t.plural(tot.staying, "Group check-out in progress — {n} room / guest remaining", "Group check-out in progress — {n} rooms / guests remaining")}</p>
             <p className="text-sm text-muted-foreground">{t("{n} checked out; their bills stay on the group. The final invoice is made when the last room leaves.", { n: tot.checkedOut })}</p>
@@ -247,11 +247,11 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
                 </span>
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate text-sm font-medium">{m.fullName}</span>
-                  <span className="block truncate text-[12px] text-muted-foreground">
+                  <span className="block truncate text-[11px] text-muted-foreground">
                     {m.room ? (m.sharing ? t("Room {room} (sharing)", { room: m.room }) : t("Room {room}", { room: m.room })) : m.reservationId ? t("Room not given yet") : t("Not staying")}{status && ` · ${status}`}{m.phone && ` · ${m.phone}`}
                   </span>
                 </span>
-                {m.reservationId && <span className="inline-flex items-center gap-2 print:hidden"><Link href={`/staff/stay-bill?reservation=${m.reservationId}`} className="text-xs font-semibold text-(--staff-gold) hover:underline">{t("Bill")}</Link><Link href={`/staff/reservations/${m.reservationId}`} className="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline">{t("Open")}</Link></span>}
+                {m.reservationId && <span className="inline-flex items-center gap-2 print:hidden"><Link href={`/staff/stay-bill?reservation=${m.reservationId}`} className="text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.8_0.11_82)]">{t("Bill")}</Link><Link href={`/staff/reservations/${m.reservationId}`} className="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline">{t("Open")}</Link></span>}
               </li>
             );
           })}
@@ -277,7 +277,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
               <tbody className="divide-y divide-border/50 tabular-nums">
                 {g.rooms.map((r) => (
                   <tr key={r.id}>
-                    <td className="py-2"><Link href={`/staff/reservations/${r.id}#extras`} className="hover:underline">{r.room?.number ?? "—"} · {r.guest.fullName}</Link>{r.billTo !== "GROUP" && <span className="ml-1 text-[12px] text-amber-700">{t("own bill")}</span>}</td>
+                    <td className="py-2"><Link href={`/staff/reservations/${r.id}#extras`} className="hover:underline">{r.room?.number ?? "—"} · {r.guest.fullName}</Link>{r.billTo !== "GROUP" && <span className="ml-1 text-[11px] text-amber-700 dark:text-amber-400">{t("own bill")}</span>}</td>
                     {[r.roomCharge, r.byKind.restaurant, r.byKind.bar, r.byKind.roomService, r.byKind.transport, r.byKind.other].map((v, i) => <td key={i} className="py-2 text-right">{v ? v.toLocaleString("en-US") : "—"}</td>)}
                     <td className="py-2 text-right font-semibold">{r.total.toLocaleString("en-US")}</td>
                   </tr>
@@ -294,13 +294,13 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
           </div>
           <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             <div className="flex justify-between rounded-xl bg-muted/50 px-3 py-2"><dt className="text-muted-foreground">{t("Group total")}</dt><dd className="font-semibold tabular-nums">{formatTZS(tot.total)}</dd></div>
-            <div className="flex justify-between rounded-xl bg-emerald-500/10 px-3 py-2"><dt className="text-muted-foreground">{t("Paid")}</dt><dd className="font-semibold tabular-nums text-emerald-700">{formatTZS(tot.paid)}</dd></div>
+            <div className="flex justify-between rounded-xl bg-emerald-500/10 px-3 py-2"><dt className="text-muted-foreground">{t("Paid")}</dt><dd className="font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">{formatTZS(tot.paid)}</dd></div>
             <div className="flex justify-between rounded-xl bg-muted/50 px-3 py-2"><dt className="text-muted-foreground">{t("Not invoiced yet (group rooms)")}</dt><dd className="tabular-nums">{formatTZS(tot.toInvoice)}</dd></div>
             <div className="flex justify-between rounded-xl bg-muted/50 px-3 py-2"><dt className="text-muted-foreground">{t("On invoices, unpaid")}</dt><dd className="tabular-nums">{formatTZS(tot.invoicedUnpaid)}</dd></div>
             {tot.ownRoomsOwe > 0 && <div className="flex justify-between rounded-xl bg-amber-500/10 px-3 py-2 sm:col-span-2"><dt className="text-muted-foreground">{t("Rooms paying their own bill still owe")}</dt><dd className="tabular-nums">{formatTZS(tot.ownRoomsOwe)}</dd></div>}
-            <div className="flex justify-between rounded-xl border border-border px-3 py-2 sm:col-span-2"><dt className="font-medium">{t("Outstanding")}</dt><dd className={cn("font-semibold tabular-nums", tot.outstanding > 0 && "text-rose-700")}>{formatTZS(tot.outstanding)}</dd></div>
+            <div className="flex justify-between rounded-xl border border-border px-3 py-2 sm:col-span-2"><dt className="font-medium">{t("Outstanding")}</dt><dd className={cn("font-semibold tabular-nums", tot.outstanding > 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(tot.outstanding)}</dd></div>
           </dl>
-          <p className="mt-3 text-[12px] text-muted-foreground">{t("Income is counted once, from each room's nights and extras. An invoice only moves what is owed from the rooms to {payer}; a payment settles the invoice.", { payer: g.payer })}</p>
+          <p className="mt-3 text-[11px] text-muted-foreground">{t("Income is counted once, from each room's nights and extras. An invoice only moves what is owed from the rooms to {payer}; a payment settles the invoice.", { payer: g.payer })}</p>
         </section>
 
         <aside className="space-y-5">
@@ -327,17 +327,17 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
                     <Link href={`/staff/invoices/${i.id}`} className={cn("flex items-center justify-between gap-2 rounded-xl border border-border/70 px-3 py-2 text-sm hover:bg-muted/50", (i.status === "CANCELLED" || i.status === "VOID") && "opacity-50")}>
                       <span className="font-mono font-medium">{i.number}</span>
                       <span className="flex items-center gap-2">
-                        {i.id === g.finalInvoiceId && <span className="rounded-md bg-emerald-500/12 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">{t("Final")}</span>}
-                        <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", INVOICE_STATUS_META[i.status].className)}>{i.status === "DRAFT" ? t("Running bill") : t(INVOICE_STATUS_META[i.status].label)}</span>
+                        {i.id === g.finalInvoiceId && <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">{t("Final")}</span>}
+                        <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-semibold", INVOICE_STATUS_META[i.status].className)}>{i.status === "DRAFT" ? t("Running bill") : t(INVOICE_STATUS_META[i.status].label)}</span>
                         <span className="tabular-nums">{formatTZS(i.net)}</span>
                       </span>
                     </Link>
-                    {i.balance > 0 && i.status !== "DRAFT" && i.status !== "CANCELLED" && i.status !== "VOID" && <p className="px-3 pt-0.5 text-[12px] text-rose-700">{t("owes {amount}", { amount: formatTZS(i.balance) })}{i.dueDate ? ` · ${t("due {date}", { date: day(i.dueDate) })}` : ""}</p>}
+                    {i.balance > 0 && i.status !== "DRAFT" && i.status !== "CANCELLED" && i.status !== "VOID" && <p className="px-3 pt-0.5 text-[11px] text-rose-600 dark:text-rose-400">{t("owes {amount}", { amount: formatTZS(i.balance) })}{i.dueDate ? ` · ${t("due {date}", { date: day(i.dueDate) })}` : ""}</p>}
                   </li>
                 ))}
               </ul>
             )}
-            <p className="mt-3 text-[12px] text-muted-foreground">{t("To split a combined invoice: void it (with a reason) — its rooms owe again — then invoice the rooms as needed. History is kept.")}</p>
+            <p className="mt-3 text-[11px] text-muted-foreground">{t("To split a combined invoice: void it (with a reason) — its rooms owe again — then invoice the rooms as needed. History is kept.")}</p>
           </section>
           {perms.pay && (
             <section id="pay" className={cn(BOX, "scroll-mt-24 print:hidden")}>
@@ -353,9 +353,9 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
                   <li key={p.id} className={cn("rounded-xl border border-border/70 px-3 py-2", p.reversed && "opacity-50")}>
                     <div className="flex justify-between gap-2">
                       <span className="font-medium">{t(p.account)}</span>
-                      <span className={cn("font-semibold tabular-nums", p.refund ? "text-rose-700" : "text-emerald-700")}>{p.refund ? "−" : ""}{formatTZS(p.amount)}</span>
+                      <span className={cn("font-semibold tabular-nums", p.refund ? "text-rose-600" : "text-emerald-700 dark:text-emerald-400")}>{p.refund ? "−" : ""}{formatTZS(p.amount)}</span>
                     </div>
-                    <p className="text-[12px] text-muted-foreground">
+                    <p className="text-[11px] text-muted-foreground">
                       {when(p.at)} · {t("by {name}", { name: p.by })}
                       {p.invoice && <> · <Link href={`/staff/invoices/${p.invoice.id}`} className="font-mono hover:underline">{p.invoice.number}</Link></>}
                       {p.deposit && p.room && <> · {t("deposit on room {room}", { room: p.room })}</>}
@@ -383,7 +383,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/st
                   {h.changes.length > 0 && (
                     <p className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
                       {h.changes.map((c) => (
-                        <span key={c.field}><span className="text-muted-foreground">{t(c.field)}:</span> {c.from && <span className="text-rose-700 line-through decoration-rose-400/60">{c.from}</span>}{c.from && c.to &&" →"}{c.to && <span className="font-medium text-emerald-700">{c.to}</span>}</span>
+                        <span key={c.field}><span className="text-muted-foreground">{t(c.field)}:</span> {c.from && <span className="text-rose-600 line-through decoration-rose-400/60 dark:text-rose-400">{c.from}</span>}{c.from && c.to && " → "}{c.to && <span className="font-medium text-emerald-700 dark:text-emerald-400">{c.to}</span>}</span>
                       ))}
                     </p>
                   )}

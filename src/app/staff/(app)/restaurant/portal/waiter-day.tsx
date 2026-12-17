@@ -28,22 +28,22 @@ export async function WaitersToday({ rows }: { rows: WaiterDay[] }) {
           {busy.map((r) => (
             <li key={r.id} className="px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2.5">
-                <Initials name={first(r.name)} className="size-8 text-[12px]" />
+                <Initials name={first(r.name)} className="size-8 text-[11px]" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{first(r.name)}</p>
-                  <p className="truncate text-[12px] text-muted-foreground">
+                  <p className="truncate text-[11px] text-muted-foreground">
                     {t.plural(r.orders, "{n} order handled", "{n} orders handled")} · {t.plural(r.customers, "{n} customer", "{n} customers")}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-semibold tabular-nums">{r.served}</p>
-                  <p className="text-[12px] text-muted-foreground">{t("served")}</p>
+                  <p className="text-[11px] text-muted-foreground">{t("served")}</p>
                 </div>
               </div>
               {(r.active > 0 || r.tables.length > 0) && (
-                <div className="mt-2 flex flex-wrap gap-1.5 pl-10.5 text-[12px]">
-                  {r.active > 0 && <span className="inline-flex items-center gap-1 rounded-md bg-sky-500/10 px-2 py-0.5 font-medium tabular-nums text-sky-700"><HandPlatter className="size-3" />{t("{n} still going", { n: r.active })}</span>}
-                  {r.tables.length > 0 && <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-muted-foreground"><Armchair className="size-3" />{r.tables.map((x) => t(x)).join(", ")}</span>}
+                <div className="mt-2 flex flex-wrap gap-1.5 pl-10.5 text-[11px]">
+                  {r.active > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 font-medium tabular-nums text-sky-700 dark:text-sky-300"><HandPlatter className="size-3" />{t("{n} still going", { n: r.active })}</span>}
+                  {r.tables.length > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-muted-foreground"><Armchair className="size-3" />{r.tables.map((x) => t(x)).join(", ")}</span>}
                 </div>
               )}
             </li>

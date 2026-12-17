@@ -16,7 +16,7 @@ import { msg } from "@/i18n/msg";
 import type { T } from "@/i18n/translate";
 
 const WATCH_TONE = {
-  amber: "text-amber-700", violet: "text-violet-700", sky: "text-sky-700", rose: "text-rose-700",
+  amber: "text-amber-700 dark:text-amber-300", violet: "text-violet-700 dark:text-violet-300", sky: "text-sky-700 dark:text-sky-300", rose: "text-rose-700 dark:text-rose-300",
 };
 
 const n = (v: number) => v.toLocaleString("en-US");
@@ -63,15 +63,15 @@ export function TablesOnHome({ data, period, canManage, canDecide = false }: { d
             {watch.length > 1 && <span className="shrink-0 text-muted-foreground">+{watch.length - 1}</span>}
           </button>
         ) : <span className="min-w-0 truncate text-xs text-muted-foreground">{t("Live · tap a table for its customer, bill and history")}</span>}
-        <Link href="/staff/restaurant/tables" className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-(--staff-gold) hover:underline">{t("The floor")}<ArrowUpRight className="size-3.5" /></Link>
+        <Link href="/staff/restaurant/tables" className="ml-auto inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[oklch(0.55_0.11_75)] hover:underline dark:text-[oklch(0.8_0.11_82)]">{t("The floor")}<ArrowUpRight className="size-3.5" /></Link>
       </div>
 
       <div className="mt-3 grid gap-x-6 gap-y-3 xl:grid-cols-2">
         {areas.map((a) => (
           <div key={a.key}>
             <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 text-xs text-muted-foreground">
-              <span><span className="font-semibold text-foreground">{a.name}</span> · {a.places.length > a.tables ? t.plural(a.tables, "{n} table + counter", "{n} tables + counter") : t.plural(a.tables, "{n} table", "{n} tables")}</span>
-              <span>{t.rich("{busy} busy · <b>{sales}</b> sold", { b: (c) => <span className={cn("font-semibold tabular-nums", a.sales && "text-emerald-700")}>{c}</span> }, { busy: a.busy, sales: n(a.sales) })}</span>
+              <span><span className="font-semibold uppercase tracking-[0.14em] text-foreground">{a.name}</span> · {a.places.length > a.tables ? t.plural(a.tables, "{n} table + counter", "{n} tables + counter") : t.plural(a.tables, "{n} table", "{n} tables")}</span>
+              <span>{t.rich("{busy} busy · <b>{sales}</b> sold", { b: (c) => <span className={cn("font-semibold tabular-nums", a.sales && "text-emerald-600 dark:text-emerald-400")}>{c}</span> }, { busy: a.busy, sales: n(a.sales) })}</span>
             </p>
             {/* Small tiles that share each row evenly and grow to fill it — no empty gaps */}
             <div className="@container">
@@ -109,25 +109,25 @@ function Tile({ table: p, best, onOpen }: { table: HomeTable; best: number; onOp
     : p.next ? t("reserved {time}", { time: p.next.at }) : p.doneToday ? t("{n} served today", { n: p.doneToday }) : null;
   return (
     <button type="button" onClick={onOpen} title={`${p.name} · ${label}`}
-      className={cn("group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card  px-2.5 pb-2 pt-2 text-left transition-all duration-150",
-        "hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50", m.tint, m.hover)}>
+      className={cn("group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-card bg-linear-to-br to-transparent to-60% px-2.5 pb-2 pt-2 text-left transition-all duration-150",
+        "hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-14px_rgba(15,23,42,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 dark:border-white/[0.1] dark:bg-white/[0.03]", m.tint, m.hover)}>
       <span aria-hidden className={cn("absolute inset-y-2 left-0 w-[3px] rounded-r-full", m.dot)} />
       <span className="flex items-center justify-between gap-1">
         <span className="flex min-w-0 items-baseline gap-1">
           {p.kind === "COUNTER" ? <Store className="size-3.5 shrink-0 self-center text-muted-foreground" /> : <span className="text-base font-semibold leading-none tabular-nums">{p.number}</span>}
-          <span className="truncate text-[11px] text-muted-foreground">{p.kind === "COUNTER" ? t("Counter") : t("Table")}</span>
+          <span className="truncate text-[10px] text-muted-foreground">{p.kind === "COUNTER" ? t("Counter") : t("Table")}</span>
         </span>
         <span className="flex shrink-0 items-center gap-1">
-          {!p.qrActive && <span title={t("QR switched off")} className="rounded bg-rose-500/15 px-1 text-[10px] font-semibold text-rose-700">{t("QR off")}</span>}
+          {!p.qrActive && <span title={t("QR switched off")} className="rounded bg-rose-500/15 px-1 text-[9px] font-semibold text-rose-600 dark:text-rose-300">{t("QR off")}</span>}
           <span aria-hidden className={cn("size-1.5 rounded-full", m.dot)} />
         </span>
       </span>
-      <span className={cn("mt-1 truncate text-[12px] leading-tight", who ? "font-medium" : "text-muted-foreground")}>{who ?? label}</span>
-      <span className="truncate text-[11px] leading-tight text-muted-foreground">
-        {due > 0 ? <span className="font-semibold text-amber-700">{t("{amount} to pay", { amount: n(due) })}</span> : line ?? "\u00a0"}
+      <span className={cn("mt-1 truncate text-[11px] leading-tight", who ? "font-medium" : "text-muted-foreground")}>{who ?? label}</span>
+      <span className="truncate text-[10px] leading-tight text-muted-foreground">
+        {due > 0 ? <span className="font-semibold text-amber-600 dark:text-amber-300">{t("{amount} to pay", { amount: n(due) })}</span> : line ?? "\u00a0"}
       </span>
-      <span className="mt-1.5 flex items-baseline justify-between gap-1 text-[11px]">
-        <span className={cn("font-semibold tabular-nums", p.period.sales ? "text-emerald-700" : "text-muted-foreground/50")}>{p.period.sales ? n(p.period.sales) : "—"}</span>
+      <span className="mt-1.5 flex items-baseline justify-between gap-1 text-[10px]">
+        <span className={cn("font-semibold tabular-nums", p.period.sales ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground/50")}>{p.period.sales ? n(p.period.sales) : "—"}</span>
         {p.period.customers > 0 && <span className="text-muted-foreground">{t("{n} cust.", { n: p.period.customers })}</span>}
       </span>
       {p.period.sales > 0 && <span aria-hidden className="absolute inset-x-2.5 bottom-0 h-[2px] rounded-full bg-emerald-500/80" style={{ width: `calc(${(p.period.sales / best) * 100}% - 1.25rem)` }} />}
@@ -151,16 +151,17 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
 
   return (
     <>
-      <div className="relative overflow-hidden bg-[#141c2f] px-5 py-5 text-white">
+      <div className="relative overflow-hidden bg-[#10172a] px-5 py-5 text-white">
+        <div aria-hidden className="absolute -right-16 -top-20 size-56 rounded-full blur-3xl" style={{ background: `${m.hex}26` }} />
         <div className="relative flex items-center gap-4 pr-8">
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-xl font-bold tabular-nums ring-1 ring-white/15">{p.kind === "COUNTER" ? <Store className="size-6" /> : p.number}</span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-(--staff-gold)">{t("Restaurant")}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ffbe6b]">{t("Restaurant")}</p>
             <DialogTitle className="mt-0.5 text-xl text-white">{short(p, t)}</DialogTitle>
             <DialogDescription className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-white/60">
               <span>{areaName(p.area, t)}</span><span>·</span>
               <span className="inline-flex items-center gap-1"><span className={cn("size-1.5 rounded-full", m.dot)} />{stateLabel(m.label, t)}</span><span>·</span>
-              <span className={cn("inline-flex items-center gap-1", !p.qrActive && "text-rose-700")}><QrCode className="size-3" />{p.qrActive ? t("QR on") : t("QR off")}</span>
+              <span className={cn("inline-flex items-center gap-1", !p.qrActive && "text-rose-300")}><QrCode className="size-3" />{p.qrActive ? t("QR on") : t("QR off")}</span>
             </DialogDescription>
           </div>
         </div>
@@ -177,14 +178,14 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
           <Row icon={Users} label={t("People served")} value={t("{guests} · {n} finished today", { guests: p.period.guests, n: p.doneToday })} />
           <Row icon={QrCode} label={t("QR scans (all time)")} value={`${p.scans}${p.lastScan ? ` · ${t("last {when}", { when: new Date(p.lastScan).toLocaleString(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Dar_es_Salaam" }) })}` : ""}`} />
           <Row icon={Trophy} label={t("Against the best table")} value={`${Math.round((p.period.sales / best) * 100)}%`} />
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-emerald-600" style={{ width: `${(p.period.sales / best) * 100}%` }} /></div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-linear-to-r from-emerald-500 to-teal-400" style={{ width: `${(p.period.sales / best) * 100}%` }} /></div>
         </div>
 
         {/* Right now */}
         {p.now && (
           <div className="rounded-2xl border border-sky-500/30 bg-sky-500/[0.06] p-3">
             <Link href={`/staff/guests/${p.now.customerId}`} className="flex items-center gap-3 rounded-xl text-sm transition-colors hover:bg-sky-500/10">
-              <UserRound className="size-4 shrink-0 text-sky-700" />
+              <UserRound className="size-4 shrink-0 text-sky-500" />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate font-medium">{p.now.customer}</span>
                 <span className="text-xs text-muted-foreground">{t("Since {time}", { time: p.now.since })} · {mins(p.now.minutes, t)} · {people(p.now.guests, t)}{p.now.billAsked != null ? ` · ${t("asked for the bill {time} ago", { time: mins(p.now.billAsked, t) })}` : ""}</span>
@@ -192,8 +193,8 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
             </Link>
             <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
-              {([[msg("Bill"), p.now.total, ""], [msg("Paid"), p.now.paid + p.now.onRoom, "text-emerald-700"], [msg("To pay"), p.now.due, p.now.due ? "text-amber-700" : ""]] as const).map(([k, v, c]) => (
-                <div key={k} className="rounded-xl bg-card/70 px-2 py-1.5"><p className="text-[11px] text-muted-foreground">{t(k)}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
+              {([[msg("Bill"), p.now.total, ""], [msg("Paid"), p.now.paid + p.now.onRoom, "text-emerald-600 dark:text-emerald-400"], [msg("To pay"), p.now.due, p.now.due ? "text-amber-600 dark:text-amber-300" : ""]] as const).map(([k, v, c]) => (
+                <div key={k} className="rounded-xl bg-card/70 px-2 py-1.5"><p className="text-[10px] text-muted-foreground">{t(k)}</p><p className={cn("text-sm font-semibold tabular-nums", c)}>{n(v)}</p></div>
               ))}
             </div>
             {p.now.orders.length > 0 && <Orders orders={p.now.orders} />}
@@ -209,7 +210,7 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
         {canDecide && !p.now && p.loose.length > 0 && <BillDiscount orderIds={p.loose.map((o) => o.id)} due={p.loose.reduce((x, o) => x + o.due, 0)} />}
         {p.next && (
           <p className="flex items-center gap-2.5 rounded-2xl border border-orange-400/40 bg-orange-400/[0.07] px-3.5 py-2.5 text-sm">
-            <CalendarClock className="size-4 shrink-0 text-orange-700" />
+            <CalendarClock className="size-4 shrink-0 text-orange-500" />
             <span className="min-w-0 flex-1 leading-tight"><span className="block truncate font-medium">{p.next.name} · {people(p.next.guests, t)}</span>
               <span className="text-xs text-muted-foreground">{t("Reserved for {time}", { time: p.next.at })}{p.next.late ? ` · ${t("{time} late", { time: mins(p.next.late, t) })}` : p.next.holding ? ` · ${t("the table is held for them")}` : ""}</span></span>
           </p>
@@ -217,12 +218,12 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
 
         {/* The last 7 days */}
         <div>
-          <p className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground"><span>{t("Last 7 days")}</span><span className="normal-case tracking-normal tabular-nums">{n(weekTotal)}</span></p>
+          <p className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><span>{t("Last 7 days")}</span><span className="normal-case tracking-normal tabular-nums">{n(weekTotal)}</span></p>
           <div className="grid h-24 grid-cols-7 items-end gap-1.5">
             {p.week.map((w, i) => (
               <div key={w.d} className="flex h-full flex-col items-center justify-end gap-1" title={`${day(w.d, t)} · ${n(w.sales)}`}>
                 <span className={cn("w-full rounded-md", w.sales ? (i === p.week.length - 1 ? "bg-emerald-500" : "bg-emerald-500/45") : "bg-muted")} style={{ height: `${w.sales ? Math.max(8, (w.sales / weekMax) * 100) : 6}%` }} />
-                <span className={cn("text-[11px] text-muted-foreground", i === p.week.length - 1 && "font-semibold text-foreground")}>{weekday(w.d, t)}</span>
+                <span className={cn("text-[10px] text-muted-foreground", i === p.week.length - 1 && "font-semibold text-foreground")}>{weekday(w.d, t)}</span>
               </div>
             ))}
           </div>
@@ -230,14 +231,14 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
 
         {/* Latest customers */}
         <div>
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground"><Clock className="size-3.5" />{t("Latest customers")}</p>
+          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><Clock className="size-3.5" />{t("Latest customers")}</p>
           {p.recent.length === 0 ? <p className="rounded-2xl border border-dashed border-border px-3 py-5 text-center text-sm text-muted-foreground">{t("Nobody sat here in the last 30 days.")}</p> : (
             <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
               {p.recent.map((r) => (
                 <li key={r.id}>
                   <Link href={`/staff/guests/${r.customerId}`} className="flex items-center gap-3 px-3.5 py-2.5 text-sm transition-colors hover:bg-muted/40">
                     <span className="min-w-0 flex-1 leading-tight">
-                      <span className="block truncate font-medium">{r.customer}{r.open && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[11px] font-semibold text-sky-700">{t.ctx("table", "now")}</span>}</span>
+                      <span className="block truncate font-medium">{r.customer}{r.open && <span className="ml-1.5 rounded-full bg-sky-500/15 px-1.5 text-[10px] font-semibold text-sky-600 dark:text-sky-300">{t.ctx("table", "now")}</span>}</span>
                       <span className="block truncate text-xs text-muted-foreground">{day(r.date, t)} · {r.at} · {people(r.guests, t)}{r.minutes != null ? ` · ${mins(r.minutes, t)}` : ""}</span>
                     </span>
                     <span className="shrink-0 font-semibold tabular-nums">{n(r.total)}</span>
@@ -259,12 +260,12 @@ function Detail({ table: p, period, best, canManage, canDecide }: { table: HomeT
               <button type="button" onClick={() => setAsking(false)} className="h-7 rounded-lg px-2 text-xs text-muted-foreground hover:text-foreground">{t("No")}</button>
             </span>
           ) : (
-            <button type="button" onClick={() => setAsking(true)} className={cn("inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium transition-colors", p.qrActive ? "border-border hover:bg-muted" : "border-emerald-500/40 text-emerald-700 hover:bg-emerald-500/10")}>
+            <button type="button" onClick={() => setAsking(true)} className={cn("inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-sm font-medium transition-colors", p.qrActive ? "border-border hover:bg-muted" : "border-emerald-500/40 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300")}>
               <QrCode className="size-3.5" />{p.qrActive ? t("Switch QR off") : t("Switch QR on")}
             </button>
           ))}
         </div>
-        {canManage && <p className="-mt-2 text-[12px] text-muted-foreground">{t("With the QR off, a customer who scans is asked to call a waiter.")}</p>}
+        {canManage && <p className="-mt-2 text-[11px] text-muted-foreground">{t("With the QR off, a customer who scans is asked to call a waiter.")}</p>}
       </div>
     </>
   );
@@ -293,8 +294,8 @@ const STATUS: Record<string, string> = {
 function Mini({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="min-w-0 rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
-      <p className="truncate text-[11px] text-white/50">{label}</p>
-      <p className={cn("truncate font-semibold tabular-nums", strong ? "text-lg text-emerald-700" : "text-base")}>{value}</p>
+      <p className="truncate text-[10px] uppercase tracking-wider text-white/50">{label}</p>
+      <p className={cn("truncate font-semibold tabular-nums", strong ? "text-lg text-emerald-300" : "text-base")}>{value}</p>
     </div>
   );
 }

@@ -35,14 +35,14 @@ export function Employees({ companyId, staff, canEdit, canBook }: { companyId: s
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-xs font-bold">{s.fullName.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
               <Link href={`/staff/guests/${s.id}`} className="min-w-0 flex-1 leading-tight hover:underline">
                 <span className="block truncate text-sm font-medium">{s.fullName}</span>
-                <span className="flex flex-wrap gap-x-2 text-[12px] text-muted-foreground">
+                <span className="flex flex-wrap gap-x-2 text-[11px] text-muted-foreground">
                   {s.phone && <span className="inline-flex items-center gap-0.5"><Phone className="size-3" />{s.phone}</span>}
                   {s.idType && <span className="inline-flex items-center gap-0.5"><IdCard className="size-3" />{t(idLabel(s.idType))}</span>}
                   <span>· {t.plural(s.stays, "{n} stay", "{n} stays")}</span>
                 </span>
               </Link>
               {canBook && <Link href={`/staff/reservations/new?company=${companyId}&guest=${s.id}`} title={t("Book a room for {name}", { name: s.fullName })} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"><CalendarPlus className="size-4" /></Link>}
-              {canEdit && <button type="button" disabled={pending} onClick={() => remove(s)} aria-label={t("Remove {name} from the company", { name: s.fullName })} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-700"><X className="size-4" /></button>}
+              {canEdit && <button type="button" disabled={pending} onClick={() => remove(s)} aria-label={t("Remove {name} from the company", { name: s.fullName })} className="grid size-8 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-rose-600"><X className="size-4" /></button>}
             </li>
           ))}
         </ul>

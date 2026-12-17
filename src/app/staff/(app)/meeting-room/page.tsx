@@ -77,7 +77,7 @@ export default async function MeetingRoomPage() {
     const [from, to] = timeRange(b.startAt, b.endAt).split("–");
     return (
       <li className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-3 sm:grid-cols-[4.5rem_minmax(0,1fr)_auto_auto]">
-        <span className="rounded-xl bg-muted/60 px-2 py-1.5 text-center text-xs font-semibold leading-tight tabular-nums">{from}<span className="block text-[11px] font-normal text-muted-foreground">{t("to {time}", { time: to })}</span></span>
+        <span className="rounded-xl bg-muted/60 px-2 py-1.5 text-center text-xs font-semibold leading-tight tabular-nums">{from}<span className="block text-[10px] font-normal text-muted-foreground">{t("to {time}", { time: to })}</span></span>
         <div className="min-w-0">
           <Link href={`/staff/reservations/${r.id}`} className="block truncate font-medium hover:underline">{r.companyName ?? r.guest.fullName}</Link>
           <p className="truncate text-xs text-muted-foreground">
@@ -86,12 +86,12 @@ export default async function MeetingRoomPage() {
         </div>
         <span className="text-right text-sm tabular-nums">
           {formatTZS(r.netAmount)}
-          <span className={cn("block text-[12px]", owes ? "font-semibold text-rose-700" : "text-muted-foreground")}>
+          <span className={cn("block text-[11px]", owes ? "font-semibold text-rose-600 dark:text-rose-400" : "text-muted-foreground")}>
             {owes ? t("owes {amount}", { amount: formatTZS(r.balanceAmount) }) : b.status === "CANCELLED" ? t("cancelled") : b.status === "NO_SHOW" ? t("no-show") : t("paid")}
           </span>
         </span>
         <div className="col-span-3 flex flex-wrap items-center gap-2 sm:col-span-1 sm:justify-end">
-          <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset", meta.className)}>{t(MEETING_STATUS_LABEL[b.status])}</span>
+          <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset", meta.className)}>{t(MEETING_STATUS_LABEL[b.status])}</span>
           {actions && (perms.start || perms.complete) && (
             <MeetingButtons reservationId={r.id} status={b.status} balance={r.balanceAmount} size="sm"
               canStart={perms.start} canComplete={perms.complete} canOverrideBalance={perms.override} />
@@ -104,11 +104,14 @@ export default async function MeetingRoomPage() {
   return (
     <div className="w-full space-y-4">
       {/* Slim header */}
-      <section className="relative">
-        <div className="relative flex flex-wrap items-center justify-between gap-3">
+      <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <div className="flex min-w-0 items-center gap-3.5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-emerald-400 to-teal-600 text-white shadow-[0_10px_24px_-12px_rgb(16_185_129)]"><Presentation className="size-6" /></span>
             <div className="min-w-0">
-              <h1 className="staff-title">{t("Meeting room")}</h1>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.1_82)]">{t("Meeting room · {role}", { role: t(user.roleName) })}</p>
+              <h1 className="text-lg font-semibold leading-tight tracking-tight sm:text-xl">{t("Meeting room")}</h1>
               <p className="text-xs text-muted-foreground">{t("Booked by time · kept apart from guest-room occupancy")}</p>
             </div>
           </div>
@@ -121,16 +124,16 @@ export default async function MeetingRoomPage() {
         <MoneyCard title={t("Meeting room · {month}", { month: monthName })}
           headline={{ value: formatTZS(stats.revenue), label: t.plural(stats.bookings, "Room-hire income this month · {n} booking · bills below include extras", "Room-hire income this month · {n} bookings · bills below include extras"), delta: change(stats.revenue, prev.revenue), deltaLabel: t("vs last month") }}
           split={[
-            { label: t("Bills paid"), value: paidMonth, color: "#2f8a5f" },
-            { label: t("Bills still owed"), value: owedMonth, color: "#b5303f" },
+            { label: t("Bills paid"), value: paidMonth, color: "#10b981" },
+            { label: t("Bills still owed"), value: owedMonth, color: "#f43f5e" },
           ]}
           cells={[
-            { label: t("Hours used"), icon: <Hourglass />, tint: "bg-emerald-500/15 text-emerald-700", value: t("{h} h", { h: stats.bookedHours }), sub: t("of {h} open hours", { h: stats.openHours }) },
-            { label: t("Utilisation"), icon: <Timer />, tint: "bg-sky-500/15 text-sky-700", value: `${Math.round(stats.utilisation)}%`, bar: stats.utilisation, sub: t("08:00–20:00 days") },
-            { label: t("Average booking"), icon: <Tag />, tint: "bg-violet-500/15 text-violet-700", value: stats.bookings ? formatTZS(Math.round(stats.revenue / stats.bookings)) : t("None yet"), sub: t("income per booking") },
-            { label: t("Completed"), icon: <Users />, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)", value: t("{done} of {total}", { done: stats.completed, total: stats.bookings }), sub: t("{n} still to come", { n: stats.upcoming }) },
-            { label: t("Cancelled · no-shows"), icon: <Ban />, tint: "bg-rose-500/15 text-rose-700", value: `${stats.cancelled} · ${stats.noShows}`, sub: t("this month") },
-            { label: t("Owed now"), icon: <Wallet />, tint: "bg-amber-500/15 text-amber-700", value: formatTZS(owedNow._sum.balanceAmount ?? 0), tone: owedNow._count ? "warn" : undefined, sub: t.plural(owedNow._count, "{n} meeting · all dates", "{n} meetings · all dates") },
+            { label: t("Hours used"), icon: <Hourglass />, tint: "bg-emerald-500/15 text-emerald-500", value: t("{h} h", { h: stats.bookedHours }), sub: t("of {h} open hours", { h: stats.openHours }) },
+            { label: t("Utilisation"), icon: <Timer />, tint: "bg-sky-500/15 text-sky-400", value: `${Math.round(stats.utilisation)}%`, bar: stats.utilisation, sub: t("08:00–20:00 days") },
+            { label: t("Average booking"), icon: <Tag />, tint: "bg-violet-500/15 text-violet-400", value: stats.bookings ? formatTZS(Math.round(stats.revenue / stats.bookings)) : t("None yet"), sub: t("income per booking") },
+            { label: t("Completed"), icon: <Users />, tint: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.8_0.11_82)]", value: t("{done} of {total}", { done: stats.completed, total: stats.bookings }), sub: t("{n} still to come", { n: stats.upcoming }) },
+            { label: t("Cancelled · no-shows"), icon: <Ban />, tint: "bg-rose-500/15 text-rose-400", value: `${stats.cancelled} · ${stats.noShows}`, sub: t("this month") },
+            { label: t("Owed now"), icon: <Wallet />, tint: "bg-amber-500/15 text-amber-400", value: formatTZS(owedNow._sum.balanceAmount ?? 0), tone: owedNow._count ? "warn" : undefined, sub: t.plural(owedNow._count, "{n} meeting · all dates", "{n} meetings · all dates") },
           ]} />
 
         {/* Now, next, and the last 14 days */}
@@ -147,18 +150,18 @@ export default async function MeetingRoomPage() {
                     <p className="font-semibold">{t("Room {room} — {type}", { room: room.number, type: t(room.roomType.name) })}</p>
                     <p className="text-xs text-muted-foreground">{t("{amount} per booking · up to {n} people", { amount: formatTZS(room.roomType.baseRate), n: room.roomType.maxAdults })}</p>
                   </div>
-                  <span className={cn("inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] font-semibold ring-1 ring-inset", ROOM_STATUS_META[status].className)}>
+                  <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ring-inset", ROOM_STATUS_META[status].className)}>
                     {current && <span className="relative flex size-1.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" /><span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" /></span>}
                     {t(MEETING_ROOM_STATUS_LABEL[status])}
                   </span>
                 </div>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div className={cn("rounded-2xl p-3", current ? "bg-emerald-500/10" : "bg-muted/50")}>
-                    <dt className="text-[12px] text-muted-foreground">{t("In use now")}</dt>
+                    <dt className="text-[11px] text-muted-foreground">{t("In use now")}</dt>
                     <dd className="mt-0.5 font-medium leading-tight">{current ? <><span className="block truncate">{current.reservation.companyName ?? current.reservation.guest.fullName}</span><span className="text-xs text-muted-foreground tabular-nums">{timeRange(current.startAt, current.endAt)}</span></> : <span className="text-muted-foreground">{t.ctx("meeting", "Free")}</span>}</dd>
                   </div>
                   <div className="rounded-2xl bg-muted/50 p-3">
-                    <dt className="text-[12px] text-muted-foreground">{t.ctx("meeting", "Next")}</dt>
+                    <dt className="text-[11px] text-muted-foreground">{t.ctx("meeting", "Next")}</dt>
                     <dd className="mt-0.5 font-medium leading-tight">{next ? <><span className="block truncate">{next.reservation.companyName ?? next.reservation.guest.fullName}</span><span className="text-xs text-muted-foreground tabular-nums">{day(next) === today ? t("Today") : t.shortDate(day(next))} · {timeRange(next.startAt, next.endAt)}</span></> : <span className="text-muted-foreground">{t("Nothing booked")}</span>}</dd>
                   </div>
                 </dl>
@@ -166,7 +169,7 @@ export default async function MeetingRoomPage() {
             );
           })}
           <section className={BOX}>
-            <p className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
+            <p className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
               <span className="flex items-center gap-1.5"><Clock className="size-3.5" />{t("Last 14 days · hours booked")}</span>
               <span className="normal-case tracking-normal tabular-nums">{t("{h} h", { h: Math.round(last14.reduce((n, x) => n + x.h, 0) * 10) / 10 })}</span>
             </p>
@@ -175,7 +178,7 @@ export default async function MeetingRoomPage() {
                 {last14.map((x, i) => (
                   <div key={x.d} className="flex h-full flex-col items-center justify-end gap-1" title={`${t.shortDate(x.d)} · ${x.h ? t("{h} h", { h: x.h.toFixed(1) }) : t("free")}`}>
                     <span className={cn("w-full rounded-[4px]", x.h ? "bg-emerald-500" : "bg-muted", x.h && i !== last14.length - 1 && "opacity-60")} style={{ height: x.h ? `${Math.max(12, (x.h / maxH) * 100)}%` : "6%" }} />
-                    <span className={cn("text-[10px] text-muted-foreground", i === last14.length - 1 && "font-semibold text-foreground")}>{new Date(`${x.d}T00:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" }).slice(0, 2)}</span>
+                    <span className={cn("text-[9px] text-muted-foreground", i === last14.length - 1 && "font-semibold text-foreground")}>{new Date(`${x.d}T00:00:00Z`).toLocaleDateString(t.intl, { weekday: "short", timeZone: "UTC" }).slice(0, 2)}</span>
                   </div>
                 ))}
               </div>
@@ -196,7 +199,7 @@ export default async function MeetingRoomPage() {
           <h2 className="text-base font-semibold">{t("Coming up")}</h2>
           {byDay.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">{t("Nothing booked yet.")}</p> : byDay.map(([d, list]) => (
             <div key={d} className="mt-3">
-              <h3 className="text-[12px] font-semibold text-muted-foreground">{t.date(d)}</h3>
+              <h3 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t.date(d)}</h3>
               <ul className="divide-y divide-border/60">{list.map((b) => <Row key={b.id} b={b} />)}</ul>
             </div>
           ))}

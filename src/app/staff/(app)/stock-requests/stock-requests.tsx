@@ -45,14 +45,14 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
   const turn = open.filter((r) => yourTurn(r, me)).length;
 
   const counters: Counter[] = money && summary ? [
-    { key: "review", label: t("To review"), value: summary.toReview, statuses: ["SUBMITTED"], tone: "text-sky-700", dot: "bg-sky-400" },
-    { key: "buy", label: t("To buy"), value: summary.toBuy, statuses: ["APPROVED"], tone: "text-amber-700", dot: "bg-amber-400" },
-    { key: "buying", label: t("Being bought"), value: summary.buying, statuses: ["PURCHASING"], tone: "text-violet-700", dot: "bg-violet-400" },
-    { key: "approve", label: t("To approve"), value: summary.toApprove, statuses: ["PENDING_APPROVAL"], tone: "text-fuchsia-700", dot: "bg-fuchsia-400", sub: summary.toApprove ? formatTZS(summary.toApproveAmount) : undefined },
+    { key: "review", label: t("To review"), value: summary.toReview, statuses: ["SUBMITTED"], tone: "text-sky-600 dark:text-sky-300", dot: "bg-sky-400" },
+    { key: "buy", label: t("To buy"), value: summary.toBuy, statuses: ["APPROVED"], tone: "text-amber-600 dark:text-amber-300", dot: "bg-amber-400" },
+    { key: "buying", label: t("Being bought"), value: summary.buying, statuses: ["PURCHASING"], tone: "text-violet-600 dark:text-violet-300", dot: "bg-violet-400" },
+    { key: "approve", label: t("To approve"), value: summary.toApprove, statuses: ["PENDING_APPROVAL"], tone: "text-fuchsia-600 dark:text-fuchsia-300", dot: "bg-fuchsia-400", sub: summary.toApprove ? formatTZS(summary.toApproveAmount) : undefined },
   ] : [
-    { key: "waiting", label: t("Waiting"), value: open.filter((r) => r.status === "SUBMITTED" || r.status === "SENT_BACK").length, statuses: ["SUBMITTED", "SENT_BACK"], tone: "text-sky-700", dot: "bg-sky-400" },
-    { key: "approved", label: t("Approved"), value: open.filter((r) => ["APPROVED", "PURCHASING", "PENDING_APPROVAL"].includes(r.status)).length, statuses: ["APPROVED", "PURCHASING", "PENDING_APPROVAL"], tone: "text-amber-700", dot: "bg-amber-400" },
-    { key: "done", label: t("Done lately"), value: closed.filter((r) => r.status === "COMPLETED").length, statuses: ["COMPLETED"], tone: "text-emerald-700", dot: "bg-emerald-400" },
+    { key: "waiting", label: t("Waiting"), value: open.filter((r) => r.status === "SUBMITTED" || r.status === "SENT_BACK").length, statuses: ["SUBMITTED", "SENT_BACK"], tone: "text-sky-600 dark:text-sky-300", dot: "bg-sky-400" },
+    { key: "approved", label: t("Approved"), value: open.filter((r) => ["APPROVED", "PURCHASING", "PENDING_APPROVAL"].includes(r.status)).length, statuses: ["APPROVED", "PURCHASING", "PENDING_APPROVAL"], tone: "text-amber-600 dark:text-amber-300", dot: "bg-amber-400" },
+    { key: "done", label: t("Done lately"), value: closed.filter((r) => r.status === "COMPLETED").length, statuses: ["COMPLETED"], tone: "text-emerald-600 dark:text-emerald-300", dot: "bg-emerald-400" },
   ];
   const active = counters.find((c) => c.key === filter) ?? null;
   const showList = () => { if (tab !== "requests") setTab("requests"); };
@@ -62,9 +62,12 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
       {/* The top: one tidy card — the title, the counts (tap one to see just those), and the two parts of the page */}
       <header className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
         <div className="relative flex flex-wrap items-center gap-4 px-4 py-4 sm:px-5">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[oklch(0.85_0.1_84)] to-[oklch(0.68_0.12_76)] text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-14px_oklch(0.7_0.12_80)]">
+            <PackagePlus className="size-5" />
+          </span>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-(--staff-gold)">{money ? t("Every department · purchasing") : t("Ask for what you need")}</p>
-            <h1 className="staff-title">{t("Purchase requests")}</h1>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.11_82)]">{money ? t("Every department · purchasing") : t("Ask for what you need")}</p>
+            <h1 className="font-display text-[26px] font-semibold leading-tight">{t("Purchase requests")}</h1>
           </div>
           <div role="group" aria-label={t("Requests at each step")} className="flex max-w-full items-stretch divide-x divide-border/70 overflow-x-auto rounded-2xl bg-background/40 ring-1 ring-border/60 [scrollbar-width:none]">
             {counters.map((c) => (
@@ -72,8 +75,8 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
                 <button type="button" onClick={() => { setFilter((f) => (f === c.key ? null : c.key)); showList(); }} aria-pressed={filter === c.key}
                   className={cn("h-full px-4 py-2 text-center transition sm:px-5", filter === c.key ? "bg-foreground/[0.06]" : "hover:bg-foreground/[0.03]")}>
                   <span className={cn("block text-[22px] font-semibold leading-none tabular-nums", c.value ? c.tone : "text-muted-foreground/70")}>{c.value}</span>
-                  <span className="mt-1 flex items-center justify-center gap-1.5 whitespace-nowrap text-[12px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", c.dot)} />{c.label}</span>
-                  {c.sub && <span className="mt-0.5 block whitespace-nowrap text-[11.5px] font-semibold tabular-nums text-muted-foreground">{c.sub}</span>}
+                  <span className="mt-1 flex items-center justify-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground"><span className={cn("size-1.5 rounded-full", c.dot)} />{c.label}</span>
+                  {c.sub && <span className="mt-0.5 block whitespace-nowrap text-[10.5px] font-semibold tabular-nums text-muted-foreground">{c.sub}</span>}
                 </button>
               </div>
             ))}
@@ -86,8 +89,8 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
                 <button key={v} type="button" onClick={() => setTab(v)} aria-current={tab === v ? "page" : undefined}
                   className={cn("relative flex items-center gap-2 px-3 py-3 text-sm font-medium transition",
                     tab === v ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
-                  <I className={cn("size-4", tab === v && "text-(--staff-gold)")} />{label}
-                  {v === "requests" && turn > 0 && <span className="rounded-full bg-amber-500/20 px-1.5 text-[12px] font-semibold tabular-nums text-amber-700">{turn}</span>}
+                  <I className={cn("size-4", tab === v && "text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.11_82)]")} />{label}
+                  {v === "requests" && turn > 0 && <span className="rounded-full bg-amber-500/20 px-1.5 text-[11px] font-semibold tabular-nums text-amber-700 dark:text-amber-300">{turn}</span>}
                   {tab === v && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-[oklch(0.78_0.12_80)]" />}
                 </button>
               ))}
@@ -102,7 +105,7 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
       {sentBackToMe > 0 && tab === "new" && (
         <button type="button" onClick={() => { setTab("requests"); setFilter(null); }}
           className="flex w-full items-center gap-3 rounded-2xl border border-orange-500/40 bg-orange-500/[0.07] px-4 py-3 text-left text-sm">
-          <CornerUpLeft className="size-4 shrink-0 text-orange-700" />
+          <CornerUpLeft className="size-4 shrink-0 text-orange-500" />
           <span className="flex-1">{t.plural(sentBackToMe, "One of your requests was sent back to you — change it and send it again.", "{n} of your requests were sent back to you — change it and send it again.")}</span>
           <ChevronRight className="size-4 text-muted-foreground" />
         </button>
@@ -157,7 +160,7 @@ function Requests({ open, closed, me, active, clearFilter, summary, options, kit
               : !active && <p className="px-4 py-6 text-center text-sm text-muted-foreground">{t("Nothing waiting — all requests are done.")}</p>}
             {doneList.length > 0 && (
               <>
-                <p className="mt-3 border-t border-border/60 px-2 pb-1 pt-3 text-xs font-semibold text-muted-foreground">{t("Finished")}</p>
+                <p className="mt-3 border-t border-border/60 px-2 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("Finished")}</p>
                 <RequestRows list={doneList} me={me} onOpen={setOpenId} />
               </>
             )}
@@ -188,12 +191,12 @@ export function RequestRows({ list, me, onOpen }: { list: StockReqView[]; me: Vi
                 <span className="flex flex-wrap items-center gap-x-2 text-sm font-semibold">
                   <span className="font-mono">{r.number}</span>
                   <span className="text-xs font-medium text-muted-foreground">{t(r.departmentName)}</span>
-                  {r.urgent && live && <span className="inline-flex items-center gap-0.5 text-[12px] font-semibold text-rose-700"><Flame className="size-3" />{t("Urgent")}</span>}
-                  {live && yourTurn(r, me) && <span className="rounded-full bg-amber-500/15 px-1.5 py-px text-[11.5px] font-semibold text-amber-700">{t("Your turn")}</span>}
+                  {r.urgent && live && <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-rose-600 dark:text-rose-300"><Flame className="size-3" />{t("Urgent")}</span>}
+                  {live && yourTurn(r, me) && <span className="rounded-full bg-amber-500/15 px-1.5 py-px text-[10.5px] font-semibold text-amber-700 dark:text-amber-300">{t("Your turn")}</span>}
                 </span>
                 <span className="mt-0.5 block truncate text-xs text-muted-foreground">{summary}</span>
               </span>
-              <span className="hidden shrink-0 text-right text-[12px] leading-tight text-muted-foreground md:block">
+              <span className="hidden shrink-0 text-right text-[11px] leading-tight text-muted-foreground md:block">
                 {person(r.by)}<span className="block">{when(r.at, t)}</span>{r.byDoneBy ? <DoneByDeveloper text={r.byDoneBy} className="ml-0 mt-0.5" /> : null}
               </span>
               {amount != null && amount > 0 && <span className="hidden shrink-0 text-sm font-semibold tabular-nums sm:block">{formatTZS(amount)}</span>}
@@ -213,17 +216,17 @@ function Spending({ summary }: { summary: PurchasingSummaryView }) {
   const top = summary.byDepartment.slice(0, 6);
   return (
     <section className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-3xl border border-border/70 bg-card px-4 py-3 sm:px-5">
-      <span className="flex items-center gap-2 text-sm font-semibold"><Coins className="size-4 text-amber-700" />{t("Spent on stock")}</span>
+      <span className="flex items-center gap-2 text-sm font-semibold"><Coins className="size-4 text-amber-500" />{t("Spent on stock")}</span>
       <span className="text-sm"><span className="text-muted-foreground">{t("Today")} </span><span className="font-semibold tabular-nums">{formatTZS(summary.spentToday)}</span></span>
       <span className="text-sm"><span className="text-muted-foreground">{t("This month")} </span><span className="font-semibold tabular-nums">{formatTZS(summary.spentMonth)}</span></span>
       {top.length > 0 && (
         <span className="flex flex-wrap gap-1.5">
           {top.map((d) => (
-            <span key={d.name} className="rounded-md bg-muted/60 px-2.5 py-1 text-[12.5px]">{t(d.name)} <span className="font-semibold tabular-nums">{formatTZS(d.amount)}</span></span>
+            <span key={d.name} className="rounded-full bg-muted/60 px-2.5 py-1 text-[11.5px]">{t(d.name)} <span className="font-semibold tabular-nums">{formatTZS(d.amount)}</span></span>
           ))}
         </span>
       )}
-      <span className="basis-full text-[12px] text-muted-foreground">{t("From the approved purchases' expenses — the same money the ledger shows, never added twice.")}</span>
+      <span className="basis-full text-[11px] text-muted-foreground">{t("From the approved purchases' expenses — the same money the ledger shows, never added twice.")}</span>
     </section>
   );
 }
@@ -248,7 +251,7 @@ function ShoppingList({ open }: { open: StockReqView[] }) {
     <section className="rounded-3xl border border-amber-500/30 bg-amber-500/[0.05] p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold"><ClipboardList className="size-4 text-amber-700" />{t("Shopping list")}</h2>
+          <h2 className="flex items-center gap-2 text-base font-semibold"><ClipboardList className="size-4 text-amber-500" />{t("Shopping list")}</h2>
           <p className="text-xs text-muted-foreground">{t.plural(open.length, "Everything approved and not yet bought · {n} request", "Everything approved and not yet bought · {n} requests")}</p>
         </div>
         <div className="flex gap-1.5">
@@ -259,7 +262,7 @@ function ShoppingList({ open }: { open: StockReqView[] }) {
       <ul className="mt-3 grid gap-x-6 sm:grid-cols-2 xl:grid-cols-3">
         {lines.map((l) => (
           <li key={`${l.name}|${l.unit}`} className="flex items-baseline justify-between gap-3 border-b border-border/50 py-1.5 text-sm">
-            <span className="min-w-0 truncate">{l.urgent && <Flame className="-mt-0.5 mr-1 inline size-3.5 text-rose-700" />}{t(l.name)}</span>
+            <span className="min-w-0 truncate">{l.urgent && <Flame className="-mt-0.5 mr-1 inline size-3.5 text-rose-400" />}{t(l.name)}</span>
             <span className="shrink-0 font-semibold tabular-nums">{num(l.quantity)} {t(l.unit)}</span>
           </li>
         ))}

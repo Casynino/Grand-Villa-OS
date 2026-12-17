@@ -47,32 +47,32 @@ export function MainScreenStrip({ data, money }: { data: MainScreenData; money: 
   const toCollectOrders = Math.max(0, (money?.toCollectOrders ?? 0) - on.count);
   const cells: Cell[] = [
     {
-      label: t("Collected today"), icon: <Banknote />, tone: "bg-emerald-500/15 text-emerald-700", value: tzs(c.total), href: "/staff/collections?period=today",
+      label: t("Collected today"), icon: <Banknote />, tone: "bg-emerald-500/15 text-emerald-300", value: tzs(c.total), href: "/staff/collections?period=today",
       sub: c.payments
         ? <>{t.plural(c.payments, "{n} payment", "{n} payments")}{c.byKind.length ? ` · ${c.byKind.map((k) => `${t(k.name)} ${k.amount.toLocaleString("en-US")}`).join(" · ")}` : ""}</>
         : t("No payment received yet today"),
     },
     {
       // Paid online (LIPA): counted automatically — nothing to confirm; "Not received" on the order or in Collections if the money is missing.
-      label: t("Paid by phone today"), icon: <Smartphone />, tone: "bg-sky-500/15 text-sky-700", value: tzs(po.amount), href: "/staff/collections?period=today",
+      label: t("Paid by phone today"), icon: <Smartphone />, tone: "bg-sky-500/15 text-sky-300", value: tzs(po.amount), href: "/staff/collections?period=today",
       sub: po.count || po.notReceived
-        ? <>{t.plural(po.count, "{n} order", "{n} orders")} · {t("counted automatically")}{po.notReceived ? <span className="font-medium text-rose-700"> · {t("{n} not received", { n: po.notReceived })}</span> : ""}</>
+        ? <>{t.plural(po.count, "{n} order", "{n} orders")} · {t("counted automatically")}{po.notReceived ? <span className="font-medium text-rose-300"> · {t("{n} not received", { n: po.notReceived })}</span> : ""}</>
         : t("None yet today"),
     },
     {
-      label: t("Still to collect"), icon: <HandCoins />, tone: "bg-rose-500/15 text-rose-700", value: tzs(toCollect),
+      label: t("Still to collect"), icon: <HandCoins />, tone: "bg-rose-500/15 text-rose-300", value: tzs(toCollect),
       sub: toCollectOrders ? t.plural(toCollectOrders, "{n} order not paid yet", "{n} orders not paid yet") : t("All paid"),
     },
     {
-      label: t("On room bills"), icon: <Hotel />, tone: "bg-violet-500/15 text-violet-700", value: tzs(money?.onRooms ?? 0),
+      label: t("On room bills"), icon: <Hotel />, tone: "bg-violet-500/15 text-violet-300", value: tzs(money?.onRooms ?? 0),
       sub: money?.rooms ? t.plural(money.rooms, "{n} room · paid at check-out", "{n} rooms · paid at check-out") : t("None today"),
     },
     {
-      label: t("Tables"), icon: <Armchair />, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)", value: t("{busy} of {total}", { busy: tb.busy, total: tb.total }), unit: t("with customers"), href: "/staff/restaurant/tables",
-      sub: tb.billAsked ? <span className="font-medium text-amber-700">{t.plural(tb.billAsked, "{n} table asked for the bill", "{n} tables asked for the bill")}</span> : t("{n} free", { n: Math.max(0, tb.total - tb.busy) }),
+      label: t("Tables"), icon: <Armchair />, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.84_0.11_82)]", value: t("{busy} of {total}", { busy: tb.busy, total: tb.total }), unit: t("with customers"), href: "/staff/restaurant/tables",
+      sub: tb.billAsked ? <span className="font-medium text-amber-300">{t.plural(tb.billAsked, "{n} table asked for the bill", "{n} tables asked for the bill")}</span> : t("{n} free", { n: Math.max(0, tb.total - tb.busy) }),
     },
     {
-      label: t("Waiters on shift"), icon: <Users />, tone: "bg-sky-500/15 text-sky-700", value: String(data.onShift.length), unit: data.onShift.length === 1 ? t("waiter") : t("waiters"),
+      label: t("Waiters on shift"), icon: <Users />, tone: "bg-sky-500/15 text-sky-300", value: String(data.onShift.length), unit: data.onShift.length === 1 ? t("waiter") : t("waiters"),
       sub: data.onShift.length ? `${data.onShift.slice(0, 3).join(", ")}${data.onShift.length > 3 ? ` +${data.onShift.length - 3}` : ""}` : t("Nobody on shift yet"),
     },
   ];
@@ -83,7 +83,7 @@ export function MainScreenStrip({ data, money }: { data: MainScreenData; money: 
           <>
             <p className="flex items-center gap-2">
               <span className={cn("grid size-6 shrink-0 place-items-center rounded-md [&_svg]:size-3.5", x.tone)}>{x.icon}</span>
-              <span className="truncate text-xs font-semibold text-muted-foreground">{x.label}</span>
+              <span className="truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{x.label}</span>
             </p>
             <p className="mt-2 flex items-baseline gap-1.5 whitespace-nowrap">
               <span className={cn("font-semibold leading-none tracking-tight tabular-nums", x.unit ? "text-2xl" : "text-xl")}>{x.value}</span>
@@ -101,10 +101,10 @@ export function MainScreenStrip({ data, money }: { data: MainScreenData; money: 
 }
 
 const PLACE: Record<OrderPlace, { label: string; short?: string; icon: React.ReactNode; tone: string; bar: string }> = {
-  tables: { label: msg("Tables"), icon: <Armchair />, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-(--staff-gold)", bar: "bg-[oklch(0.78_0.12_80)]" },
-  rooms: { label: msg("Rooms"), icon: <BedDouble />, tone: "bg-violet-500/15 text-violet-700", bar: "bg-violet-400" },
-  online: { label: msg("Online"), icon: <Globe />, tone: "bg-sky-500/15 text-sky-700", bar: "bg-sky-400" },
-  counter: { label: msg("Counter & take away"), short: msg("Counter"), icon: <ShoppingBag />, tone: "bg-rose-500/15 text-rose-700", bar: "bg-rose-400" },
+  tables: { label: msg("Tables"), icon: <Armchair />, tone: "bg-[oklch(0.72_0.12_80/0.18)] text-[oklch(0.84_0.11_82)]", bar: "bg-[oklch(0.78_0.12_80)]" },
+  rooms: { label: msg("Rooms"), icon: <BedDouble />, tone: "bg-violet-500/15 text-violet-300", bar: "bg-violet-400" },
+  online: { label: msg("Online"), icon: <Globe />, tone: "bg-sky-500/15 text-sky-300", bar: "bg-sky-400" },
+  counter: { label: msg("Counter & take away"), short: msg("Counter"), icon: <ShoppingBag />, tone: "bg-rose-500/15 text-rose-300", bar: "bg-rose-400" },
 };
 
 const ONLINE = ["WEBSITE", "PUBLIC_QR"];
@@ -128,10 +128,10 @@ export function OrdersBar({ orders }: { orders: PortalOrder[] }) {
   return (
     <section aria-label={t("Orders by place")} className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border/70 bg-card sm:grid-cols-[auto_repeat(4,minmax(0,1fr))]">
       <div className="col-span-2 flex items-center gap-2.5 border-b border-border/60 px-4 py-2.5 sm:col-span-1 sm:border-b-0 sm:pr-5">
-        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-700 [&_svg]:size-3.5"><ReceiptText /></span>
+        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-emerald-300 [&_svg]:size-3.5"><ReceiptText /></span>
         <div className="leading-tight">
-          <p className="text-xs font-semibold text-muted-foreground">{t("Orders")}</p>
-          <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{all}</span><span className="text-[12px] tabular-nums text-muted-foreground">TZS {value.toLocaleString("en-US")}</span></p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("Orders")}</p>
+          <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{all}</span><span className="text-[11px] tabular-nums text-muted-foreground">TZS {value.toLocaleString("en-US")}</span></p>
         </div>
       </div>
       {sources.map((s, i) => {
@@ -143,8 +143,8 @@ export function OrdersBar({ orders }: { orders: PortalOrder[] }) {
             {/* Narrower screens (an iPad): no icon, a short name — the numbers keep their room. */}
             <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg sm:hidden xl:grid [&_svg]:size-3.5", p.tone)}>{p.icon}</span>
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[12px] text-muted-foreground">{p.short ? <><span className="xl:hidden">{t(p.short)}</span><span className="hidden xl:inline">{t(p.label)}</span></> : t(p.label)}</p>
-              <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{s.orders}</span><span className="truncate text-[12px] tabular-nums text-muted-foreground">TZS {s.value.toLocaleString("en-US")}</span></p>
+              <p className="truncate text-[11px] text-muted-foreground">{p.short ? <><span className="xl:hidden">{t(p.short)}</span><span className="hidden xl:inline">{t(p.label)}</span></> : t(p.label)}</p>
+              <p className="flex items-baseline gap-1.5 whitespace-nowrap"><span className="text-base font-semibold tabular-nums">{s.orders}</span><span className="truncate text-[11px] tabular-nums text-muted-foreground">TZS {s.value.toLocaleString("en-US")}</span></p>
             </div>
             <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 sm:inset-x-3 xl:inset-x-4 overflow-hidden rounded-full bg-muted"><span className={cn("block h-full rounded-full", p.bar)} style={{ width: `${share}%` }} /></span>
           </div>

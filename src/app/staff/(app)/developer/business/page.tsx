@@ -72,13 +72,13 @@ export default async function DeveloperBusinessPage({ searchParams }: PageProps<
         description={t("A look at the business data — stays, money, restaurant, stores and customers — in plain tables.")}
       />
 
-      <aside className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(21,28,45,0.03)]">
+      <aside className="flex items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(15,23,42,0.03)]">
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground" aria-hidden="true"><Eye className="size-4" /></span>
         <div className="min-w-0">
           <h2 className="text-sm font-semibold">{t("Look, don't touch")}</h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
             {t.rich("This page is read-only: nothing here can be edited, so you can check a number safely. If a record is wrong, the person who owns it fixes it — or you can use <work>Work as</work> to see their screen. Each visit to this page is recorded in the audit log.", {
-              work: (chunks) => <Link href="/staff/developer/access" className="font-medium text-[oklch(0.5_0.1_75)] underline underline-offset-4">{chunks}</Link>,
+              work: (chunks) => <Link href="/staff/developer/access" className="font-medium text-[oklch(0.5_0.1_75)] underline underline-offset-4 dark:text-gold">{chunks}</Link>,
             })}
           </p>
         </div>
@@ -91,7 +91,7 @@ export default async function DeveloperBusinessPage({ searchParams }: PageProps<
             href={`/staff/developer/business?tab=${k}`}
             aria-current={k === tab ? "page" : undefined}
             className={cn(
-              "inline-flex h-8 items-center rounded-md border px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+              "inline-flex h-8 items-center rounded-full border px-3.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
               k === tab ? "border-gold bg-gold/15 font-medium text-foreground" : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

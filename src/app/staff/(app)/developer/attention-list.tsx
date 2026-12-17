@@ -36,19 +36,19 @@ export function AttentionList({ rows, labels }: { rows: AttentionRow[]; labels: 
               <details className="group">
                 <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3.5 py-2.5 marker:content-none hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold [&::-webkit-details-marker]:hidden">
                   <span aria-hidden className={cn("h-7 w-[3px] shrink-0 rounded-full", r.severity === "fix" ? "bg-rose-500" : "bg-amber-500")} />
-                  <Icon className={cn("size-4 shrink-0", r.severity === "fix" ? "text-rose-700" : "text-amber-700")} aria-hidden />
+                  <Icon className={cn("size-4 shrink-0", r.severity === "fix" ? "text-rose-500" : "text-amber-500")} aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-foreground sm:line-clamp-1">{r.title}</span>
-                    <span className="block truncate text-[12px] leading-tight text-muted-foreground">{r.summary}</span>
+                    <span className="block truncate text-[11px] leading-tight text-muted-foreground">{r.summary}</span>
                   </span>
                   <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
                 </summary>
                 <div className="space-y-3 px-3.5 pb-3 pt-1 text-sm sm:pl-11">
-                  <div><p className="text-xs font-semibold text-muted-foreground">{labels.whatItMeans}</p><p className="mt-1 leading-relaxed text-foreground/90">{r.what}</p></div>
-                  <div><p className="text-xs font-semibold text-muted-foreground">{labels.whatToDo}</p><p className="mt-1 leading-relaxed text-foreground/90">{r.todo}</p></div>
-                  {r.who && <div><p className="text-xs font-semibold text-muted-foreground">{labels.whoFixes}</p><p className="mt-1 leading-relaxed text-foreground/90">{r.who}</p></div>}
+                  <div><p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{labels.whatItMeans}</p><p className="mt-1 leading-relaxed text-foreground/90">{r.what}</p></div>
+                  <div><p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{labels.whatToDo}</p><p className="mt-1 leading-relaxed text-foreground/90">{r.todo}</p></div>
+                  {r.who && <div><p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{labels.whoFixes}</p><p className="mt-1 leading-relaxed text-foreground/90">{r.who}</p></div>}
                   {r.examples.length > 0 && <p className="text-xs text-muted-foreground">{labels.whereToLook}: <span className="break-words font-mono">{r.examples.join(" · ")}</span></p>}
-                  {r.link && <Link href={r.link.href} className="inline-flex items-center gap-1 text-sm font-medium text-violet-700 underline-offset-4 hover:underline">{r.link.label}<ChevronRight className="size-3.5" aria-hidden /></Link>}
+                  {r.link && <Link href={r.link.href} className="inline-flex items-center gap-1 text-sm font-medium text-violet-600 underline-offset-4 hover:underline dark:text-violet-400">{r.link.label}<ChevronRight className="size-3.5" aria-hidden /></Link>}
                 </div>
               </details>
             </li>

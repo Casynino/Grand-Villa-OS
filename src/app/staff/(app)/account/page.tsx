@@ -38,12 +38,13 @@ export default async function AccountPage() {
   return (
     <div className="w-full space-y-6">
       {/* Profile header */}
-      <section className="relative isolate overflow-hidden rounded-2xl bg-[#141c2f] p-5 text-white  sm:p-7">
+      <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-linear-to-br from-[#141c2f] via-[#2a2016] to-[#3a2a17] p-5 text-white shadow-[0_24px_60px_-30px_rgba(40,25,5,0.75)] sm:p-7">
+        <div aria-hidden className="absolute -right-16 -top-24 -z-10 size-72 rounded-full bg-[radial-gradient(circle,oklch(0.78_0.13_80/0.35),transparent_65%)]" />
         <div className="flex flex-wrap items-center gap-4 sm:gap-5">
           <Initials name={user.fullName} className="size-16 text-xl ring-4 ring-white/10 sm:size-20 sm:text-2xl" />
           <div className="min-w-0 flex-1">
-            <h1 className="break-words sm:truncate staff-title">{user.fullName}</h1>
-            <p className="mt-1 inline-flex items-center gap-1.5 rounded-md bg-[oklch(0.72_0.12_80/0.2)] px-2.5 py-0.5 text-xs font-medium text-(--staff-gold)"><ShieldCheck className="size-3.5" />{t(user.roleName)}</p>
+            <h1 className="break-words text-2xl font-semibold tracking-tight sm:truncate sm:text-3xl">{user.fullName}</h1>
+            <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[oklch(0.72_0.12_80/0.2)] px-2.5 py-0.5 text-xs font-medium text-[#ffcf8a]"><ShieldCheck className="size-3.5" />{t(user.roleName)}</p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/70">
               <span className="inline-flex min-w-0 items-center gap-1.5"><Mail className="size-4 shrink-0" /><span className="min-w-0 break-all sm:truncate">{user.email}</span></span>
               <span className="inline-flex items-center gap-1.5"><Phone className="size-4" />{me.phone ?? t("No phone added")}</span>
@@ -57,13 +58,13 @@ export default async function AccountPage() {
       {/* The shared restaurant screen: one login for the whole restaurant; waiters pick their name on it. It signs out like any account. */}
       {isRestaurantDevice(user.permissions) && (
         <section className="flex flex-wrap items-center gap-4 rounded-3xl border border-border/70 bg-card p-4 sm:p-5">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.15)] text-(--staff-gold)"><MonitorSmartphone className="size-5" /></span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[oklch(0.72_0.12_80/0.15)] text-[oklch(0.55_0.11_75)] dark:text-[#ffcf8a]"><MonitorSmartphone className="size-5" /></span>
           <div className="min-w-0 flex-1">
             <h2 className="text-base font-semibold">{t("This is the restaurant's screen")}</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">{t("One login for the whole restaurant. Waiters never sign in here: they pick their name from the list to make an order, seat a customer or serve an order.")}</p>
           </div>
           <form action={logoutAction}>
-            <button type="submit" className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition-colors hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-700">
+            <button type="submit" className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition-colors hover:border-rose-400/40 hover:bg-rose-500/10 hover:text-rose-300">
               <LogOut className="size-4" />{t("Sign out")}
             </button>
           </form>
@@ -92,7 +93,7 @@ export default async function AccountPage() {
                 <li key={s.id} className="flex items-center gap-3 py-3 text-sm">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground"><Icon className="size-5" /></span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium text-foreground">{d.label}{here && <span className="ml-2 rounded-md bg-emerald-500/15 px-2 py-0.5 text-[12px] font-semibold text-emerald-700">{t("This device")}</span>}</span>
+                    <span className="block font-medium text-foreground">{d.label}{here && <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">{t("This device")}</span>}</span>
                     <span className="block break-words text-xs text-muted-foreground sm:truncate">{t("Last active {time}", { time: t.dateTime(s.lastSeenAt) })}{s.ipAddress ? ` · ${s.ipAddress}` : ""}</span>
                   </span>
                 </li>
@@ -180,7 +181,7 @@ async function MyShiftPanel({ user }: { user: CurrentUser }) {
               scheduledName={overview.scheduledToday?.scheduledUser.fullName ?? null} isScheduled={overview.scheduledToday?.scheduledUserId === user.id} />
           </div>
           {!mine && overview.full && (
-            <p className="mt-3 flex gap-2 text-xs text-amber-900">
+            <p className="mt-3 flex gap-2 text-xs text-amber-900 dark:text-amber-100">
               <Lock className="mt-0.5 size-3.5 shrink-0" />
               <span>{t("Two receptionists are on shift: {names}. Please contact one of them to end their shift, or contact the Manager if you need authorized access.", { names: andList(overview.openAll.map((o) => t("{name} (since {time})", { name: o.user.fullName, time: t.time(o.startedAt) })), t) })}</span>
             </p>
@@ -202,14 +203,14 @@ async function MyShiftPanel({ user }: { user: CurrentUser }) {
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="flex flex-wrap items-center gap-x-2 font-semibold text-foreground">
                       {t(s.label)} · {t.date(s.businessDate)}
-                      {s.open && <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[12px] font-semibold text-emerald-700">{t("Open now")}</span>}
+                      {s.open && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">{t("Open now")}</span>}
                     </span>
                     <span className="mt-0.5 block text-xs text-muted-foreground">{t.time(s.startedAt)} → {s.endedAt ? t.time(s.endedAt) : t("now")}{s.replacement ? ` · ${t("replacement")}` : ""}</span>
-                    {s.closedBy && <span className="mt-0.5 block text-xs text-amber-700">{t("Closed by {name}", { name: s.closedBy })}{s.closeReason ? `: ${s.closeReason}` : ""}</span>}
+                    {s.closedBy && <span className="mt-0.5 block text-xs text-amber-700 dark:text-amber-300">{t("Closed by {name}", { name: s.closedBy })}{s.closeReason ? `: ${s.closeReason}` : ""}</span>}
                   </span>
                   <span className="shrink-0 text-right leading-tight">
                     <span className="block font-semibold tabular-nums">{formatTZS(s.collected)}</span>
-                    <span className="block text-[12px] text-muted-foreground">{t("collected")}</span>
+                    <span className="block text-[11px] text-muted-foreground">{t("collected")}</span>
                   </span>
                   <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                 </Link>

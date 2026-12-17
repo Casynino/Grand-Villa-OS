@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, CheckCheck, ChevronRight, CircleDashed, Clock, ConciergeBell, FileText, ShieldAlert, UtensilsCrossed } from "lucide-react";
+import { AlertTriangle, CheckCheck, ChevronRight, CircleDashed, Clock, ConciergeBell, FileText, History, ShieldAlert, UtensilsCrossed } from "lucide-react";
 import { can, requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
 import { withoutDeveloper } from "@/server/staff-pickers";
@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 const DEPT = {
-  RECEPTION: { icon: ConciergeBell, tone: "bg-sky-500/12 text-sky-700" },
-  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700" },
+  RECEPTION: { icon: ConciergeBell, tone: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
+  RESTAURANT: { icon: UtensilsCrossed, tone: "bg-orange-500/12 text-orange-700 dark:text-orange-300" },
 } as const;
 
 /**
@@ -76,25 +76,27 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
 
   return (
     <div className="w-full space-y-5">
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
+      <header className="relative overflow-hidden rounded-3xl bg-[#10172a] text-white ring-1 ring-white/10">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-[oklch(0.75_0.13_80)]/20 blur-3xl" />
+        <div className="relative flex flex-wrap items-center gap-4 px-5 pb-4 pt-5 sm:px-6">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[0.07] text-[#ffbe6b] ring-1 ring-white/10"><History className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
-            <p className="text-xs font-semibold text-(--staff-gold)">{t("People")}</p>
-            <h1 className="staff-title">{manager ? t("Staff shifts") : t("My shifts")}</h1>
-            <p className="mt-1.5 text-sm text-muted-foreground">{manager ? t("Who is working now, and every shift that ended — with the report made automatically for each.") : t("Your shifts and the report made when each one ended.")}</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ffbe6b]">{t("People")}</p>
+            <h1 className="font-display text-[28px] font-semibold leading-tight">{manager ? t("Staff shifts") : t("My shifts")}</h1>
+            <p className="mt-0.5 text-xs text-white/60">{manager ? t("Who is working now, and every shift that ended — with the report made automatically for each.") : t("Your shifts and the report made when each one ended.")}</p>
           </div>
         </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
+        <dl className="relative grid grid-cols-2 gap-px border-t border-white/10 bg-white/5 sm:grid-cols-4">
           {[
-            { label: t("On shift now"), value: open.length, sub: open.length ? open.map((o) => o.user.fullName.split(" ")[0]).slice(0, 3).join(", ") : t("nobody"), tone: open.length ? "text-emerald-700" : "text-muted-foreground" },
+            { label: t("On shift now"), value: open.length, sub: open.length ? open.map((o) => o.user.fullName.split(" ")[0]).slice(0, 3).join(", ") : t("nobody"), tone: open.length ? "text-emerald-300" : "text-white/50" },
             { label: t("Ended today"), value: endedToday.length, sub: t("hotel day 04:00 → 04:00"), tone: "text-white" },
-            { label: t("Reports sent"), value: sent, sub: `${t("to the Boss")} · ${day ? t.date(day) : t("last {n} days", { n: days })}`, tone: "text-(--staff-gold)" },
-            { label: t("Messages failed"), value: failed, sub: failed ? t("tried again automatically") : t("none"), tone: failed ? "text-rose-700" : "text-muted-foreground" },
+            { label: t("Reports sent"), value: sent, sub: `${t("to the Boss")} · ${day ? t.date(day) : t("last {n} days", { n: days })}`, tone: "text-[#ffbe6b]" },
+            { label: t("Messages failed"), value: failed, sub: failed ? t("tried again automatically") : t("none"), tone: failed ? "text-rose-300" : "text-white/50" },
           ].map((x) => (
-            <div key={x.label} className="bg-card px-5 py-3">
-              <dt className="text-xs font-semibold text-muted-foreground">{x.label}</dt>
+            <div key={x.label} className="bg-[#10172a] px-5 py-3">
+              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/50">{x.label}</dt>
               <dd className={cn("mt-1 text-2xl font-semibold tabular-nums", x.tone)}>{x.value}</dd>
-              <p className="truncate text-[12px] text-muted-foreground">{x.sub}</p>
+              <p className="truncate text-[11px] text-white/40">{x.sub}</p>
             </div>
           ))}
         </dl>
@@ -113,7 +115,7 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
                     <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", D.tone)}><D.icon className="size-5" /></span>
                     <span className="min-w-0 flex-1 leading-tight">
                       <span className="block truncate text-sm font-semibold">{o.user.fullName}</span>
-                      <span className="block truncate text-[12.5px] text-muted-foreground">{t(o.user.role.name)} · {t("since {time}", { time: clock(o.startedAt) })} · {shiftDuration(minutes(o.startedAt, now))}</span>
+                      <span className="block truncate text-[11.5px] text-muted-foreground">{t(o.user.role.name)} · {t("since {time}", { time: clock(o.startedAt) })} · {shiftDuration(minutes(o.startedAt, now))}</span>
                     </span>
                     <ChevronRight className="size-4 text-muted-foreground" />
                   </Link>
@@ -166,22 +168,22 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
                 <li key={r.id} className={cn("flex flex-wrap items-center gap-3 px-3.5 py-3", i > 0 && "border-t border-border/50")}>
                   <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", D.tone)}><D.icon className="size-4" /></span>
                   <div className="min-w-[10rem] flex-1 leading-tight">
-                    <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">{r.user.fullName}<span className="text-[12px] font-normal text-muted-foreground">{t(r.user.role.name)}</span></p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12.5px] text-muted-foreground">
+                    <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold">{r.user.fullName}<span className="text-[11px] font-normal text-muted-foreground">{t(r.user.role.name)}</span></p>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11.5px] text-muted-foreground">
                       <span className="tabular-nums">{clock(r.startedAt)} → {clock(r.endedAt!)}</span><span>·</span><span className="font-medium text-foreground/80">{shiftDuration(minutes(r.startedAt, r.endedAt!))}</span><span>·</span><span>{t(shiftLabel(r.startedAt, s.timezone))}</span>
-                      {byManager && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-1.5 font-semibold text-amber-700"><ShieldAlert className="size-3" />{t("closed by {name}", { name: r.closedBy?.fullName.split(" ")[0] ?? t("a manager") })}</span>}
+                      {byManager && <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-1.5 font-semibold text-amber-700 dark:text-amber-300"><ShieldAlert className="size-3" />{t("closed by {name}", { name: r.closedBy?.fullName.split(" ")[0] ?? t("a manager") })}</span>}
                     </p>
                   </div>
                   {manager && (
-                    <span className={cn("inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[12px] font-semibold",
-                      st === "SENT" ? "bg-emerald-500/15 text-emerald-700" : st === "FAILED" ? "bg-rose-500/15 text-rose-700" : "bg-muted text-muted-foreground")}>
+                    <span className={cn("inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                      st === "SENT" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : st === "FAILED" ? "bg-rose-500/15 text-rose-700 dark:text-rose-300" : "bg-muted text-muted-foreground")}>
                       {st === "SENT" ? <CheckCheck className="size-3" /> : st === "FAILED" ? <AlertTriangle className="size-3" /> : <CircleDashed className="size-3" />}
                       {st === "SENT" ? t("Sent to the Boss") : st === "FAILED" ? t("Message failed") : st === "MISSING" ? t("Report being made") : st === "OFF" ? t("Not sent — sending was off") : t("Not sent yet")}
                     </span>
                   )}
                   <span className="flex gap-1.5">
                     <Link href={`/staff/shifts/${r.id}`} className="inline-flex h-8 items-center rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-muted">{t("Shift")}</Link>
-                    <Link href={`/staff/shifts/${r.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#ffbe6b] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>
+                    <Link href={`/staff/shifts/${r.id}/report`} className="inline-flex h-8 items-center gap-1 rounded-lg bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-2.5 text-xs font-semibold text-[oklch(0.2_0.03_60)] hover:brightness-105"><FileText className="size-3.5" />{t("Report")}</Link>
                   </span>
                 </li>
               );

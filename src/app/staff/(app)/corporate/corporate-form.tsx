@@ -25,7 +25,7 @@ export const EMPTY_COMPANY: CorporateDefaults = {
   paymentTermDays: 30, billingNotes: "", status: "ACTIVE", defaultBillTo: "COMPANY", defaultCovers: ["ROOM"], consolidateInvoices: false,
 };
 
-const chip = (on: boolean) => cn("rounded-md border px-3 py-1 text-xs font-medium transition-colors", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
+const chip = (on: boolean) => cn("rounded-full border px-3 py-1 text-xs font-medium transition-colors", on ? "border-foreground bg-foreground text-background" : "border-border hover:bg-muted");
 
 export function CorporateForm({ c, canEdit, onDone }: { c: CorporateDefaults; canEdit: boolean; onDone?: () => void }) {
   const t = useT();
@@ -56,7 +56,7 @@ export function CorporateForm({ c, canEdit, onDone }: { c: CorporateDefaults; ca
 
           <section className="space-y-3 rounded-2xl border border-border/70 p-4">
             <p className="text-sm font-semibold">{t("How this company is billed")}</p>
-            <p className="text-[12px] text-muted-foreground">{t("An invoice is always for the whole bill — room, food, drinks and extras.")}</p>
+            <p className="text-[11px] text-muted-foreground">{t("An invoice is always for the whole bill — room, food, drinks and extras.")}</p>
             <div className="space-y-1.5">
               <Label className="text-xs text-muted-foreground">{t("Payment terms")}</Label>
               <div className="flex flex-wrap items-center gap-1.5">

@@ -41,7 +41,7 @@ export function StaffBoard({ people, days, from, to }: { people: StaffPerson[]; 
         <div className="flex flex-wrap gap-1.5">
           {departments.map((d) => (
             <button key={d} type="button" onClick={() => setDept(d)} aria-pressed={dept === d}
-              className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors",
+              className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
                 dept === d ? "border-transparent bg-foreground text-background" : "border-border/70 bg-card text-muted-foreground hover:text-foreground")}>
               {t(d)}<span className="tabular-nums opacity-70">{d === "All" ? people.length : people.filter((p) => p.department === d).length}</span>
             </button>
@@ -56,14 +56,14 @@ export function StaffBoard({ people, days, from, to }: { people: StaffPerson[]; 
           <div className="inline-flex rounded-full border border-border/70 bg-card p-0.5 text-xs font-medium">
             {([["active", t("Most active")], ["money", t("Most money")], ["name", t("A–Z")]] as const).map(([k, label]) => (
               <button key={k} type="button" onClick={() => setSort(k)} aria-pressed={sort === k}
-                className={cn("rounded-md px-2.5 py-1 transition-colors", sort === k ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{label}</button>
+                className={cn("rounded-full px-2.5 py-1 transition-colors", sort === k ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{label}</button>
             ))}
           </div>
         </div>
       </div>
 
       <div className="overflow-hidden rounded-3xl border border-border/70 bg-card">
-        <div className="hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,0.6fr)_minmax(0,0.9fr)_1.25rem] gap-4 border-b border-border/70 bg-muted/30 px-4 py-2 text-[12px] font-semibold text-muted-foreground md:grid">
+        <div className="hidden grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,0.6fr)_minmax(0,0.9fr)_1.25rem] gap-4 border-b border-border/70 bg-muted/30 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground md:grid">
           <span>{t("Person")}</span><span>{weekly ? t("Week by week") : t("Day by day")}</span><span>{t("Usually starts")}</span><span className="text-right">{t("Actions")}</span><span className="text-right">{t("Money handled")}</span><span />
         </div>
         {shown.length === 0 ? <p className="px-4 py-10 text-center text-sm text-muted-foreground">{t("Nobody matches.")}</p> : (
@@ -76,7 +76,7 @@ export function StaffBoard({ people, days, from, to }: { people: StaffPerson[]; 
                     className={cn("grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-left transition-colors hover:bg-muted/40 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(0,0.6fr)_minmax(0,0.9fr)_1.25rem]",
                       !p.actions && "opacity-60")}>
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80)]/15 text-xs font-bold text-(--staff-gold)">{initials(p.name)}</span>
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80)]/15 text-xs font-bold text-[oklch(0.55_0.12_78)] dark:text-[#ffbe6b]">{initials(p.name)}</span>
                       <span className="min-w-0 leading-tight">
                         <span className="block truncate font-medium">{p.name}</span>
                         <span className="block truncate text-xs text-muted-foreground">{t(p.role)} · {t(p.department)}</span>
@@ -141,16 +141,16 @@ function PersonCard({ p, from, to }: { p: StaffPerson; from: string; to: string 
       <div className="space-y-5 p-5">
         <div className="flex flex-wrap gap-1.5">
           {counts.map(([label, v]) => (
-            <span key={label} className="inline-flex items-center gap-1.5 rounded-md border border-border/70 px-2.5 py-1 text-xs"><strong className="tabular-nums">{v}</strong><span className="text-muted-foreground">{label}</span></span>
+            <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-2.5 py-1 text-xs"><strong className="tabular-nums">{v}</strong><span className="text-muted-foreground">{label}</span></span>
           ))}
         </div>
 
-        {error ? <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm text-rose-700">{error}</p> : !detail ? (
+        {error ? <p className="rounded-2xl bg-rose-500/10 px-3 py-2 text-sm text-rose-600 dark:text-rose-300">{error}</p> : !detail ? (
           <p className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{t("Loading their days…")}</p>
         ) : (
           <>
             <div>
-              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("Day by day")}</p>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("Day by day")}</p>
               {detail.perDay.length === 0 ? <p className="rounded-2xl border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">{t("No activity in this period.")}</p> : (
                 <ul className="divide-y divide-border/60 rounded-2xl border border-border/70">
                   {detail.perDay.map((d) => (
@@ -177,7 +177,7 @@ function PersonCard({ p, from, to }: { p: StaffPerson; from: string; to: string 
             </div>
 
             <div>
-              <p className="mb-2 text-xs font-semibold text-muted-foreground">{t("What they did")}{detail.total > detail.timeline.length ? ` · ${t("latest {n} of {total}", { n: detail.timeline.length, total: n(detail.total) })}` : ""}</p>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("What they did")}{detail.total > detail.timeline.length ? ` · ${t("latest {n} of {total}", { n: detail.timeline.length, total: n(detail.total) })}` : ""}</p>
               {detail.timeline.length === 0 ? <p className="text-sm text-muted-foreground">{t("Nothing recorded.")}</p> : (
                 <ol className="relative ml-2 space-y-2.5 border-l border-border/70 pl-4">
                   {detail.timeline.map((e, i) => {
@@ -185,12 +185,12 @@ function PersonCard({ p, from, to }: { p: StaffPerson; from: string; to: string 
                     const body = (
                       <span className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="min-w-0"><span className="text-muted-foreground tabular-nums">{e.when}</span> · {t(e.what)}</span>
-                        <span className="shrink-0 text-[11px] text-muted-foreground">{t(e.area)}</span>
+                        <span className="shrink-0 text-[10px] text-muted-foreground">{t(e.area)}</span>
                       </span>
                     );
                     return (
                       <li key={e.id} className="relative">
-                        {newDay && <p className="-ml-4 mb-1.5 pl-4 text-[12px] font-semibold text-muted-foreground">{day(e.date, t)}</p>}
+                        {newDay && <p className="-ml-4 mb-1.5 pl-4 text-[11px] font-semibold text-muted-foreground">{day(e.date, t)}</p>}
                         <span className={cn("absolute -left-[21px] top-1.5 size-2.5 rounded-full ring-4 ring-background", AREA_TONE[e.area] ?? "bg-slate-500", newDay && "top-7")} />
                         {e.href ? <Link href={e.href} className="block rounded-lg hover:bg-muted/40">{body}</Link> : body}
                       </li>
@@ -214,8 +214,8 @@ function PersonCard({ p, from, to }: { p: StaffPerson; from: string; to: string 
 function Mini({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/10">
-      <p className="text-[11px] text-white/50">{label}</p>
-      <p className={cn("font-semibold tabular-nums", strong ? "text-lg text-emerald-700" : "text-base")}>{value}</p>
+      <p className="text-[10px] uppercase tracking-wider text-white/50">{label}</p>
+      <p className={cn("font-semibold tabular-nums", strong ? "text-lg text-emerald-300" : "text-base")}>{value}</p>
     </div>
   );
 }

@@ -83,7 +83,7 @@ export function AvailableToggle({ id, isAvailable }: { id: string; isAvailable: 
     <button type="button" disabled={pending} onClick={() => start(async () => {
       const res = await setAvailableAction({ id, isAvailable: !isAvailable });
       if (res.ok) router.refresh(); else toast.error(res.error);
-    })} className={cn("rounded-md px-2.5 py-1 text-[12px] font-semibold transition", isAvailable ? "bg-emerald-500/12 text-emerald-700 hover:bg-emerald-500/20" : "bg-rose-500/12 text-rose-700 hover:bg-rose-500/20")}>
+    })} className={cn("rounded-full px-2.5 py-1 text-[11px] font-semibold transition", isAvailable ? "bg-emerald-500/12 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300" : "bg-rose-500/12 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300")}>
       {pending ? "…" : isAvailable ? t("Available") : t("Sold out")}
     </button>
   );

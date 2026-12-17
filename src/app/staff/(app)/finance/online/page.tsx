@@ -22,11 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const tzs = (n: number) => `TZS ${n.toLocaleString("en-US")}`;
 const STATUS: Record<string, { label: string; cls: string }> = {
-  COMPLETED: { label: msg("Paid"), cls: "bg-emerald-500/12 text-emerald-700" },
-  PENDING: { label: msg("Waiting"), cls: "bg-sky-500/12 text-sky-700" },
-  FAILED: { label: msg("Failed"), cls: "bg-rose-500/12 text-rose-700" },
-  EXPIRED: { label: msg("Timed out"), cls: "bg-zinc-500/12 text-zinc-700" },
-  CANCELLED: { label: msg("Cancelled"), cls: "bg-zinc-500/12 text-zinc-700" },
+  COMPLETED: { label: msg("Paid"), cls: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" },
+  PENDING: { label: msg("Waiting"), cls: "bg-sky-500/12 text-sky-700 dark:text-sky-300" },
+  FAILED: { label: msg("Failed"), cls: "bg-rose-500/12 text-rose-700 dark:text-rose-300" },
+  EXPIRED: { label: msg("Timed out"), cls: "bg-zinc-500/12 text-zinc-700 dark:text-zinc-300" },
+  CANCELLED: { label: msg("Cancelled"), cls: "bg-zinc-500/12 text-zinc-700 dark:text-zinc-300" },
 };
 const FILTERS: { value: OnlineStatusFilter; label: string }[] = [
   { value: "all", label: msg("Every status") }, { value: "paid", label: msg("Paid") }, { value: "pending", label: msg("Waiting") }, { value: "failed", label: msg("Not completed") }, { value: "attention", label: msg("Needs a person") },
@@ -63,9 +63,9 @@ export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/s
         <section className="rounded-3xl border border-border/70 bg-card p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className={cn("grid size-11 place-items-center rounded-2xl", active ? "bg-emerald-500/12 text-emerald-700" : "bg-muted text-muted-foreground")}><Smartphone className="size-5" /></span>
+              <span className={cn("grid size-11 place-items-center rounded-2xl", active ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}><Smartphone className="size-5" /></span>
               <div className="leading-tight">
-                <h1 className="staff-title">{t("Online payment · NTZS")}</h1>
+                <h1 className="text-lg font-semibold">{t("Online payment · NTZS")}</h1>
                 <p className="text-sm text-muted-foreground">{!state.connected ? t("Not set up") : active ? (state.live ? t("Connected · active · live mode") : t("Connected · active · test mode")) : t("Connected · switched off")}</p>
               </div>
             </div>
@@ -102,13 +102,13 @@ export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/s
       <section className="rounded-3xl border border-border/70 bg-card p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="flex items-center gap-2 text-base font-semibold"><ShieldCheck className="size-4 text-emerald-700" />{t("Reconciliation")}</h2>
+            <h2 className="flex items-center gap-2 text-base font-semibold"><ShieldCheck className="size-4 text-emerald-600" />{t("Reconciliation")}</h2>
             <p className="text-xs text-muted-foreground">{t("Every payment nTZS confirmed in this period, checked against the hotel's books — recorded once, for the same amount.")}</p>
           </div>
           <p className="text-right text-sm">{t.rich("<b>{n} of {total}</b> match", { b: (c) => <span className="font-semibold tabular-nums">{c}</span> }, { n: recon.matched, total: recon.confirmed })}<span className="block text-xs text-muted-foreground">{t("{confirmed} confirmed · {recorded} on the books", { confirmed: tzs(recon.confirmedAmount), recorded: tzs(recon.recorded) })}</span></p>
         </div>
         {recon.issues.length === 0
-          ? <p className="mt-3 rounded-2xl bg-emerald-500/[0.07] px-3 py-2 text-sm text-emerald-800">{recon.confirmed ? t("Everything nTZS confirmed is on the books.") : t("Nothing confirmed by nTZS in this period.")}</p>
+          ? <p className="mt-3 rounded-2xl bg-emerald-500/[0.07] px-3 py-2 text-sm text-emerald-800 dark:text-emerald-200">{recon.confirmed ? t("Everything nTZS confirmed is on the books.") : t("Nothing confirmed by nTZS in this period.")}</p>
           : <ul className="mt-3 space-y-2">{recon.issues.map((i) => (
               <li key={`${i.id}-${i.problem}`} className="flex flex-wrap items-start justify-between gap-2 rounded-2xl border border-amber-500/40 bg-amber-500/[0.06] px-3 py-2 text-sm">
                 <span className="min-w-0"><span className="font-medium">{t(i.what)}</span> · {tzs(i.amount)}<span className="block text-xs text-muted-foreground">{t(i.problem)}</span></span>
@@ -146,12 +146,12 @@ export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/s
                   <td className="px-4 py-2.5">{r.customer ?? "—"}<span className="block text-xs tabular-nums text-muted-foreground">{r.phone}</span></td>
                   <td className="px-4 py-2.5 text-right font-semibold tabular-nums">{tzs(r.amount)}</td>
                   <td className="px-4 py-2.5">
-                    <span className={cn("rounded-md px-2 py-0.5 text-[12px] font-semibold", STATUS[r.status]?.cls)}>{STATUS[r.status] ? t(STATUS[r.status].label) : r.status}</span>
-                    {r.attention && <span className="mt-1 block max-w-56 text-xs text-amber-700">{r.attention}</span>}
+                    <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-semibold", STATUS[r.status]?.cls)}>{STATUS[r.status] ? t(STATUS[r.status].label) : r.status}</span>
+                    {r.attention && <span className="mt-1 block max-w-56 text-xs text-amber-700 dark:text-amber-300">{r.attention}</span>}
                     {r.error && <span className="mt-1 block max-w-56 text-xs text-muted-foreground">{r.error}</span>}
                     {r.status !== "COMPLETED" && r.reference && <span className="block"><CheckPayment id={r.id} /></span>}
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-xs">{r.reference ?? "—"}{!r.live && <span className="ml-1 rounded bg-muted px-1 py-px font-sans text-[11px]">{t("test")}</span>}</td>
+                  <td className="px-4 py-2.5 font-mono text-xs">{r.reference ?? "—"}{!r.live && <span className="ml-1 rounded bg-muted px-1 py-px font-sans text-[10px]">{t("test")}</span>}</td>
                   <td className="px-4 py-2.5 text-xs">{r.by}</td>
                 </tr>
               ))}
@@ -166,13 +166,13 @@ export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/s
 function Fact({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
     <div className="flex items-start gap-2 rounded-2xl bg-muted/40 px-3 py-2">
-      {ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-700" /> : <CircleAlert className="mt-0.5 size-4 shrink-0 text-amber-700" />}
+      {ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" /> : <CircleAlert className="mt-0.5 size-4 shrink-0 text-amber-600" />}
       <span className="min-w-0 leading-tight"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-0.5 text-sm">{value}</dd></span>
     </div>
   );
 }
 
-const TONES = { emerald: "text-emerald-700 bg-emerald-500/12", sky: "text-sky-700 bg-sky-500/12", amber: "text-amber-700 bg-amber-500/15", zinc: "text-zinc-600 bg-zinc-500/12" };
+const TONES = { emerald: "text-emerald-700 dark:text-emerald-300 bg-emerald-500/12", sky: "text-sky-700 dark:text-sky-300 bg-sky-500/12", amber: "text-amber-700 dark:text-amber-300 bg-amber-500/15", zinc: "text-zinc-600 dark:text-zinc-300 bg-zinc-500/12" };
 function Tile({ icon: Icon, tone, label, value, sub }: { icon: typeof Clock; tone: keyof typeof TONES; label: string; value: string; sub: string }) {
   return (
     <div className="rounded-3xl border border-border/70 bg-card p-4">

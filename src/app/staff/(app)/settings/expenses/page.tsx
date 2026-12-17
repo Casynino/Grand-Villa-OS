@@ -38,7 +38,7 @@ export default async function ExpenseTypesPage() {
                 <li key={i.id} className={cn("flex items-center justify-between gap-2 py-1.5", !i.isActive && "opacity-50")}>
                   <span className="min-w-0">
                     <span className={cn(!i.isActive && "line-through")}>{t(i.name)}</span>
-                    <span className="block text-[12px] text-muted-foreground">
+                    <span className="block text-[11px] text-muted-foreground">
                       {t(FREQUENCY_LABEL[i.frequency as ExpenseFrequency] ?? i.frequency)}{i.defaultPayee ? ` · ${i.defaultPayee}` : ""}{i.defaultAmount ? ` · ${t("usually {amount}", { amount: i.defaultAmount.toLocaleString("en-US") })}` : ""}{i.useCount ? ` · ${t("used {n}×", { n: i.useCount })}` : ""}{!i.isActive ? ` · ${t("hidden")}` : ""}
                     </span>
                   </span>

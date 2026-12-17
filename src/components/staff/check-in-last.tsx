@@ -52,7 +52,7 @@ export function CheckInLast({ reservationId, reference, guestName, roomLabel, am
   }
 
   const step = (n: number, done: boolean, on: boolean) => (
-    <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[12px] font-bold tabular-nums",
+    <span className={cn("grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold tabular-nums",
       done ? "bg-emerald-600 text-white" : on ? "bg-foreground text-background" : "bg-muted text-muted-foreground ring-1 ring-border")}>
       {done ? <CheckCircle2 className="size-3.5" /> : n}
     </span>
@@ -69,7 +69,7 @@ export function CheckInLast({ reservationId, reference, guestName, roomLabel, am
           ? <p className="rounded-xl border border-emerald-500/40 bg-emerald-500/[0.07] px-3 py-2.5 font-semibold">{t("Payment recorded · {amount}", { amount: formatTZS(amount) })}</p>
           : (
             <>
-              {promptError && <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-700">{t("The payment request was not sent: {error} Send it again below.", { error: promptError })}</p>}
+              {promptError && <p className="rounded-xl bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">{t("The payment request was not sent: {error} Send it again below.", { error: promptError })}</p>}
               <SendToPhone target={{ kind: "stay", reservationId }} amount={amount} editableAmount phone={phone} who={guestName} resume={prompt} primary
                 onPaid={() => setPaid(true)} onChange={setLive} />
             </>
@@ -82,7 +82,7 @@ export function CheckInLast({ reservationId, reference, guestName, roomLabel, am
         <Button className="h-11 w-full" disabled={!paid || pending} onClick={() => checkIn()}>
           {pending && paid ? <Loader2 className="animate-spin" /> : <DoorOpen />}{t("Check in to room {room} now", { room: roomLabel })}
         </Button>
-        {!paid && <p className="text-center text-[12px] text-muted-foreground">{t("Check-in opens as soon as the payment is confirmed.")}</p>}
+        {!paid && <p className="text-center text-[11px] text-muted-foreground">{t("Check-in opens as soon as the payment is confirmed.")}</p>}
       </div>
 
       {!paid && (
