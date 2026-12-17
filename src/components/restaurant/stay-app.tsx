@@ -368,7 +368,6 @@ function WifiPop({ wifi, open, onClose }: { wifi: StayInfo["wifi"]; open: boolea
   const t = useT();
   const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
-  const [qr, setQr] = useState(false);
   const w = wifi;
   const copy = () => { if (w?.password) navigator.clipboard?.writeText(w.password).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {}); };
   return (
@@ -377,35 +376,33 @@ function WifiPop({ wifi, open, onClose }: { wifi: StayInfo["wifi"]; open: boolea
         <motion.div key="wifi" className="fixed inset-0 z-50 grid place-items-center bg-black/35 p-6 backdrop-blur-[2px]" onClick={onClose}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
           <motion.div role="dialog" aria-modal="true" aria-label="Wi-Fi" onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[18rem] overflow-hidden rounded-[22px] bg-(--vr-dark) p-5 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+            className="relative w-full max-w-[19rem] rounded-[22px] bg-(--vr-card) p-5 text-(--vr-ink) shadow-[0_30px_60px_-24px_rgba(11,18,36,0.55)]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}>
-            <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-(--vr-gold)/20 blur-2xl" />
-            <button type="button" onClick={onClose} aria-label={t("Close")} className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/15"><X className="size-4" /></button>
-            <span className="grid size-11 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink)"><Wifi className="size-5" /></span>
+            {/* Owner, 2026-12-18: clean and light like the bill — the name and the password, nothing to scan. */}
+            <div className="flex items-center gap-2.5">
+              <span className="grid size-9 place-items-center rounded-full bg-(--vr-gold-soft) text-(--vr-gold-ink)"><Wifi className="size-[18px]" /></span>
+              <p className="flex-1 text-[15px] font-semibold">Wi-Fi</p>
+              <button type="button" onClick={onClose} aria-label={t("Close")} className="grid size-8 place-items-center rounded-full bg-(--vr-bg) text-(--vr-ink)/70 hover:bg-(--vr-line)"><X className="size-4" /></button>
+            </div>
             {w?.network ? (
-              <>
-                <p className="mt-3 text-[11.5px] text-white/55">{t("Wi-Fi name")}</p>
-                <p className="truncate text-[16px] font-semibold">{w.network}</p>
+              <dl className="mt-4 divide-y divide-(--vr-line) rounded-2xl bg-(--vr-bg) px-4">
+                <div className="py-3">
+                  <dt className="text-[11.5px] text-(--vr-muted)">{t("Wi-Fi name")}</dt>
+                  <dd className="mt-0.5 truncate text-[16px] font-semibold">{w.network}</dd>
+                </div>
                 {w.password && (
-                  <button type="button" onClick={copy} className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl bg-white/8 px-3.5 py-2.5 text-left ring-1 ring-white/10 transition hover:bg-white/12">
-                    <span className="min-w-0">
-                      <span className="block text-[11.5px] text-white/55">{t("Password")}</span>
-                      <span className="block truncate font-mono text-[16px] font-semibold tracking-wide">{w.password}</span>
-                    </span>
-                    <span aria-live="polite" className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-(--vr-gold)">
-                      {copied ? <><Check className="size-3.5" />{t("Copied")}</> : <><Copy className="size-3.5" />{t("Copy")}</>}
-                    </span>
-                  </button>
+                  <div className="py-3">
+                    <dt className="flex items-center justify-between text-[11.5px] text-(--vr-muted)">
+                      {t("Password")}
+                      <span aria-live="polite" className={cn("inline-flex items-center gap-1 font-semibold text-emerald-700 transition-opacity", copied ? "opacity-100" : "opacity-0")}><Check className="size-3.5" />{t("Copied")}</span>
+                    </dt>
+                    <dd><button type="button" onClick={copy} aria-label={t("Copy the password")} className="mt-0.5 w-full truncate text-left font-mono text-[17px] font-semibold tracking-wide">{w.password}</button></dd>
+                  </div>
                 )}
-                <button type="button" onClick={() => setQr((v) => !v)} aria-expanded={qr} className="mt-3 text-[12px] font-medium text-white/60 hover:text-white">
-                  {qr ? t("Hide the code") : t("Connect another device — scan a code")}
-                </button>
-                {qr && <div className="mx-auto mt-2 size-36 rounded-xl bg-white p-2.5" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
-                  dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#0f131e", "M") }} />}
-              </>
+              </dl>
             ) : (
-              <p className="mt-3 text-[14px] leading-snug text-white/80">{t("Ask reception for the Wi-Fi password — they will be happy to help.")}</p>
+              <p className="mt-4 text-[14px] leading-snug text-(--vr-muted)">{t("Ask reception for the Wi-Fi password — they will be happy to help.")}</p>
             )}
           </motion.div>
         </motion.div>
