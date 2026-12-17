@@ -51,6 +51,18 @@ const catalog: Catalog = {
   "Account suspended. The person is signed out and cannot sign in.": "账号已停用。对方已退出登录，无法再登录。",
   "Account re-activated. The person can sign in again.": "账号已重新启用。对方可以再次登录。",
   "Signed out everywhere. The person can sign straight back in.": "已让对方退出所有设备。对方可以立即重新登录。",
+  "Only the Owner or the Developer can add or remove practice data.": "只有业主或开发者可以添加或删除练习数据。",
+  "Practice data added.": "练习数据已添加。",
+  "Practice data removed.": "练习数据已删除。",
+  "Remove all practice guests, bookings, payments and orders?": "删除所有练习客人、预订、付款和订单？",
+  "Add practice data": "添加练习数据",
+  "Remove practice data": "删除练习数据",
+  "Working… this can take a minute or two. Keep this page open.": "处理中……可能需要一两分钟，请保持此页面打开。",
+  "Practice data": "练习数据",
+  "A practice hotel day so the system can be shown working: guests checked in, arriving and leaving, paid in cash or Lipa, some still owing, restaurant orders and a week of money.": "一个练习用的酒店日，用来展示系统的运作：已入住、即将到达和离开的客人，现金或 Lipa 付款，部分仍有欠款，餐厅订单以及一周的收支。",
+  "Every practice guest's name ends in (test), so staff can tell them apart.": "每位练习客人的名字都以 (test) 结尾，员工可以轻松区分。",
+  "Practice money shows in income and reports until it is removed.": "练习资金会显示在收入和报表中，直到被删除。",
+  "Remove practice data takes away only the practice records — real guests and real payments stay.": "“删除练习数据”只会删除练习记录——真实的客人和付款会保留。",
 };
 
 export default catalog;

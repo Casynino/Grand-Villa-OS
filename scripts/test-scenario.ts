@@ -19,7 +19,6 @@ import { addReservationCharge, recordReservationPayment } from "@/server/service
 import { submitBookingRequest } from "@/server/services/booking-requests";
 import { recordSale } from "@/server/services/outlets";
 import { recordExpense } from "@/server/services/expenses";
-import { postMovement } from "@/server/services/finance";
 import { checkOut } from "@/server/services/reservations";
 import { recordCompanyPayment } from "@/server/services/company-billing";
 import { refreshOverdueInvoices } from "@/server/services/invoices";
@@ -35,7 +34,15 @@ const TAG = "[TEST SCENARIO]";
 const PHONE_PREFIX = "+255700900";
 const TZ = "Africa/Dar_es_Salaam";
 
+/**
+ * On the live system only through the Developer's own page (Developer → Practice data), which turns this on for that one
+ * run after checking who is asking (owner, 2026-12-17: "put demo data live" so the boss sees a working hotel).
+ */
+let liveAllowed = false;
+export function allowLiveOnce() { liveAllowed = true; }
+
 function guard() {
+  if (liveAllowed) return;
   const url = process.env.DATABASE_URL ?? "";
   if (process.env.NODE_ENV === "production" || !/localhost|127\.0\.0\.1/.test(url)) {
     throw new Error("Refusing to run: practice data is only for a local development database.");
@@ -589,10 +596,16 @@ async function clear() {
     await tx.serviceRequest.deleteMany({ where: { reservationId: { in: rIds } } });
     await tx.transportTrip.deleteMany({ where: { reservationId: { in: rIds } } });
     // Restaurant & bar orders of practice guests (their sales and room-bill lines go with them).
-    const orders = await tx.restaurantOrder.findMany({ where: { OR: [{ reservationId: { in: rIds } }, { customerName: { endsWith: "(test)" } }] }, select: { id: true } });
-    await tx.revenueTransaction.deleteMany({ where: { restaurantOrderId: { in: orders.map((o) => o.id) } } });
-    await tx.reservationCharge.deleteMany({ where: { restaurantOrderId: { in: orders.map((o) => o.id) } } });
-    await tx.restaurantOrder.deleteMany({ where: { id: { in: orders.map((o) => o.id) } } });
+    const orders = await tx.restaurantOrder.findMany({ where: { OR: [{ reservationId: { in: rIds } }, { guestId: { in: gIds } }, { customerName: { endsWith: "(test)" } }] }, select: { id: true } });
+    const oIds = orders.map((o) => o.id);
+    const oPays = await tx.restaurantOrderPayment.findMany({ where: { orderId: { in: oIds } }, select: { id: true } });
+    const pIds = oPays.map((p) => p.id);
+    await tx.revenueTransaction.deleteMany({ where: { OR: [{ restaurantOrderId: { in: oIds } }, { orderPaymentId: { in: pIds } }] } });
+    await tx.reservationCharge.deleteMany({ where: { restaurantOrderId: { in: oIds } } });
+    // Payments taken on the orders (cash, Lipa) go with them; the dishes point at their payment, so they go first.
+    await tx.restaurantOrderItem.deleteMany({ where: { orderId: { in: oIds } } });
+    await tx.restaurantOrderPayment.deleteMany({ where: { id: { in: pIds } } });
+    await tx.restaurantOrder.deleteMany({ where: { id: { in: oIds } } });
     // Practice companies: their payments and invoices go first (invoice lines point at the stays).
     const companies = await tx.corporateCustomer.findMany({ where: { companyName: { endsWith: "(test)" } }, select: { id: true } });
     const cIds = companies.map((c) => c.id);
@@ -603,6 +616,13 @@ async function clear() {
     await tx.payment.deleteMany({ where: { reservationId: { in: rIds } } });
     await tx.invoice.deleteMany({ where: { reservationId: { in: rIds } } });
     await tx.reservationCharge.deleteMany({ where: { reservationId: { in: rIds } } });
+    // What the system made for the practice stays: messages to the guest, the thank-you note, the spin-to-win, an nTZS request.
+    await tx.guestMessage.deleteMany({ where: { OR: [{ reservationId: { in: rIds } }, { guestId: { in: gIds } }] } });
+    await tx.thankYouNote.deleteMany({ where: { reservationId: { in: rIds } } });
+    const spins = await tx.spinSession.findMany({ where: { reservationId: { in: rIds } }, select: { id: true } });
+    await tx.spinResult.deleteMany({ where: { sessionId: { in: spins.map((x) => x.id) } } });
+    await tx.spinSession.deleteMany({ where: { id: { in: spins.map((x) => x.id) } } });
+    await tx.mobilePayment.deleteMany({ where: { reservationId: { in: rIds } } });
     await tx.reservationGuest.deleteMany({ where: { reservationId: { in: rIds } } });
     await tx.reservationRoom.deleteMany({ where: { id: { in: rrIds } } });
     await tx.reservation.deleteMany({ where: { id: { in: rIds } } });
@@ -612,12 +632,15 @@ async function clear() {
     await tx.shiftHandoverNote.deleteMany({ where: { body: { endsWith: "(test)" } } });
     // Practice guests were never real: the rooms they held go straight back on sale.
     if (occupied.length) await tx.room.updateMany({ where: { id: { in: occupied }, status: "OCCUPIED" }, data: { status: "AVAILABLE" } });
-  }, { timeout: 30_000 });
+  }, { timeout: 120_000 });
   console.log(`Removed practice data: ${rIds.length} reservations, ${gIds.length} guests.`);
 }
 
-const cmd = process.argv[2];
-(cmd === "clear" ? clear() : cmd === "load" ? load() : cmd === "departures" ? departures() : cmd === "money" ? money() : cmd === "world" ? world() : cmd === "full" ? full() : Promise.reject(new Error("Use: full | load | departures | money | world | clear")))
+export { full as addPracticeData, clear as removePracticeData };
+
+// Run from the command line (npm run test-data:…); imported by the app, it only lends the two functions above.
+const cmd = /test-scenario\.ts$/.test(process.argv[1] ?? "") ? process.argv[2] : null;
+if (cmd) (cmd === "clear" ? clear() : cmd === "load" ? load() : cmd === "departures" ? departures() : cmd === "money" ? money() : cmd === "world" ? world() : cmd === "full" ? full() : Promise.reject(new Error("Use: full | load | departures | money | world | clear")))
   .then(() => process.exit(0))
   .catch((e) => {
     const msg = e instanceof Error ? e.message : String(e);
