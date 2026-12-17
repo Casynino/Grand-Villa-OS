@@ -1,5 +1,5 @@
 import type { publicMenu } from "@/server/services/restaurant";
-import { MENU_PHOTO_BY_FILE, type MenuPhoto } from "@/lib/menu-photos";
+import { MENU_PHOTO_BY_FILE, MENU_PHOTOS, type MenuPhoto } from "@/lib/menu-photos";
 import type { MenuEntry, MenuSection } from "../menu-browser";
 
 /**
@@ -30,10 +30,12 @@ export function buildMenuSections(cats: PublicMenu, urlOf: (m: { id: string; url
       const size = { id: i.id, label: m ? m[2].replace(/\s+/g, "").toUpperCase() : null, price: i.price, available: i.isAvailable };
       const same = m ? entries.find((e) => e.name === base && e.sizes[0].label) : undefined;
       if (same) { same.sizes.push(size); continue; }
-      const img = i.image?.isActive ? urlOf(i.image) : null;
+      // The hotel's own photo first; a dish that never had one shows the house set's photo of the same dish (labelled "Illustrative", credited).
+      const stock = i.image ? undefined : MENU_PHOTOS[i.id];
+      const img = i.image?.isActive ? urlOf(i.image) : stock?.file ?? null;
       entries.push({
         key: `${c.slug}-${slug(base)}`, name: base, description: i.description, subcategory: i.subcategory,
-        image: img ? { src: img, alt: i.image?.altText || base, stock: isStockPhoto(img) } : null, sizes: [size],
+        image: img ? { src: img, alt: i.image?.altText || stock?.alt || base, stock: isStockPhoto(img) } : null, sizes: [size],
       });
     }
     return { id: c.id, slug: c.slug, name: c.name, description: c.description, kind: c.type === "DRINK" ? "DRINK" : "FOOD", bar: c.revenueKind === "BAR", entries };
@@ -45,7 +47,7 @@ export type PhotoCredit = MenuPhoto & { item: string };
 /** Stock photos need their credit (CC licences); the hotel's own uploads don't. Every stock photo on the menu. */
 export function menuPhotoCredits(cats: PublicMenu): PhotoCredit[] {
   return [...new Map(cats.flatMap((c) => c.items).flatMap((i) => {
-    const p = i.image?.isActive && i.image.url ? MENU_PHOTO_BY_FILE.get(i.image.url) : undefined;
+    const p = !i.image ? MENU_PHOTOS[i.id] : i.image.isActive && i.image.url ? MENU_PHOTO_BY_FILE.get(i.image.url) : undefined;
     return p ? [[p.sourcePage, { ...p, item: i.name }] as const] : [];
   })).values()];
 }
