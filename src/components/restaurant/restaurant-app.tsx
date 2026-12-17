@@ -239,8 +239,12 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
       <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:px-10">
         {top ?? <Hello status={status} name={who?.name ?? (place.kind === "room" ? place.guest || null : null)} onProfile={needsWho && !tableMode && who ? () => setAsking({ then: null, item: null }) : null} phone={who ? phoneLabel(who.phone) : null} />}
         {!top && place.kind === "room" && (!under || place.orders.length > 0) && <RoomBar place={place} link={!under} />}
-        {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
-        {under}
+        {/* The table / bill card: under the greeting on phones; on computers it sits above the order, in the right column
+            (owner, 2026-12-18: no stretched card across the screen). */}
+        <div className={cn(orderingOn && "lg:hidden")}>
+          {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
+          {under}
+        </div>
         {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-xl bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}
         
         {place.kind === "more" && (
@@ -332,6 +336,12 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
           {/* Computers: the order, always in view */}
           {orderingOn && (
             <aside className="hidden lg:sticky lg:top-6 lg:block">
+              {(under || (tableMode && table)) && (
+                <div className="mb-4 [&>*:first-child]:mt-0">
+                  {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
+                  {under}
+                </div>
+              )}
               <CartPanel place={place} lines={lines} subtotal={subtotal} fee={fee} setQty={setQty} onCheckout={() => setCheckingOut(true)}
                 who={tableMode ? (seated ? { name: seatedName ?? who?.name ?? t("You"), phone: who?.phone ?? "" } : null) : needsWho ? who : null} needsWho={needsWho}
                 onWho={tableMode && seated ? null : () => setAsking({ then: null, item: null })} />

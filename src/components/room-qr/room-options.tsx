@@ -46,7 +46,8 @@ export function RoomOptions({ ask, requests, departure, today, checkoutMinutes, 
       <h2 id="room-title" className="font-display text-[20px] font-semibold leading-none lg:text-[24px]">{t("Your room")}</h2>
       <p className="mt-1.5 text-[13px] text-(--vr-muted)">{t("Ask here and reception takes care of it.")}</p>
       <div className={cn(card, "mt-3 px-4 sm:px-5")}>
-        <ul className="divide-y divide-(--vr-line)">
+        {/* Computers: two columns, so the list fills the width (owner, 2026-12-18). */}
+        <ul className="divide-y divide-(--vr-line) lg:grid lg:grid-cols-2 lg:gap-x-8 lg:divide-y-0 lg:[&>li]:border-b lg:[&>li]:border-(--vr-line) lg:[&>li:nth-last-child(-n+2)]:border-b-0">
           {ROOM_ASKS.map((a) => {
             const Icon = ICON[a.key];
             const hint = a.key === "LATE" ? t("Leave after {time}", { time: hhmm(checkoutMinutes) }) : t(a.hint);

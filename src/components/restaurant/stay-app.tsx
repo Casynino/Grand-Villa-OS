@@ -138,12 +138,12 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
       </RoomCard>
 
       {/* Breakfast comes with the room: one slim line with the hours — the bill stays right below it. */}
-      {info.breakfast && <BreakfastCard breakfast={info.breakfast} onMore={() => setSheet("breakfast")} className="mt-2.5 lg:max-w-xl" />}
+      {info.breakfast && <BreakfastCard breakfast={info.breakfast} onMore={() => setSheet("breakfast")} className="mt-2.5" />}
       {/* In the room: the Wi-Fi right away — no tapping around for it (owner, 2026-10-06). */}
       <PhotoViewer photos={info.photos} start={viewing} title={info.room ? place : info.types || info.hotel} onClose={() => setViewing(null)} />
 
       {/* ── The bill and the orders; what they can ask for the room (staying) or their booking (before / after) ── */}
-      <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-2 lg:gap-6 xl:gap-8">
+      <div className={cn("mt-8 grid gap-8 lg:mt-10 lg:gap-6 xl:gap-8", sideOrders && stay.orders.length > 0 && "lg:grid-cols-2")}>
         {/* The bill is in the white card at the top now (owner, 2026-12-17: "like the table"). */}
         {sideOrders && stay.orders.length > 0 && <OrdersCard orders={stay.orders} className="min-w-0" />}
         {info.ask
