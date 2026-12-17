@@ -51,7 +51,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
           {f(p.intro)}
           {discount > 0 && <> {t("Online prices include our standard {amount} per night discount.", { amount: formatTZS(discount) })}</>}
         </p>
-        <LinkButton href={stay.enabled ? "/book" : "/contact?subject=booking"} className={cn("mt-5", stay.enabled && "lg:hidden")}>{stay.enabled ? t("Find your room") : t("Contact us to book")}</LinkButton>
+        <LinkButton href={stay.enabled ? "/book" : "/contact?subject=booking"} className={cn("mt-5", stay.enabled && "lg:hidden")}>{stay.enabled ? t("Check availability") : t("Contact us to book")}</LinkButton>
       </PageTop>
       {stay.enabled && (
         <div className={cn(containers.page, "hidden pb-10 lg:block")}>

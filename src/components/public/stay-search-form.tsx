@@ -29,7 +29,7 @@ export function StaySearchForm({
   errors,
   roomTypes,
   stacked = false,
-  submitLabel = "Find your room",
+  submitLabel = "Check availability",
   bare = false,
   direct = false,
 }: {

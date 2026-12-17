@@ -68,7 +68,7 @@ export default async function ExperiencesPage({ params }: PageProps<"/[lang]/exp
         ))}
       </div>
       <PageEnd id="experiences-cta" title={t.rich("Your room <accent>is waiting.</accent>", { accent: (chunks) => <span className="text-pub-eyebrow">{chunks}</span> })} body={t("Choose your dates to see live prices for every room type.")}>
-        <LinkButton href="/book">{t("Find your room")}</LinkButton>
+        <LinkButton href="/book">{t("Check availability")}</LinkButton>
       </PageEnd>
     </div>
   );

@@ -5,9 +5,6 @@ import type { Catalog } from "../../../translate";
 const catalog: Catalog = {
   // Availability search (hero bar and phone sheet)
   "Check availability": "查询空房",
-  "Book a room": "预订客房",
-  "Find your room": "找到您的房间",
-  "When are you coming?": "您何时入住？",
   "Show me the rooms": "查看房间",
   "See free times": "查看空闲时段",
   "Book direct": "官网直订",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { shareCard } from "@/lib/share-card";
 import { getSettings } from "@/server/settings";
 import { bookingWindow, listPublicRoomTypes, parseImages, publicStats, tonightAvailability, websitePricer } from "@/server/services/public-booking";
@@ -18,7 +19,7 @@ import {
   Actions, Heading, InfoList, Lede, LinkButton, MediaFrame, TextLink, containers, focusRing,
   rhythm, typeScale,
 } from "@/components/public/kit";
-import { filmPill } from "@/components/public/kit/button";
+import { lineLink } from "@/components/public/kit/button";
 import { BookingSheet, HeroBookingBar } from "@/components/public/cinema/booking-bar";
 import { FilmHero, type FilmPlace } from "@/components/public/cinema/film-hero";
 import { Mosaic } from "@/components/public/home/mosaic";
@@ -173,12 +174,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div>
           <h1 id="hero-title" className="film-title text-[clamp(1.75rem,min(12.5vw,6.5svh),4.75rem)] lg:text-[clamp(3rem,min(5vw,9svh),5.75rem)]">
             <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
-            <span className="film-title-soft block">{f(h.hero.titleAccent)}</span>
+            <span className="block">{f(h.hero.titleAccent)}</span>
           </h1>
           {bw.enabled ? (
             <>
-              <BookingSheet label={h.hero.primaryCta.label || t("Book a room")} className="mt-6 lg:hidden" {...search} />
-              <Link href="/book" className={cn(filmPill, "mt-7 max-lg:hidden")}>{t(h.hero.primaryCta.label || "Book a room")}</Link>
+              <BookingSheet label={h.hero.primaryCta.label || t("Check availability")} className="mt-5 lg:hidden" {...search} />
+              <Link href="/book" className={cn(lineLink, "mt-7 max-lg:hidden")}><span className="inline-flex items-center gap-2.5">{t(h.hero.primaryCta.label || "Check availability")} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span></Link>
             </>
           ) : paused}
         </div>

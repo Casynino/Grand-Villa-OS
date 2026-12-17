@@ -153,9 +153,6 @@ export function Button({
   );
 }
 
-/** The one button of the opening picture: a light pill (owner, 2026-12-17). */
-export const filmPill = "inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-[#f4efe6] px-8 text-base font-semibold text-[#10172a] transition-[background-color,scale] duration-200 hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none";
-
 /** The quiet way to act over the film: white words on a thin gold line, with an arrow. */
 export const lineLink = "group/btn inline-flex min-h-11 items-center gap-2.5 text-[15px] font-medium text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold [&>span]:border-b [&>span]:border-[#ffc979]/80 [&>span]:pb-1.5 [&>span]:transition-colors hover:[&>span]:border-white [&_svg]:size-4 [&_svg]:shrink-0";
 

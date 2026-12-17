@@ -171,9 +171,9 @@ export const DEFAULT_CONTENT = {
     hero: {
       image: { src: "/images/hotel/entrance.webp", alt: "The hotel entrance with The Grand Villa name above the palms" },
       title: "A villa to come",
-      titleAccent: "home to.",
+      titleAccent: "home to",
       intro: "Twenty-two quiet rooms, a kitchen that cooks from the coast to the Punjab, and a front door in Makumbusho.",
-      primaryCta: { label: "Book a room", href: "/book" },
+      primaryCta: { label: "Check availability", href: "/book" },
       secondaryCta: { label: "See the rooms", href: "/rooms" },
       slides: [
         {

@@ -30,7 +30,7 @@ export const CONTENT_ZH: DeepPartial<SiteContent> = {
       title: "一座可以",
       titleAccent: "归家的别墅。",
       intro: "二十二间安静客房，一间从海岸做到旁遮普的厨房，以及一扇开在 Makumbusho 的大门。",
-      primaryCta: { label: "预订客房" },
+      primaryCta: { label: "查询空房" },
       secondaryCta: { label: "查看客房" },
       slides: [{ caption: "别墅" }, { caption: "高级客房" }, { caption: "餐厅" }, { caption: "前台" }],
       highlights: ["22 间客房", "餐厅与酒吧", "客房送餐"],

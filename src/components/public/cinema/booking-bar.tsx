@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import { addDays, isBusinessDate } from "@/lib/time/business-date";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
-import { buttonClass, filmPill } from "../kit/button";
+import { buttonClass, lineLink } from "../kit/button";
 import { SHEET, SheetClose, SheetHandle } from "@/components/public/kit/sheet";
 import { field } from "../kit/tokens";
 import { useBackToClose } from "../use-back-to-close";
@@ -127,7 +127,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
       action="/book"
       method="get"
       role="search"
-      aria-label={t("Find your room")}
+      aria-label={t("Check availability")}
       className={cn(
         "grid grid-cols-[1fr_1fr_1fr_1.1fr_auto] items-stretch rounded-[20px] border border-pub-line bg-pub-raised text-pub-fg",
         className,
@@ -193,7 +193,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
       </div>
 
       <button type="submit" className={buttonClass({ full: true, className: "mx-2.5 min-h-12 w-auto self-center" })}>
-        {submitLabel ? t(submitLabel) : t("Find your room")}
+        {submitLabel ? t(submitLabel) : t("Check availability")}
       </button>
     </form>
   );
@@ -248,9 +248,9 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
           e.preventDefault();
           open();
         }}
-        className={cn(filmPill, className)}
+        className={cn(lineLink, className)}
       >
-        {t(label)}
+        <span className="inline-flex items-center gap-2.5">{t(label)} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span>
       </a>
 
       <dialog
@@ -272,7 +272,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
         <div className="px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-7 sm:pb-7 sm:pt-6">
           <SheetHandle />
           <div className="mt-5 flex items-center justify-between gap-4 sm:mt-0">
-            <h2 id={`${id}-title`} className="font-display text-2xl font-semibold leading-tight">{t("When are you coming?")}</h2>
+            <h2 id={`${id}-title`} className="font-display text-2xl font-semibold leading-tight">{t("Check availability")}</h2>
             <SheetClose onClick={() => ref.current?.close()} className="-mb-2" />
           </div>
 

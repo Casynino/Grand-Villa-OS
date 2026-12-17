@@ -99,7 +99,7 @@ export async function RequestReceived({ request, settings }: { request: Customer
                   {request.meeting ? t("See when the Meeting Room is free and book it online.") : t("See which rooms are free on other dates and book online.")}
                 </p>
                 <LinkButton href={request.meeting ? "/meeting-room#book" : "/book"} icon="arrow" full className="mt-6 print:hidden">
-                  {request.meeting ? t("See free times") : t("Find your room")}
+                  {request.meeting ? t("See free times") : t("Check availability")}
                 </LinkButton>
               </div>
             ) : (
