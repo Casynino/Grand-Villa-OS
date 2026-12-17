@@ -68,6 +68,7 @@ const catalog: Catalog = {
   "Your stay code": "您的入住码",
   "See the full bill": "查看完整账单",
   "Pay with mobile money": "用手机钱包支付",
+  "You will get a request on your phone — enter your PIN to pay.": "您的手机会收到付款请求——输入 PIN 即可支付。",
 };
 
 export default catalog;

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { BedDouble, BellRing, Bike, Check, ChefHat, CircleCheck, KeyRound, Loader2, Lock, MapPin, Phone, Plus, Receipt, ShoppingBag, Smartphone, UserRound, UtensilsCrossed } from "lucide-react";
+import { BedDouble, Bike, Check, ChefHat, CircleCheck, Loader2, Lock, MapPin, Phone, Plus, Receipt, ShoppingBag, Smartphone, UserRound, UtensilsCrossed } from "lucide-react";
 import { NetworkMarks } from "@/components/payments/networks";
 import { cn } from "@/lib/utils";
 import { identifyAtTableAction, placeTableOrderAction } from "@/app/t/[token]/actions";
@@ -75,46 +75,40 @@ function PaymentChoice({ way, setWay, later, online, phone, setPhone, after }: {
 }) {
   const t = useT();
   if (!online && !later) return <p role="note" className="rounded-xl bg-(--vr-gold-soft) px-3.5 py-2.5 text-[12.5px] leading-snug text-(--vr-gold-ink)">{t(TAKE_OUT_OFF)}</p>;
+  // Owner, 2026-12-18: no big boxes — one clean card, a two-way switch, and what the chosen way needs under it.
+  const ways = [
+    ...(online ? [{ key: "NOW" as PayWay, label: t("Pay now"), icon: Smartphone }] : []),
+    ...(later ? [{ key: "BILL" as PayWay, label: t(later.label), icon: later.icon ?? Receipt }] : []),
+  ];
   return (
     <section aria-labelledby="pay-way">
       <p id="pay-way" className={heading}>{t("Payment")}</p>
-      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 space-y-2">
-        {online && (
-          <WayRow on={way === "NOW"} onSelect={() => setWay("NOW")} icon={Smartphone} title={t("Pay now")} sub={<NetworkMarks label={null} compact />}>
-            <PayNowDetails phone={phone} setPhone={setPhone} after={after} />
-          </WayRow>
+      <div className="mt-2 rounded-[18px] bg-(--vr-card) p-1.5 ring-1 ring-(--vr-line)">
+        {ways.length > 1 && (
+          <div role="radiogroup" aria-labelledby="pay-way" className="grid grid-cols-2 gap-1 rounded-[14px] bg-(--vr-bg) p-1">
+            {ways.map(({ key, label, icon: Icon }) => (
+              <button key={key} type="button" role="radio" aria-checked={way === key} onClick={() => setWay(key)}
+                className={cn("inline-flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-[11px] px-2 text-[13px] font-semibold transition",
+                  way === key ? "bg-(--vr-card) text-(--vr-ink) shadow-[0_4px_12px_-6px_rgba(11,18,36,0.35)]" : "text-(--vr-muted) hover:text-(--vr-ink)")}>
+                <Icon className={cn("size-4 shrink-0", way === key ? "text-(--vr-gold-ink)" : "")} /><span className="truncate">{label}</span>
+              </button>
+            ))}
+          </div>
         )}
-        {later && <WayRow on={way === "BILL"} onSelect={() => setWay("BILL")} icon={later.icon ?? Receipt} title={t(later.label)} sub={<span>{t(later.hint)}</span>} />}
+        <div className="px-2.5 pb-2.5 pt-3">
+          {way === "NOW" && online
+            ? <PayNowDetails phone={phone} setPhone={setPhone} after={after} />
+            : later && <p className="flex items-center gap-2 text-[12.5px] text-(--vr-muted)"><Receipt className="size-4 shrink-0 text-(--vr-gold-ink)" />{t(later.hint)}</p>}
+        </div>
       </div>
     </section>
   );
 }
 
-function WayRow({ on, onSelect, icon: Icon, title, sub, children }: {
-  on: boolean; onSelect: () => void; icon: typeof Receipt; title: string; sub: React.ReactNode; children?: React.ReactNode;
-}) {
-  return (
-    <div className={cn("rounded-[18px] transition", on ? "bg-(--vr-gold-soft)/60 ring-[1.5px] ring-(--vr-gold)" : "bg-(--vr-bg) hover:bg-(--vr-gold-soft)/30")}>
-      <button type="button" role="radio" aria-checked={on} onClick={onSelect} className="flex w-full items-center gap-3 px-3.5 py-3 text-left">
-        <span className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", on ? "bg-(--vr-dark) text-(--vr-gold)" : "bg-(--vr-card) text-(--vr-gold-ink)")}><Icon className="size-4" /></span>
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-[14px] font-semibold">{title}</span>
-          <span className="mt-1 block text-[12px] text-(--vr-muted)">{sub}</span>
-        </span>
-        <span aria-hidden className={cn("grid size-5 shrink-0 place-items-center rounded-full border-2 transition", on ? "border-(--vr-gold) bg-(--vr-gold) text-(--vr-ink)" : "border-(--vr-line) bg-white")}>
-          {on && <Check className="size-3" strokeWidth={3.5} />}
-        </span>
-      </button>
-      {on && children && <div className="px-3.5 pb-3.5">{children}</div>}
-    </div>
-  );
-}
-
 /** "Pay now" opened: the number, three small steps, and who carries the payment — few words. */
-function PayNowDetails({ phone, setPhone, after }: { phone: string; setPhone: (v: string) => void; after: { text: string; icon: typeof Receipt } }) {
+function PayNowDetails({ phone, setPhone }: { phone: string; setPhone: (v: string) => void; after?: { text: string; icon: typeof Receipt } }) {
   const t = useT();
   const ok = payPhoneOk(phone);
-  const steps: { text: string; icon: typeof Receipt }[] = [{ text: msg("Check your phone"), icon: BellRing }, { text: msg("Enter your PIN"), icon: KeyRound }, after];
   return (
     <div className="space-y-3">
       <label className="block">
@@ -128,17 +122,11 @@ function PayNowDetails({ phone, setPhone, after }: { phone: string; setPhone: (v
         </span>
         {phone && !ok && <span className="mt-1 block text-[11.5px] text-amber-700">{t("e.g. {example}", { example: "0712 345 678" })}</span>}
       </label>
-      <ol className="flex items-center justify-between gap-1 text-[11px] font-medium text-(--vr-ink)/70">
-        {steps.map(({ text }, i) => (
-          <li key={text} className="flex min-w-0 items-center gap-1.5">
-            <span className="grid size-[18px] shrink-0 place-items-center rounded-full bg-(--vr-dark) text-[10px] font-bold text-(--vr-gold)">{i + 1}</span>
-            <span className="truncate">{t(text)}</span>
-          </li>
-        ))}
-      </ol>
-      <p className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-(--vr-muted)">
-        <Lock className="size-3 shrink-0 text-(--vr-gold-ink)" />{t.rich("Secure payment by <b>NTZS</b>", { b: (c) => <span className="font-semibold tracking-wide text-(--vr-ink)/80">{c}</span> })}
-      </p>
+      <p className="text-[12px] leading-snug text-(--vr-muted)">{t("You will get a request on your phone — enter your PIN to pay.")}</p>
+      <div className="flex items-center justify-between gap-2">
+        <NetworkMarks label={null} compact />
+        <span className="inline-flex shrink-0 items-center gap-1 text-[10.5px] font-medium text-(--vr-muted)"><Lock className="size-3 text-(--vr-gold-ink)" />NTZS</span>
+      </div>
     </div>
   );
 }
