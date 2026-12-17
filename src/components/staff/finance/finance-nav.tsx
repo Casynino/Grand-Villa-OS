@@ -107,6 +107,8 @@ export function periodLabel(r: { key?: string; from: BusinessDate; to: BusinessD
   return r.from === r.to ? t.date(r.from, true) : t.dateRange(r.from, r.to);
 }
 
+const DATE = "h-full min-w-0 flex-1 bg-transparent px-2 text-center tabular-nums outline-none max-sm:[&::-webkit-calendar-picker-indicator]:hidden sm:flex-none";
+
 /** Period buttons + custom dates. `keep` = other query params to preserve; `allTime` adds "All time"; `dayOnly`: one day at a time (Today, Yesterday or a date). */
 export async function PeriodPicker({ current, from, to, keep = {}, allTime, dayOnly }: { current: string; from: BusinessDate; to: BusinessDate; keep?: Record<string, string>; allTime?: boolean; dayOnly?: boolean }) {
   const t = await getT();
@@ -131,21 +133,20 @@ export async function PeriodPicker({ current, from, to, keep = {}, allTime, dayO
   }
   return (
     <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
-      {/* Phones: one row that slides sideways — never wider than the screen */}
-      <div className="-mx-1 max-w-[calc(100%+0.5rem)] overflow-x-auto px-1 [scrollbar-width:none] sm:mx-0 sm:max-w-none sm:px-0">
-      <div className="flex w-max gap-1 rounded-xl bg-muted p-1">
+      {/* Phones: every period in view, in equal columns — nothing cut at the edge (Nino, 2026-12-17). */}
+      <div className={cn("grid w-full gap-1 rounded-xl bg-muted p-1 sm:flex sm:w-max", periods.length > 5 ? "grid-cols-3" : "grid-cols-5")}>
         {periods.map((p) => (
-          <Link key={p.key} href={qs({ period: p.key })}
-            className={cn("rounded-lg px-3 py-2 text-xs font-medium sm:py-1.5", current === p.key ? "bg-card shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t(p.label)}</Link>
+          <Link key={p.key} href={qs({ period: p.key })} aria-current={current === p.key ? "true" : undefined}
+            className={cn("truncate rounded-lg py-2.5 text-center text-[11px] font-medium sm:px-3 sm:py-1.5 sm:text-xs", current === p.key ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground")}>{t(p.label)}</Link>
         ))}
       </div>
-      </div>
-      <form className="flex w-full min-w-0 items-center gap-1.5 text-xs sm:w-auto">
+      {/* Own dates: one slim field — from, to, Show. */}
+      <form className="flex h-11 w-full min-w-0 items-center rounded-xl border border-border/70 bg-card text-xs focus-within:border-border sm:h-9 sm:w-auto">
         {Object.entries(keep).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
-        <input type="date" name="from" defaultValue={current === "all" ? undefined : from} aria-label={t.ctx("date", "From")} className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-card px-2 sm:h-8 sm:flex-none" />
-        <span className="text-muted-foreground">→</span>
-        <input type="date" name="to" defaultValue={to} max={addDays(to, 3650)} aria-label={t.ctx("date", "To")} className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-card px-2 sm:h-8 sm:flex-none" />
-        <button className="h-9 shrink-0 rounded-lg bg-foreground px-3 font-medium text-background sm:h-8">{t("Show")}</button>
+        <input type="date" name="from" defaultValue={current === "all" ? undefined : from} aria-label={t.ctx("date", "From")} className={DATE} />
+        <span aria-hidden className="shrink-0 text-muted-foreground">–</span>
+        <input type="date" name="to" defaultValue={to} max={addDays(to, 3650)} aria-label={t.ctx("date", "To")} className={DATE} />
+        <button className="h-full shrink-0 rounded-r-xl border-l border-border/70 px-4 font-semibold text-[oklch(0.55_0.11_75)] hover:bg-muted/50 dark:text-gold">{t("Show")}</button>
       </form>
     </div>
   );

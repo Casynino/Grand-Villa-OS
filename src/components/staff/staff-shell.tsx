@@ -129,7 +129,7 @@ export async function StaffShell({ children }: { children: ReactNode }) {
         {/* THE TOP BAR, on a phone and a tablet only (owner, 2026-11-08, as in his Target console): a floating rounded bar with the menu button, the date and the bell.
             A computer has none — its side menu holds the search, the bell, the language, the account and Sign out. */}
         <header className="sticky top-0 z-30 bg-canvas px-3 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] lg:hidden print:hidden">
-          <div className="flex h-14 items-center gap-3 rounded-[1.5rem] border border-border/70 bg-card/85 px-3 shadow-[0_10px_30px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:px-4">
+          <div className="flex h-12 items-center gap-3 rounded-2xl border border-border/70 bg-card px-3 sm:px-4">
             <PhoneMenuButton label={t("Open menu")} />
             <div className="min-w-0 max-md:flex-1 shrink">
               {/* A department's home shows the date; every other page shows "‹ Back" (a phone has no back button of its own in an app or a link). */}
@@ -139,7 +139,8 @@ export async function StaffShell({ children }: { children: ReactNode }) {
               </MobileBack>
             </div>
             <div className="flex min-w-0 flex-1 justify-center max-md:hidden">
-              {!consoleMode && can(user, "reservations.view") && <ReceptionSearch className="w-full max-w-md" />}
+              {/* The front desk only: the Owner, the MD and the Manager find a guest from Find (Nino, 2026-12-17). */}
+              {!consoleMode && can(user, "reservations.view") && !can(user, "dashboard.admin") && !can(user, "dashboard.owner") && !can(user, "dashboard.manager") && <ReceptionSearch className="w-full max-w-md" />}
             </div>
             {/* On shift: one small pill to her shift (what she did and collected so far) */}
             {myShift && (

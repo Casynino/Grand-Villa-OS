@@ -439,6 +439,8 @@
 :root[data-pub-theme="dark"] { --pub-error-theme: #f2a093; }
 /* Overscroll (iOS rubber band) shows the night tone instead of a white flash. */
 html:has(.pub-site) { background-color: var(--pub-paper); }
+/* iPhone Safari paints the strip behind its bottom bar with the body colour: the page's own, never white. */
+html:has(.pub-site) body { background-color: inherit; }
 html:has(.pub-site [data-hero]):not([data-past-hero]) { background-color: #050d22; }
 
 /* Section tones. Zero specificity, so a page can still override with utilities. */

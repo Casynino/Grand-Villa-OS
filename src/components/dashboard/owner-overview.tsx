@@ -19,7 +19,6 @@ import { getFrontDeskSnapshot } from "@/server/services/front-desk";
 import { newRequestCount, requestStats } from "@/server/services/booking-requests";
 import { newStockRequestCount } from "@/server/services/stock-requests";
 import { guideLabel } from "@/components/staff/guide-pill";
-import { ReceptionSearch } from "@/components/staff/reception/search";
 import { change, dailyMoney, meetingRoomStats, occupancy, outstanding, previousRange, profitLoss, type Range } from "@/server/services/reporting";
 import { addDays, diffDays, isBusinessDate, presetRange, toDbDate, type PeriodPreset } from "@/lib/time/business-date";
 import { formatTZS } from "@/lib/format";
@@ -71,6 +70,9 @@ const REQUEST_LOOK: Record<string, { label: string; tone: string }> = {
   REJECTED: { label: msg("Rejected"), tone: "bg-rose-500/15 text-rose-700 dark:text-rose-300" },
   CANCELLED: { label: msg("Cancelled"), tone: "bg-muted text-muted-foreground" },
 };
+
+/** What is free is drawn quietly, so the pie fills with colour as the hotel fills (all free = an empty ring, not a full blue one). */
+const FREE = "#475569";
 
 export async function OwnerOverview({ searchParams, basePath }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -229,7 +231,6 @@ export async function OwnerOverview({ searchParams, basePath }: {
     <div className="w-full space-y-4 md:space-y-6">
       <NameBanner name={firstName} role={user.roleName} />
       {/* The guest / booking search (name, phone, reference, room): on a computer there is no top bar any more, so it sits under the banner like the reception's. */}
-      {can(user, "reservations.view") && <ReceptionSearch className="w-full md:max-lg:hidden" />}
 
       {quick.length > 0 && <QuickActions t={t} items={quick} />}
 
@@ -246,10 +247,15 @@ export async function OwnerOverview({ searchParams, basePath }: {
             <RoomsGlance t={t} href="/staff/rooms" total={rooms.total} center={{ value: `${Math.round(tonightPct)}%`, label: t("full tonight"), sub: t("{n} of {total}", { n: rooms.occupied, total: rooms.total }) }} parts={[
               { label: t("Occupied"), value: rooms.occupied, color: "#34d399" },
               { label: t("Booked · arriving"), value: rooms.reserved, color: "#fbbf24" },
-              { label: t.ctx("room", "Available"), value: rooms.ready, color: "#38bdf8" },
+              { label: t.ctx("room", "Available"), value: rooms.ready, color: FREE },
               { label: t.ctx("room", "Cleaning"), value: rooms.cleaning, color: "#a78bfa" },
               { label: t("Maintenance"), value: rooms.blocked, color: "#fb7185" },
-            ]} footer={<div className="space-y-1"><p>{t.rich("{arriving} arriving · {leaving} leaving · <o>{overdue} overdue</o> · {extended} extended (24h)", { o: (c) => <span className={overdueNow.length ? "font-semibold text-rose-300" : ""}>{c}</span> }, { arriving: snap.arrivals.length, leaving: snap.departures.length, overdue: overdueNow.length, extended: extensionsToday })}</p><p>{shift.openAll.length ? t.rich("On the front desk: <b>{names}</b>", { b: (c) => <strong className="text-white">{c}</strong> }, { names: shift.openAll.map((o) => o.user.fullName).join(" & ") }) : t("No reception shift started yet")}</p></div>} />
+            ]} stats={[
+              { label: t("Arriving"), value: snap.arrivals.length },
+              { label: t("Leaving"), value: snap.departures.length },
+              { label: t("Overdue"), value: overdueNow.length, alert: overdueNow.length > 0 },
+              { label: t("Extended"), value: extensionsToday },
+            ]} footer={shift.openAll.length ? t.rich("On the front desk: <b>{names}</b>", { b: (c) => <strong className="text-foreground">{c}</strong> }, { names: shift.openAll.map((o) => o.user.fullName).join(" & ") }) : t("No reception shift started yet")} />
           </div>
           <MoneyCard title={t("Money today")} href="/staff/reports" linkLabel={t("Today's report")}
             headline={{ value: formatTZS(receivedToday), label: t("Received today — money really in the hotel's accounts"), delta: change(receivedToday, receivedYesterday) }}
@@ -281,8 +287,12 @@ export async function OwnerOverview({ searchParams, basePath }: {
               { label: t.ctx("table", TABLE_META.BILL.label), value: tablesAt(["BILL"]), color: TABLE_META.BILL.hex },
               { label: t.ctx("table", TABLE_META.PAID.label), value: tablesAt(["PAID"]), color: TABLE_META.PAID.hex },
               { label: t.ctx("table", TABLE_META.RESERVED.label), value: tablesAt(["RESERVED"]), color: TABLE_META.RESERVED.hex },
-              { label: t.ctx("table", TABLE_META.FREE.label), value: tablesAt(["FREE"]), color: TABLE_META.FREE.hex },
-            ]} footer={<div className="space-y-1"><p>{t.plural(tables.summary.people, "{n} person at the tables", "{n} people at the tables")} · {t.plural(tables.summary.upcoming, "{n} reservation later", "{n} reservations later")}</p><p>{tables.summary.due ? t.rich("To pay at the tables: <b>{amount}</b>", { b: (c) => <strong className="text-white">{c}</strong> }, { amount: formatTZS(tables.summary.due) }) : t("Nothing waiting to be paid at the tables")}</p></div>} />
+              { label: t.ctx("table", TABLE_META.FREE.label), value: tablesAt(["FREE"]), color: FREE },
+            ]} stats={[
+              { label: t("Guests seated"), value: tables.summary.people },
+              { label: t("Reserved later"), value: tables.summary.upcoming },
+              { label: t("To pay"), value: tables.summary.due ? formatTZS(tables.summary.due).replace("TZS ", "") : 0, alert: tables.summary.due > 0 },
+            ]} />
           </div>
           <MoneyCard title={t("Restaurant & bar today")} href="/staff/restaurant" linkLabel={t("Live orders")}
             headline={{ value: formatTZS(foodTotal), label: t.plural(foodToday._count, "{n} order today · every place", "{n} orders today · every place"), delta: change(foodTotal, foodYesterday._sum.total ?? 0) }}

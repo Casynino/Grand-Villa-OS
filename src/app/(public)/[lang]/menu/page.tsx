@@ -43,8 +43,8 @@ export default async function MenuPage({ params, searchParams }: PageProps<"/[la
   const sections = buildMenuSections(cats, mediaUrl);
   return (
     <div data-house="dining" data-tone="paper">
-      <PageTop id="menu-title" title={t("The menu")} className="max-lg:pb-3 lg:pb-12">
-        <p className={cn(typeScale.lede, "text-pub-muted")}>{t("Choose a section, add what you like, and send your order from here.")}</p>
+      <PageTop id="menu-title" title={t("The menu")} className="max-lg:bg-[var(--pub-paper)] max-lg:pb-2 max-lg:pt-[calc(var(--pub-header-h)+1.25rem)] lg:pb-12">
+        <p className={cn(typeScale.lede, "text-pub-muted max-lg:hidden")}>{t("Choose a section, add what you like, and send your order from here.")}</p>
       </PageTop>
       <MenuBrowser sections={sections} whatsapp={s.whatsapp ?? null} roomServiceFee={s.roomServiceFee} initialItem={typeof item === "string" ? item : null} online={await onlinePayAvailable("restaurant", s)} />
       <DiningStrip

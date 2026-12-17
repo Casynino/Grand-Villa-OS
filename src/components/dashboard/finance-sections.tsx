@@ -179,7 +179,7 @@ export async function BookingsSection({ c, movement }: { c: HomeContext; movemen
 
 /** What a loading part looks like. */
 export function PartSkeleton({ label, height = "h-72" }: { label: string; height?: string }) {
-  return <div className={cn(height, "animate-pulse rounded-3xl border border-border/60 bg-card/60")} role="status" aria-busy="true"><span className="sr-only">{label}</span></div>;
+  return <div className={cn(height, "animate-pulse rounded-2xl border border-border/60 bg-card/60")} role="status" aria-busy="true"><span className="sr-only">{label}</span></div>;
 }
 
 // ───────────────────────── Shared by Finance's Home and the Boss's and Manager's dashboards ─────────────────────────
@@ -222,15 +222,15 @@ export function AccountsPart({ t, ov, canOpen, canWithdraw }: { t: T; ov: Accoun
   const byKind = (["cash", "bank", "mobile", "card", "other"] as const)
     .map((k) => ({ k, amount: holding.filter((b) => kindOf(b.kind) === k).reduce((s, b) => s + b.balance, 0) })).filter((x) => x.amount > 0);
   return (
-    <div className="grid gap-4 xl:grid-cols-[21rem_minmax(0,1fr)]">
+    <div className={canOpen && ringTotal > 0 ? "grid gap-4 xl:grid-cols-[21rem_minmax(0,1fr)]" : undefined}>
       {canOpen && ringTotal > 0 && (
         <RoomsGlance t={t} href="/staff/finance/accounts" total={ringTotal} title={t("In all accounts")} format={formatTZS} parts={ringParts}
           center={{ value: formatNumber(ringTotal), label: t("TZS held") }}
           footer={(
             <div className="space-y-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50">{t("By kind of account")}</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t("By kind of account")}</p>
               <ul className="space-y-1.5">
-                {below.length > 0 && <li className="flex items-center justify-between gap-3 text-rose-300"><span>{t("Below zero")}</span><span className="tabular-nums"><strong>{formatTZS(below.reduce((n, b) => n + b.balance, 0))}</strong></span></li>}
+                {below.length > 0 && <li className="flex items-center justify-between gap-3 text-rose-600 dark:text-rose-400"><span>{t("Below zero")}</span><span className="tabular-nums"><strong>{formatTZS(below.reduce((n, b) => n + b.balance, 0))}</strong></span></li>}
                 {byKind.map((x) => (
                   <li key={x.k} className="flex items-center justify-between gap-3"><span>{kindName[x.k]}</span><span className="tabular-nums text-foreground"><strong>{formatTZS(x.amount)}</strong><span className="ml-2 text-muted-foreground">{Math.round((x.amount / ringTotal) * 100)}%</span></span></li>
                 ))}

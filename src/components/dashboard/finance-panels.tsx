@@ -31,27 +31,27 @@ export function AccountCards({ accounts, canWithdraw, canOpen, t }: {
   return (
     <div>
       <p className="mb-3 text-sm text-muted-foreground">{t("In all accounts, by the hotel's own records")} <strong className="ml-1 text-base font-semibold tabular-nums text-foreground">{formatTZS(total)}</strong></p>
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))]">
         {accounts.map((a) => {
           const k = KIND[a.kind] ?? KIND.OTHER;
           const share = positive > 0 && a.balance > 0 ? Math.round((a.balance / positive) * 100) : 0;
           const isNtzs = a.code === "NTZS";
           const body = (
             <>
-              <div className="flex items-center gap-3">
-                <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl [&_svg]:size-5", k.chip)}>{k.icon}</span>
-                <p className="min-w-0 flex-1 truncate text-sm font-medium">{t(a.name)}</p>
-                {share > 0 && <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">{share}%</span>}
+              <div className="flex items-center gap-2">
+                <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-3.5", k.chip)}>{k.icon}</span>
+                <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{t(a.name)}</p>
+                {share > 0 && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{share}%</span>}
               </div>
-              <p className={cn("mt-3 text-2xl font-semibold tabular-nums tracking-tight", a.balance < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(a.balance)}</p>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", k.bar)} style={{ width: `${share}%` }} /></div>
+              <p className={cn("mt-2.5 break-words text-base font-semibold tabular-nums tracking-tight sm:text-xl", a.balance < 0 && "text-rose-600 dark:text-rose-400")}>{formatTZS(a.balance)}</p>
+              {share > 0 && <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full", k.bar)} style={{ width: `${share}%` }} /></div>}
               <p className="mt-2 text-[11px] tabular-nums text-muted-foreground">
                 {a.dayIn !== 0 || a.dayOut !== 0 ? <>{t("today")} <span className="text-emerald-600 dark:text-emerald-300">+{formatTZS(a.dayIn)}</span> · <span className="text-rose-600 dark:text-rose-300">−{formatTZS(a.dayOut)}</span></> : t("nothing moved today")}
               </p>
             </>
           );
           return (
-            <li key={a.id} className={cn("rounded-3xl border border-border/70 bg-card p-4", isNtzs && "sm:col-span-2 xl:col-span-1")}>
+            <li key={a.id} className={cn("rounded-2xl border border-border/70 min-w-0 bg-card p-3.5 sm:p-4")}>
               {canOpen ? <Link href={`/staff/finance/accounts/${a.id}`} className="block rounded-2xl transition-colors hover:bg-muted/30">{body}</Link> : body}
               {isNtzs && canWithdraw && <div className="mt-3 border-t border-dashed border-border pt-3"><Link href="/staff/finance/withdraw" className="text-xs font-medium underline-offset-4 hover:underline">{t("Withdraw funds")}</Link></div>}
             </li>
@@ -191,9 +191,9 @@ export function PartHeading({ id, icon, tone = "violet", title, subtitle, action
   return (
     <div id={id} className="flex scroll-mt-28 items-center justify-between gap-3 border-b border-border/60 pb-3">
       <div className="flex min-w-0 items-center gap-3">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl [&_svg]:size-5", TINT[tone])}>{icon}</span>
+        <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-4", TINT[tone])}>{icon}</span>
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold leading-tight tracking-tight text-foreground">{title}</h2>
+          <h2 className="text-base font-semibold leading-tight tracking-tight text-foreground sm:text-lg">{title}</h2>
           {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
@@ -207,7 +207,7 @@ const JUMP_PILL = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bo
 /** "Jump to": the parts of this long page as small links (no tabs — everything is on the page). */
 export function JumpNav({ label, items }: { label: string; items: { id: string; label: string; icon: React.ReactNode; guide?: boolean }[] }) {
   return (
-    <nav aria-label={label} className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
+    <nav aria-label={label} className="hidden flex-wrap items-center gap-1.5 py-0.5 md:flex">
       {items.map((i) => i.guide ? (
         // The guide book: a button that opens its pop-up, in the same look as the pills.
         <GuideBookTrigger key={i.id} className={JUMP_PILL}>{i.icon}{i.label}</GuideBookTrigger>

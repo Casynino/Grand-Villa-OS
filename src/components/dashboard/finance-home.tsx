@@ -28,6 +28,7 @@ import { Donut } from "./light-charts";
 import { DataTable, FigureCards, HBars, JumpNav, PartHeading, Pipeline } from "./finance-panels";
 import { InsightsPanel, OutlookView } from "./finance-analysis";
 import { AccountsPart, BookingsSection, compareKit, insightFactsOf, PartSkeleton, TrendsSection, type HomeContext } from "./finance-sections";
+import { PhoneFold } from "@/components/staff/phone-fold";
 import { NameBanner } from "@/components/dashboard/name-banner";
 
 const shortDay = (d: string, t: T) => new Intl.DateTimeFormat(t.intl, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
@@ -329,15 +330,19 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
       </section>
 
       {/* ── How the hotel is doing: the figures that show it, six months, occupancy, the best days ── */}
-      <section className="space-y-4">
-        <PartHeading id="trends" tone="emerald" icon={<LineChart />} title={t("How the hotel is doing")} subtitle={t("Occupancy, rates, six months, what moved against the period before, which days earn most")} />
+      <section id="trends" className="scroll-mt-28">
+        <div className="mb-4 max-md:hidden"><PartHeading tone="emerald" icon={<LineChart />} title={t("How the hotel is doing")} subtitle={t("Occupancy, rates, six months, what moved against the period before, which days earn most")} /></div>
+        <PhoneFold id="trends" icon={<LineChart />} title={t("How the hotel is doing")} detail={t("Occupancy, rates, six months, what moved against the period before, which days earn most")}>
         <Suspense fallback={<PartSkeleton label={t("Loading…")} height="h-96" />}><TrendsSection c={ctx} /></Suspense>
+        </PhoneFold>
       </section>
 
       {/* ── Bookings ── */}
-      <section className="space-y-4">
-        <PartHeading id="bookings" tone="sky" icon={<BedDouble />} title={t("Bookings")} subtitle={t("How many were made, what became of them, and where they came from")} />
+      <section id="bookings" className="scroll-mt-28">
+        <div className="mb-4 max-md:hidden"><PartHeading tone="sky" icon={<BedDouble />} title={t("Bookings")} subtitle={t("How many were made, what became of them, and where they came from")} /></div>
+        <PhoneFold id="bookings" icon={<BedDouble />} title={t("Bookings")} detail={t("How many were made, what became of them, and where they came from")}>
         <Suspense fallback={<PartSkeleton label={t("Loading…")} height="h-80" />}><BookingsSection c={ctx} movement={movement} /></Suspense>
+        </PhoneFold>
       </section>
 
       {/* ── The latest, in tables ── */}
@@ -363,11 +368,13 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
       </section>
 
       {/* ── The business in detail ── */}
-      <section className="space-y-4">
-        <PartHeading id="detail" tone="violet" icon={<BarChart3 />} title={t("The business in detail")} subtitle={t("Rooms by type, where bookings come from, the restaurant and bar, the best customers")} />
+      <section id="detail" className="scroll-mt-28">
+        <div className="mb-4 max-md:hidden"><PartHeading tone="violet" icon={<BarChart3 />} title={t("The business in detail")} subtitle={t("Rooms by type, where bookings come from, the restaurant and bar, the best customers")} /></div>
+        <PhoneFold id="detail" icon={<BarChart3 />} title={t("The business in detail")} detail={t("Rooms by type, where bookings come from, the restaurant and bar, the best customers")}>
         <Suspense fallback={<PartSkeleton label={t("Loading…")} height="h-72" />}>
           <BusinessDetail p={p} today={today} restaurantLinks={has("restaurant.orders", "kitchen.orders", "restaurant.menu", "restaurant.serve")} />
         </Suspense>
+        </PhoneFold>
       </section>
 
       <p className="text-[11px] text-muted-foreground">{t("Earned is what the hotel earned; received is what really came in; still owed is what is unpaid right now; account balances are the hotel's own records. They are never added together.")}</p>

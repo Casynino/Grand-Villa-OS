@@ -133,7 +133,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
         const came = pct(received.total, income);
         const R = 20, C = 2 * Math.PI * R;
         return (
-          <section className="relative overflow-hidden rounded-3xl border border-border/70 bg-card">
+          <section className="relative overflow-hidden rounded-2xl border border-border/70 bg-card">
             <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[oklch(0.78_0.12_80)]/70 to-transparent" />
             <div className="grid items-center gap-x-6 gap-y-4 px-5 py-4 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
               <div className="min-w-0">
@@ -172,7 +172,7 @@ export async function BusinessDetail({ p, today, full = false, chrome, restauran
       })()}
 
       {/* ── 2 · The hotel's key numbers, one strip ── */}
-      <section className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border/70 bg-card sm:grid-cols-3 xl:grid-cols-6 [&>div]:border-border/60 [&>div]:p-4 [&>div]:border-b xl:[&>div]:border-b-0 [&>div:not(:last-child)]:border-r">
+      <section className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border/70 bg-card sm:grid-cols-3 xl:grid-cols-6 [&>div]:border-border/60 [&>div]:p-4 [&>div]:border-b xl:[&>div]:border-b-0 [&>div:not(:last-child)]:border-r">
         <Figure label={t("Occupancy")} value={`${Math.round(occ.occupancy)}%`} sub={t("{n} of {total} room-nights", { n: occ.roomNights, total: occ.sellableNights })} delta={occPrev.sellableNights ? occ.occupancy - occPrev.occupancy : null} unit={` ${t("pts")}`} />
         <Figure label={t("Average room rate")} value={money(adr)} sub={t("Room income ÷ nights sold")} delta={adrPrev > 0 ? change(adr, adrPrev) : null} />
         <Figure label={t("Income per room")} value={money(revpar)} sub={t("Room income ÷ rooms available (RevPAR)")} delta={revparPrev > 0 ? change(revpar, revparPrev) : null} />

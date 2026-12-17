@@ -52,7 +52,7 @@ export function TablesOnHome({ data, period, canManage, canDecide = false }: { d
   const open = places.find((p) => p.id === openId) ?? null;
 
   return (
-    <section className="rounded-3xl border border-border/70 bg-card p-3.5 sm:p-4">
+    <section className="rounded-2xl border border-border/70 bg-card p-3.5 sm:p-4">
       {/* One line: the title, what may need an eye (tap → that table), the floor */}
       <div className="flex min-w-0 items-center gap-3">
         <h3 className="flex shrink-0 items-center gap-2 text-sm font-semibold"><Store className="size-4 text-muted-foreground" />{t("Every table right now")}</h3>

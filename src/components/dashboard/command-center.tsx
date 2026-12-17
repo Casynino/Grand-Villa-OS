@@ -49,10 +49,10 @@ export async function LiveBoard({ data, time }: { data: CommandCenterData; time:
         <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{t("Hotel right now")}</h2>
         <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />{t("Live · {time}", { time })}</p>
       </div>
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/60 max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:bg-transparent xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/60 xl:grid-cols-4">
         {tiles.map((tile) => (
           // The whole tile opens its page (a stretched link), so a link inside it — the front desk's shift — stays its own.
-          <div key={tile.key} className={cn("relative min-w-0 space-y-1 bg-card px-3 py-2.5 max-sm:border-t max-sm:border-border/50 max-sm:bg-transparent max-sm:px-0 transition-colors hover:bg-muted/30 sm:space-y-1.5 sm:px-4 sm:py-3", tile.key === "rs" && "col-span-2",)}>
+          <div key={tile.key} className={cn("relative min-w-0 space-y-1 bg-card p-3.5 transition-colors hover:bg-muted/30 sm:space-y-1.5 sm:px-4 sm:py-3", tile.key === "rs" && "col-span-2",)}>
             <p className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"><tile.icon className={cn("size-3.5", tile.warn ? "text-amber-500" : "")} /><Link href={tile.href} className="after:absolute after:inset-0">{tile.label}</Link>{tile.warn && <span className="size-1.5 rounded-full bg-amber-500" />}</p>
             <p className="flex items-baseline gap-1.5"><span className="text-lg font-semibold tabular-nums sm:text-xl">{tile.value}</span><span className="line-clamp-2 min-w-0 text-[11px] leading-tight text-muted-foreground sm:line-clamp-1">{tile.sub}</span></p>
             {tile.body}

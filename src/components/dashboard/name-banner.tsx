@@ -28,7 +28,7 @@ export async function NameBanner({ name, role, image = "/images/hotel/entrance.w
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[45%] opacity-40 [mask-image:linear-gradient(to_left,#000_20%,transparent)] sm:w-[34%] sm:opacity-60 lg:w-[30%] lg:opacity-75 lg:[mask-image:linear-gradient(to_left,#000_40%,transparent)]">
         <Image src={image} alt="" fill sizes="(min-width: 1024px) 30vw, 45vw" className="object-cover" priority />
       </div>
-      <div className="relative flex min-h-[5.75rem] flex-col items-center justify-center px-5 py-4 text-center sm:min-h-[7.5rem] sm:py-5">
+      <div className="relative flex min-h-[4.25rem] flex-col items-center justify-center px-5 py-3 text-center sm:min-h-[7.5rem] sm:py-5">
         <h1 className={cn("flex max-w-full items-center gap-4 font-semibold uppercase text-white",
           long ? "text-base tracking-[0.2em] sm:text-2xl sm:tracking-[0.3em] lg:text-3xl" : "text-xl tracking-[0.32em] sm:text-3xl sm:tracking-[0.5em] lg:text-4xl")}>
           <span aria-hidden className="hidden h-px w-10 shrink-0 bg-[oklch(0.78_0.13_82)]/60 sm:block" />

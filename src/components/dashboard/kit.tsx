@@ -5,6 +5,7 @@ import { CircleCheck, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { englishT, type T } from "@/i18n/translate";
 import { AttentionList, type AttentionRow } from "./attention-list";
+import { Pie } from "./pie";
 
 /**
  * Soft, light dashboard kit shared by every staff dashboard (admin, manager,
@@ -17,18 +18,19 @@ import { AttentionList, type AttentionRow } from "./attention-list";
  */
 
 export type Tone = "gold" | "violet" | "emerald" | "sky" | "rose" | "amber" | "slate";
-const TONES: Record<Tone, { tile: string; chip: string; stroke: string; fill: string }> = {
-  gold: { tile: "from-[oklch(0.97_0.035_85)] border-[oklch(0.9_0.05_85)]", chip: "bg-[oklch(0.72_0.12_80)] shadow-[0_8px_20px_-8px_oklch(0.72_0.12_80)]", stroke: "oklch(0.66 0.12 78)", fill: "oklch(0.72 0.12 80 / 0.18)" },
-  violet: { tile: "from-violet-50 border-violet-100", chip: "bg-violet-500 shadow-[0_8px_20px_-8px_var(--color-violet-500)]", stroke: "#8b5cf6", fill: "rgb(139 92 246 / 0.15)" },
-  emerald: { tile: "from-emerald-50 border-emerald-100", chip: "bg-emerald-500 shadow-[0_8px_20px_-8px_var(--color-emerald-500)]", stroke: "#10b981", fill: "rgb(16 185 129 / 0.15)" },
-  sky: { tile: "from-sky-50 border-sky-100", chip: "bg-sky-500 shadow-[0_8px_20px_-8px_var(--color-sky-500)]", stroke: "#0ea5e9", fill: "rgb(14 165 233 / 0.15)" },
-  rose: { tile: "from-rose-50 border-rose-100", chip: "bg-rose-500 shadow-[0_8px_20px_-8px_var(--color-rose-500)]", stroke: "#f43f5e", fill: "rgb(244 63 94 / 0.15)" },
-  amber: { tile: "from-amber-50 border-amber-100", chip: "bg-amber-500 shadow-[0_8px_20px_-8px_var(--color-amber-500)]", stroke: "#f59e0b", fill: "rgb(245 158 11 / 0.15)" },
-  slate: { tile: "from-slate-50 border-border", chip: "bg-slate-600 shadow-[0_8px_20px_-8px_var(--color-slate-600)]", stroke: "#64748b", fill: "rgb(100 116 139 / 0.15)" },
+const TONES: Record<Tone, { chip: string; stroke: string; fill: string }> = {
+  gold: { chip: "bg-[oklch(0.72_0.12_80)]/15 text-[oklch(0.55_0.11_75)] dark:text-[oklch(0.8_0.11_82)]", stroke: "oklch(0.72 0.12 80)", fill: "oklch(0.72 0.12 80 / 0.14)" },
+  violet: { chip: "bg-violet-500/15 text-violet-600 dark:text-violet-400", stroke: "#8b5cf6", fill: "rgb(139 92 246 / 0.14)" },
+  emerald: { chip: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400", stroke: "#10b981", fill: "rgb(16 185 129 / 0.14)" },
+  sky: { chip: "bg-sky-500/15 text-sky-600 dark:text-sky-400", stroke: "#0ea5e9", fill: "rgb(14 165 233 / 0.14)" },
+  rose: { chip: "bg-rose-500/15 text-rose-600 dark:text-rose-400", stroke: "#f43f5e", fill: "rgb(244 63 94 / 0.14)" },
+  amber: { chip: "bg-amber-500/15 text-amber-600 dark:text-amber-400", stroke: "#f59e0b", fill: "rgb(245 158 11 / 0.14)" },
+  slate: { chip: "bg-slate-500/15 text-slate-600 dark:text-slate-300", stroke: "#64748b", fill: "rgb(100 116 139 / 0.14)" },
 };
 
 export function Sparkline({ values, tone = "gold", className }: { values: number[]; tone?: Tone; className?: string }) {
-  if (values.length < 2) return null;
+  // Nothing moved: no line to draw.
+  if (values.length < 2 || values.every((v) => v === values[0])) return null;
   const w = 120, h = 36, max = Math.max(...values), min = Math.min(...values), span = max - min || 1;
   const pts = values.map((v, i) => [(i / (values.length - 1)) * w, h - 3 - ((v - min) / span) * (h - 6)] as const);
   const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
@@ -55,27 +57,25 @@ export function Delta({ value, unit = "%", invert, label, t = englishT }: { valu
   );
 }
 
-/** Pastel stat tile: coloured icon squircle, big figure, change and a sparkline. */
+/** A small figure in its own calm card: a tinted icon and its name, the figure, then the change (and a sparkline where there is room). */
 export function StatTile({ label, value, icon, tone = "gold", delta, sub, spark, href }: {
   label: string; value: React.ReactNode; icon: React.ReactNode; tone?: Tone; delta?: React.ReactNode; sub?: React.ReactNode; spark?: number[]; href?: string;
 }) {
-  const t = TONES[tone];
+  const money = typeof value === "string" ? /^(-?)TZS\s(.+)$/.exec(value) : null;
   const body = (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-linear-to-br to-card p-4 dark:from-white/[0.04] dark:border-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-22px_rgba(15,23,42,0.35)] sm:p-5", t.tile)}>
-      <div className="flex items-start gap-3">
-        <span className={cn("grid size-10 shrink-0 place-items-center rounded-2xl text-white sm:size-11 [&_svg]:size-5", t.chip)}>{icon}</span>
-        <div className="min-w-0">
-          <p className="truncate text-xs font-medium text-muted-foreground sm:text-sm">{label}</p>
-          <p title={typeof value === "string" ? value : undefined} className={cn("mt-0.5 break-words font-bold tracking-tight text-foreground tabular-nums", typeof value === "string" && value.length > 10 ? "text-[15px] sm:text-xl" : "text-xl sm:text-[1.65rem]")}>{value}</p>
-        </div>
-      </div>
-      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-3 gap-y-2 pt-3">
-        <div className="min-w-0 text-xs text-muted-foreground">{delta}{sub && <div className="mt-0.5 truncate">{sub}</div>}</div>
-        {spark && <Sparkline values={spark} tone={tone} className="ml-auto w-24 shrink-0 sm:w-28" />}
-      </div>
+    <div className="flex h-full min-w-0 flex-col rounded-2xl border border-border/70 bg-card p-3.5 transition-colors hover:border-border sm:p-4">
+      <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+        <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-3.5", TONES[tone].chip)}>{icon}</span>
+        <span className="line-clamp-2 leading-tight">{label}</span>
+      </p>
+      <p title={typeof value === "string" ? value : undefined} className="mt-2.5 break-words text-lg font-semibold tracking-tight tabular-nums text-foreground sm:text-xl">
+        {money ? <><span className="mr-1 text-[0.55em] font-medium tracking-normal text-muted-foreground">TZS</span>{money[1]}{money[2]}</> : value}
+      </p>
+      {(delta || sub) && <div className="mt-1 min-w-0 text-[11px] text-muted-foreground">{delta}{sub && <div className="mt-0.5 line-clamp-2">{sub}</div>}</div>}
+      {spark && <div className="mt-auto pt-2"><Sparkline values={spark} tone={tone} className="h-7" /></div>}
     </div>
   );
-  return href ? <Link href={href} className="block h-full rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{body}</Link> : body;
+  return href ? <Link href={href} className="block h-full min-w-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{body}</Link> : body;
 }
 
 /** Rounded white panel with a title row. */
@@ -86,7 +86,7 @@ export function Panel({ title, subtitle, action, children, className, bodyClassN
 }) {
   const Heading = level === 3 ? "h3" : "h2";
   return (
-    <section className={cn("min-w-0 rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(15,23,42,0.03),0_12px_32px_-18px_rgba(15,23,42,0.18)] sm:p-6", className)}>
+    <section className={cn("min-w-0 rounded-2xl border border-border/70 bg-card p-4 sm:p-5", className)}>
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <Heading className="text-base font-semibold text-foreground">{title}</Heading>
@@ -275,7 +275,7 @@ export type AttentionItem = AttentionRow;
 export function AttentionCards({ items, emptyTitle, emptyDetail, t = englishT }: { items: AttentionItem[]; emptyTitle?: string; emptyDetail?: string; t?: T }) {
   if (items.length === 0) {
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card px-3.5 py-3">
+      <div className="flex items-center gap-2.5 rounded-2xl border border-border/70 bg-card px-4 py-3 lg:rounded-xl lg:px-3.5">
         <CircleCheck className="size-4 shrink-0 text-emerald-500" aria-hidden />
         <span className="min-w-0 text-[13px] leading-snug"><span className="font-semibold text-foreground">{emptyTitle ?? t("All good — nothing needs you")}</span> <span className="text-[11px] text-muted-foreground">{emptyDetail ?? t("No unpaid departures, no waiting requests, nothing blocked.")}</span></span>
       </div>
@@ -285,50 +285,57 @@ export function AttentionCards({ items, emptyTitle, emptyDetail, t = englishT }:
 }
 
 /**
- * Rooms at a glance (dark card): a ring split by status around the total,
- * with the counts beside it — fills its space on every screen size.
+ * Rooms (or tables, or money) at a glance: the pie, its names and figures beside it, then a row of small figures.
+ * One calm card, the same on every desk (Nino, 2026-12-17: like the ZELab console, with a good pie).
  */
-export function RoomsGlance({ total, parts, footer, href, title, unit, center, format, t = englishT }: {
+export function RoomsGlance({ total, parts, footer, stats, href, title, unit, center, format, t = englishT }: {
   total: number; parts: { label: string; value: number; color: string }[]; footer?: React.ReactNode; href?: string;
-  /** How a part's figure is written beside the ring (money, for the accounts); the plain number when none. */
+  /** The small figures under the pie (arriving, leaving, …). */
+  stats?: { label: string; value: React.ReactNode; alert?: boolean }[];
+  /** How a part's figure is written (money, for the accounts); the plain number when none. */
   format?: (n: number) => string;
   /** The heading and the word under the number (the tables use it too). */
   title?: string; unit?: string;
-  /** What the middle of the ring says (e.g. "35%" / "full tonight") — instead of the total everyone knows. */
+  /** What the middle of the pie says (e.g. "35%" / "full") — instead of the total everyone knows. `sub` stands by the heading. */
   center?: { value: string; label: string; sub?: string };
   t?: T;
 }) {
-  const r = 46, c = 2 * Math.PI * r;
-  const lens = parts.map((p) => (p.value / Math.max(1, total)) * c);
-  const offsets = lens.map((_, i) => lens.slice(0, i).reduce((a, b) => a + b, 0));
+  const say = (n: number) => (format ? format(n) : String(n));
   const body = (
-    <div className="flex h-full flex-col gap-3 rounded-2xl bg-linear-to-br from-[#1d2233] via-[#232842] to-[#2e2a4a] p-4 text-white shadow-[0_18px_40px_-22px_rgba(15,23,42,0.8)] transition-transform hover:-translate-y-0.5 sm:gap-5 sm:rounded-3xl sm:p-6">
-      <p className="text-sm font-medium text-white/70">{title ?? t("Rooms tonight")}</p>
-      {/* With money beside it (`format`) the ring sits above and the list below, so every name and every amount is written in full. */}
-      <div className={cn("flex items-center gap-4 sm:gap-5", format && "flex-col")}>
-        <div className={cn("relative shrink-0", format ? "size-44" : "size-[6.5rem] sm:size-32")}>
-          <svg viewBox="0 0 110 110" className="size-full -rotate-90" role="img" aria-label={parts.map((p) => `${p.label}: ${format ? format(p.value) : p.value}`).join(", ")}>
-            <circle cx="55" cy="55" r={r} fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="11" />
-            {parts.map((p, i) => p.value > 0 && (
-              <circle key={p.label} cx="55" cy="55" r={r} fill="none" stroke={p.color} strokeWidth="11" strokeDasharray={`${Math.max(0, lens[i] - 2)} ${c}`} strokeDashoffset={-offsets[i]} />
-            ))}
-          </svg>
-          <div className="absolute inset-0 grid place-items-center text-center"><div><p className={cn("font-bold tabular-nums leading-none tracking-tight", format ? ((center?.value ?? "").length <= 7 ? "text-3xl" : (center?.value ?? "").length <= 9 ? "text-2xl" : "text-xl") : center ? "text-[1.4rem] sm:text-[1.6rem]" : "text-3xl")}>{center?.value ?? total}</p><p className="mx-auto mt-1 max-w-[5.5rem] text-[0.5625rem] font-medium uppercase leading-none tracking-[0.08em] text-white/60">{center?.label ?? unit ?? t("rooms")}</p>{center?.sub && <p className="mt-1 text-[0.625rem] leading-none tabular-nums text-white/50">{center.sub}</p>}</div></div>
-        </div>
-        <ul className={cn("min-w-0 space-y-1 text-[13px] sm:space-y-2 sm:text-sm", format ? "w-full" : "flex-1")}>
+    <div className="flex h-full flex-col gap-4 rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-border sm:p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="truncate text-sm font-medium">{title ?? t("Rooms tonight")}</p>
+        {center?.sub && <p className="shrink-0 text-xs tabular-nums text-muted-foreground">{center.sub}</p>}
+      </div>
+      {/* With money (`format`) the pie sits above and the list below, so every name and every amount is written in full. */}
+      <div className="@container my-auto"><div className={cn("flex flex-col gap-4", !format && "@lg:flex-row @lg:items-center @lg:gap-8")}>
+      <div className={cn("flex items-center", format ? "flex-col gap-4" : "gap-5 @lg:flex-1")}>
+        <Pie slices={parts} total={total} value={center?.value ?? String(total)} label={center?.label ?? unit ?? t("rooms")} describe={(p) => `${p.label}: ${say(p.value)}`} className={format ? "size-40" : "lg:size-32"} />
+        <ul className={cn("min-w-0 space-y-1.5 text-[13px]", format ? "w-full" : "flex-1 lg:space-y-2.5")}>
           {parts.map((p) => (
-            <li key={p.label} className={cn("flex items-center gap-2", p.value === 0 && "opacity-55")}>
-              <span className="size-2.5 shrink-0 rounded-full" style={{ background: p.color }} />
-              <span className="min-w-0 flex-1 truncate text-white/70">{p.label}</span>
-              <span className="font-semibold tabular-nums">{format ? format(p.value) : p.value}</span>
+            <li key={p.label} className="flex items-center gap-2">
+              <span className="size-2 shrink-0 rounded-full" style={{ background: p.color }} />
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">{p.label}</span>
+              <span className={cn("tabular-nums", p.value === 0 ? "text-muted-foreground" : "font-semibold")}>{say(p.value)}</span>
             </li>
           ))}
         </ul>
       </div>
-      {footer && <div className="mt-auto rounded-xl bg-white/[0.07] px-3 py-2 text-[11px] leading-snug text-white/70 sm:rounded-2xl sm:px-3.5 sm:py-2.5 sm:text-xs">{footer}</div>}
+      {stats && (
+        <dl className="grid auto-cols-fr grid-flow-col border-t border-border/60 pt-3 text-center @lg:flex-1 @lg:border-l @lg:border-t-0 @lg:py-4 @lg:pl-6">
+          {stats.map((s) => (
+            <div key={s.label} className="flex min-w-0 flex-col-reverse px-0.5">
+              <dt className="truncate text-[11px] text-muted-foreground">{s.label}</dt>
+              <dd className={cn("truncate text-base font-semibold leading-snug tabular-nums", s.alert && "text-rose-500 dark:text-rose-400")}>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      </div></div>
+      {footer && <div className="border-t border-border/60 pt-3 text-xs text-muted-foreground">{footer}</div>}
     </div>
   );
-  return href ? <Link href={href} className="block h-full rounded-3xl">{body}</Link> : body;
+  return href ? <Link href={href} className="block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">{body}</Link> : body;
 }
 
 /** Two bars per day (e.g. arrivals vs departures) — plain SVG, no client JS. */
