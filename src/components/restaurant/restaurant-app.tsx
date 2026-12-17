@@ -774,7 +774,7 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
     <Sheet open={!!e && !!option} onClose={close} label={e?.name ?? t("Dish")} product>
       {e && option && (
         <>
-          <div className="relative h-[46svh] w-full shrink-0 overflow-hidden bg-(--vr-line) sm:h-auto sm:aspect-[16/10] sm:rounded-t-3xl lg:aspect-auto lg:h-auto lg:w-[47%] lg:self-stretch lg:rounded-r-none lg:rounded-l-3xl">
+          <div className="relative h-[36svh] w-full shrink-0 overflow-hidden bg-(--vr-line) sm:h-auto sm:aspect-[16/10] sm:rounded-t-3xl lg:aspect-auto lg:h-auto lg:w-[47%] lg:self-stretch lg:rounded-r-none lg:rounded-l-3xl">
             <HeroPhoto key={e.key} e={e} drink={drink} />
             <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/35 to-transparent" />
             <button type="button" onClick={close} aria-label={t("Back to the menu")}
@@ -789,9 +789,9 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
               <span className="text-[11.5px] font-semibold  text-(--vr-gold-ink)">{section}</span>
               <Badge badge={e.badge} small />
             </div>
-            <div className="mt-1.5 flex items-start justify-between gap-4 lg:pr-10">
-              <h2 className="font-display text-[22px] font-semibold leading-[1.15] lg:text-[26px]">{e.name}</h2>
-              <p className="shrink-0 pt-1 text-[17px] font-semibold tabular-nums text-(--vr-gold-ink)">{tzs(option.price)}</p>
+            <div className="mt-1 flex items-baseline justify-between gap-4 lg:pr-10">
+              <h2 className="min-w-0 font-display text-[21px] font-semibold leading-[1.2] lg:text-[26px]">{e.name}</h2>
+              <p className="shrink-0 text-[16px] font-semibold tabular-nums text-(--vr-gold-ink)">{tzs(option.price)}</p>
             </div>
             {e.description && <p className="mt-3 text-[14px] leading-relaxed text-(--vr-muted)">{e.description}</p>}
             {e.options.length > 1 && (
@@ -812,12 +812,24 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
             {!option.available && <p className="mt-4 rounded-xl bg-(--vr-bg) px-3.5 py-2.5 text-[13px]">{t("Sold out today — ask us what is fresh.")}</p>}
             {pairs.length > 0 && (
               <div className="mt-6">
-                <p className="mb-2 text-[11px] font-semibold  text-(--vr-muted)">{drink ? t("Goes well with") : t("Something to drink?")}</p>
-                <div className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none]">
+                <p className="mb-2.5 text-[13px] font-semibold">{drink ? t("Goes well with") : t("Something to drink?")}</p>
+                <div className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
                   {pairs.map((p) => (
-                    <ul key={p.key} className="w-[138px] shrink-0">
-                      <ProductCard e={p} drink={!drink} qty={pairQty(p)} orderingOn={orderingOn} onOpen={() => pickPair(p.key)} onAdd={() => onAddPair(p)} onQty={null} />
-                    </ul>
+                    <div key={p.key} className="flex w-[232px] shrink-0 items-center gap-3 rounded-2xl bg-(--vr-bg) p-2 pr-2.5">
+                      <button type="button" onClick={() => pickPair(p.key)} aria-label={t("{name} — details", { name: p.name })} className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-(--vr-line)">
+                        <Photo e={p} drink={!drink} sizes="56px" />
+                      </button>
+                      <button type="button" onClick={() => pickPair(p.key)} className="min-w-0 flex-1 text-left leading-tight">
+                        <span className="block truncate text-[13px] font-semibold">{p.name}</span>
+                        <span className="mt-1 block text-[12px] tabular-nums text-(--vr-muted)">{p.options.length > 1 ? t("from {price}", { price: tzs(fromPrice(p)) }) : tzs(fromPrice(p))}</span>
+                      </button>
+                      {orderingOn && orderable(p) && (
+                        <button type="button" onClick={() => onAddPair(p)} aria-label={p.options.length > 1 ? t("Choose a size of {name}", { name: p.name }) : t("Add {name}", { name: p.name })}
+                          className="grid size-8 shrink-0 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink) shadow-[0_6px_14px_-6px_rgba(255,160,60,0.9)]">
+                          {pairQty(p) > 0 ? <span className="text-[12px] font-bold">{pairQty(p)}</span> : <Plus className="size-4" strokeWidth={2.4} />}
+                        </button>
+                      )}
+                    </div>
                   ))}
                 </div>
               </div>
