@@ -4,8 +4,8 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { openStayAction } from "@/app/r/[token]/actions";
 import Link from "next/link";
-import { useReducedMotion } from "motion/react";
-import { ArrowRight, BedDouble, Check, ChevronRight, Copy, ConciergeBell, Loader2, MapPin, Receipt, Wifi } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowRight, BedDouble, Check, ChevronRight, Copy, ConciergeBell, Loader2, MapPin, Receipt, Wifi, X } from "lucide-react";
 import type { ActionResult } from "@/server/errors";
 import type { GuestStay } from "@/server/services/guest-comms";
 import { cn } from "@/lib/utils";
@@ -170,7 +170,7 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
  * A ROOM GUEST'S BILL, LIKE A TABLE'S (owner, 2026-12-17): a white card under the greeting — who and which room, the
  * bill, and two buttons (the bill; Wi-Fi or reception). The dark room card below stays clean.
  */
-export function StayBar({ stay, info, name }: { stay: GuestStay; info: StayInfo; name: string }) {
+export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const t = useT();
   const [sheet, setSheet] = useState<"bill" | "wifi" | "reception" | null>(null);
   const place = info.meeting ? t("Meeting room {room}", { room: info.room }) : t("Room {room}", { room: info.room });
@@ -180,30 +180,30 @@ export function StayBar({ stay, info, name }: { stay: GuestStay; info: StayInfo;
     <>
       <section className="mt-3 overflow-hidden rounded-[18px] bg-(--vr-card) shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
         <div className="flex items-center gap-3 px-3.5 py-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{(name || "G").charAt(0).toUpperCase()}</span>
+          {/* No name here: "Hi, {name}" is right above (owner, 2026-12-17: no doubled names). */}
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><BedDouble className="size-[18px]" /></span>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-[14px] font-semibold">{name ? t("Welcome, {name}", { name }) : t("Welcome")}</p>
-            <p className="truncate text-[12px] text-(--vr-muted)">{t("{place} · your room", { place })}</p>
+            <p className="truncate text-[14px] font-semibold">{place}</p>
+            <p className="truncate text-[12px] text-(--vr-muted)">{t("Your room")}</p>
           </div>
           <button type="button" onClick={() => setSheet("bill")} className="shrink-0 text-right leading-tight">
             <span className="block text-[11px] text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}</span>
             <span className="block text-[15px] font-semibold tabular-nums">{tzs(owed ? m!.balance : m?.total ?? 0)}</span>
           </button>
         </div>
-        <div className="grid grid-cols-2 gap-2 px-3.5 pb-3.5">
-          <button type="button" onClick={() => setSheet("bill")} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-bg) text-[13px] font-semibold transition hover:bg-(--vr-line)">
-            <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
+        <div className="flex gap-2 px-3.5 pb-3 pl-[4.25rem]">
+          <button type="button" onClick={() => setSheet("bill")} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12px] font-semibold transition hover:bg-(--vr-line)">
+            <Receipt className="size-3.5 text-(--vr-gold-ink)" />{t("Your bill")}
           </button>
-          <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-[13px] font-semibold text-white">
-            {info.wifi ? <><Wifi className="size-4 text-(--vr-gold)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold)" />{t("Reception")}</>}
+          <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12px] font-semibold transition hover:bg-(--vr-line)">
+            {info.wifi ? <><Wifi className="size-3.5 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-3.5 text-(--vr-gold-ink)" />{t("Reception")}</>}
           </button>
         </div>
       </section>
-      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : sheet === "bill" ? t("Your bill") : t("Reception")}>
-        {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet(null)} />
-          : sheet === "wifi" ? <WifiPanel wifi={info.wifi} />
-          : <ReceptionPanel contact={info.contact} />}
+      <BottomSheet open={sheet === "bill" || sheet === "reception"} onClose={() => setSheet(null)} label={sheet === "bill" ? t("Your bill") : t("Reception")}>
+        {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet(null)} /> : <ReceptionPanel contact={info.contact} />}
       </BottomSheet>
+      <WifiPop wifi={info.wifi} open={sheet === "wifi"} onClose={() => setSheet(null)} />
     </>
   );
 }
@@ -252,19 +252,20 @@ export function RoomLockBar({ token, place, wifi, contact }: { token: string; pl
             </p>
           </form>
         ) : (
-          <div className="grid grid-cols-2 gap-2 px-3.5 pb-3.5">
-            <button type="button" onClick={() => setAsking(true)} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-bg) text-[13px] font-semibold transition hover:bg-(--vr-line)">
-              <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
+          <div className="flex gap-2 px-3.5 pb-3 pl-[4.25rem]">
+            <button type="button" onClick={() => setAsking(true)} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12px] font-semibold transition hover:bg-(--vr-line)">
+              <Receipt className="size-3.5 text-(--vr-gold-ink)" />{t("Your bill")}
             </button>
-            <button type="button" onClick={() => setSheet(wifi ? "wifi" : "reception")} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-[13px] font-semibold text-white">
-              {wifi ? <><Wifi className="size-4 text-(--vr-gold)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold)" />{t("Reception")}</>}
+            <button type="button" onClick={() => setSheet(wifi ? "wifi" : "reception")} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12px] font-semibold transition hover:bg-(--vr-line)">
+              {wifi ? <><Wifi className="size-3.5 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-3.5 text-(--vr-gold-ink)" />{t("Reception")}</>}
             </button>
           </div>
         )}
       </section>
-      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : t("Reception")}>
-        {sheet === "wifi" ? <WifiPanel wifi={wifi} /> : <ReceptionPanel contact={contact} />}
+      <BottomSheet open={sheet === "reception"} onClose={() => setSheet(null)} label={t("Reception")}>
+        <ReceptionPanel contact={contact} />
       </BottomSheet>
+      <WifiPop wifi={wifi} open={sheet === "wifi"} onClose={() => setSheet(null)} />
     </>
   );
 }
@@ -410,6 +411,60 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       className={cn(darkButton, "h-11 shrink-0 px-4 text-[13px]")}>
       {done ? <Check className="size-4 text-(--vr-gold)" /> : <Copy className="size-4 text-(--vr-gold)" />}<span aria-live="polite">{done ? t("Copied") : t("Copy")}</span>
     </button>
+  );
+}
+
+/**
+ * WI-FI AS A SMALL POP-UP (owner, 2026-12-17: "make it cool and small, it should pop up nicely"): a dark card in the middle
+ * of the screen — the network, the password with one tap to copy, and a QR for another device. Tap outside to close.
+ */
+function WifiPop({ wifi, open, onClose }: { wifi: StayInfo["wifi"]; open: boolean; onClose: () => void }) {
+  const t = useT();
+  const reduce = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+  const [qr, setQr] = useState(false);
+  const w = wifi;
+  const copy = () => { if (w?.password) navigator.clipboard?.writeText(w.password).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {}); };
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div key="wifi" className="fixed inset-0 z-50 grid place-items-center bg-black/35 p-6 backdrop-blur-[2px]" onClick={onClose}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+          <motion.div role="dialog" aria-modal="true" aria-label="Wi-Fi" onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-[18rem] overflow-hidden rounded-[22px] bg-(--vr-dark) p-5 text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)]"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+            transition={{ type: "spring", stiffness: 420, damping: 30 }}>
+            <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-(--vr-gold)/20 blur-2xl" />
+            <button type="button" onClick={onClose} aria-label={t("Close")} className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/15"><X className="size-4" /></button>
+            <span className="grid size-11 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink)"><Wifi className="size-5" /></span>
+            {w?.network ? (
+              <>
+                <p className="mt-3 text-[11.5px] text-white/55">{t("Wi-Fi name")}</p>
+                <p className="truncate text-[16px] font-semibold">{w.network}</p>
+                {w.password && (
+                  <button type="button" onClick={copy} className="mt-3 flex w-full items-center justify-between gap-3 rounded-2xl bg-white/8 px-3.5 py-2.5 text-left ring-1 ring-white/10 transition hover:bg-white/12">
+                    <span className="min-w-0">
+                      <span className="block text-[11.5px] text-white/55">{t("Password")}</span>
+                      <span className="block truncate font-mono text-[16px] font-semibold tracking-wide">{w.password}</span>
+                    </span>
+                    <span aria-live="polite" className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-(--vr-gold)">
+                      {copied ? <><Check className="size-3.5" />{t("Copied")}</> : <><Copy className="size-3.5" />{t("Copy")}</>}
+                    </span>
+                  </button>
+                )}
+                <button type="button" onClick={() => setQr((v) => !v)} aria-expanded={qr} className="mt-3 text-[12px] font-medium text-white/60 hover:text-white">
+                  {qr ? t("Hide the code") : t("Connect another device — scan a code")}
+                </button>
+                {qr && <div className="mx-auto mt-2 size-36 rounded-xl bg-white p-2.5" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
+                  dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#0f131e", "M") }} />}
+              </>
+            ) : (
+              <p className="mt-3 text-[14px] leading-snug text-white/80">{t("Ask reception for the Wi-Fi password — they will be happy to help.")}</p>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
