@@ -26,7 +26,7 @@ export const goldDot = "order-last shrink-0";
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
   return (
-    <section aria-label={title} className="relative mx-auto mt-2 w-full max-w-xl overflow-hidden rounded-[22px] bg-(--vr-dark) text-white shadow-[0_22px_44px_-26px_rgba(11,18,36,0.9)]">
+    <section aria-label={title} className="relative mt-4 w-full overflow-hidden rounded-[22px] bg-(--vr-dark) text-white shadow-[0_22px_44px_-26px_rgba(11,18,36,0.9)]">
       <span aria-hidden className="absolute -left-12 -top-16 size-56 rounded-full bg-[radial-gradient(circle,rgba(255,170,70,0.28),transparent_65%)]" />
       <div className={cn("relative grid min-h-[190px] items-center", photos[0] ? "grid-cols-[1fr_42%]" : "grid-cols-1")}>
         <div className="relative z-10 py-5 pl-5 pr-1">{children}</div>

@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useReducedMotion } from "motion/react";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, BedDouble } from "lucide-react";
 import { tzs } from "@/components/hotel-qr/lib";
-import { goldButton, goldDot, PhotoViewer, RoomCard, sectionTitle } from "./parts";
+import { goldButton, goldDot, PhotoViewer, RoomCard } from "./parts";
 import { useT } from "@/i18n/client";
 import { StayCodeForm } from "./stay-code-form";
 
@@ -33,16 +32,14 @@ export type FreeRoom = {
  */
 export function FreeRoomTop({ room }: { room: FreeRoom }) {
   const t = useT();
-  const reduce = useReducedMotion();
   const [viewing, setViewing] = useState<number | null>(null);
-  const toMenu = () => document.getElementById("order")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   return (
     <>
       <RoomCard photos={room.photos} title={room.title} onPhotos={setViewing}>
-        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70"><span className="size-1.5 rounded-full bg-emerald-400" />{t("Welcome")}</p>
-        <h1 className="mt-2 font-display text-[23px] font-semibold leading-[1.08] lining-nums sm:text-[28px]">
+        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70"><BedDouble className="size-3.5 text-(--vr-gold)" />{t("Our rooms")}</p>
+        <h2 className="mt-1.5 font-display text-[23px] font-semibold leading-[1.08] lining-nums sm:text-[28px]">
           {room.title}<br /><span className="text-(--vr-gold)">{room.type}</span>
-        </h1>
+        </h2>
         {!room.lock && room.from !== null && (
           <p className="mt-1 text-[13px] text-white/80">
             {room.base !== null && room.base > room.from
@@ -53,17 +50,10 @@ export function FreeRoomTop({ room }: { room: FreeRoom }) {
         {!room.lock && (room.promo || room.facts) && <p className="mt-0.5 text-[12px] leading-snug text-white/60">{[room.from !== null && room.promo, room.facts].filter(Boolean).join(" · ")}</p>}
         <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {room.lock ? <StayCodeForm token={room.lock} /> : room.book && <a href={room.book.href} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{room.book.label}</span></a>}
-          <button type="button" onClick={toMenu} className="flex h-9 items-center gap-1 text-[13px] font-medium text-white/80 transition hover:text-white">
-            {t("See the menu")}<ChevronRight className="size-3.5 text-(--vr-gold)" />
-          </button>
         </div>
       </RoomCard>
       <PhotoViewer photos={room.photos} start={viewing} title={room.title} onClose={() => setViewing(null)} />
 
-      <div id="order" className="mt-10 scroll-mt-3 lg:mt-14">
-        <h2 className={sectionTitle}>{t("Food & drinks")}</h2>
-        <p className="mt-1.5 text-[13px] text-(--vr-muted)">{room.menuNote}</p>
-      </div>
     </>
   );
 }
