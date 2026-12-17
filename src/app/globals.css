@@ -929,8 +929,6 @@ html[data-staff].dark {
 .film-title-soft { font-family: var(--font-italic), Georgia, serif; font-style: italic; font-weight: 400; font-stretch: 100%; text-transform: none; font-size: 1.22em; line-height: 0.92; letter-spacing: -0.025em; color: #ffc979; }
 :is(html:lang(zh), :lang(zh)) .film-title { letter-spacing: 0; line-height: 1.12; }
 :is(html:lang(zh), :lang(zh)) .film-title-soft { font-family: inherit; font-style: normal; font-weight: 700; font-size: 1em; line-height: 1.15; letter-spacing: 0; }
-.film-karibu { font-family: var(--font-italic), Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(5rem, min(25vw, 13svh), 10rem); line-height: 0.92; letter-spacing: -0.03em; color: #ffc979; }
-:is(html:lang(zh), :lang(zh)) .film-karibu { font-family: inherit; font-style: normal; font-weight: 600; font-size: clamp(3.5rem, 17vw, 7rem); line-height: 1.1; letter-spacing: 0; }
 .film-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: film-dot 2.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .film-hint-dot { animation: none; } }
 @keyframes film-dot { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55); } 70%, 100% { box-shadow: 0 0 0 12px rgb(255 255 255 / 0); } }

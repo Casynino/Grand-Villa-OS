@@ -147,8 +147,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     },
   ];
 
-  const cheapest = rooms.length ? Math.min(...rooms.map((r) => r.net)) : 0;
-  const fromPrice = cheapest ? formatTZS(cheapest) : null;
 
   const band = "relative py-12 sm:py-16 lg:py-24";
 
@@ -172,16 +170,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <HotelJsonLd settings={settings} baseUrl={baseUrl} content={c} />
 
       <FilmHero labelledBy="hero-title" places={places}>
-        <div className="max-lg:text-center">
-          <h1 id="hero-title">
-            <span className="film-karibu block">{f(h.hero.title)}</span>
-            <span className="mt-3 block text-lg font-medium text-white lg:mt-5 lg:text-2xl">{f(h.hero.titleAccent)}</span>
+        <div>
+          <h1 id="hero-title" className="film-title text-[clamp(1.75rem,min(12.5vw,6.5svh),4.75rem)] lg:text-[clamp(3rem,min(5vw,9svh),5.75rem)]">
+            <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
+            <span className="film-title-soft block">{f(h.hero.titleAccent)}</span>
           </h1>
-          {fromPrice && <p className="mt-2 text-base text-white/85 max-lg:hidden">{t("From {price} a night", { price: fromPrice })} · {t("Breakfast included")}</p>}
           {bw.enabled ? (
             <>
               <BookingSheet label={h.hero.primaryCta.label || t("Book a room")} className="mt-6 lg:hidden" {...search} />
-              <Link href="/book" className={cn(filmPill, "mt-8 max-lg:hidden")}>{t(h.hero.primaryCta.label || "Book a room")}</Link>
+              <Link href="/book" className={cn(filmPill, "mt-7 max-lg:hidden")}>{t(h.hero.primaryCta.label || "Book a room")}</Link>
             </>
           ) : paused}
         </div>

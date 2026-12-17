@@ -27,8 +27,8 @@ export const CONTENT_ZH: DeepPartial<SiteContent> = {
   seo: { homeTitle: "The Grand Villa Hotel — 达累斯萨拉姆 Makumbusho | 官网直订", homeDescription: "位于达累斯萨拉姆 Makumbusho 的别墅酒店，共 22 间客房，设有餐厅与酒吧。查看实时价格，官网直接预订。" },
   home: {
     hero: {
-      title: "欢迎",
-      titleAccent: "您在达累斯萨拉姆的家",
+      title: "一座可以",
+      titleAccent: "归家的别墅。",
       intro: "二十二间安静客房，一间从海岸做到旁遮普的厨房，以及一扇开在 Makumbusho 的大门。",
       primaryCta: { label: "预订客房" },
       secondaryCta: { label: "查看客房" },
