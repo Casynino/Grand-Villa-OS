@@ -517,6 +517,19 @@ html:has(.pub-site [data-hero]):not([data-past-hero]) { background-color: #050d2
   --btn-fg: #10172a;
   background-color: transparent;
 }
+/* The menu page is one dark room: the header wears the same navy as the menu under it. */
+.pub-site:has([data-night-page]) .pub-header {
+  --foreground: #fff;
+  --muted-foreground: rgb(255 255 255 / 0.78);
+  --pub-fg: #fff;
+  --pub-muted: rgb(255 255 255 / 0.78);
+  --pub-line: rgb(255 255 255 / 0.1);
+  --pub-eyebrow: #ffc979;
+  --btn-bg: #ffbe6b;
+  --btn-bg-hover: #ffd08f;
+  --btn-fg: #10172a;
+  background-color: #0a1122;
+}
 /* Phones: over the opening picture the header is only the crest, the name and the menu. */
 @media (max-width: 1023.98px) { .pub-site:has(.film[data-hero]) .pub-header[data-scrolled="false"] .pub-book { visibility: hidden; } }
 .pub-header .pub-crest { transition: filter 260ms ease-out; }

@@ -15,7 +15,8 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
       const hero = document.querySelector<HTMLElement>(".pub-site [data-hero]");
       const onHero = !!hero && window.scrollY < hero.offsetHeight - 120;
       root.toggleAttribute("data-past-hero", !!hero && !onHero);
-      const now = onHero && window.scrollY <= 24 ? "#050d22" : getComputedStyle(root).getPropertyValue("--pub-paper").trim();
+      const night = !!document.querySelector(".pub-site [data-night-page]"); // the menu: one dark page, header and bars included
+      const now = night ? "#0a1122" : onHero && window.scrollY <= 24 ? "#050d22" : getComputedStyle(root).getPropertyValue("--pub-paper").trim();
       if (now && now !== bars) { bars = now; document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.removeAttribute("media"); m.setAttribute("content", now); }); }
     };
     const onScroll = () => { setScrolled(window.scrollY > 24); paint(); };
