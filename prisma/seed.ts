@@ -183,6 +183,13 @@ async function main() {
     const m = await db.paymentMethod.upsert({ where: { code: c }, update: {}, create: { code: c, name, sortOrder: i, accountId: acct, isActive: c !== "BANK" && c !== "CARD" } });
     if (!m.accountId && acct) await db.paymentMethod.update({ where: { id: m.id }, data: { accountId: acct } });
   }
+  // The restaurant's 3 tables (client, 2026-12-17), each with its own QR code. Only when there are none yet: tables added,
+  // renamed or switched off later in Staff → Restaurant → Tables are never touched.
+  if ((await db.restaurantLocation.count({ where: { kind: "TABLE" } })) === 0) {
+    for (const n of [1, 2, 3]) {
+      await db.restaurantLocation.create({ data: { kind: "TABLE", area: "INSIDE", number: n, name: `Table ${n} — Inside`, qrToken: randomBytes(12).toString("hex"), sortOrder: 1 + n } });
+    }
+  }
   // Restaurant & bar menu (create only — prices and items are edited in the app afterwards).
   for (const [i, c] of MENU_CATALOG.entries()) {
     await db.menuCategory.upsert({ where: { slug: c.slug }, update: {}, create: { id: c.id, name: c.name, slug: c.slug, type: c.type, revenueKind: c.revenueKind, isActive: c.isActive ?? true, description: c.description, sortOrder: i + 1 } });
@@ -229,7 +236,7 @@ const SERVICES: [code: string, name: string, category: "DINING" | "CONVENIENCE" 
   ["WIFI", "Free Wi-Fi", "CONVENIENCE", "Wifi", "Complimentary Wi-Fi for guests.", false, false],
   ["BREAKFAST", "Breakfast included", "DINING", "Coffee", "Breakfast is included with every room booking.", false, true], // confirmed by the client, 2026-12-17
   ["RECEPTION_24H", "24-hour reception", "CONVENIENCE", "Clock", "Our front desk is open around the clock.", false, false],
-  ["PARKING", "Free on-site parking", "CONVENIENCE", "CircleParking", "Parking for guests at no charge.", false, false],
+  ["PARKING", "Free on-site parking", "CONVENIENCE", "CircleParking", "Parking for guests at no charge.", false, true], // confirmed by the client, 2026-12-17
   ["AIRPORT_TRANSFER", "Airport transfer", "TRANSPORT", "Plane", "Pickup and drop-off at Julius Nyerere International Airport.", true, false],
   ["HOTEL_TRANSPORT", "Hotel transport", "TRANSPORT", "Car", "Transfers around Dar es Salaam with our drivers, on request.", true, false],
   ["MEETING_ROOM", "Meeting room", "BUSINESS", "Presentation", "A private meeting room for workshops, board meetings and small conferences.", true, false], // this hotel has no meeting room (client, 2026-12-17)
