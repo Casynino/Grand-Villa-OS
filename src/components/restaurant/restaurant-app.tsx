@@ -236,11 +236,11 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
       </header>
 
       <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:px-10">
-        {top ?? <Hello status={status} place={place} name={who?.name ?? null} />}
+        {top ?? <Hello status={status} name={who?.name ?? null} onProfile={needsWho && !tableMode && who ? () => setAsking({ then: null, item: null }) : null} phone={who ? phoneLabel(who.phone) : null} />}
         {!top && place.kind === "room" && <RoomBar place={place} />}
         {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
         {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-xl bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}
-        {needsWho && !tableMode && who && <div className="lg:hidden"><WhoBar who={who} onChange={() => setAsking({ then: null, item: null })} /></div>}
+        
         {place.kind === "more" && (
           <Link href={place.backHref} className="mt-2.5 flex items-center justify-between rounded-xl bg-(--vr-card) px-3.5 py-2.5 text-[13px] ring-1 ring-(--vr-line)">
             <span className="text-(--vr-muted)">{t.rich("Order #{number} so far · <b>{amount}</b>", { b: (c) => <strong className="font-semibold text-(--vr-ink)">{c}</strong> }, { number: place.number, amount: tzs(place.total) })}</span>
@@ -266,14 +266,17 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
             {/* Categories — they follow the page */}
             {!needle && (
               <nav aria-label={t("Menu categories")} className="sticky top-0 z-20 -mx-4 mt-3 bg-(--vr-bg)/95 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 2xl:hidden">
-                <div ref={chips} className="flex gap-2 overflow-x-auto py-0.5 [scrollbar-width:none]">
+                <div ref={chips} className="flex gap-1.5 overflow-x-auto py-1 [scrollbar-width:none]">
                   {[{ slug: "all", name: t("All"), drink: false }, ...menu.sections].map((s) => {
                     const on = active === s.slug;
                     return (
                       <button key={s.slug} type="button" data-chip={s.slug} onClick={() => goTo(s.slug)} aria-current={on || undefined}
-                        className={cn("flex w-[74px] shrink-0 flex-col items-center gap-1.5 rounded-2xl px-1 py-2.5 text-[11.5px] font-medium leading-tight transition",
-                          on ? "bg-(--vr-gold-soft) text-(--vr-ink) ring-1 ring-(--vr-gold)" : "bg-(--vr-card) text-(--vr-muted) shadow-[0_6px_18px_-14px_rgba(11,18,36,0.5)] hover:text-(--vr-ink)")}>
-                        <SectionIcon slug={s.slug} drink={s.drink} className={cn("size-5", on ? "text-(--vr-gold-ink)" : "text-(--vr-ink)/70")} />
+                        className={cn("group flex w-[66px] shrink-0 flex-col items-center gap-1.5 text-[11.5px] font-medium leading-tight transition-colors",
+                          on ? "text-(--vr-ink)" : "text-(--vr-muted) hover:text-(--vr-ink)")}>
+                        <span className={cn("grid size-[52px] place-items-center rounded-full transition",
+                          on ? "bg-(--vr-gold) text-(--vr-ink) shadow-[0_10px_22px_-10px_rgba(255,160,60,0.95)]" : "bg-(--vr-card) text-(--vr-ink)/75 shadow-[0_8px_20px_-14px_rgba(11,18,36,0.55)] group-hover:text-(--vr-ink)")}>
+                          <SectionIcon slug={s.slug} drink={s.drink} className="size-[22px]" />
+                        </span>
                         <span className="line-clamp-2 w-full text-center">{s.name}</span>
                       </button>
                     );
@@ -399,16 +402,19 @@ function SectionIcon({ slug, drink, className }: { slug: string; drink: boolean;
 }
 
 /** The top of the menu: a hello and one line, no card — the way a good food app opens. */
-function Hello({ status, place, name }: { status: AppStatus; place: AppPlace; name: string | null }) {
+function Hello({ status, name, phone, onProfile }: { status: AppStatus; name: string | null; phone: string | null; onProfile: (() => void) | null }) {
   const t = useT();
   return (
-    <section className="pt-2">
-      <p className="flex flex-wrap items-center gap-x-1.5 text-[13.5px] text-(--vr-muted)">
-        <span className="font-medium text-(--vr-ink)">{name ? t("Hi, {name}", { name: name.split(" ")[0] }) : t("Welcome")}</span>
-        <span aria-hidden>·</span>
-        <span>{placeLine(place, t)}</span>
-        <span aria-hidden>·</span>
-        <span className="inline-flex items-center gap-1"><span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-500" : "bg-(--vr-muted)/50")} />{status.open ? t("Open now") : t("Closed for orders")}</span>
+    <section className="relative pt-2">
+      {onProfile && name && (
+        <button type="button" onClick={onProfile} aria-label={`${name} · ${phone ?? ""} · ${t("Change")}`} title={`${name} · ${phone ?? ""}`}
+          className="absolute right-0 top-3 grid size-12 place-items-center rounded-full bg-(--vr-dark) font-display text-[19px] font-semibold text-(--vr-gold) ring-2 ring-(--vr-gold)/50 ring-offset-2 ring-offset-(--vr-bg) shadow-[0_10px_22px_-12px_rgba(11,18,36,0.8)] transition hover:ring-(--vr-gold)">
+          {name.charAt(0).toUpperCase()}
+        </button>
+      )}
+      <p className="text-[14px] text-(--vr-muted)">
+        {name ? t("Hi, {name}", { name: name.split(" ")[0] }) : t("Welcome")}
+        {!status.open && <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-(--vr-card) px-2 py-0.5 text-[12px] ring-1 ring-(--vr-line)"><span className="size-1.5 rounded-full bg-(--vr-muted)/50" />{t("Closed for orders")}</span>}
       </p>
       <h1 className="mt-1.5 font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.02em] sm:text-[38px]">{t("Good food.")}<br /><span className="text-(--vr-gold-ink)">{t("Good moments.")}</span></h1>
     </section>
@@ -536,16 +542,6 @@ function Rail({ title, note, children }: { title: string; note: string; children
 }
 
 /** Who is ordering — after they said so; "Change" asks again. */
-function WhoBar({ who, onChange }: { who: Who; onChange: () => void }) {
-  const t = useT();
-  return (
-    <div className="mt-2.5 flex items-center gap-2.5 rounded-full bg-(--vr-card) py-1.5 pl-1.5 pr-1.5 ring-1 ring-(--vr-line)">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[15px] font-semibold text-(--vr-gold)">{who.name.charAt(0).toUpperCase()}</span>
-      <span className="min-w-0 flex-1 truncate text-[13px]"><span className="font-semibold">{who.name}</span><span className="text-(--vr-muted)"> · {phoneLabel(who.phone)}</span></span>
-      <button type="button" onClick={onChange} className="h-8 shrink-0 rounded-xl px-3 text-[12px] font-medium text-(--vr-gold-ink) hover:bg-(--vr-bg)">{t("Change")}</button>
-    </div>
-  );
-}
 
 /**
  * Before the first item goes in: who is ordering. The phone first — someone we know is
