@@ -17,6 +17,13 @@ export async function canOpenStay(reservationId: string) {
   return !!user && can(user, "rooms.view");
 }
 
+/**
+ * THE ROOM CARD OPENS WITHOUT A CODE (owner, 2026-12-17: "the person in the room is the one to pay the bill and see the
+ * [Wi-Fi] password … once they check out the room is cleared — it is not that deep"). Scanning the card in the room opens
+ * the stay checked in to that room now; at check-out it closes by itself. The Spin to Win card keeps its code.
+ */
+export const ROOM_CARD_NEEDS_CODE = false;
+
 /** Which card was scanned: the room's QR, or its Spin to Win card — each has its own code. */
 type Card = "room" | "spin";
 
@@ -31,7 +38,8 @@ export async function roomAccess(token: string, card: Card = "room") {
     const room = await roomForQr(token);
     stay = room?.active ? await activeStayInRoom(room.roomId) : null;
   }
-  return { stay, locked: !!stay && !(await canOpenStay(stay)) };
+  const coded = card === "spin" || ROOM_CARD_NEEDS_CODE;
+  return { stay, locked: !!stay && coded && !(await canOpenStay(stay)) };
 }
 
 /** Every order, request, payment and spin made from a card passes here first. (An unknown card or a free room is refused by the service itself.) */

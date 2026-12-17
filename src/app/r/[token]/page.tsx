@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getSettings } from "@/server/settings";
 import { redirect } from "next/navigation";
 import { can, getCurrentUser } from "@/server/auth";
-import { canOpenStay } from "@/server/stay-access";
+import { canOpenStay, ROOM_CARD_NEEDS_CODE } from "@/server/stay-access";
 import { roomForQr, scanRoomQr } from "@/server/services/room-qr";
 import { restaurantMenu } from "@/server/services/online-orders";
 import { onlinePayAvailable } from "@/server/services/online-pay";
@@ -12,7 +12,7 @@ import { RestaurantApp } from "@/components/restaurant/restaurant-app";
 import { restaurantShell } from "@/components/restaurant/shell";
 import { holdsText, telHref } from "@/components/hotel-qr/lib";
 import { FreeRoomTop, type FreeRoom } from "@/components/room-qr/free-room";
-import { RoomLockBar } from "@/components/room-qr/stay-code-form";
+import { RoomLockBar } from "@/components/restaurant/stay-app";
 import { HotelFooter } from "@/components/room-qr/parts";
 import { hotelInfo } from "@/components/room-qr/contact";
 import { MEETING_PHOTO, realPhotos, ROOM_PHOTO } from "@/components/room-qr/photos";
@@ -47,7 +47,7 @@ export default async function RoomQrPage({ params, searchParams }: PageProps<"/r
 
   // Someone is staying in the room: with their stay code, their page — the stay on top, the menu to order to the room
   // bill. Without it the card shows the room and the menu only, and asks for the code.
-  const locked = !!scan?.reservationId && !(await canOpenStay(scan.reservationId));
+  const locked = ROOM_CARD_NEEDS_CODE && !!scan?.reservationId && !(await canOpenStay(scan.reservationId));
   if (scan?.stay && !locked) return <StayPage stay={scan.stay} s={s} target={{ kind: "room", token }} via="room" />;
 
   const room = scan?.room?.active ? scan.room : null;
@@ -86,7 +86,8 @@ export default async function RoomQrPage({ params, searchParams }: PageProps<"/r
   };
   return (
     <RestaurantApp brand={{ name: s.hotelName, hotel: s.hotelName, tagline: msg("Welcome"), languages: s.enabledLanguages }} {...app}
-      under={locked ? <RoomLockBar key="room-lock" token={token} place={shown!} /> : undefined}
+      under={locked ? <RoomLockBar key="room-lock" token={token} place={shown!} contact={hotelInfo(s, t("Hello, this is the guest in {place}.", { place: shown }), t.locale)}
+        wifi={room.meeting ? null : { network: s.wifiNetwork || null, password: s.wifiPassword || null }} /> : undefined}
       card={<FreeRoomTop key="room-top" room={free} />}
       bottom={<HotelFooter key="room-bottom" info={hotelInfo(s, t("Hello {hotel}, I have a question about {place}.", { hotel: s.hotelName, place: shown }), t.locale)} note={t("The card of {place}. Once you have checked in, it opens your own room page.", { place: shown })} />} />
   );

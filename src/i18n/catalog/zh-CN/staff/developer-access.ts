@@ -64,8 +64,8 @@ const catalog: Catalog = {
   "Practice money shows in income and reports until it is removed.": "练习资金会显示在收入和报表中，直到被删除。",
   "Remove practice data takes away only the practice records — real guests and real payments stay.": "“删除练习数据”只会删除练习记录——真实的客人和付款会保留。",
   "{place} · your room": "{place} · 您的房间",
-  "Staying here?": "您住在这里吗？",
-  "{place} · your stay code": "{place} · 您的入住码",
+  "Hello, this is the guest in {place}.": "您好，我是住在{place}的客人。",
+  "Your stay code": "您的入住码",
 };
 
 export default catalog;

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { openStayAction } from "@/app/r/[token]/actions";
 import Link from "next/link";
 import { useReducedMotion } from "motion/react";
-import { ArrowRight, Check, ChevronRight, Copy, ConciergeBell, Loader2, MapPin, Receipt, Wifi } from "lucide-react";
+import { ArrowRight, BedDouble, Check, ChevronRight, Copy, ConciergeBell, Loader2, MapPin, Receipt, Wifi } from "lucide-react";
 import type { ActionResult } from "@/server/errors";
 import type { GuestStay } from "@/server/services/guest-comms";
 import { cn } from "@/lib/utils";
@@ -155,7 +157,7 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
 
       {/* ── Wi-Fi, reception, paying ── */}
       <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : sheet === "pay" ? t("Pay your bill") : sheet === "breakfast" ? t("Breakfast") : t("Reception")}>
-        {sheet === "wifi" ? <WifiPanel info={info} />
+        {sheet === "wifi" ? <WifiPanel wifi={info.wifi} />
           : sheet === "breakfast" && info.breakfast ? <BreakfastPanel breakfast={info.breakfast} />
           : sheet === "pay" && info.pay ? <PayPanel pay={info.pay} />
           : <ReceptionPanel contact={info.contact} />}
@@ -199,8 +201,69 @@ export function StayBar({ stay, info, name }: { stay: GuestStay; info: StayInfo;
       </section>
       <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : sheet === "bill" ? t("Your bill") : t("Reception")}>
         {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet(null)} />
-          : sheet === "wifi" ? <WifiPanel info={info} />
+          : sheet === "wifi" ? <WifiPanel wifi={info.wifi} />
           : <ReceptionPanel contact={info.contact} />}
+      </BottomSheet>
+    </>
+  );
+}
+
+/**
+ * ROOM QR BEFORE THE CODE (owner, 2026-12-17: "they should be there and see their [Wi-Fi] pass"): the same white card as
+ * a guest's — the room, Wi-Fi and reception at once. The bill and food on the room bill still need the 4-digit code
+ * (the card stays in the room; a photo of it must not charge the guest), asked only when "Your bill" is tapped.
+ */
+export function RoomLockBar({ token, place, wifi, contact }: { token: string; place: string; wifi: StayInfo["wifi"]; contact: HotelInfo }) {
+  const t = useT();
+  const router = useRouter();
+  const [sheet, setSheet] = useState<"wifi" | "reception" | null>(null);
+  const [asking, setAsking] = useState(false);
+  const [code, setCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const send = () => start(async () => {
+    const r = await openStayAction({ token, code, card: "room" });
+    if (r.ok) { setError(null); router.refresh(); return; }
+    setError(r.error); setCode("");
+  });
+  return (
+    <>
+      <section className="mt-3 overflow-hidden rounded-[18px] bg-(--vr-card) shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
+        <div className="flex items-center gap-3 px-3.5 py-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><BedDouble className="size-[18px]" /></span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-[14px] font-semibold">{t("Welcome")}</p>
+            <p className="truncate text-[12px] text-(--vr-muted)">{t("{place} · your room", { place })}</p>
+          </div>
+        </div>
+        {asking ? (
+          <form className="px-3.5 pb-3.5" onSubmit={(e) => { e.preventDefault(); if (code.length === 4) send(); }}>
+            <div className="flex h-10 items-center rounded-full bg-(--vr-bg) pl-4 pr-1">
+              <span className="mr-3 shrink-0 text-[12.5px] text-(--vr-muted)">{t("Your stay code")}</span>
+              <input autoFocus aria-label={t("Your 4-digit stay code")} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{4}" maxLength={4} value={code} required placeholder="••••"
+                aria-invalid={!!error} onChange={(e) => { setCode(e.target.value.replace(/\D/g, "").slice(0, 4)); setError(null); }}
+                className="min-w-0 flex-1 bg-transparent font-mono text-[16px] font-semibold tracking-[0.3em] text-(--vr-ink) outline-none placeholder:text-(--vr-muted)/60" />
+              <button type="submit" disabled={pending || code.length < 4} aria-label={t("Open")} className="grid size-8 shrink-0 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink) disabled:opacity-50">
+                {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
+              </button>
+            </div>
+            <p role={error ? "alert" : undefined} className={cn("mt-2 text-[12px] leading-snug", error ? "font-medium text-red-600" : "text-(--vr-muted)")}>
+              {error ?? t("It is in your welcome message and on your welcome card. Reception can tell you too.")}
+            </p>
+          </form>
+        ) : (
+          <div className="grid grid-cols-2 gap-2 px-3.5 pb-3.5">
+            <button type="button" onClick={() => setAsking(true)} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-bg) text-[13px] font-semibold transition hover:bg-(--vr-line)">
+              <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
+            </button>
+            <button type="button" onClick={() => setSheet(wifi ? "wifi" : "reception")} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-[13px] font-semibold text-white">
+              {wifi ? <><Wifi className="size-4 text-(--vr-gold)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold)" />{t("Reception")}</>}
+            </button>
+          </div>
+        )}
+      </section>
+      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : t("Reception")}>
+        {sheet === "wifi" ? <WifiPanel wifi={wifi} /> : <ReceptionPanel contact={contact} />}
       </BottomSheet>
     </>
   );
@@ -383,10 +446,9 @@ function WifiRows({ network, password, className }: { network: string; password:
  * THE WI-FI — opened from the Wi-Fi button while the guest stays (owner, 2026-10-06: shown when they tap it, not on the
  * page): the Wi-Fi name and the password, each to copy, how to join, and a code to join another device.
  */
-function WifiPanel({ info }: { info: StayInfo }) {
+function WifiPanel({ wifi: w }: { wifi: StayInfo["wifi"] }) {
   const t = useT();
   const [qr, setQr] = useState(false);
-  const w = info.wifi;
   return (
     <>
       <SheetHead title="Wi-Fi" text={t("Free in your room and around the hotel.")} />
