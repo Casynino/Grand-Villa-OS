@@ -7,7 +7,7 @@ export const CONTACT = {
   tz: "+255 752 828 082",
   tzLink: "https://wa.me/255752828082",
   cn: "+86 155 2761 0603",
-  web: "grand-villa-os.vercel.app/nino",
+  web: "www.casynino.com",
   site: "grand-villa-os.vercel.app",
 };
 
