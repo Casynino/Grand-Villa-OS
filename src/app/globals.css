@@ -919,6 +919,11 @@ html[data-staff].dark {
 .film-mark:hover, .film-mark[data-lit="true"] { background-color: rgb(255 200 120 / 0.22); box-shadow: 0 0 0 1px rgb(255 214 150 / 0.7), 0 0 26px 6px rgb(255 190 107 / 0.45); }
 .film-mark:not(.film-mark-quiet)::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
   background: #fff; box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55); animation: film-dot 2.4s ease-out infinite; }
+/* The opening title: strong wide capitals, then one soft slanted line in amber. */
+.film-title { font-family: var(--font-body), system-ui, sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; line-height: 0.98; letter-spacing: -0.02em; }
+.film-title-soft { font-family: var(--font-italic), Georgia, serif; font-style: italic; font-weight: 400; font-stretch: 100%; text-transform: none; font-size: 1.22em; line-height: 0.92; letter-spacing: -0.025em; color: #ffc979; }
+:is(html:lang(zh), :lang(zh)) .film-title { letter-spacing: 0; line-height: 1.12; }
+:is(html:lang(zh), :lang(zh)) .film-title-soft { font-family: inherit; font-style: normal; font-weight: 700; font-size: 1em; line-height: 1.15; letter-spacing: 0; }
 .film-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: film-dot 2.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .film-hint-dot { animation: none; } }
 @keyframes film-dot { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55); } 70%, 100% { box-shadow: 0 0 0 12px rgb(255 255 255 / 0); } }

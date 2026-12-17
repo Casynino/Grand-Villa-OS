@@ -5,7 +5,7 @@ import { ArrowRight, Minus, Plus, X } from "lucide-react";
 import { addDays, isBusinessDate } from "@/lib/time/business-date";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
-import { buttonClass } from "../kit/button";
+import { buttonClass, lineLink } from "../kit/button";
 import { field, typeScale } from "../kit/tokens";
 import { useBackToClose } from "../use-back-to-close";
 
@@ -248,9 +248,9 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
           e.preventDefault();
           open();
         }}
-        className={cn(buttonClass({ size: "md" }), className)}
+        className={cn(lineLink, className)}
       >
-        <span>{t(label)}</span>
+        <span className="inline-flex items-center gap-2.5">{t(label)} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span>
       </a>
 
       <dialog

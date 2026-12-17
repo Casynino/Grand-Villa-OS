@@ -82,7 +82,7 @@ export default async function StaffShiftsPage({ searchParams }: PageProps<"/staf
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/[0.07] text-[#ffbe6b] ring-1 ring-white/10"><History className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ffbe6b]">{t("People")}</p>
-            <h1 className="font-display text-[28px] font-semibold leading-tight">{manager ? t("Staff shifts") : t("My shifts")}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight">{manager ? t("Staff shifts") : t("My shifts")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{manager ? t("Who is working now, and every shift that ended — with the report made automatically for each.") : t("Your shifts and the report made when each one ended.")}</p>
           </div>
         </div>

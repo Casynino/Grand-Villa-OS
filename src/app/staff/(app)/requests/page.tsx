@@ -82,7 +82,7 @@ export default async function RequestsPage() {
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-500/20 text-sky-100 ring-1 ring-sky-300/30"><ConciergeBell className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ffbe6b]">{t("Guest care")}</p>
-            <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Guest requests")}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight">{t("Guest requests")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{t("Towels, cleaning, repairs, help — accept it, handle it, mark it done.")}{boss ? ` ${t("Give one to a person when it needs someone.")}` : ""}</p>
           </div>
           {manage && <NewRequestDialog guests={guests} staff={handlers} hero />}

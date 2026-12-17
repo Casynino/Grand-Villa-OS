@@ -50,7 +50,7 @@ export default async function CorporatePage() {
                 <Link key={c.id} href={`/staff/corporate/${c.id}`}
                   className={cn("group rounded-3xl border border-border/70 bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgba(15,23,42,0.5)]", c.status !== "ACTIVE" && "opacity-70")}>
                   <div className="flex items-start gap-3">
-                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#10172a] font-display text-lg font-semibold text-[#ffbe6b]">{c.companyName.trim()[0]?.toUpperCase()}</span>
+                    <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#10172a] text-lg font-semibold text-[#ffbe6b]">{c.companyName.trim()[0]?.toUpperCase()}</span>
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-2 truncate font-semibold">{c.companyName}{c.kind !== "COMPANY" && <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">{t(ACCOUNT_WORD[c.kind].title)}</span>}</p>
                       <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">{c.contactPerson ?? t("No contact")}{c.phone && <><Phone className="ml-1 size-3" />{c.phone}</>}</p>

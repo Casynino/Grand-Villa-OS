@@ -41,5 +41,7 @@ const catalog: Catalog = {
   "Stay code": "入住码",
   "The guest types it after scanning the QR card in the room. It stops working at check-out.": "客人扫描房间二维码卡后输入。退房后失效。",
   "Need anything? Ask at reception.": "需要帮助？请询问前台。",
+  "From {price} a night": "每晚 {price} 起",
+  "Breakfast included, in {place}.": "含早餐，位于 {place}。",
 };
 export default catalog;

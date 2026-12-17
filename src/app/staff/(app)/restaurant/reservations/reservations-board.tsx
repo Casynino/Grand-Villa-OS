@@ -100,7 +100,7 @@ export function ReservationsBoard({ day, today, week, q, tables, rows, hotelGues
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-violet-500/25 text-violet-100 ring-1 ring-violet-300/30"><CalendarClock className="size-6" /></span>
           <div className="min-w-[12rem] flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ffbe6b]">{t("Restaurant")}{hotelGuests ? ` · ${t("Hotel guests")}` : ""}</p>
-            <h1 className="font-display text-[28px] font-semibold leading-tight">{t("Table reservations")}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight">{t("Table reservations")}</h1>
             <p className="mt-0.5 text-xs text-white/60">{q ? t("Found for “{q}”", { q }) : label} · {coming.length ? `${t("{n} coming", { n: coming.length })}, ${t("{n} people", { n: coming.reduce((sum, r) => sum + r.guests, 0) })}` : t("nobody coming yet")}</p>
           </div>
           <Button onClick={() => setCreating(true)} className="h-11 rounded-xl bg-linear-to-b from-[oklch(0.87_0.085_86)] to-[oklch(0.7_0.12_76)] px-5 text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-12px_oklch(0.7_0.12_75)] hover:brightness-105"><CalendarPlus />{t("New reservation")}</Button>

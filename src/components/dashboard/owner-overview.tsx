@@ -234,7 +234,7 @@ export async function OwnerOverview({ searchParams, basePath }: {
       {quick.length > 0 && <QuickActions t={t} items={quick} />}
 
       <div id="attention" className="scroll-mt-28">
-        <SectionLabel title={t("Needs your attention")} count={attention.length} t={t} />
+        <SectionLabel quiet title={t("Needs your attention")} count={attention.length} t={t} />
         <AttentionCards items={attention} t={t} />
       </div>
 

@@ -112,13 +112,13 @@ export function QrCodes({ codes, hotel, phone, canManage, bookingOn }: {
           {canManage && <Button className="mt-2" onClick={() => setEditing("new")}><Plus />{t("Make a QR")}</Button>}
         </div>
       ) : (
-        <ul className="grid gap-4 xl:grid-cols-2">
+        <ul className={cn("grid gap-4", codes.length > 1 && "xl:grid-cols-2")}>
           {codes.map((c) => (
-            <li key={c.id} className="@container rounded-3xl border border-border/70 bg-card p-4 shadow-[0_2px_4px_rgba(15,23,42,0.03),0_12px_32px_-18px_rgba(15,23,42,0.18)]">
-              <div className="flex flex-col gap-4 @[34rem]:flex-row">
-                <div className="relative mx-auto w-full max-w-[230px] shrink-0 @[34rem]:mx-0 @[34rem]:w-[210px]">
+            <li key={c.id} className="@container rounded-3xl border border-border/70 bg-card p-4 sm:p-5 shadow-[0_2px_4px_rgba(15,23,42,0.03),0_12px_32px_-18px_rgba(15,23,42,0.18)]">
+              <div className="flex flex-col gap-5 @[34rem]:flex-row @[34rem]:items-center @[44rem]:gap-7">
+                <div className="relative mx-auto w-full max-w-[230px] shrink-0 @[34rem]:mx-0 @[34rem]:w-[210px] @[44rem]:w-[280px] @[44rem]:max-w-none">
                   <QrPrintCard card={printable(c)} hotel={hotel} phone={phone} />
-                  {!c.active && <div className="absolute inset-0 grid place-items-center rounded-[22px] bg-black/65 px-6 text-center text-sm font-semibold text-white">{t("Switched off — scanning it asks the guest to contact reception")}</div>}
+                  {!c.active && <div className="absolute inset-0 grid place-items-center bg-black/65 px-6 text-center text-sm font-semibold text-white">{t("Switched off — scanning it asks the guest to contact reception")}</div>}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-3">
                   <div className="min-w-0">
@@ -144,13 +144,13 @@ export function QrCodes({ codes, hotel, phone, canManage, bookingOn }: {
                   {/* Where the code leads (the booking page) — no secrets in it, just this card's key. */}
                   <p className="truncate rounded-lg border border-dashed border-border/80 px-2.5 py-1.5 font-mono text-[11px] text-muted-foreground" title={c.url}>{c.url}</p>
 
-                  <div className="grid grid-cols-2 gap-2 @[24rem]:grid-cols-3">
-                    <Button disabled={!c.active} onClick={() => setGuest(c)} className="col-span-2 h-10 @[24rem]:col-span-3"><Maximize2 />{t("Show to guest")}</Button>
+                  <div className="grid grid-cols-3 gap-2">
+                    <Button disabled={!c.active} onClick={() => setGuest(c)} className="col-span-3 h-10"><Maximize2 />{t("Show to guest")}</Button>
                     <Button variant="outline" disabled={!c.active || !!printing} onClick={() => setPrinting([c])}><Printer />{t("Print")}</Button>
                     <Button variant="outline" disabled={!c.active || busy === c.id} onClick={() => downloadPng(c)}>{busy === c.id ? <Loader2 className="animate-spin" /> : <Download />}PNG</Button>
                     <Button variant="outline" disabled={!c.active} onClick={() => downloadSvg(c)}><FileCode2 />SVG</Button>
                     <a href={c.url} target="_blank" rel="noopener"
-                      className={cn("col-span-2 inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground @[24rem]:col-span-3", !c.active && "pointer-events-none opacity-50")}>
+                      className={cn("col-span-3 inline-flex h-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground", !c.active && "pointer-events-none opacity-50")}>
                       <ExternalLink className="size-4" />{t("Open the booking page")}
                     </a>
                   </div>

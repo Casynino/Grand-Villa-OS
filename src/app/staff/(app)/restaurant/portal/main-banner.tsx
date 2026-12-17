@@ -48,7 +48,7 @@ export function MainBanner({ ready, fresh, serving, time, aside }: {
         <div className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span aria-hidden className="hidden h-px w-10 bg-linear-to-r from-transparent to-[oklch(0.82_0.11_82)] sm:block" />
-            <h1 className="font-display text-[2.1rem] font-semibold leading-none tracking-[0.28em] text-[#f6e3b4] sm:text-[2.6rem]">VEGAS</h1>
+            <h1 className="font-display text-[1.6rem] font-semibold uppercase leading-none tracking-[0.12em] text-[#f6e3b4] sm:text-[2rem]">The Grand Villa</h1>
             <span aria-hidden className="hidden h-px w-10 bg-linear-to-l from-transparent to-[oklch(0.82_0.11_82)] sm:block" />
           </div>
           <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.42em] text-[oklch(0.84_0.11_82)] sm:text-xs">{t("Restaurant & Bar")}</p>

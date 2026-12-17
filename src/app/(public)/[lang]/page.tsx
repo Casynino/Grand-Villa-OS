@@ -16,9 +16,10 @@ import { fill, ILLUSTRATIVE, photo } from "@/components/public/content";
 import { HotelJsonLd } from "@/components/public/hotel-jsonld";
 import { MAP_LINK_URL } from "@/components/public/site-config";
 import {
-  Actions, Display, Heading, InfoList, Lede, LinkButton, MediaFrame, TextLink, containers, focusRing,
+  Actions, Heading, InfoList, Lede, LinkButton, MediaFrame, TextLink, containers, focusRing,
   rhythm, typeScale,
 } from "@/components/public/kit";
+import { lineLink } from "@/components/public/kit/button";
 import { BookingSheet, HeroBookingBar } from "@/components/public/cinema/booking-bar";
 import { FilmHero, type FilmPlace } from "@/components/public/cinema/film-hero";
 import { Mosaic } from "@/components/public/home/mosaic";
@@ -92,7 +93,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       name: t(type.name),
       shortDescription: about != null ? t(about) : null,
       image: type.images[0],
-      photos: type.images.slice(0, 4).map((src) => ({ src, alt: (t.locale === "zh-CN" ? altZh(photo(src).alt) : photo(src).alt) })),
+      photos: type.images.filter((x) => !/\/(bathroom|shower|safe|towels)\b/.test(x)).slice(0, 4).map((src) => ({ src, alt: (t.locale === "zh-CN" ? altZh(photo(src).alt) : photo(src).alt) })),
       maxAdults: type.maxAdults,
       maxChildren: type.maxChildren,
       bedType: type.bedType != null ? t(type.bedType) : type.bedType,
@@ -150,6 +151,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     },
   ];
 
+  const cheapest = rooms.length ? Math.min(...rooms.map((r) => r.net)) : 0;
+  const fromPrice = cheapest ? formatTZS(cheapest) : null;
+
   const band = "relative py-12 sm:py-16 lg:py-24";
 
   const paused = (
@@ -171,17 +175,26 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <HotelJsonLd settings={settings} baseUrl={baseUrl} content={c} />
 
-      <FilmHero
-        labelledBy="hero-title"
-        places={places}
-        footer={bw.enabled ? <div id="availability" className="scroll-mt-header"><HeroBookingBar {...search} /></div> : undefined}
-      >
-        <Display id="hero-title" className="text-[clamp(2.25rem,9.6vw,4.5rem)] leading-[1.04] lg:text-[clamp(3rem,4.4vw,5rem)]">
-          <span className="block">{f(h.hero.title)}</span> <span className="block text-[#ffc979]">{f(h.hero.titleAccent)}</span>
-        </Display>
-        <p className="mt-5 max-w-[27rem] text-[17px] leading-relaxed text-white/85 max-lg:hidden">{f(h.hero.intro)}</p>
-        {bw.enabled ? <BookingSheet label={h.hero.primaryCta.label || t("Check availability")} className="mt-5 lg:hidden" {...search} /> : paused}
+      <FilmHero labelledBy="hero-title" places={places}>
+        <h1 id="hero-title" className="film-title text-[clamp(2.125rem,10.4vw,4rem)] lg:text-[clamp(3.25rem,5.6vw,6.25rem)]">
+          <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
+          <span className="film-title-soft block">{f(h.hero.titleAccent)}</span>
+        </h1>
+        {fromPrice && <p className="mt-5 text-base font-semibold text-[#ffdca6] lg:mt-8 lg:text-xl">{t("From {price} a night", { price: fromPrice })}</p>}
+        <p className="mt-1 text-[15px] text-white/85 lg:mt-1.5 lg:text-base">{t("Breakfast included, in {place}.", { place: settings.addressLine || settings.city })}</p>
+        {bw.enabled ? (
+          <>
+            <BookingSheet label={h.hero.primaryCta.label || t("Check availability")} className="mt-3 lg:hidden" {...search} />
+            <Link href="/book" className={cn(lineLink, "mt-6 max-lg:hidden")}><span className="inline-flex items-center gap-2.5">{t(h.hero.primaryCta.label || "Check availability")} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span></Link>
+          </>
+        ) : paused}
       </FilmHero>
+
+      {bw.enabled && (
+        <div data-tone="paper" className={cn(containers.page, "pt-12 text-pub-fg max-lg:hidden")}>
+          <div id="availability" className="scroll-mt-header"><HeroBookingBar {...search} /></div>
+        </div>
+      )}
 
       <div data-tone="paper" className="text-pub-fg">
         <section aria-labelledby="house-title" className="relative pb-12 pt-16 sm:pb-16 sm:pt-24 lg:pb-24 lg:pt-32">

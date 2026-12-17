@@ -208,7 +208,7 @@ export async function FrontDeskToday() {
       )}
 
       <div>
-        <SectionLabel title={t("Needs your attention")} count={attention.length} t={t} />
+        <SectionLabel quiet title={t("Needs your attention")} count={attention.length} t={t} />
         <AttentionCards items={attention} emptyDetail={t("No unpaid departures, no unconfirmed requests, no room problems.")} t={t} />
       </div>
 

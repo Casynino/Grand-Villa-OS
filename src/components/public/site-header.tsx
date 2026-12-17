@@ -21,7 +21,7 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
       <div
         className={cn(
           containers.wide,
-          "grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 lg:h-[5.25rem] lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-8",
+          "grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 lg:h-[5.25rem] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-8",
         )}
       >
         <Link
@@ -29,18 +29,17 @@ export async function SiteHeader({ settings, hidden }: { settings: HotelSettings
           aria-label={t("{hotel} — home", { hotel: settings.hotelName })}
           className="flex min-w-0 items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
-          <Image src="/brand/logo-192.png" alt="" width={56} height={56} loading="eager" className="size-9 shrink-0 lg:size-12" />
-          <span className="font-display text-[0.95rem] leading-[1.08] tracking-[-0.03em] text-pub-fg lg:text-[1.05rem]">
+          <Image src="/brand/logo-192.png" alt="" width={56} height={56} loading="eager" className="size-9 shrink-0 lg:size-11" />
+          <span className="font-display whitespace-nowrap text-[0.95rem] leading-[1.08] tracking-[-0.03em] text-pub-fg lg:text-base">
             {settings.hotelName.replace(/ Hotel$/, "")}
-            {/ Hotel$/.test(settings.hotelName) && <span className="max-lg:hidden"> <br />Hotel</span>}
           </span>
         </Link>
 
         <nav aria-label={t("Main")} className="hidden lg:block">
-          <ul className="flex items-center gap-5 xl:gap-7">
+          <ul className="flex items-center gap-5 xl:gap-8">
             {PRIMARY_NAV.map((l) => (
               <li key={l.href}>
-                <NavLink href={l.href} match={l.match} className="whitespace-nowrap text-[15px]">
+                <NavLink href={l.href} match={l.match} className="whitespace-nowrap text-[14.5px]">
                   {t(l.label)}
                 </NavLink>
               </li>

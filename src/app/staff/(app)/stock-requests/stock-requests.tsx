@@ -67,7 +67,7 @@ export function StockRequests({ open, closed, me, hotel, today, kitchen, drinks,
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[oklch(0.62_0.11_78)] dark:text-[oklch(0.8_0.11_82)]">{money ? t("Every department · purchasing") : t("Ask for what you need")}</p>
-            <h1 className="font-display text-[26px] font-semibold leading-tight">{t("Purchase requests")}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight">{t("Purchase requests")}</h1>
           </div>
           <div role="group" aria-label={t("Requests at each step")} className="flex max-w-full items-stretch divide-x divide-border/70 overflow-x-auto rounded-2xl bg-background/40 ring-1 ring-border/60 [scrollbar-width:none]">
             {counters.map((c) => (

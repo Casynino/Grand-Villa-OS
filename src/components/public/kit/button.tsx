@@ -18,10 +18,10 @@ const BASE =
 const SLOP = "after:absolute after:inset-x-0 after:-inset-y-[3px] after:content-['']";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: cn("pub-btn-primary rounded-full", SLOP),
-  secondary: cn("rounded-full border border-pub-fg/20 text-pub-fg hover:border-pub-fg/45 hover:bg-pub-fg/[0.04]", SLOP),
+  primary: cn("pub-btn-primary rounded-[8px]", SLOP),
+  secondary: cn("rounded-[8px] border border-pub-fg/20 text-pub-fg hover:border-pub-fg/45 hover:bg-pub-fg/[0.04]", SLOP),
   glass: cn(
-    "rounded-full border border-white/30 bg-black/20 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-sm hover:border-white/60 hover:bg-black/30",
+    "rounded-[8px] border border-white/30 bg-black/20 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] backdrop-blur-sm hover:border-white/60 hover:bg-black/30",
     SLOP,
   ),
   text: "min-h-11 rounded-sm px-0 text-[13px] text-pub-fg hover:text-pub-eyebrow sm:text-sm",
@@ -30,7 +30,7 @@ const VARIANT: Record<ButtonVariant, string> = {
 const SIZE: Record<ButtonSize, string> = {
   sm: "h-10 px-4 text-sm",
   md: "h-11 px-5 text-sm sm:px-6",
-  lg: "h-12 px-7 text-[15px]",
+  lg: "h-11 px-6 text-[15px]",
 };
 
 /** Class string for a button look (use the components below when you can). */
@@ -147,6 +147,9 @@ export function Button({
     </button>
   );
 }
+
+/** The quiet way to act over the film: white words on a thin gold line, with an arrow. */
+export const lineLink = "group/btn inline-flex min-h-11 items-center gap-2.5 text-[15px] font-medium text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold [&>span]:border-b [&>span]:border-[#ffc979]/80 [&>span]:pb-1.5 [&>span]:transition-colors hover:[&>span]:border-white [&_svg]:size-4 [&_svg]:shrink-0";
 
 /** A row of calls to action: wraps on small phones, a primary button sits next to a text link. */
 export function Actions({ align = "start", className, children }: { align?: "start" | "center"; className?: string; children: React.ReactNode }) {

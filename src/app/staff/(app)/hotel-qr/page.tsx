@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Archive, CalendarCheck, Clock, History, LogIn, QrCode, Smartphone } from "lucide-react";
+import { Archive, History } from "lucide-react";
 import { can, requestMeta, requirePagePermission } from "@/server/auth";
 import { db } from "@/server/db";
 import { getSettings, stayConfig } from "@/server/settings";
@@ -10,7 +10,7 @@ import { accountOptions } from "@/server/services/payment-accounts";
 import { friendlyAction } from "@/lib/activity-words";
 import { businessDateOf, businessRangeBounds } from "@/lib/time/business-date";
 import { formatTZS } from "@/lib/format";
-import { Panel, StatTile } from "@/components/dashboard/kit";
+import { Panel } from "@/components/dashboard/kit";
 import { PageHeader } from "@/components/staff/page-header";
 import { DoneByDeveloper } from "@/components/staff/done-by-developer";
 import { PeriodPicker, periodLabel, readPeriod } from "@/components/staff/finance/finance-nav";
@@ -115,6 +115,14 @@ export default async function HotelQrPage({ searchParams }: PageProps<"/staff/ho
     { label: t("Pay at hotel"), on: setup.payAtHotel },
   ];
 
+  const today5 = [
+    { label: t("Scans today"), value: scansToday, sub: t("Booking page opened"), href: "#bookings" },
+    { label: t("New bookings"), value: madeToday.length, sub: madeToday.length ? formatTZS(madeToday.reduce((sum, r) => sum + r.amount, 0)) : t("None yet today"), href: "?list=today#bookings" },
+    { label: t("Arriving today"), value: arriving.length, sub: t("Booked from the QR"), href: "?list=arriving#bookings" },
+    { label: t("Waiting to pay"), value: waiting.length, sub: notHeld ? t("{n} not paid · room not held", { n: notHeld }) : t("Held while the guest pays"), href: "?list=waiting#bookings" },
+    { label: t("Paid online today"), value: onlineToday.length, sub: onlineToday.length ? formatTZS(onlineToday.reduce((sum, r) => sum + r.paid, 0)) : t("Secure payment by NTZS"), href: "?list=online#bookings" },
+  ];
+
   return (
     <div className="w-full space-y-6">
       {/* A work page: a slim title with the switches' state, and the gold "Show to guest" at hand. */}
@@ -131,17 +139,18 @@ export default async function HotelQrPage({ searchParams }: PageProps<"/staff/ho
         </>}
         actions={primary ? <ShowToGuestButton code={primary} hotel={s.hotelName} /> : undefined} />
 
-      {/* Today — for everyone who follows the bookings (money of the day only; periods are for managers). Five tiles
-          that fill their rows: 2 + 2 + 1 wide on phones, 3 + 2 on tablets, one row on wide screens (labels are never cut). */}
-      <section aria-label={t("Today")} className="-mt-2 grid grid-cols-2 gap-3 sm:grid-cols-6 2xl:grid-cols-5">
-        <div className="sm:col-span-2 2xl:col-span-1"><StatTile label={t("Scans today")} value={String(scansToday)} icon={<QrCode />} tone="violet" sub={t("Booking page opened")} /></div>
-        <div className="sm:col-span-2 2xl:col-span-1"><StatTile label={t("New bookings")} value={String(madeToday.length)} icon={<CalendarCheck />} tone="gold" sub={madeToday.length ? formatTZS(madeToday.reduce((sum, r) => sum + r.amount, 0)) : t("None yet today")} href="?list=today#bookings" /></div>
-        <div className="sm:col-span-2 2xl:col-span-1"><StatTile label={t("Arriving today")} value={String(arriving.length)} icon={<LogIn />} tone="sky" sub={t("Booked from the QR")} href="?list=arriving#bookings" /></div>
-        <div className="sm:col-span-3 2xl:col-span-1"><StatTile label={t("Waiting to pay")} value={String(waiting.length)} icon={<Clock />} tone="amber" sub={notHeld ? t("{n} not paid · room not held", { n: notHeld }) : t("Held while the guest pays")} href="?list=waiting#bookings" /></div>
-        <div className="col-span-2 sm:col-span-3 2xl:col-span-1"><StatTile label={t("Paid online today")} value={String(onlineToday.length)} icon={<Smartphone />} tone="emerald" sub={onlineToday.length ? formatTZS(onlineToday.reduce((sum, r) => sum + r.paid, 0)) : t("Secure payment by NTZS")} href="?list=online#bookings" /></div>
+      {/* Today, in one calm card: five figures side by side (on a phone two by two, the last one across). */}
+      <section aria-label={t("Today")} className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/60 sm:grid-cols-5">
+        {today5.map((x) => (
+          <Link key={x.label} href={x.href} className="min-w-0 bg-card px-4 py-3.5 transition-colors last:max-sm:col-span-2 hover:bg-muted/40 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold sm:px-5 sm:py-4">
+            <span className="block truncate text-[13px] text-muted-foreground">{x.label}</span>
+            <span className="mt-1 block text-2xl font-semibold leading-none tabular-nums">{x.value}</span>
+            <span className="mt-2 block text-xs leading-snug text-muted-foreground">{x.sub}</span>
+          </Link>
+        ))}
       </section>
 
-      <div className={cn("grid items-start gap-6", (setup.canManage || setup.canSeeNumbers) && "2xl:grid-cols-[minmax(0,1fr)_26rem]")}>
+      <div className={cn("grid items-start gap-6", (setup.canManage || setup.canSeeNumbers) && "xl:grid-cols-[minmax(0,1fr)_23rem]")}>
         <QrCodes codes={views} hotel={s.hotelName} phone={s.phone} canManage={setup.canManage} bookingOn={setup.bookingOn} />
         {(setup.canManage || setup.canSeeNumbers) && (
           <Panel title={t("Switches")} subtitle={setup.canManage ? t("Saved as soon as you flip them") : t("Set by the Admin")}>

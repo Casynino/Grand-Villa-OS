@@ -49,7 +49,7 @@ export function SpinBoard({ canManage, settings, running, today, given, giftsNow
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"><Gift className="size-4" />{t("Gifts for checked-in guests")}</p>
-          <h1 className="font-display text-3xl font-semibold">{t("Spin to Win")}</h1>
+          <h1 className="text-2xl font-semibold leading-tight tracking-tight">{t("Spin to Win")}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Each room has its own Spin to Win card. A guest checked in to the room scans it and spins: up to two treats from the restaurant menu a stay — nothing to pay, never on the bill. When they have finished, all their gifts come to the restaurant as one order. When nobody is checked in, the card gives nothing.")}</p>
         </div>
         <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", running ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground")}>{state}</span>
@@ -133,7 +133,7 @@ function Stat({ title, main, sub, warn }: { title: string; main: string; sub: st
   return (
     <div className={cn(box, warn && "border-amber-500/50")}>
       <p className={label}>{title}</p>
-      <p className="mt-1 font-display text-2xl font-semibold tabular-nums">{main}</p>
+      <p className="mt-1 text-2xl font-semibold tabular-nums">{main}</p>
       <p className="mt-0.5 text-xs text-muted-foreground">{sub}</p>
     </div>
   );

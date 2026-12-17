@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
-import { buttonClass } from "../kit/button";
+import { lineLink } from "../kit/button";
 import { containers, focusRing, motionCls, typeScale } from "../kit/tokens";
 import { FILM_PLACES, FILM_WINDOWS, type FilmKey } from "./film-places";
 
@@ -30,11 +30,10 @@ const shapeNow = (): Shape => (window.matchMedia("(max-aspect-ratio: 1/1)").matc
  * on the building or in the list — and the camera flies in through its window and lands on the real photograph of it.
  * Without JS, or with reduced motion or data saver, the film is a still and the places are plain links / a direct cut.
  */
-export function FilmHero({ places, labelledBy, children, footer }: {
+export function FilmHero({ places, labelledBy, children }: {
   places: FilmPlace[];
   labelledBy: string;
   children: React.ReactNode;
-  footer?: React.ReactNode;
 }) {
   const t = useT();
   const root = useRef<HTMLElement>(null);
@@ -181,13 +180,14 @@ export function FilmHero({ places, labelledBy, children, footer }: {
         </div>
       )}
 
-      {/* Outside: a few words in the sky, the hint, and (on computers) the places and the booking bar. Laid out on the part of the screen that is always visible. */}
+      {/* Outside: a few words and the hint. Laid out on the part of the screen that is always visible. */}
       <div aria-hidden={away} inert={away} className={cn("film-words pointer-events-none absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none", away && "opacity-0")}>
-        <div className={cn(containers.wide, "flex h-svh min-h-[34rem] flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-header lg:pb-10")}>
-          <div className="pointer-events-auto mt-[4.5svh] max-w-[40rem] lg:mt-auto lg:w-[46%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2.25rem]">{children}</div>
-          <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mb-8 lg:mt-9 lg:w-[46%]">
-            <p className="flex items-center justify-center gap-3 text-[13px] font-medium text-white/90 lg:justify-start lg:pl-1"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
-            <ul className="flex gap-x-7 max-lg:sr-only lg:mt-3">
+        <div className={cn(containers.wide, "flex h-svh min-h-[34rem] flex-col pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-header lg:pb-8")}>
+          <div className="pointer-events-auto mt-[4.5svh] max-w-[44rem] lg:mt-auto lg:w-[50%] max-lg:landscape:w-[44%] max-lg:landscape:[&_h1]:text-[2rem]">{children}</div>
+          <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto lg:mt-[9svh]">
+            <p className="flex items-center justify-center gap-3 text-[13px] font-medium text-white/90"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
+            {/* The same places as plain links, for a keyboard or a screen reader (they show when reached). */}
+            <ul className="sr-only justify-center gap-x-7 focus-within:not-sr-only focus-within:mt-2 focus-within:flex">
               {places.map((p) => (
                 <li key={p.key}>
                   <Link href={p.action.href} onClick={go(p.key)} onPointerEnter={() => warm(p.key)} onPointerLeave={() => setLit(null)} onFocus={() => warm(p.key)} onBlur={() => setLit(null)}
@@ -196,7 +196,6 @@ export function FilmHero({ places, labelledBy, children, footer }: {
               ))}
             </ul>
           </nav>
-          {footer && <div className="pointer-events-auto hidden lg:block">{footer}</div>}
         </div>
       </div>
 
@@ -209,21 +208,22 @@ export function FilmHero({ places, labelledBy, children, footer }: {
             </div>
           ))}
           <div aria-hidden="true" className="film-shade absolute inset-0" />
-          {/* The way back is always in sight: a white pill under the header. */}
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-44 bg-linear-to-b from-[#070c1c]/75 to-transparent" />
+          {/* The way back is always in sight, under the header. */}
           <div className={cn(containers.wide, "absolute inset-x-0 top-[calc(var(--pub-header-h)+0.75rem)] lg:top-[calc(var(--pub-header-h)+1.25rem)]")}>
-            <button ref={back} type="button" onClick={leave} className={cn("inline-flex h-12 items-center gap-2.5 rounded-full bg-white pl-4 pr-6 text-[15px] font-semibold text-[#10172a] shadow-[0_6px_24px_rgb(0_0_0/0.35)] hover:bg-[#ffd08f]", motionCls.hover, focusRing)}>
-              <ArrowLeft className="size-5" strokeWidth={2} aria-hidden="true" /> {t("Step back outside")}
+            <button ref={back} type="button" onClick={leave} className={cn(lineLink, "[&>span]:border-0 [&>span]:pb-0")}>
+              <ArrowLeft strokeWidth={1.8} aria-hidden="true" /> <span>{t("Step back outside")}</span>
             </button>
           </div>
           <div className={cn(containers.wide, "absolute inset-x-0 bottom-[calc(100%-100svh)] pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:pb-12")}>
             <div className="mt-2 grid gap-5 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <p className={cn(typeScale.title, "text-white")}>{here.name}</p>
-                <p className="mt-3 max-w-[34rem] text-[15px] leading-relaxed text-white/85 sm:text-lg">{here.line}</p>
-                {here.price && <p className={cn(typeScale.price, "mt-3 text-xl text-[#ffc979] sm:text-2xl")}>{here.price}</p>}
+                <p className={"film-title text-[clamp(1.75rem,7.5vw,3.25rem)] text-white"}>{here.name}</p>
+                {here.price && <p className={cn(typeScale.price, "mt-2 text-base font-semibold text-[#ffdca6] sm:text-lg")}>{here.price}</p>}
+                <p className="mt-1.5 max-w-[30rem] text-[15px] leading-relaxed text-white/85">{here.line}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <Link href={here.action.href} className={buttonClass({ size: "lg" })}>{here.action.label}</Link>
-                  {here.more && <Link href={here.more.href} className={buttonClass({ variant: "text", className: "text-white underline underline-offset-[5px]" })}>{here.more.label}</Link>}
+                  <Link href={here.action.href} className={lineLink}><span className="inline-flex items-center gap-2.5">{here.action.label} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span></Link>
+                  {here.more && <Link href={here.more.href} className={cn(lineLink, "text-white/80 [&>span]:border-transparent")}><span>{here.more.label}</span></Link>}
                 </div>
               </div>
               {here.views.length > 1 && (

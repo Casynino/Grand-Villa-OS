@@ -248,7 +248,7 @@ export function TablesBoard({ places, hotel, phone, canManage, canSetUp = canMan
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-[oklch(0.85_0.1_84)] to-[oklch(0.68_0.12_76)] text-[oklch(0.2_0.03_60)] shadow-[0_10px_24px_-14px_oklch(0.7_0.12_80)]"><UtensilsCrossed className="size-5" /></span>
           <div className="min-w-[11rem] flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[oklch(0.8_0.11_82)]">{t("Restaurant")}</p>
-            <h1 className="font-display text-[26px] font-semibold leading-tight">{t("Tables")}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight">{t("Tables")}</h1>
           </div>
           <dl className="flex items-stretch divide-x divide-border/70 rounded-2xl bg-background/40 ring-1 ring-border/60 max-sm:w-full max-sm:[&>div]:flex-1">
             {[
@@ -283,7 +283,7 @@ export function TablesBoard({ places, hotel, phone, canManage, canSetUp = canMan
       </header>
 
       {/* The floor: one panel per area */}
-      <section className={cn("grid grid-cols-1 items-stretch gap-4", areas.length > 1 && "xl:grid-cols-2")}>
+      <section className={cn("grid grid-cols-1 items-start gap-4", areas.length > 1 && "xl:grid-cols-2")}>
         {areas.map((area) => {
           const here = spots.filter((c) => (c.area ?? "") === area);
           const tbls = here.filter((c) => c.kind === "TABLE");
@@ -369,7 +369,7 @@ function TableArt({ n, state, lit }: { n: number | null; state: TState; lit: num
       <span className="absolute inset-0 grid place-items-center">
         <span className="text-center leading-none">
           <span className={cn("block text-[9px] font-semibold uppercase tracking-[0.24em]", on ? "opacity-80" : "text-muted-foreground/70", on && st.num)}>{t("Table")}</span>
-          <span className={cn("mt-0.5 block font-display text-[30px] font-semibold tabular-nums", st.num)}>{n}</span>
+          <span className={cn("mt-0.5 block text-[30px] font-semibold tabular-nums", st.num)}>{n}</span>
         </span>
       </span>
     </div>
@@ -584,7 +584,7 @@ function SessionBody({ s, c, places, can, accounts, meId, onOpen }: { s: Session
         {/* The customer */}
         <section className="rounded-2xl border border-border/70 bg-muted/15 p-3">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] font-display text-lg font-semibold text-[oklch(0.86_0.1_84)]">{s.customer.name.charAt(0).toUpperCase()}</span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] text-lg font-semibold text-[oklch(0.86_0.1_84)]">{s.customer.name.charAt(0).toUpperCase()}</span>
             <div className="min-w-0 flex-1 leading-tight">
               <p className="truncate text-sm font-semibold">{s.customer.name}{s.reservation && <span className="ml-1.5 rounded-full bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">{s.reservation}</span>}</p>
               {s.customer.phone ? <a href={`tel:${s.customer.phone}`} className="inline-flex items-center gap-1 text-xs tabular-nums text-muted-foreground hover:text-foreground"><Phone className="size-3" />{s.customer.phone}</a> : <span className="text-xs text-muted-foreground">{t("Session {no}", { no: sessNo(s.number) })}</span>}
@@ -1090,7 +1090,7 @@ function PersonCard({ p, n, can, canTakeOff, onTakeOff, onPay }: {
   return (
     <section className="overflow-hidden rounded-2xl border border-border/70 bg-muted/10">
       <div className="flex flex-wrap items-center gap-3 px-3.5 py-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] font-display text-lg font-semibold text-[oklch(0.86_0.1_84)]">{p.name.charAt(0).toUpperCase()}</span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[oklch(0.72_0.12_80/0.18)] text-lg font-semibold text-[oklch(0.86_0.1_84)]">{p.name.charAt(0).toUpperCase()}</span>
         <button type="button" onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left leading-tight">
           <span className="block truncate text-sm font-semibold">{p.name}</span>
           <span className="text-xs text-muted-foreground">{p.phone ? `${p.phone} · ` : ""}{t.plural(p.orders.length, "{n} order", "{n} orders")} · {t.plural(items, "{n} item", "{n} items")} · {t("since {time}", { time: clock(t, p.since) })}</span>

@@ -5,7 +5,6 @@ import { CircleCheck, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { englishT, type T } from "@/i18n/translate";
 import { AttentionList, type AttentionRow } from "./attention-list";
-import { PHONE_MAX, PHONE_TILE, PhoneTileFace, phoneColumns } from "./phone-tile";
 
 /**
  * Soft, light dashboard kit shared by every staff dashboard (admin, manager,
@@ -240,20 +239,11 @@ const QA_ICON: Record<QuickTone, string> = {
  * live count where it helps. Scrolls sideways on a phone instead of stacking.
  */
 export function QuickActions({ items, t = englishT }: { items: { href: string; label: string; /** One word for the phone tile (the pill keeps the full label). */ short?: string; hint?: string; icon: React.ReactNode; tone: QuickTone; badge?: number; guide?: boolean; /** false = not in the phone's one row (the pill stays on a computer). */ phone?: boolean }[]; t?: T }) {
-  const phoneItems = items.filter((a) => a.phone !== false).slice(0, PHONE_MAX);
   const primary = items.find((a) => a.tone === "gold");
   const rest = items.filter((a) => a !== primary);
   return (
-    <>
-    {/* The phone (below sm): icon tiles with one word under each, as in the owner's Target console (2026-11-08). */}
-    <nav aria-label={t("Quick actions")} className={cn("grid gap-x-0 py-1 sm:hidden", phoneColumns(phoneItems.length))}>
-      {phoneItems.map((a) => a.guide ? (
-        <GuideBookTrigger key={a.label} className={PHONE_TILE}><PhoneTileFace icon={a.icon} label={a.short ?? a.label} tone={a.tone} /></GuideBookTrigger>
-      ) : (
-        <Link key={a.label} href={a.href} title={a.hint ?? a.label} className={PHONE_TILE}><PhoneTileFace icon={a.icon} label={a.short ?? a.label} tone={a.tone} badge={a.badge} /></Link>
-      ))}
-    </nav>
-    <nav aria-label={t("Quick actions")} className="hidden items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none] sm:flex md:flex-wrap md:overflow-visible">
+    // A computer only: on a phone or a tablet the bottom bar and the burger already hold these pages (Nino, 2026-12-17).
+    <nav aria-label={t("Quick actions")} className="hidden flex-wrap items-center gap-2 py-1 lg:flex">
       {[...(primary ? [primary] : []), ...rest].map((a) => {
         const look = cn(QA_PILL, QA_ICON[a.tone]);
         const count = a.badge ? <span className="-mr-1.5 min-w-5 rounded-full bg-rose-500 px-1.5 text-center text-[11px] font-bold leading-5 tabular-nums text-white">{a.badge}</span> : null;
@@ -265,14 +255,13 @@ export function QuickActions({ items, t = englishT }: { items: { href: string; l
         );
       })}
     </nav>
-    </>
   );
 }
 
 /** Small uppercase section label with an optional "All →" link. */
-export function SectionLabel({ title, href, linkLabel, count, t = englishT }: { title: string; href?: string; linkLabel?: string; count?: number; t?: T }) {
+export function SectionLabel({ title, href, linkLabel, count, quiet, t = englishT }: { title: string; href?: string; linkLabel?: string; count?: number; /** On a phone the block speaks for itself: no heading to see. */ quiet?: boolean; t?: T }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
+    <div className={cn("mb-3 flex items-center justify-between gap-3", quiet && "max-lg:sr-only")}>
       <h2 className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{title}
         {count !== undefined && <span className={cn("rounded-full px-2 py-0.5 text-[11px] tracking-normal", count > 0 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700")}>{count}</span>}
       </h2>

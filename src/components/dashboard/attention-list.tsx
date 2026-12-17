@@ -44,30 +44,29 @@ export function AttentionList({ items, show = 3 }: { items: AttentionRow[]; show
 
   return (
     <div>
-      {/* one line that slides sideways on a phone; wraps on a computer */}
-      <div className="mb-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+      {/* a computer only: on a phone the list stands alone (Nino, 2026-12-17: clean like Target Express) */}
+      <div className={cn("mb-2 hidden flex-wrap gap-1.5", items.length > 5 && "lg:flex")}>
         {chip(msg("All"), items.length, !on, null)}
         {groups.map((g) => chip(g, items.filter((i) => (i.group ?? OTHER) === g).length, on === g, g))}
       </div>
-      <div className="overflow-hidden rounded-xl border border-border/70 bg-card">
+      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card lg:rounded-xl">
         <ShowRows key={on ?? "all"} show={show} total={rows.length} compact>
           <ul className="divide-y divide-border/60">
             {rows.map((a) => (
               <li key={a.title} data-row>
-                <Link href={a.href} className="group flex items-center gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-muted/40">
-                  <span aria-hidden className={cn("h-7 w-[3px] shrink-0 rounded-full", TONE[a.tone].bar)} />
-                  <span className={cn("shrink-0 [&_svg]:size-4", TONE[a.tone].icon)}>{a.icon}</span>
+                <Link href={a.href} className="group flex items-center gap-3.5 px-4 py-2 transition max-lg:min-h-[3.25rem] lg:gap-2.5 lg:px-3.5 lg:py-2.5 transition-colors hover:bg-muted/40">
+                  <span aria-hidden className={cn("size-2 shrink-0 rounded-full lg:h-7 lg:w-[3px]", TONE[a.tone].bar)} />
+                  <span className={cn("hidden shrink-0 lg:block [&_svg]:size-4", TONE[a.tone].icon)}>{a.icon}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-[13px] font-semibold leading-tight text-foreground sm:line-clamp-1">{a.title}</span>
-                    {(a.detail || a.meta) && (
-                      <span className="block truncate text-[11px] leading-tight text-muted-foreground">
-                        {a.meta && <span className="font-medium text-foreground/80 sm:hidden">{a.meta}{a.detail ? " · " : ""}</span>}
+                    <span className="line-clamp-2 text-[15px] leading-snug text-foreground lg:line-clamp-1 lg:text-[13px] lg:font-semibold lg:leading-tight">{a.title}</span>
+                    {a.detail && (
+                      <span className="hidden truncate text-[11px] leading-tight text-muted-foreground lg:block">
                         {a.detail}
                       </span>
                     )}
                   </span>
-                  {a.meta && <span className="hidden shrink-0 text-[11px] tabular-nums text-muted-foreground sm:block">{a.meta}</span>}
-                  <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                  {a.meta && <span className="shrink-0 text-xs tabular-nums text-muted-foreground lg:text-[11px]">{a.meta}</span>}
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground/70 transition-transform lg:size-3.5 group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}

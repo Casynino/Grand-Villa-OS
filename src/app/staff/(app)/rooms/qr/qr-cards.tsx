@@ -96,7 +96,7 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground"><QrCode className="size-4" />{t("Menu & guest QR")}</p>
-          <h1 className="font-display text-3xl font-semibold">{t("Room QR codes")}</h1>
+          <h1 className="text-2xl font-semibold leading-tight tracking-tight">{t("Room QR codes")}</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted-foreground">{t("Every room has its own permanent card. Anyone who scans it sees the room and the menu; the guest staying there types their 4-digit stay code to order to the room and see their bill. The public menu card is for the restaurant and anyone who is not staying.")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -106,11 +106,11 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
       </div>
 
       {/* Public menu QR */}
-      <section className={cn("rounded-3xl border border-border/70 bg-card/60 p-4 print:border-0 print:bg-transparent print:p-0", only && !publics.some((p) => only.includes(p.id)) && "print:hidden")}>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 print:hidden">
+      <section className={cn("rounded-3xl border border-border/70 bg-card/60 p-4 sm:p-5 print:border-0 print:bg-transparent print:p-0", publics.length === 1 && "grid gap-5 md:grid-cols-[260px_minmax(0,1fr)] md:gap-8 print:block", only && !publics.some((p) => only.includes(p.id)) && "print:hidden")}>
+        <div className={cn("flex min-w-0 flex-wrap justify-between gap-3 print:hidden", publics.length > 1 ? "mb-4 items-center" : "md:order-last md:flex-col md:justify-center md:gap-5")}>
           <div>
             <p className="font-semibold">{t("Public menu QR")}</p>
-            <p className="text-xs text-muted-foreground">{t("For restaurant tables, the bar and reception — anyone can order (dine in, takeaway, pickup). It is never linked to a room.")}</p>
+            <p className="mt-1 max-w-xl text-sm text-muted-foreground">{t("For restaurant tables, the bar and reception — anyone can order (dine in, takeaway, pickup). It is never linked to a room.")}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Input value={tableName} onChange={(e) => setTableName(e.target.value)} placeholder={t("Table name, e.g. Table 4")} className="h-9 w-44" onKeyDown={(e) => e.key === "Enter" && addTable()} />
@@ -138,12 +138,12 @@ export function QrCards({ cards, hotel, phone, canManage, publicCard, origin, au
       </section>
 
       {/* Rooms */}
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] justify-items-center gap-5 print:grid-cols-2 print:gap-[6mm]">
+      <div className="grid grid-cols-2 justify-items-center gap-3 sm:grid-cols-[repeat(auto-fill,minmax(260px,1fr))] sm:gap-5 print:grid-cols-2 print:gap-[6mm]">
         {cards.map((c) => (
           <div key={c.id} className={cn("w-full max-w-[420px] space-y-2 print:max-w-none print:break-inside-avoid", (hidden(c.id) || !c.active) && "print:hidden")}>
             <div className="relative">
               <PrintCard card={{ id: c.id, kind: c.meeting ? "meeting" : "room", title: c.number, url: c.url, qr: c.qr }} hotel={hotel} phone={phone} />
-              {!c.active && <div className="absolute inset-0 grid place-items-center rounded-[22px] bg-black/60 text-sm font-semibold text-white print:hidden">{t("QR switched off")}</div>}
+              {!c.active && <div className="absolute inset-0 grid place-items-center bg-black/60 text-sm font-semibold text-white print:hidden">{t("QR switched off")}</div>}
             </div>
             <div className="space-y-1.5 rounded-2xl border border-border/70 bg-card px-3 py-2 print:hidden">
               <div className="flex items-center justify-between gap-2 text-xs">

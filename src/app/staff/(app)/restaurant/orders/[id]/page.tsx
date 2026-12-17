@@ -94,7 +94,7 @@ export default async function OrderHistoryPage({ params }: PageProps<"/staff/res
         <p className="font-mono text-xs text-white/60">{t("ORDER #{no} · {number}", { no: o.number.replace(/^ORD-\d{4}-0*/, ""), number: o.number })}</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-3xl font-semibold sm:text-4xl">{deliveryPlace(o, t)}</h1>
+            <h1 className="text-2xl font-semibold leading-tight tracking-tight">{deliveryPlace(o, t)}</h1>
             <p className="text-sm text-white/70">
               {o.guestId && can(user, "guests.view") ? <Link href={`/staff/guests/${o.guestId}`} className="font-medium text-white hover:underline">{customer}</Link> : customer} · {o.type === "ROOM_SERVICE" ? t("Room service") : `${t("Restaurant")} · ${t(TYPE_LABEL[o.type])}`} · {t("from {source}", { source: t(ORDER_SOURCE[o.source] ?? o.source) })}
             </p>

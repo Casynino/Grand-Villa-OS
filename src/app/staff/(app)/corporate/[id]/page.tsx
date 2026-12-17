@@ -69,7 +69,7 @@ export default async function CorporateDetail({ params }: PageProps<"/staff/corp
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ffbe6b]">{t("Company account")}</p>
-            <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">{c.companyName}</h1>
+            <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight">{c.companyName}</h1>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/60">
               {c.contactPerson && <span className="inline-flex items-center gap-1.5"><Users className="size-3.5" />{c.contactPerson}</span>}
               {c.phone && <a href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5" />{c.phone}</a>}

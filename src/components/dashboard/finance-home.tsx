@@ -151,7 +151,7 @@ export async function FinanceHome({ searchParams }: { searchParams: Promise<Reco
       <JumpNav label={t("Jump to")} items={jump} />
 
       <div>
-        <SectionLabel title={t("Needs your attention")} count={needs.length} t={t} />
+        <SectionLabel quiet title={t("Needs your attention")} count={needs.length} t={t} />
         <AttentionCards items={attention} t={t} emptyTitle={t("Nothing is waiting for Finance")} emptyDetail={CASH_HANDOVER_ON ? t("No purchase to authorize, no invoice to pay, no handover to receive, nothing overdue.") : t("No purchase to authorize, no invoice to pay, nothing overdue.")} />
       </div>
 

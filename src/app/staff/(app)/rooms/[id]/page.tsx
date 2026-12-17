@@ -105,7 +105,7 @@ export default async function RoomPage({ params }: PageProps<"/staff/rooms/[id]"
         <div className="flex flex-wrap items-end justify-between gap-5 p-6 sm:p-8">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[oklch(0.8_0.12_80)]">{c.meeting ? t("Meeting room") : t("Room")}</p>
-            <h1 className="font-display text-6xl font-semibold leading-none tabular-nums sm:text-7xl">{c.room.number}</h1>
+            <h1 className="text-6xl font-semibold leading-none tabular-nums sm:text-7xl">{c.room.number}</h1>
             <p className="mt-2 text-base font-medium">{t(c.room.roomType.name)}{c.room.floor != null ? <span className="text-white/60"> · {t("Floor {floor}", { floor: c.room.floor })}</span> : null}</p>
             <p className="text-sm text-white/70">{formatTZS(c.room.roomType.baseRate)} {c.meeting ? t("per booking") : t("per night")} · {t.plural(c.room.roomType.maxAdults, "up to {n} adult", "up to {n} adults")}{c.room.roomType.bedType ? ` · ${t(c.room.roomType.bedType)}` : ""}</p>
           </div>
