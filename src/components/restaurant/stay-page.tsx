@@ -98,7 +98,7 @@ export async function StayPage({ stay, s, target, via }: {
         orders: stay.orders.map((o) => ({ number: o.number, status: o.status, total: o.total, track: o.track })),
       }}
       checkout={{ kind: "room", target, where: meeting ? "the meeting room" : `Room ${room}`, guest: first, online }}
-      top={<StayTop key="stay-top" stay={shown} info={info} />}
+      card={<StayTop key="stay-top" stay={shown} info={info} />}
       bottom={<StayBottom key="stay-bottom" stay={shown} info={info} />} />
   );
 }

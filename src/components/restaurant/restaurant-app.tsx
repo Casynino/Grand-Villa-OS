@@ -236,7 +236,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
       </header>
 
       <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:px-10">
-        {top ?? <Hello status={status} name={who?.name ?? null} onProfile={needsWho && !tableMode && who ? () => setAsking({ then: null, item: null }) : null} phone={who ? phoneLabel(who.phone) : null} />}
+        {top ?? <Hello status={status} name={who?.name ?? (place.kind === "room" ? place.guest || null : null)} onProfile={needsWho && !tableMode && who ? () => setAsking({ then: null, item: null }) : null} phone={who ? phoneLabel(who.phone) : null} />}
         {!top && place.kind === "room" && <RoomBar place={place} />}
         {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
         {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-xl bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}

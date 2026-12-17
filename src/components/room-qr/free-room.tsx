@@ -36,18 +36,15 @@ export function FreeRoomTop({ room }: { room: FreeRoom }) {
   return (
     <>
       <RoomCard photos={room.photos} title={room.title} onPhotos={setViewing}>
-        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70"><BedDouble className="size-3.5 text-(--vr-gold)" />{t("Our rooms")}</p>
-        <h2 className="mt-1.5 font-display text-[23px] font-semibold leading-[1.08] lining-nums sm:text-[28px]">
-          {room.title}<br /><span className="text-(--vr-gold)">{room.type}</span>
-        </h2>
+        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70"><BedDouble className="size-3.5 text-(--vr-gold)" />{room.type}</p>
+        <h2 className="mt-1.5 font-display text-[21px] font-semibold leading-[1.1] lining-nums sm:text-[26px]">{room.title}</h2>
         {!room.lock && room.from !== null && (
-          <p className="mt-1 text-[13px] text-white/80">
+          <p className="mt-1 text-[12.5px] text-white/75">
             {room.base !== null && room.base > room.from
               ? t.rich("from <s>{base}</s><b>{price}</b> / night", { s: (c) => <s className="mr-1 text-white/45 tabular-nums">{c}</s>, b: (c) => <strong className="font-semibold tabular-nums text-(--vr-gold)">{c}</strong> }, { base: tzs(room.base), price: tzs(room.from) })
               : t.rich("from <b>{price}</b> / night", { b: (c) => <strong className="font-semibold tabular-nums text-(--vr-gold)">{c}</strong> }, { price: tzs(room.from) })}
           </p>
         )}
-        {!room.lock && (room.promo || room.facts) && <p className="mt-0.5 text-[12px] leading-snug text-white/60">{[room.from !== null && room.promo, room.facts].filter(Boolean).join(" · ")}</p>}
         <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {room.lock ? <StayCodeForm token={room.lock} /> : room.book && <a href={room.book.href} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{room.book.label}</span></a>}
         </div>

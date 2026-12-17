@@ -89,7 +89,6 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const reduce = useReducedMotion();
   const [sheet, setSheet] = useState<"wifi" | "reception" | "pay" | "breakfast" | null>(null);
   const [viewing, setViewing] = useState<number | null>(null);
-  const first = nice(stay.guestName.split(/\s+/)[0] ?? "");
   const inHouse = stay.status === "CHECKED_IN";
   const out = stay.status === "CHECKED_OUT";
   const gone = stay.status === "CANCELLED" || stay.status === "NO_SHOW";
@@ -97,12 +96,6 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const due = stay.money?.balance ?? 0;
   const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 
-  const hello = inHouse ? t("Welcome,") : out ? t("Thank you,") : t("Hello,");
-  const name = first || (inHouse ? t("to your room") : t("and welcome"));
-  const where = (inHouse || out
-    ? [info.room && place, !info.meeting && info.types]
-    : [info.meeting ? t("Your meeting") : t("Your booking"), !info.meeting && info.types, info.room && place]
-  ).filter(Boolean).join(" · ");
   // Still in after the booked check-out day (the extra nights are charged at check-out): no "check-out by" a past date.
   const staysOn = inHouse && !info.meeting && stay.departure < info.today;
   const nights = info.nights ? nightsIn(info.nights, t) : t("Day use");
@@ -132,11 +125,8 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
         <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70">
           <span className={cn("size-1.5 rounded-full", state ? state.dot : inHouse ? "bg-emerald-400" : "bg-white/40")} />{state ? t(state.label) : inHouse ? t("Staying now") : out ? t("Checked out") : t("Your stay")}
         </p>
-        <h1 className="mt-2 font-display text-[23px] font-semibold leading-[1.08] lining-nums sm:text-[28px]">
-          {hello} <span className="text-(--vr-gold)">{name}</span>
-        </h1>
-        {where && <p className="mt-1 text-[13px] font-medium text-white/85">{where}</p>}
-        <p className="mt-0.5 text-[12px] leading-snug text-white/60">{when}</p>
+        <h2 className="mt-1.5 font-display text-[21px] font-semibold leading-[1.1] lining-nums sm:text-[26px]">{info.room ? place : info.types || info.hotel}</h2>
+        <p className="mt-1 text-[12.5px] leading-snug text-white/75">{when}</p>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
           {"href" in primary
@@ -172,15 +162,7 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
       </div>
 
       {/* ── The menu starts here ── */}
-      <div id="order" className="mt-10 scroll-mt-3 lg:mt-14">
-        <h2 className={sectionTitle}>{stay.canOrder ? t("Food & drinks") : t("Our menu")}</h2>
-        <p className="mt-1.5 text-[13px] text-(--vr-muted)">
-          {stay.canOrder
-            ? info.meeting ? t("Served in your meeting room and added to its bill.")
-              : info.fee ? t("Brought to {place} and added to your room bill · delivery {amount}.", { place, amount: tzs(info.fee) }) : t("Brought to {place} and added to your room bill.", { place })
-            : out || gone ? t("We hope to serve you again soon.") : t("You can order to your room as soon as you have checked in.")}
-        </p>
-      </div>
+      <div id="order" className="scroll-mt-3" />
 
       {/* ── Wi-Fi, reception, paying ── */}
       <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : sheet === "pay" ? t("Pay your bill") : sheet === "breakfast" ? t("Breakfast") : t("Reception")}>
