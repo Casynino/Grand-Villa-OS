@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "motion/react";
-import { ArrowRight, BedDouble, Check, ChevronRight, Copy, ConciergeBell, Loader2, MapPin, Receipt, Wifi } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Copy, ConciergeBell, Loader2, MapPin, Receipt, Wifi } from "lucide-react";
 import type { ActionResult } from "@/server/errors";
 import type { GuestStay } from "@/server/services/guest-comms";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ import { qrSvg } from "@/lib/qr-svg";
 import { dayShort, dayWeek, tzs } from "@/components/hotel-qr/lib";
 import { BillPayOnline } from "@/components/ordering/bill-pay-online";
 import {
-  BottomSheet, card, ContactButtons, goldButton, goldDot, HotelFooter, HoursList, PhotoViewer, QuickLink, QuickRow, RoomCard, SheetHead, sectionTitle,
+  BottomSheet, card, ContactButtons, goldButton, goldDot, HotelFooter, HoursList, PhotoViewer, RoomCard, SheetHead, sectionTitle,
   type HotelInfo,
 } from "@/components/room-qr/parts";
 import { BreakfastCard, BreakfastPanel, type BreakfastInfo } from "@/components/room-qr/breakfast";
@@ -135,15 +135,6 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
         </div>
       </RoomCard>
 
-        <QuickRow>
-          {info.ask
-            ? <QuickLink icon={BedDouble} label={t("Your room")} onClick={() => go("room")} />
-            : <QuickLink icon={Receipt} label={t("My bill")} onClick={() => go("bill")} />}
-          {info.wifi
-            ? <QuickLink icon={Wifi} label="Wi-Fi" onClick={() => setSheet("wifi")} />
-            : info.contact.mapHref && !inHouse ? <QuickLink icon={MapPin} label={t("Directions")} href={info.contact.mapHref} external /> : null}
-          <QuickLink icon={ConciergeBell} label={t("Reception")} onClick={() => setSheet("reception")} />
-        </QuickRow>
       {/* Breakfast comes with the room: one slim line with the hours — the bill stays right below it. */}
       {info.breakfast && <BreakfastCard breakfast={info.breakfast} onMore={() => setSheet("breakfast")} className="mt-2.5 lg:max-w-xl" />}
       {/* In the room: the Wi-Fi right away — no tapping around for it (owner, 2026-10-06). */}
@@ -151,10 +142,8 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
 
       {/* ── The bill and the orders; what they can ask for the room (staying) or their booking (before / after) ── */}
       <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-2 lg:gap-6 xl:gap-8">
-        <div className="min-w-0">
-          <BillCard stay={stay} info={info} payInCard={payable} onPay={() => setSheet("pay")} />
-          {sideOrders && stay.orders.length > 0 && <OrdersCard orders={stay.orders} className="mt-8 lg:mt-6" />}
-        </div>
+        {/* The bill is in the white card at the top now (owner, 2026-12-17: "like the table"). */}
+        {sideOrders && stay.orders.length > 0 && <OrdersCard orders={stay.orders} className="min-w-0" />}
         {info.ask
           ? <RoomOptions ask={info.ask} requests={info.requests} departure={stay.departure} today={info.today} checkoutMinutes={info.checkoutMinutes} lateFee={info.lateFee} className="min-w-0" />
           : !inHouse ? <BookingCard stay={stay} info={info} className="min-w-0" />
@@ -169,6 +158,48 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
         {sheet === "wifi" ? <WifiPanel info={info} />
           : sheet === "breakfast" && info.breakfast ? <BreakfastPanel breakfast={info.breakfast} />
           : sheet === "pay" && info.pay ? <PayPanel pay={info.pay} />
+          : <ReceptionPanel contact={info.contact} />}
+      </BottomSheet>
+    </>
+  );
+}
+
+/**
+ * A ROOM GUEST'S BILL, LIKE A TABLE'S (owner, 2026-12-17): a white card under the greeting — who and which room, the
+ * bill, and two buttons (the bill; Wi-Fi or reception). The dark room card below stays clean.
+ */
+export function StayBar({ stay, info, name }: { stay: GuestStay; info: StayInfo; name: string }) {
+  const t = useT();
+  const [sheet, setSheet] = useState<"bill" | "wifi" | "reception" | null>(null);
+  const place = info.meeting ? t("Meeting room {room}", { room: info.room }) : t("Room {room}", { room: info.room });
+  const m = stay.money;
+  const owed = (m?.balance ?? 0) > 0;
+  return (
+    <>
+      <section className="mt-3 overflow-hidden rounded-[18px] bg-(--vr-card) shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
+        <div className="flex items-center gap-3 px-3.5 py-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{(name || "G").charAt(0).toUpperCase()}</span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-[14px] font-semibold">{name ? t("Welcome, {name}", { name }) : t("Welcome")}</p>
+            <p className="truncate text-[12px] text-(--vr-muted)">{t("{place} · your room", { place })}</p>
+          </div>
+          <button type="button" onClick={() => setSheet("bill")} className="shrink-0 text-right leading-tight">
+            <span className="block text-[11px] text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}</span>
+            <span className="block text-[15px] font-semibold tabular-nums">{tzs(owed ? m!.balance : m?.total ?? 0)}</span>
+          </button>
+        </div>
+        <div className="grid grid-cols-2 gap-2 px-3.5 pb-3.5">
+          <button type="button" onClick={() => setSheet("bill")} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-bg) text-[13px] font-semibold transition hover:bg-(--vr-line)">
+            <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
+          </button>
+          <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-(--vr-dark) text-[13px] font-semibold text-white">
+            {info.wifi ? <><Wifi className="size-4 text-(--vr-gold)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold)" />{t("Reception")}</>}
+          </button>
+        </div>
+      </section>
+      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "wifi" ? "Wi-Fi" : sheet === "bill" ? t("Your bill") : t("Reception")}>
+        {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet(null)} />
+          : sheet === "wifi" ? <WifiPanel info={info} />
           : <ReceptionPanel contact={info.contact} />}
       </BottomSheet>
     </>

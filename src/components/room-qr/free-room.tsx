@@ -5,7 +5,6 @@ import { ArrowRight, BedDouble } from "lucide-react";
 import { tzs } from "@/components/hotel-qr/lib";
 import { goldButton, goldDot, PhotoViewer, RoomCard } from "./parts";
 import { useT } from "@/i18n/client";
-import { StayCodeForm } from "./stay-code-form";
 
 /** A room nobody is checked in to, as its card shows it — prepared on the server in the guest's language (the website's own price and photos). */
 export type FreeRoom = {
@@ -46,7 +45,7 @@ export function FreeRoomTop({ room }: { room: FreeRoom }) {
           </p>
         )}
         <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          {room.lock ? <StayCodeForm token={room.lock} /> : room.book && <a href={room.book.href} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{room.book.label}</span></a>}
+          {room.book && <a href={room.book.href} className={goldButton}><span className={goldDot}><ArrowRight className="size-3.5" /></span><span className="truncate">{room.book.label}</span></a>}
         </div>
       </RoomCard>
       <PhotoViewer photos={room.photos} start={viewing} title={room.title} onClose={() => setViewing(null)} />

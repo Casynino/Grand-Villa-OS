@@ -65,10 +65,10 @@ const PlaceIcon = ({ place, className }: { place: AppPlace; className?: string }
  * menu by category with photos and prices, a product card to open, the cart and checkout.
  * The menu, prices, photos and availability are live; orders go into the one restaurant system.
  */
-export function RestaurantApp({ brand, status, menu: english, place, checkout, canOrder, top, card, bottom, table }: {
+export function RestaurantApp({ brand, status, menu: english, place, checkout, canOrder, top, under, card, bottom, table }: {
   brand: { name: string; hotel: string; tagline?: string; /** The languages the hotel offers — the EN / 中文 switch at the top. */ languages?: readonly string[]; /** The guest's own stay link: their choice is kept on their record too. */ stay?: string | null }; status: AppStatus; menu: RestaurantMenu; place: AppPlace; checkout: CheckoutConfig; canOrder: boolean;
   /** Instead of the restaurant banner (e.g. a guest's stay: room, dates, bill), and more after the menu. */
-  top?: React.ReactNode; /** A dark card under the categories, in place of the chef's pick (a room page shows its room here). */ card?: React.ReactNode; bottom?: React.ReactNode;
+  top?: React.ReactNode; /** A white card under the greeting (a room guest's bill, like a table's). */ under?: React.ReactNode; /** A dark card under the categories, in place of the chef's pick (a room page shows its room here). */ card?: React.ReactNode; bottom?: React.ReactNode;
   /** At a table: whose table it is — this phone's own (their session), someone else's, reserved or free. */
   table?: GuestTable | null;
 }) {
@@ -237,8 +237,9 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
 
       <div className="mx-auto max-w-[1560px] px-4 sm:px-6 lg:px-8 xl:px-10">
         {top ?? <Hello status={status} name={who?.name ?? (place.kind === "room" ? place.guest || null : null)} onProfile={needsWho && !tableMode && who ? () => setAsking({ then: null, item: null }) : null} phone={who ? phoneLabel(who.phone) : null} />}
-        {!top && place.kind === "room" && <RoomBar place={place} />}
+        {!top && place.kind === "room" && (!under || place.orders.length > 0) && <RoomBar place={place} link={!under} />}
         {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
+        {under}
         {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-xl bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}
         
         {place.kind === "more" && (
@@ -450,13 +451,14 @@ function OfferCard({ e, orderingOn, onOpen }: { e: RestaurantEntry; orderingOn: 
 }
 
 /** A room: the guest, their stay & bill, and today's orders. */
-function RoomBar({ place }: { place: Extract<AppPlace, { kind: "room" }> }) {
+function RoomBar({ place, link = true }: { place: Extract<AppPlace, { kind: "room" }>; link?: boolean }) {
   const t = useT();
   return (
     <div className="mt-2.5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none]">
-      <Link href={place.stayHref} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">
+      {/* The white bill card at the top already opens the bill (room QR, owner 2026-12-17). */}
+      {link && <Link href={place.stayHref} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">
         <Receipt className="size-3.5 text-(--vr-gold-ink)" />{t("Your stay & bill")}
-      </Link>
+      </Link>}
       {place.orders.slice(0, 6).map((o) => {
         const inner = (
           <>

@@ -33,9 +33,20 @@ const tzs = (v: number) => `TZS ${v.toLocaleString("en-US")}`;
  * first gets it), for a day after it was made; one from the QR paid online, for half an hour after nTZS confirmed it.
  * Each rings once (its id never changes) and leaves the list by itself.
  */
+/**
+ * PRACTICE DATA NEVER RINGS (owner, 2026-12-17): records made by Settings → Practice data (names end in "(test)") stay out
+ * of the alerts, the bell and the sound — they are there to be looked at, not answered.
+ */
+const TEST = "(test)";
+const notPracticeGuest = { NOT: { guest: { is: { fullName: { endsWith: TEST } } } } };
+const notPracticeOrder = { NOT: { OR: [{ customerName: { endsWith: TEST } }, { guest: { is: { fullName: { endsWith: TEST } } } }, { reservation: { is: { guest: { fullName: { endsWith: TEST } } } } }] } };
+/** customerName may be empty: NOT(...) alone would drop those rows in SQL, so they are let in first. */
+const realOrder = { OR: [{ customerName: null, ...notPracticeOrder }, notPracticeOrder] };
+
 async function hotelQrBookings(now: Date, t: T) {
   const rows = await db.reservation.findMany({
     where: {
+      ...notPracticeGuest,
       OR: [
         { source: { code: { in: [HOTEL_QR_SOURCE, "WEBSITE"] } }, status: "INQUIRY", paidAmount: { lte: 0 }, createdAt: { gte: new Date(now.getTime() - 24 * 3_600_000) }, ...PAY_LATER_WHERE },
         // Made before the rule: reserved to pay at the hotel, held while it waits.
@@ -127,17 +138,17 @@ export async function staffAlerts(perms: ReadonlySet<string>, userId: string | n
   // A waiter hears their own orders and tables (and the ones nobody has yet); everyone else (the restaurant screen, managers) hears all.
   const mine = !!userId && worksWaiterShift(perms);
   const [bookings, qrBookings, requests, payments, bills, fresh, ready, stock, undone] = await Promise.all([
-    has("booking_requests.view") ? db.bookingRequest.findMany({ where: { status: "NEW" }, orderBy: { createdAt: "asc" }, take: 20, select: { id: true, fullName: true, checkInDate: true, checkOutDate: true, createdAt: true } }) : [],
+    has("booking_requests.view") ? db.bookingRequest.findMany({ where: { status: "NEW", NOT: { fullName: { endsWith: TEST } } }, orderBy: { createdAt: "asc" }, take: 20, select: { id: true, fullName: true, checkInDate: true, checkOutDate: true, createdAt: true } }) : [],
     has("reservations.view") ? hotelQrBookings(new Date(), t) : [],
     // New requests ring for everyone who handles them; one given to a person rings for them until they accept it.
     has("requests.view") || has("requests.manage") ? db.serviceRequest.findMany({
-      where: { OR: [{ status: "NEW" }, ...(userId ? [{ status: "ASSIGNED" as const, assignedToId: userId }] : [])] }, orderBy: { createdAt: "asc" }, take: 20,
+      where: { OR: [{ status: "NEW" }, ...(userId ? [{ status: "ASSIGNED" as const, assignedToId: userId }] : [])], NOT: { reservation: { is: { guest: { fullName: { endsWith: TEST } } } } } }, orderBy: { createdAt: "asc" }, take: 20,
       select: { id: true, type: true, status: true, source: true, createdAt: true, updatedAt: true, room: { select: { number: true } } },
     }) : [],
-    has("restaurant.payments.confirm") ? db.restaurantOrderPayment.findMany({ where: { status: "POSTED", confirmedAt: null }, orderBy: { collectedAt: "asc" }, take: 20, select: { id: true, amount: true, collectedAt: true, order: { select: { number: true, tableLabel: true, roomNumber: true, type: true, reservationId: true, settlement: true, source: true, guestId: true } } } }) : [],
-    has("restaurant.orders") || has("restaurant.serve") ? db.diningSession.findMany({ where: { status: "AWAITING_PAYMENT", ...(mine ? { OR: [{ waiterId: userId }, { waiterId: null }] } : {}) }, orderBy: { billRequestedAt: "asc" }, take: 20, select: { id: true, billRequestedAt: true, startedAt: true, guestId: true, members: { select: { guestId: true } }, location: { select: { name: true } }, guest: { select: { fullName: true } } } }) : [],
-    has("kitchen.orders") ? db.restaurantOrder.findMany({ where: { status: "PENDING" }, orderBy: { createdAt: "asc" }, take: 30, select: { id: true, number: true, tableLabel: true, roomNumber: true, type: true, createdAt: true } }) : [],
-    has("restaurant.serve") ? db.restaurantOrder.findMany({ where: { status: "READY", ...(mine ? { OR: [{ assignedToId: userId }, { assignedToId: null }] } : {}) }, orderBy: { readyAt: "asc" }, take: 30, select: { id: true, number: true, tableLabel: true, roomNumber: true, type: true, readyAt: true, createdAt: true, assignedToId: true } }) : [],
+    has("restaurant.payments.confirm") ? db.restaurantOrderPayment.findMany({ where: { status: "POSTED", confirmedAt: null, order: realOrder }, orderBy: { collectedAt: "asc" }, take: 20, select: { id: true, amount: true, collectedAt: true, order: { select: { number: true, tableLabel: true, roomNumber: true, type: true, reservationId: true, settlement: true, source: true, guestId: true } } } }) : [],
+    has("restaurant.orders") || has("restaurant.serve") ? db.diningSession.findMany({ where: { status: "AWAITING_PAYMENT", ...notPracticeGuest, ...(mine ? { OR: [{ waiterId: userId }, { waiterId: null }] } : {}) }, orderBy: { billRequestedAt: "asc" }, take: 20, select: { id: true, billRequestedAt: true, startedAt: true, guestId: true, members: { select: { guestId: true } }, location: { select: { name: true } }, guest: { select: { fullName: true } } } }) : [],
+    has("kitchen.orders") ? db.restaurantOrder.findMany({ where: { status: "PENDING", ...realOrder }, orderBy: { createdAt: "asc" }, take: 30, select: { id: true, number: true, tableLabel: true, roomNumber: true, type: true, createdAt: true } }) : [],
+    has("restaurant.serve") ? db.restaurantOrder.findMany({ where: { status: "READY", ...realOrder, ...(mine ? { OR: [{ assignedToId: userId }, { assignedToId: null }] } : {}) }, orderBy: { readyAt: "asc" }, take: 30, select: { id: true, number: true, tableLabel: true, roomNumber: true, type: true, readyAt: true, createdAt: true, assignedToId: true } }) : [],
     // The latest step to "waiting" is when it arrived — a request sent again, or a corrected purchase, rings again.
     has("expenses.approve") ? db.stockRequest.findMany({
       // A purchase someone bought is not rung to them when the MD requires another approver.
