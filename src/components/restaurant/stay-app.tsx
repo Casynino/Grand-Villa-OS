@@ -174,20 +174,21 @@ export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const t = useT();
   const [sheet, setSheet] = useState<"bill" | "pay" | "wifi" | "reception" | null>(null);
   const owed = (stay.money?.balance ?? 0) > 0;
-  const pill = "inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-(--vr-card) text-[13px] font-semibold shadow-[0_8px_22px_-18px_rgba(11,18,36,0.55)] ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold)/50";
   return (
     <>
-      <div className="mt-3 flex gap-2.5">
-        {/* The money shows on the button (owner, 2026-12-17): what is owed, or the bill so far. */}
-        <button type="button" onClick={() => setSheet("bill")} className={cn(pill, "flex-[1.5] px-3")}>
-          <Receipt className="size-4 shrink-0 text-(--vr-gold-ink)" />
-          <span className="font-medium text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}</span>
-          <span className={cn("whitespace-nowrap tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? stay.money!.balance : stay.money?.total ?? 0)}</span>
+      {/* The card from before, without the room (the banner below has it): the money big, Wi-Fi beside it (owner, 2026-12-17). */}
+      <section className="mt-3 flex items-center gap-3 rounded-[18px] bg-(--vr-card) p-3 pr-3.5 shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
+        <button type="button" onClick={() => setSheet("bill")} className="flex min-w-0 flex-1 items-center gap-3 text-left">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-[18px]" /></span>
+          <span className="min-w-0 leading-tight">
+            <span className="flex items-center gap-1 text-[12px] text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}<ChevronRight className="size-3.5" /></span>
+            <span className={cn("block truncate text-[17px] font-semibold tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? stay.money!.balance : stay.money?.total ?? 0)}</span>
+          </span>
         </button>
-        <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className={pill}>
+        <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12.5px] font-semibold transition hover:bg-(--vr-line)">
           {info.wifi ? <><Wifi className="size-4 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold-ink)" />{t("Reception")}</>}
         </button>
-      </div>
+      </section>
       <BottomSheet open={sheet === "bill" || sheet === "pay" || sheet === "reception"} onClose={() => setSheet(null)}
         label={sheet === "pay" ? t("Pay your bill") : sheet === "bill" ? t("Your bill") : t("Reception")}>
         {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet("pay")} />
