@@ -781,10 +781,10 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
           <div className="relative h-[34svh] w-full shrink-0 overflow-hidden bg-(--vr-line) sm:h-auto sm:aspect-[16/10] sm:rounded-t-3xl lg:aspect-auto lg:h-auto lg:w-[47%] lg:self-stretch lg:rounded-r-none lg:rounded-l-3xl">
             <HeroPhoto key={e.key} e={e} drink={drink} />
             <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/35 to-transparent" />
-            <span aria-hidden className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-white/80 sm:hidden" />
+            <span aria-hidden className="absolute left-1/2 top-2.5 h-[5px] w-9 -translate-x-1/2 rounded-full bg-white/70 sm:hidden" />
             <button type="button" onClick={close} aria-label={t("Back to the menu")}
-              className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/95 text-(--vr-ink) shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)] lg:hidden">
-              <X className="size-4" />
+              className="absolute right-3.5 top-3.5 grid size-8 place-items-center rounded-full bg-black/35 text-white ring-1 ring-white/25 backdrop-blur-md transition hover:bg-black/50 lg:hidden">
+              <X className="size-[15px]" strokeWidth={2.5} />
             </button>
           </div>
           <div className="relative flex min-h-0 flex-1 flex-col lg:min-w-0">

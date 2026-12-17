@@ -167,41 +167,30 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
 }
 
 /**
- * A ROOM GUEST'S BILL, LIKE A TABLE'S (owner, 2026-12-17): a white card under the greeting — who and which room, the
- * bill, and two buttons (the bill; Wi-Fi or reception). The dark room card below stays clean.
+ * A ROOM GUEST'S TWO BUTTONS (owner, 2026-12-17: "no need to say Room 103 — the banner below has it; just the bill and the
+ * Wi-Fi, clean"): under the greeting. The bill opens the receipt (and the pay button while something is owed); Wi-Fi pops up.
  */
 export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const t = useT();
-  const [sheet, setSheet] = useState<"bill" | "wifi" | "reception" | null>(null);
-  const place = info.meeting ? t("Meeting room {room}", { room: info.room }) : t("Room {room}", { room: info.room });
-  const m = stay.money;
-  const owed = (m?.balance ?? 0) > 0;
+  const [sheet, setSheet] = useState<"bill" | "pay" | "wifi" | "reception" | null>(null);
+  const owed = (stay.money?.balance ?? 0) > 0;
+  const pill = "inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-(--vr-card) text-[13px] font-semibold shadow-[0_8px_22px_-18px_rgba(11,18,36,0.55)] ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold)/50";
   return (
     <>
-      <section className="mt-3 overflow-hidden rounded-[18px] bg-(--vr-card) shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
-        <div className="flex items-center gap-3 px-3.5 py-3">
-          {/* No name here: "Hi, {name}" is right above (owner, 2026-12-17: no doubled names). */}
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><BedDouble className="size-[18px]" /></span>
-          <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-[14px] font-semibold">{place}</p>
-            <p className="truncate text-[12px] text-(--vr-muted)">{t("Your room")}</p>
-          </div>
-          <button type="button" onClick={() => setSheet("bill")} className="shrink-0 text-right leading-tight">
-            <span className="block text-[11px] text-(--vr-muted)">{owed ? t("To pay") : t("Your bill")}</span>
-            <span className="block text-[15px] font-semibold tabular-nums">{tzs(owed ? m!.balance : m?.total ?? 0)}</span>
-          </button>
-        </div>
-        <div className="flex gap-2 px-3.5 pb-3 pl-[4.25rem]">
-          <button type="button" onClick={() => setSheet("bill")} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12px] font-semibold transition hover:bg-(--vr-line)">
-            <Receipt className="size-3.5 text-(--vr-gold-ink)" />{t("Your bill")}
-          </button>
-          <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className="inline-flex h-8 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12px] font-semibold transition hover:bg-(--vr-line)">
-            {info.wifi ? <><Wifi className="size-3.5 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-3.5 text-(--vr-gold-ink)" />{t("Reception")}</>}
-          </button>
-        </div>
-      </section>
-      <BottomSheet open={sheet === "bill" || sheet === "reception"} onClose={() => setSheet(null)} label={sheet === "bill" ? t("Your bill") : t("Reception")}>
-        {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet(null)} /> : <ReceptionPanel contact={info.contact} />}
+      <div className="mt-3 flex gap-2.5">
+        <button type="button" onClick={() => setSheet("bill")} className={pill}>
+          <Receipt className="size-4 text-(--vr-gold-ink)" />{t("Your bill")}
+          {owed && <span aria-hidden className="size-1.5 rounded-full bg-(--vr-gold)" />}
+        </button>
+        <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className={pill}>
+          {info.wifi ? <><Wifi className="size-4 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold-ink)" />{t("Reception")}</>}
+        </button>
+      </div>
+      <BottomSheet open={sheet === "bill" || sheet === "pay" || sheet === "reception"} onClose={() => setSheet(null)}
+        label={sheet === "pay" ? t("Pay your bill") : sheet === "bill" ? t("Your bill") : t("Reception")}>
+        {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet("pay")} />
+          : sheet === "pay" && info.pay ? <PayPanel pay={info.pay} />
+          : <ReceptionPanel contact={info.contact} />}
       </BottomSheet>
       <WifiPop wifi={info.wifi} open={sheet === "wifi"} onClose={() => setSheet(null)} />
     </>
