@@ -173,8 +173,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FilmHero labelledBy="hero-title" places={places}>
         <div>
           <h1 id="hero-title" className="film-title text-[clamp(1.625rem,min(9.2vw,5.1svh),3.75rem)] lg:text-[clamp(3rem,min(5vw,9svh),5.75rem)]">
-            <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
-            <span className="block">{f(h.hero.titleAccent)}</span>
+            {[...f(h.hero.title).split(" ").reduce<string[]>((rows, w) => {
+              // "A villa / to come / home to": two words a line, each line rising in after the one above it.
+              const last = rows.at(-1);
+              if (last && last.split(" ").length < 2) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w);
+              return rows;
+            }, []), f(h.hero.titleAccent)].map((line, i) => (
+              <span key={i} className="film-line block overflow-hidden"><span style={{ animationDelay: `${0.15 + i * 0.18}s` }}>{line}</span></span>
+            ))}
           </h1>
           {bw.enabled ? (
             <>

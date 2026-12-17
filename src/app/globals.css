@@ -927,6 +927,9 @@ html[data-staff].dark {
 /* The opening title: strong wide capitals, then one soft slanted line in amber. */
 .film-title { font-family: var(--font-display), var(--font-body), system-ui, sans-serif; font-weight: 600; text-transform: uppercase; line-height: 1.14; letter-spacing: 0.03em; }
 :is(html:lang(zh), :lang(zh)) .film-title { letter-spacing: 0; line-height: 1.12; }
+.film-line > span { display: inline-block; animation: film-line 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@keyframes film-line { from { transform: translateY(105%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .film-line > span { animation: none; } }
 .film-hint-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: film-dot 2.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .film-hint-dot { animation: none; } }
 @keyframes film-dot { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55); } 70%, 100% { box-shadow: 0 0 0 12px rgb(255 255 255 / 0); } }
