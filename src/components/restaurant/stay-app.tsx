@@ -129,14 +129,14 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   return (
     <>
       <RoomCard photos={info.photos} title={info.room ? place : info.types || info.hotel} onPhotos={setViewing}>
-        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-white/70">
-          <span className={cn("size-1.5 rounded-full", state ? state.dot : inHouse ? "bg-emerald-400" : "bg-white/40")} />{state ? t(state.label) : inHouse ? t("Staying now") : out ? t("Checked out") : t("Your stay")}
+        <p className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-(--vr-muted)">
+          <span className={cn("size-1.5 rounded-full", state ? state.dot : inHouse ? "bg-emerald-400" : "bg-(--vr-muted)/50")} />{state ? t(state.label) : inHouse ? t("Staying now") : out ? t("Checked out") : t("Your stay")}
         </p>
-        <h1 className="mt-1 text-[17px] font-semibold leading-tight lining-nums">
-          {hello} <span className="text-(--vr-gold)">{name}</span>
+        <h1 className="mt-1 font-display text-[30px] font-semibold leading-[1.05] tracking-[-0.02em] lining-nums">
+          {hello} <span className="text-(--vr-gold-ink)">{name}</span>
         </h1>
-        {where && <p className="mt-1 text-[13px] font-medium text-white/85">{where}</p>}
-        <p className="mt-0.5 text-[12px] leading-snug text-white/60">{when}</p>
+        {where && <p className="mt-1 text-[13px] font-medium text-(--vr-muted)">{where}</p>}
+        <p className="mt-0.5 text-[12px] leading-snug text-(--vr-muted)">{when}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           {"href" in primary

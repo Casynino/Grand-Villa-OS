@@ -14,6 +14,7 @@ const catalog: Catalog = {
   "Your order, {n} item": "您的订单，共 {n} 项",
   "Your order, {n} items": "您的订单，共 {n} 项",
   "Welcome": "欢迎",
+  "Hi, {name}": "{name}，您好",
   "Restaurant order": "餐厅订单",
   "Adding to #{number}": "加点到 #{number}",
   "Meeting room {room}": "会议室 {room}",

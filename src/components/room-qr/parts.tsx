@@ -22,18 +22,26 @@ export const goldButton =
   "inline-flex h-9 max-w-full items-center justify-center gap-1.5 rounded-full bg-(--vr-gold) px-4 text-[13px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
 export const goldDot = "order-last shrink-0";
 
-/** The opening every state of the page has: a rounded card — the room's photo on top (tap it to see them all), the words on a night-blue foot. */
+/** The opening every state of the page has: a warm welcome in words, then the room's photos as small cards to tap. */
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
+  const shown = photos.slice(0, 3);
   return (
-    <section aria-label={title} className="mx-auto mt-3 w-full max-w-xl overflow-hidden rounded-[18px] bg-(--vr-dark) text-white">
-      {photos[0] && (
-        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative block aspect-[16/8] w-full overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold)">
-          <Photo src={photos[0]} alt={title} eager sizes="(min-width: 640px) 576px, 100vw" />
-          {photos.length > 1 && <span aria-hidden className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11.5px] font-medium tabular-nums backdrop-blur-sm">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
-        </button>
+    <section aria-label={title} className="mx-auto w-full max-w-xl pt-2">
+      {children}
+      {shown.length > 0 && (
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {shown.map((src, i) => (
+            <button key={src + i} type="button" onClick={() => onPhotos(i)} aria-label={t("{title} — see the photos", { title })}
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-(--vr-line) shadow-[0_10px_24px_-18px_rgba(11,18,36,0.6)] focus-visible:outline-2 focus-visible:outline-(--vr-gold)">
+              <Photo src={src} alt={i === 0 ? title : ""} eager={i === 0} sizes="(min-width: 640px) 190px, 32vw" />
+              {i === shown.length - 1 && photos.length > shown.length && (
+                <span className="absolute inset-0 grid place-items-center bg-black/45 text-[13px] font-semibold text-white">+{photos.length - shown.length}</span>
+              )}
+            </button>
+          ))}
+        </div>
       )}
-      <div className="px-4 pb-4 pt-3">{children}</div>
     </section>
   );
 }
