@@ -56,7 +56,7 @@ export default async function ExperiencesPage({ params }: PageProps<"/[lang]/exp
             <div className="grid gap-12 md:gap-20 lg:gap-28">
               {list.map((x) => (
                 <article key={x.title} className="min-w-0">
-                  <MediaFrame src={x.image.src} alt={x.image.alt} ratio="4/3" ratioSm={x.ratio} preload={x === items[0]} sizes="(min-width: 768px) 34rem, 100vw" className="overflow-hidden rounded-[6px]" />
+                  <MediaFrame src={x.image.src} alt={x.image.alt} ratio="4/3" ratioSm={x.ratio} preload={x === items[0]} sizes="(min-width: 768px) 34rem, 100vw" className="overflow-hidden rounded-[16px]" />
                   <p className="mt-5 text-[15px] text-pub-eyebrow">{x.when}{x.fact && <span className="text-pub-muted"> · {x.fact}</span>}</p>
                   <h2 className={cn(typeScale.heading, "mt-1.5")}>{x.title}</h2>
                   <p className={cn(typeScale.body, "mt-2 max-w-[28rem] text-pub-muted")}>{x.body}</p>
@@ -68,7 +68,7 @@ export default async function ExperiencesPage({ params }: PageProps<"/[lang]/exp
         ))}
       </div>
       <PageEnd id="experiences-cta" title={t.rich("Your room <accent>is waiting.</accent>", { accent: (chunks) => <span className="text-pub-eyebrow">{chunks}</span> })} body={t("Choose your dates to see live prices for every room type.")}>
-        <LinkButton href="/book">{t("Check availability")}</LinkButton>
+        <LinkButton href="/book">{t("Find your room")}</LinkButton>
       </PageEnd>
     </div>
   );

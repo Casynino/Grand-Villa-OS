@@ -6,7 +6,7 @@ import sharp from "sharp";
  * card per kind: night ink with the crest, one title and one line, and a photo filling the right side edge to edge.
  */
 const KINDS = {
-  hotel: { title: "A villa to come home to.", line: "22 rooms, a restaurant and a bar in Makumbusho, Dar es Salaam.", photo: "/film/home-l.jpg" },
+  hotel: { title: "Karibu. Your home in Dar es Salaam.", line: "22 rooms, a restaurant and a bar in Makumbusho, Dar es Salaam.", photo: "/film/home-l.jpg" },
   book: { title: "Book your stay.", line: "Choose your dates and see live rooms and prices.", photo: "/images/hotel/blue-bed.webp" },
   menu: { title: "Our menu.", line: "Swahili, Indian and international dishes. Eat here or order.", photo: "/images/menu/house/breakfast.webp" },
 } as const;

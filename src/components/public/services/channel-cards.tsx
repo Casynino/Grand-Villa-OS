@@ -26,7 +26,7 @@ export async function ChannelCards({ channels, className }: { channels: Channel[
             href={c.href}
             {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             data-spotlight="border"
-            className="pub-glass group flex min-h-16 items-center gap-4 rounded-[3px] px-4 py-3 text-pub-fg transition-[translate,background-color] duration-300 ease-pub hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-5 sm:py-4"
+            className="pub-glass group flex min-h-16 items-center gap-4 rounded-[14px] px-4 py-3 text-pub-fg transition-[translate,background-color] duration-300 ease-pub hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-5 sm:py-4"
           >
             <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/45 text-gold">
               <c.icon className="size-[18px]" strokeWidth={1.5} />

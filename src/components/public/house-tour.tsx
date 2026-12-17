@@ -43,10 +43,10 @@ export function HouseTour({ title, id, stops }: { title: string; id: string; sto
       <div className="grid gap-12 lg:gap-28">
         {stops.map((x, i) => (
           <div key={x.key} id={`house-${x.key}`} data-at={i} ref={(el) => { parts.current[i] = el; }} className="scroll-mt-[calc(var(--pub-header-h)+1.5rem)]">
-            <MediaFrame src={x.photos[0].src} alt={x.photos[0].alt} ratio="4/3" ratioLg="16/10" sizes="(min-width: 1024px) 45rem, 100vw" className="overflow-hidden rounded-[6px]" />
+            <MediaFrame src={x.photos[0].src} alt={x.photos[0].alt} ratio="4/3" ratioLg="16/10" sizes="(min-width: 1024px) 45rem, 100vw" className="overflow-hidden rounded-[16px]" />
             {x.photos[1] && (
               <div className={cn("mt-4 hidden gap-4 lg:grid", i % 2 ? "grid-cols-[1.5fr_1fr]" : "grid-cols-[1fr_1.5fr]")}>
-                {x.photos.slice(1, 3).map((p) => <MediaFrame key={p.src} src={p.src} alt={p.alt} ratio="auto" sizes="26rem" className="h-60 overflow-hidden rounded-[6px]" />)}
+                {x.photos.slice(1, 3).map((p) => <MediaFrame key={p.src} src={p.src} alt={p.alt} ratio="auto" sizes="26rem" className="h-60 overflow-hidden rounded-[16px]" />)}
               </div>
             )}
             <h3 className={cn(typeScale.subheading, "mt-4 lg:sr-only")}>{x.name}</h3>

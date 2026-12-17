@@ -16,7 +16,7 @@ export function IllustrativeTag({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "pointer-events-none inline-flex items-center rounded-[3px] bg-black/55 px-2.5 py-1 text-[13px] font-medium leading-none text-white/85 backdrop-blur-sm",
+        "pointer-events-none inline-flex items-center rounded-[14px] bg-black/55 px-2.5 py-1 text-[13px] font-medium leading-none text-white/85 backdrop-blur-sm",
         className,
       )}
     >
@@ -25,7 +25,7 @@ export function IllustrativeTag({ className }: { className?: string }) {
   );
 }
 
-const ROUNDED = { none: "", soft: "rounded-[4px]", lg: "rounded-[4px]" } as const;
+const ROUNDED = { none: "", soft: "rounded-[14px]", lg: "rounded-[14px]" } as const;
 
 const OVERLAY = {
   none: "",

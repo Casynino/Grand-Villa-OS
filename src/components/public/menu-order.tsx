@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, BedDouble, Check, Loader2, Lock, MapPin, Minus, Phone, Plus, ShoppingBag, Smartphone, Trash2, UserRound, UtensilsCrossed, X } from "lucide-react";
+import { BedDouble, Check, Loader2, Lock, MapPin, Minus, Phone, Plus, ShoppingBag, Smartphone, Trash2, UserRound, UtensilsCrossed } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { identifyCustomerAction, placeOnlineOrderAction } from "@/app/order/actions";
 import { phoneLabel, rememberAddress, useWho, useWhoForm, whoForOrder, type Who } from "@/components/restaurant/who";
 import { NetworkMarks } from "@/components/payments/networks";
 import { buttonClass } from "./kit/button";
+import { SHEET, SheetClose, SheetHandle } from "./kit/sheet";
 import { field, typeScale } from "./kit/tokens";
 import { RequestPicker } from "@/components/ordering/request-picker";
 import { useT } from "@/i18n/client";
@@ -17,20 +18,6 @@ import { msg } from "@/i18n/msg";
 const n = (v: number) => v.toLocaleString("en-US");
 /** A Tanzanian mobile-money number (0712 345 678, +255 712 345 678…) — the server checks it again. */
 const payPhoneOk = (p: string) => /^(?:\+?255|0)?[67]\d{8}$/.test(p.replace(/[\s-]/g, ""));
-
-/**
- * The menu's sheets (a dish, your order, who is ordering): a bottom sheet on phones, a centred
- * card from 640px, on the page's paper tone (white in the light theme, warm dark in the dark one).
- * Put data-tone="paper" on the dialog with it.
- */
-export const SHEET =
-  "m-auto w-full overflow-hidden border-0 bg-pub-raised p-0 text-pub-fg shadow-[0_40px_120px_-30px_rgb(0_0_0/0.75)] backdrop:bg-[#080c15]/75 backdrop:backdrop-blur-[3px] " +
-  "max-sm:mb-0 max-sm:mt-auto max-sm:max-w-none max-sm:rounded-t-[10px] sm:rounded-[3px] " +
-  "open:animate-in open:fade-in-0 max-sm:open:slide-in-from-bottom-10 sm:open:zoom-in-95 motion-reduce:open:animate-none";
-
-/** The round close button of a sheet. */
-export const SHEET_CLOSE =
-  "grid size-11 shrink-0 place-items-center rounded-full border border-pub-line text-pub-fg transition-colors duration-200 hover:border-pub-fg/50 hover:bg-pub-fg/[0.04] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none";
 
 /** A line in the order: one menu item (one size of a drink), as the menu shows it. */
 export type OrderLine = { id: string; name: string; price: number; qty: number; image: string | null };
@@ -44,7 +31,7 @@ const KINDS: { v: Kind; label: string; hint: string; icon: typeof UtensilsCrosse
 /** One side of a two-way choice (Eat here / Take out, Pay after / Pay now): a hairline tile, gold when chosen. */
 const choice = (on: boolean) =>
   cn(
-    "relative flex min-h-[4.25rem] flex-col items-start justify-center gap-1 rounded-[3px] border px-3.5 py-3 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+    "relative flex min-h-[4.25rem] flex-col items-start justify-center gap-1 rounded-[14px] border px-3.5 py-3 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
     on ? "border-gold bg-gold/[0.08] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-pub-line hover:border-pub-fg/40",
   );
 
@@ -195,27 +182,25 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
     <dialog ref={ref} aria-labelledby="order-title" data-tone="paper" onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget && !pending) ref.current?.close(); }}
       className={cn(SHEET, "max-w-[36rem]")}>
       <div className="flex max-h-[92dvh] flex-col">
-        <header className="flex items-center justify-between gap-3 border-b border-pub-line px-5 py-4 sm:px-7 sm:py-5">
-          <div className="min-w-0">
-            <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Restaurant & bar")}</p>
-            <h2 id="order-title" className="mt-2 font-display text-[1.75rem] font-medium leading-none">{t("Your order")}</h2>
-          </div>
-          <button type="button" onClick={() => ref.current?.close()} aria-label={t("Close")} className={SHEET_CLOSE}><X className="size-5" strokeWidth={1.6} aria-hidden="true" /></button>
+        <SheetHandle />
+        <header className="flex items-center justify-between gap-3 px-5 pb-3 pt-5 sm:px-7 sm:pt-7">
+          <h2 id="order-title" className="font-display text-2xl font-semibold leading-none">{t("Your order")}</h2>
+          <SheetClose onClick={() => ref.current?.close()} className="-mb-2" />
         </header>
 
-        <div className="space-y-7 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">
+        <div className="space-y-7 overflow-y-auto overscroll-contain px-5 pb-6 sm:px-7">
           {/* What they ordered */}
           <div>
-            <ul className="border-t border-pub-line">
+            <ul>
               {order.lines.map((l) => (
-                <li key={l.id} className="flex items-center gap-3.5 border-b border-pub-line py-3">
+                <li key={l.id} className="flex items-center gap-3.5 border-b border-pub-line py-3 first:pt-1">
                   {l.image
                     // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={l.image} alt="" className="size-12 shrink-0 rounded-[3px] object-cover" />
-                    : <span className="grid size-12 shrink-0 place-items-center rounded-[3px] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
+                    ? <img src={l.image} alt="" className="size-16 shrink-0 rounded-[14px] object-cover" />
+                    : <span className="grid size-16 shrink-0 place-items-center rounded-[14px] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="line-clamp-2 font-display text-[1.125rem] leading-tight">{l.name}</span>
-                    <span className="mt-0.5 block text-xs tabular-nums text-pub-muted">{t("{price} each · {total}", { price: `TZS ${n(l.price)}`, total: `TZS ${n(l.price * l.qty)}` })}</span>
+                    <span className="mt-0.5 block text-xs tabular-nums text-pub-muted">{l.qty > 1 ? t("{price} each · {total}", { price: `TZS ${n(l.price)}`, total: `TZS ${n(l.price * l.qty)}` }) : `TZS ${n(l.price)}`}</span>
                   </span>
                   <AddControl qty={l.qty} name={l.name} size="sm" onChange={(q) => order.setQty(l.id, q)} />
                 </li>
@@ -231,7 +216,7 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
           <div>
             <p className={field.label}>{t("Ordering as")}</p>
             {who ? (
-              <div className="flex items-center gap-3 rounded-[3px] border border-pub-line p-3">
+              <div className="flex items-center gap-3 rounded-[14px] border border-pub-line p-3">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{who.name.charAt(0).toUpperCase()}</span>
                 <span className="min-w-0 flex-1 leading-tight">
                   <span className="block truncate font-medium">{who.name}</span>
@@ -240,7 +225,7 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
                 <button type="button" onClick={order.askWho} className={buttonClass({ variant: "secondary", size: "sm", className: "px-4" })}>{t("Change")}</button>
               </div>
             ) : (
-              <button type="button" onClick={order.askWho} className="flex w-full items-center gap-3 rounded-[3px] border border-dashed border-pub-fg/30 p-3 text-left transition-colors duration-200 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
+              <button type="button" onClick={order.askWho} className="flex w-full items-center gap-3 rounded-[14px] border border-dashed border-pub-fg/30 p-3 text-left transition-colors duration-200 hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] text-gold"><UserRound className="size-5" strokeWidth={1.6} aria-hidden="true" /></span>
                 <span className="font-medium">{t("Add your name and number")}</span>
               </button>
@@ -302,7 +287,7 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
               )}
             </div>
           ) : takeOut ? (
-            <p role="note" className="rounded-[3px] border border-gold/40 bg-gold/[0.08] px-4 py-3 text-sm leading-relaxed">{t("Take out is paid first by mobile money, which is not available right now — choose Eat here, or call us.")}</p>
+            <p role="note" className="rounded-[14px] border border-gold/40 bg-gold/[0.08] px-4 py-3 text-sm leading-relaxed">{t("Take out is paid first by mobile money, which is not available right now — choose Eat here, or call us.")}</p>
           ) : null}
 
           {/* Requests to tick (the kitchen reads them in its own language), then their own words — kept as typed. */}
@@ -317,12 +302,12 @@ export function OrderDrawer({ open, order, onClose, online }: { open: boolean; o
             <p className="flex items-start gap-3"><Smartphone className="mt-0.5 size-4 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" />{takeOut ? t("Paid first by mobile money — once it is paid, your order starts and we bring it to you.") : payNow ? t("Paid now by mobile money — your order starts as soon as it is paid.") : t("Pay after your meal. Order more any time.")}</p>
             <p className="flex items-start gap-3"><BedDouble className="mt-0.5 size-4 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" />{t("Staying with us? Scan the QR card in your room to order to your room bill.")}</p>
           </div>
-          {error && <p role="alert" className="rounded-[3px] border border-pub-error/30 bg-pub-error/[0.08] px-4 py-3 text-sm text-pub-error">{error} {t("Your order was not sent — please try again.")}</p>}
+          {error && <p role="alert" className="rounded-[14px] border border-pub-error/30 bg-pub-error/[0.08] px-4 py-3 text-sm text-pub-error">{error} {t("Your order was not sent — please try again.")}</p>}
         </div>
 
         <footer className="border-t border-pub-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-7">
           <button type="button" disabled={pending || order.count === 0 || !who || (takeOut && !addressOk) || !payReady} onClick={submit}
-            className={buttonClass({ variant: "primary", full: true, className: "h-auto min-h-10 whitespace-normal px-5 py-2.5 text-center leading-snug tabular-nums" })}>
+            className={buttonClass({ variant: "primary", full: true, className: "h-auto whitespace-normal py-2.5 text-center leading-snug tabular-nums" })}>
             {pending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : payNow ? <Lock className="size-4" strokeWidth={2} aria-hidden="true" /> : <Check className="size-4" strokeWidth={2.25} aria-hidden="true" />}{payNow ? t("Pay {amount} now", { amount: `TZS ${n(order.subtotal)}` }) : t("Send my order · {amount}", { amount: `TZS ${n(order.subtotal)}` })}
           </button>
           <p className="mt-2.5 text-center text-xs text-pub-muted">{payNow ? t("Check your phone for the payment request — then follow your order on the next page.") : t("It goes straight to our kitchen and bar — you can follow it on the next page.")}</p>
@@ -362,15 +347,22 @@ function WhoForm({ order, onClose }: { order: MenuOrder; onClose: () => void }) 
   const f = useWhoForm(order.who, lookup);
   const item = order.askingFor;
   return (
-    <form className="max-h-[92dvh] overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8 sm:pt-7" onSubmit={(e) => { e.preventDefault(); if (f.result) order.confirmWho(f.result); }}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Restaurant & bar")}</p>
-          <h2 id="who-title" className="mt-2 font-display text-[1.75rem] font-medium leading-none">{t("Who is ordering?")}</h2>
+    <form className="max-h-[92dvh] overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 sm:pb-8 sm:pt-7" onSubmit={(e) => { e.preventDefault(); if (f.result) order.confirmWho(f.result); }}>
+      <SheetHandle />
+      {/* What they are ordering beside the question, like a shop's bag. */}
+      <div className="mt-5 flex items-start gap-4 sm:mt-0">
+        {item && (item.image
+          // eslint-disable-next-line @next/next/no-img-element
+          ? <img src={item.image} alt="" className="size-[5.5rem] shrink-0 rounded-[18px] object-cover" />
+          : <span className="grid size-[5.5rem] shrink-0 place-items-center rounded-[18px] bg-pub-fg/[0.06]"><UtensilsCrossed className="size-6 text-pub-faint" strokeWidth={1.4} aria-hidden="true" /></span>)}
+        <div className="min-w-0 flex-1 self-center">
+          <h2 id="who-title" className="font-display text-[1.375rem] font-semibold leading-tight text-balance">{t("Who is ordering?")}</h2>
+          {item
+            ? <p className="mt-1.5 text-[15px] leading-snug text-pub-muted">{item.name}<span className="mt-0.5 block tabular-nums text-pub-fg">TZS {n(item.price)}</span></p>
+            : <p className="mt-1.5 text-[15px] leading-snug text-pub-muted">{t("Asked once on this device · used only for your orders and bill")}</p>}
         </div>
-        <button type="button" onClick={onClose} aria-label={t("Close")} className={SHEET_CLOSE}><X className="size-5" strokeWidth={1.6} aria-hidden="true" /></button>
+        <SheetClose onClick={onClose} />
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-pub-muted">{t("Your number and name — so we know whose order it is, and can tell you when it is ready.")}</p>
 
       <label className="mt-6 block"><span className={field.label}>{t("Phone (WhatsApp)")}</span>
         <span className="relative block">
@@ -384,7 +376,7 @@ function WhoForm({ order, onClose }: { order: MenuOrder; onClose: () => void }) 
       </label>
 
       {f.step === "known" && (
-        <div className="mt-3 flex items-center gap-3 rounded-[3px] border border-pub-line bg-pub-fg/[0.03] p-3">
+        <div className="mt-3 flex items-center gap-3 rounded-[14px] border border-pub-line bg-pub-fg/[0.03] p-3">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{f.knownName!.charAt(0).toUpperCase()}</span>
           <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{f.knownName}</span></span>
           <button type="button" onClick={f.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>
@@ -395,19 +387,10 @@ function WhoForm({ order, onClose }: { order: MenuOrder; onClose: () => void }) 
           <input value={f.name} onChange={(e) => f.setName(e.target.value)} autoComplete="name" autoCapitalize="words" placeholder={t("e.g. {example}", { example: "Asha" })} autoFocus maxLength={80} className={field.input} /></label>
       )}
 
-      {item && (
-        <p className="mt-5 flex items-center gap-3 text-sm text-pub-muted">
-          {item.image
-            // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={item.image} alt="" className="size-10 shrink-0 rounded-[3px] object-cover" />
-            : <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-pub-fg/[0.05]"><UtensilsCrossed className="size-4 text-pub-faint" aria-hidden="true" /></span>}
-          <span>{t.rich("Then <b>{name}</b> goes in your order.", { b: (c) => <strong className="font-medium text-pub-fg">{c}</strong> }, { name: item.name })}</span>
-        </p>
-      )}
       <button type="submit" disabled={!f.result} className={buttonClass({ variant: "primary", full: true, className: "mt-6" })}>
-        {f.step === "checking" ? <><Loader2 className="size-4 animate-spin" aria-hidden="true" />{t("Checking…")}</> : <>{t("Continue")}<ArrowRight className="size-4" strokeWidth={1.8} aria-hidden="true" /></>}
+        {f.step === "checking" ? <><Loader2 className="size-4 animate-spin" aria-hidden="true" />{t("Checking…")}</> : t("Continue")}
       </button>
-      <p className="mt-3 text-center text-xs text-pub-muted">{t("Asked once on this device · used only for your orders and bill")}</p>
+      {item && <p className="mt-3 text-center text-[13px] text-pub-muted">{t("Asked once on this device · used only for your orders and bill")}</p>}
     </form>
   );
 }

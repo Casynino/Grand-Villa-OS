@@ -39,7 +39,7 @@ export default async function BarPage({ params }: PageProps<"/[lang]/bar">) {
         <p className={cn(typeScale.lede, "text-pub-muted")}>{p.intro}</p>
       </PageTop>
       <div className={cn(containers.page, "grid gap-4 lg:grid-cols-12 lg:gap-12")}>
-        <MediaFrame {...shot("bar-counter")} ratio="4/3" ratioLg="auto" preload focal="50% 62%" sizes="(min-width: 1024px) 42rem, 100vw" className="overflow-hidden rounded-[6px] lg:col-span-7 lg:h-[26rem]" />
+        <MediaFrame {...shot("bar-counter")} ratio="4/3" ratioLg="auto" preload focal="50% 62%" sizes="(min-width: 1024px) 42rem, 100vw" className="overflow-hidden rounded-[16px] lg:col-span-7 lg:h-[26rem]" />
         {p.points.length > 0 && (
           <ul className="grid content-center gap-6 pt-3 lg:col-span-5 lg:gap-8 lg:pt-0">
             {p.points.map((x) => (

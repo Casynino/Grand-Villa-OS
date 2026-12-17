@@ -24,7 +24,7 @@ export function HeroPanel({ title, rows, className }: { title: string; rows: Hud
   const timed = rows.filter((r) => r.value);
   if (!timed.length) return null;
   return (
-    <div className={cn("w-full max-w-sm rounded-[4px] border border-pub-line bg-[color-mix(in_oklab,var(--pub-tone)_5%,transparent)] p-5 text-pub-fg", className)}>
+    <div className={cn("w-full max-w-sm rounded-[14px] border border-pub-line bg-[color-mix(in_oklab,var(--pub-tone)_5%,transparent)] p-5 text-pub-fg", className)}>
       <p className="font-semibold">{title}</p>
       <dl className="mt-2 space-y-1.5 text-[15px] text-pub-muted">
         {timed.map((r) => (

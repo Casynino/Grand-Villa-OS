@@ -36,7 +36,7 @@ export default async function RestaurantPage({ params }: PageProps<"/[lang]/rest
   const [c, s, cats] = await Promise.all([getSiteContent(), getSettings(), publicMenu()]);
   const p = c.pages.restaurant;
   const sections = buildMenuSections(cats, mediaUrl);
-  const frame = "overflow-hidden rounded-[6px]";
+  const frame = "overflow-hidden rounded-[16px]";
   return (
     <div data-house="dining" data-tone="paper">
       <PageTop id="restaurant-title" title={p.title}>

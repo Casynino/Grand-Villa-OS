@@ -47,12 +47,12 @@ export function ContactForm({ action, defaultSubject, meeting = true }: { action
       {/* Always in the page (a live region must exist before it speaks); empty, it gives its row gap back. */}
       <div id="contact-status" ref={statusRef} tabIndex={-1} className="scroll-mt-header outline-none empty:-mb-5 sm:col-span-2" aria-live="polite">
         {state?.ok && (
-          <p className="flex items-start gap-3 rounded-[3px] border border-gold/45 bg-gold/[0.08] p-4 text-[15px] leading-snug text-pub-fg">
+          <p className="flex items-start gap-3 rounded-[14px] border border-gold/45 bg-gold/[0.08] p-4 text-[15px] leading-snug text-pub-fg">
             <CircleCheck className="mt-0.5 size-5 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" /> {state.message}
           </p>
         )}
         {state && !state.ok && (
-          <p role="alert" className="flex items-start gap-3 rounded-[3px] border border-pub-error/35 bg-pub-error/[0.08] p-4 text-[15px] leading-snug text-pub-error">
+          <p role="alert" className="flex items-start gap-3 rounded-[14px] border border-pub-error/35 bg-pub-error/[0.08] p-4 text-[15px] leading-snug text-pub-error">
             <CircleAlert className="mt-0.5 size-5 shrink-0" strokeWidth={1.6} aria-hidden="true" /> {state.error}
           </p>
         )}

@@ -22,7 +22,7 @@ export function RequestPicker({ value, onChange, tone = "vr", className }: {
         return (
           <li key={r.code}>
             <button type="button" aria-pressed={on} onClick={() => toggle(r.code)}
-              className={cn("inline-flex min-h-8 items-center gap-1 rounded-[3px] px-3 py-1 text-[12.5px] font-medium leading-tight ring-1 transition motion-reduce:transition-none",
+              className={cn("inline-flex min-h-8 items-center gap-1 rounded-[14px] px-3 py-1 text-[12.5px] font-medium leading-tight ring-1 transition motion-reduce:transition-none",
                 tone === "vr"
                   ? on ? "bg-(--vr-dark) text-white ring-(--vr-dark)" : "bg-white text-(--vr-ink)/80 ring-(--vr-line) hover:ring-(--vr-gold)"
                   : on ? "bg-pub-fg text-pub-raised ring-pub-fg" : "bg-pub-field text-pub-fg ring-pub-line hover:ring-gold",

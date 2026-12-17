@@ -151,7 +151,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 {t("Get directions")}<span className="sr-only"> {t("(opens Google Maps)")}</span>
               </LinkButton>
             </Actions>
-          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[4px]">
+          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[14px]">
             <Image src="/images/hotel/street.webp" alt="" fill sizes="(min-width: 1024px) 30rem, 100vw" className="object-cover" />
             <iframe
             src={mapEmbed(settings.hotelName)}

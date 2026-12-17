@@ -73,7 +73,7 @@ export function Landing({ landing, explore, hero, imagesOf, last, stay, onDates,
               ) : (
                 <div ref={bar}>
                   <Actions className="mt-8">
-                    <button type="button" onClick={onDates} className={buttonClass({ size: "md" })}>{t("Check availability")}</button>
+                    <button type="button" onClick={onDates} className={buttonClass({ size: "md" })}>{t("Find your room")}</button>
                     <TextLink href="#rooms" icon="arrow">{t("Explore rooms")}</TextLink>
                   </Actions>
                 </div>

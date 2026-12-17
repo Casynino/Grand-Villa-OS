@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, Minus, Plus, X } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import { addDays, isBusinessDate } from "@/lib/time/business-date";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/client";
-import { buttonClass, lineLink } from "../kit/button";
-import { field, typeScale } from "../kit/tokens";
+import { buttonClass, filmPill } from "../kit/button";
+import { SHEET, SheetClose, SheetHandle } from "@/components/public/kit/sheet";
+import { field } from "../kit/tokens";
 import { useBackToClose } from "../use-back-to-close";
 
 /**
@@ -69,7 +70,7 @@ function Stepper({
   tone?: "sheet" | "bar";
 }) {
   const btn = cn(
-    "grid size-11 place-items-center rounded-[3px] border transition-colors duration-200 disabled:opacity-30 motion-reduce:transition-none",
+    "grid size-11 place-items-center rounded-full border transition-colors duration-200 disabled:opacity-30 motion-reduce:transition-none",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
     tone === "bar" ? "border-white/20 hover:border-gold" : "border-pub-line hover:border-pub-fg/50",
   );
@@ -126,9 +127,9 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
       action="/book"
       method="get"
       role="search"
-      aria-label={t("Check availability")}
+      aria-label={t("Find your room")}
       className={cn(
-        "grid grid-cols-[1fr_1fr_1fr_1.1fr_auto] items-stretch rounded-md border border-pub-line bg-pub-raised text-pub-fg",
+        "grid grid-cols-[1fr_1fr_1fr_1.1fr_auto] items-stretch rounded-[20px] border border-pub-line bg-pub-raised text-pub-fg",
         className,
       )}
     >
@@ -166,7 +167,7 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
             id={`${id}-gp`}
             role="group"
             aria-label={t("Guests")}
-            className="absolute bottom-full left-0 z-30 mb-3 w-72 rounded-md border border-pub-line bg-pub-raised p-4 text-pub-fg shadow-[0_16px_40px_-16px_rgb(20_28_47/0.35)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
+            className="absolute bottom-full left-0 z-30 mb-3 w-72 rounded-[20px] border border-pub-line bg-pub-raised p-4 text-pub-fg shadow-[0_16px_40px_-16px_rgb(20_28_47/0.35)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-200"
           >
             <Stepper label={t("Adults")} fewer={t("Fewer adults")} more={t("More adults")} value={s.adults} onChange={s.setAdults} min={LIMITS.adults[0]} max={LIMITS.adults[1]} />
             <Stepper label={t("Children")} fewer={t("Fewer children")} more={t("More children")} value={s.kids} onChange={s.setKids} min={LIMITS.children[0]} max={LIMITS.children[1]} />
@@ -191,9 +192,8 @@ export function HeroBookingBar({ className, submitLabel, ...search }: StaySearch
         </select>
       </div>
 
-      <button type="submit" className={buttonClass({ className: "mx-3 self-center" })}>
-        {submitLabel ? t(submitLabel) : t("Check availability")}
-        <ArrowRight className="size-3.5 transition-transform duration-300 ease-pub group-hover/btn:translate-x-0.5 motion-reduce:transition-none" strokeWidth={1.6} aria-hidden="true" />
+      <button type="submit" className={buttonClass({ full: true, className: "mx-2.5 min-h-12 w-auto self-center" })}>
+        {submitLabel ? t(submitLabel) : t("Find your room")}
       </button>
     </form>
   );
@@ -248,9 +248,9 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
           e.preventDefault();
           open();
         }}
-        className={cn(lineLink, className)}
+        className={cn(filmPill, className)}
       >
-        <span className="inline-flex items-center gap-2.5">{t(label)} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span>
+        {t(label)}
       </a>
 
       <dialog
@@ -265,29 +265,15 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
           if (e.target === e.currentTarget) e.currentTarget.close();
         }}
         className={cn(
-          "fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92svh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-lg border-t border-pub-line bg-[var(--pub-paper)] p-0 text-pub-fg",
-          "shadow-[0_-30px_80px_-20px_rgb(0_0_0/0.85)] backdrop:bg-black/65",
-          "sm:bottom-6 sm:mx-auto sm:max-w-lg sm:rounded-lg sm:border",
-          "open:motion-safe:animate-in open:motion-safe:fade-in open:motion-safe:slide-in-from-bottom-6 open:motion-safe:duration-300",
+          SHEET,
+          "max-h-[92svh] overflow-y-auto overscroll-contain sm:max-w-lg",
         )}
       >
-        <div className="px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 sm:px-7 sm:pb-7 sm:pt-6">
-          <span aria-hidden="true" className="mx-auto block h-1 w-10 rounded-full bg-pub-line sm:hidden" />
-          <div className="mt-3 flex items-start justify-between gap-4 sm:mt-0">
-            <div>
-              <p className={cn(typeScale.eyebrow, "text-pub-eyebrow")}>{t("Book direct")}</p>
-              <h2 id={`${id}-title`} className={cn(typeScale.subheading, "mt-3")}>
-                {t("Check availability")}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => ref.current?.close()}
-              aria-label={t("Close")}
-              className="-mr-1 grid size-11 shrink-0 place-items-center rounded-full border border-pub-line text-pub-fg transition-colors duration-200 hover:border-pub-fg/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none"
-            >
-              <X className="size-4" strokeWidth={1.6} aria-hidden="true" />
-            </button>
+        <div className="px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-7 sm:pb-7 sm:pt-6">
+          <SheetHandle />
+          <div className="mt-5 flex items-center justify-between gap-4 sm:mt-0">
+            <h2 id={`${id}-title`} className="font-display text-2xl font-semibold leading-tight">{t("When are you coming?")}</h2>
+            <SheetClose onClick={() => ref.current?.close()} className="-mb-2" />
           </div>
 
           <form action="/book" method="get" role="search" aria-labelledby={`${id}-title`} className="mt-6 grid gap-5">
@@ -351,8 +337,7 @@ export function BookingSheet({ label, className, ...search }: StaySearchProps & 
             </div>
 
             <button type="submit" className={buttonClass({ full: true, className: "mt-1" })}>
-              <span>{t("See available rooms")}</span>
-              <ArrowRight className="size-4" strokeWidth={1.6} aria-hidden="true" />
+              {t("Show me the rooms")}
             </button>
           </form>
         </div>

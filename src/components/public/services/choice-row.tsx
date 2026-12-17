@@ -35,7 +35,7 @@ export function ChoiceRow({
   return (
     <div
       className={cn(
-        "rounded-[3px] border transition-[border-color,background-color,box-shadow] duration-300 motion-reduce:transition-none",
+        "rounded-[14px] border transition-[border-color,background-color,box-shadow] duration-300 motion-reduce:transition-none",
         on
           ? "border-gold/70 bg-gold/[0.08] shadow-[inset_0_1px_0_rgb(237_233_223/0.1),0_0_30px_-12px_rgb(230_175_92/0.75)]"
           : "border-pub-line bg-pub-fg/[0.02] hover:border-pub-fg/30",
@@ -46,7 +46,7 @@ export function ChoiceRow({
         type="button"
         onClick={onSelect}
         {...state}
-        className="flex min-h-14 w-full items-start gap-4 rounded-[3px] px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        className="flex min-h-14 w-full items-start gap-4 rounded-[14px] px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
         {icon && (
           <span

@@ -72,6 +72,8 @@ const catalog: Catalog = {
   "Add {name}": "添加{name}",
   "One less {name}": "{name}减一份",
   "One more {name}": "{name}加一份",
+  "Add to order": "加入订单",
+  "Choose a size": "选择规格",
   "View your order": "查看您的订单",
   "{n} item": "{n} 件",
   "{n} items": "{n} 件",

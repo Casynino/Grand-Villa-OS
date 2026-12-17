@@ -205,7 +205,7 @@ function AvailabilityRow({
             zoom
           />
         ) : (
-          <div className="aspect-[16/9] rounded-[3px] bg-pub-fg/[0.06] sm:aspect-[3/2] lg:aspect-[4/3]" />
+          <div className="aspect-[16/9] rounded-[14px] bg-pub-fg/[0.06] sm:aspect-[3/2] lg:aspect-[4/3]" />
         )}
       </Link>
 
@@ -263,7 +263,7 @@ function AvailabilityRow({
               <span className="block">{choices.length > 1 ? t.plural(o.minRooms, "total for {n} room", "total for {n} rooms") : t("total")}</span>
             </p>
           </div>
-          <Button type="submit" icon="arrow" className="w-full sm:w-auto">
+          <Button type="submit" full className="sm:w-auto">
             {t("Select room")}<span className="sr-only"> {name}</span>
           </Button>
         </form>

@@ -18,7 +18,7 @@ export function ServiceShow({ items }: { items: ServiceItem[] }) {
         {items.map((x, i) => {
           const words = (
             <>
-              <span className="relative block size-[4.75rem] shrink-0 overflow-hidden rounded-[6px] lg:hidden"><Image src={x.image.src} alt="" fill sizes="5rem" className="object-cover" /></span>
+              <span className="relative block size-[4.75rem] shrink-0 overflow-hidden rounded-[16px] lg:hidden"><Image src={x.image.src} alt="" fill sizes="5rem" className="object-cover" /></span>
               <span className="min-w-0 flex-1 lg:flex lg:items-baseline lg:justify-between lg:gap-8">
                 <span className={cn(typeScale.feature, "block transition-opacity duration-300 max-lg:text-[1.1875rem] motion-reduce:transition-none", i !== at && "lg:opacity-55")}>{x.title}</span>
                 {x.body && <span className={cn("mt-1 block text-[15px] leading-relaxed text-pub-muted lg:mt-0 lg:w-[17rem] lg:shrink-0")}>{x.body}</span>}
@@ -35,7 +35,7 @@ export function ServiceShow({ items }: { items: ServiceItem[] }) {
         })}
       </ul>
       <div className="relative hidden lg:block">
-        <div className="sticky top-[calc(var(--pub-header-h)+2rem)] aspect-[4/5] overflow-hidden rounded-[6px]">
+        <div className="sticky top-[calc(var(--pub-header-h)+2rem)] aspect-[4/5] overflow-hidden rounded-[16px]">
           {items.map((x, i) => (
             <Image key={x.title} src={x.image.src} alt={i === at ? x.image.alt : ""} aria-hidden={i !== at} fill sizes="25rem" className={cn("object-cover transition-opacity duration-500 motion-reduce:transition-none", i === at ? "opacity-100" : "opacity-0")} />
           ))}

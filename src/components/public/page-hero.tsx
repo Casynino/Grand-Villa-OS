@@ -67,7 +67,7 @@ export function HeroPicture({ image, mobileImage, alt, focal, focalSm, illustrat
   return (
     <div className={cn("relative min-w-0", className)}>
       <div aria-hidden="true" className="absolute -top-3 right-0 h-16 w-16 translate-x-3 border-r border-t border-pub-eyebrow/70 max-sm:hidden" />
-      <div className={cn("relative overflow-hidden rounded-[4px] aspect-[4/3]", tall ? "sm:aspect-[16/11]" : "sm:aspect-[16/10]")}>
+      <div className={cn("relative overflow-hidden rounded-[14px] aspect-[4/3]", tall ? "sm:aspect-[16/11]" : "sm:aspect-[16/10]")}>
         {mobileImage && <MediaFrame src={mobileImage} alt={alt} ratio="fill" sizes="100vw" preload focal={focal} illustrative={illustrative} className="sm:hidden" />}
         <MediaFrame src={image} alt={alt} ratio="fill" sizes="(min-width: 1024px) 44rem, 100vw" preload={!mobileImage} focal={focal} focalSm={focalSm} illustrative={illustrative} className={mobileImage && "max-sm:hidden"} imgClassName={motionCls.settle} />
       </div>

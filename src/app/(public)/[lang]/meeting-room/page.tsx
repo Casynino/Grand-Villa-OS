@@ -106,7 +106,7 @@ export default async function MeetingRoomPage({ params }: PageProps<"/[lang]/mee
       >
         <Actions className="mt-7 sm:mt-8">
           {room ? (
-            <LinkButton href="#book" icon="arrow">{t("Check availability")}</LinkButton>
+            <LinkButton href="#book" icon="arrow">{t("See free times")}</LinkButton>
           ) : (
             <LinkButton href={contact.href} icon="arrow" {...external}>
               {contact.label}

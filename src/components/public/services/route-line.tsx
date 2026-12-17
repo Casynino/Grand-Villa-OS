@@ -134,7 +134,7 @@ function Distance({ children }: { children: React.ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className="pub-glass inline-flex items-center gap-2 whitespace-nowrap rounded-[3px] px-3.5 py-2 tabular-nums text-[13px] font-medium text-pub-fg"
+      className="pub-glass inline-flex items-center gap-2 whitespace-nowrap rounded-[14px] px-3.5 py-2 tabular-nums text-[13px] font-medium text-pub-fg"
     >
       <span className="size-1.5 rounded-full bg-gold" />
       {children}

@@ -76,7 +76,7 @@ export function RoomGallery({ images, roomName, from = 0 }: { images: LightboxIm
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-[2] grid place-items-center bg-[rgb(9_13_23/0.45)] transition-colors duration-500 group-hover:bg-[rgb(9_13_23/0.3)] motion-reduce:transition-none"
                 >
-                  <span className="pub-glass rounded-[3px] px-4 py-2 text-[13px] font-medium text-white">{t("+ {n} more", { n: more })}</span>
+                  <span className="pub-glass rounded-[14px] px-4 py-2 text-[13px] font-medium text-white">{t("+ {n} more", { n: more })}</span>
                 </span>
               ) : undefined,
             ),

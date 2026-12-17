@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * Buttons with no box (owner, 2026-12-17: no squares around "Book"): words on a line, 44px tall to the finger.
  * primary = the gold line; secondary and glass = a quieter line; text = a quiet link with an arrow.
+ * The button that finishes a form or a pop-up (`full`) is a real one, as on JOVA (owner, 2026-12-17): a filled pill; secondary = an outlined pill.
  */
 export type ButtonVariant = "primary" | "secondary" | "glass" | "text";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -24,6 +25,12 @@ const VARIANT: Record<ButtonVariant, string> = {
   text: "min-h-11 rounded-sm px-0 text-[13px] text-pub-fg hover:text-pub-eyebrow sm:text-sm",
 };
 
+const PILL = "w-full min-h-[3.25rem] rounded-full px-6 text-[15px] active:scale-[0.985] ";
+const FULL: Partial<Record<ButtonVariant, string>> = {
+  primary: PILL + "bg-pub-fg text-[var(--pub-surface)] hover:bg-pub-fg/88",
+  secondary: PILL + "border border-pub-fg/30 text-pub-fg hover:border-pub-fg",
+};
+
 const SIZE: Record<ButtonSize, string> = {
   sm: "text-sm",
   md: "text-[15px]",
@@ -37,13 +44,14 @@ export function buttonClass({
   full = false,
   className,
 }: { variant?: ButtonVariant; size?: ButtonSize; full?: boolean; className?: string } = {}) {
-  return cn(BASE, VARIANT[variant], variant !== "text" && SIZE[size], full && "w-full", className);
+  const pill = full && FULL[variant];
+  return pill ? cn(BASE, pill, className) : cn(BASE, VARIANT[variant], variant !== "text" && SIZE[size], full && "w-full", className);
 }
 
 type Icon = "arrow" | "none" | React.ReactNode;
 
-function Inner({ variant, icon, children }: { variant: ButtonVariant; icon: Icon; children: React.ReactNode }) {
-  const showArrow = icon === "arrow" || (variant === "primary" && icon === "none");
+function Inner({ variant, icon, pill = false, children }: { variant: ButtonVariant; icon: Icon; pill?: boolean; children: React.ReactNode }) {
+  const showArrow = pill ? false : icon === "arrow" || (variant === "primary" && icon === "none");
   const custom = icon !== "arrow" && icon !== "none" ? icon : null;
   return (
     <>
@@ -100,7 +108,7 @@ export function LinkButton({
   children: React.ReactNode;
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children">) {
   const cls = buttonClass({ variant, size, full, className });
-  const inner = <Inner variant={variant} icon={icon ?? (variant === "text" ? "arrow" : "none")}>{children}</Inner>;
+  const inner = <Inner variant={variant} pill={full} icon={icon ?? (variant === "text" ? "arrow" : "none")}>{children}</Inner>;
   if (isExternal(href)) {
     return (
       <a href={href} className={cls} {...rest}>
@@ -140,10 +148,13 @@ export function Button({
 } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">) {
   return (
     <button type={type} className={buttonClass({ variant, size, full, className })} {...rest}>
-      <Inner variant={variant} icon={icon}>{children}</Inner>
+      <Inner variant={variant} icon={icon} pill={full}>{children}</Inner>
     </button>
   );
 }
+
+/** The one button of the opening picture: a light pill (owner, 2026-12-17). */
+export const filmPill = "inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-[#f4efe6] px-8 text-base font-semibold text-[#10172a] transition-[background-color,scale] duration-200 hover:bg-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:transition-none";
 
 /** The quiet way to act over the film: white words on a thin gold line, with an arrow. */
 export const lineLink = "group/btn inline-flex min-h-11 items-center gap-2.5 text-[15px] font-medium text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold [&>span]:border-b [&>span]:border-[#ffc979]/80 [&>span]:pb-1.5 [&>span]:transition-colors hover:[&>span]:border-white [&_svg]:size-4 [&_svg]:shrink-0";

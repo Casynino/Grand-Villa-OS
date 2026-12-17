@@ -26,7 +26,7 @@ export function Notice({ title, children, className, alert = true }: { title?: R
   return (
     <div
       role={alert ? "alert" : undefined}
-      className={cn("flex gap-3 rounded-[3px] border border-pub-error/35 bg-pub-error/[0.06] p-4 text-[14px] leading-relaxed text-pub-fg", className)}
+      className={cn("flex gap-3 rounded-[14px] border border-pub-error/35 bg-pub-error/[0.06] p-4 text-[14px] leading-relaxed text-pub-fg", className)}
     >
       <AlertCircle className="mt-0.5 size-4 shrink-0 text-pub-error" strokeWidth={1.8} aria-hidden="true" />
       <div className="min-w-0">

@@ -30,11 +30,11 @@ export async function RoomChapter({ room, reverse = false }: { room: RoomCardDat
   const facts = [guestsLine(room, t), room.bedType ? t(room.bedType) : "", room.sizeSqm ? `${room.sizeSqm} m²` : "", includes].filter(Boolean);
   const [first, ...rest] = room.photos;
   const side = rest.slice(0, 2);
-  const frame = "relative block min-h-0 overflow-hidden rounded-[6px]";
+  const frame = "relative block min-h-0 overflow-hidden rounded-[16px]";
 
   return (
     <section id={`type-${room.slug}`} aria-labelledby={titleId} className={cn(containers.page, "scroll-mt-header pb-14 text-pub-fg lg:pb-24")}>
-      {room.photos.length > 0 && <RoomPhotos photos={room.photos} label={t("{name} photos", { name })} className="aspect-[4/3] rounded-[6px] lg:hidden" />}
+      {room.photos.length > 0 && <RoomPhotos photos={room.photos} label={t("{name} photos", { name })} className="aspect-[4/3] rounded-[16px] lg:hidden" />}
       {first && (
         <div className={cn("hidden h-[min(34rem,66svh)] gap-4 lg:grid", side.length ? (reverse ? "grid-cols-[1fr_2.15fr]" : "grid-cols-[2.15fr_1fr]") : "grid-cols-1")}>
           <Link href={href} tabIndex={-1} aria-hidden="true" className={cn(frame, reverse && "order-2")}>

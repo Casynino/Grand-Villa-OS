@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { shareCard } from "@/lib/share-card";
 import { getSettings } from "@/server/settings";
 import { bookingWindow, listPublicRoomTypes, parseImages, publicStats, tonightAvailability, websitePricer } from "@/server/services/public-booking";
@@ -19,7 +18,7 @@ import {
   Actions, Heading, InfoList, Lede, LinkButton, MediaFrame, TextLink, containers, focusRing,
   rhythm, typeScale,
 } from "@/components/public/kit";
-import { lineLink } from "@/components/public/kit/button";
+import { filmPill } from "@/components/public/kit/button";
 import { BookingSheet, HeroBookingBar } from "@/components/public/cinema/booking-bar";
 import { FilmHero, type FilmPlace } from "@/components/public/cinema/film-hero";
 import { Mosaic } from "@/components/public/home/mosaic";
@@ -173,18 +172,19 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <HotelJsonLd settings={settings} baseUrl={baseUrl} content={c} />
 
       <FilmHero labelledBy="hero-title" places={places}>
-        <h1 id="hero-title" className="film-title text-[clamp(1.75rem,min(11.5vw,6.5svh),4.75rem)] lg:text-[clamp(3.25rem,5.6vw,6.25rem)]">
-          <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
-          <span className="film-title-soft block">{f(h.hero.titleAccent)}</span>
-        </h1>
-        {fromPrice && <p className="mt-8 text-xl font-semibold text-[#ffdca6] max-lg:hidden">{t("From {price} a night", { price: fromPrice })}</p>}
-        <p className="mt-1.5 text-base text-white/85 max-lg:hidden">{t("Breakfast included, in {place}.", { place: settings.addressLine || settings.city })}</p>
-        {bw.enabled ? (
-          <>
-            <BookingSheet label={h.hero.primaryCta.label || t("Check availability")} className="mt-3 lg:hidden" {...search} />
-            <Link href="/book" className={cn(lineLink, "mt-6 max-lg:hidden")}><span className="inline-flex items-center gap-2.5">{t(h.hero.primaryCta.label || "Check availability")} <ArrowRight strokeWidth={1.6} aria-hidden="true" /></span></Link>
-          </>
-        ) : paused}
+        <div className="max-lg:text-center">
+          <h1 id="hero-title">
+            <span className="film-karibu block">{f(h.hero.title)}</span>
+            <span className="mt-3 block text-lg font-medium text-white lg:mt-5 lg:text-2xl">{f(h.hero.titleAccent)}</span>
+          </h1>
+          {fromPrice && <p className="mt-2 text-base text-white/85 max-lg:hidden">{t("From {price} a night", { price: fromPrice })} · {t("Breakfast included")}</p>}
+          {bw.enabled ? (
+            <>
+              <BookingSheet label={h.hero.primaryCta.label || t("Book a room")} className="mt-6 lg:hidden" {...search} />
+              <Link href="/book" className={cn(filmPill, "mt-8 max-lg:hidden")}>{t(h.hero.primaryCta.label || "Book a room")}</Link>
+            </>
+          ) : paused}
+        </div>
       </FilmHero>
 
       {bw.enabled && (
@@ -248,7 +248,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <ul className="grid grid-cols-3 gap-x-4 gap-y-7 sm:gap-x-8 lg:grid-cols-6 lg:gap-x-9">
                 {dishes.map((d) => (
                   <li key={d.key} className="min-w-0">
-                    <Link href={`/menu?item=${d.key}`} className={cn("group block rounded-[6px] text-center", focusRing)}>
+                    <Link href={`/menu?item=${d.key}`} className={cn("group block rounded-[16px] text-center", focusRing)}>
                       <span className="relative mx-auto block aspect-square max-w-40 overflow-hidden rounded-full bg-pub-raised ring-1 ring-pub-line ring-offset-4 ring-offset-transparent transition-shadow duration-300 group-hover:ring-gold motion-reduce:transition-none">
                         <Image src={d.image.src} alt={t(d.image.alt)} fill sizes="(min-width: 1024px) 10rem, 30vw" className="object-cover transition-transform duration-700 ease-pub group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                       </span>
@@ -284,7 +284,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         {meeting && (
           <section aria-labelledby="meeting-title" className={band}>
             <div className={cn(containers.page, "grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12")}>
-              <MediaFrame src={meetingPhoto} alt={t("The Meeting Room at {hotel}", { hotel: settings.hotelName })} ratio="4/3" className="overflow-hidden rounded-[4px] lg:col-span-6" />
+              <MediaFrame src={meetingPhoto} alt={t("The Meeting Room at {hotel}", { hotel: settings.hotelName })} ratio="4/3" className="overflow-hidden rounded-[14px] lg:col-span-6" />
               <div className="lg:col-span-5 lg:col-start-8">
                 <Heading id="meeting-title">{h.meeting.title}</Heading>
                 <Lede className={rhythm.afterHeading}>{f(h.meeting.body)}</Lede>

@@ -174,7 +174,7 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                       aria-pressed={on}
                       onClick={() => setWhen((w) => ({ ...w, start: a, end: b }))}
                       className={cn(
-                        "relative flex min-h-14 flex-col items-start justify-center gap-1 rounded-[3px] border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
+                        "relative flex min-h-14 flex-col items-start justify-center gap-1 rounded-[14px] border px-3.5 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none",
                         on
                           ? "border-gold/70 bg-gold/[0.1] shadow-[inset_0_1px_0_rgb(237_233_223/0.12),0_0_26px_-10px_rgb(230_175_92/0.8)]"
                           : "border-pub-line bg-pub-fg/[0.025] hover:border-pub-fg/30",
@@ -194,14 +194,14 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                 <Button onClick={runCheck} disabled={checking} variant={fresh?.available ? "secondary" : "primary"} full className="sm:w-auto">
                   <span className="inline-flex items-center gap-2">
                     {checking ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Search className="size-4" aria-hidden="true" />}
-                    {t("Check availability")}
+                    {t("See free times")}
                   </span>
                 </Button>
               </div>
 
               <div aria-live="polite">
                 {fresh && (
-                  <div className={cn("relative mt-5 overflow-hidden rounded-[3px] border p-4 pl-5", fresh.available ? "border-emerald-400/30 bg-emerald-400/[0.06]" : "border-pub-error/35 bg-pub-error/[0.06]")}>
+                  <div className={cn("relative mt-5 overflow-hidden rounded-[14px] border p-4 pl-5", fresh.available ? "border-emerald-400/30 bg-emerald-400/[0.06]" : "border-pub-error/35 bg-pub-error/[0.06]")}>
                     <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-[3px]", fresh.available ? "bg-emerald-400/80" : "bg-pub-error/80")} />
                     <p className="flex items-start gap-2.5 font-medium leading-snug text-pub-fg">
                       {fresh.available
@@ -236,7 +236,7 @@ export function MeetingBooking({ today, price, capacity, online = false, name }:
                     </span>
                   </Field>
                   {known ? (
-                    <div role="status" className="flex items-center gap-3 self-end rounded-[3px] border border-pub-line bg-pub-fg/[0.03] p-3">
+                    <div role="status" className="flex items-center gap-3 self-end rounded-[14px] border border-pub-line bg-pub-fg/[0.03] p-3">
                       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#0f1420] font-display text-lg text-gold">{guest.knownName!.charAt(0).toUpperCase()}</span>
                       <span className="min-w-0 flex-1 leading-tight"><span className="block text-sm text-pub-muted">{t("Welcome back")}</span><span className="block truncate font-medium">{guest.knownName}</span></span>
                       <button type="button" onClick={guest.notMe} className="min-h-11 shrink-0 px-1 text-sm font-medium underline decoration-pub-line underline-offset-4 hover:decoration-gold">{t("Not you?")}</button>

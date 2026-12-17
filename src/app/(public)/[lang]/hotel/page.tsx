@@ -58,8 +58,8 @@ export default async function HotelPage({ params }: PageProps<"/[lang]/hotel">) 
     <div data-tone="paper">
       <PageTop id="hotel-title" title={p.title} />
       <div className={cn(containers.page, "grid gap-3 sm:grid-cols-[2fr_1fr] lg:gap-4")}>
-        <MediaFrame src={p.image.src} alt={p.image.alt} ratio="4/3" ratioSm="auto" preload focal="50% 45%" sizes="(min-width: 640px) 48rem, 100vw" className="overflow-hidden rounded-[6px] sm:h-[22rem] lg:h-[32rem]" />
-        <MediaFrame {...shot("street")} ratio="4/3" ratioSm="auto" focal="62% 50%" sizes="24rem" className="overflow-hidden rounded-[6px] max-sm:hidden sm:h-[22rem] lg:h-[32rem]" />
+        <MediaFrame src={p.image.src} alt={p.image.alt} ratio="4/3" ratioSm="auto" preload focal="50% 45%" sizes="(min-width: 640px) 48rem, 100vw" className="overflow-hidden rounded-[16px] sm:h-[22rem] lg:h-[32rem]" />
+        <MediaFrame {...shot("street")} ratio="4/3" ratioSm="auto" focal="62% 50%" sizes="24rem" className="overflow-hidden rounded-[16px] max-sm:hidden sm:h-[22rem] lg:h-[32rem]" />
       </div>
 
       <section id="about" aria-labelledby="about-title" className={cn(containers.page, "scroll-mt-header pt-10 text-pub-fg lg:pt-16")}>

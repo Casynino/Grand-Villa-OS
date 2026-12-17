@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { BedDouble, ChevronDown, ChevronLeft, ChevronRight, Search, ShoppingBag, UtensilsCrossed, Wine, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Minus, Plus, Search, UtensilsCrossed, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "./kit/button";
+import { SHEET, SheetClose, SheetHandle } from "./kit/sheet";
 import { typeScale } from "./kit/tokens";
-import { Amount, CELL, Food, isHot, Plate, Shelf, SHELF, Table } from "./menu-table";
-import { AddControl, BasketPill, OrderDrawer, SHEET, useMenuOrder, WhoDialog, type MenuOrder } from "./menu-order";
+import { CELL, Food, isHot, Plate, Shelf, SHELF, Table } from "./menu-table";
+import { BasketPill, OrderDrawer, useMenuOrder, WhoDialog, type MenuOrder } from "./menu-order";
 import { useT } from "@/i18n/client";
 
 export type MenuSize = { id: string; label: string | null; price: number; available: boolean };
@@ -25,9 +26,9 @@ export type MenuEntry = {
 export type MenuSection = { id: string; slug: string; name: string; description: string | null; kind: "FOOD" | "DRINK"; bar: boolean; entries: MenuEntry[] };
 
 const n = (v: number) => v.toLocaleString("en-US");
-const available = (e: MenuEntry) => e.sizes.some((s) => s.available);
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const ARROW = "grid size-12 shrink-0 place-items-center rounded-full text-white/70 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold";
+const STEP = "grid size-11 place-items-center rounded-full text-pub-fg hover:bg-pub-fg/[0.08] focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-40";
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
@@ -242,7 +243,7 @@ function Photo({ entry, sizes, className, decorative, eager }: { entry: MenuEntr
   return <Image src={entry.image.src} alt={decorative ? "" : t(entry.image.alt)} fill sizes={sizes} loading={eager ? "eager" : undefined} className={cn("object-cover", className)} />;
 }
 
-/** One dish or drink, opened: big photo, what it is, the price or sizes, and how to order. */
+/** One dish or drink, opened: its photo beside the name and price, the sizes to touch, then the two ways on — add it, or order now. */
 function DishCard({ entry, section, roomServiceFee, whatsappOrder, order, onReview, onClose, onMove }: {
   entry: MenuEntry | null; section: MenuSection | null; roomServiceFee: number; whatsappOrder: (text: string) => string | null; order: MenuOrder;
   onReview: () => void; onClose: () => void; onMove: ((d: number) => void) | null;
@@ -272,81 +273,80 @@ function DishCard({ entry, section, roomServiceFee, whatsappOrder, order, onRevi
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(p.clientY - start.y) * 1.4) onMove(dx < 0 ? 1 : -1);
   }
 
-  const multi = !!entry && entry.sizes.length > 1;
+  // The size they touched; else the first one there is today.
+  const [picked, setPicked] = useState<string | null>(null);
+  const size = entry ? entry.sizes.find((x) => x.id === picked) ?? entry.sizes.find((x) => x.available) ?? entry.sizes[0] : null;
+  const qty = size ? order.qty(size.id) : 0;
+  // "Order now" goes on to the order as soon as the item is in it (someone new says who they are first).
+  const goOn = useRef<string | null>(null);
+  useEffect(() => { if (size && goOn.current === size.id && qty > 0) { goOn.current = null; onReview(); } }, [size, qty, onReview]);
   const wa = entry ? whatsappOrder(t("Hello, I would like to order {name}.", { name: entry.name })) : null;
-  const overPhoto = "grid size-11 place-items-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition-colors duration-200 hover:border-gold/70 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none";
+  const round = "grid size-10 place-items-center rounded-full border border-pub-fg/20 text-pub-fg transition-colors duration-200 hover:border-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none";
   return (
     <dialog ref={ref} aria-labelledby="dish-title" data-tone="paper"
       onClose={() => { onClose(); opener.current?.focus(); }}
       onClick={(e) => { if (e.target === e.currentTarget) ref.current?.close(); }}
       onKeyDown={(e) => { if (!onMove) return; if (e.key === "ArrowRight") { e.preventDefault(); onMove(1); } if (e.key === "ArrowLeft") { e.preventDefault(); onMove(-1); } }}
-      className={cn(SHEET, "max-w-[40rem]")}>
-      {entry && section && (
-        <div className="flex max-h-[92dvh] flex-col">
-          <div className="relative aspect-[16/11] shrink-0 bg-[#141926] sm:aspect-[4/3]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            <span key={entry.key} className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
-              <Photo entry={entry} sizes="(min-width: 640px) 640px, 100vw" eager />
-            </span>
-            <span className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/45 to-transparent" aria-hidden="true" />
-            {entry.image?.stock && <StockTag className="absolute left-4 top-4" />}
-            <button type="button" onClick={() => ref.current?.close()} aria-label={t("Close")} autoFocus className={cn(overPhoto, "absolute right-3 top-3")}>
-              <X className="size-5" strokeWidth={1.6} aria-hidden="true" />
-            </button>
-            {onMove && (
-              <span className="absolute bottom-3 right-3 flex gap-2">
-                <button type="button" onClick={() => onMove(-1)} aria-label={t("Previous")} className={overPhoto}><ChevronLeft className="size-5" strokeWidth={1.6} aria-hidden="true" /></button>
-                <button type="button" onClick={() => onMove(1)} aria-label={t("Next")} className={overPhoto}><ChevronRight className="size-5" strokeWidth={1.6} aria-hidden="true" /></button>
-              </span>
-            )}
-          </div>
-          <div className="overflow-y-auto overscroll-contain px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8 sm:pt-7">
-            <p className={cn(typeScale.eyebrow, "flex items-center gap-2 text-pub-eyebrow")}>
-              {section.kind === "DRINK" ? <Wine className="size-3.5" strokeWidth={1.6} aria-hidden="true" /> : <UtensilsCrossed className="size-3.5" strokeWidth={1.6} aria-hidden="true" />}
-              {section.name}{entry.subcategory && entry.subcategory !== section.name ? ` · ${entry.subcategory}` : ""}
-            </p>
-            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <h2 id="dish-title" className="font-display text-[clamp(1.875rem,1.6rem+1vw,2.375rem)] font-medium leading-[1.05] text-balance">{entry.name}</h2>
-              {!multi && <Amount value={entry.sizes[0].price} large />}
+      className={cn(SHEET, "max-w-[35rem]")}>
+      {entry && section && size && (
+        <div className="max-h-[92dvh] overflow-y-auto overscroll-contain px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-7 sm:pb-7 sm:pt-7">
+          <SheetHandle />
+          <div className="mt-5 flex items-start gap-4 sm:mt-0 sm:gap-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="relative aspect-[4/5] w-[8.25rem] shrink-0 overflow-hidden rounded-[18px] bg-pub-fg/[0.06] sm:w-[12rem]">
+              <span key={entry.key} className="absolute inset-0 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"><Photo entry={entry} sizes="(min-width: 640px) 320px, 240px" eager /></span>
+              {entry.image?.stock && <StockTag className="absolute bottom-2 left-2" />}
             </div>
-            {entry.description && <p className={cn(typeScale.body, "mt-3 text-pub-muted")}>{entry.description}</p>}
-
-            {multi && (
-              <ul className="mt-5 border-t border-pub-line">
-                {entry.sizes.map((x) => (
-                  <li key={x.id} className={cn("flex items-center gap-3 border-b border-pub-line py-2.5", !x.available && "opacity-55")}>
-                    <span className={cn(typeScale.meta, "mr-auto text-pub-fg min-[380px]:mr-0")}>{x.label}</span>
-                    <span aria-hidden="true" className="mb-1 hidden min-w-6 flex-1 self-end border-b border-dotted border-pub-fg/25 min-[380px]:block" />
-                    <Amount value={x.price} />
-                    <AddControl qty={order.qty(x.id)} name={`${entry.name} ${x.label}`} size="sm" disabled={!x.available} onChange={(q) => order.setQty(x.id, q)} />
-                  </li>
-                ))}
-              </ul>
-            )}
-            {!available(entry) && <p className="mt-4 border-l-2 border-gold/60 pl-4 text-sm font-medium text-pub-fg">{t("Not available today — ask the restaurant what's fresh.")}</p>}
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              {!multi && available(entry) && (
-                <div className="flex items-center gap-3">
-                  <AddControl qty={order.qty(entry.sizes[0].id)} name={entry.name} onChange={(q) => order.setQty(entry.sizes[0].id, q)} />
-                  {order.qty(entry.sizes[0].id) > 0 && <span className="text-sm tabular-nums text-pub-muted">{t("In your order · {amount}", { amount: `TZS ${n(entry.sizes[0].price * order.qty(entry.sizes[0].id))}` })}</span>}
-                </div>
-              )}
-              {wa && <a href={wa} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center self-start text-[13px] font-medium text-pub-muted underline decoration-pub-line underline-offset-4 transition-colors duration-200 hover:text-pub-fg hover:decoration-gold motion-reduce:transition-none sm:self-auto">{t("Or ask on WhatsApp")}</a>}
-            </div>
-            {order.count > 0 && (
-              <button type="button" onClick={onReview} className={buttonClass({ variant: "primary", size: "md", full: true, className: "mt-5 justify-between px-5" })}>
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <ShoppingBag className="size-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-                  <span className="truncate">{t("View your order · {n}", { n: order.count })}<span className="sr-only"> {t.plural(order.count, "item", "items")}</span></span>
+            <div className="flex min-w-0 flex-1 flex-col self-stretch">
+              <p className="pt-0.5 text-[15px] leading-snug text-pub-muted">{section.name}</p>
+              <h2 id="dish-title" className="mt-1 font-display text-[1.375rem] font-semibold leading-tight text-balance sm:text-[1.625rem]">{entry.name}</h2>
+              <p className="mt-2 text-[17px] tabular-nums text-pub-fg">TZS {n(size.price)}</p>
+              {onMove && (
+                <span className="mt-auto flex gap-2 pt-3">
+                  <button type="button" onClick={() => onMove(-1)} aria-label={t("Previous")} className={round}><ChevronLeft className="size-[1.125rem]" strokeWidth={1.6} aria-hidden="true" /></button>
+                  <button type="button" onClick={() => onMove(1)} aria-label={t("Next")} className={round}><ChevronRight className="size-[1.125rem]" strokeWidth={1.6} aria-hidden="true" /></button>
                 </span>
-                <span className="shrink-0 font-display text-[1.125rem] font-medium normal-case tracking-normal tabular-nums lining-nums">TZS {n(order.subtotal)}</span>
-              </button>
-            )}
-            <p className="mt-5 flex items-start gap-2.5 border-t border-pub-line pt-4 text-[13px] leading-relaxed text-pub-muted">
-              <BedDouble className="mt-0.5 size-4 shrink-0 text-pub-eyebrow" strokeWidth={1.6} aria-hidden="true" />
-              {t("Staying with us? Scan the QR card in your room — we bring it up and add it to your room bill ({amount} delivery).", { amount: `TZS ${n(roomServiceFee)}` })}
-            </p>
+              )}
+            </div>
+            <SheetClose onClick={() => ref.current?.close()} autoFocus />
           </div>
+          {entry.description && <p className="mt-5 text-[15px] leading-relaxed text-pub-muted">{entry.description}</p>}
+
+          {entry.sizes.length > 1 && (
+            <div role="group" aria-labelledby="dish-size" className="mt-5">
+              <p id="dish-size" className="text-[15px] text-pub-muted">{t("Choose a size")}</p>
+              <div className="mt-2.5 flex flex-wrap gap-2.5">
+                {entry.sizes.map((x) => (
+                  <button key={x.id} type="button" aria-pressed={x.id === size.id} disabled={!x.available} onClick={() => setPicked(x.id)}
+                    className={cn("min-h-12 rounded-full border px-5 text-[15px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:line-through disabled:opacity-45 motion-reduce:transition-none",
+                      x.id === size.id ? "border-pub-fg bg-pub-fg text-[var(--pub-surface)]" : "border-pub-fg/30 hover:border-pub-fg")}>
+                    {x.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {size.available ? (
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {qty > 0 ? (
+                <div className="flex h-[3.25rem] items-center justify-between rounded-full border border-pub-fg/30 px-1">
+                  <button type="button" onClick={() => order.setQty(size.id, qty - 1)} aria-label={t("One less {name}", { name: entry.name })} className={STEP}><Minus className="size-4" aria-hidden="true" /></button>
+                  <span className="text-[17px] font-semibold tabular-nums" aria-live="polite">{qty}</span>
+                  <button type="button" disabled={qty >= 20} onClick={() => order.setQty(size.id, qty + 1)} aria-label={t("One more {name}", { name: entry.name })} className={STEP}><Plus className="size-4" aria-hidden="true" /></button>
+                </div>
+              ) : (
+                <button type="button" onClick={() => { goOn.current = null; order.setQty(size.id, 1); }} className={buttonClass({ variant: "secondary", full: true, className: "px-3" })}>{t("Add to order")}</button>
+              )}
+              <button type="button" onClick={() => { if (qty > 0) onReview(); else { goOn.current = size.id; order.setQty(size.id, 1); } }} className={buttonClass({ full: true, className: "px-3" })}>
+                {qty > 0 ? t("View your order") : t("Order now")}
+              </button>
+            </div>
+          ) : <p className="mt-6 text-[15px] font-medium">{t("Not available today — ask the restaurant what's fresh.")}</p>}
+
+          {wa && <a href={wa} target="_blank" rel="noopener" className="mt-4 inline-flex min-h-11 items-center text-[15px] font-medium underline decoration-gold underline-offset-[6px] hover:decoration-current focus-visible:outline-2 focus-visible:outline-gold">{t("Or ask on WhatsApp")}</a>}
+          <p className="mt-2 text-[13px] leading-relaxed text-pub-muted">
+            {t("Staying with us? Scan the QR card in your room — we bring it up and add it to your room bill ({amount} delivery).", { amount: `TZS ${n(roomServiceFee)}` })}
+          </p>
         </div>
       )}
     </dialog>

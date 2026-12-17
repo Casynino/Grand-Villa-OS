@@ -121,9 +121,9 @@ export const motionCls = {
 export const field = {
   label: "mb-2 block text-sm font-semibold text-pub-fg",
   input:
-    "block h-12 w-full rounded-[2px] border border-pub-line bg-pub-field px-4 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error aria-invalid:ring-pub-error/20 disabled:opacity-60 motion-reduce:transition-none",
+    "block h-12 w-full rounded-[14px] border border-pub-line bg-pub-field px-4 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error aria-invalid:ring-pub-error/20 disabled:opacity-60 motion-reduce:transition-none",
   textarea:
-    "block min-h-28 w-full rounded-[2px] border border-pub-line bg-pub-field px-4 py-3 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error disabled:opacity-60 motion-reduce:transition-none",
+    "block min-h-28 w-full rounded-[14px] border border-pub-line bg-pub-field px-4 py-3 text-base text-pub-fg placeholder:text-pub-faint transition-[border-color,box-shadow] duration-200 focus:border-pub-fg/45 focus:outline-none focus:ring-3 focus:ring-gold/30 aria-invalid:border-pub-error disabled:opacity-60 motion-reduce:transition-none",
   error: "mt-1.5 text-sm text-pub-error",
   hint: "mt-1.5 text-[13px] text-pub-muted",
 } as const;
@@ -133,7 +133,7 @@ export const field = {
  * for marketing content, which sits directly on the section.
  */
 export const surface = {
-  panel: "rounded-[3px] border border-pub-line bg-pub-raised p-5 sm:p-7",
+  panel: "rounded-[14px] border border-pub-line bg-pub-raised p-5 sm:p-7",
   hairline: "border-t border-pub-line",
 } as const;
 

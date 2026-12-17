@@ -71,7 +71,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
         <div aria-hidden="true" className="pub-sky"><i /><i /><b /><b /></div>
         <a
           href="#main"
-          className="sr-only z-50 rounded-[3px] bg-night px-5 py-2.5 text-sm font-medium text-[#f4f2ef] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-[14px] bg-night px-5 py-2.5 text-sm font-medium text-[#f4f2ef] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           {t("Skip to content")}
         </a>
