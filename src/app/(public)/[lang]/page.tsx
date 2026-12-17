@@ -172,7 +172,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <FilmHero labelledBy="hero-title" places={places}>
         <div>
-          <h1 id="hero-title" className="film-title text-[clamp(1.75rem,min(12.5vw,6.5svh),4.75rem)] lg:text-[clamp(3rem,min(5vw,9svh),5.75rem)]">
+          <h1 id="hero-title" className="film-title text-[clamp(1.625rem,min(9.2vw,5.1svh),3.75rem)] lg:text-[clamp(3rem,min(5vw,9svh),5.75rem)]">
             <span className="block max-w-[9ch] text-balance">{f(h.hero.title)}</span>
             <span className="block">{f(h.hero.titleAccent)}</span>
           </h1>
