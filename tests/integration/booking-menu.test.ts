@@ -51,10 +51,12 @@ describe("food & drinks picked from the menu while booking", () => {
   it("confirming an online booking can add food & drinks: on the new booking's bill, priced from the menu", async () => {
     const mgr = await managerActor();
     const { food, drink } = await twoItems();
-    const req = await submitMeetingRequest({ date: "2026-12-15", start: "09:00", end: "12:00", attendees: 6, fullName: "Online Menu", phone: "0755000321" }, null);
+    // Always a date ahead (a fixed date ran into the past and the request was rightly refused).
+    const day = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+    const req = await submitMeetingRequest({ date: day, start: "09:00", end: "12:00", attendees: 6, fullName: "Online Menu", phone: "0755000321" }, null);
     const type = await roomType("MEETING_ROOM");
     const r = await convertRequest(req.id, {
-      checkIn: "2026-12-15", checkOut: "2026-12-15", roomTypeId: type.id, roomCount: 1, adults: 6, children: 0,
+      checkIn: day, checkOut: day, roomTypeId: type.id, roomCount: 1, adults: 6, children: 0,
       menuItems: [{ menuItemId: food.id, quantity: 6 }, { menuItemId: drink.id, quantity: 6 }],
     }, { ...mgr, userId: mgr.userId! } as never);
     const after = await db.reservation.findUniqueOrThrow({ where: { id: r.id }, include: { charges: true } });
