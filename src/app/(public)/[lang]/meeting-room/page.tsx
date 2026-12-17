@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { businessToday, getSettings } from "@/server/settings";
 import { publicMeetingRoom } from "@/server/services/booking-requests";
@@ -55,6 +56,8 @@ const OWN_PHOTO = "/images/villa/meeting.webp";
 export default async function MeetingRoomPage({ params }: PageProps<"/[lang]/meeting-room">) {
   await pageLocale(params);
   const [settings, c, room, today, t] = await Promise.all([getSettings(), getSiteContent(), publicMeetingRoom(), businessToday(), getT()]);
+  // No meeting room on offer (this hotel has none): the page does not exist, like its menu link.
+  if (!room) notFound();
   const p = c.pages.meeting;
   const f = (s: string) => fill(s, contentVars(settings, { airportKm: c.facts.airportKm }));
   // Public name is generic — the internal room number is not shown to guests.

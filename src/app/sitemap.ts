@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { listPublicRoomTypes } from "@/server/services/public-booking";
+import { publicMeetingRoom } from "@/server/services/booking-requests";
 
 export const revalidate = 3600;
 
@@ -19,9 +20,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/meeting-room", priority: 0.6, freq: "monthly" },
     { path: "/contact", priority: 0.7, freq: "monthly" },
   ];
-  const rooms = await listPublicRoomTypes();
+  const [rooms, meeting] = await Promise.all([listPublicRoomTypes(), publicMeetingRoom()]);
   return [
-    ...pages.map((p) => ({ url: `${base}${p.path}`, lastModified: now, changeFrequency: p.freq, priority: p.priority })),
+    ...pages.filter((p) => meeting || p.path !== "/meeting-room").map((p) => ({ url: `${base}${p.path}`, lastModified: now, changeFrequency: p.freq, priority: p.priority })),
     ...rooms.map((r) => ({ url: `${base}/rooms/${r.slug}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 })),
   ];
 }

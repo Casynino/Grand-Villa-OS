@@ -20,7 +20,9 @@ const Req = () => (
  * The enquiry form on /contact (useActionState, FormData: name, email, phone, subject, message and the off-screen
  * honeypot "company"). Tone-aware fields; the reply arrives in the status line at the top, which takes focus.
  */
-export function ContactForm({ action, defaultSubject }: { action: Action; defaultSubject?: string }) {
+/** `meeting`: the hotel offers a meeting room (its topic is left out when not). */
+export function ContactForm({ action, defaultSubject, meeting = true }: { action: Action; defaultSubject?: string; meeting?: boolean }) {
+  const subjects = CONTACT_SUBJECTS.filter((s) => meeting || s.key !== "meeting");
   const t = useT();
   const [state, run, pending] = useActionState(action, undefined);
   const formRef = useRef<HTMLFormElement>(null);
@@ -38,7 +40,7 @@ export function ContactForm({ action, defaultSubject }: { action: Action; defaul
     startTransition(() => run(fd));
   }
 
-  const subject = CONTACT_SUBJECTS.find((s) => s.key === defaultSubject)?.label ?? CONTACT_SUBJECTS[0].label;
+  const subject = subjects.find((s) => s.key === defaultSubject)?.label ?? subjects[0].label;
 
   return (
     <form ref={formRef} action={run} onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2" aria-describedby="contact-status">
@@ -73,7 +75,7 @@ export function ContactForm({ action, defaultSubject }: { action: Action; defaul
       <div className="min-w-0 sm:col-span-2">
         <label htmlFor="c-subject" className={field.label}>{t("Subject")}</label>
         <select id="c-subject" name="subject" defaultValue={subject} className={cn(field.input, "appearance-auto pr-3")}>
-          {CONTACT_SUBJECTS.map((s) => <option key={s.key} value={s.label}>{t(s.label)}</option>)}
+          {subjects.map((s) => <option key={s.key} value={s.label}>{t(s.label)}</option>)}
         </select>
         {errors?.subject && <p className={field.error}>{errors.subject}</p>}
       </div>
@@ -85,7 +87,7 @@ export function ContactForm({ action, defaultSubject }: { action: Action; defaul
           rows={5}
           required
           maxLength={3000}
-          placeholder={defaultSubject === "meeting" ? t("Preferred date, times and number of people…") : t("How can we help?")}
+          placeholder={meeting && defaultSubject === "meeting" ? t("Preferred date, times and number of people…") : t("How can we help?")}
           aria-invalid={errors?.message ? true : undefined}
           className={field.textarea}
         />

@@ -1,3 +1,4 @@
+import { publicMeetingRoom } from "@/server/services/booking-requests";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Mail, MessageCircle, Phone } from "lucide-react";
@@ -60,7 +61,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   await pageLocale(params);
   const sp = await searchParams;
   const subject = Array.isArray(sp.subject) ? sp.subject[0] : sp.subject;
-  const [settings, c, t] = await Promise.all([getSettings(), getSiteContent(), getT()]);
+  const [settings, c, t, meeting] = await Promise.all([getSettings(), getSiteContent(), getT(), publicMeetingRoom()]);
   const p = c.pages.contact;
   const w = bookingWindow(settings);
   const address = addressLines(settings);
@@ -119,7 +120,7 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
                 ? t("Reception is open {hours}. A call or a WhatsApp is the quickest way to reach us.", { hours: t(settings.receptionHours) })
                 : t("A call or a WhatsApp is the quickest way to reach us.")}
             </p>}
-            <div className="mt-8"><ContactForm action={sendContactMessage} defaultSubject={subject} /></div>
+            <div className="mt-8"><ContactForm action={sendContactMessage} defaultSubject={subject} meeting={!!meeting} /></div>
         </div>
         <div aria-labelledby="find-title" className="min-w-0 lg:col-span-5">
             <Eyebrow>{t("Find us")}</Eyebrow>

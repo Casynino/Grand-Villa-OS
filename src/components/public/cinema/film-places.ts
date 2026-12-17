@@ -8,12 +8,13 @@ export const FILM_PLACES: Record<FilmKey, { l: Spot; p: Spot }> = {
   reception: { l: { x: 0.6172, y: 0.7721, w: 0.0804, h: 0.0865 }, p: { x: 0.4568, y: 0.7131, w: 0.1671, h: 0.0557 } },
 };
 
-/** Every other window on the front of the house (floor, column). A click pushes the camera in on that window and opens a room of that kind; the four places above have a filmed flight. */
+/** Every other window on the front of the house (floor, column). A click pushes the camera in on that window and opens a room of that kind; the four places above have a filmed flight.
+ * Every room in the main building is Premium (101–306); the Standard rooms are the outside block 107–110 (client, 2026-12-17). */
 export const FILM_WINDOWS: { id: string; key: FilmKey; l: Spot; p: Spot }[] = [
-  { id: "w10", key: "standard", l: { x: 0.4914, y: 0.6296, w: 0.0265, h: 0.0567 }, p: { x: 0.1845, y: 0.6196, w: 0.0588, h: 0.0372 } },
-  { id: "w11", key: "standard", l: { x: 0.5719, y: 0.6361, w: 0.0298, h: 0.0601 }, p: { x: 0.3606, y: 0.6250, w: 0.0638, h: 0.0386 } },
-  { id: "w12", key: "standard", l: { x: 0.6655, y: 0.6437, w: 0.0339, h: 0.0640 }, p: { x: 0.5571, y: 0.6311, w: 0.0695, h: 0.0402 } },
-  { id: "w13", key: "standard", l: { x: 0.7695, y: 0.6521, w: 0.0388, h: 0.0683 }, p: { x: 0.7653, y: 0.6374, w: 0.0759, h: 0.0419 } },
+  { id: "w10", key: "premium", l: { x: 0.4914, y: 0.6296, w: 0.0265, h: 0.0567 }, p: { x: 0.1845, y: 0.6196, w: 0.0588, h: 0.0372 } },
+  { id: "w11", key: "premium", l: { x: 0.5719, y: 0.6361, w: 0.0298, h: 0.0601 }, p: { x: 0.3606, y: 0.6250, w: 0.0638, h: 0.0386 } },
+  { id: "w12", key: "premium", l: { x: 0.6655, y: 0.6437, w: 0.0339, h: 0.0640 }, p: { x: 0.5571, y: 0.6311, w: 0.0695, h: 0.0402 } },
+  { id: "w13", key: "premium", l: { x: 0.7695, y: 0.6521, w: 0.0388, h: 0.0683 }, p: { x: 0.7653, y: 0.6374, w: 0.0759, h: 0.0419 } },
   { id: "w20", key: "premium", l: { x: 0.4915, y: 0.5244, w: 0.0264, h: 0.0588 }, p: { x: 0.1843, y: 0.5497, w: 0.0589, h: 0.0382 } },
   { id: "w22", key: "premium", l: { x: 0.6653, y: 0.5246, w: 0.0339, h: 0.0666 }, p: { x: 0.5571, y: 0.5551, w: 0.0695, h: 0.0414 } },
   { id: "w23", key: "premium", l: { x: 0.7692, y: 0.5247, w: 0.0388, h: 0.0713 }, p: { x: 0.7655, y: 0.5582, w: 0.0759, h: 0.0432 } },
@@ -28,10 +29,10 @@ export const FILM_WINDOWS: { id: string; key: FilmKey; l: Spot; p: Spot }[] = [
 
 /** The same windows as the sign-in film sees them (the `door` shot), worked out from the set's camera. */
 export const DOOR_WINDOWS: { id: string; key: FilmKey; l: Spot; p: Spot }[] = [
-  { id: "w10", key: "standard", l: { x: 0.374, y: 0.734, w: 0.029, h: 0.0513 }, p: { x: 0.1965, y: 0.7154, w: 0.0665, h: 0.0374 } },
-  { id: "w11", key: "standard", l: { x: 0.458, y: 0.7341, w: 0.0284, h: 0.0504 }, p: { x: 0.3894, y: 0.7152, w: 0.0651, h: 0.0367 } },
-  { id: "w12", key: "standard", l: { x: 0.5413, y: 0.7341, w: 0.0277, h: 0.0495 }, p: { x: 0.5811, y: 0.715, w: 0.0637, h: 0.0361 } },
-  { id: "w13", key: "standard", l: { x: 0.6196, y: 0.7342, w: 0.0271, h: 0.0487 }, p: { x: 0.7615, y: 0.7149, w: 0.0625, h: 0.0355 } },
+  { id: "w10", key: "premium", l: { x: 0.374, y: 0.734, w: 0.029, h: 0.0513 }, p: { x: 0.1965, y: 0.7154, w: 0.0665, h: 0.0374 } },
+  { id: "w11", key: "premium", l: { x: 0.458, y: 0.7341, w: 0.0284, h: 0.0504 }, p: { x: 0.3894, y: 0.7152, w: 0.0651, h: 0.0367 } },
+  { id: "w12", key: "premium", l: { x: 0.5413, y: 0.7341, w: 0.0277, h: 0.0495 }, p: { x: 0.5811, y: 0.715, w: 0.0637, h: 0.0361 } },
+  { id: "w13", key: "premium", l: { x: 0.6196, y: 0.7342, w: 0.0271, h: 0.0487 }, p: { x: 0.7615, y: 0.7149, w: 0.0625, h: 0.0355 } },
   { id: "w20", key: "premium", l: { x: 0.3749, y: 0.6421, w: 0.0288, h: 0.0511 }, p: { x: 0.1989, y: 0.6483, w: 0.066, h: 0.0372 } },
   { id: "w21", key: "premium", l: { x: 0.4583, y: 0.6437, w: 0.0282, h: 0.0502 }, p: { x: 0.3903, y: 0.6493, w: 0.0646, h: 0.0366 } },
   { id: "w22", key: "premium", l: { x: 0.541, y: 0.6454, w: 0.0275, h: 0.0493 }, p: { x: 0.5805, y: 0.6502, w: 0.0633, h: 0.0359 } },

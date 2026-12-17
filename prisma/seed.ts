@@ -20,19 +20,20 @@ import { MENU_PHOTOS, SUPPLIED_MENU_PHOTOS } from "../src/lib/menu-photos";
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 const ARGON_OPTS = { memoryCost: 19456, timeCost: 2, parallelism: 1 } as const;
 
-// The hotel's 22 guest rooms: 4 Standard and 18 Premium (client brief, 2026-12-12). The real door numbers are not known
-// yet, so every room starts with a label that cannot be mistaken for one ("S1"…"S4", "P1"…"P18"). The administrator
-// types the real numbers in Staff → Rooms → Room numbers; a room keeps its id, its history and its QR code when renamed.
-const numbered = (letter: string, n: number) => Array.from({ length: n }, (_, i) => `${letter}${i + 1}`);
+// The hotel's 22 guest rooms (client, 2026-12-17): the 4 Standard rooms are the outside block 107–110; the 18 Premium rooms
+// are in the main building: ground floor 101–106, 1st floor 201–206, 2nd floor 301–306. Floor 0 is the ground floor.
+type SeedRoom = { number: string; floor: number; notes?: string };
+const floorRooms = (first: number, floor: number): SeedRoom[] => Array.from({ length: 6 }, (_, i) => ({ number: String(first + i), floor }));
+const outsideRooms: SeedRoom[] = ["107", "108", "109", "110"].map((number) => ({ number, floor: 0, notes: "Outside" }));
 const ROOM_TYPES = [
   {
     code: "STANDARD", name: "Standard Room", slug: "standard-room", baseRate: 60_000, maxAdults: 2, maxChildren: 0, sortOrder: 1,
-    rooms: numbered("S", 4),
+    rooms: outsideRooms,
     shortDescription: "Quiet, simple and comfortable — everything you need for a good night in Makumbusho.",
   },
   {
     code: "PREMIUM", name: "Premium Room", slug: "premium-room", baseRate: 70_000, maxAdults: 2, maxChildren: 0, sortOrder: 2,
-    rooms: numbered("P", 18),
+    rooms: [...floorRooms(101, 0), ...floorRooms(201, 1), ...floorRooms(301, 2)],
     shortDescription: "Our most popular room, with a little more comfort for longer stays.",
   },
 ];
@@ -147,11 +148,11 @@ async function main() {
     if (Array.isArray(type.images) && type.images.length === 0 && ROOM_TYPE_IMAGES[t.code]) {
       await db.roomType.update({ where: { id: type.id }, data: { images: ROOM_TYPE_IMAGES[t.code] } });
     }
-    for (const number of rooms) {
+    for (const r of rooms) {
       await db.room.upsert({
-        where: { number },
+        where: { number: r.number },
         update: {},
-        create: { number, roomTypeId: type.id },
+        create: { number: r.number, floor: r.floor, notes: r.notes ?? null, roomTypeId: type.id },
       });
     }
   }
@@ -226,12 +227,12 @@ const SERVICES: [code: string, name: string, category: "DINING" | "CONVENIENCE" 
   ["ROOM_SERVICE", "Room service", "DINING", "ConciergeBell", "Meals and drinks delivered to your room.", false, true],
   ["HOUSEKEEPING", "Housekeeping", "CONVENIENCE", "BrushCleaning", "Scan the card in your room to ask for cleaning or fresh towels.", false, true],
   ["WIFI", "Free Wi-Fi", "CONVENIENCE", "Wifi", "Complimentary Wi-Fi for guests.", false, false],
-  ["BREAKFAST", "Breakfast included", "DINING", "Coffee", "Breakfast is included with every room booking.", false, false],
+  ["BREAKFAST", "Breakfast included", "DINING", "Coffee", "Breakfast is included with every room booking.", false, true], // confirmed by the client, 2026-12-17
   ["RECEPTION_24H", "24-hour reception", "CONVENIENCE", "Clock", "Our front desk is open around the clock.", false, false],
   ["PARKING", "Free on-site parking", "CONVENIENCE", "CircleParking", "Parking for guests at no charge.", false, false],
   ["AIRPORT_TRANSFER", "Airport transfer", "TRANSPORT", "Plane", "Pickup and drop-off at Julius Nyerere International Airport.", true, false],
   ["HOTEL_TRANSPORT", "Hotel transport", "TRANSPORT", "Car", "Transfers around Dar es Salaam with our drivers, on request.", true, false],
-  ["MEETING_ROOM", "Meeting room", "BUSINESS", "Presentation", "A private meeting room for workshops, board meetings and small conferences.", true, false],
+  ["MEETING_ROOM", "Meeting room", "BUSINESS", "Presentation", "A private meeting room for workshops, board meetings and small conferences.", true, false], // this hotel has no meeting room (client, 2026-12-17)
 ];
 
 async function seedServices() {
