@@ -319,7 +319,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
                   <h2 id={`h-${s.slug}`} className="font-display text-[26px] leading-none tracking-[-0.03em]">{s.name}</h2>
                   <span className="text-[13px] text-(--vr-muted)">{t.plural(s.entries.length, "{n} item", "{n} items")}</span>
                 </div>
-                <ul className="grid sm:grid-cols-2 sm:gap-x-10">
+                <ul className="grid gap-2.5 sm:grid-cols-2 lg:gap-3">
                   {s.entries.map((e) => (
                     <ProductCard key={e.key} e={e} drink={s.drink} qty={entryQty(e)} orderingOn={orderingOn} onOpen={() => setOpenKey(e.key)}
                       onAdd={() => (e.options.length === 1 ? add(e, e.options[0]) : setOpenKey(e.key))}
@@ -658,16 +658,16 @@ function AddButton({ qty, name, onAdd, onQty, many }: { qty: number; name: strin
   const t = useT();
   if (qty > 0 && onQty) {
     return (
-      <span className="inline-flex h-11 shrink-0 items-center rounded-[2px] bg-(--vr-dark) text-white">
-        <button type="button" onClick={() => onQty(qty - 1)} aria-label={t("One less {name}", { name })} className="grid size-11 place-items-center hover:bg-white/10">{qty === 1 ? <Trash2 className="size-3" /> : <Minus className="size-3.5" />}</button>
-        <span key={qty} className="w-5 text-center text-[15px] font-bold tabular-nums motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>
-        <button type="button" onClick={() => onQty(qty + 1)} aria-label={t("One more {name}", { name })} className="grid size-11 place-items-center text-(--vr-gold) hover:bg-white/10"><Plus className="size-3.5" strokeWidth={2.5} /></button>
+      <span className="inline-flex h-9 shrink-0 items-center rounded-full bg-(--vr-dark) text-white">
+        <button type="button" onClick={() => onQty(qty - 1)} aria-label={t("One less {name}", { name })} className="grid size-9 place-items-center rounded-full hover:bg-white/10">{qty === 1 ? <Trash2 className="size-3" /> : <Minus className="size-3.5" />}</button>
+        <span key={qty} className="w-5 text-center text-[13.5px] font-bold tabular-nums motion-safe:animate-[gvh-pop_0.3s_ease-out]">{qty}</span>
+        <button type="button" onClick={() => onQty(qty + 1)} aria-label={t("One more {name}", { name })} className="grid size-9 place-items-center rounded-full text-(--vr-gold) hover:bg-white/10"><Plus className="size-3.5" strokeWidth={2.5} /></button>
       </span>
     );
   }
   return (
     <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={onAdd} aria-label={many ? t("Choose a size of {name}", { name }) : t("Add {name}", { name })}
-      className={cn("grid size-11 shrink-0 place-items-center rounded-[2px] transition", qty > 0 ? "bg-(--vr-dark) text-[12px] font-bold text-white" : "bg-(--vr-gold) text-(--vr-ink) hover:brightness-105")}>
+      className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", qty > 0 ? "bg-(--vr-dark) text-[12px] font-bold text-white" : "bg-(--vr-gold) text-(--vr-ink) hover:brightness-105")}>
       {qty > 0 ? qty : <Plus className="size-4" strokeWidth={2.5} />}
     </motion.button>
   );
@@ -683,7 +683,7 @@ function FeaturedCard({ e, qty, orderingOn, onOpen, onAdd }: { e: RestaurantEntr
           <Photo e={e} drink={false} sizes="(min-width:1024px) 220px, 210px" className="transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
         </button>
         {orderingOn && orderable(e) && (
-          <div className="absolute bottom-0 right-0"><AddButton qty={qty} name={e.name} onAdd={onAdd} onQty={null} many={e.options.length > 1} /></div>
+          <div className="absolute bottom-2 right-2"><AddButton qty={qty} name={e.name} onAdd={onAdd} onQty={null} many={e.options.length > 1} /></div>
         )}
       </div>
       <button type="button" onClick={onOpen} className="mt-2.5 block w-full text-left">
@@ -694,33 +694,34 @@ function FeaturedCard({ e, qty, orderingOn, onOpen, onAdd }: { e: RestaurantEntr
   );
 }
 
-/** One line of the menu: the name, a few words and the price; its photo at the right when there is one (nothing stands in for a missing photo). */
+/** One dish: a card with its photo at the left (all the same size; a plain plate mark when there is no photo yet), the name, a few words, the price and a small round add. */
 function ProductCard({ e, drink, qty, orderingOn, onOpen, onAdd, onQty }: {
   e: RestaurantEntry; drink: boolean; qty: number; orderingOn: boolean; onOpen: () => void; onAdd: () => void; onQty: ((v: number) => void) | null;
 }) {
   const t = useT();
   const ok = orderable(e);
   return (
-    <li className={cn("group flex gap-4 border-t border-(--vr-line) py-4", qty > 0 && "border-t-(--vr-ink)", !ok && "opacity-60")}>
+    <li className={cn("group flex gap-3 rounded-xl bg-(--vr-card) p-2.5 ring-1 transition lg:gap-3.5 lg:p-3 lg:hover:ring-(--vr-gold)/70",
+      qty > 0 ? "ring-(--vr-gold)" : "ring-(--vr-line)", !ok && "opacity-60")}>
+      <button type="button" onClick={onOpen} aria-label={t("{name} — details", { name: e.name })}
+        className="relative size-[84px] shrink-0 overflow-hidden rounded-lg bg-(--vr-line) lg:size-[104px]">
+        <Photo e={e} drink={drink} sizes="(min-width:1024px) 104px, 84px" className="transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
+        {!ok && <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/70 py-px text-center text-[10px] font-semibold text-white">{t("Sold out")}</span>}
+      </button>
       <div className="flex min-w-0 flex-1 flex-col">
         <button type="button" onClick={onOpen} className="text-left">
-          <span className="line-clamp-2 text-[16px] font-semibold leading-snug">{e.name}</span>
-          {(e.badge || !ok) && <span className="mt-1 flex flex-wrap gap-2"><Badge badge={e.badge} small />{!ok && <span className="text-[12.5px] font-semibold">{t("Sold out")}</span>}</span>}
-          {e.description && <span className="mt-1 line-clamp-2 block text-[14px] leading-snug text-(--vr-muted)">{e.description}</span>}
-          {e.options.length > 1 && <span className="mt-1 block text-[13px] text-(--vr-muted)">{e.options.map((o) => o.label).join(" · ")}</span>}
+          <span className="line-clamp-2 text-[15px] font-semibold leading-snug">{e.name}</span>
+          {e.badge && <span className="mt-0.5 block"><Badge badge={e.badge} small /></span>}
+          {e.description && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-(--vr-muted)">{e.description}</span>}
+          {e.options.length > 1 && <span className="mt-0.5 block truncate text-[12px] text-(--vr-muted)">{e.options.map((o) => o.label).join(" · ")}</span>}
         </button>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
-          <span className="text-[15px] font-semibold tabular-nums">{e.options.length > 1
-            ? t.rich("<s>from </s>{price}", { s: (c) => <span className="text-[12.5px] font-normal text-(--vr-muted)">{c}</span> }, { price: tzs(fromPrice(e)) })
+        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <span className="text-[14.5px] font-semibold tabular-nums">{e.options.length > 1
+            ? t.rich("<s>from </s>{price}", { s: (c) => <span className="text-[11.5px] font-normal text-(--vr-muted)">{c}</span> }, { price: tzs(fromPrice(e)) })
             : tzs(fromPrice(e))}</span>
           {orderingOn && ok && <AddButton qty={qty} name={e.name} onAdd={onAdd} onQty={onQty} many={e.options.length > 1} />}
         </div>
       </div>
-      {e.image && (
-        <button type="button" onClick={onOpen} tabIndex={-1} aria-hidden="true" className="relative size-[104px] shrink-0 overflow-hidden lg:size-[124px]">
-          <Photo e={e} drink={drink} sizes="124px" className="transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
-        </button>
-      )}
     </li>
   );
 }
