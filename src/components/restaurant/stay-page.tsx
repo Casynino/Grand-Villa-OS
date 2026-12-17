@@ -13,7 +13,7 @@ import { hotelInfo } from "@/components/room-qr/contact";
 import { MEETING_PHOTO, realPhotos, ROOM_PHOTO, SUITE_PHOTO } from "@/components/room-qr/photos";
 import { RestaurantApp } from "./restaurant-app";
 import { restaurantShell } from "./shell";
-import { StayBar, StayBottom, StayTop, type StayInfo } from "./stay-app";
+import { StayBar, StayBottom, StayTop, WifiAction, type StayInfo } from "./stay-app";
 import { getT } from "@/i18n/server";
 
 /** A room photo when the room type has none of its own: the meeting room, a suite, or a guest room. */
@@ -99,6 +99,7 @@ export async function StayPage({ stay, s, target, via }: {
       }}
       checkout={{ kind: "room", target, where: meeting ? "the meeting room" : `Room ${room}`, guest: first, online }}
       under={<StayBar key="stay-bar" stay={shown} info={info} />}
+      action={<WifiAction info={info} />}
       card={<StayTop key="stay-top" stay={shown} info={info} />}
       bottom={<StayBottom key="stay-bottom" stay={shown} info={info} />} />
   );

@@ -65,9 +65,10 @@ const PlaceIcon = ({ place, className }: { place: AppPlace; className?: string }
  * menu by category with photos and prices, a product card to open, the cart and checkout.
  * The menu, prices, photos and availability are live; orders go into the one restaurant system.
  */
-export function RestaurantApp({ brand, status, menu: english, place, checkout, canOrder, top, under, card, bottom, table }: {
+export function RestaurantApp({ brand, status, menu: english, place, checkout, canOrder, top, under, card, bottom, table, action }: {
   brand: { name: string; hotel: string; tagline?: string; /** The languages the hotel offers — the EN / 中文 switch at the top. */ languages?: readonly string[]; /** The guest's own stay link: their choice is kept on their record too. */ stay?: string | null }; status: AppStatus; menu: RestaurantMenu; place: AppPlace; checkout: CheckoutConfig; canOrder: boolean;
   /** Instead of the restaurant banner (e.g. a guest's stay: room, dates, bill), and more after the menu. */
+  /** In place of the bag at the top right (a room page: Wi-Fi — the order bar at the bottom still shows the order). */ action?: React.ReactNode;
   top?: React.ReactNode; /** A white card under the greeting (a room guest's bill, like a table's). */ under?: React.ReactNode; /** A dark card under the categories, in place of the chef's pick (a room page shows its room here). */ card?: React.ReactNode; bottom?: React.ReactNode;
   /** At a table: whose table it is — this phone's own (their session), someone else's, reserved or free. */
   table?: GuestTable | null;
@@ -225,13 +226,13 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
               in a new tab, so an order in progress is not lost. */}
           <LanguageSwitch variant="toggle" tone="light" languages={brand.languages} own={brand.stay ? { stay: brand.stay } : undefined} className="min-w-0 text-(--vr-ink) hover:text-(--vr-gold-ink) sm:min-w-9" />
           <WebsiteLink hotel={brand.hotel} word={false} className="min-w-10 justify-center transition-colors hover:text-(--vr-gold-ink) [&>svg]:size-5 [&>svg]:text-(--vr-ink)" />
-          {orderingOn && (
+          {action ?? (orderingOn && (
             <button type="button" onClick={() => count && setCheckingOut(true)} aria-label={t.plural(count, "Your order, {n} item", "Your order, {n} items")}
               className="relative grid size-10 shrink-0 place-items-center transition-colors hover:text-(--vr-gold-ink) lg:hidden">
               <ShoppingBag className="size-[21px]" strokeWidth={1.8} />
               {count > 0 && <span key={count} className="absolute right-0 top-0.5 grid size-[18px] place-items-center rounded-full bg-(--vr-dark) text-[11.5px] font-bold text-white motion-safe:animate-[gvh-pop_0.3s_ease-out]">{count}</span>}
             </button>
-          )}
+          ))}
         </div>
       </header>
 

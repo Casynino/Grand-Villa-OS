@@ -172,11 +172,11 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
  */
 export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
   const t = useT();
-  const [sheet, setSheet] = useState<"bill" | "pay" | "wifi" | "reception" | null>(null);
+  const [sheet, setSheet] = useState<"bill" | "pay" | null>(null);
   const owed = (stay.money?.balance ?? 0) > 0;
   return (
     <>
-      {/* The card from before, without the room (the banner below has it): the money big, Wi-Fi beside it (owner, 2026-12-17). */}
+      {/* The card from before, without the room (the banner below has it): the money big; Wi-Fi is at the top right, in place of the bag (owner, 2026-12-18). */}
       <section className="mt-3 flex items-center gap-3 rounded-[18px] bg-(--vr-card) p-3 pr-3.5 shadow-[0_10px_30px_-22px_rgba(11,18,36,0.5)]">
         <button type="button" onClick={() => setSheet("bill")} className="flex min-w-0 flex-1 items-center gap-3 text-left">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><Receipt className="size-[18px]" /></span>
@@ -185,17 +185,38 @@ export function StayBar({ stay, info }: { stay: GuestStay; info: StayInfo }) {
             <span className={cn("block truncate text-[17px] font-semibold tabular-nums", owed && "text-(--vr-gold-ink)")}>{tzs(owed ? stay.money!.balance : stay.money?.total ?? 0)}</span>
           </span>
         </button>
-        <button type="button" onClick={() => setSheet(info.wifi ? "wifi" : "reception")} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-bg) px-3.5 text-[12.5px] font-semibold transition hover:bg-(--vr-line)">
-          {info.wifi ? <><Wifi className="size-4 text-(--vr-gold-ink)" />Wi-Fi</> : <><ConciergeBell className="size-4 text-(--vr-gold-ink)" />{t("Reception")}</>}
-        </button>
+        {/* Pay right here (owner, 2026-12-18): mobile money while something is owed; a quiet "Paid" once it is all paid. */}
+        {owed && info.pay?.live ? (
+          <Link href={`/pay/${info.pay.live}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-dark) px-4 text-[13px] font-semibold text-white">
+            <Loader2 className="size-4 animate-spin text-(--vr-gold) motion-reduce:animate-none" />{t("On its way")}
+          </Link>
+        ) : owed && info.pay ? (
+          <button type="button" onClick={() => setSheet("pay")} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-(--vr-gold) px-5 text-[13.5px] font-semibold text-(--vr-ink) shadow-[0_10px_22px_-12px_rgba(255,160,60,0.95)] transition hover:brightness-105">
+            {t("Pay")}<ArrowRight className="size-4" />
+          </button>
+        ) : !owed && (stay.money?.total ?? 0) > 0 ? (
+          <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-3 text-[12px] font-semibold text-emerald-700"><Check className="size-3.5" />{t("Paid")}</span>
+        ) : null}
       </section>
-      <BottomSheet open={sheet === "bill" || sheet === "pay" || sheet === "reception"} onClose={() => setSheet(null)}
-        label={sheet === "pay" ? t("Pay your bill") : sheet === "bill" ? t("Your bill") : t("Reception")}>
-        {sheet === "bill" ? <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet("pay")} />
-          : sheet === "pay" && info.pay ? <PayPanel pay={info.pay} />
-          : <ReceptionPanel contact={info.contact} />}
+      <BottomSheet open={sheet !== null} onClose={() => setSheet(null)} label={sheet === "pay" ? t("Pay your bill") : t("Your bill")}>
+        {sheet === "pay" && info.pay ? <PayPanel pay={info.pay} /> : <BillCard stay={stay} info={info} payInCard={false} onPay={() => setSheet("pay")} />}
       </BottomSheet>
-      <WifiPop wifi={info.wifi} open={sheet === "wifi"} onClose={() => setSheet(null)} />
+      </>
+  );
+}
+
+/** The Wi-Fi icon at the top right of a room guest's page: the small dark pop-up (or reception when no Wi-Fi is set). */
+export function WifiAction({ info }: { info: StayInfo }) {
+  const t = useT();
+  const [open, setOpen] = useState<"wifi" | "reception" | null>(null);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(info.wifi ? "wifi" : "reception")} aria-label={info.wifi ? "Wi-Fi" : t("Reception")}
+        className="grid size-10 shrink-0 place-items-center text-(--vr-ink) transition-colors hover:text-(--vr-gold-ink)">
+        {info.wifi ? <Wifi className="size-[21px]" strokeWidth={1.8} /> : <ConciergeBell className="size-[21px]" strokeWidth={1.8} />}
+      </button>
+      <BottomSheet open={open === "reception"} onClose={() => setOpen(null)} label={t("Reception")}><ReceptionPanel contact={info.contact} /></BottomSheet>
+      <WifiPop wifi={info.wifi} open={open === "wifi"} onClose={() => setOpen(null)} />
     </>
   );
 }
