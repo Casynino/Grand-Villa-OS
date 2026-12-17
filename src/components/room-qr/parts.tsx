@@ -14,31 +14,26 @@ import { useT } from "@/i18n/client";
  * its small building blocks.
  */
 
-export const card = "max-sm:-mx-4 border-y border-(--vr-line) bg-(--vr-card) sm:border";
+export const card = "rounded-[18px] border border-(--vr-line) bg-(--vr-card)";
 export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
-export const sectionTitle = "font-display text-[24px] font-semibold leading-none lg:text-[28px]";
+export const sectionTitle = "font-display text-[20px] font-semibold leading-none lg:text-[24px]";
 /** The one gold button of the card — the words, then the arrow. */
 export const goldButton =
-  "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-[2px] bg-(--vr-gold) px-5 text-[15px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
+  "inline-flex min-h-11 w-full max-w-full items-center justify-center gap-2 rounded-full bg-(--vr-gold) px-5 text-[14.5px] font-semibold text-(--vr-ink) transition-colors hover:bg-[#ffd08f]";
 export const goldDot = "order-last shrink-0";
 
-/** The opening every state of the page has: the room's photo to the screen's edge, the words on its dark foot. Tap the photo to see them all. */
+/** The opening every state of the page has: a rounded card — the room's photo on top (tap it to see them all), the words on a night-blue foot. */
 export function RoomCard({ photos, title, onPhotos, children }: { photos: string[]; title: string; onPhotos: (i: number) => void; children: React.ReactNode }) {
   const t = useT();
   return (
-    <section aria-label={title} className={cn("vr-open", photos[0] && "min-h-[min(34rem,66svh)] md:min-h-[min(38rem,68svh)]")}>
+    <section aria-label={title} className="mx-auto mt-3 w-full max-w-xl overflow-hidden rounded-[20px] bg-(--vr-dark) text-white shadow-[0_24px_50px_-30px_rgba(11,18,36,0.8)]">
       {photos[0] && (
-        <>
-          <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="absolute inset-x-0 top-0 bottom-[34%] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold) md:bottom-0">
-            <Photo src={photos[0]} alt={title} eager sizes="100vw" />
-          </button>
-          <span aria-hidden="true" className="vr-shade" />
-          {photos.length > 1 && <span aria-hidden className="pointer-events-none absolute right-4 top-4 bg-[#0b1224]/75 px-2.5 py-1 text-[12px] font-medium tabular-nums sm:right-8">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
-        </>
+        <button type="button" onClick={() => onPhotos(0)} aria-label={t("{title} — see the photos", { title })} className="relative block aspect-[16/10] w-full overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--vr-gold)">
+          <Photo src={photos[0]} alt={title} eager sizes="(min-width: 640px) 576px, 100vw" />
+          {photos.length > 1 && <span aria-hidden className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11.5px] font-medium tabular-nums backdrop-blur-sm">{t.plural(photos.length, "{n} photo", "{n} photos")}</span>}
+        </button>
       )}
-      <div className="pointer-events-none relative mx-auto w-full max-w-[1560px] px-4 pb-6 pt-6 sm:px-6 sm:pb-10 lg:px-8 xl:px-10 [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_form]:pointer-events-auto">
-        <div className="max-w-md">{children}</div>
-      </div>
+      <div className="px-5 pb-5 pt-4">{children}</div>
     </section>
   );
 }
@@ -83,7 +78,7 @@ export function BottomSheet({ open, onClose, label, children }: { open: boolean;
             onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 600) onClose(); }}
             initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className="vr relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[10px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-lg">
+            className="vr relative max-h-[92svh] w-full overflow-y-auto overscroll-contain rounded-t-[22px] bg-(--vr-card) text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:max-w-[440px] sm:rounded-2xl">
             <div onPointerDown={(e) => drag.start(e)} className="flex cursor-grab touch-none justify-center pb-1 pt-2.5 sm:hidden" aria-hidden>
               <span className="h-1.5 w-10 rounded-full bg-(--vr-line)" />
             </div>
@@ -102,7 +97,7 @@ export function BottomSheet({ open, onClose, label, children }: { open: boolean;
 export function SheetHead({ title, text }: { title: string; text?: React.ReactNode }) {
   return (
     <div className="pr-10">
-      <h2 className="font-display text-[26px] font-semibold leading-[1.1]">{title}</h2>
+      <h2 className="font-display text-[21px] font-semibold leading-[1.15]">{title}</h2>
       {text && <p className="mt-1.5 text-[13.5px] leading-relaxed text-(--vr-muted)">{text}</p>}
     </div>
   );
@@ -216,7 +211,7 @@ function Viewer({ photos, start, title, onClose }: { photos: string[]; start: nu
         <div className="flex justify-center gap-2 overflow-x-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 [scrollbar-width:none]">
           {photos.map((src, k) => (
             <button key={`${src}-${k}`} type="button" onClick={() => setI(k)} aria-label={t("Photo {n}", { n: k + 1 })} aria-current={k === i || undefined}
-              className={cn("relative h-14 w-20 shrink-0 overflow-hidden rounded-lg ring-2 transition", k === i ? "ring-(--vr-gold)" : "opacity-55 ring-transparent hover:opacity-90")}>
+              className={cn("relative h-14 w-20 shrink-0 overflow-hidden rounded-2xl ring-2 transition", k === i ? "ring-(--vr-gold)" : "opacity-55 ring-transparent hover:opacity-90")}>
               <Image src={src} alt="" fill sizes="80px" className="object-cover" />
             </button>
           ))}

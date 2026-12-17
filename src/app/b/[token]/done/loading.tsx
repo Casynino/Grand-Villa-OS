@@ -5,8 +5,8 @@ import { useT } from "@/i18n/client";
 /** While the booking loads: the confirmation's own shape (the dark band with the reference, the details card). */
 export default function Loading() {
   const t = useT();
-  const dark = "gvh-shimmer block rounded-md bg-white/[0.07]";
-  const light = "gvh-shimmer block rounded-md bg-(--vr-line)/70";
+  const dark = "gvh-shimmer block rounded-xl bg-white/[0.07]";
+  const light = "gvh-shimmer block rounded-xl bg-(--vr-line)/70";
   return (
     <main className="vr min-h-svh bg-(--vr-bg)" aria-busy="true" aria-label={t("Loading your booking")}>
       <section className="bg-(--vr-dark) px-4 pb-8 pt-[max(0.9rem,env(safe-area-inset-top))] sm:px-6">

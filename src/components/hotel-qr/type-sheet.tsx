@@ -57,7 +57,7 @@ export function TypeSheet({ open, onClose, t: type, images, price, free, cta }: 
           </div>
           <div className="px-5 pb-6 pt-4 sm:px-6">
             <div className="flex items-start justify-between gap-3">
-              <h2 className="min-w-0 font-display text-[28px] font-semibold leading-[1.05]">{name}</h2>
+              <h2 className="min-w-0 font-display text-[22px] font-semibold leading-[1.15]">{name}</h2>
               {photos.length > 1 && (
                 <button type="button" onClick={() => view(photos, 0)} className="mt-1 inline-flex shrink-0 items-center gap-1.5 text-[12.5px] font-medium text-(--vr-gold-ink) hover:underline">
                   <Images className="size-4" />{t.plural(photos.length, "{n} photo", "{n} photos")}

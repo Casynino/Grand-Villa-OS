@@ -18,7 +18,7 @@ const EXPLORE = [
 export function ExploreHotel({ hotel }: { hotel: string }) {
   const t = useT();
   return (
-    <section className="rounded-lg border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+    <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
       <div className="flex items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold " style={{ color: GOLD }}>{t("Discover more")}</p>
@@ -29,7 +29,7 @@ export function ExploreHotel({ hotel }: { hotel: string }) {
       <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
         {EXPLORE.map((e) => (
           <Link key={e.href} href={e.href}
-            className="group relative flex min-h-[132px] flex-col justify-end overflow-hidden rounded-md border border-white/10 bg-linear-to-br from-white/[0.09] to-white/[0.02] p-3.5 transition hover:border-[#e6af5c]/60">
+            className="group relative flex min-h-[132px] flex-col justify-end overflow-hidden rounded-xl border border-white/10 bg-linear-to-br from-white/[0.09] to-white/[0.02] p-3.5 transition hover:border-[#e6af5c]/60">
             {"image" in e ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -46,7 +46,7 @@ export function ExploreHotel({ hotel }: { hotel: string }) {
           </Link>
         ))}
       </div>
-      <Link href="/book" className="mt-3 flex items-center justify-between gap-3 rounded-md p-4 text-[#0d1220]" style={{ background: GOLD_GRADIENT }}>
+      <Link href="/book" className="mt-3 flex items-center justify-between gap-3 rounded-xl p-4 text-[#0d1220]" style={{ background: GOLD_GRADIENT }}>
         <span className="flex items-center gap-3">
           <CalendarCheck className="size-6 shrink-0" />
           <span className="leading-tight"><span className="block font-semibold">{t("Book your next stay")}</span><span className="text-[12px] opacity-80">{t("Best rates when you book with us directly")}</span></span>

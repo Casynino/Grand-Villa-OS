@@ -15,13 +15,13 @@ import { historyDepth, telHref } from "./lib";
  * accent; the ".vr" colours), sized for one hand on a phone: 14–15px text, 22px serif titles, 44–48px buttons.
  */
 
-export const card = "rounded-lg bg-(--vr-card) ring-1 ring-(--vr-line)";
+export const card = "rounded-2xl bg-(--vr-card) ring-1 ring-(--vr-line)";
 export const caps = "text-[11.5px] font-semibold  text-(--vr-muted)";
-export const input = "block h-12 w-full rounded-md border border-(--vr-line) bg-white px-4 text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px] aria-invalid:border-rose-400";
-export const darkButton = "inline-flex items-center justify-center gap-2 rounded-[2px] bg-(--vr-dark) font-semibold text-white transition hover:bg-black disabled:opacity-45";
-export const lightButton = "inline-flex items-center justify-center gap-2 rounded-[2px] bg-(--vr-card) font-medium ring-1 ring-(--vr-ink)/25 transition hover:ring-(--vr-ink) disabled:opacity-45";
+export const input = "block h-12 w-full rounded-xl border border-(--vr-line) bg-white px-4 text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[15px] aria-invalid:border-rose-400";
+export const darkButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-(--vr-dark) font-semibold text-white transition hover:bg-black disabled:opacity-45";
+export const lightButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-(--vr-card) font-medium ring-1 ring-(--vr-ink)/25 transition hover:ring-(--vr-ink) disabled:opacity-45";
 /** The one gold button of a screen (See rooms · Pay now / Send booking). */
-export const goldButton = "inline-flex items-center justify-center gap-2 rounded-[2px] bg-(--vr-gold) font-semibold text-(--vr-ink) transition hover:brightness-105 active:brightness-95 disabled:opacity-50";
+export const goldButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-(--vr-gold) font-semibold text-(--vr-ink) transition hover:brightness-105 active:brightness-95 disabled:opacity-50";
 
 /**
  * The phone's Back closes an overlay (a room's sheet, the photo viewer) instead of leaving the step: `opened()` when it
@@ -103,7 +103,7 @@ export function Photo({ src, alt, sizes, eager, className, imgClassName }: {
 }
 
 /** Photos that slide sideways (a swipe on phones, arrows on computers) with small dots — no words over the photos. */
-export function Gallery({ images, alt, sizes, eager, className, round = "rounded-lg" }: {
+export function Gallery({ images, alt, sizes, eager, className, round = "rounded-2xl" }: {
   images: string[]; alt: string; sizes: string; eager?: boolean; className?: string; round?: string;
 }) {
   const t = useT();
@@ -192,7 +192,7 @@ export function StepHeader({ title, sub, onBack, step }: { title: string; sub?: 
           <ChevronLeft className="size-5" />
         </button>
         <div className="min-w-0 flex-1 leading-tight">
-          <h1 className="font-display text-[24px] font-semibold leading-[1.1] text-balance lg:text-[30px]">{title}</h1>
+          <h1 className="font-display text-[21px] font-semibold leading-[1.15] text-balance lg:text-[26px]">{title}</h1>
           {sub && <div className="mt-0.5 text-[12.5px] leading-snug text-(--vr-muted)">{sub}</div>}
         </div>
         {step && <span className="shrink-0 self-start pt-1.5 text-[11px] font-medium tabular-nums text-(--vr-muted)" aria-label={t("Step {step} of {total}", { step, total: STEPS })}>{t("Step {step} of {total}", { step, total: STEPS })}</span>}
@@ -297,7 +297,7 @@ export function StaySummary({ photo, title, sub, rows, total }: {
 
 /** A soft block while something loads. */
 export function Skeleton({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("gvh-shimmer block rounded-md bg-(--vr-line)/70", className)} />;
+  return <span aria-hidden className={cn("gvh-shimmer block rounded-xl bg-(--vr-line)/70", className)} />;
 }
 
 /** Something went wrong (no connection, booking switched off…): what happened and what to do. */
@@ -367,7 +367,7 @@ export function Sheet({ open, onClose, label, footer, children, wide }: {
             onDragEnd={(_, i) => { if (i.offset.y > 90 || i.velocity.y > 600) onClose(); }}
             initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }}
             transition={{ type: "spring", stiffness: 420, damping: 40 }}
-            className={cn("vr relative flex max-h-[94svh] w-full flex-col overflow-hidden rounded-t-[10px] bg-(--vr-card) text-[14.5px] text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:rounded-lg", wide ? "sm:max-w-[620px]" : "sm:max-w-[440px]")}>
+            className={cn("vr relative flex max-h-[94svh] w-full flex-col overflow-hidden rounded-t-[22px] bg-(--vr-card) text-[14.5px] text-(--vr-ink) shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.5)] sm:rounded-2xl", wide ? "sm:max-w-[620px]" : "sm:max-w-[440px]")}>
             <div onPointerDown={(e) => drag.start(e)} className="absolute inset-x-0 top-0 z-20 flex cursor-grab touch-none justify-center pb-3 pt-2.5 sm:hidden" aria-hidden>
               <span className="h-1.5 w-10 rounded-full bg-white/80 shadow-[0_1px_4px_rgba(0,0,0,0.35)]" />
             </div>
@@ -389,7 +389,7 @@ export function SectionHead({ id, eyebrow, title, line, action, dark, className 
     <div className={cn("flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
         {eyebrow && <p className={cn("text-[11.5px] font-semibold ", dark ? "text-(--vr-gold)" : "text-(--vr-gold-ink)")}>{eyebrow}</p>}
-        <h2 id={id} className="mt-1.5 font-display text-[30px] font-semibold leading-[1.02] tracking-tight sm:text-[34px] lg:text-[40px]">{title}</h2>
+        <h2 id={id} className="mt-1.5 font-display text-[22px] font-semibold leading-[1.15] tracking-tight sm:text-[26px] lg:text-[30px]">{title}</h2>
         {line && <p className={cn("mt-1.5 max-w-xl text-[13.5px] leading-relaxed", dark ? "text-white/60" : "text-(--vr-muted)")}>{line}</p>}
       </div>
       {action && <div className="shrink-0 pb-1">{action}</div>}

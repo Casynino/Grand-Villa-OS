@@ -33,8 +33,8 @@ export default async function OrderMorePage({ params }: PageProps<"/order/[token
           <h1 className="font-display text-3xl font-semibold">{takeOutStarted ? t("Your take-out order is being prepared") : onWay ? t("Your order is on its way") : t("This order is closed")}</h1>
           <p className="mt-2 text-sm text-(--vr-muted)">{takeOutStarted ? t("Place a new order for the extra items.") : onWay ? t("Add more once it has arrived — or ask the waiter.") : t("Scan the QR again to start a new order, or ask a waiter.")}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {takeOutStarted && <Link href="/order" className="inline-flex h-12 items-center rounded-[3px] bg-(--vr-dark) px-6 text-sm font-semibold text-white">{t("New order")}</Link>}
-            <Link href={`/order/${token}`} className={takeOutStarted ? "inline-flex h-12 items-center rounded-[3px] px-6 text-sm font-semibold ring-1 ring-(--vr-line)" : "inline-flex h-12 items-center rounded-[3px] bg-(--vr-dark) px-6 text-sm font-semibold text-white"}>{t("Back to order #{number}", { number: o.number })}</Link>
+            {takeOutStarted && <Link href="/order" className="inline-flex h-12 items-center rounded-xl bg-(--vr-dark) px-6 text-sm font-semibold text-white">{t("New order")}</Link>}
+            <Link href={`/order/${token}`} className={takeOutStarted ? "inline-flex h-12 items-center rounded-xl px-6 text-sm font-semibold ring-1 ring-(--vr-line)" : "inline-flex h-12 items-center rounded-xl bg-(--vr-dark) px-6 text-sm font-semibold text-white"}>{t("Back to order #{number}", { number: o.number })}</Link>
           </div>
         </div>
       </main>

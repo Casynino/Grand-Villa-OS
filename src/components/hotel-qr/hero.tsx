@@ -32,7 +32,7 @@ export function Opening({ hero, hotel, onBook, children }: {
   hero: QrHero; hotel: { name: string; phone: string | null }; onBook: (() => void) | null; children: React.ReactNode;
 }) {
   const t = useT();
-  const quiet = "inline-flex h-10 items-center rounded-sm transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none";
+  const quiet = "inline-flex h-10 items-center rounded-2xl transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold motion-reduce:transition-none";
   return (
     <div className="relative">
       <header data-tone="night" className="absolute inset-x-0 top-0 z-20 h-(--pub-header-h)">

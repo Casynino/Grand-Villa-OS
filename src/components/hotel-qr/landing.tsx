@@ -255,7 +255,7 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
         <Rail label={t("Photos of {name}", { name })}>
           {photos.map((p, k) => (
             <button key={`${p.src}-${k}`} type="button" onClick={() => view(photos, k)} aria-label={t("See {photo} full screen", { photo: p.alt })}
-              className={cn("group relative aspect-[4/3] shrink-0 snap-start overflow-hidden rounded-lg bg-(--vr-line)",
+              className={cn("group relative aspect-[4/3] shrink-0 snap-start overflow-hidden rounded-2xl bg-(--vr-line)",
                 many ? "w-[86%] sm:w-[62%] lg:w-[86%]" : "w-full", wide && many && "lg:w-[64%]")}>
               <Photo src={p.src} alt={p.alt} sizes={wide ? "(min-width:1024px) 520px, 86vw" : "(min-width:1024px) 520px, (min-width:640px) 62vw, 86vw"} eager={first && k === 0}
                 imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
@@ -265,7 +265,7 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
         <div className={cn("mt-3", wide && "lg:mt-0")}>
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h3 className="font-display text-[27px] font-semibold leading-[1.02] lg:text-[32px]">{name}</h3>
+              <h3 className="font-display text-[20px] font-semibold leading-[1.15] lg:text-[24px]">{name}</h3>
               <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-(--vr-muted)">
                 <span className="inline-flex items-center gap-1.5"><Users className="size-3.5 text-(--vr-gold-ink)" />{holdsText(type, t)}</span>
                 <FreeTonight n={type.freeTonight} />
@@ -281,10 +281,10 @@ function RoomStory({ t: type, images, first, wide, onBook, onDetails, closed }: 
           </div>
           {type.shortDescription && <p className="mt-2.5 line-clamp-2 max-w-xl text-[13.5px] leading-relaxed text-(--vr-ink)/75">{t(type.shortDescription)}</p>}
           <div className="mt-3.5 flex items-center gap-2.5">
-            <button type="button" onClick={onBook} disabled={closed} className={cn(darkButton, "h-12 flex-1 px-6 text-[14.5px] sm:flex-none sm:px-9")}>
+            <button type="button" onClick={onBook} disabled={closed} className={cn(darkButton, "h-11 flex-1 px-6 text-[14px] sm:flex-none sm:px-9")}>
               {t("Book")}<ArrowRight className="size-4 text-(--vr-gold)" />
             </button>
-            <button type="button" onClick={onDetails} className={cn(lightButton, "h-12 px-6 text-[14px]")}>{t("Details")}</button>
+            <button type="button" onClick={onDetails} className={cn(lightButton, "h-11 px-6 text-[14px]")}>{t("Details")}</button>
           </div>
         </div>
       </article>
@@ -325,7 +325,7 @@ function HotelMosaic({ photos }: { photos: ExplorePhoto[] }) {
             const last = k === tiles.length - 1 && rest > 0;
             return (
               <button key={p.src} type="button" onClick={() => view(all, photos.indexOf(p))} aria-label={last ? t("See all {n} photos", { n: photos.length }) : t("See {photo} full screen", { photo: photoAlt(p.alt, t) })}
-                className={cn("group relative overflow-hidden rounded-lg bg-(--vr-line)", shape[k], tiles.length === 4 && k === 3 && "col-span-2 lg:col-span-1")}>
+                className={cn("group relative overflow-hidden rounded-2xl bg-(--vr-line)", shape[k], tiles.length === 4 && k === 3 && "col-span-2 lg:col-span-1")}>
                 <Photo src={p.src} alt={photoAlt(p.alt, t)} sizes={k === 0 ? "(min-width:1024px) 620px, 50vw" : "(min-width:1024px) 310px, 50vw"}
                   imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.04] motion-reduce:group-hover:scale-100" />
                 {last && (
@@ -374,7 +374,7 @@ function Food({ food }: { food: QrExplore["food"] }) {
         </Reveal>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <a href={food.menuHref} target="_blank" rel="noopener"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] px-6 text-[14.5px] font-semibold ring-1 ring-white/25 transition hover:bg-white/10 sm:w-auto">
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-[14.5px] font-semibold ring-1 ring-white/25 transition hover:bg-white/10 sm:w-auto">
             {t("See the full menu")}<ArrowUpRight className="size-4 text-(--vr-gold)" /><span className="sr-only"> {t("(opens in a new tab)")}</span>
           </a>
           {food.credits.length > 0 && (
@@ -408,7 +408,7 @@ function Meeting({ meeting, hotel }: { meeting: NonNullable<QrExplore["meeting"]
         {meeting.photo && (
           <Reveal>
             <button type="button" onClick={() => view([asView(meeting.photo!, t)], 0)} aria-label={t("See {photo} full screen", { photo: photoAlt(meeting.photo.alt, t) })}
-              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-(--vr-line)">
+              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-(--vr-line)">
               <Photo src={meeting.photo.src} alt={photoAlt(meeting.photo.alt, t)} sizes="(min-width:1024px) 720px, 100vw"
                 imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
             </button>
@@ -446,7 +446,7 @@ function FindUs({ hotel, mapHref, photo }: { hotel: QrLanding["hotel"]; mapHref:
       <SectionHead id="find-title" eyebrow={t("Find us")} title={t("Where we are")} line={hotel.address ?? undefined} />
       {photo && (
         <button type="button" onClick={() => view([asView(photo, t)], 0)} aria-label={t("See {photo} full screen", { photo: photoAlt(photo.alt, t) })}
-          className="group relative mt-5 block aspect-[16/9] w-full overflow-hidden rounded-lg bg-(--vr-line)">
+          className="group relative mt-5 block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-(--vr-line)">
           <Photo src={photo.src} alt={photoAlt(photo.alt, t)} sizes="(min-width:1024px) 560px, 100vw" imgClassName="transition-[opacity,scale] duration-700 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
         </button>
       )}

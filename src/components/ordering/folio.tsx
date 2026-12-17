@@ -54,7 +54,7 @@ export function FolioDetails({ items }: { items: [string, string][] }) {
 export function Stamp({ title, sub, tone }: { title: string; sub: string; tone: "green" | "violet" }) {
   const c = tone === "green" ? { borderColor: "#0f7a47aa", color: "#0f7a47cc" } : { borderColor: "#5b3fc4aa", color: "#5b3fc4cc" };
   return (
-    <div aria-hidden className="absolute left-8 top-7 hidden -rotate-12 rounded-lg border-[3px] px-3 py-1 text-center sm:block sm:left-12" style={c}>
+    <div aria-hidden className="absolute left-8 top-7 hidden -rotate-12 rounded-2xl border-[3px] px-3 py-1 text-center sm:block sm:left-12" style={c}>
       <p className="text-[20px] font-black uppercase leading-none tracking-[0.18em]">{title}</p>
       <p className="mt-0.5 text-[8.5px] font-semibold ">{sub}</p>
     </div>
@@ -74,7 +74,7 @@ export function DueBar({ due, label, t = englishT }: { due: number; label?: stri
 /** How to pay: each payment account as a small card, plus cash / card at the desk. */
 export function PayMethods({ payTo, reference, t = englishT }: { payTo: PayTo[]; reference: string; t?: T }) {
   return (
-    <section className="mx-5 mt-6 rounded-md border border-[#e6e4e0] bg-[#f6f6f4] p-4 sm:mx-8">
+    <section className="mx-5 mt-6 rounded-xl border border-[#e6e4e0] bg-[#f6f6f4] p-4 sm:mx-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="text-[11.5px] font-semibold  text-[#885b24]">{t("How to pay")}</p>
         <p className="text-[11px] text-black/55">{t.rich("Reference: <b>{reference}</b>", { b: (c) => <span className="font-semibold text-black/80">{c}</span> }, { reference })}</p>

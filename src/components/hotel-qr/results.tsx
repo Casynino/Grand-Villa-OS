@@ -22,7 +22,7 @@ export const bestOffer = (rooms: QrRoomOffer[]) => rooms.reduce((a, b) => (b.tot
 export function StayBar({ stay, onEdit, className }: { stay: StayQuery; onEdit: () => void; className?: string }) {
   const t = useT();
   return (
-    <button type="button" onClick={onEdit} className={cn(card, "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left transition hover:ring-(--vr-gold)", className)}>
+    <button type="button" onClick={onEdit} className={cn(card, "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:ring-(--vr-gold)", className)}>
       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><CalendarDays className="size-4" /></span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-[14.5px] font-semibold">{datesText(stay, t)}</span>
@@ -90,7 +90,7 @@ export function ResultsView({ shell, stay, typeFilter, state, imagesOf, onBack, 
       )}
 
       {stay && !state.loading && r && r.types.length > 0 && other && (
-        <p className="mt-3 flex items-start gap-2 rounded-md bg-(--vr-gold-soft) px-3.5 py-3 text-[12.5px] leading-snug text-(--vr-ink)/85" role="status">
+        <p className="mt-3 flex items-start gap-2 rounded-xl bg-(--vr-gold-soft) px-3.5 py-3 text-[12.5px] leading-snug text-(--vr-ink)/85" role="status">
           <Users className="mt-px size-4 shrink-0 text-(--vr-gold-ink)" />
           <span>{other.state === "too_small"
             ? t("A {name} takes {holds} — here are the rooms free for {guests}.", { name: t(other.name), holds: holdsText(other, t).toLowerCase(), guests: t.plural(people, "{n} guest", "{n} guests") })
@@ -102,7 +102,7 @@ export function ResultsView({ shell, stay, typeFilter, state, imagesOf, onBack, 
         <div className="mt-3.5 space-y-4">
           {r.types.map((g, i) => <TypeOffer key={g.type.slug} g={g} images={imagesOf(g.type)} nights={r.stay.nights} first={i === 0} onBook={onBook} onDetails={() => onDetails(g)} />)}
           {r.tooSmall.length > 0 && (
-            <p className="flex items-start gap-2 rounded-md bg-(--vr-gold-soft) px-3.5 py-3 text-[12.5px] leading-snug text-(--vr-ink)/85">
+            <p className="flex items-start gap-2 rounded-xl bg-(--vr-gold-soft) px-3.5 py-3 text-[12.5px] leading-snug text-(--vr-ink)/85">
               <Users className="mt-px size-4 shrink-0 text-(--vr-gold-ink)" />
               <span>{r.tooSmall.length === 1
                 ? t("{names} is free too, but takes fewer guests. Booking for a group? Call us and we’ll book the rooms.", { names: t(r.tooSmall[0].name) })

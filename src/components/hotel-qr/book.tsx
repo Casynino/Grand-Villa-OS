@@ -64,7 +64,7 @@ export function BookView({
           {/* The room being booked (phones and computers alike — the side card shows the stay) */}
           <section aria-label={t("Your room")} className={cn(card, "mt-1 overflow-hidden")}>
             <div className="flex items-center gap-3 p-2.5 pr-4">
-              <span className="relative size-[68px] shrink-0 overflow-hidden rounded-[3px] bg-(--vr-line)">{photo && <Photo src={photo} alt="" sizes="68px" />}</span>
+              <span className="relative size-[68px] shrink-0 overflow-hidden rounded-xl bg-(--vr-line)">{photo && <Photo src={photo} alt="" sizes="68px" />}</span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block truncate text-[15px] font-semibold">{type ? t(type.name) : t("Your room")}</span>
                 <span className="mt-0.5 block truncate text-[12px] text-(--vr-muted)">{t("Room {number}", { number })}{floor ? ` · ${floor}` : ""}</span>

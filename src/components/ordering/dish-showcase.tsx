@@ -26,7 +26,7 @@ function useAddedNote() {
       {note && (
         <motion.div key={note.n} initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }}
           className="pointer-events-none fixed inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4">
-          <span className="inline-flex max-w-full items-center gap-2 rounded-[3px] bg-[#0d1321]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-[#e6af5c]/50 backdrop-blur-xl">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-xl bg-[#0d1321]/95 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,0.9)] ring-1 ring-[#e6af5c]/50 backdrop-blur-xl">
             <span className="grid size-5 shrink-0 place-items-center rounded-full text-[#0d1220]" style={{ background: GOLD_GRADIENT }}><Check className="size-3" strokeWidth={3} /></span>
             <span className="truncate">{t("{name} added", { name: t(note.name) })}</span>
           </span>
@@ -67,8 +67,8 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
 
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-6 rounded-[3px] bg-[radial-gradient(closest-side,rgba(230,175,92,0.2),transparent)] blur-2xl" />
-      <div className="relative aspect-[5/4] overflow-hidden rounded-[3px] bg-white/5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:aspect-[16/10] lg:aspect-auto lg:h-[440px]"
+      <div aria-hidden className="absolute -inset-6 rounded-xl bg-[radial-gradient(closest-side,rgba(230,175,92,0.2),transparent)] blur-2xl" />
+      <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-white/5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:aspect-[16/10] lg:aspect-auto lg:h-[440px]"
         onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }} onPointerLeave={() => setPaused(false)} onPointerDown={hold}>
         {/* The photo: slides in, then slowly settles (a gentle zoom) */}
         <AnimatePresence initial={false} custom={dir}>
@@ -117,7 +117,7 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
           </AnimatePresence>
           {basket && (qty === 0 ? (
             <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={add} aria-label={t("Add {name}", { name: t(p.name) })}
-              className="relative z-10 inline-flex h-12 shrink-0 items-center gap-1.5 rounded-[3px] px-5 text-sm font-bold text-[#0d1220] shadow-[0_14px_30px_-10px_rgba(230,175,92,0.9)]" style={{ background: GOLD_GRADIENT }}>
+              className="relative z-10 inline-flex h-12 shrink-0 items-center gap-1.5 rounded-xl px-5 text-sm font-bold text-[#0d1220] shadow-[0_14px_30px_-10px_rgba(230,175,92,0.9)]" style={{ background: GOLD_GRADIENT }}>
               <Plus className="size-4" strokeWidth={3} />{t("Add")}
             </motion.button>
           ) : (
@@ -134,7 +134,7 @@ export function DishShowcase({ picks, canOrder = true }: { picks: ShowcasePick[]
       <div className="relative mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
         {picks.map((x, k) => (
           <button key={x.id} type="button" onClick={() => go(k, k >= i ? 1 : -1)} aria-label={t(x.name)} aria-current={k === i}
-            className={cn("relative size-14 shrink-0 overflow-hidden rounded-md ring-2 transition sm:size-16", k === i ? "ring-[#e6af5c]" : "opacity-60 ring-transparent hover:opacity-100")}>
+            className={cn("relative size-14 shrink-0 overflow-hidden rounded-xl ring-2 transition sm:size-16", k === i ? "ring-[#e6af5c]" : "opacity-60 ring-transparent hover:opacity-100")}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={x.src} alt="" className="size-full object-cover" />
             {(basket?.basket[x.id] ?? 0) > 0 && <span className="absolute right-1 top-1 grid size-4 place-items-center rounded-full text-[11.5px] font-bold text-[#0d1220]" style={{ background: GOLD_GRADIENT }}>{basket!.basket[x.id]}</span>}

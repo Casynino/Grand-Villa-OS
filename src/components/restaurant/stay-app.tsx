@@ -132,8 +132,8 @@ export function StayTop({ stay, info }: { stay: GuestStay; info: StayInfo }) {
         <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/90">
           <span className={cn("size-1.5 rounded-full", state ? state.dot : inHouse ? "bg-emerald-400" : "bg-white/40")} />{state ? t(state.label) : inHouse ? t("Staying now") : out ? t("Checked out") : t("Your stay")}
         </p>
-        <h1 className="mt-2.5 font-display text-[34px] leading-[1] tracking-[-0.04em] lining-nums sm:text-[52px]">
-          {hello}<br /><span className="text-(--vr-gold)">{name}</span>
+        <h1 className="mt-1.5 font-display text-[22px] font-semibold leading-tight tracking-[-0.01em] lining-nums sm:text-[26px]">
+          {hello} <span className="text-(--vr-gold)">{name}</span>
         </h1>
         {where && <p className="mt-3 text-[15px] font-medium text-white/90">{where}</p>}
         <p className="mt-1 text-[13px] leading-snug text-white/75 sm:text-[12px]">{when}</p>
@@ -391,7 +391,7 @@ function WifiPanel({ info }: { info: StayInfo }) {
           </button>
           {qr && (
             <div className="flex flex-col items-center gap-2 pb-2 pt-1">
-              <div className="size-44 rounded-md bg-white p-3 ring-1 ring-(--vr-line)" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
+              <div className="size-44 rounded-xl bg-white p-3 ring-1 ring-(--vr-line)" role="img" aria-label={t("Wi-Fi code for {network}", { network: w.network })}
                 dangerouslySetInnerHTML={{ __html: qrSvg(wifiCode(w.network, w.password), "#0f131e", "M") }} />
               <p className="text-center text-[12.5px] text-(--vr-muted)">{t("Point the other phone's camera at it to join.")}</p>
             </div>

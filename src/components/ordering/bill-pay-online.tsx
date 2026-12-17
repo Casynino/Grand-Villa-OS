@@ -34,7 +34,7 @@ export function BillPayOnline({ due, live, action, bare = false }: {
 
   if (live) {
     return (
-      <Link href={`/pay/${live}`} className="flex items-center gap-3 rounded-md bg-[#141a27] p-4 font-sans text-white print:hidden">
+      <Link href={`/pay/${live}`} className="flex items-center gap-3 rounded-xl bg-[#141a27] p-4 font-sans text-white print:hidden">
         <Loader2 className="size-5 shrink-0 animate-spin text-[#d7a65d]" />
         <span className="min-w-0 flex-1 text-sm leading-tight"><span className="block font-semibold">{t("Your payment is on its way")}</span><span className="text-white/65">{t("Approve it on your phone — tap to follow it")}</span></span>
         <span className="text-xs font-semibold text-[#d7a65d]">{t("Open")}</span>
@@ -52,7 +52,7 @@ export function BillPayOnline({ due, live, action, bare = false }: {
   });
 
   return (
-    <section className={cn("space-y-3 font-sans print:hidden", !bare && "rounded-md bg-white p-4 shadow-sm ring-1 ring-black/5")}>
+    <section className={cn("space-y-3 font-sans print:hidden", !bare && "rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5")}>
       {!bare && (
         <div className="flex items-center justify-between gap-3">
           <p className="flex items-center gap-2 text-[15px] font-semibold"><Smartphone className="size-4 text-[#9a621d]" />{t("Pay your bill now")}</p>

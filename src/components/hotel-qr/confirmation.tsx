@@ -172,7 +172,7 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
                   <span className="mt-1 block truncate text-[11.5px]  text-white/55">{t("Your booking")}</span>
                 </span>
               </span>
-              <Link href={`/b/${token}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[3px] px-3 text-[13px] font-medium text-white/80 ring-1 ring-white/15 transition hover:bg-white/10">
+              <Link href={`/b/${token}`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-3 text-[13px] font-medium text-white/80 ring-1 ring-white/15 transition hover:bg-white/10">
                 <Plus className="size-4 text-(--vr-gold)" />{t("Book another")}
               </Link>
             </header>
@@ -182,12 +182,12 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
                   h.tone === "ok" ? "bg-emerald-500 text-white" : h.tone === "wait" ? "bg-(--vr-gold) text-(--vr-ink)" : h.tone === "warn" ? "bg-amber-400 text-(--vr-ink)" : "bg-white/15 text-white")}>
                 <Icon className="size-7" strokeWidth={h.tone === "ok" ? 3 : 2} />
               </motion.span>
-              <h1 className="mt-4 font-display text-[34px] font-semibold leading-[1.05] sm:text-[42px]">{h.title}</h1>
+              <h1 className="mt-4 font-display text-[24px] font-semibold leading-[1.15] sm:text-[30px]">{h.title}</h1>
               <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-white/70">{h.line}</p>
               {b.paymentStatus === "PAYMENT_PENDING" && (
                 <p className="mt-3 inline-flex items-center gap-2 text-[12.5px] text-white/60"><Loader2 className="size-3.5 animate-spin" />{t("Checking with NTZS…")}</p>
               )}
-              <div className="mx-auto mt-6 flex max-w-xs items-center justify-center gap-3 rounded-md bg-white/[0.06] py-3 pl-5 pr-3 ring-1 ring-white/10">
+              <div className="mx-auto mt-6 flex max-w-xs items-center justify-center gap-3 rounded-xl bg-white/[0.06] py-3 pl-5 pr-3 ring-1 ring-white/10">
                 <span className="min-w-0 text-left leading-tight">
                   <span className="block text-[11.5px] font-semibold  text-white/50">{t("Booking reference")}</span>
                   <span className="mt-1 block font-display text-[30px] font-semibold tracking-wide text-(--vr-gold)">{b.reference}</span>
@@ -203,7 +203,7 @@ export function QrConfirmationView({ token, link, initial }: { token: string; li
           {toDo && (
             <div className="space-y-3 lg:col-start-2 lg:row-start-1">
               {b.livePayment && (
-                <Link href={`/pay/${b.livePayment}`} className="flex items-center gap-3 rounded-lg bg-(--vr-dark) p-4 text-white">
+                <Link href={`/pay/${b.livePayment}`} className="flex items-center gap-3 rounded-2xl bg-(--vr-dark) p-4 text-white">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-gold) text-(--vr-ink)"><Loader2 className="size-5 animate-spin" /></span>
                   <span className="min-w-0 flex-1 leading-tight">
                     <span className="block text-[15px] font-semibold">{t("Your payment is on its way")}</span>
@@ -377,7 +377,7 @@ function PrintSheet({ b, title, payment }: { b: QrConfirmation; title: string; p
         </div>
         <p className="text-right text-[12px] text-[#545a69]">{b.hotel.phone}<br />{b.hotel.whatsapp && b.hotel.whatsapp !== b.hotel.phone ? `WhatsApp ${b.hotel.whatsapp}` : ""}</p>
       </header>
-      <h1 className="mt-6 font-display text-[30px] font-semibold">{title}</h1>
+      <h1 className="mt-6 font-display text-[24px] font-semibold">{title}</h1>
       <table className="mt-4 w-full border-collapse text-[13px]">
         <tbody>
           {rows.map(([k, v]) => (

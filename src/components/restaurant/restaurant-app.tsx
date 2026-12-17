@@ -249,7 +249,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
         {top ?? <Banner status={status} place={place} dishes={recommended.filter((e) => e.image).slice(0, 3)} />}
         {!top && place.kind === "room" && <RoomBar place={place} />}
         {tableMode && table && <TableSessionCard table={table} placeLabel={placeLine(place, t)} />}
-        {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-md bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}
+        {tableMode && bridging && table?.state !== "mine" && <p className="mt-2.5 rounded-xl bg-(--vr-card) px-3.5 py-3 text-[13px] ring-1 ring-(--vr-line)">{t.rich("Welcome, <b>{name}</b> — {place} is yours. Order as often as you like.", { b: (c) => <strong>{c}</strong> }, { name: justSeated!.name, place: placeLine(place, t) })}</p>}
         {needsWho && !tableMode && who && <div className="lg:hidden"><WhoBar who={who} onChange={() => setAsking({ then: null, item: null })} /></div>}
         {place.kind === "more" && (
           <Link href={place.backHref} className="mt-2.5 flex items-center justify-between rounded-xl bg-(--vr-card) px-3.5 py-2.5 text-[13px] ring-1 ring-(--vr-line)">
@@ -269,7 +269,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
               <span className="sr-only">{t("Search the menu")}</span>
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-(--vr-muted)" />
               <input value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder={t("Search the menu")}
-                className="h-12 w-full rounded-[2px] border border-(--vr-line) bg-(--vr-card) pl-10 pr-10 text-[16px] outline-none sm:text-[14px] transition placeholder:text-(--vr-muted)/80 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15" />
+                className="h-11 w-full rounded-full border border-(--vr-line) bg-(--vr-card) pl-10 pr-10 text-[16px] outline-none sm:text-[14px] transition placeholder:text-(--vr-muted)/80 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15" />
               {q && <button type="button" onClick={() => setQ("")} aria-label={t("Clear search")} className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-(--vr-muted) hover:bg-(--vr-bg)"><X className="size-4" /></button>}
             </label>
 
@@ -303,12 +303,12 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
 
             {/* The menu */}
             {shown.length === 0 && (
-              <div className="mt-6 rounded-md bg-(--vr-card) px-6 py-10 text-center ring-1 ring-(--vr-line)">
+              <div className="mt-6 rounded-xl bg-(--vr-card) px-6 py-10 text-center ring-1 ring-(--vr-line)">
                 <p className="font-display text-xl">{t("Nothing matches “{q}”", { q })}</p>
                 <div className="mt-3 flex flex-wrap justify-center gap-1.5">
                   {/* Suggestions in the customer's words — the search finds dishes by what they read too. */}
                   {[t("chicken"), t("fish"), t("beer"), t("juice"), t("whisky")].map((w) => (
-                    <button key={w} type="button" onClick={() => setQ(w)} className="rounded-[2px] bg-(--vr-bg) px-3 py-1 text-[13px] ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">{w}</button>
+                    <button key={w} type="button" onClick={() => setQ(w)} className="rounded-xl bg-(--vr-bg) px-3 py-1 text-[13px] ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">{w}</button>
                   ))}
                 </div>
               </div>
@@ -316,10 +316,10 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
             {shown.map((s) => (
               <section key={s.id} id={`c-${s.slug}`} aria-labelledby={`h-${s.slug}`} className="mt-10 scroll-mt-16 lg:mt-14 2xl:scroll-mt-6">
                 <div className="mb-2.5 flex items-baseline justify-between gap-3 lg:mb-3.5">
-                  <h2 id={`h-${s.slug}`} className="font-display text-[26px] leading-none tracking-[-0.03em]">{s.name}</h2>
+                  <h2 id={`h-${s.slug}`} className="font-display text-[22px] font-semibold leading-none tracking-[-0.01em]">{s.name}</h2>
                   <span className="text-[13px] text-(--vr-muted)">{t.plural(s.entries.length, "{n} item", "{n} items")}</span>
                 </div>
-                <ul className="grid gap-2.5 sm:grid-cols-2 lg:gap-3">
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-8">
                   {s.entries.map((e) => (
                     <ProductCard key={e.key} e={e} drink={s.drink} qty={entryQty(e)} orderingOn={orderingOn} onOpen={() => setOpenKey(e.key)}
                       onAdd={() => (e.options.length === 1 ? add(e, e.options[0]) : setOpenKey(e.key))}
@@ -349,8 +349,8 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
           <motion.div initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }} transition={{ type: "spring", stiffness: 380, damping: 34 }}
             className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
             <button type="button" onClick={() => setCheckingOut(true)}
-              className="mx-auto flex h-14 w-full max-w-md items-center gap-3 rounded-[2px] bg-(--vr-dark) pl-2 pr-5 text-white shadow-[0_10px_24px_-12px_rgba(11,18,36,0.7)]">
-              <span className="grid size-10 shrink-0 place-items-center rounded-[2px] bg-(--vr-gold) text-[14px] font-bold text-(--vr-ink)">{count}</span>
+              className="mx-auto flex h-14 w-full max-w-md items-center gap-3 rounded-xl bg-(--vr-dark) pl-2 pr-5 text-white shadow-[0_10px_24px_-12px_rgba(11,18,36,0.7)]">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--vr-gold) text-[14px] font-bold text-(--vr-ink)">{count}</span>
               <span className="min-w-0 flex-1 text-left text-[14px] font-semibold">{t("View order")}</span>
               <span className="text-[14px] font-semibold tabular-nums">{tzs(subtotal + fee)}</span>
               <ArrowRight className="size-4 text-(--vr-gold)" />
@@ -364,7 +364,7 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
         {added && (
           <motion.div key={added.n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }}
             className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[60] flex justify-center px-4 lg:bottom-6">
-            <span className="inline-flex max-w-full items-center gap-2 rounded-[2px] bg-(--vr-card) px-3.5 py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgba(20,26,39,0.55)] ring-1 ring-(--vr-line)">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-xl bg-(--vr-card) px-3.5 py-2 text-[13px] font-medium shadow-[0_12px_30px_-12px_rgba(20,26,39,0.55)] ring-1 ring-(--vr-line)">
               <span className="grid size-4 shrink-0 place-items-center rounded-full bg-emerald-600 text-white"><Check className="size-2.5" strokeWidth={3.5} /></span>
               <span className="truncate">{t("{name} added", { name: added.name })}</span>
             </span>
@@ -398,22 +398,27 @@ function Banner({ status, place, dishes }: { status: AppStatus; place: AppPlace;
   const hours = [status.kitchenHours && t("Kitchen {hours}", { hours: status.kitchenHours }), status.barHours && t("Bar {hours}", { hours: status.barHours })].filter(Boolean).join(" · ");
   const [first] = dishes;
   return (
-    <section className={cn("vr-open", first?.image && "min-h-[min(28rem,52svh)] md:min-h-[min(32rem,56svh)]")}>
+    <section className="mt-3 overflow-hidden rounded-[20px] bg-(--vr-dark) text-white shadow-[0_24px_50px_-30px_rgba(11,18,36,0.8)]">
       {first?.image && (
-        <>
-          <Image src={first.image} alt="" fill preload sizes="100vw" className="object-cover max-md:!h-[74%]" />
-          <span aria-hidden="true" className="vr-shade" />
-        </>
+        <div className="relative aspect-[16/8] w-full sm:aspect-[16/6]">
+          <Image src={first.image} alt="" fill preload sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-(--vr-dark) to-transparent" />
+          <p className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-medium backdrop-blur-sm">
+            <span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />
+            {status.open ? t("Open now") : t("Closed for orders")}
+            {status.prepMinutes ? <span className="text-white/70">· {t("~{n} min", { n: status.prepMinutes })}</span> : null}
+          </p>
+        </div>
       )}
-      <div className="relative mx-auto w-full max-w-[1560px] px-4 py-6 sm:px-6 sm:py-10 lg:px-8 xl:px-10">
-        <p className="inline-flex items-center gap-2 text-[14px] font-medium text-white/90">
-          <span className={cn("size-2 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />
-          {status.open ? t("Open now") : t("Closed for orders")}
-          {status.prepMinutes ? <span className="inline-flex items-center gap-1 text-white/75"><Clock className="size-3.5" />{t("~{n} min", { n: status.prepMinutes })}</span> : null}
-        </p>
-        <h1 className="mt-2.5 font-display text-[36px] leading-[0.98] tracking-[-0.04em] sm:text-[56px]">{t("Good food.")}<br />{t("Good drinks.")}<br /><span className="text-(--vr-gold)">{t("Good moments.")}</span></h1>
-        <p className="mt-4 flex items-center gap-2 text-[15px] font-semibold"><PlaceIcon place={place} className="size-4 text-(--vr-gold)" />{placeLine(place, t)}</p>
-        <p className="mt-1 text-[13.5px] leading-snug text-white/80">{[placeNote(place, t), hours].filter(Boolean).join(" · ")}</p>
+      <div className="px-5 pb-5 pt-3">
+        {!first?.image && (
+          <p className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white/85">
+            <span className={cn("size-1.5 rounded-full", status.open ? "bg-emerald-400" : "bg-white/40")} />{status.open ? t("Open now") : t("Closed for orders")}
+          </p>
+        )}
+        <h1 className="font-display text-[21px] font-semibold leading-tight">{t("Good food.")} {t("Good drinks.")} <span className="text-(--vr-gold)">{t("Good moments.")}</span></h1>
+        <p className="mt-2 flex items-center gap-2 text-[14px] font-medium"><PlaceIcon place={place} className="size-4 text-(--vr-gold)" />{placeLine(place, t)}</p>
+        <p className="mt-0.5 text-[12.5px] leading-snug text-white/65">{[placeNote(place, t), hours].filter(Boolean).join(" · ")}</p>
       </div>
     </section>
   );
@@ -424,7 +429,7 @@ function RoomBar({ place }: { place: Extract<AppPlace, { kind: "room" }> }) {
   const t = useT();
   return (
     <div className="mt-2.5 flex items-center gap-2 overflow-x-auto [scrollbar-width:none]">
-      <Link href={place.stayHref} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[2px] bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">
+      <Link href={place.stayHref} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">
         <Receipt className="size-3.5 text-(--vr-gold-ink)" />{t("Your stay & bill")}
       </Link>
       {place.orders.slice(0, 6).map((o) => {
@@ -435,8 +440,8 @@ function RoomBar({ place }: { place: Extract<AppPlace, { kind: "room" }> }) {
           </>
         );
         return o.track
-          ? <Link key={o.number} href={`/order/${o.track}`} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[2px] bg-(--vr-card) px-3 text-[12px] ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">{inner}</Link>
-          : <span key={o.number} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[2px] bg-(--vr-card) px-3 text-[12px] ring-1 ring-(--vr-line)">{inner}</span>;
+          ? <Link key={o.number} href={`/order/${o.track}`} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-(--vr-card) px-3 text-[12px] ring-1 ring-(--vr-line) hover:ring-(--vr-gold)">{inner}</Link>
+          : <span key={o.number} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl bg-(--vr-card) px-3 text-[12px] ring-1 ring-(--vr-line)">{inner}</span>;
       })}
     </div>
   );
@@ -459,7 +464,7 @@ function CategoryRail({ sections, active, onGo }: { sections: RestaurantMenu["se
   };
   return (
     <nav aria-label={t("Menu categories")} className="hidden 2xl:sticky 2xl:top-6 2xl:block">
-      <div className="rounded-md bg-(--vr-card) p-2 ring-1 ring-(--vr-line)">
+      <div className="rounded-xl bg-(--vr-card) p-2 ring-1 ring-(--vr-line)">
         {item("all", <span className="inline-flex items-center gap-1.5">{t("All the menu")}</span>)}
         {groups.map((g) => (
           <div key={g.name}>
@@ -493,7 +498,7 @@ function Rail({ title, note, children }: { title: string; note: string; children
   return (
     <section aria-label={title} className="mt-4 lg:mt-5">
       <div className="mb-2.5 flex items-center justify-between gap-3 lg:mb-3.5">
-        <h2 className="font-display text-[26px] leading-none tracking-[-0.03em]">{title}</h2>
+        <h2 className="font-display text-[22px] font-semibold leading-none tracking-[-0.01em]">{title}</h2>
         <div className="flex items-center gap-3">
           <span className="text-[13px] text-(--vr-muted)">{note}</span>
           {!(edge.start && edge.end) && (
@@ -519,7 +524,7 @@ function WhoBar({ who, onChange }: { who: Who; onChange: () => void }) {
     <div className="mt-2.5 flex items-center gap-2.5 rounded-full bg-(--vr-card) py-1.5 pl-1.5 pr-1.5 ring-1 ring-(--vr-line)">
       <span className="grid size-8 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[15px] font-semibold text-(--vr-gold)">{who.name.charAt(0).toUpperCase()}</span>
       <span className="min-w-0 flex-1 truncate text-[13px]"><span className="font-semibold">{who.name}</span><span className="text-(--vr-muted)"> · {phoneLabel(who.phone)}</span></span>
-      <button type="button" onClick={onChange} className="h-8 shrink-0 rounded-[2px] px-3 text-[12px] font-medium text-(--vr-gold-ink) hover:bg-(--vr-bg)">{t("Change")}</button>
+      <button type="button" onClick={onChange} className="h-8 shrink-0 rounded-xl px-3 text-[12px] font-medium text-(--vr-gold-ink) hover:bg-(--vr-bg)">{t("Change")}</button>
     </div>
   );
 }
@@ -552,7 +557,7 @@ function WhoForm({ item, place, initial, lookup, onClose, onDone, table }: {
   const f = useWhoForm(initial, lookup);
   const [busy, setBusy] = useState(false);
   const [blocked, setBlocked] = useState<string | null>(null);
-  const input = "block h-12 w-full rounded-md border border-(--vr-line) bg-white text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15";
+  const input = "block h-12 w-full rounded-xl border border-(--vr-line) bg-white text-[16px] outline-none transition placeholder:text-(--vr-muted)/60 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15";
   const submit = async () => {
     if (!f.result || busy) return;
     setBusy(true); setBlocked(null);
@@ -570,7 +575,7 @@ function WhoForm({ item, place, initial, lookup, onClose, onDone, table }: {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-192.png" alt="" className="size-9 rounded-full" />
         </span>
-        <h2 className="mt-4 font-display text-[28px] font-semibold leading-[1.05]">{table ? t("Let’s get your order started") : t("Who is ordering?")}</h2>
+        <h2 className="mt-4 font-display text-[22px] font-semibold leading-[1.15]">{table ? t("Let’s get your order started") : t("Who is ordering?")}</h2>
         <p className="mt-1.5 text-[13.5px] leading-snug text-(--vr-muted)">{table
           ? t("Your name and number, once — then order as often as you like. Everything goes on one bill for your table.")
           : t("Your number and name — so we know whose order it is, and can tell you when it is ready.")}</p>
@@ -595,7 +600,7 @@ function WhoForm({ item, place, initial, lookup, onClose, onDone, table }: {
         <AnimatePresence mode="wait" initial={false}>
           {f.step === "known" && (
             <motion.div key="known" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="mt-3 flex items-center gap-3 rounded-md bg-(--vr-gold-soft) p-3">
+              className="mt-3 flex items-center gap-3 rounded-xl bg-(--vr-gold-soft) p-3">
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{f.knownName!.charAt(0).toUpperCase()}</span>
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="block text-[12px] text-(--vr-gold-ink)">{t("Welcome back")}</span>
@@ -615,13 +620,13 @@ function WhoForm({ item, place, initial, lookup, onClose, onDone, table }: {
 
         {item && (
           <p className="mt-5 flex items-center gap-2.5 text-[12.5px] text-(--vr-muted)">
-            <span className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-(--vr-line)">
+            <span className="relative size-9 shrink-0 overflow-hidden rounded-2xl bg-(--vr-line)">
               {item.image && <Image src={item.image} alt="" fill sizes="36px" className="object-cover" />}
             </span>
             <span className="min-w-0">{t.rich("Then <b>{name}</b> goes in your order.", { b: (c) => <strong className="font-semibold text-(--vr-ink)">{c}</strong> }, { name: item.name })}</span>
           </p>
         )}
-        {blocked && <p role="alert" className="mt-4 rounded-md bg-amber-50 px-3.5 py-3 text-[13px] leading-snug text-amber-900 ring-1 ring-amber-200">{blocked}</p>}
+        {blocked && <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-3.5 py-3 text-[13px] leading-snug text-amber-900 ring-1 ring-amber-200">{blocked}</p>}
         <button type="submit" disabled={!f.result || busy}
           className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-(--vr-dark) text-[14.5px] font-semibold text-white transition hover:bg-black disabled:opacity-40">
           {f.step === "checking" || busy ? <><Loader2 className="size-4 animate-spin" />{busy ? t("One moment…") : t("Checking…")}</> : <>{t("Continue")}<ArrowRight className="size-4 text-(--vr-gold)" /></>}
@@ -667,7 +672,7 @@ function AddButton({ qty, name, onAdd, onQty, many }: { qty: number; name: strin
   }
   return (
     <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={onAdd} aria-label={many ? t("Choose a size of {name}", { name }) : t("Add {name}", { name })}
-      className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", qty > 0 ? "bg-(--vr-dark) text-[12px] font-bold text-white" : "bg-(--vr-gold) text-(--vr-ink) hover:brightness-105")}>
+      className={cn("grid size-9 shrink-0 place-items-center rounded-full transition", qty > 0 ? "bg-(--vr-dark) text-[12px] font-bold text-white" : "bg-(--vr-dark) text-(--vr-gold) hover:bg-black")}>
       {qty > 0 ? qty : <Plus className="size-4" strokeWidth={2.5} />}
     </motion.button>
   );
@@ -679,7 +684,7 @@ function FeaturedCard({ e, qty, orderingOn, onOpen, onAdd }: { e: RestaurantEntr
   return (
     <article className="group w-[172px] shrink-0 snap-start sm:w-[210px] lg:w-[220px]">
       <div className="relative">
-        <button type="button" onClick={onOpen} className="relative block aspect-[4/5] w-full overflow-hidden bg-(--vr-line)" aria-label={t("{name} — details", { name: e.name })}>
+        <button type="button" onClick={onOpen} className="relative block aspect-[4/5] w-full overflow-hidden rounded-[18px] bg-(--vr-line)" aria-label={t("{name} — details", { name: e.name })}>
           <Photo e={e} drink={false} sizes="(min-width:1024px) 220px, 210px" className="transition duration-700 group-hover:scale-[1.03] motion-reduce:transition-none" />
         </button>
         {orderingOn && orderable(e) && (
@@ -694,34 +699,43 @@ function FeaturedCard({ e, qty, orderingOn, onOpen, onAdd }: { e: RestaurantEntr
   );
 }
 
-/** One dish: a card with its photo at the left (all the same size; a plain plate mark when there is no photo yet), the name, a few words, the price and a small round add. */
+/** One dish, the way a good shop shows a product: a rounded photo, a small round "+" on it, the name and price under it. */
 function ProductCard({ e, drink, qty, orderingOn, onOpen, onAdd, onQty }: {
   e: RestaurantEntry; drink: boolean; qty: number; orderingOn: boolean; onOpen: () => void; onAdd: () => void; onQty: ((v: number) => void) | null;
 }) {
   const t = useT();
   const ok = orderable(e);
   return (
-    <li className={cn("group flex gap-3 rounded-xl bg-(--vr-card) p-2.5 ring-1 transition lg:gap-3.5 lg:p-3 lg:hover:ring-(--vr-gold)/70",
-      qty > 0 ? "ring-(--vr-gold)" : "ring-(--vr-line)", !ok && "opacity-60")}>
-      <button type="button" onClick={onOpen} aria-label={t("{name} — details", { name: e.name })}
-        className="relative size-[84px] shrink-0 overflow-hidden rounded-lg bg-(--vr-line) lg:size-[104px]">
-        <Photo e={e} drink={drink} sizes="(min-width:1024px) 104px, 84px" className="transition duration-700 group-hover:scale-105 motion-reduce:transition-none" />
-        {!ok && <span className="absolute inset-x-1 bottom-1 rounded-full bg-black/70 py-px text-center text-[10px] font-semibold text-white">{t("Sold out")}</span>}
-      </button>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <button type="button" onClick={onOpen} className="text-left">
-          <span className="line-clamp-2 text-[15px] font-semibold leading-snug">{e.name}</span>
-          {e.badge && <span className="mt-0.5 block"><Badge badge={e.badge} small /></span>}
-          {e.description && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-(--vr-muted)">{e.description}</span>}
-          {e.options.length > 1 && <span className="mt-0.5 block truncate text-[12px] text-(--vr-muted)">{e.options.map((o) => o.label).join(" · ")}</span>}
+    <li className="group relative flex min-w-0 flex-col">
+      <div className="relative aspect-square overflow-hidden rounded-[18px] bg-[#efe9df]">
+        <button type="button" onClick={onOpen} aria-label={t("{name} — details", { name: e.name })} className="absolute inset-0">
+          {e.image
+            ? <Image src={e.image} alt="" fill sizes="(min-width:1024px) 240px, 46vw" className={cn("object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none", !ok && "opacity-55")} />
+            : <span className="absolute inset-0 grid place-items-center text-(--vr-gold-ink)/40">{drink ? <Wine className="size-7" strokeWidth={1.2} /> : <UtensilsCrossed className="size-7" strokeWidth={1.2} />}</span>}
         </button>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <span className="text-[14.5px] font-semibold tabular-nums">{e.options.length > 1
-            ? t.rich("<s>from </s>{price}", { s: (c) => <span className="text-[11.5px] font-normal text-(--vr-muted)">{c}</span> }, { price: tzs(fromPrice(e)) })
-            : tzs(fromPrice(e))}</span>
-          {orderingOn && ok && <AddButton qty={qty} name={e.name} onAdd={onAdd} onQty={onQty} many={e.options.length > 1} />}
-        </div>
+        {!ok && <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold">{t("Sold out")}</span>}
+        {e.badge && ok && <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2 py-0.5 shadow-sm"><Badge badge={e.badge} small /></span>}
+        {orderingOn && ok && (
+          <div className="absolute bottom-2 right-2">
+            {qty > 0 && onQty ? (
+              <span className="inline-flex h-8 items-center rounded-full bg-(--vr-dark) text-white shadow-[0_4px_12px_-4px_rgba(0,0,0,0.5)]">
+                <button type="button" onClick={() => onQty(qty - 1)} aria-label={t("One less {name}", { name: e.name })} className="grid size-8 place-items-center rounded-full">{qty === 1 ? <Trash2 className="size-3" /> : <Minus className="size-3.5" />}</button>
+                <span className="w-4 text-center text-[13px] font-bold tabular-nums">{qty}</span>
+                <button type="button" onClick={() => onQty(qty + 1)} aria-label={t("One more {name}", { name: e.name })} className="grid size-8 place-items-center rounded-full text-(--vr-gold)"><Plus className="size-3.5" strokeWidth={2.5} /></button>
+              </span>
+            ) : (
+              <motion.button type="button" whileTap={{ scale: 0.88 }} onClick={onAdd} aria-label={e.options.length > 1 ? t("Choose a size of {name}", { name: e.name }) : t("Add {name}", { name: e.name })}
+                className={cn("grid size-8 place-items-center rounded-full shadow-[0_4px_12px_-4px_rgba(0,0,0,0.45)] transition", qty > 0 ? "bg-(--vr-dark) text-[12px] font-bold text-white" : "bg-white/95 text-(--vr-ink) hover:bg-(--vr-dark) hover:text-white")}>
+                {qty > 0 ? qty : <Plus className="size-4" strokeWidth={1.9} />}
+              </motion.button>
+            )}
+          </div>
+        )}
       </div>
+      <button type="button" onClick={onOpen} className="pt-2.5 text-left">
+        <span className="line-clamp-2 text-[14px] font-medium leading-snug">{e.name}</span>
+        <span className="mt-0.5 block text-[13.5px] tabular-nums text-(--vr-muted)">{e.options.length > 1 ? t("from {price}", { price: tzs(fromPrice(e)) }) : tzs(fromPrice(e))}</span>
+      </button>
     </li>
   );
 }
@@ -748,7 +762,7 @@ export function Sheet({ open, onClose, label, wide, product, children }: { open:
         <motion.div className="fixed inset-0 z-50 flex justify-center bg-[#141a27]/50 backdrop-blur-[2px] sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div role="dialog" aria-modal="true" aria-label={label} onClick={(ev) => ev.stopPropagation()}
             initial={{ y: "6%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "6%", opacity: 0 }} transition={{ type: "spring", stiffness: 380, damping: 38 }}
-            className={cn("vr relative flex h-svh w-full flex-col overflow-hidden bg-(--vr-card) text-(--vr-ink) shadow-2xl sm:h-auto sm:max-h-[90svh] sm:rounded-lg", wide ? "sm:max-w-lg" : "sm:max-w-md",
+            className={cn("vr relative flex h-svh w-full flex-col overflow-hidden bg-(--vr-card) text-(--vr-ink) shadow-2xl sm:h-auto sm:max-h-[90svh] sm:rounded-2xl", wide ? "sm:max-w-lg" : "sm:max-w-md",
               product && "lg:h-[min(580px,88svh)] lg:max-w-[900px] lg:flex-row")}>
             {children}
           </motion.div>
@@ -793,7 +807,7 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
               <span className="text-[11.5px] font-semibold  text-(--vr-gold-ink)">{section}</span>
               <Badge badge={e.badge} small />
             </div>
-            <h2 className="mt-1.5 font-display text-[27px] font-semibold leading-[1.1] lg:pr-10 lg:text-[32px]">{e.name}</h2>
+            <h2 className="mt-1.5 font-display text-[22px] font-semibold leading-[1.15] lg:pr-10 lg:text-[26px]">{e.name}</h2>
             <p className="mt-1 text-[17px] font-semibold tabular-nums">{tzs(option.price)}</p>
             {e.description && <p className="mt-3 text-[14px] leading-relaxed text-(--vr-muted)">{e.description}</p>}
             {e.options.length > 1 && (
@@ -802,7 +816,7 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
                 <div className="grid grid-cols-3 gap-2">
                   {e.options.map((o) => (
                     <button key={o.id} type="button" disabled={!o.available} onClick={() => { setPick(o.id); setQtyLocal(null); }} aria-pressed={option.id === o.id}
-                      className={cn("rounded-md px-2 py-2.5 text-center ring-1 transition disabled:opacity-40", option.id === o.id ? "bg-(--vr-dark) text-white ring-(--vr-dark)" : "bg-(--vr-bg) ring-(--vr-line) hover:ring-(--vr-gold)")}>
+                      className={cn("rounded-xl px-2 py-2.5 text-center ring-1 transition disabled:opacity-40", option.id === o.id ? "bg-(--vr-dark) text-white ring-(--vr-dark)" : "bg-(--vr-bg) ring-(--vr-line) hover:ring-(--vr-gold)")}>
                       <div className="text-[13px] font-semibold">{o.label}</div>
                       <div className={cn("text-[11.5px] tabular-nums", option.id === o.id ? "text-white/70" : "text-(--vr-muted)")}>{o.available ? tzs(o.price) : t("Sold out")}</div>
                       {(cart[o.id] ?? 0) > 0 && <div className="text-[11.5px] font-semibold text-(--vr-gold)">{t("{n} in order", { n: cart[o.id] })}</div>}
@@ -842,7 +856,7 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
                 <button type="button" onClick={() => setQtyLocal(Math.min(20, amount + 1))} aria-label={t("One more")} className="grid h-12 w-10 place-items-center rounded-full"><Plus className="size-4" /></button>
               </div>
               <button type="button" onClick={() => { onSet(option, amount); close(); }}
-                className={cn("flex h-12 min-w-0 flex-1 items-center justify-between gap-2 rounded-[2px] px-4 text-[14px] font-semibold transition",
+                className={cn("flex h-12 min-w-0 flex-1 items-center justify-between gap-2 rounded-xl px-4 text-[14px] font-semibold transition",
                   amount === 0 ? "justify-center bg-rose-50 text-rose-700 ring-1 ring-rose-200" : "bg-(--vr-dark) text-white hover:bg-black")}>
                 <span className="truncate">{amount === 0 ? t("Remove") : inCart
                   ? t.rich("Update<s> order</s>", { s: (c) => <span className="max-[359px]:hidden">{c}</span> })
@@ -877,7 +891,7 @@ function Lines({ lines, setQty }: { lines: CartLine[]; setQty: (id: string, qty:
     <ul className="divide-y divide-(--vr-line)">
       {lines.map((l) => (
         <li key={l.option.id} className="flex items-center gap-3 py-2.5">
-          <span className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-(--vr-bg)"><Photo e={l.entry} drink={false} sizes="44px" /></span>
+          <span className="relative size-11 shrink-0 overflow-hidden rounded-2xl bg-(--vr-bg)"><Photo e={l.entry} drink={false} sizes="44px" /></span>
           <span className="min-w-0 flex-1 leading-tight">
             <span className="line-clamp-1 text-[13.5px] font-medium">{l.name}</span>
             <span className="text-[12px] tabular-nums text-(--vr-muted)">{tzs(l.option.price * l.qty)}</span>
@@ -912,13 +926,13 @@ function CartPanel({ place, lines, subtotal, fee, setQty, onCheckout, who, needs
   const t = useT();
   const count = lines.reduce((n, l) => n + l.qty, 0);
   return (
-    <section aria-label={t("Your order")} className="rounded-lg bg-(--vr-card) p-5 ring-1 ring-(--vr-line) shadow-[0_24px_50px_-40px_rgba(20,26,39,0.55)]">
+    <section aria-label={t("Your order")} className="rounded-2xl bg-(--vr-card) p-5 ring-1 ring-(--vr-line) shadow-[0_24px_50px_-40px_rgba(20,26,39,0.55)]">
       <div className="flex items-baseline justify-between">
         <h2 className="font-display text-[24px] font-semibold leading-none">{t("Your order")}</h2>
         {count > 0 && <span className="text-[12px] text-(--vr-muted)">{t.plural(count, "{n} item", "{n} items")}</span>}
       </div>
       {/* Where it goes — and who is ordering */}
-      <div className="mt-3.5 overflow-hidden rounded-md bg-(--vr-bg) ring-1 ring-(--vr-line)">
+      <div className="mt-3.5 overflow-hidden rounded-xl bg-(--vr-bg) ring-1 ring-(--vr-line)">
         <p className="flex items-center gap-2.5 px-3 py-2.5 text-[13px] font-medium">
           <span className="grid size-7 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><PlaceIcon place={place} className="size-3.5" /></span>
           <span className="min-w-0 truncate">{placeLine(place, t)}</span>
@@ -940,7 +954,7 @@ function CartPanel({ place, lines, subtotal, fee, setQty, onCheckout, who, needs
         )}
       </div>
       {lines.length === 0 ? (
-        <div className="mt-4 flex flex-col items-center rounded-md border border-dashed border-(--vr-line) px-4 py-8 text-center">
+        <div className="mt-4 flex flex-col items-center rounded-xl border border-dashed border-(--vr-line) px-4 py-8 text-center">
           <span className="grid size-11 place-items-center rounded-full bg-(--vr-gold-soft) text-(--vr-gold-ink)"><ShoppingBag className="size-5" /></span>
           <p className="mt-3 text-[14px] font-semibold">{t("Nothing here yet")}</p>
           <p className="mt-0.5 text-[12.5px] text-(--vr-muted)">{t.rich("Tap <b>+</b> on anything you like.", { b: (c) => <strong className="text-(--vr-ink)">{c}</strong> })}</p>
@@ -972,7 +986,7 @@ function CheckoutSheet({ open, onClose, place, lines, subtotal, fee, setQty, chi
           <ChevronLeft className="size-5 sm:hidden" /><X className="hidden size-4 sm:block" />
         </button>
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-[26px] leading-none tracking-[-0.03em]">{t("Your order")}</h2>
+          <h2 className="font-display text-[22px] font-semibold leading-none tracking-[-0.01em]">{t("Your order")}</h2>
           <p className="mt-1 flex items-center gap-1.5 truncate text-[12px] text-(--vr-muted)"><PlaceIcon place={place} className="size-3" />{placeLine(place, t)}</p>
         </div>
       </div>

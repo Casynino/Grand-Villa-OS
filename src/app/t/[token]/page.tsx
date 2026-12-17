@@ -39,7 +39,7 @@ export default async function TableQrPage({ params }: PageProps<"/t/[token]">) {
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-(--vr-gold-soft) text-(--vr-gold-ink)"><QrCode className="size-7" /></span>
           <h1 className="mt-5 font-display text-3xl font-semibold">{t("This QR code is not active")}</h1>
           <p className="mt-2 text-sm text-(--vr-muted)">{phone ? t("Please ask a waiter to take your order, or call us on {phone}.", { phone }) : t("Please ask a waiter to take your order.")}</p>
-          <Link href="/order" className="mt-6 inline-flex h-12 items-center rounded-[3px] bg-(--vr-dark) px-6 text-sm font-semibold text-white">{t("See our menu")}</Link>
+          <Link href="/order" className="mt-6 inline-flex h-12 items-center rounded-xl bg-(--vr-dark) px-6 text-sm font-semibold text-white">{t("See our menu")}</Link>
         </div>
       </main>
     );

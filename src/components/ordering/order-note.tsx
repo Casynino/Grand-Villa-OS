@@ -11,7 +11,7 @@ export const translateHref = (text: string) => `https://translate.google.com/?sl
 const TONE = {
   /** Board / kitchen / waiter cards (light and dark staff theme). */
   card: {
-    box: "rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-900 dark:text-amber-200",
+    box: "rounded-2xl bg-amber-500/10 px-2.5 py-1.5 text-[11px] text-amber-900 dark:text-amber-200",
     chip: "rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-semibold text-amber-950 dark:text-amber-100",
     label: "text-[11.5px] font-semibold  text-amber-800/70 dark:text-amber-200/60",
     tag: "rounded-full bg-sky-500/15 px-1.5 py-px text-[11.5px] font-semibold normal-case tracking-normal text-sky-800 dark:text-sky-200",

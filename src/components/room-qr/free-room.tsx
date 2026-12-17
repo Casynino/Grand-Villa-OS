@@ -40,8 +40,8 @@ export function FreeRoomTop({ room }: { room: FreeRoom }) {
     <>
       <RoomCard photos={room.photos} title={room.title} onPhotos={setViewing}>
         <p className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white/90"><span className="size-1.5 rounded-full bg-emerald-400" />{t("Welcome")}</p>
-        <h1 className="mt-2.5 font-display text-[34px] leading-[1] tracking-[-0.04em] lining-nums sm:text-[52px]">
-          {room.title}<br /><span className="text-(--vr-gold)">{room.type}</span>
+        <h1 className="mt-1.5 font-display text-[22px] font-semibold leading-tight tracking-[-0.01em] lining-nums sm:text-[26px]">
+          {room.title}<span className="text-white/40"> · </span><span className="text-(--vr-gold)">{room.type}</span>
         </h1>
         {!room.lock && room.from !== null && (
           <p className="mt-3 text-[15px] text-white/85">

@@ -5,7 +5,7 @@ import { useT } from "@/i18n/client";
 /** While the hotel loads after the scan: the opening's own shape (the dark photo, the words, the booking bar) — never a blank page. */
 export default function Loading() {
   const t = useT();
-  const block = "gvh-shimmer block rounded-md bg-white/[0.07]";
+  const block = "gvh-shimmer block rounded-xl bg-white/[0.07]";
   return (
     <main className="vr min-h-svh bg-(--vr-bg)" aria-busy="true" aria-label={t("Loading")}>
       <section className="relative bg-(--vr-dark)">
@@ -22,7 +22,7 @@ export default function Loading() {
             <span className={`${block} h-3 w-40 rounded-full`} />
             <span className={`${block} h-11 w-4/5 max-w-xl lg:h-16`} />
             <span className={`${block} h-4 w-3/5 max-w-sm`} />
-            <span className={`${block} mt-5 h-[124px] w-full rounded-lg lg:h-[76px] lg:max-w-4xl lg:rounded-full`} />
+            <span className={`${block} mt-5 h-[124px] w-full rounded-2xl lg:h-[76px] lg:max-w-4xl lg:rounded-full`} />
           </div>
         </div>
       </section>

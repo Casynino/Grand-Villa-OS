@@ -43,7 +43,7 @@ export function RoomOptions({ ask, requests, departure, today, checkoutMinutes, 
   const [open, setOpen] = useState<RoomAsk | null>(null);
   return (
     <section id="room" aria-labelledby="room-title" className={cn("scroll-mt-4", className)}>
-      <h2 id="room-title" className="font-display text-[24px] font-semibold leading-none lg:text-[28px]">{t("Your room")}</h2>
+      <h2 id="room-title" className="font-display text-[20px] font-semibold leading-none lg:text-[24px]">{t("Your room")}</h2>
       <p className="mt-1.5 text-[13px] text-(--vr-muted)">{t("Ask here and reception takes care of it.")}</p>
       <div className={cn(card, "mt-3 px-4 sm:px-5")}>
         <ul className="divide-y divide-(--vr-line)">
@@ -169,7 +169,7 @@ function AskForm({ a, ask, departure, today, checkoutMinutes, lateFee, onDone }:
           <div className="mt-2 grid grid-cols-3 gap-2">
             {lateTimes.map((m) => (
               <button key={m} type="button" onClick={() => setLate(m)} aria-pressed={late === m}
-                className={cn("h-11 rounded-md text-[14.5px] font-semibold tabular-nums ring-1 transition", late === m ? "bg-(--vr-dark) text-white ring-(--vr-dark)" : "bg-(--vr-card) ring-(--vr-line) hover:ring-(--vr-gold)")}>
+                className={cn("h-11 rounded-xl text-[14.5px] font-semibold tabular-nums ring-1 transition", late === m ? "bg-(--vr-dark) text-white ring-(--vr-dark)" : "bg-(--vr-card) ring-(--vr-line) hover:ring-(--vr-gold)")}>
                 {hhmm(m)}
               </button>
             ))}
@@ -181,7 +181,7 @@ function AskForm({ a, ask, departure, today, checkoutMinutes, lateFee, onDone }:
         <span className="sr-only">{a.needsNote ? t("Your message") : t("Anything to add")}</span>
         <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={a.needsNote ? 3 : 2} maxLength={200} autoFocus={a.needsNote}
           placeholder={t(a.placeholder)}
-          className="block w-full resize-none rounded-md border border-(--vr-line) bg-white px-4 py-3 text-[16px] leading-snug outline-none transition placeholder:text-(--vr-muted)/70 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[14.5px]" />
+          className="block w-full resize-none rounded-xl border border-(--vr-line) bg-white px-4 py-3 text-[16px] leading-snug outline-none transition placeholder:text-(--vr-muted)/70 focus:border-(--vr-gold) focus:ring-4 focus:ring-(--vr-gold)/15 sm:text-[14.5px]" />
       </label>
       {error && <p role="alert" className="mt-2.5 rounded-xl bg-rose-50 px-3 py-2 text-[13px] text-rose-800 ring-1 ring-rose-200">{error}</p>}
       <button type="button" onClick={send} disabled={pending || !ready} className={cn(darkButton, "mt-4 h-12 w-full text-[14.5px]")}>

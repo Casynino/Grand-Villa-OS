@@ -10,6 +10,7 @@ import { ORDER_EVENT_TYPE, orderEventFor, orderFacts, orderMessageText, type Ord
 import { normalizePhone, resolveGuest, assertCustomerNotSuspended } from "./guests";
 import { createRestaurantOrderTx, deliveryPlace, publicMenu } from "./restaurant";
 import { mediaUrl } from "./media";
+import { MENU_PHOTOS, menuCutout } from "@/lib/menu-photos";
 import { guestNotifyConnected, sendGuestText } from "./guest-notify";
 import { getTFor } from "@/i18n/server";
 
@@ -281,6 +282,8 @@ export type RestaurantOption = { id: string; label: string | null; price: number
 /** A dish or drink as the customer sees it — the sizes of one drink are one card. */
 export type RestaurantEntry = {
   key: string; name: string; description: string | null; image: string | null;
+  /** The food alone, lifted out of the photo (the website's plate look), when there is one. */
+  cut: string | null;
   /** "featured": chosen by a manager · "popular": among the most ordered in the last 30 days. */
   badge: "featured" | "popular" | null;
   options: RestaurantOption[];
@@ -289,6 +292,9 @@ export type RestaurantSection = { id: string; slug: string; name: string; descri
 export type RestaurantMenu = { sections: RestaurantSection[]; recommended: string[]; recommendedBy: "featured" | "popular" | "photos" };
 
 const SIZE = /^(.*?)\s+(\d+(?:\.\d+)?\s*(?:ML|CL|L))$/i;
+/** The same photo the website shows: the hotel's own first, else the house photo set's picture of that dish. */
+const photoOf = (i: { id: string; image: { id: string; url: string | null; isActive: boolean } | null }) =>
+  i.image?.isActive ? mediaUrl(i.image) : i.image ? null : MENU_PHOTOS[i.id]?.file ?? null;
 const slugOf = (v: string) => v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /**
@@ -318,19 +324,19 @@ export async function restaurantMenu(now = new Date()): Promise<RestaurantMenu> 
       if (same) {
         same.options.push(option);
         same.featured ||= i.isFeatured;
-        if (!same.image && i.image?.isActive) same.image = mediaUrl(i.image);
+        if (!same.image) { same.image = photoOf(i); same.cut = same.image ? menuCutout(same.image) : null; }
         continue;
       }
       entries.push({
-        key: `${c.slug}-${slugOf(base)}`, name: base, description: i.description, image: i.image?.isActive ? mediaUrl(i.image) : null,
-        badge: null, options: [option], featured: i.isFeatured,
+        key: `${c.slug}-${slugOf(base)}`, name: base, description: i.description, image: photoOf(i),
+        cut: (() => { const p = photoOf(i); return p ? menuCutout(p) : null; })(), badge: null, options: [option], featured: i.isFeatured,
       });
     }
     for (const e of entries) {
       e.options.sort((a, b) => a.price - b.price);
       e.badge = e.featured ? "featured" : e.options.some((o) => popular.has(o.id)) ? "popular" : null;
     }
-    return { id: c.id, slug: c.slug, name: c.name, description: c.description, drink: c.type === "DRINK", entries: entries.map((e) => ({ key: e.key, name: e.name, description: e.description, image: e.image, badge: e.badge, options: e.options })) };
+    return { id: c.id, slug: c.slug, name: c.name, description: c.description, drink: c.type === "DRINK", entries: entries.map((e) => ({ key: e.key, name: e.name, description: e.description, image: e.image, cut: e.cut, badge: e.badge, options: e.options })) };
   });
   const all = sections.flatMap((s) => s.entries).filter((e) => e.options.some((o) => o.available));
   const featured = all.filter((e) => e.badge === "featured");

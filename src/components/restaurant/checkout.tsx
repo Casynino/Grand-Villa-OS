@@ -78,7 +78,7 @@ function PaymentChoice({ way, setWay, later, online, phone, setPhone, after }: {
   return (
     <section aria-labelledby="pay-way">
       <p id="pay-way" className={heading}>{t("Payment")}</p>
-      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 overflow-hidden rounded-lg bg-(--vr-card) shadow-[0_18px_40px_-34px_rgba(20,26,39,0.85)] ring-1 ring-(--vr-line)">
+      <div role="radiogroup" aria-labelledby="pay-way" className="mt-2 overflow-hidden rounded-2xl bg-(--vr-card) shadow-[0_18px_40px_-34px_rgba(20,26,39,0.85)] ring-1 ring-(--vr-line)">
         {online && (
           <WayRow on={way === "NOW"} onSelect={() => setWay("NOW")} icon={Smartphone} title={t("Pay now")} sub={<NetworkMarks label={null} compact />}>
             <PayNowDetails phone={phone} setPhone={setPhone} after={after} />
@@ -116,7 +116,7 @@ function PayNowDetails({ phone, setPhone, after }: { phone: string; setPhone: (v
   const ok = payPhoneOk(phone);
   const steps: { text: string; icon: typeof Receipt }[] = [{ text: msg("Check your phone"), icon: BellRing }, { text: msg("Enter your PIN"), icon: KeyRound }, after];
   return (
-    <div className="space-y-4 rounded-md bg-(--vr-card) p-3.5 shadow-[0_10px_28px_-22px_rgba(20,26,39,0.9)] ring-1 ring-(--vr-line)">
+    <div className="space-y-4 rounded-xl bg-(--vr-card) p-3.5 shadow-[0_10px_28px_-22px_rgba(20,26,39,0.9)] ring-1 ring-(--vr-line)">
       <label className="block">
         <span className="text-[12px] font-medium text-(--vr-ink)/75">{t("Enter your number")}</span>
         <span className="relative mt-1 block">
@@ -153,9 +153,9 @@ function TablePicker({ tables, value, onChange }: { tables: FreeTable[]; value: 
     <section aria-labelledby="pick-table">
       <p id="pick-table" className={heading}>{t("Your table")}</p>
       {tables.length === 0 ? (
-        <p className="mt-2 rounded-md bg-(--vr-bg) px-3.5 py-3 text-[12.5px] text-(--vr-muted) ring-1 ring-(--vr-line)">{t("All tables are taken right now — a waiter will seat you.")}</p>
+        <p className="mt-2 rounded-xl bg-(--vr-bg) px-3.5 py-3 text-[12.5px] text-(--vr-muted) ring-1 ring-(--vr-line)">{t("All tables are taken right now — a waiter will seat you.")}</p>
       ) : (
-        <div className="mt-2 space-y-2.5 rounded-lg bg-(--vr-card) p-3.5 ring-1 ring-(--vr-line)">
+        <div className="mt-2 space-y-2.5 rounded-2xl bg-(--vr-card) p-3.5 ring-1 ring-(--vr-line)">
           {areas.map(({ a, list }) => (
             <div key={a ?? "other"} className="flex items-start gap-3">
               <span className="w-[52px] shrink-0 pt-2 text-[11.5px] font-semibold  text-(--vr-muted)">{a === "INSIDE" ? t("Inside") : a === "OUTSIDE" ? t("Outside") : t("Tables")}</span>
@@ -185,7 +185,7 @@ function WhoCard({ who, sub, onChange }: { who: Who | null; sub?: string; onChan
   const t = useT();
   if (!who) {
     return (
-      <button type="button" onClick={onChange} className="flex w-full items-center gap-3 rounded-md bg-(--vr-gold-soft) p-3 text-left ring-1 ring-(--vr-gold)/40">
+      <button type="button" onClick={onChange} className="flex w-full items-center gap-3 rounded-xl bg-(--vr-gold-soft) p-3 text-left ring-1 ring-(--vr-gold)/40">
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) text-(--vr-gold)"><UserRound className="size-4" /></span>
         <span className="min-w-0 flex-1 text-[13.5px] font-semibold">{t("Add your name and number")}</span>
         <span className="text-[12px] font-semibold text-(--vr-gold-ink)">{t("Add")}</span>
@@ -193,13 +193,13 @@ function WhoCard({ who, sub, onChange }: { who: Who | null; sub?: string; onChan
     );
   }
   return (
-    <div className="flex items-center gap-3 rounded-md bg-(--vr-bg) p-3 ring-1 ring-(--vr-line)">
+    <div className="flex items-center gap-3 rounded-xl bg-(--vr-bg) p-3 ring-1 ring-(--vr-line)">
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-dark) font-display text-[17px] font-semibold text-(--vr-gold)">{who.name.charAt(0).toUpperCase()}</span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block truncate text-[14px] font-semibold">{who.name}</span>
         <span className="mt-0.5 block truncate text-[12.5px] tabular-nums text-(--vr-muted)">{sub ?? phoneLabel(who.phone)}</span>
       </span>
-      {onChange && <button type="button" onClick={onChange} className="h-8 shrink-0 rounded-[2px] bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold)">{t("Change")}</button>}
+      {onChange && <button type="button" onClick={onChange} className="h-8 shrink-0 rounded-xl bg-(--vr-card) px-3 text-[12px] font-medium ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold)">{t("Change")}</button>}
     </div>
   );
 }
@@ -381,7 +381,7 @@ function SpotCheckout({ config, items, total, who, onWho, onDone, seated }: {
         later={takeOut ? null : { label: main ? msg("Pay after") : msg("Add to my bill"), hint: msg("Cash, card or mobile money") }}
         after={takeOut ? { text: msg("We bring it to you"), icon: Bike } : { text: msg("Kitchen starts"), icon: ChefHat }} />
       {open && !payNow && (
-        <div className="space-y-1.5 rounded-md bg-(--vr-gold-soft) p-3">
+        <div className="space-y-1.5 rounded-xl bg-(--vr-gold-soft) p-3">
           <p className="text-[12.5px] font-semibold text-(--vr-gold-ink)">{t("You have an open order here — #{number} · {amount}", { number: shortNo(open.number), amount: tzs(open.total) })}</p>
           {[[true, t("Add these to order #{number}", { number: shortNo(open.number) }), t("Same order, same bill")], [false, t("Start a new order"), t("A separate order and bill")]].map(([v, title, s]) => (
             <button key={String(v)} type="button" onClick={() => setJoinOpen(v as boolean)} aria-pressed={joinOpen === v}

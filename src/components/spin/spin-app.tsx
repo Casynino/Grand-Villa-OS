@@ -261,7 +261,7 @@ function giftStatus(r: Won, t: T) {
 function Gifts({ gifts, nameOf, className }: { gifts: Won[]; nameOf: (g: Named) => string; className?: string }) {
   const t = useT();
   return (
-    <ul className={cn("divide-y divide-white/[0.08] rounded-md bg-white/[0.04] px-3.5 ring-1 ring-white/10", className)}>
+    <ul className={cn("divide-y divide-white/[0.08] rounded-xl bg-white/[0.04] px-3.5 ring-1 ring-white/10", className)}>
       {gifts.map((r) => (
         <li key={r.id} className={cn("flex items-center gap-3 py-2.5", r.declined && "opacity-55")}>
           <GiftMark image={r.image} className={cn("size-9", r.declined && "grayscale")} />
@@ -288,7 +288,7 @@ function Rewards({ view, at, left, over, className }: { view: Open; at: Standing
     [t("Gift budget left"), formatTZS(Math.max(0, view.budget - at.valueUsed))],
   ];
   return (
-    <div className={cn("rounded-md bg-white/[0.04] px-4 py-3.5 text-left ring-1 ring-white/10", className)}>
+    <div className={cn("rounded-xl bg-white/[0.04] px-4 py-3.5 text-left ring-1 ring-white/10", className)}>
       <h2 className={capsGold}>{t("Your Grand Villa rewards")}</h2>
       <dl className="mt-2.5 grid gap-x-6 gap-y-1.5 text-[12.5px] sm:grid-cols-2">
         {rows.map(([k, v]) => (
@@ -303,15 +303,15 @@ function Rewards({ view, at, left, over, className }: { view: Open; at: Standing
 }
 
 // The one main button of a screen: as wide as its words, never the whole phone.
-const gold = "inline-flex h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-[2px] bg-(--vr-gold) px-8 text-[13px] font-bold  text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_26px_-14px_rgba(212,149,55,0.95)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
-const goldSmall = "inline-flex h-10 items-center justify-center gap-2 rounded-[3px] bg-(--vr-gold) px-6 text-[12px] font-bold  text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50";
+const gold = "inline-flex h-12 min-w-[12.5rem] items-center justify-center gap-2 rounded-xl bg-(--vr-gold) px-8 text-[13px] font-bold  text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_12px_26px_-14px_rgba(212,149,55,0.95)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50 disabled:shadow-none";
+const goldSmall = "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-(--vr-gold) px-6 text-[12px] font-bold  text-(--vr-ink) shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] transition hover:brightness-[1.06] active:scale-[0.98] disabled:opacity-50";
 // A quiet action: plain words, no box.
 const quiet = "inline-flex min-h-9 items-center px-2 text-[12.5px] text-white/55 underline-offset-4 transition hover:text-white/90 hover:underline disabled:opacity-50";
 // Where to enjoy the gifts: two small tiles, side by side.
-const tile = "flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-md bg-white/[0.05] px-2.5 py-3 text-[12.5px] font-semibold leading-tight text-balance text-white ring-1 ring-white/[0.14] transition hover:bg-(--vr-gold)/10 hover:ring-(--vr-gold)/60 active:scale-[0.98] disabled:opacity-50";
+const tile = "flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-xl bg-white/[0.05] px-2.5 py-3 text-[12.5px] font-semibold leading-tight text-balance text-white ring-1 ring-white/[0.14] transition hover:bg-(--vr-gold)/10 hover:ring-(--vr-gold)/60 active:scale-[0.98] disabled:opacity-50";
 const tileOn = "bg-(--vr-gold)/[0.14] ring-(--vr-gold) hover:bg-(--vr-gold)/[0.14] hover:ring-(--vr-gold)";
 const capsGold = "text-[11.5px] font-semibold  text-(--vr-gold)";
-const note = "rounded-md bg-white/[0.04] px-5 py-5 text-[13.5px] leading-relaxed text-white/80 ring-1 ring-white/10";
+const note = "rounded-xl bg-white/[0.04] px-5 py-5 text-[13.5px] leading-relaxed text-white/80 ring-1 ring-white/10";
 
 function Shell({ hotel, languages, children }: { hotel: string; languages?: readonly string[]; children: React.ReactNode }) {
   const t = useT();
@@ -531,7 +531,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
           {!over && view.paused && <p className="mx-auto mt-2 max-w-[21rem] text-[12.5px] leading-relaxed text-white/45">{t("Spin to Win is resting for now. The gifts you have won are still yours.")}</p>}
 
           {pending.length > 0 ? (
-            <div className="mt-6 rounded-lg bg-white/[0.04] px-4 pb-5 pt-3 text-left ring-1 ring-(--vr-gold)/30">
+            <div className="mt-6 rounded-2xl bg-white/[0.04] px-4 pb-5 pt-3 text-left ring-1 ring-(--vr-gold)/30">
               <ul className="divide-y divide-white/[0.08]">
                 {pending.map((g) => {
                   const off = skip.has(g.id);
@@ -717,7 +717,7 @@ export function SpinApp({ token, view: live, hotel, languages, staff }: { token:
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
               className={cn(
-                "relative w-full max-w-[21.5rem] rounded-lg bg-[linear-gradient(180deg,#192238,#1b231c_62%)] px-5 pb-5 pt-[3.75rem] text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1",
+                "relative w-full max-w-[21.5rem] rounded-2xl bg-[linear-gradient(180deg,#192238,#1b231c_62%)] px-5 pb-5 pt-[3.75rem] text-center shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1",
                 reveal.kind === "TRY_AGAIN" ? "ring-white/15" : "ring-(--vr-gold)/40",
               )}
             >

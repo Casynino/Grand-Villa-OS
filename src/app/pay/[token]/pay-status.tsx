@@ -101,7 +101,7 @@ export function PayStatus({ initial }: { initial: CustomerPayView }) {
               <li className="flex gap-3"><Step n={2} />{t("Open it on your phone and enter your mobile-money PIN.")}</li>
               <li className="flex gap-3"><Step n={3} />{t("This page confirms by itself — you can leave it open.")}</li>
             </ol>
-            <p className="flex items-center justify-center gap-2 rounded-md bg-(--vr-bg) px-3 py-2.5 text-[13px] text-(--vr-muted)"><Loader2 className="size-4 animate-spin" />{t("Waiting for your approval…")}</p>
+            <p className="flex items-center justify-center gap-2 rounded-xl bg-(--vr-bg) px-3 py-2.5 text-[13px] text-(--vr-muted)"><Loader2 className="size-4 animate-spin" />{t("Waiting for your approval…")}</p>
             <button type="button" onClick={cancel} disabled={pending} className="w-full text-center text-[13px] font-medium text-(--vr-muted) underline-offset-4 hover:underline">{t("Cancel — I will pay another way")}</button>
           </>
         )}
