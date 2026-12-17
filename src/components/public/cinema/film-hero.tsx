@@ -30,8 +30,10 @@ const shapeNow = (): Shape => (window.matchMedia("(max-aspect-ratio: 1/1)").matc
  * on the building or in the list — and the camera flies in through its window and lands on the real photograph of it.
  * Without JS, or with reduced motion or data saver, the film is a still and the places are plain links / a direct cut.
  */
-export function FilmHero({ places, labelledBy, children }: {
+export function FilmHero({ places, labelledBy, children, hint = true }: {
   places: FilmPlace[];
+  /** "Tap a window to look inside" — off where the windows lead nowhere (the hotel QR page). */
+  hint?: boolean;
   labelledBy: string;
   children: React.ReactNode;
 }) {
@@ -185,7 +187,7 @@ export function FilmHero({ places, labelledBy, children }: {
         <div className={cn(containers.wide, "flex h-svh min-h-[34rem] flex-col pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-header lg:pb-8")}>
           <div className="pointer-events-auto mt-[11svh] lg:mt-[12svh] lg:w-[42%] max-lg:landscape:w-[44%]">{children}</div>
           <nav aria-label={t("Step inside")} className="pointer-events-auto mt-auto">
-            <p className="flex items-center justify-center gap-3 text-[13px] font-medium text-white/90"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>
+            {hint && <p className="flex items-center justify-center gap-3 text-[13px] font-medium text-white/90"><span aria-hidden="true" className="film-hint-dot" />{t("Tap a window to look inside")}</p>}
             {/* The same places as plain links, for a keyboard or a screen reader (they show when reached). */}
             <ul className="sr-only justify-center gap-x-7 focus-within:not-sr-only focus-within:mt-2 focus-within:flex">
               {places.map((p) => (

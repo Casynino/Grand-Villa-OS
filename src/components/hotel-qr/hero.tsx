@@ -2,7 +2,8 @@
 
 import { Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MediaFrame, buttonClass, containers } from "@/components/public/kit";
+import { buttonClass, containers } from "@/components/public/kit";
+import { FilmHero } from "@/components/public/cinema/film-hero";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { WebsiteLink } from "@/components/ordering/website-link";
 import { useT } from "@/i18n/client";
@@ -58,12 +59,8 @@ export function Opening({ hero, hotel, onBook, children }: {
           </span>
         </div>
       </header>
-      <section data-tone="night" aria-labelledby="qr-hero-title" className="relative isolate flex min-h-[max(34rem,92svh)] flex-col justify-end overflow-hidden bg-night text-pub-fg">
-        <MediaFrame src={hero.slides[0].mobileSrc ?? hero.slides[0].src} alt={hero.slides[0].alt} ratio="fill" sizes="100vw" preload className="sm:hidden" />
-        <MediaFrame src={hero.slides[0].src} alt={hero.slides[0].alt} ratio="fill" sizes="100vw" className="max-sm:hidden" />
-        <div aria-hidden="true" className="pic-shade absolute inset-0" />
-        <div className={cn(containers.wide, "relative pb-9 pt-[calc(var(--pub-header-h)+8rem)] sm:pb-12 lg:pb-16")}>{children}</div>
-      </section>
+      {/* The website's own opening film (owner, 2026-12-18: "like the landing page — the hotel with the wind"), full screen. */}
+      <FilmHero labelledBy="qr-hero-title" places={[]} hint={false}>{children}</FilmHero>
     </div>
   );
 }
