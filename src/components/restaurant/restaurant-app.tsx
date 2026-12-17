@@ -224,12 +224,12 @@ export function RestaurantApp({ brand, status, menu: english, place, checkout, c
               hotel's main website — said in words on every page, a guest's own room page too (owner, 2026-10-11);
               in a new tab, so an order in progress is not lost. */}
           <LanguageSwitch variant="toggle" tone="light" languages={brand.languages} own={brand.stay ? { stay: brand.stay } : undefined} className="min-w-0 text-(--vr-ink) hover:text-(--vr-gold-ink) sm:min-w-9" />
-          <WebsiteLink hotel={brand.hotel} className="transition-colors hover:text-(--vr-gold-ink) [&>svg]:text-(--vr-gold-ink)" />
+          <WebsiteLink hotel={brand.hotel} word={false} className="min-w-10 justify-center transition-colors hover:text-(--vr-gold-ink) [&>svg]:size-5 [&>svg]:text-(--vr-ink)" />
           {orderingOn && (
             <button type="button" onClick={() => count && setCheckingOut(true)} aria-label={t.plural(count, "Your order, {n} item", "Your order, {n} items")}
-              className="relative grid size-10 shrink-0 place-items-center rounded-full bg-(--vr-card) ring-1 ring-(--vr-line) transition hover:ring-(--vr-gold) lg:hidden">
-              <ShoppingBag className="size-[18px]" />
-              {count > 0 && <span key={count} className="absolute -right-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-(--vr-dark) text-[11.5px] font-bold text-white motion-safe:animate-[gvh-pop_0.3s_ease-out]">{count}</span>}
+              className="relative grid size-10 shrink-0 place-items-center transition-colors hover:text-(--vr-gold-ink) lg:hidden">
+              <ShoppingBag className="size-[21px]" strokeWidth={1.8} />
+              {count > 0 && <span key={count} className="absolute right-0 top-0.5 grid size-[18px] place-items-center rounded-full bg-(--vr-dark) text-[11.5px] font-bold text-white motion-safe:animate-[gvh-pop_0.3s_ease-out]">{count}</span>}
             </button>
           )}
         </div>
