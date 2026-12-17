@@ -746,7 +746,9 @@ export function Sheet({ open, onClose, label, wide, product, children }: { open:
         <motion.div className="fixed inset-0 z-50 flex justify-center bg-[#141a27]/50 backdrop-blur-[2px] sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div role="dialog" aria-modal="true" aria-label={label} onClick={(ev) => ev.stopPropagation()}
             initial={{ y: "6%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "6%", opacity: 0 }} transition={{ type: "spring", stiffness: 380, damping: 38 }}
-            className={cn("vr relative flex h-svh w-full flex-col overflow-hidden bg-(--vr-card) text-(--vr-ink) shadow-2xl sm:h-auto sm:max-h-[90svh] sm:rounded-2xl", wide ? "sm:max-w-lg" : "sm:max-w-md",
+            className={cn("vr relative flex w-full flex-col overflow-hidden bg-(--vr-card) text-(--vr-ink) shadow-2xl sm:h-auto sm:max-h-[90svh] sm:rounded-2xl", wide ? "sm:max-w-lg" : "sm:max-w-md",
+              // A dish on a phone: a sheet as tall as what it holds, rising from the bottom — no empty space (owner, 2026-12-17).
+              product ? "mt-auto max-h-[94svh] rounded-t-[28px] sm:mt-0" : "h-svh",
               product && "lg:h-[min(580px,88svh)] lg:max-w-[900px] lg:flex-row")}>
             {children}
           </motion.div>
@@ -776,12 +778,13 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
     <Sheet open={!!e && !!option} onClose={close} label={e?.name ?? t("Dish")} product>
       {e && option && (
         <>
-          <div className="relative h-[36svh] w-full shrink-0 overflow-hidden bg-(--vr-line) sm:h-auto sm:aspect-[16/10] sm:rounded-t-3xl lg:aspect-auto lg:h-auto lg:w-[47%] lg:self-stretch lg:rounded-r-none lg:rounded-l-3xl">
+          <div className="relative h-[34svh] w-full shrink-0 overflow-hidden bg-(--vr-line) sm:h-auto sm:aspect-[16/10] sm:rounded-t-3xl lg:aspect-auto lg:h-auto lg:w-[47%] lg:self-stretch lg:rounded-r-none lg:rounded-l-3xl">
             <HeroPhoto key={e.key} e={e} drink={drink} />
             <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-black/35 to-transparent" />
+            <span aria-hidden className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-white/80 sm:hidden" />
             <button type="button" onClick={close} aria-label={t("Back to the menu")}
-              className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] grid size-10 place-items-center rounded-full bg-white/95 text-(--vr-ink) shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)] sm:left-auto sm:right-3 sm:top-3 sm:size-8 lg:hidden">
-              <ChevronLeft className="size-5 sm:hidden" /><X className="hidden size-4 sm:block" />
+              className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/95 text-(--vr-ink) shadow-[0_6px_18px_-6px_rgba(0,0,0,0.5)] lg:hidden">
+              <X className="size-4" />
             </button>
           </div>
           <div className="relative flex min-h-0 flex-1 flex-col lg:min-w-0">
@@ -814,16 +817,16 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
             {!option.available && <p className="mt-4 rounded-xl bg-(--vr-bg) px-3.5 py-2.5 text-[13px]">{t("Sold out today — ask us what is fresh.")}</p>}
             {pairs.length > 0 && (
               <div className="mt-6">
-                <p className="mb-2.5 text-[13px] font-semibold">{drink ? t("Goes well with") : t("Something to drink?")}</p>
-                <div className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
-                  {pairs.map((p) => (
-                    <div key={p.key} className="flex w-[232px] shrink-0 items-center gap-3 rounded-2xl bg-(--vr-bg) p-2 pr-2.5">
-                      <button type="button" onClick={() => pickPair(p.key)} aria-label={t("{name} — details", { name: p.name })} className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-(--vr-line)">
-                        <Photo e={p} drink={!drink} sizes="56px" />
+                <p className="mb-2 text-[13px] font-semibold">{drink ? t("Goes well with") : t("Something to drink?")}</p>
+                <ul className="divide-y divide-(--vr-line) rounded-2xl bg-(--vr-bg) px-3">
+                  {pairs.slice(0, 3).map((p) => (
+                    <li key={p.key} className="flex items-center gap-3 py-2.5">
+                      <button type="button" onClick={() => pickPair(p.key)} aria-label={t("{name} — details", { name: p.name })} className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-(--vr-line)">
+                        <Photo e={p} drink={!drink} sizes="44px" />
                       </button>
                       <button type="button" onClick={() => pickPair(p.key)} className="min-w-0 flex-1 text-left leading-tight">
-                        <span className="block truncate text-[13px] font-semibold">{p.name}</span>
-                        <span className="mt-1 block text-[12px] tabular-nums text-(--vr-muted)">{p.options.length > 1 ? t("from {price}", { price: tzs(fromPrice(p)) }) : tzs(fromPrice(p))}</span>
+                        <span className="block truncate text-[13.5px] font-semibold">{p.name}</span>
+                        <span className="mt-0.5 block text-[12px] tabular-nums text-(--vr-muted)">{p.options.length > 1 ? t("from {price}", { price: tzs(fromPrice(p)) }) : tzs(fromPrice(p))}</span>
                       </button>
                       {orderingOn && orderable(p) && (
                         <button type="button" onClick={() => onAddPair(p)} aria-label={p.options.length > 1 ? t("Choose a size of {name}", { name: p.name }) : t("Add {name}", { name: p.name })}
@@ -831,9 +834,9 @@ function ProductSheet({ opened, section, drink, cart, orderingOn, onClose, onSet
                           {pairQty(p) > 0 ? <span className="text-[12px] font-bold">{pairQty(p)}</span> : <Plus className="size-4" strokeWidth={2.4} />}
                         </button>
                       )}
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
           </div>
